@@ -41,8 +41,20 @@ type spec struct {
 	// owns them (a bundle identifier or an application name), so each
 	// entry is checked against running applications on its own.
 	ownerByName bool
+	// knownOwnersOnly rules preselect an entry only when its name is a
+	// bundle identifier, the way applications name their cache folder.
+	// Anything else is listed for the user to judge.
+	knownOwnersOnly bool
 	// skip lists entry names the rule never reports.
 	skip []string
+}
+
+// toTrash makes a rule move its entries to the Trash: for data that
+// does not come back by itself.
+func toTrash(s spec) spec {
+	s.Disposal = core.DisposalTrash
+
+	return s
 }
 
 type builder struct {
@@ -62,16 +74,30 @@ func (b *builder) whole(dir string) target {
 }
 
 func (b *builder) add(s spec, targets ...target) {
-	s.Disposal = core.DisposalPermanent
+	if s.Disposal == "" {
+		s.Disposal = core.DisposalPermanent
+	}
+
 	s.targets = targets
 
-	seen := make(map[string]bool, len(targets))
+	// A root is declared to the engine together with the patterns the
+	// rule looks for below it, so the engine refuses anything else
+	// there even if a scan were to report it.
+	index := make(map[string]int, len(targets))
 
 	for _, t := range targets {
-		if !seen[t.root] {
-			seen[t.root] = true
+		i, seen := index[t.root]
+		if !seen {
+			i = len(s.Roots)
+			index[t.root] = i
 
-			s.Roots = append(s.Roots, core.Root{Path: t.root, AllowSelf: t.pattern == wholeDir})
+			s.Roots = append(s.Roots, core.Root{Path: t.root})
+		}
+
+		if t.pattern == wholeDir {
+			s.Roots[i].AllowSelf = true
+		} else {
+			s.Roots[i].Entries = append(s.Roots[i].Entries, t.pattern)
 		}
 	}
 
@@ -115,6 +141,12 @@ func (b *builder) system() {
 		"Per-application caches in ~/Library/Caches. Applications rebuild them when needed.")
 	caches.catchAll = true
 	caches.ownerByName = true
+	caches.knownOwnersOnly = true
+	// Folders that tools keep in ~/Library/Caches without their content
+	// being a cache: Poetry's virtual environments, Deno's local
+	// storage, browsers installed by Playwright and Cypress, and the
+	// working files of running programs.
+	caches.skip = []string{"pypoetry", "deno", "ms-playwright", "Cypress", "TemporaryItems"}
 	b.add(caches, b.at("Library/Caches", "*"))
 
 	logs := safe("user-logs", "Application logs", catSystem,
@@ -209,10 +241,11 @@ func (b *builder) xcode() {
 	b.add(safe("xcode-device-support", "Xcode device support", catDev,
 		"Debug symbols copied from connected devices. Xcode copies them again when a device connects.", xcode),
 		b.at("Library/Developer/Xcode", "* DeviceSupport/*"))
-	b.add(caution("xcode-archives", "Xcode archives", catDev,
+	b.add(toTrash(caution("xcode-archives", "Xcode archives", catDev,
 		"Archived builds of your applications, kept by the Xcode Organizer.",
-		"Released builds can no longer be exported again, and their crash logs can no longer be symbolicated.",
-		xcode),
+		"Released builds can no longer be exported again, and their crash logs can no longer be symbolicated. "+
+			"They go to the Trash, not away.",
+		xcode)),
 		b.at("Library/Developer/Xcode/Archives", "*"))
 	b.add(safe("simulator-caches", "Simulator caches", catDev,
 		"Caches of the iOS Simulator runtimes.",
@@ -245,9 +278,10 @@ func (b *builder) packageManagers() {
 	b.add(safe("gradle-cache", "Gradle caches", catDev,
 		"Downloaded dependencies and build caches of Gradle. Gradle fetches and rebuilds them when needed."),
 		b.at(".gradle/caches", "*"))
-	b.add(caution("maven-repository", "Maven local repository", catDev,
+	b.add(toTrash(caution("maven-repository", "Maven local repository", catDev,
 		"Artifacts Maven downloaded or installed into ~/.m2/repository.",
-		"Artifacts you built and installed locally (mvn install) are lost; the rest is downloaded again."),
+		"Artifacts you built and installed locally (mvn install) are not downloaded again. "+
+			"They go to the Trash, not away.")),
 		b.at(".m2/repository", "*"))
 	b.add(safe("cocoapods-cache", "CocoaPods cache", catDev,
 		"Downloaded pods. CocoaPods downloads them again on the next install."),
@@ -258,38 +292,47 @@ func (b *builder) packageManagers() {
 		b.at(".cargo/registry/src", "*"))
 }
 
+// ideCaches are the folders of a JetBrains IDE's system directory that
+// hold nothing but what the IDE rebuilds: caches, indexes and
+// temporary files. The system directory also holds Local History (the
+// IDE's record of every edit, which people recover lost work from) and
+// test history, so it is never taken as a whole.
+var ideCaches = []string{"caches", "index", "tmp"}
+
 func (b *builder) ides() {
-	jetbrains := jetbrainsApps()
+	jetbrains := core.App{
+		Name:         "A JetBrains IDE",
+		BundlePrefix: "com.jetbrains.",
+		Except:       []string{"com.jetbrains.toolbox"}, // the launcher, not an IDE
+	}
+
+	caches := make([]target, 0, len(ideCaches))
+	studio := make([]target, 0, len(ideCaches))
+
+	for _, dir := range ideCaches {
+		caches = append(caches, b.at("Library/Caches/JetBrains", "*/"+dir))
+		studio = append(studio, b.at("Library/Caches/Google", "AndroidStudio*/"+dir))
+	}
+
 	b.add(safe("jetbrains-caches", "JetBrains caches", catDev,
-		"Indexes and caches of JetBrains IDEs. An IDE rebuilds them on the next start, which takes a while.",
-		jetbrains...),
-		b.at("Library/Caches/JetBrains", "*"))
+		"Caches, indexes and temporary files of JetBrains IDEs. An IDE rebuilds them on the next start, "+
+			"which takes a while. Local History is left alone.",
+		jetbrains),
+		caches...)
 	b.add(safe("jetbrains-logs", "JetBrains logs", catDev,
-		"Log files of JetBrains IDEs.", jetbrains...),
+		"Log files of JetBrains IDEs.", jetbrains),
 		b.at("Library/Logs/JetBrains", "*"))
 	b.add(safe("android-studio-caches", "Android Studio caches", catDev,
-		"Indexes and caches of Android Studio. It rebuilds them on the next start, which takes a while.",
+		"Caches, indexes and temporary files of Android Studio. It rebuilds them on the next start, "+
+			"which takes a while. Local History is left alone.",
 		app("Android Studio", "com.google.android.studio", "Android Studio.app")),
-		b.at("Library/Caches/Google", "AndroidStudio*"))
-}
-
-func jetbrainsApps() []core.App {
-	names := []string{
-		"IntelliJ IDEA", "IntelliJ IDEA CE", "GoLand", "PyCharm", "PyCharm CE", "WebStorm",
-		"CLion", "RubyMine", "PhpStorm", "Rider", "DataGrip", "RustRover", "Fleet",
-	}
-
-	apps := make([]core.App, 0, len(names))
-	for _, name := range names {
-		apps = append(apps, core.App{Name: name, Bundles: []string{name + ".app"}})
-	}
-
-	return apps
+		studio...)
 }
 
 func (b *builder) other() {
-	b.add(caution("ios-backups", "iOS device backups", catOther,
+	b.add(toTrash(caution("ios-backups", "iOS device backups", catOther,
 		"Backups of iPhone and iPad made by Finder on this Mac.",
-		"A removed backup cannot be used to restore a device. Check that the device is backed up elsewhere first."),
+		"A backup that is gone cannot restore a device. Check that the device is backed up elsewhere first. "+
+			"Backups go to the Trash, not away.")),
 		b.at("Library/Application Support/MobileSync/Backup", "*"))
 }

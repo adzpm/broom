@@ -35,6 +35,10 @@ type Env struct {
 	Home string
 	// ConfigDir holds the user configuration file.
 	ConfigDir string
+	// OtherConfigDir is the second place the configuration may be:
+	// ~/.config/broom when XDG_CONFIG_HOME points somewhere else. Empty
+	// when there is only one place.
+	OtherConfigDir string
 	// UID is the numeric id of the user, used for per-volume Trash folders.
 	UID int
 	// Procs lists running processes.
@@ -59,19 +63,25 @@ func System() (Env, error) {
 
 	home = filepath.Clean(home)
 
-	configDir := filepath.Join(home, ".config", "broom")
+	// The variable is set per shell, so the same user may run broom
+	// with and without it. The default location stays a candidate, and
+	// the configuration is never silently "not there".
+	configDir, other := filepath.Join(home, ".config", "broom"), ""
 	if xdg := os.Getenv("XDG_CONFIG_HOME"); filepath.IsAbs(xdg) {
-		configDir = filepath.Join(filepath.Clean(xdg), "broom")
+		if dir := filepath.Join(filepath.Clean(xdg), "broom"); dir != configDir {
+			configDir, other = dir, configDir
+		}
 	}
 
 	return Env{
-		Root:      "/",
-		Home:      home,
-		ConfigDir: configDir,
-		UID:       os.Getuid(),
-		Procs:     SystemProcesses{},
-		Now:       time.Now,
-		Sandboxed: false,
+		Root:           "/",
+		Home:           home,
+		ConfigDir:      configDir,
+		OtherConfigDir: other,
+		UID:            os.Getuid(),
+		Procs:          SystemProcesses{},
+		Now:            time.Now,
+		Sandboxed:      false,
 	}, nil
 }
 

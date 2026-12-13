@@ -6,6 +6,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"slices"
 	"strings"
@@ -48,6 +49,7 @@ func scan(
 	// list nothing is marked as running, and nothing is preselected
 	// that belongs to an application (see finding).
 	running, runErr := e.Running(ctx)
+	blind := runErr != nil || running.Blind()
 
 	var cands []candidate
 
@@ -57,7 +59,7 @@ func scan(
 			continue
 		}
 
-		for _, c := range s.candidates(all) {
+		for _, c := range s.candidates(e, all) {
 			if cfg.Excludes(c.path) {
 				continue
 			}
@@ -69,7 +71,7 @@ func scan(
 
 	emit(ui.ScanEvent{Total: len(cands)})
 
-	findings, err := measure(ctx, cands, running, runErr != nil, emit)
+	findings, err := measure(ctx, cands, running, blind, emit)
 	if err != nil {
 		return nil, err
 	}
@@ -188,18 +190,38 @@ func (c candidate) finding(
 		f.Note = "Part of this entry could not be read; its size is a lower bound. " + core.FullDiskAccessHint
 	}
 
-	f.RunningApp = c.owner(running)
-	if f.RunningApp == systemOwner {
-		f.Note = "A macOS service keeps this cache and is always running. It is not selected for you."
-	}
-
-	if f.RunningApp == "" && blind && (len(c.spec.Apps) > 0 || c.spec.ownerByName) {
-		f.RunningApp = "an application that may be running"
-		f.Note = "The list of running applications is unavailable, so this entry is not selected for you."
-	}
+	c.judge(&f, running, blind)
 
 	return f, true
 }
+
+// judge decides what keeps a finding from being selected for the
+// user: an application that is running, macOS itself, or not knowing
+// whose folder it is.
+func (c candidate) judge(f *core.Finding, running env.Snapshot, blind bool) {
+	f.RunningApp = c.owner(running)
+	base := filepath.Base(c.path)
+
+	switch {
+	case f.RunningApp == systemOwner:
+		// Not an application the user can quit: never taken along with
+		// "running applications", only when pointed at.
+		f.Risk = core.RiskCaution
+		f.Note = "A macOS service keeps this cache and is always running. It is not selected for you."
+	case f.RunningApp != "":
+	case blind && (len(c.spec.Apps) > 0 || c.spec.ownerByName):
+		f.RunningApp = "an application that may be running"
+		f.Note = "The list of running applications is unavailable, so this entry is not selected for you."
+	case c.spec.knownOwnersOnly && !bundleID.MatchString(base):
+		f.Risk = core.RiskCaution
+		f.Note = "This folder is not named after an application, so broom cannot tell whether it holds " +
+			"only a cache. Check what it is before selecting it."
+	}
+}
+
+// bundleID is the shape of an application's bundle identifier, which
+// is how applications name their folder in ~/Library/Caches.
+var bundleID = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9_-]+){2,}$`)
 
 func (c candidate) unreadable(f core.Finding, err error) (core.Finding, bool) {
 	if !fsscan.Denied(err) {
@@ -221,7 +243,7 @@ const systemOwner = "macOS"
 
 // systemCaches are caches of macOS services that do not carry the
 // prefix.
-var systemCaches = []string{"CloudKit", "FamilyCircle", "GeoServices", "SiriTTS"}
+var systemCaches = []string{"CloudKit", "FamilyCircle", "GeoServices", "SiriTTS", "familycircled"}
 
 // owner returns the running application the entry belongs to.
 func (c candidate) owner(running env.Snapshot) string {
@@ -242,15 +264,19 @@ func (c candidate) owner(running env.Snapshot) string {
 }
 
 // candidates lists the entries a rule finds right now.
-func (s *spec) candidates(all []spec) []candidate {
+func (s *spec) candidates(e env.Env, all []spec) []candidate {
 	var out []candidate
 
 	for _, t := range s.targets {
+		// Only a real directory, reached through real directories: a
+		// symbolic link in the place of a rule's folder, or on the way
+		// to it, leads somewhere the rule knows nothing about.
+		if !realDir(e.Home, t.root) {
+			continue
+		}
+
 		if t.pattern == wholeDir {
-			// Only a real directory: a link in its place is left alone.
-			if info, err := os.Lstat(t.root); err == nil && info.IsDir() {
-				out = append(out, candidate{spec: s, path: t.root, name: filepath.Base(t.root)})
-			}
+			out = append(out, candidate{spec: s, path: t.root, name: filepath.Base(t.root)})
 
 			continue
 		}
@@ -275,6 +301,28 @@ func (s *spec) candidates(all []spec) []candidate {
 	}
 
 	return out
+}
+
+// realDir reports whether dir, below home, is a directory and no
+// component between home and dir is a symbolic link.
+func realDir(home, dir string) bool {
+	rel, err := filepath.Rel(home, dir)
+	if err != nil || rel == "." || strings.HasPrefix(rel, "..") {
+		return false
+	}
+
+	path := home
+
+	for comp := range strings.SplitSeq(rel, string(filepath.Separator)) {
+		path = filepath.Join(path, comp)
+
+		info, err := os.Lstat(path)
+		if err != nil || !info.IsDir() {
+			return false
+		}
+	}
+
+	return true
 }
 
 // label names an entry by its path below the rule root.

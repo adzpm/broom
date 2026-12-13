@@ -179,3 +179,40 @@ func TestRealProcessListing(t *testing.T) {
 	require.NoError(t, err)
 	assert.NotEmpty(t, procs)
 }
+
+func TestSnapshotMatchesAVendorPrefix(t *testing.T) {
+	s := NewSnapshot([]Proc{
+		{PID: 1, Path: "/x/GoLand.app/Contents/MacOS/goland", Name: "GoLand", BundleID: "com.jetbrains.goland"},
+	})
+	launcher := NewSnapshot([]Proc{
+		{PID: 2, Path: "/x/JetBrains Toolbox.app/Contents/MacOS/jetbrains-toolbox", BundleID: "com.jetbrains.toolbox"},
+	})
+
+	ide := core.App{Name: "A JetBrains IDE", BundlePrefix: "com.jetbrains.", Except: []string{"com.jetbrains.Toolbox"}}
+
+	assert.True(t, s.App(ide))
+	assert.False(t, launcher.App(ide), "an exception to the prefix")
+	assert.False(t, s.App(core.App{Name: "Other", BundlePrefix: "com.example."}))
+	assert.False(t, s.App(core.App{Name: "Nothing declared"}))
+}
+
+func TestSnapshotKnowsWhenItIsBlind(t *testing.T) {
+	// Applications run, and none carries a name or an identifier: the
+	// tool that knows them did not answer.
+	blind := NewSnapshot([]Proc{
+		{PID: 1, Path: "/sbin/launchd"},
+		{PID: 7, Path: "/Applications/Spotify.app/Contents/MacOS/Spotify"},
+	})
+	assert.True(t, blind.Blind())
+
+	// One identified application is enough to trust the rest: helper
+	// processes inside bundles never carry an identifier.
+	sighted := NewSnapshot([]Proc{
+		{PID: 7, Path: "/Applications/Spotify.app/Contents/MacOS/Spotify", BundleID: "com.spotify.client"},
+		{PID: 8, Path: "/Applications/Spotify.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper"},
+	})
+	assert.False(t, sighted.Blind())
+
+	assert.False(t, NewSnapshot([]Proc{{PID: 1, Path: "/sbin/launchd"}}).Blind(), "no applications at all")
+	assert.False(t, Snapshot{}.Blind())
+}

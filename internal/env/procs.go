@@ -194,10 +194,8 @@ func NewSnapshot(procs []Proc) Snapshot {
 // App reports whether the application is running.
 func (s Snapshot) App(app core.App) bool {
 	for _, p := range s.procs {
-		for _, id := range app.BundleIDs {
-			if p.BundleID != "" && strings.EqualFold(p.BundleID, id) {
-				return true
-			}
+		if p.BundleID != "" && matchesBundle(app, p.BundleID) {
+			return true
 		}
 
 		for _, bundle := range app.Bundles {
@@ -208,6 +206,55 @@ func (s Snapshot) App(app core.App) bool {
 	}
 
 	return false
+}
+
+func matchesBundle(app core.App, id string) bool {
+	for _, want := range app.BundleIDs {
+		if strings.EqualFold(id, want) {
+			return true
+		}
+	}
+
+	if app.BundlePrefix == "" || !hasPrefixFold(id, app.BundlePrefix) {
+		return false
+	}
+
+	for _, except := range app.Except {
+		if strings.EqualFold(id, except) {
+			return false
+		}
+	}
+
+	return true
+}
+
+func hasPrefixFold(s, prefix string) bool {
+	return len(s) >= len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)
+}
+
+// appBinary is what the executable path of an application contains.
+const appBinary = ".app/Contents/MacOS/"
+
+// Blind reports whether the snapshot cannot tell which applications
+// are running by identifier or name: applications run, but none of
+// them carries either (the tool that knows them did not answer, as
+// happens without a graphical session). Folders named after an
+// application cannot be matched then, and must be treated as possibly
+// in use.
+func (s Snapshot) Blind() bool {
+	apps := false
+
+	for _, p := range s.procs {
+		if p.BundleID != "" || p.Name != "" {
+			return false
+		}
+
+		if strings.Contains(p.Path, appBinary) {
+			apps = true
+		}
+	}
+
+	return apps
 }
 
 // AnyApp returns the name of the first running application of the list.

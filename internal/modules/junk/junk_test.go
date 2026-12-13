@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
@@ -68,6 +69,7 @@ func TestRulesAreWellFormed(t *testing.T) {
 	idForm := regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)
 	seen := make(map[string]bool)
 	categories := []string{catSystem, catBrowsers, catDev, catOther}
+	trashed := []string{"xcode-archives", "maven-repository", "ios-backups"}
 
 	require.NotEmpty(t, all)
 
@@ -80,8 +82,14 @@ func TestRulesAreWellFormed(t *testing.T) {
 			assert.NotEmpty(t, s.Title)
 			assert.NotEmpty(t, s.Description)
 			assert.Contains(t, categories, s.Category)
-			assert.Equal(t, core.DisposalPermanent, s.Disposal)
 			assert.False(t, s.RequiresAdmin, "this stage is user-level only")
+
+			if slices.Contains(trashed, s.ID) {
+				assert.Equal(t, core.DisposalTrash, s.Disposal, "what does not come back goes to the Trash")
+				assert.Equal(t, core.RiskCaution, s.Risk)
+			} else {
+				assert.Equal(t, core.DisposalPermanent, s.Disposal)
+			}
 
 			if s.Risk == core.RiskCaution {
 				assert.NotEmpty(t, s.Caution, "a caution rule says what the user loses")
@@ -99,8 +107,15 @@ func TestRulesAreWellFormed(t *testing.T) {
 			}
 
 			for _, target := range s.targets {
-				assert.Equal(t, target.pattern == wholeDir, rootOf(s, target.root).AllowSelf,
+				root := rootOf(s, target.root)
+
+				assert.Equal(t, target.pattern == wholeDir, root.AllowSelf,
 					"only whole-directory targets may remove their root")
+
+				if target.pattern != wholeDir {
+					assert.Contains(t, root.Entries, target.pattern,
+						"the engine is told what the rule looks for below its root")
+				}
 			}
 		})
 	}
@@ -181,7 +196,7 @@ func TestCatchAllLeavesOutWhatOtherRulesOwn(t *testing.T) {
 	assert.Equal(t, []string{"downloads"}, got["homebrew-cache"])
 	assert.Equal(t, []string{"Default"}, got["chrome-cache"])
 	assert.Equal(t, []string{"go-build"}, got["go-build-cache"], "reported as one entry")
-	assert.Equal(t, []string{"GoLand2026.1"}, got["jetbrains-caches"])
+	assert.Equal(t, []string{"GoLand2026.1/index"}, got["jetbrains-caches"])
 	assert.Equal(t, []string{"GoLand2026.1"}, got["jetbrains-logs"])
 	assert.Equal(t, []string{"crash.ips"}, got["crash-reports"])
 }
@@ -250,7 +265,7 @@ func TestDeveloperPatterns(t *testing.T) {
 	assert.ElementsMatch(t, []string{"iOS DeviceSupport/17.0 (21A329)", "watchOS DeviceSupport/10.0"},
 		got["xcode-device-support"])
 	assert.Equal(t, []string{"App-abc"}, got["xcode-derived-data"])
-	assert.Equal(t, []string{"AndroidStudio2026.1"}, got["android-studio-caches"])
+	assert.Equal(t, []string{"AndroidStudio2026.1/index"}, got["android-studio-caches"])
 	assert.Equal(t, []string{"_cacache"}, got["npm-cache"])
 	assert.Equal(t, []string{"index.crates.io"}, got["cargo-registry-cache"])
 }
@@ -491,7 +506,10 @@ func TestScanReportsProgress(t *testing.T) {
 // TestScanThenClean is the whole path: scan a fixture home, clean what
 // is preselected through the engine, and check what is left.
 func TestScanThenClean(t *testing.T) {
-	e := envtest.New(t, env.Proc{PID: 1, Path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
+	e := envtest.New(t, env.Proc{
+		PID: 1, Path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+		Name: "Google Chrome", BundleID: "com.google.Chrome",
+	})
 	tree(t, e, map[string]int{
 		"Library/Caches/com.example.app/a/b/blob":                   8192,
 		"Library/Caches/Google/Chrome/Default/Cache/data":           8192,

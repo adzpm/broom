@@ -28,6 +28,8 @@ fill "$L/Caches/com.spotify.client/Data/b.file" 3000
 fill "$L/Caches/com.example.editor/index.db" 2400
 fill "$L/Caches/com.apple.helpd/cache.db" 300
 fill "$L/Caches/Zed/blob" 700
+fill "$L/Caches/sometool/data.bin" 1300
+fill "$L/Caches/pypoetry/virtualenvs/app-py3.13/bin/python" 900
 fill "$L/Logs/Example App/app.log" 450
 fill "$L/Logs/zoom.us/zoom.log" 120
 mkdir -p "$L/Logs/broom" && echo "{\"time\":\"2026-01-01T00:00:00Z\",\"note\":\"an earlier run\"}" > "$L/Logs/broom/removals.jsonl"
@@ -65,7 +67,9 @@ chmod -R a-w "$HOME_DIR/go/pkg/mod/github.com/example/lib@v1.0.0"
 fill "$HOME_DIR/.gradle/caches/modules-2/files-2.1/lib.jar" 4400
 fill "$HOME_DIR/.m2/repository/org/example/lib/1.0/lib-1.0.jar" 900
 fill "$L/Caches/JetBrains/GoLand2026.2/index/shard" 6600
-fill "$L/Caches/Google/AndroidStudio2026.2.1/caches/index" 3700
+fill "$L/Caches/JetBrains/GoLand2026.2/LocalHistory/changes.storageData" 400
+fill "$L/Caches/Google/AndroidStudio2026.2.1/caches/names.dat" 3700
+fill "$L/Caches/Google/AndroidStudio2026.2.1/LocalHistory/changes.storageData" 500
 
 # Other.
 fill "$L/Application Support/MobileSync/Backup/00008030-000A/Manifest.db" 15000
