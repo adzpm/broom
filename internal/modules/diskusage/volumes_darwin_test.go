@@ -109,6 +109,13 @@ var errStillMounted = errors.New("still mounted")
 // volume the system calls busy before it uses force.
 var volPatience = []time.Duration{250 * time.Millisecond, 500 * time.Millisecond, time.Second}
 
+// volForceWindow is how long a forced detach that still hears "busy"
+// is tried again, volForcePause apart.
+const (
+	volForceWindow = 30 * time.Second
+	volForcePause  = 500 * time.Millisecond
+)
+
 // volBusy reports whether hdiutil failed because something still uses
 // the volume. Its exit status says so: it is the number of the system
 // error, EBUSY. The words it prints ("Resource busy") are not looked
@@ -127,7 +134,8 @@ func volBusy(err error) bool {
 // hdiutil answers that the resource is busy. That passes by itself, so the
 // detach is tried again after each wait; if the volume is busy still,
 // it is detached by force, which is what a test wants of a volume it
-// made. Any other failure is not waited on and not forced: it comes
+// made, and force is tried again for a while if it hears "busy" too.
+// Any other failure is not waited on and not forced: it comes
 // back as it is, with what hdiutil said. And a detach that reports
 // success is believed only when nothing of the image is mounted any
 // more.
@@ -150,8 +158,17 @@ func volDetach(devices []string, waits []time.Duration) error {
 		out, err = run("detach")
 	}
 
-	if volBusy(err) {
+	// Force itself can meet "busy" while the system is still letting go
+	// of what it held on the volume (a file event, an index): it is
+	// tried again, for a bounded time, and only then is it a failure.
+	for deadline := time.Now().Add(volForceWindow); volBusy(err); {
 		out, err = run("detach", "-force")
+
+		if !volBusy(err) || time.Now().After(deadline) {
+			break
+		}
+
+		time.Sleep(volForcePause)
 	}
 
 	if err != nil {

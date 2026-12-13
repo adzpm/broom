@@ -397,6 +397,8 @@ folder_locked = "cannot be moved: its folder is locked (Finder: Get Info, Locked
 folder_not_writable = "cannot be moved: its folder cannot be written to"
 other_user = "cannot be moved: it belongs to another user, or is read-only"
 sticky = "cannot be moved: its folder lets only the owner of an entry move it"
+started = "its application was started since the scan"
+opened = "opened by a running process since the scan, now marked in use"
 
 # The flow every module goes through: scan, review, confirm, clean,
 # summary.
@@ -696,6 +698,7 @@ macos_service = "A macOS service keeps this cache and is always running. It is n
 maybe_running = "an application that may be running"
 no_process_list = "The list of running applications is unavailable, so this entry is not selected for you."
 unattributed = "This folder is not named after an application, so broom cannot tell whether it holds only a cache. Check what it is before selecting it."
+partly_read_item = "Part of it could not be read; its size is a lower bound. {hint}"
 
 # What the large-file and duplicate searches leave out, by kind.
 [data.userfiles]
@@ -833,6 +836,19 @@ limits_hint = "Sizes like 100MB or 1.5GB. Ages like 1y, 18m (months), 6w or 90d.
 [data.large]
 unknown_holder = "a process that may have it open"
 not_an_age = "bad setting: {value} is not an age like 1y, 18m (months), 6w or 90d"
+# The note of a large file on the command line is these sentences one
+# after another; each is translated on its own.
+note_open_unknown = "The list of open files is unavailable, so this file is not selected for you."
+note_open_in = "Open in {app}."
+# {count} is always 2 or more: say it so that the word needs no plural form.
+note_hard_links = "This file has {count} names (hard links); trashing one frees no space while another remains."
+note_age_unknown = "When it was last used is not known: macOS has no record of it being opened, and its dates do not tell."
+# {basis} is data.large.basis_opened, basis_modified or basis_none.
+note_age_by = "Age by {basis}."
+basis_opened = "the date macOS recorded it was last opened"
+basis_modified = "its last change; macOS has no later record of it being opened"
+basis_none = "nothing reliable"
+no_open_files = "the list of open files is unavailable"
 
 # Duplicate files.
 [dupes]
@@ -1148,6 +1164,8 @@ library = "broom does not move what is in ~/Library: it is configuration and dat
 hidden = "broom does not move hidden entries at the top of your home folder: they are configuration; the junk cleanup handles their caches"
 holds_mount = "another volume is mounted inside it; its files would go to the Trash with the folder"
 partly = "Parts of it could not be read: it holds more than the size says. {hint}"
+unread = "broom could not read it, so its size is unknown"
+missing = "it does not exist"
 
 # The application uninstaller.
 [uninstall]
@@ -1258,6 +1276,16 @@ looked_at = "{done} of {total} looked at"
 nothing = "Nothing here starts by itself"
 selected.one = "{count} selected"
 selected.other = "{count} selected"
+# The property list as it is shown in the details: {text} is the start of a long text.
+raw_cut.one = "{text}… ({count} byte in all)"
+raw_cut.other = "{text}… ({count} bytes in all)"
+raw_more.one = "… and {count} more line, not shown"
+raw_more.other = "… and {count} more lines, not shown"
+raw_data.one = "({count} byte of data)"
+raw_data.other = "({count} bytes of data)"
+# {line} is the number of the line where the same text stood first.
+raw_same.one = "(the same {count} byte as on line {line})"
+raw_same.other = "(the same {count} bytes as on line {line})"
 # Counts by kind in the line under the list: "3 yours · 2 login".
 short_yours.one = "{count} yours"
 short_yours.other = "{count} yours"

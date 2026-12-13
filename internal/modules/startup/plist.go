@@ -11,6 +11,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/plist"
 )
 
@@ -301,7 +302,7 @@ func clip(s string, limit int) string {
 		cut--
 	}
 
-	return fmt.Sprintf("%s… (%d bytes in all)", s[:cut], len(s))
+	return i18n.N("startup.raw_cut", len(s), "text", s[:cut])
 }
 
 func str(v any) string {
@@ -367,7 +368,7 @@ func render(doc map[string]any) []string {
 	r.dict(doc, "")
 
 	if r.more > 0 {
-		r.lines = append(r.lines, fmt.Sprintf("… and %d more lines, not shown", r.more))
+		r.lines = append(r.lines, i18n.N("startup.raw_more", r.more))
 	}
 
 	return r.lines
@@ -441,7 +442,7 @@ func (r *renderer) value(prefix string, v any, indent string) {
 			r.value(indent+renderIndent+"-", item, indent+renderIndent)
 		}
 	case []byte:
-		r.line(fmt.Sprintf("%s (%d bytes of data)", prefix, len(value)))
+		r.line(prefix + " " + i18n.N("startup.raw_data", len(value)))
 	case time.Time:
 		r.line(prefix + " " + value.UTC().Format(time.RFC3339))
 	case string:
@@ -459,7 +460,7 @@ func (r *renderer) text(s string) string {
 	}
 
 	if first, ok := r.seen[s]; ok {
-		return fmt.Sprintf("(the same %d bytes as on line %d)", len(s), first)
+		return i18n.N("startup.raw_same", len(s), "line", first)
 	}
 
 	r.seen[s] = len(r.lines) + 1

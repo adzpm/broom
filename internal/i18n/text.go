@@ -65,6 +65,14 @@ func translateData(s *state, english string) string {
 		return tr(key)
 	}
 
+	// A text of several sentences that are all in the catalog is
+	// translated by sentence: a pattern that ends in a placeholder
+	// ("Open in {app}.") would take the sentences after it for part of
+	// the value.
+	if parts := sentences(english); len(parts) > 1 && allKnown(parts) {
+		return bySentence(english)
+	}
+
 	for _, p := range idx.patterns {
 		m := p.re.FindStringSubmatch(english)
 		if m == nil {
@@ -82,6 +90,16 @@ func translateData(s *state, english string) string {
 	}
 
 	return bySentence(english)
+}
+
+func allKnown(parts []string) bool {
+	for _, p := range parts {
+		if !HasText(p) {
+			return false
+		}
+	}
+
+	return true
 }
 
 // bySentence translates a text made of sentences the code put together
