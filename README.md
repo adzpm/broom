@@ -109,8 +109,8 @@ space is an estimate: APFS can share blocks between files.
 
 The interface moves where it helps: the cursor glides between rows, a
 checkbox flashes when it changes, the selected total counts to its new
-value, a scan sweeps across its lane, a new screen slides in, and freed
-space counts up with a burst of dust. Animation never slows a scan or a
+value, a scan sweeps across its lane, and freed space counts up with a burst of
+dust. Screens switch at once. Animation never slows a scan or a
 clean and never holds a key back; on the main screen it rests after 45
 seconds without a key, and then costs nothing.
 

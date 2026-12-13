@@ -39,18 +39,3 @@ func (s *screen) Working() bool {
 
 	return s.loading || s.measuring
 }
-
-// Phase is the view on screen, so that a new one is brought in.
-func (s *screen) Phase() int {
-	const flows = 10 // past the list's own phases
-
-	if s.sub != nil {
-		return flows + ui.PhaseOf(s.sub)
-	}
-
-	if s.loading {
-		return 1
-	}
-
-	return 0
-}

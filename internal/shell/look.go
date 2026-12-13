@@ -1,8 +1,6 @@
 package shell
 
 import (
-	"fmt"
-	"strconv"
 	"strings"
 	"time"
 
@@ -20,14 +18,12 @@ const (
 	// (the drifting gradient) after the last key: then it stands still
 	// and costs nothing.
 	restAfter = 45 * time.Second
-	// greetTime is how long the logo's glint takes, on each new screen.
+	// greetTime is how long the logo's glint takes, when the interface opens.
 	greetTime = 900 * time.Millisecond
 	// arriveTime is how long the band of the chosen module takes to
 	// wipe in.
 	arriveTime = 450 * time.Millisecond
-	// Springs: the entrance of a screen overshoots a little; the
-	// cursor glides; the free space fills slowly.
-	enterFreq, enterDamp = 13.0, 0.55
+	// Springs: the cursor glides; the free space fills slowly.
 	glideFreq, glideDamp = 16.0, 0.8
 	fillFreq, fillDamp   = 4.0, 1.0
 	// driftPeriod is how many seconds the gradient of the logo takes
@@ -46,7 +42,6 @@ type look struct {
 	glide   ui.Spring
 	arrived ui.Pulse
 	greet   ui.Pulse
-	enter   ui.Spring
 	disk    ui.Spring
 	facts   facts
 }
@@ -57,20 +52,11 @@ func newLook() look {
 		opened:  now,
 		lastKey: now,
 		glide:   ui.NewSpring(glideFreq, glideDamp, 0),
-		enter:   ui.NewSpring(enterFreq, enterDamp, 1),
 		disk:    ui.NewSpring(fillFreq, fillDamp, 0),
 	}
 	l.greet.Start(greetTime)
 
 	return l
-}
-
-// arrive starts the entrance of a new screen: it slides in, and the
-// logo glints.
-func (l *look) arrive() {
-	l.enter = ui.NewSpring(enterFreq, enterDamp, 0)
-	l.enter.Set(1)
-	l.greet.Start(greetTime)
 }
 
 // moved glides the cursor to its new module and wipes its band in.
@@ -80,7 +66,7 @@ func (l *look) moved(cursor int) {
 }
 
 func (l *look) step(n int) {
-	for _, s := range []*ui.Spring{&l.glide, &l.enter, &l.disk} {
+	for _, s := range []*ui.Spring{&l.glide, &l.disk} {
 		s.Step(n)
 	}
 }
@@ -88,24 +74,12 @@ func (l *look) step(n int) {
 // seconds is the time since the interface opened, for ambient motion.
 func (l *look) seconds() float64 { return time.Since(l.opened).Seconds() }
 
-// phase identifies what is on screen: a change is a new screen to
-// bring in.
-func (a *App) phase() string {
-	p := fmt.Sprintf("%p %t", a.screen, a.help)
-
-	if s, ok := a.screen.(ui.Phased); ok {
-		p += strconv.Itoa(s.Phase())
-	}
-
-	return p
-}
-
 // activity is how often frames are needed.
 func (a *App) activity() ui.Activity {
 	l := &a.look
 	level := ui.Still
 
-	if l.glide.Moving() || l.enter.Moving() || l.disk.Moving() || l.arrived.Running() || l.greet.Running() {
+	if l.glide.Moving() || l.disk.Moving() || l.arrived.Running() || l.greet.Running() {
 		level = ui.Active
 	}
 

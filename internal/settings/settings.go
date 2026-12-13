@@ -177,9 +177,6 @@ func (s *Screen) Capturing() bool { return s.editing != nil || s.removing != "" 
 // Busy is never set: saving takes no time worth waiting for.
 func (s *Screen) Busy() bool { return false }
 
-// Phase changes with the view, so that a new one slides in.
-func (s *Screen) Phase() int { return int(s.view) }
-
 // Activity is how much the screen moves.
 func (s *Screen) Activity() ui.Activity {
 	level := max(s.band.Activity(), s.exBand.Activity())

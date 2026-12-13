@@ -20,6 +20,3 @@ func (s *Screen) Activity() ui.Activity {
 
 // Working reports whether the screen is searching or moving files.
 func (s *Screen) Working() bool { return s.state == stateSearching || s.state == stateMoving }
-
-// Phase is the view on screen, so that a new one is brought in.
-func (s *Screen) Phase() int { return int(s.state) }

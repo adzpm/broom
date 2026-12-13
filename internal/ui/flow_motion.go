@@ -111,10 +111,6 @@ func (f *Flow) Activity() Activity {
 // cleaning.
 func (f *Flow) Working() bool { return f.waiting() }
 
-// Phase identifies the view the flow shows, so that the frame can
-// bring a new one in.
-func (f *Flow) Phase() int { return int(f.state) }
-
 // frame advances what moves.
 func (f *Flow) frame(msg FrameMsg) {
 	steps := max(msg.Steps, 1)

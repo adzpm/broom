@@ -334,15 +334,6 @@ func ActivityOf(s Screen) Activity {
 	return Still
 }
 
-// PhaseOf is the phase of a screen, 0 for one without phases.
-func PhaseOf(s Screen) int {
-	if p, ok := s.(Phased); ok {
-		return p.Phase()
-	}
-
-	return 0
-}
-
 // WorkingOf reports whether a screen is at work.
 func WorkingOf(s Screen) bool {
 	if w, ok := s.(Worker); ok {

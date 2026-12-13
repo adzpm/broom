@@ -1169,7 +1169,7 @@ interface and sends `ui.FrameMsg` to the open screen only while
 something moves. A screen that moves implements `ui.Animator`
 (`Activity`), hands frames to what it holds (`Tree.Frame`, a `Flow`),
 and may implement `ui.Worker` (`Working`, so the frame shimmers while it
-works) and `ui.Phased` (`Phase`, so that a new view slides in). Use
+works). Screens switch at once, without a transition. Use
 `ui.Spring` and `ui.Pulse`: with motion off they jump and never run.
 Spinners come from `ui.NewSpinner` and start with `ui.SpinnerTick`, which
 does nothing with motion off.

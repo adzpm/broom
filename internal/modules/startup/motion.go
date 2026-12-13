@@ -16,6 +16,3 @@ func (s *screen) Activity() ui.Activity {
 
 // Working reports whether the screen is reading or changing items.
 func (s *screen) Working() bool { return s.state == stateScanning || s.state == stateWorking }
-
-// Phase is the view on screen, so that a new one is brought in.
-func (s *screen) Phase() int { return int(s.state) }

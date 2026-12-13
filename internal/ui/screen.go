@@ -72,9 +72,3 @@ func Back() tea.Msg { return BackMsg{} }
 type Worker interface {
 	Working() bool
 }
-
-// Phased is implemented by screens with views of their own (a list, a
-// confirmation, a summary): a change of phase brings the new view in.
-type Phased interface {
-	Phase() int
-}

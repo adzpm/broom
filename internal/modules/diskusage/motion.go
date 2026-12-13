@@ -38,14 +38,3 @@ func (s *Screen) Working() bool {
 
 	return s.state == stateScanning
 }
-
-// Phase is the view on screen, so that a new one is brought in.
-func (s *Screen) Phase() int {
-	const flows = 10 // room for the states of the screen itself
-
-	if s.child != nil {
-		return flows + s.child.Phase()
-	}
-
-	return int(s.state)
-}

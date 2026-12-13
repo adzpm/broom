@@ -111,12 +111,7 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		a.look.lastKey = time.Now()
 	}
 
-	before := a.phase()
 	model, cmd := a.update(msg)
-
-	if a.phase() != before {
-		a.look.arrive()
-	}
 
 	return model, tea.Batch(cmd, a.look.clock.Want(a.activity()))
 }
