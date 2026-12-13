@@ -147,15 +147,33 @@ Then:
   a copy there could be gone tomorrow.
 - **The Trash, always.** `broom undo` brings copies back (Finder's
   "Put Back" does not know where they came from).
-- **Left out unless you add them:** `~/Library`, hidden folders, cloud
-  storage, other volumes.
+- **Left out unless you add them:** `~/Library`, hidden folders, the
+  folders of sync clients wherever they are (Dropbox, OneDrive, Google
+  Drive and the like, `Dropbox (Work)`, a Dropbox folder that was moved
+  or renamed), the folders applications keep in `~/Documents`
+  (`Image-Line` and the like), other volumes. A file removed from a sync
+  folder is removed on every device: adding the folder is you saying so.
 - **Never searched:** repositories (any folder with `.git` in it, and
-  bare ones: every file there is needed in its place), tool caches
-  (`node_modules`, ...), application bundles and packages (`.app`,
-  `.photoslibrary`, `.xcodeproj`, ..., and any folder the Finder shows as
-  one file), files not downloaded from iCloud (their content is never
-  read), symbolic links, `.DS_Store` and `._*` files. Folders macOS did not
-  let broom into are listed as `no access`.
+  bare ones: every file there is needed in its place), the dependencies
+  and environments of projects (`node_modules`, `vendor`, Python and
+  conda environments) and tool caches, application bundles and packages
+  (`.app`, `.photoslibrary`, `.xcodeproj`, ..., and any folder the Finder
+  shows as one file), files not downloaded from iCloud (their content is
+  never read), symbolic links, `.DS_Store` and `._*` files. Folders macOS
+  did not let broom into are listed as `no access`.
+- **Program code is never a duplicate to remove.** Libraries and
+  executables of other systems (`.dylib`, `.so`, `.dll`, `.exe`, ...) are
+  not compared: a program needs each copy where it is.
+- **The same as the large-files module.** What is not your own file to
+  judge one at a time is decided in one place for both, so what one of
+  them leaves out the other does not offer.
+- **Comparing reads the files, and that changes their access times.** To
+  tell whether two files are identical broom has to read them, and macOS
+  notes on a file that it was read. Nothing else is changed by a search,
+  and nothing is done to hide this: it is the one thing `broom scan
+  --module dupes` changes on disk, and the screen where the folders are
+  chosen says so before the search starts. broom itself never uses
+  access times.
 - **Hard links are not duplicates.** Two names of one file are shown as
   one; a copy that has other names is marked `hard link` and selected only
   if you point at it, because moving one name frees nothing.
@@ -180,13 +198,19 @@ A named path must be an extra copy of that scan. The copy that stays is
 not one, so it cannot be named, and no naming of paths takes every copy of
 a set; to keep another copy, use the interface. If any named path is
 refused, nothing goes. Without `--path`, `clean` takes nothing, `--rule`
-and `--yes` included. Each named copy is compared with the one that stays
-right before it moves, as in the interface.
+and `--yes` included, and does not search either. Each named copy is
+compared with the one that stays right before it moves, as in the
+interface.
+
+A folder named in `duplicates.folders` that was not searched is said, with
+the reason, by `scan` and by `clean` (`Warning: the folder ~/NoSuchFolder
+was not searched: not found`; in `--json`, under `warnings`): a mistyped
+path does not read as "Nothing to clean".
 
 ## Command line
 
 ```sh
-broom scan                 # list what could be cleaned; changes nothing
+broom scan                 # list what could be cleaned; changes nothing (see below for duplicates)
 broom scan --json          # the same, for scripts
 broom rules                # every rule, with its risk
 broom clean --dry-run      # list what clean would remove; changes nothing
@@ -205,7 +229,13 @@ Entries a scan holds back on its own (caches of macOS services, folders it
 cannot attribute to an application) are never taken from the command line.
 Without `--yes` and without a terminal to answer in, `clean` removes
 nothing and exits with an error. Rules are named with `--rule` only: any
-other argument is an error, not something silently ignored.
+other argument is an error, not something silently ignored. Ctrl-C at a
+`[y/N]` question ends the command there: nothing is removed, and what is
+typed afterwards is not an answer.
+
+A scan changes nothing on disk, with one exception that cannot be had
+otherwise: the duplicate finder reads the files it compares, and macOS
+then moves their access times (see [Duplicate files](#duplicate-files)).
 
 A file name may hold a line feed, an escape sequence that clears the
 screen, a mark that turns the direction of the text. What the commands
@@ -529,15 +559,20 @@ marked `in use` and not selected for you; this is checked again, with
 
 The scan stays out of `~/Library`, the Trash, hidden folders, application
 bundles and document packages (and any folder Finder shows as one item),
-photo and music libraries, the folders of sync clients it knows, project
+photo and music libraries, the folders of sync clients it knows (also one
+that was moved or renamed, by the mark the client leaves in it), project
 and environment dependencies (`node_modules`, `vendor`, virtual and conda
-environments), folders applications keep in `~/Documents` (FL Studio's
-`Image-Line` and the like), Go's module cache and other volumes. It leaves
-out program code (executables and libraries, recognized by their names,
-by the permission to run them, or by the content type Spotlight records)
-and iCloud files and folders that are not downloaded. It never follows a
-symbolic link and never reads a file's contents, so not even access times
-change. At most 10,000 files are listed.
+environments), repositories (any folder with `.git` in it: every file of
+a working tree is needed where it is), folders applications keep in
+`~/Documents` (FL Studio's `Image-Line` and the like), Go's module cache
+and other volumes. It leaves out program code (executables and libraries,
+recognized by their names, by the permission to run them, or by the
+content type Spotlight records) and iCloud files and folders that are not
+downloaded. What is not your own file to judge one at a time is decided
+in one place for this module and the duplicate finder, so what one of
+them leaves out the other does not offer. It never follows a symbolic
+link and never reads a file's contents, so not even access times change.
+At most 10,000 files are listed.
 
 A sync folder broom does not recognize is scanned like any other: trashing
 a file there removes it on every device. Add such folders to `exclude` in
@@ -600,7 +635,11 @@ Only launch agents of your own can be changed:
 
 Both are rules of their own, `startup-broken-agent` and
 `startup-empty-agent`, caution and Trash only, so `broom clean --module
-startup --rule ...` works on them too, as far as nothing is loaded.
+startup --rule ...` works on them too, as far as nothing is loaded. A rule
+switched off in the configuration takes nothing, whichever way it is asked
+for: the scan lists nothing under it, and `broom startup remove` and the
+`x` key refuse with "the rule ... is switched off in the broom
+configuration", without unloading anything.
 
 The confirmation shows the exact commands, and they are what runs. Each
 command is written to `~/Library/Logs/broom/removals.jsonl` before it runs
@@ -668,7 +707,8 @@ Optional, at `~/.config/broom/config.json` (or under `$XDG_CONFIG_HOME`):
 
 - `exclude`: paths that are never touched, with everything below them.
   Plain paths, not patterns. The duplicate finder does not search them.
-- `rules`: switch a rule off by ID.
+- `rules`: switch a rule off by ID. A rule that is off finds nothing and
+  removes nothing, on the command line and in the interface.
 - `duplicates.folders`: the folders the duplicate finder searches instead
   of the home directory. `duplicates.min_size`: the smallest file it
   compares, in bytes (default 1000000).
