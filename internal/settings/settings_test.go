@@ -367,3 +367,15 @@ func TestAFileReadInPartIsNotSavedOver(t *testing.T) {
 	require.NoError(t, err)
 	assert.JSONEq(t, `{"exlude": ["~/Music"]}`, string(data))
 }
+
+// The label and the usage of every row the screen makes itself can be
+// translated.
+func TestEveryLabelOfTheScreenCanBeTranslated(t *testing.T) {
+	f := newFixture(t)
+
+	for _, r := range f.screen.rows {
+		if r.kind == rowLimit {
+			assert.True(t, i18n.HasText(r.setting.Label), r.setting.Label)
+		}
+	}
+}

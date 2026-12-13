@@ -252,6 +252,7 @@ saved = "Сохранено в {path}."
 title = "Настройки"
 heading = "Настройки"
 status_saved = "сохранено"
+saved_in = "Хранятся в {path}"
 language = "Язык"
 motion = "Анимация"
 exclusions = "Исключения"
@@ -689,10 +690,11 @@ if_one_of_these_applications_is_only_ins = "Если одна из этих пр
 [data.setting]
 large_files_at_least = "Большие файлы: от"
 files_at_least_this_size_are_large = "файлы не меньше этого размера считаются большими"
-old_files_not_opened_or_changed_for = "Старые файлы: не открывались и не менялись"
+old_files_not_opened_or_changed_for = "Старые файлы: не открывались"
 files_not_opened_or_changed_this_long_ar = "файлы, которые столько не открывались и не менялись, считаются старыми: 1y, 18m (месяцы), 6w, 90d"
 old_files_at_least = "Старые файлы: от"
 old_files_smaller_than_this_are_left_out = "старые файлы меньше этого размера не показываются"
+duplicates_at_least = "Дубликаты: от"
 
 [history]
 restored = "уже возвращено"

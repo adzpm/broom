@@ -170,7 +170,9 @@ func (s *Screen) limitHint(r row) string {
 
 func (s *Screen) viewMain(width int) []string {
 	th := s.theme
-	lines := []string{"", margin + th.Heading(i18n.T("settings.heading")), ""}
+	lines := []string{"", margin + th.Heading(i18n.T("settings.heading")),
+		margin + th.Muted.Render(ui.FitMiddle(i18n.T("settings.saved_in", "path", s.env.Tilde(s.env.ConfigPath())),
+			textWidth(width))), ""}
 
 	for _, w := range s.cfg.Warnings() {
 		text := strings.ReplaceAll(i18n.Text(w), s.env.Home+"/", "~/")

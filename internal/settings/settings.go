@@ -160,13 +160,15 @@ func (s *Screen) Init() tea.Cmd { return nil }
 // Title is shown in the title bar.
 func (s *Screen) Title() string { return i18n.T("settings.title") }
 
-// Status says where the settings are saved, or that they were.
+// Status says that the settings were saved, right after they were.
+// Where they are saved is said on the screen: a path is too long for
+// the title bar.
 func (s *Screen) Status() string {
 	if s.saved {
 		return i18n.T("settings.status_saved")
 	}
 
-	return s.env.Tilde(s.env.ConfigPath())
+	return ""
 }
 
 // Capturing reports whether text is typed.
