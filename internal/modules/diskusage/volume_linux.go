@@ -11,3 +11,9 @@ func volumeFrom(st *unix.Statfs_t) Volume {
 		Available: int64(st.Bavail) * size, //nolint:gosec // block counts fit
 	}
 }
+
+// mountedIn returns where volumes are mounted directly inside dir. The
+// module is for macOS; here each entry of dir is looked at.
+func mountedIn(root, dir string) []string {
+	return statVolumes(root, dir)
+}

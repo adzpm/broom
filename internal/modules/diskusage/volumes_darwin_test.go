@@ -443,6 +443,15 @@ func TestAnotherVolume(t *testing.T) {
 
 	assert.Equal(t, []string{mount}, volumes(e), "a link and a plain folder in Volumes are not volumes")
 
+	// From the integration review of main: the volumes are read from the
+	// table of mounts, which is asked without waiting, and no mount
+	// point is looked at: every command asks this when it starts, and a
+	// network volume that does not answer would hold all of them. The
+	// table says what looking at each entry says.
+	assert.Equal(t, statVolumes(e.Root, e.SysPath("Volumes")), mountedIn(e.Root, e.SysPath("Volumes")))
+	assert.Empty(t, mountedIn(e.Root, e.SysPath("NoSuchFolder")))
+	assert.Empty(t, mountedIn(e.Root, mount), "the volume is in Volumes, nothing is mounted in the volume")
+
 	plan := func(f core.Finding) error {
 		return engine.Plan([]safedelete.Item{{Rule: rule, Finding: f}})[0].Err
 	}
