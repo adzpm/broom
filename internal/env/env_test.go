@@ -3,8 +3,10 @@ package env
 import (
 	"context"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -215,4 +217,34 @@ func TestSnapshotKnowsWhenItIsBlind(t *testing.T) {
 
 	assert.False(t, NewSnapshot([]Proc{{PID: 1, Path: "/sbin/launchd"}}).Blind(), "no applications at all")
 	assert.False(t, Snapshot{}.Blind())
+}
+
+// From the integration review of main: ps and lsappinfo had no limit
+// of time, alone among the tools broom runs. A tool that hangs is
+// stopped, and the process list is then unavailable, which callers
+// treat as "may be running".
+func TestAToolThatHangsIsNotWaitedFor(t *testing.T) {
+	if _, err := os.Stat("/bin/sleep"); err != nil {
+		t.Skip("no /bin/sleep to stand in for a tool that hangs")
+	}
+
+	ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
+	defer cancel()
+
+	start := time.Now()
+
+	_, err := answer(ctx, func(ctx context.Context) *exec.Cmd {
+		return exec.CommandContext(ctx, "/bin/sleep", "30")
+	})
+	require.ErrorIs(t, err, errNoAnswer)
+	assert.Less(t, time.Since(start), 10*time.Second, "it was stopped, not waited for")
+
+	// A tool that answers is heard.
+	out, err := answer(t.Context(), func(ctx context.Context) *exec.Cmd {
+		return exec.CommandContext(ctx, "/bin/sleep", "0")
+	})
+	require.NoError(t, err)
+	assert.Empty(t, out)
+
+	assert.LessOrEqual(t, processTimeout, 30*time.Second, "the limit is one a person would wait")
 }

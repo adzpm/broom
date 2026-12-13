@@ -22,6 +22,13 @@ const (
 
 // commandTimeout bounds one command. launchctl answers in
 // milliseconds; codesign reads the signature of one file.
+//
+// The limit holds for a command that changes launchd as well. Such a
+// command is not interrupted when a run is stopped (Client.Apply hands
+// it a context that cannot be canceled), but one that does not answer
+// at all cannot hold broom for ever: after the limit it is stopped,
+// and its step fails with ErrNoAnswer, which says that nobody knows
+// whether the change was made.
 const commandTimeout = 20 * time.Second
 
 // System runs commands on the real machine. It runs the tools of this
@@ -76,12 +83,21 @@ func (System) Run(ctx context.Context, argv []string) (Output, error) {
 	}
 
 	if err != nil {
-		if ctx.Err() != nil {
-			err = ctx.Err()
-		}
-
-		return out, fmt.Errorf("%s: %w", argv[0], err)
+		return out, failure(argv[0], err, ctx.Err())
 	}
 
 	return out, nil
+}
+
+// failure words why a tool gave no answer: it was stopped at its time
+// limit, the run it belongs to ended, or it could not be run.
+func failure(tool string, err, ended error) error {
+	switch {
+	case errors.Is(ended, context.DeadlineExceeded):
+		return fmt.Errorf("%s: %w (after %s)", tool, ErrNoAnswer, commandTimeout)
+	case ended != nil:
+		return fmt.Errorf("%s: %w", tool, ended)
+	default:
+		return fmt.Errorf("%s: %w", tool, err)
+	}
 }
