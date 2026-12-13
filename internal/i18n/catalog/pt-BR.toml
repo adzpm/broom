@@ -351,6 +351,8 @@ holds_never_moved = "contém {path}, que o broom nunca move ({reason})"
 holds_protected = "contém {path}, que é {protected} ({reason})"
 
 [data.engine]
+started = "o aplicativo dele foi aberto desde a verificação"
+opened = "aberto por um processo em execução desde a verificação, agora marcado em uso"
 holds_mount = "outro volume está montado dentro dele: {path}"
 unchecked = "não foi possível percorrer tudo para conferir o que contém: {detail}"
 locked = "não pode ser movido: está bloqueado (Finder: Obter Informações, Bloqueado)"
@@ -641,6 +643,7 @@ blocked = "na Lixeira, não pode ser recolocado: {reason}"
 full_disk_access = "Sem acesso. Conceda Acesso Total ao Disco ao seu terminal em Ajustes do Sistema > Privacidade e Segurança e verifique de novo."
 
 [data.note]
+partly_read_item = "Parte dele não pôde ser lida; o tamanho é um mínimo. {hint}"
 partly_read = "Parte deste item não pôde ser lida; o tamanho é um mínimo. {hint}"
 macos_service = "Um serviço do macOS mantém este cache e está sempre em execução. Não é marcado por você."
 maybe_running = "um aplicativo que pode estar aberto"
@@ -773,6 +776,15 @@ limits_heading = "Limites da verificação"
 limits_hint = "Tamanhos como 100MB ou 1.5GB. Idades como 1y, 18m (meses), 6w ou 90d. A idade de um arquivo vem da última vez que foi aberto ou lido, onde o disco registra isso, senão de quando foi alterado pela última vez."
 
 [data.large]
+note_open_unknown = "A lista de arquivos abertos não está disponível, então este arquivo não é marcado por você."
+note_open_in = "Aberto em {app}."
+note_hard_links = "Este arquivo tem {count} nomes (links físicos); enviar um para a Lixeira não libera espaço enquanto outro permanecer."
+note_age_unknown = "Não se sabe quando foi usado pela última vez: o macOS não registra que tenha sido aberto, e as datas dele não esclarecem."
+note_age_by = "Idade segundo {basis}."
+basis_opened = "a data em que o macOS registrou a última abertura"
+basis_modified = "a última alteração; o macOS não tem registro posterior de que tenha sido aberto"
+basis_none = "nada confiável"
+no_open_files = "a lista de arquivos abertos não está disponível"
 unknown_holder = "um processo que pode estar com ele aberto"
 not_an_age = "ajuste inválido: {value} não é uma idade como 1y, 18m (meses), 6w ou 90d"
 
@@ -1058,6 +1070,8 @@ already_gone = "{name} já não existia."
 seconds = "{seconds}s"
 
 [data.diskusage]
+unread = "o broom não conseguiu lê-lo, então o tamanho é desconhecido"
+missing = "não existe"
 apfs = "APFS: espaço purgável e snapshots tornam estes totais aproximados, e os volumes de um mesmo contêiner compartilham o espaço livre. O broom não consegue ler o espaço purgável sem os frameworks do macOS, então ele não é mostrado."
 home_folder = "Pasta pessoal"
 whole_disk = "Disco inteiro"
@@ -1174,6 +1188,14 @@ apple_signed = "Parte do macOS: a Apple o assinou como uma peça do sistema."
 apple_unread = "Da própria Apple, e a assinatura dele não pôde ser lida: tratado como parte do macOS."
 
 [startup]
+raw_cut.one = "{text}… ({count} byte no total)"
+raw_cut.other = "{text}… ({count} bytes no total)"
+raw_more.one = "… e mais {count} linha, não mostrada"
+raw_more.other = "… e mais {count} linhas, não mostradas"
+raw_data.one = "({count} byte de dados)"
+raw_data.other = "({count} bytes de dados)"
+raw_same.one = "(o mesmo {count} byte da linha {line})"
+raw_same.other = "(os mesmos {count} bytes da linha {line})"
 reading = "Lendo itens de inicialização"
 looked_at = "{done} de {total} examinados"
 nothing = "Nada aqui inicia sozinho"

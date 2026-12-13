@@ -351,6 +351,8 @@ holds_never_moved = "contiene {path}, che broom non sposta mai ({reason})"
 holds_protected = "contiene {path}, che è {protected} ({reason})"
 
 [data.engine]
+started = "la sua applicazione è stata avviata dopo la scansione"
+opened = "aperto da un processo in esecuzione dopo la scansione, ora marcato in uso"
 holds_mount = "dentro è montato un altro volume: {path}"
 unchecked = "non è stato possibile esaminare tutto per controllare cosa contiene: {detail}"
 locked = "non si può spostare: è bloccato (Finder: Ottieni informazioni, Bloccato)"
@@ -641,6 +643,7 @@ blocked = "nel Cestino, non si può rimettere a posto: {reason}"
 full_disk_access = "Nessun accesso. Concedi l'Accesso completo al disco al tuo terminale in Impostazioni di Sistema > Privacy e sicurezza, poi ripeti la scansione."
 
 [data.note]
+partly_read_item = "Una parte non è stata letta; la sua dimensione è un minimo. {hint}"
 partly_read = "Una parte di questo elemento non è stata letta; la sua dimensione è un minimo. {hint}"
 macos_service = "Un servizio di macOS conserva questa cache ed è sempre in esecuzione. Non selezionato per te."
 maybe_running = "un'applicazione che potrebbe essere aperta"
@@ -773,6 +776,15 @@ limits_heading = "Limiti della scansione"
 limits_hint = "Dimensioni come 100MB o 1.5GB. Età come 1y, 18m (mesi), 6w o 90d. L'età di un file si basa sull'ultima volta che è stato aperto o letto, dove il disco lo registra, altrimenti su quando è stato modificato l'ultima volta."
 
 [data.large]
+note_open_unknown = "L'elenco dei file aperti non è disponibile, quindi questo file non è selezionato per te."
+note_open_in = "Aperto in {app}."
+note_hard_links = "Questo file ha {count} nomi (hard link); spostarne uno nel Cestino non libera spazio finché ne resta un altro."
+note_age_unknown = "Non si sa quando è stato usato l'ultima volta: macOS non registra che sia stato aperto, e le sue date non lo chiariscono."
+note_age_by = "Età secondo {basis}."
+basis_opened = "la data in cui macOS ha registrato l'ultima apertura"
+basis_modified = "l'ultima modifica; macOS non ha una registrazione successiva della sua apertura"
+basis_none = "nulla di affidabile"
+no_open_files = "l'elenco dei file aperti non è disponibile"
 unknown_holder = "un processo che potrebbe averlo aperto"
 not_an_age = "impostazione errata: {value} non è un'età come 1y, 18m (mesi), 6w o 90d"
 
@@ -1058,6 +1070,8 @@ already_gone = "{name} non esisteva già più."
 seconds = "{seconds}s"
 
 [data.diskusage]
+unread = "broom non ha potuto leggerlo, quindi la sua dimensione è sconosciuta"
+missing = "non esiste"
 apfs = "APFS: lo spazio disponibile su richiesta e gli snapshot rendono approssimativi questi totali, e i volumi di uno stesso contenitore condividono lo spazio libero. broom non può leggere lo spazio disponibile su richiesta senza i framework di macOS, quindi non viene mostrato."
 home_folder = "Cartella home"
 whole_disk = "Tutto il disco"
@@ -1174,6 +1188,14 @@ apple_signed = "Parte di macOS: Apple l'ha firmata come un pezzo del sistema."
 apple_unread = "Di Apple, e la sua firma non è stata letta: trattata come parte di macOS."
 
 [startup]
+raw_cut.one = "{text}… ({count} byte in tutto)"
+raw_cut.other = "{text}… ({count} byte in tutto)"
+raw_more.one = "… e altra {count} riga, non mostrata"
+raw_more.other = "… e altre {count} righe, non mostrate"
+raw_data.one = "({count} byte di dati)"
+raw_data.other = "({count} byte di dati)"
+raw_same.one = "(lo stesso {count} byte della riga {line})"
+raw_same.other = "(gli stessi {count} byte della riga {line})"
 reading = "Lettura degli elementi di avvio"
 looked_at = "{done} di {total} esaminati"
 nothing = "Qui nulla parte da solo"

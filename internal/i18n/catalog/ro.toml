@@ -371,6 +371,8 @@ holds_never_moved = "conține {path}, pe care broom nu-l mută niciodată ({reas
 holds_protected = "conține {path}, care este {protected} ({reason})"
 
 [data.engine]
+started = "aplicația lui a fost pornită de la scanare"
+opened = "deschis de un proces în rulare de la scanare, acum marcat ca folosit"
 holds_mount = "alt volum e montat înăuntru: {path}"
 unchecked = "n-a putut fi parcurs în întregime ca să se verifice ce conține: {detail}"
 locked = "nu poate fi mutat: e blocat (Finder: Obține informații, Blocat)"
@@ -673,6 +675,7 @@ blocked = "în Coș, nu poate fi pus la loc: {reason}"
 full_disk_access = "Fără acces. Acordă Acces complet la disc terminalului tău în Setări de sistem > Confidențialitate și securitate, apoi scanează din nou."
 
 [data.note]
+partly_read_item = "O parte n-a putut fi citită; mărimea ei e un minim. {hint}"
 partly_read = "O parte din acest element n-a putut fi citită; mărimea lui e un minim. {hint}"
 macos_service = "Un serviciu macOS păstrează acest cache și rulează mereu. Neselectat pentru tine."
 maybe_running = "o aplicație care poate fi deschisă"
@@ -815,6 +818,15 @@ limits_heading = "Limitele scanării"
 limits_hint = "Mărimi ca 100MB sau 1.5GB. Vârste ca 1y, 18m (luni), 6w sau 90d. Vârsta unui fișier merge după ultima dată când a fost deschis sau citit, acolo unde discul o înregistrează, altfel după ultima modificare."
 
 [data.large]
+note_open_unknown = "Lista fișierelor deschise nu e disponibilă, așa că acest fișier nu e selectat pentru tine."
+note_open_in = "Deschis în {app}."
+note_hard_links = "Acest fișier are {count} nume (legături hard); mutarea unuia în Coș nu eliberează spațiu cât timp mai rămâne altul."
+note_age_unknown = "Nu se știe când a fost folosit ultima dată: macOS nu are o înregistrare a deschiderii lui, iar datele lui nu lămuresc."
+note_age_by = "Vârsta după {basis}."
+basis_opened = "data la care macOS a înregistrat ultima deschidere"
+basis_modified = "ultima modificare; macOS nu are o înregistrare mai nouă a deschiderii lui"
+basis_none = "nimic de încredere"
+no_open_files = "lista fișierelor deschise nu e disponibilă"
 unknown_holder = "un proces care îl poate avea deschis"
 not_an_age = "setare greșită: {value} nu e o vârstă ca 1y, 18m (luni), 6w sau 90d"
 
@@ -1135,6 +1147,8 @@ already_gone = "{name} dispăruse deja."
 seconds = "{seconds}s"
 
 [data.diskusage]
+unread = "broom n-a putut să-l citească, așa că mărimea lui e necunoscută"
+missing = "nu există"
 apfs = "APFS: spațiul care poate fi eliberat și instantaneele fac aceste totaluri aproximative, iar volumele aceluiași container împart spațiul liber. broom nu poate citi spațiul care poate fi eliberat fără framework-urile macOS, așa că nu e afișat."
 home_folder = "Dosarul personal"
 whole_disk = "Tot discul"
@@ -1252,6 +1266,18 @@ apple_signed = "Parte din macOS: Apple a semnat-o ca pe o piesă a sistemului."
 apple_unread = "A lui Apple, iar semnătura ei n-a putut fi citită: tratată ca parte din macOS."
 
 [startup]
+raw_cut.one = "{text}… ({count} octet în total)"
+raw_cut.few = "{text}… ({count} octeți în total)"
+raw_cut.other = "{text}… ({count} de octeți în total)"
+raw_more.one = "… și încă {count} linie, neafișată"
+raw_more.few = "… și încă {count} linii, neafișate"
+raw_more.other = "… și încă {count} de linii, neafișate"
+raw_data.one = "({count} octet de date)"
+raw_data.few = "({count} octeți de date)"
+raw_data.other = "({count} de octeți de date)"
+raw_same.one = "(același {count} octet ca la linia {line})"
+raw_same.few = "(aceiași {count} octeți ca la linia {line})"
+raw_same.other = "(aceiași {count} de octeți ca la linia {line})"
 reading = "Se citesc elementele de pornire"
 looked_at = "{done} din {total} examinate"
 nothing = "Nimic de aici nu pornește singur"

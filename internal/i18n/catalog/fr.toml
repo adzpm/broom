@@ -351,6 +351,8 @@ holds_never_moved = "il contient {path}, que broom ne déplace jamais ({reason})
 holds_protected = "il contient {path}, qui est {protected} ({reason})"
 
 [data.engine]
+started = "son application a été lancée depuis l'analyse"
+opened = "ouvert par un processus en cours depuis l'analyse, maintenant marqué comme utilisé"
 holds_mount = "un autre volume est monté à l'intérieur : {path}"
 unchecked = "impossible de tout parcourir pour vérifier ce qu'il contient : {detail}"
 locked = "ne peut pas être déplacé : il est verrouillé (Finder : Lire les informations, Verrouillé)"
@@ -641,6 +643,7 @@ blocked = "à la Corbeille, ne peut pas être remis : {reason}"
 full_disk_access = "Accès refusé. Accordez l'Accès complet au disque à votre terminal dans Réglages Système > Confidentialité et sécurité, puis analysez à nouveau."
 
 [data.note]
+partly_read_item = "Une partie n'a pas pu être lue ; sa taille est un minimum. {hint}"
 partly_read = "Une partie de cet élément n'a pas pu être lue ; sa taille est un minimum. {hint}"
 macos_service = "Un service de macOS conserve ce cache et tourne en permanence. Non coché pour vous."
 maybe_running = "une application peut-être ouverte"
@@ -773,6 +776,15 @@ limits_heading = "Limites de l'analyse"
 limits_hint = "Tailles comme 100MB ou 1.5GB. Âges comme 1y, 18m (mois), 6w ou 90d. L'âge d'un fichier suit la dernière fois qu'il a été ouvert ou lu là où le disque l'enregistre, sinon la date de sa dernière modification."
 
 [data.large]
+note_open_unknown = "La liste des fichiers ouverts n'est pas disponible, donc ce fichier n'est pas coché pour vous."
+note_open_in = "Ouvert dans {app}."
+note_hard_links = "Ce fichier a {count} noms (liens physiques) ; en mettre un à la Corbeille ne libère pas d'espace tant qu'un autre reste."
+note_age_unknown = "On ne sait pas quand il a été utilisé pour la dernière fois : macOS n'a pas d'enregistrement de son ouverture, et ses dates ne permettent pas de le dire."
+note_age_by = "Âge selon {basis}."
+basis_opened = "la date de dernière ouverture enregistrée par macOS"
+basis_modified = "sa dernière modification ; macOS n'a pas d'enregistrement plus récent d'une ouverture"
+basis_none = "rien de fiable"
+no_open_files = "la liste des fichiers ouverts n'est pas disponible"
 unknown_holder = "un processus qui l'a peut-être ouvert"
 not_an_age = "réglage incorrect : {value} n'est pas un âge comme 1y, 18m (mois), 6w ou 90d"
 
@@ -1058,6 +1070,8 @@ already_gone = "{name} n'existait déjà plus."
 seconds = "{seconds} s"
 
 [data.diskusage]
+unread = "broom n'a pas pu le lire, donc sa taille est inconnue"
+missing = "il n'existe pas"
 apfs = "APFS : l'espace purgeable et les snapshots rendent ces totaux approximatifs, et les volumes d'un même conteneur partagent l'espace libre. broom ne peut pas lire l'espace purgeable sans les frameworks de macOS, donc il n'est pas affiché."
 home_folder = "Dossier personnel"
 whole_disk = "Disque entier"
@@ -1174,6 +1188,14 @@ apple_signed = "Fait partie de macOS : Apple l'a signée comme un élément du s
 apple_unread = "Propre à Apple, et sa signature n'a pas pu être lue : traitée comme faisant partie de macOS."
 
 [startup]
+raw_cut.one = "{text}… ({count} octet au total)"
+raw_cut.other = "{text}… ({count} octets au total)"
+raw_more.one = "… et {count} ligne de plus, non affichée"
+raw_more.other = "… et {count} lignes de plus, non affichées"
+raw_data.one = "({count} octet de données)"
+raw_data.other = "({count} octets de données)"
+raw_same.one = "(le même {count} octet qu'à la ligne {line})"
+raw_same.other = "(les mêmes {count} octets qu'à la ligne {line})"
 reading = "Lecture des éléments de démarrage"
 looked_at = "{done} sur {total} examinés"
 nothing = "Rien ici ne démarre tout seul"
