@@ -112,6 +112,14 @@ func (x *screenFixture) keys(names ...string) tea.Cmd {
 
 	for _, name := range names {
 		_, cmd = x.screen.Update(press(name))
+
+		// The check before the confirmation runs as a command: wait
+		// for it, as the interface does.
+		if x.screen.flow.Checking() {
+			x.run(cmd)
+
+			cmd = nil
+		}
 	}
 
 	return cmd

@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
+────────────────────────────────────────────────────────────────────────────────
+ /private/tmp/broom-du-sb2-59731
+ ≥ 194 MB · 180,772 items · sorted by size
+────────────────────────────────────────────────────────────────────────────────
+▌   ≥ 194 MB  100.0%  ━━━━━━━━━━━━━━━─  Users/  [partly readable]
+      4.1 kB    0.0%  ────────────────  processes.json
+         0 B    0.0%  ────────────────  Volumes/
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ 1 location inside could not be read: the size is a lower bound. Full Disk
+ Access for your terminal (System Settings > Privacy & Security) may help.
+ Volume: 494 GB, 366 GB used, 128 GB available (apfs)
+────────────────────────────────────────────────────────────────────────────────
+ enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help

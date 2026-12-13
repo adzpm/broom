@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"path/filepath"
@@ -10,6 +11,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
@@ -28,8 +30,8 @@ var (
 var pathFlag = &cli.StringSliceFlag{
 	Name:    "path",
 	Aliases: []string{"p"},
-	Usage: "clean exactly this file, by absolute path; repeat for several. Required by modules " +
-		"that never choose for you (large, dupes)",
+	Usage: "clean exactly this entry, by absolute path; repeat for several. Required by modules " +
+		"that never choose for you (large, dupes, diskusage)",
 }
 
 // ruleIDs are the rules named with --rule. The clean command does not
@@ -51,11 +53,14 @@ func ruleIDs(cmd *cli.Command) []string {
 
 // named picks the findings the user named with --path, for a module
 // that never chooses for the user. Nothing is taken implicitly: no
-// path, no item. A path that is not a finding of this scan, cannot be
-// read, is in use (without --include-running) or lies outside the
-// named rules is refused with the reason, and then nothing is taken.
+// path, no item. A path that is not absolute and clean, is not a
+// finding of this scan (nor, for a module.Resolver, something the
+// module can take), cannot be read, is in use (without
+// --include-running), lies outside the named rules, or lies inside
+// another named path is refused with the reason, and then nothing is
+// taken.
 func (a *App) named(
-	s session, findings []core.Finding, rules map[string]core.Rule, cmd *cli.Command,
+	ctx context.Context, s session, findings []core.Finding, rules map[string]core.Rule, cmd *cli.Command,
 ) ([]safedelete.Item, error) {
 	paths := cmd.StringSlice(pathFlag.Name)
 	if len(paths) == 0 {
@@ -80,9 +85,9 @@ func (a *App) named(
 	)
 
 	for _, p := range paths {
-		f, reason := pick(p, byPath, only, includeRunning)
-		if reason == "" && seen[f.Path] {
-			continue // named twice
+		it, reason := a.pickNamed(ctx, s, p, byPath, rules, only, includeRunning)
+		if reason == "" && seen[it.Finding.Path] {
+			continue // named twice, maybe in another spelling
 		}
 
 		if reason != "" {
@@ -93,9 +98,11 @@ func (a *App) named(
 			continue
 		}
 
-		seen[f.Path] = true
-		items = append(items, safedelete.Item{Rule: rules[f.RuleID], Finding: f})
+		seen[it.Finding.Path] = true
+		items = append(items, it)
 	}
+
+	refused += a.nested(s, items)
 
 	if refused > 0 {
 		fmt.Fprintln(a.out)
@@ -104,6 +111,86 @@ func (a *App) named(
 	}
 
 	return items, nil
+}
+
+// pickNamed finds what a named path stands for: a finding of the scan
+// or, for a module.Resolver, what the module makes of the path.
+func (a *App) pickNamed(
+	ctx context.Context, s session, p string, byPath map[string]core.Finding, rules map[string]core.Rule,
+	only []string, includeRunning bool,
+) (safedelete.Item, string) {
+	if reason := unnamed(p); reason != "" {
+		return safedelete.Item{}, reason
+	}
+
+	p = trimSlash(p)
+
+	f, reason := pick(p, byPath, only, includeRunning)
+	if reason == "" {
+		return safedelete.Item{Rule: rules[f.RuleID], Finding: f}, ""
+	}
+
+	r, ok := s.module.(module.Resolver)
+	if _, found := byPath[p]; found || !ok {
+		return safedelete.Item{}, reason
+	}
+
+	f, rule, err := r.Resolve(ctx, module.ScanOptions{Env: s.env, Config: s.cfg, Values: s.values}, p)
+	if err != nil {
+		return safedelete.Item{}, safedelete.Explain(err)
+	}
+
+	if len(only) > 0 && !slices.Contains(only, f.RuleID) {
+		return safedelete.Item{}, "not in the rules named with --rule"
+	}
+
+	return safedelete.Item{Rule: rule, Finding: f}, ""
+}
+
+// unnamed says why a path cannot be taken as it is written, or "".
+// It is never rewritten: with a link on the way, "a/link/../b" is not
+// "a/b" to the system, and taking "a/b" would take what was not named.
+func unnamed(p string) string {
+	switch {
+	case !filepath.IsAbs(p):
+		return "not an absolute path"
+	case filepath.Clean(trimSlash(p)) != trimSlash(p):
+		return "not a clean path: write it without '.', '..' or '//'"
+	default:
+		return ""
+	}
+}
+
+// trimSlash drops the slashes a shell's completion leaves at the end.
+func trimSlash(p string) string {
+	for len(p) > 1 && strings.HasSuffix(p, "/") {
+		p = strings.TrimSuffix(p, "/")
+	}
+
+	return p
+}
+
+// nested refuses, and counts, every named path that lies inside
+// another one: taking the inner one first changes the outer one, which
+// the engine then refuses, and the run would be neither all nor none,
+// nor what a dry run said.
+func (a *App) nested(s session, items []safedelete.Item) int {
+	n := 0
+
+	for _, inner := range items {
+		for _, outer := range items {
+			if strings.HasPrefix(inner.Finding.Path, outer.Finding.Path+"/") {
+				n++
+
+				fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [inside %s, also named]\n", "refused", "", "",
+					s.env.Tilde(inner.Finding.Path), s.env.Tilde(outer.Finding.Path))
+
+				break
+			}
+		}
+	}
+
+	return n
 }
 
 // pick finds the finding a named path stands for, or says why there is

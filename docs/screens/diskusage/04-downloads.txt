@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
+────────────────────────────────────────────────────────────────────────────────
+ ~ › Downloads
+ 63 MB · 3 items · sorted by size
+────────────────────────────────────────────────────────────────────────────────
+▌      41 MB   64.5%  ━━━━━━━━━━──────  holiday-hardlink.mov
+       23 MB   35.5%  ━━━━━───────────  installer.dmg
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Nothing was moved.
+ Volume: 494 GB, 366 GB used, 128 GB available (apfs)
+ APFS: approximate totals. Purgeable space and snapshots are not shown.
+────────────────────────────────────────────────────────────────────────────────
+ enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help

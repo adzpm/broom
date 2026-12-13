@@ -39,7 +39,12 @@ func TestModulesAreOrdered(t *testing.T) {
 
 	t.Cleanup(func() { factories = saved })
 
+	// Only stubs: the test is about the ordering, not about which
+	// modules exist.
+	factories = nil
+
 	for _, info := range []module.Info{
+		{ID: "junk", Order: 10},
 		{ID: "late", Order: 90},
 		{ID: "b-tie", Order: 50},
 		{ID: "a-tie", Order: 50},

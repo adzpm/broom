@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Disk usage                                          sandbox  done
+────────────────────────────────────────────────────────────────────────────────
+
+  Done · ≈ 0 B freed
+
+  Trashed    1 item     ≈ 41 MB now in the Trash
+
+  Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ esc back  ·  ? help

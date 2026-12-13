@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -453,9 +454,16 @@ func TestScanReportsProgress(t *testing.T) {
 	file(t, e, "Movies/a.mov", 128*kb, time.Time{})
 	file(t, e, "Documents/deep/er/b.txt", kb, time.Time{})
 
-	var events []ui.ScanEvent
+	var (
+		mu     sync.Mutex
+		events []ui.ScanEvent
+	)
 
+	// emit is called from any goroutine of the scan.
 	_, err := scan(context.Background(), e, config.Config{}, small, probes(noneOpen), func(ev ui.ScanEvent) {
+		mu.Lock()
+		defer mu.Unlock()
+
 		events = append(events, ev)
 	})
 	require.NoError(t, err)

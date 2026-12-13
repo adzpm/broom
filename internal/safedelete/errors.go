@@ -1,6 +1,7 @@
 package safedelete
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"strings"
@@ -42,6 +43,12 @@ var (
 	ErrBadDisposal = errors.New("disposal mode is unknown or harsher than the rule allows")
 	// ErrNoTrash: there is no usable Trash for the volume of the entry.
 	ErrNoTrash = errors.New("no usable Trash folder for this volume")
+	// ErrHoldsMount: a directory to be moved to the Trash has another
+	// volume mounted somewhere inside it.
+	ErrHoldsMount = errors.New("another volume is mounted inside it")
+	// ErrUnchecked: a directory to be moved to the Trash could not be
+	// looked through in full, so what it holds cannot be vouched for.
+	ErrUnchecked = errors.New("could not look through all of it to check what it holds")
 	// ErrAlreadyTrashed: the entry is in the Trash already.
 	ErrAlreadyTrashed = errors.New("path is already in the Trash")
 	// ErrNoAccess: the system denied the operation (file permissions or
@@ -135,6 +142,9 @@ func Explain(err error) string {
 		return "changed since the scan"
 	case errors.As(err, &denied):
 		return "protected: " + denied.Reason
+	case errors.Is(err, context.Canceled), errors.Is(err, ErrHoldsMount), errors.Is(err, ErrUnchecked),
+		errors.Is(err, ErrGuard):
+		return explainCheck(err)
 	case errors.Is(err, ErrNoAccess):
 		return "no access"
 	case errors.Is(err, ErrCrossDevice):
@@ -151,8 +161,6 @@ func Explain(err error) string {
 		return "not something its rule covers"
 	case errors.Is(err, ErrLog):
 		return "the removal log could not be written"
-	case errors.Is(err, ErrGuard):
-		return strings.TrimPrefix(err.Error(), ErrGuard.Error()+": ")
 	default:
 		return explainRestore(err)
 	}
@@ -211,4 +219,17 @@ func explainNoParent(err error) string {
 	}
 
 	return "its folder is gone, and folders are recreated only inside the home directory"
+}
+
+// explainCheck explains what the last checks found: the look through
+// a folder, and a rule's guard.
+func explainCheck(err error) string {
+	switch {
+	case errors.Is(err, ErrGuard):
+		return strings.TrimPrefix(err.Error(), ErrGuard.Error()+": ")
+	case errors.Is(err, context.Canceled):
+		return "stopped before it was checked"
+	default:
+		return err.Error()
+	}
 }

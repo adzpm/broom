@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"charm.land/bubbles/v2/key"
@@ -50,6 +51,7 @@ type flowState int
 const (
 	stateScanning flowState = iota
 	stateReview
+	stateChecking
 	stateConfirm
 	stateCleaning
 	stateSummary
@@ -68,6 +70,11 @@ type (
 	cleanDoneMsg struct {
 		results []safedelete.Result
 		err     error
+	}
+	checkDoneMsg struct {
+		run  int
+		plan plan
+		err  error // the check was stopped
 	}
 )
 
@@ -134,10 +141,16 @@ type Flow struct {
 	listTop  int // first line of the confirmation list on screen
 	listRows int // lines of that list that fit, as last drawn
 	cleaning *cleanProgress
+	checking *checkProgress
 
 	// Summary.
 	results []safedelete.Result
 	runErr  error
+
+	// direct is set for a flow that opens on the confirmation of
+	// findings another screen chose (NewConfirmFlow): there is no scan
+	// and no review to go back to, so going back closes the flow.
+	direct bool
 }
 
 // NewFlow builds a flow. It starts scanning as soon as it is opened.
@@ -169,14 +182,58 @@ func NewFlow(cfg FlowConfig, deps Deps) *Flow {
 	}
 }
 
-// Init starts the first scan.
-func (f *Flow) Init() tea.Cmd { return f.startScan() }
+// NewConfirmFlow builds a flow for findings a module's own screen has
+// chosen, such as the entry the disk usage analyzer points at. It opens
+// on the same confirmation as every other flow (the engine's verdict
+// on each finding included), acts through the engine, and ends on the
+// same summary. Declining, and leaving the summary, close it with
+// Back. scanned is when the findings were measured, for the warning
+// about an old scan.
+func NewConfirmFlow(cfg FlowConfig, deps Deps, findings []core.Finding, scanned time.Time) *Flow {
+	f := NewFlow(cfg, deps)
+	f.direct = true
+	f.findings = findings
+	f.scanned = scanned
+
+	nodes := make([]*Node, 0, len(findings))
+	for i := range findings {
+		nodes = append(nodes, &Node{Label: findings[i].Label(), Size: findings[i].Size, Data: &findings[i], Checked: true})
+	}
+
+	f.tree = NewTree(nodes, f.theme)
+	f.state = stateChecking
+
+	return f
+}
+
+// Results returns what the last run did, once the flow is on its
+// summary.
+func (f *Flow) Results() []safedelete.Result { return f.results }
+
+// Refused returns what the engine refused at the last check, with the
+// reasons. A confirmation flow whose every finding is refused closes
+// without asking; its screen tells why from these.
+func (f *Flow) Refused() []safedelete.Check { return f.plan.refused }
+
+// Init starts the first scan; a confirmation flow starts checking
+// its findings.
+func (f *Flow) Init() tea.Cmd {
+	if f.direct {
+		return f.startCheck()
+	}
+
+	return f.startScan()
+}
 
 // Title is the screen title.
 func (f *Flow) Title() string { return f.cfg.Title }
 
 // Capturing reports whether the filter is being typed.
 func (f *Flow) Capturing() bool { return f.filtering }
+
+// Checking reports whether the flow is asking the engine about the
+// selection, before the confirmation.
+func (f *Flow) Checking() bool { return f.state == stateChecking }
 
 // Busy reports whether a removal is running.
 func (f *Flow) Busy() bool { return f.state == stateCleaning }
@@ -188,6 +245,8 @@ func (f *Flow) Status() string {
 		return "scanning"
 	case stateReview:
 		return fmt.Sprintf("scanned in %.1fs", f.took.Seconds())
+	case stateChecking:
+		return "checking"
 	case stateConfirm:
 		return "confirm"
 	case stateCleaning:
@@ -220,6 +279,8 @@ func (f *Flow) Keys() [][]key.Binding {
 			{t.Up, t.Down, t.PageUp, t.PageDown, t.Top, t.Bottom, t.Open, t.Close},
 			{t.All, t.None, f.keys.Rescan, f.keys.Back},
 		}
+	case stateChecking:
+		return [][]key.Binding{{f.keys.Cancel}}
 	case stateConfirm:
 		return [][]key.Binding{
 			{f.keys.Confirm, f.keys.Decline},
@@ -228,6 +289,10 @@ func (f *Flow) Keys() [][]key.Binding {
 	case stateCleaning:
 		return [][]key.Binding{{f.keys.Cancel}}
 	case stateSummary:
+		if f.direct {
+			return [][]key.Binding{{f.keys.Back}}
+		}
+
 		return [][]key.Binding{{f.keys.Again, f.keys.Back}}
 	default:
 		return nil
@@ -298,7 +363,7 @@ func (f *Flow) Update(msg tea.Msg) (Screen, tea.Cmd) {
 
 		return f, nil
 	case spinner.TickMsg:
-		if f.state != stateScanning && f.state != stateCleaning {
+		if !f.waiting() {
 			return f, nil
 		}
 
@@ -308,13 +373,15 @@ func (f *Flow) Update(msg tea.Msg) (Screen, tea.Cmd) {
 
 		return f, cmd
 	case tickMsg:
-		if msg.run != f.run || (f.state != stateScanning && f.state != stateCleaning) {
+		if msg.run != f.run || !f.waiting() {
 			return f, nil
 		}
 
 		return f, f.tick()
 	case scanDoneMsg:
 		return f.scanDone(msg)
+	case checkDoneMsg:
+		return f.checkDone(msg)
 	case cleanDoneMsg:
 		f.results, f.runErr = msg.results, msg.err
 		f.state = stateSummary
@@ -333,6 +400,11 @@ func (f *Flow) Update(msg tea.Msg) (Screen, tea.Cmd) {
 	}
 
 	return f, nil
+}
+
+// waiting reports whether the flow shows progress of work in hand.
+func (f *Flow) waiting() bool {
+	return f.state == stateScanning || f.state == stateChecking || f.state == stateCleaning
 }
 
 func (f *Flow) tick() tea.Cmd {
@@ -408,6 +480,10 @@ func (f *Flow) key(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 		}
 	case stateReview:
 		return f.reviewKey(msg)
+	case stateChecking:
+		if key.Matches(msg, f.keys.Cancel) {
+			f.cancel() // the check reports back, stopped
+		}
 	case stateConfirm:
 		return f.confirmKey(msg)
 	case stateCleaning:
@@ -416,6 +492,8 @@ func (f *Flow) key(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 		}
 	case stateSummary:
 		switch {
+		case f.direct && (key.Matches(msg, f.keys.Back) || key.Matches(msg, f.keys.Again)):
+			return f, Back
 		case key.Matches(msg, f.keys.Again):
 			return f, f.startScan()
 		case key.Matches(msg, f.keys.Back):
@@ -437,6 +515,10 @@ func (f *Flow) confirmKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 
 		return f, f.startClean()
 	case key.Matches(msg, f.keys.Decline):
+		if f.direct {
+			return f, Back
+		}
+
 		f.state = stateReview
 	case key.Matches(msg, f.keys.ListUp):
 		f.listTop--
@@ -477,14 +559,11 @@ func (f *Flow) reviewKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 
 		return f, f.filter.Focus()
 	case key.Matches(msg, f.keys.Clean):
-		f.plan = f.makePlan()
-		f.listTop = 0
-
-		if len(f.plan.items) > 0 || len(f.plan.refused) > 0 {
-			f.state = stateConfirm
+		if len(f.tree.Checked()) == 0 {
+			return f, nil
 		}
 
-		return f, nil
+		return f, f.startCheck()
 	}
 
 	f.tree.Update(msg)
@@ -523,6 +602,9 @@ type plan struct {
 	refused []safedelete.Check
 	// notes are warnings about the plan as a whole.
 	notes []string
+	// opened are the files a process opened since the scan, with the
+	// process: they are marked in use when the check comes back.
+	opened map[string]string
 }
 
 // errStarted is why an entry is left alone when its application was
@@ -533,10 +615,95 @@ var errStarted = errors.New("its application was started since the scan")
 // after the scan. It is marked in use now; selecting it again takes it.
 var errOpened = errors.New("opened by a running process since the scan, now marked in use")
 
-// makePlan asks the engine about every checked finding. Entries whose
+// checkProgress is written by the check goroutine and read by the view.
+type checkProgress struct {
+	entries atomic.Int64
+	items   int
+}
+
+// checkInput is what a check works with, taken on the interface
+// thread: the checked findings with the rule each goes under, and the
+// module's question about open files.
+type checkInput struct {
+	items []safedelete.Item
+	inUse func(ctx context.Context, findings []core.Finding) (map[string]string, error)
+}
+
+// startCheck asks the engine about every checked finding, off the
+// interface: before a folder is moved to the Trash the engine looks
+// through all of it, which takes a while on a large one, and the
+// module may ask which files are open. The view shows progress, and
+// esc stops it.
+func (f *Flow) startCheck() tea.Cmd {
+	if f.cancel != nil {
+		f.cancel()
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+
+	f.cancel = cancel
+	f.run++
+	f.state = stateChecking
+
+	in := checkInput{inUse: f.cfg.InUse}
+
+	for _, n := range f.tree.Checked() {
+		if finding, ok := n.Data.(*core.Finding); ok {
+			in.items = append(in.items, safedelete.Item{Rule: f.ruleFor(*finding), Finding: *finding})
+		}
+	}
+
+	f.checking = &checkProgress{items: len(in.items)}
+
+	run, progress, env, engine := f.run, f.checking, f.deps.Env, f.deps.Engine
+
+	return tea.Batch(f.spin.Tick, f.tick(), func() tea.Msg {
+		p := makePlan(ctx, env, engine, in, func(n int) { progress.entries.Store(int64(n)) })
+
+		return checkDoneMsg{run: run, plan: p, err: ctx.Err()}
+	})
+}
+
+func (f *Flow) checkDone(msg checkDoneMsg) (Screen, tea.Cmd) {
+	if msg.run != f.run || f.state != stateChecking {
+		return f, nil
+	}
+
+	f.listTop = 0
+
+	// Files opened since the scan are marked in use, here on the
+	// interface thread: from now on they are taken only on their own.
+	for _, n := range f.tree.Checked() {
+		if finding, ok := n.Data.(*core.Finding); ok && msg.plan.opened[finding.Path] != "" {
+			markInUse(n, finding, msg.plan.opened[finding.Path])
+		}
+	}
+
+	switch {
+	case msg.err != nil && f.direct:
+		f.plan = plan{}
+
+		return f, Back
+	case msg.err != nil:
+		f.state = stateReview
+	case f.direct && len(msg.plan.items) == 0:
+		// Everything was refused: nothing to ask. The screen that opened
+		// the flow says why (Refused).
+		f.plan = msg.plan
+
+		return f, Back
+	default:
+		f.plan = msg.plan
+		f.state = stateConfirm
+	}
+
+	return f, nil
+}
+
+// makePlan asks the engine about the findings. Entries whose
 // application started after the scan are left alone: the user never
-// saw them marked as in use.
-func (f *Flow) makePlan() plan {
+// saw them marked as in use. So are files a process opened since.
+func makePlan(ctx context.Context, e env.Env, engine *safedelete.Engine, in checkInput, progress func(int)) plan {
 	var (
 		p     plan
 		items []safedelete.Item
@@ -544,16 +711,11 @@ func (f *Flow) makePlan() plan {
 
 	// Without a process list there is nothing to compare with; the
 	// marks of the scan stand.
-	running, _ := f.deps.Env.Running(context.Background())
-	open := f.openNow(&p)
+	running, _ := e.Running(ctx)
+	p.opened = openNow(ctx, in, &p)
 
-	for _, n := range f.tree.Checked() {
-		finding, ok := n.Data.(*core.Finding)
-		if !ok {
-			continue
-		}
-
-		item := safedelete.Item{Rule: f.ruleFor(*finding), Finding: *finding}
+	for _, item := range in.items {
+		finding := item.Finding
 
 		if finding.RunningApp == "" && startedSince(running, item) {
 			p.refused = append(p.refused, safedelete.Check{Item: item, Err: errStarted})
@@ -561,9 +723,7 @@ func (f *Flow) makePlan() plan {
 			continue
 		}
 
-		if holder := open[finding.Path]; holder != "" && finding.RunningApp == "" {
-			markInUse(n, finding, holder)
-
+		if holder := p.opened[finding.Path]; holder != "" && finding.RunningApp == "" {
 			p.refused = append(p.refused, safedelete.Check{Item: item, Err: errOpened})
 
 			continue
@@ -572,7 +732,7 @@ func (f *Flow) makePlan() plan {
 		items = append(items, item)
 	}
 
-	for _, check := range f.deps.Engine.Plan(items) {
+	for _, check := range engine.PlanWith(ctx, items, progress) {
 		if check.Err != nil {
 			p.refused = append(p.refused, check)
 

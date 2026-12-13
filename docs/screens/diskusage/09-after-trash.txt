@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
+────────────────────────────────────────────────────────────────────────────────
+ ~ › Movies
+ 0 B · 1 item · sorted by name
+────────────────────────────────────────────────────────────────────────────────
+  This folder is empty.
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Moved holiday.mov to the Trash (≈ 41 MB). To put it back: broom undo. The space
+ is free once the Trash is emptied.
+ Volume: 494 GB, 366 GB used, 128 GB available (apfs)
+────────────────────────────────────────────────────────────────────────────────
+ enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help

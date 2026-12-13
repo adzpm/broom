@@ -35,6 +35,8 @@ func (f *Flow) View(width, height int) string {
 		lines = f.viewScanning()
 	case stateReview:
 		return f.viewReview()
+	case stateChecking:
+		lines = f.viewChecking()
 	case stateConfirm:
 		lines = f.viewConfirm()
 	case stateCleaning:
@@ -339,6 +341,11 @@ func (f *Flow) warnings(c confirmation) []string {
 			"In use right now: "+strings.Join(c.running, ", ")+". Quit first for a clean result.")
 	}
 
+	if n := partlyRead(f.plan.items); n > 0 {
+		warnings = append(warnings,
+			core.Plural(n, "item")+" could not be read in full: they hold more than the size says (marked ≥).")
+	}
+
 	if n := len(f.plan.refused); n > 0 {
 		warnings = append(warnings,
 			fmt.Sprintf("%s will be left alone: %s", core.Plural(n, "item"), reasons(f.plan.refused)))
@@ -368,7 +375,12 @@ func (f *Flow) confirmList(rows int) []string {
 	for _, it := range items[f.listTop:end] {
 		// What is special about an entry comes before its path, where a
 		// long path cannot push it off the screen.
-		line := padLeft(core.FormatBytes(it.Finding.Size), sizeColumn) + "  "
+		size := core.FormatBytes(it.Finding.Size)
+		if it.Finding.Access == core.AccessPartial {
+			size = "≥ " + size // parts could not be read
+		}
+
+		line := padLeft(size, sizeColumn) + "  "
 
 		if it.Finding.Disposal == core.DisposalTrash {
 			line += th.Muted.Render("to Trash  ")
@@ -394,6 +406,19 @@ func (f *Flow) confirmList(rows int) []string {
 	return append(lines, margin+th.Muted.Render(where))
 }
 
+// partlyRead counts the items whose size is a lower bound.
+func partlyRead(items []safedelete.Item) int {
+	n := 0
+
+	for _, it := range items {
+		if it.Finding.Access == core.AccessPartial {
+			n++
+		}
+	}
+
+	return n
+}
+
 // warnMark starts a warning line.
 const warnMark = "! "
 
@@ -413,6 +438,21 @@ func reasons(checks []safedelete.Check) string {
 	}
 
 	return strings.Join(order, "; ")
+}
+
+func (f *Flow) viewChecking() []string {
+	th := f.theme
+
+	return []string{
+		"",
+		margin + f.spin.View() + " " + th.Title.Render("Checking ") + core.Plural(f.checking.items, "item") +
+			th.Muted.Render("  nothing is changed on disk"),
+		"",
+		margin + th.Muted.Render(fmt.Sprintf("%d entries looked at inside, for what must not go with them",
+			f.checking.entries.Load())),
+		"",
+		margin + th.Muted.Render("esc stops"),
+	}
 }
 
 func (f *Flow) viewCleaning() []string {

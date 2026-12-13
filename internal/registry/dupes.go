@@ -17,7 +17,10 @@ func swept(e env.Env) []string {
 	var folders []string
 
 	for _, m := range Modules() {
-		if m.Info().ID == dupes.ModuleID {
+		// A module that never chooses for the user (disk usage, large
+		// files) sweeps nothing on its own: its roots are where the user
+		// may name an entry, not folders it empties.
+		if m.Info().ID == dupes.ModuleID || m.Info().Explicit {
 			continue
 		}
 

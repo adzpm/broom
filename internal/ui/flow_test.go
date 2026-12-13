@@ -117,9 +117,27 @@ func (x *flowFixture) keys(names ...string) tea.Cmd {
 
 	for _, name := range names {
 		_, cmd = x.flow.Update(press(name))
+		cmd = checked(x.flow, cmd)
 	}
 
 	return cmd
+}
+
+// checked waits for a check the flow started, and hands its result over.
+func checked(f *Flow, cmd tea.Cmd) tea.Cmd {
+	if f.state != stateChecking {
+		return cmd
+	}
+
+	var next tea.Cmd
+
+	for _, msg := range settle(cmd) {
+		if done, ok := msg.(checkDoneMsg); ok {
+			_, next = f.Update(done)
+		}
+	}
+
+	return next
 }
 
 func (x *flowFixture) view() string {

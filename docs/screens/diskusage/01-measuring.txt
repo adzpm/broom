@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Disk usage                                     sandbox  measuring
+────────────────────────────────────────────────────────────────────────────────
+
+  ⠴ Measuring ~
+  nothing is changed on disk
+
+  94,235 entries · 130 MB so far · 0.3s
+  ~/Projects/webapp/node_modules/pkg77/lib
+
+  esc stops
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ esc stop  ·  ? help
