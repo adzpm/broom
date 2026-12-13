@@ -34,8 +34,14 @@ func Text(english string) string {
 	return out
 }
 
+// genericPrefix starts the keys of the patterns of last resort ("{what}:
+// {why}"), which match almost anything and so say nothing about
+// whether a text is in the catalog.
+const genericPrefix = DataPrefix + "generic."
+
 // HasText reports whether a text the code holds in English is in the
-// catalog, so that it can be translated.
+// catalog, as it is or by a pattern of its own, so that it can be
+// translated.
 func HasText(english string) bool {
 	idx := dataIndex()
 
@@ -44,7 +50,7 @@ func HasText(english string) bool {
 	}
 
 	for _, p := range idx.patterns {
-		if p.re.MatchString(english) {
+		if !strings.HasPrefix(p.key, genericPrefix) && p.re.MatchString(english) {
 			return true
 		}
 	}

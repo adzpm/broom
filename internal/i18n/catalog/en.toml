@@ -1546,3 +1546,6 @@ lets_launchd_load_the_agent_again_launch = "Lets launchd load the agent again (l
 move_the_property_lists_of_broken_or_emp = "move the property lists of broken or empty launch agents to the Trash"
 for_an_agent_whose_program_no_longer_exi = "For an agent whose program no longer exists: unloads it, then moves its\nproperty list to the Trash. For an empty property list, which launchd\nignores: moves it to the Trash, unless a job of its name is loaded. Name an\nempty one by its file name without .plist. An agent whose program is there\nis left alone."
 with_module = "{usage} (module {module})"
+lang = "language of the interface and of what is printed: en, ru, ... (also BROOM_LANG)"
+path = "folder or volume to measure (disk usage only; default: the home folder)"
+run = "restore what this run moved to the Trash: an identifier from the list, or its beginning"
