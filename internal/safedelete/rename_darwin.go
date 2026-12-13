@@ -29,6 +29,18 @@ func openSearchOnly(dir int, name string) (int, error) {
 	return unix.Openat(dir, name, unix.O_SEARCH|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
 }
 
+// pcCaseSensitive is _PC_CASE_SENSITIVE of <sys/unistd.h>.
+const pcCaseSensitive = 11
+
+// caseSensitive reports whether the volume of the open directory
+// tells names apart by letter case. When the volume does not say, it
+// is taken not to: that is the default on macOS.
+func caseSensitive(dirFd int) bool {
+	val, err := unix.Fpathconf(dirFd, pcCaseSensitive)
+
+	return err == nil && val == 1
+}
+
 // mountPoint returns where the volume that holds the directory dirFd
 // is mounted.
 func mountPoint(dirFd int) (string, error) {

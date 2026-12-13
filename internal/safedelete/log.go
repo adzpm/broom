@@ -133,16 +133,47 @@ func openLog(e env.Env) (*removalLog, error) {
 		return nil, fmt.Errorf("cannot create the removal log directory: %w", err)
 	}
 
-	flags := os.O_APPEND | os.O_CREATE | os.O_WRONLY | unix.O_NOFOLLOW
+	flags := os.O_APPEND | os.O_CREATE | os.O_RDWR | unix.O_NOFOLLOW
 
 	file, err := os.OpenFile(LogPath(e), flags, fileMode)
 	if err != nil {
 		return nil, fmt.Errorf("cannot open the removal log: %w", err)
 	}
 
+	err = endLastLine(file)
+	if err != nil {
+		_ = file.Close()
+
+		return nil, fmt.Errorf("cannot open the removal log: %w", err)
+	}
+
 	run := fmt.Sprintf("%s-%d", e.Now().UTC().Format("20060102T150405.000000000Z"), os.Getpid())
 
 	return &removalLog{file: file, run: run}, nil
+}
+
+// endLastLine makes sure the log ends with a whole line. A write that
+// was cut short (a full disk, a killed run) leaves a line without its
+// end; the next record would be glued to it and lost to every reader.
+func endLastLine(file *os.File) error {
+	info, err := file.Stat()
+	if err != nil || info.Size() == 0 {
+		return err
+	}
+
+	last := make([]byte, 1)
+
+	_, err = file.ReadAt(last, info.Size()-1)
+	if err != nil || last[0] == '\n' {
+		return err
+	}
+
+	_, err = file.WriteString("\n")
+	if err == nil {
+		err = file.Sync()
+	}
+
+	return err
 }
 
 func (l *removalLog) Close() error {

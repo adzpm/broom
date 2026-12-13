@@ -307,10 +307,18 @@ results, err := engine.Restore(ctx, items,        // acts, one item at a time
 ```
 
 `RestoreItem` is `{Entry Trashed, KeepBoth bool}`. `PlanRestore` and
-`Restore` run the same validation; a plan also remembers the paths its
-earlier items take, so a dry run lists what a real run does. `Restore`
-validates each item again right before it moves it. Package `history`
-wraps the first two calls into what the command and the screen show.
+`Restore` run the same validation, in the same order: a folder before the
+entries that were inside it (`InRestoreOrder`), otherwise as given; checks
+and results come back in the order of the items. A plan also remembers
+what its earlier items do (the paths they take, the folders they bring
+back or make), so a dry run lists what a real run does. `Restore`
+validates each item again right before it moves it.
+
+Package `history` wraps these calls into what the command and the screen
+show. `Overview.Plan` also completes a choice: when a chosen entry was
+inside a folder that is in the Trash too, that folder joins the plan
+(marked `Pulled`) and goes back first, with everything in it. The entry
+is never put into an empty folder made in place of the real one.
 
 What the engine guarantees, whatever it is handed:
 
@@ -323,10 +331,12 @@ What the engine guarantees, whatever it is handed:
 | That volume is mounted, at that mount point | `ErrNotMounted` |
 | Something is at the logged Trash path | `ErrNotInTrash` (outcome `skipped`, not a failure) |
 | It is the same object: the inode on the volume of the Trash folder and the creation time. Device numbers are not compared with the log: they change between restarts | `ErrReplaced` |
-| The original path passes the denylist and the user exclusions as a destination, by name and by the identity of every directory on the way; `ProtectTree` stays untouchable | `ErrProtected` |
+| The log line has the creation time, where the filesystem records one: an inode number alone does not name an object | `ErrNoIdentity` |
+| The original path passes the hard denylist as a destination, by name and by the identity of every directory on the way; `ProtectTree` stays untouchable. The user's exclusions are not part of this check: an exclusion keeps broom from removing, and an entry goes back to where it was even if that place is excluded now | `ErrProtected` |
+| A folder on the way that is missing is not in the Trash itself. If the log has it there, the engine does not make an empty one in its place: the real folder goes back first (`*FolderInTrashError` names it), in the same plan or before | `ErrFolderInTrash` |
 | No directory from the home directory (or the filesystem root) down to the destination is a symbolic link; the Trash folder is not one either | `ErrSymlinkInPath` |
 | The directory the entry goes into is on the volume the entry is on: an entry never changes volumes | `ErrCrossDevice` |
-| That directory exists, or lies inside the home directory, where the missing ones are made (and only those, with the user's ownership and default permissions; they are reported and logged, and taken away again if the entry does not arrive). Outside the home directory nothing is made | `ErrNoParent` |
+| That directory exists, or lies inside the home directory, where the missing ones are made (and only those, with the user's ownership and the permissions any new folder of the user gets: the umask decides; they are reported and logged, and taken away again if the entry does not arrive). Outside the home directory nothing is made | `ErrNoParent` |
 | Nothing is at the destination: nothing is ever replaced, and two directories are never merged. With `KeepBoth` the entry goes next to what is there under the next free numbered name (`report 2.pdf`), the way Finder keeps both | `ErrOccupied` (outcome `skipped`) |
 | Both volumes are writable, and the system allows the move | `ErrNoAccess` |
 
@@ -349,7 +359,9 @@ before it, so a run that was killed in the middle still shows what it was
 doing. A restore writes `"event":"restore_start"` and `"event":"restore"`
 lines the same way. Lines are written whole and synced. **If a line cannot
 be written the run stops**: an entry whose start cannot be recorded is not
-touched.
+touched. A log whose last line was cut short (a full disk, a killed run)
+gets that line ended before anything is appended, so the next record is
+never glued to it.
 
 Versions: `1` has the `start` and `done` events. `2` adds the
 `restore_start` and `restore` events and the fields `undo_run`,

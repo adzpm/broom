@@ -480,6 +480,143 @@ func TestUndoLeavesInTheTrashWhatItCannotPutBack(t *testing.T) {
 	assert.Equal(t, "a photo", u.content(u.older[1].TrashPath))
 }
 
+// One run trashed a file and then the folder that held it. The dry
+// run lists what the real run restores, in the order it restores it:
+// the folder first, then the file into it.
+func TestUndoOfARunWithNestedEntries(t *testing.T) {
+	e := historytest.Ticking(envtest.New(t))
+	engine := safedelete.New(e)
+
+	dir := e.HomePath("Documents", "proj")
+	file := filepath.Join(dir, "sub", "big.bin")
+	notes := filepath.Join(dir, "notes.txt")
+
+	u := &undoFixture{t: t, env: e}
+	u.put(file, "big")
+	u.put(notes, "notes")
+
+	historytest.Trash(t, e, engine, file, dir)
+
+	dry, err := u.run("", false, "--last", "--dry-run")
+	require.NoError(t, err)
+
+	planned := undoActions(dry, "would restore")
+	require.Equal(t, []string{"would restore ~/Documents/proj", "would restore ~/Documents/proj/sub/big.bin"}, planned)
+	assert.NotContains(t, dry, "would create", "nothing is made in place of the folder that comes back")
+
+	done, err := u.run("", false, "--last", "--yes")
+	require.NoError(t, err)
+
+	assert.Equal(t, []string{"restored ~/Documents/proj", "restored ~/Documents/proj/sub/big.bin"},
+		undoActions(done, "restored"), "the real run restores what the dry run listed, in that order")
+	assert.Equal(t, "big", u.content(file))
+	assert.Equal(t, "notes", u.content(notes), "the folder came back whole")
+	assert.False(t, envtest.Exists(t, e.HomePath("Documents", "proj 2")))
+}
+
+// Two runs: a file on Monday, the folder it had been in on Tuesday.
+// Undoing Monday does not make an empty folder for the file: the
+// folder that is in the Trash comes back first, and the plan says so.
+func TestUndoBringsBackTheFolderOfAnEntryFirst(t *testing.T) {
+	e := historytest.Ticking(envtest.New(t))
+	engine := safedelete.New(e)
+
+	dir := e.HomePath("Movies", "Project")
+	raw := filepath.Join(dir, "raw.mov")
+	cut := filepath.Join(dir, "cut.mov")
+
+	u := &undoFixture{t: t, env: e}
+	u.put(raw, "raw")
+	u.put(cut, "cut")
+
+	historytest.Trash(t, e, engine, raw) // Monday
+	historytest.Trash(t, e, engine, dir) // Tuesday
+
+	monday := u.runIDs()[1]
+
+	out, err := u.run("", false, "--json")
+	require.NoError(t, err)
+
+	var list undoListJSON
+
+	require.NoError(t, json.Unmarshal([]byte(out), &list), out)
+	assert.Equal(t, "with_folder", list.Runs[1].Entries[0].State)
+	assert.True(t, list.Runs[1].Entries[0].Restorable, "the file is offered: it comes back with its folder")
+
+	dry, err := u.run("", false, "--run", monday, "--dry-run")
+	require.NoError(t, err)
+	assert.Equal(t, []string{"would restore ~/Movies/Project", "would restore ~/Movies/Project/raw.mov"},
+		undoActions(dry, "would restore"))
+	assert.Contains(t, dry, "~/Movies/Project  [the folder of an entry below: it is in the Trash too and comes back first")
+	assert.Contains(t, dry, "Dry run: 2 items")
+	assert.NotContains(t, dry, "would create")
+	assert.NoDirExists(t, dir)
+
+	out, err = u.run("", false, "--run", monday, "--dry-run", "--json")
+	require.NoError(t, err)
+
+	var res undoResultJSON
+
+	require.NoError(t, json.Unmarshal([]byte(out), &res), out)
+	require.Len(t, res.Entries, 2)
+	assert.Equal(t, dir, res.Entries[0].Path)
+	assert.True(t, res.Entries[0].PulledIn)
+	assert.Equal(t, raw, res.Entries[1].RestoreTo)
+	assert.False(t, res.Entries[1].PulledIn)
+
+	done, err := u.run("", false, raw, "--yes")
+	require.NoError(t, err)
+	assert.Equal(t, []string{"restored ~/Movies/Project", "restored ~/Movies/Project/raw.mov"},
+		undoActions(done, "restored"))
+
+	assert.Equal(t, "raw", u.content(raw))
+	assert.Equal(t, "cut", u.content(cut), "the real folder, with what else was in it")
+
+	entries, err := os.ReadDir(e.TrashDir())
+	require.NoError(t, err)
+	assert.Empty(t, entries)
+}
+
+// "The most recent run" is, to whoever types 'broom undo --last', the
+// run they just made. When that run only removed for good, --last does
+// not reach back and restore an older run instead.
+func TestUndoLastIsTheRunJustMade(t *testing.T) {
+	e := historytest.Ticking(envtest.New(t))
+	engine := safedelete.New(e)
+
+	old := e.HomePath("Documents", "old-duplicate.pdf")
+	cache := e.HomePath("Library", "Caches", "com.example.app")
+
+	u := &undoFixture{t: t, env: e}
+	u.put(old, "trashed a month ago, on purpose")
+	u.put(filepath.Join(cache, "blob"), "cache")
+
+	historytest.Trash(t, e, engine, old)    // an older run
+	historytest.Remove(t, e, engine, cache) // the run just made: nothing went to the Trash
+
+	h, err := safedelete.ReadHistory(e)
+	require.NoError(t, err)
+
+	for _, args := range [][]string{{"--last", "--yes"}, {"--last", "--dry-run"}, {"--last", "--yes", "--json"}} {
+		out, err := u.run("", false, args...)
+
+		require.ErrorIs(t, err, ErrNothingToRestore, "%v", args)
+		assert.Contains(t, err.Error(), "the most recent run")
+		assert.Contains(t, err.Error(), h.Runs[0].ID, "the run is named")
+		assert.Contains(t, err.Error(), "--run")
+		assert.NotContains(t, out, "restore", "%v", args)
+	}
+
+	assert.False(t, envtest.Exists(t, old), "the older run was not restored in its place")
+
+	// The older run is still there to be asked for by name.
+	out, err := u.run("", false, "--run", h.Runs[1].ID, "--yes")
+	require.NoError(t, err)
+	assert.Contains(t, out, "Run of 2026-01-02 15:04:")
+	assert.Contains(t, out, h.Runs[1].ID+"):", "the plan says which run it is")
+	assert.Equal(t, "trashed a month ago, on purpose", u.content(old))
+}
+
 // A run that was killed after it announced a move and before it wrote
 // the outcome: the entry is restored from the line that is there.
 func TestUndoOfARunThatWasCutShort(t *testing.T) {

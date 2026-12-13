@@ -168,3 +168,31 @@ func TestRestoreStaysOnTheVolumeOfTheEntry(t *testing.T) {
 		assert.False(t, envtest.Exists(t, file))
 	})
 }
+
+// On a case-sensitive volume two entries whose names differ only in
+// letter case do not collide, and the dry run does not say they do.
+func TestRestorePlanOnACaseSensitiveVolume(t *testing.T) {
+	u, mount, _ := volumeFixture(t, "Case-sensitive APFS")
+
+	lower := filepath.Join(mount, "data", "readme.txt")
+	upper := filepath.Join(mount, "data", "README.txt")
+
+	write(t, lower, "lower")
+	write(t, upper, "upper")
+	require.Equal(t, "lower", read(t, lower), "the volume tells the two names apart")
+
+	u.run(
+		u.itemFor(u.trashRule, lower, core.DisposalTrash),
+		u.itemFor(u.trashRule, upper, core.DisposalTrash),
+	)
+
+	run := u.history().Runs[0]
+	require.Len(t, run.Trashed, 2)
+
+	checks, _ := u.agree(items(false, run.Trashed[0], run.Trashed[1]))
+	require.NoError(t, checks[0].Err)
+	require.NoError(t, checks[1].Err)
+
+	assert.Equal(t, "lower", read(t, lower))
+	assert.Equal(t, "upper", read(t, upper))
+}

@@ -150,6 +150,80 @@ func TestOverviewSaysWhereEachEntryStands(t *testing.T) {
 	})
 }
 
+// A file, the folder it was in, and the folder above went to the
+// Trash one after another. Asking for the file plans all three: each
+// folder comes back before what was inside it, and none is made anew.
+func TestPlanBringsBackTheFoldersOfAnEntryFirst(t *testing.T) {
+	f := newFixture(t)
+
+	top := f.env.HomePath("Documents", "a", "b")
+	mid := filepath.Join(top, "c")
+	leaf := f.file("Documents/a/b/c/f.txt")
+	other := f.file("Documents/other.txt")
+
+	historytest.Trash(t, f.env, f.engine, leaf)
+	historytest.Trash(t, f.env, f.engine, mid)
+	historytest.Trash(t, f.env, f.engine, top, other)
+
+	o := f.load()
+	require.Len(t, o.Runs, 3)
+
+	file := o.Runs[2].Entries[0]
+	assert.Equal(t, history.StateWithFolder, file.State())
+	assert.True(t, file.Restorable(), "it is offered: its folder comes with it")
+	assert.Equal(t, "its folder is in the Trash too and is restored first", file.Reason())
+
+	plan := o.Plan(f.engine, []history.Entry{file, o.Runs[0].Entries[1], file}, false)
+
+	paths := make([]string, 0, len(plan.Entries))
+
+	for i, entry := range plan.Entries {
+		paths = append(paths, entry.Path)
+
+		require.NoError(t, plan.Checks[i].Err, entry.Path)
+		assert.Empty(t, plan.Checks[i].Create, entry.Path)
+		assert.Equal(t, entry.Path != leaf && entry.Path != other, entry.Pulled, entry.Path)
+	}
+
+	assert.Equal(t, []string{top, mid, leaf, other}, paths,
+		"folders first, what was chosen once, the rest in the order it was chosen")
+	require.Len(t, plan.Items(), 4)
+
+	results, err := f.engine.Restore(t.Context(), plan.Items(), nil)
+	require.NoError(t, err)
+
+	for _, r := range results {
+		require.NoError(t, r.Err)
+		assert.Empty(t, r.Created)
+	}
+
+	assert.True(t, envtest.Exists(t, leaf))
+
+	// Nothing chosen, nothing planned.
+	empty := o.Plan(f.engine, nil, true)
+	assert.Empty(t, empty.Entries)
+	assert.Empty(t, empty.Items())
+}
+
+func TestNewestRunOfTheLog(t *testing.T) {
+	f := newFixture(t)
+
+	assert.Empty(t, f.load().Newest.ID)
+
+	historytest.Trash(t, f.env, f.engine, f.file("Documents/a.txt"))
+
+	o := f.load()
+	assert.Equal(t, o.Runs[0].ID, o.Newest.ID)
+	assert.True(t, o.Newest.Trashed)
+
+	historytest.Remove(t, f.env, f.engine, f.file("Library/Caches/com.example/blob"))
+
+	o = f.load()
+	assert.NotEqual(t, o.Runs[0].ID, o.Newest.ID, "the newest run is the one that only removed for good")
+	assert.False(t, o.Newest.Trashed)
+	assert.True(t, o.Newest.Time.After(o.Runs[0].Time))
+}
+
 func TestByPathPrefersTheEntryThatCanBeRestored(t *testing.T) {
 	f := newFixture(t)
 

@@ -89,6 +89,7 @@ type Screen struct {
 	// Confirmation.
 	chosen   []history.Entry
 	keepBoth bool
+	planned  history.Plan // what the engine was asked, in restore order
 	plan     []safedelete.RestoreCheck
 	listTop  int // first line of the confirmation list on screen
 	listRows int // lines of that list that fit, as last drawn
@@ -343,7 +344,22 @@ func (s *Screen) checked() []history.Entry {
 // makePlan asks the engine what a restore of the chosen entries would
 // do. The confirmation shows exactly this plan.
 func (s *Screen) makePlan() {
-	s.plan = s.deps.Engine.PlanRestore(history.Items(s.chosen, s.keepBoth))
+	s.planned = s.overview.Plan(s.deps.Engine, s.chosen, s.keepBoth)
+	s.plan = s.planned.Checks
+}
+
+// pulled returns the folders the plan brings back although nobody
+// chose them: a chosen entry was inside, and they are in the Trash.
+func (s *Screen) pulled() []string {
+	var paths []string
+
+	for i, entry := range s.planned.Entries {
+		if entry.Pulled && s.plan[i].Err == nil {
+			paths = append(paths, entry.Path)
+		}
+	}
+
+	return paths
 }
 
 // accepted returns the items of the plan the engine would restore.
@@ -498,6 +514,8 @@ func (s *Screen) entryNode(entry *history.Entry) *ui.Node {
 	case history.StateInTrash:
 	case history.StateOccupied:
 		n.Badge, n.Tone = "path is taken", ui.ToneWarn
+	case history.StateWithFolder:
+		n.Badge, n.Tone = "with its folder", ui.ToneWarn
 	case history.StateBlocked:
 		n.Badge, n.Tone = "cannot be put back", ui.ToneBad
 	case history.StateGone:

@@ -138,6 +138,15 @@ type choice struct {
 	entries []history.Entry
 	// removed are entries of the same run that went for good.
 	removed []safedelete.Removed
+	// run is the run that was chosen, when a run was.
+	run *history.Run
+	// overview is the history the choice was made from.
+	overview history.Overview
+}
+
+// ofRun is the choice of a whole run.
+func ofRun(run history.Run) *choice {
+	return &choice{entries: run.Entries, removed: run.Removed, run: &run}
 }
 
 // Undo handles the undo command.
@@ -180,6 +189,8 @@ func (a *App) Undo(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
+	chosen.overview = overview
+
 	if opts.json {
 		return a.undoJSON(ctx, s, opts, *chosen)
 	}
@@ -196,19 +207,36 @@ func (a *App) undoChoice(s session, o history.Overview, opts undoOptions, list b
 	case len(opts.paths) > 0:
 		return a.undoPaths(s, o, opts.paths)
 	case opts.last:
-		if len(o.Runs) == 0 {
-			return nil, fmt.Errorf("%w: broom has not moved anything to the Trash", ErrNothingToRestore)
-		}
-
-		return &choice{entries: o.Runs[0].Entries, removed: o.Runs[0].Removed}, nil
+		return undoLast(s, o)
 	default:
 		run, err := o.Find(opts.run)
 		if err != nil {
 			return nil, fmt.Errorf("%w, see 'broom undo'", err)
 		}
 
-		return &choice{entries: run.Entries, removed: run.Removed}, nil
+		return ofRun(run), nil
 	}
+}
+
+// undoLast chooses the most recent run. That is the run the user just
+// made: when it moved nothing to the Trash there is nothing to undo,
+// and an older run is not restored in its place.
+func undoLast(s session, o history.Overview) (*choice, error) {
+	switch {
+	case o.Newest.ID == "":
+		return nil, fmt.Errorf("%w: broom has not moved anything to the Trash", ErrNothingToRestore)
+	case !o.Newest.Trashed:
+		return nil, fmt.Errorf("%w: the most recent run (%s, %s) removed entries permanently and moved nothing "+
+			"to the Trash; 'broom undo' lists the older runs, and --run restores one of them",
+			ErrNothingToRestore, history.When(s.env, o.Newest.Time), o.Newest.ID)
+	}
+
+	run, err := o.Find(o.Newest.ID)
+	if err != nil {
+		return nil, err
+	}
+
+	return ofRun(run), nil
 }
 
 // undoPaths finds the entries that were trashed from the named paths.
@@ -278,7 +306,7 @@ func (a *App) undoList(s session, o history.Overview, opts undoOptions) (*choice
 
 	fmt.Fprintln(a.out)
 
-	return &choice{entries: runs[n-1].Entries, removed: runs[n-1].Removed}, nil
+	return ofRun(runs[n-1]), nil
 }
 
 func (a *App) undoListText(s session, o history.Overview, runs []history.Run) {
@@ -355,26 +383,31 @@ func (a *App) undoLine(what, size, path, note string) {
 func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen choice) error {
 	offered, rest := split(chosen.entries)
 
-	checks := s.engine.PlanRestore(history.Items(offered, opts.keepBoth))
-	a.undoPlan(s, checks, opts.keepBoth)
+	if chosen.run != nil {
+		fmt.Fprintf(a.out, "Run of %s (%s, %s):\n\n",
+			history.When(s.env, chosen.run.Time), chosen.run.Module(), chosen.run.ID)
+	}
+
+	plan := chosen.overview.Plan(s.engine, offered, opts.keepBoth)
+	a.undoPlan(s, plan, opts.keepBoth)
 
 	// Without --keep-both, a terminal is asked about the entries whose
 	// place is taken.
-	if taken := occupied(checks); taken > 0 && !opts.keepBoth && !opts.dryRun && !opts.yes && a.interactive() {
+	if taken := occupied(plan.Checks); taken > 0 && !opts.keepBoth && !opts.dryRun && !opts.yes && a.interactive() {
 		fmt.Fprintf(a.out, "\n%s something else at the original path now. Restore next to it under a new name? [y/N] ",
 			counted(taken, "entry has", "entries have"))
 
 		if yes(opts.in) {
 			fmt.Fprintln(a.out)
 
-			checks = s.engine.PlanRestore(history.Items(offered, true))
-			a.undoPlan(s, checks, true)
+			plan = chosen.overview.Plan(s.engine, offered, true)
+			a.undoPlan(s, plan, true)
 		}
 	}
 
 	a.undoRest(s, rest, chosen.removed)
 
-	accepted, size := acceptedRestores(checks)
+	accepted, size := acceptedRestores(plan.Checks)
 	summary := fmt.Sprintf("%s, ≈ %s", core.Plural(len(accepted), "item"), core.FormatBytes(size))
 
 	switch {
@@ -477,16 +510,20 @@ func acceptedRestores(checks []safedelete.RestoreCheck) ([]safedelete.RestoreIte
 }
 
 // undoPlan prints what a restore would do with each entry.
-func (a *App) undoPlan(s session, checks []safedelete.RestoreCheck, keepBoth bool) {
+// The lines come in the order the restore works in.
+func (a *App) undoPlan(s session, plan history.Plan, keepBoth bool) {
 	made := make(map[string]bool)
 
-	for _, c := range checks {
+	for i, c := range plan.Checks {
 		entry := c.Item.Entry
 		size := core.FormatBytes(entry.Size)
 
 		switch {
 		case c.Err == nil && c.Dest != entry.Path:
 			a.undoLine("would restore", size, s.env.Tilde(c.Dest), s.env.Tilde(entry.Path)+" is taken")
+		case c.Err == nil && plan.Entries[i].Pulled:
+			a.undoLine("would restore", size, s.env.Tilde(entry.Path),
+				"the folder of an entry below: it is in the Trash too and comes back first, with all it holds")
 		case c.Err == nil:
 			a.undoLine("would restore", size, s.env.Tilde(entry.Path), "")
 		case errors.Is(c.Err, safedelete.ErrOccupied) && !keepBoth:
@@ -576,6 +613,10 @@ type undoEntryJSON struct {
 	// Unfinished is set when the run that moved the entry was cut
 	// short: the log has where the entry was going, not the outcome.
 	Unfinished bool `json:"unfinished,omitempty"`
+	// PulledIn is set in a plan on a folder that was not asked for:
+	// an entry that was asked for was inside it, the folder is in the
+	// Trash too, and it is restored first.
+	PulledIn bool `json:"pulled_in,omitempty"`
 	// RestoreTo and Create are set for an entry a restore would take,
 	// or took: the path it gets and the folders made for it.
 	RestoreTo string   `json:"restore_to,omitempty"`
@@ -633,7 +674,7 @@ func entryJSON(entry history.Entry) undoEntryJSON {
 		Run: entry.Run, Seq: entry.Seq, Time: entry.Time, Module: entry.Module, Rule: entry.Rule,
 		Path: entry.Path, TrashPath: entry.TrashPath, Size: entry.Size,
 		State: string(entry.State()), Restorable: entry.Restorable(), Reason: entry.Reason(),
-		Unfinished: entry.Unfinished,
+		Unfinished: entry.Unfinished, PulledIn: entry.Pulled,
 	}
 }
 
@@ -687,7 +728,7 @@ func (a *App) undoJSON(ctx context.Context, s session, opts undoOptions, chosen 
 	}
 
 	offered, rest := split(chosen.entries)
-	checks := s.engine.PlanRestore(history.Items(offered, opts.keepBoth))
+	plan := chosen.overview.Plan(s.engine, offered, opts.keepBoth)
 
 	out := undoResultJSON{
 		DryRun: opts.dryRun, Entries: make([]undoEntryJSON, 0, len(chosen.entries)),
@@ -700,8 +741,8 @@ func (a *App) undoJSON(ctx context.Context, s session, opts undoOptions, chosen 
 		at    []int
 	)
 
-	for i, c := range checks {
-		entry := entryJSON(offered[i])
+	for i, c := range plan.Checks {
+		entry := entryJSON(plan.Entries[i])
 
 		if c.Err == nil {
 			entry.RestoreTo, entry.Create = c.Dest, c.Create

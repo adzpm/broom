@@ -1,6 +1,8 @@
 $ broom undo --last --yes --keep-both
 Configuration: none (~/.config/broom/config.json does not exist)
 
+Run of 2026-12-13 07:28:00 (junk, 20261213T032800.414718000Z-36410):
+
 would restore     2.6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
 would create              ~/Library/Developer/Xcode/Archives  [a folder that is gone]
 would restore      15 MB  ~/Library/Application Support/MobileSync/Backup/00008030-000A51DA3C22802E 2  [~/Library/Application Support/MobileSync/Backup/00008030-000A51DA3C22802E is taken]
@@ -17,6 +19,8 @@ Restored 3 items, ≈ 27 MB. 1 folder was made again. Log: ~/Library/Logs/broom/
 
 $ broom undo --last --yes
 Configuration: none (~/.config/broom/config.json does not exist)
+
+Run of 2026-12-13 07:28:00 (junk, 20261213T032800.414718000Z-36410):
 
 not restorable    2.6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01  [restored already]
 not restorable     15 MB  ~/Library/Application Support/MobileSync/Backup/00008030-000A51DA3C22802E  [restored already, as ~/Library/Application Support/MobileSync/Backup/00008030-000A51DA3C22802E 2]

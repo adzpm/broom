@@ -98,6 +98,10 @@ type Left struct {
 type Engine struct {
 	env  env.Env
 	deny *denylist
+	// hard is the denylist without the user's exclusions. A restore
+	// checks against it: an exclusion says "never remove from here",
+	// and does not keep the user's own entry from coming back.
+	hard *denylist
 
 	// device reports the filesystem of an open or stat'ed entry. Tests
 	// replace it to simulate a mount point.
@@ -142,11 +146,13 @@ func New(e env.Env, opts ...Option) *Engine {
 		}
 	}
 
+	hard := newDenylist(list)
+
 	for _, path := range o.exclusions {
 		list = append(list, Protected{Path: path, Level: ProtectTree, Reason: reasonExcluded})
 	}
 
-	return &Engine{env: e, deny: newDenylist(list), device: devOf}
+	return &Engine{env: e, deny: newDenylist(list), hard: hard, device: devOf}
 }
 
 // Plan checks every item without changing anything. It runs the same
@@ -408,7 +414,12 @@ func (e *Engine) base(root string) (string, bool) {
 // leads, links resolved. The walk below refuses links anyway; this is
 // a second, independent answer, and it names the protection.
 func (e *Engine) denyResolved(f core.Finding, plain string) error {
-	err := e.deny.byName(plain, f.Disposal)
+	return denyResolvedIn(e.deny, f, plain)
+}
+
+// denyResolvedIn is denyResolved against a given denylist.
+func denyResolvedIn(deny *denylist, f core.Finding, plain string) error {
+	err := deny.byName(plain, f.Disposal)
 	if err != nil {
 		return err
 	}
@@ -418,12 +429,12 @@ func (e *Engine) denyResolved(f core.Finding, plain string) error {
 		return nil //nolint:nilerr // a missing parent is reported by the walk as vanished
 	}
 
-	err = e.deny.byName(filepath.Join(parent, filepath.Base(f.Path)), f.Disposal)
+	err = deny.byName(filepath.Join(parent, filepath.Base(f.Path)), f.Disposal)
 	if err != nil {
 		return err
 	}
 
-	return e.deny.abovePath(parent, f.Disposal)
+	return deny.abovePath(parent, f.Disposal)
 }
 
 // open walks from the base directory down to the parent of the entry,
@@ -510,6 +521,11 @@ func (e *Engine) checkVolume(t *target, disposal core.Disposal) error {
 // descend opens the directory name inside dir, checks it against the
 // denylist and reports its filesystem.
 func (e *Engine) descend(dir int, name string, disposal core.Disposal) (int, uint64, error) {
+	return e.descendIn(e.deny, dir, name, disposal)
+}
+
+// descendIn is descend against a given denylist.
+func (e *Engine) descendIn(deny *denylist, dir int, name string, disposal core.Disposal) (int, uint64, error) {
 	fd, err := openDir(dir, name)
 	if err != nil {
 		return -1, 0, err
@@ -519,7 +535,7 @@ func (e *Engine) descend(dir int, name string, disposal core.Disposal) (int, uin
 
 	err = unix.Fstat(fd, &st)
 	if err == nil {
-		err = e.deny.above(idOf(&st), disposal)
+		err = deny.above(idOf(&st), disposal)
 	}
 
 	if err != nil {

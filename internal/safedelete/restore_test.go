@@ -821,21 +821,6 @@ func TestRestoreFromAStartLineWithoutAnOutcome(t *testing.T) {
 }
 
 func TestRestoreChecksTheDenylistAgain(t *testing.T) {
-	t.Run("the original path was excluded since", func(t *testing.T) {
-		u := newUndoFixture(t)
-
-		file := u.env.HomePath("Documents", "private", "diary.txt")
-		write(t, file, "x")
-
-		entry := u.trash(file)
-
-		u.engine = New(u.env, WithExclusions([]string{u.env.HomePath("Documents", "private")}))
-
-		res := u.both(ErrProtected, RestoreItem{Entry: entry})
-		assert.Equal(t, RestoreRefused, res.Outcome)
-		assert.False(t, envtest.Exists(t, file))
-	})
-
 	t.Run("a log that names a path nothing may touch", func(t *testing.T) {
 		u := newUndoFixture(t)
 
@@ -848,6 +833,8 @@ func TestRestoreChecksTheDenylistAgain(t *testing.T) {
 		// The same entry, with another original path.
 		for _, target := range []string{
 			u.env.HomePath(".ssh", "authorized_keys"),
+			u.env.HomePath(".SSH", "authorized_keys"),
+			u.env.HomePath("library", "KEYCHAINS", "login.keychain-db"),
 			u.env.HomePath("Library", "Keychains", "login.keychain-db"),
 			u.env.HomePath("Library", "Logs", "broom", "removals.jsonl.bak"),
 			u.env.HomePath("Pictures", "Photos Library.photoslibrary", "database", "x"),

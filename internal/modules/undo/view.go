@@ -241,6 +241,9 @@ func (s *Screen) standing(entry *history.Entry) string {
 	case history.StateOccupied:
 		return th.Warn.Render("In the Trash") + th.Muted.Render(" · ") +
 			th.Warn.Render("something else is at its original path now. It can be put next to that under a new name.")
+	case history.StateWithFolder:
+		return th.Warn.Render("In the Trash") + th.Muted.Render(" · ") +
+			th.Warn.Render("so is the folder it was in. That folder comes back first, with everything in it.")
 	case history.StateBlocked:
 		return th.Bad.Render("In the Trash, cannot be put back") + th.Muted.Render(" · ") +
 			safedelete.Explain(entry.Check.Err)
@@ -329,6 +332,12 @@ func (s *Screen) warnings(going []safedelete.RestoreCheck) []string {
 		warnings = append(warnings, fmt.Sprintf(
 			"%s something else at the original path now and will stay in the Trash: nothing is replaced. "+
 				"Press b to put it next to that under a new name instead.", has(taken)))
+	}
+
+	if pulled := s.pulled(); len(pulled) > 0 {
+		warnings = append(warnings, fmt.Sprintf(
+			"%s in the Trash too and held what you selected. It comes back first, with everything in it: %s",
+			isAre(len(pulled), "folder"), s.tildes(pulled)))
 	}
 
 	var (

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -83,17 +84,20 @@ type RestoreResult struct {
 }
 
 // PlanRestore checks every item without changing anything. It runs
-// the validation Restore runs, and remembers the names earlier items
-// of the same plan take, so a dry run lists what a real run does.
+// the validation Restore runs, in the order Restore works in, and
+// remembers what earlier items of the same plan do (the paths they
+// take, the folders they bring back or make), so a dry run lists what
+// a real run does. The checks come back in the order of the items.
 func (e *Engine) PlanRestore(items []RestoreItem) []RestoreCheck {
-	return e.planRestore(items, make(map[string]bool))
+	return e.planRestore(items, newClaims())
 }
 
 // Survey says where each trashed entry stands now, each on its own:
 // whether it is still in the Trash, and whether it could be put back
 // at its original path. It changes nothing. Unlike PlanRestore it does
 // not treat the entries as one plan: two entries that want the same
-// path are both reported as restorable.
+// path are both reported as restorable, and an entry whose folder is
+// in the Trash too is reported with ErrFolderInTrash.
 func (e *Engine) Survey(entries []Trashed) []RestoreCheck {
 	items := make([]RestoreItem, 0, len(entries))
 	for _, entry := range entries {
@@ -103,33 +107,178 @@ func (e *Engine) Survey(entries []Trashed) []RestoreCheck {
 	return e.planRestore(items, nil)
 }
 
-// planRestore checks the items; claimed, when not nil, collects the
-// paths the items take as it goes.
-func (e *Engine) planRestore(items []RestoreItem, claimed map[string]bool) []RestoreCheck {
+// InRestoreOrder returns the items in the order a restore works in: a
+// folder before the entries that were inside it, and otherwise as
+// given. An entry trashed out of a folder that was trashed after it
+// goes back into that folder, so the folder has to be back first.
+func InRestoreOrder(items []RestoreItem) []RestoreItem {
+	ordered := make([]RestoreItem, 0, len(items))
+	for _, i := range restoreOrder(items) {
+		ordered = append(ordered, items[i])
+	}
+
+	return ordered
+}
+
+// restoreOrder returns the indexes of the items in the order they are
+// worked on: every item after the items whose original path lies
+// above its own.
+func restoreOrder(items []RestoreItem) []int {
+	order := make([]int, 0, len(items))
+	placed := make([]bool, len(items))
+	at := make(map[string][]int, len(items))
+
+	for i, it := range items {
+		at[it.Entry.Path] = append(at[it.Entry.Path], i)
+	}
+
+	var place func(i int)
+
+	place = func(i int) {
+		if placed[i] {
+			return
+		}
+
+		placed[i] = true
+
+		// The items at the paths above this one, the highest first.
+		for _, above := range pathsAbove(items[i].Entry.Path) {
+			for _, j := range at[above] {
+				place(j)
+			}
+		}
+
+		order = append(order, i)
+	}
+
+	for i := range items {
+		place(i)
+	}
+
+	return order
+}
+
+// pathsAbove returns the directories above a path, from the top down.
+func pathsAbove(path string) []string {
+	var above []string
+
+	for dir := filepath.Dir(path); dir != path; path, dir = dir, filepath.Dir(dir) {
+		above = append(above, dir)
+	}
+
+	slices.Reverse(above)
+
+	return above
+}
+
+// restoreRun is what one plan or one run knows beyond the item in
+// hand: the log, and in a dry run what its earlier items do.
+type restoreRun struct {
+	history History
+	// live holds the entries the log has in the Trash, by their
+	// original path: the folders among them are not made again as
+	// empty ones.
+	live map[string][]Trashed
+	// claims is set in a dry run that is one plan.
+	claims *claims
+}
+
+func newRestoreRun(history History, claims *claims) *restoreRun {
+	run := &restoreRun{history: history, live: make(map[string][]Trashed), claims: claims}
+
+	for _, logged := range history.Runs {
+		for _, entry := range logged.Trashed {
+			if entry.Restored == nil && !entry.Superseded {
+				run.live[entry.Path] = append(run.live[entry.Path], entry)
+			}
+		}
+	}
+
+	return run
+}
+
+// claim is what an earlier item of a dry run does at a path.
+type claim struct {
+	// entry is the trashed entry the item puts there; nil when the
+	// item only makes a folder there.
+	entry *Trashed
+}
+
+// claims are the paths the items of a dry run have taken so far. A
+// path is found the way its volume compares names: on a volume that
+// ignores letter case, in any case.
+type claims struct {
+	exact  map[string]claim
+	folded map[string]string // lower case, to the path as claimed
+}
+
+func newClaims() *claims {
+	return &claims{exact: make(map[string]claim), folded: make(map[string]string)}
+}
+
+func (c *claims) add(path string, what claim) {
+	if c == nil {
+		return
+	}
+
+	if _, taken := c.exact[path]; taken {
+		return // the first claim stands: that is the one a real run finds there
+	}
+
+	c.exact[path] = what
+
+	if _, taken := c.folded[strings.ToLower(path)]; !taken {
+		c.folded[strings.ToLower(path)] = path
+	}
+}
+
+// find looks a path up. dir is an open directory on the volume of the
+// path, to ask how that volume compares names.
+func (c *claims) find(path string, dir int) (claim, bool) {
+	if c == nil {
+		return claim{}, false
+	}
+
+	if what, ok := c.exact[path]; ok {
+		return what, true
+	}
+
+	if caseSensitive(dir) {
+		return claim{}, false
+	}
+
+	what, ok := c.exact[c.folded[strings.ToLower(path)]]
+
+	return what, ok
+}
+
+// planRestore checks the items; claims, when not nil, collects what
+// the items do as it goes.
+func (e *Engine) planRestore(items []RestoreItem, claims *claims) []RestoreCheck {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 
 	e.deny.refresh()
+	e.hard.refresh()
 
 	history, err := ReadHistory(e.env)
-	checks := make([]RestoreCheck, 0, len(items))
+	run := newRestoreRun(history, claims)
+	checks := make([]RestoreCheck, len(items))
 
-	for _, it := range items {
-		check := RestoreCheck{Item: it, Err: err}
+	for _, i := range restoreOrder(items) {
+		checks[i] = RestoreCheck{Item: items[i], Err: err}
 		if err == nil {
-			check = e.checkRestore(it, history, claimed)
+			checks[i] = e.checkRestore(items[i], run)
 		}
-
-		checks = append(checks, check)
 	}
 
 	return checks
 }
 
-func (e *Engine) checkRestore(it RestoreItem, history History, claimed map[string]bool) RestoreCheck {
+func (e *Engine) checkRestore(it RestoreItem, run *restoreRun) RestoreCheck {
 	check := RestoreCheck{Item: it}
 
-	entry, err := logged(history, it.Entry)
+	entry, err := logged(run.history, it.Entry)
 	if err != nil {
 		check.Err = err
 
@@ -147,15 +296,21 @@ func (e *Engine) checkRestore(it RestoreItem, history History, claimed map[strin
 
 	check.InTrash = true
 
-	dst, err := e.destination(entry, src, it.KeepBoth, false, claimed)
+	dst, err := e.destination(entry, src, it.KeepBoth, false, run)
 	if dst != nil {
 		dst.close()
 
 		check.Dest, check.Occupied, check.Create = dst.path(), dst.occupied, dst.made()
 	}
 
-	if err == nil && claimed != nil {
-		claimed[fold(check.Dest)] = true
+	if err == nil {
+		// What a later item of the plan finds: the entry at its path,
+		// and the folders made for it.
+		run.claims.add(check.Dest, claim{entry: &entry})
+
+		for _, dir := range check.Create {
+			run.claims.add(dir, claim{})
+		}
 	}
 
 	check.Err = err
@@ -207,12 +362,18 @@ func (e *Engine) restore(
 	ctx context.Context, items []RestoreItem, progress func(RestoreResult), history History, log *removalLog,
 ) []RestoreResult {
 	e.deny.refresh()
+	e.hard.refresh()
 
-	results := make([]RestoreResult, 0, len(items))
+	run := newRestoreRun(history, nil)
+	results := make([]RestoreResult, len(items))
 
 	var stopped error // why the run stopped early, if it did
 
-	for seq, it := range items {
+	// A folder goes back before the entries that were inside it. The
+	// number an item has in the log is its place among the items.
+	for _, seq := range restoreOrder(items) {
+		it := items[seq]
+
 		if stopped == nil && ctx.Err() != nil {
 			stopped = ctx.Err()
 		}
@@ -222,7 +383,7 @@ func (e *Engine) restore(
 		if stopped != nil {
 			res = RestoreResult{Item: it, Outcome: RestoreCanceled, Err: stopped}
 		} else {
-			res = e.putBack(it, history, log, seq)
+			res = e.putBack(it, run, log, seq)
 		}
 
 		if !errors.Is(res.Err, ErrLog) && log.restored(e.env.Now(), seq, res) != nil && stopped == nil {
@@ -233,7 +394,7 @@ func (e *Engine) restore(
 			stopped = ErrLog
 		}
 
-		results = append(results, res)
+		results[seq] = res
 
 		if progress != nil {
 			progress(res)
@@ -244,7 +405,7 @@ func (e *Engine) restore(
 }
 
 // putBack validates one item and moves it.
-func (e *Engine) putBack(it RestoreItem, history History, log *removalLog, seq int) RestoreResult {
+func (e *Engine) putBack(it RestoreItem, run *restoreRun, log *removalLog, seq int) RestoreResult {
 	res := RestoreResult{Item: it}
 
 	fail := func(err error, moving bool) RestoreResult {
@@ -254,7 +415,7 @@ func (e *Engine) putBack(it RestoreItem, history History, log *removalLog, seq i
 		return res
 	}
 
-	entry, err := logged(history, it.Entry)
+	entry, err := logged(run.history, it.Entry)
 	if err != nil {
 		return fail(err, false)
 	}
@@ -268,14 +429,14 @@ func (e *Engine) putBack(it RestoreItem, history History, log *removalLog, seq i
 
 	// A first pass that changes nothing: what is refused is refused
 	// before a line is written or a directory is made for it.
-	plan, err := e.destination(entry, src, it.KeepBoth, false, nil)
+	plan, err := e.destination(entry, src, it.KeepBoth, false, run)
 	if err != nil {
 		return fail(err, false)
 	}
 
 	plan.close()
 
-	res.Dest, res.Created, err = e.moveBack(entry, src, it.KeepBoth, plan.path(), log, seq)
+	res.Dest, res.Created, err = e.moveBack(entry, src, it.KeepBoth, plan.path(), run, log, seq)
 	if err != nil {
 		res.Dest = ""
 
@@ -292,7 +453,7 @@ func (e *Engine) putBack(it RestoreItem, history History, log *removalLog, seq i
 // renames. It returns the path the entry got, and the directories
 // that were made and are still there.
 func (e *Engine) moveBack(
-	entry Trashed, src *trashedEntry, keepBoth bool, announced string, log *removalLog, seq int,
+	entry Trashed, src *trashedEntry, keepBoth bool, announced string, run *restoreRun, log *removalLog, seq int,
 ) (string, []string, error) {
 	// From here on the disk changes: say so first, with the path the
 	// entry is about to get.
@@ -301,7 +462,7 @@ func (e *Engine) moveBack(
 		return "", nil, err
 	}
 
-	dst, err := e.destination(entry, src, keepBoth, true, nil)
+	dst, err := e.destination(entry, src, keepBoth, true, run)
 	if err != nil {
 		if dst == nil {
 			return "", nil, err
@@ -314,7 +475,7 @@ func (e *Engine) moveBack(
 
 	// A name that turns out taken is given up for the next one, and
 	// that one is announced before it is used.
-	err = e.move(src, dst, keepBoth, func(dest string) error {
+	err = e.move(src, dst, keepBoth, run, func(dest string) error {
 		if dest == announced {
 			return nil
 		}
@@ -498,7 +659,7 @@ func (e *Engine) pass(dir int, name string) (int, error) {
 
 	err = unix.Fstat(fd, &st)
 	if err == nil {
-		err = e.deny.above(idOf(&st), core.DisposalTrash)
+		err = e.hard.above(idOf(&st), core.DisposalTrash)
 	}
 
 	if err != nil {
@@ -531,7 +692,7 @@ func (e *Engine) openDirs(path string) (int, error) {
 	}
 
 	for _, comp := range splitPath(strings.TrimPrefix(path, base)) {
-		next, _, err := e.descend(dir, comp, core.DisposalTrash)
+		next, _, err := e.descendIn(e.hard, dir, comp, core.DisposalTrash)
 
 		_ = unix.Close(dir)
 
@@ -562,13 +723,19 @@ func (e *Engine) checkTrashed(src *trashedEntry, entry Trashed) error {
 		return ErrNotInTrash
 	case err != nil:
 		return classify(err)
-	case src.st.Ino != entry.Ino, entry.Born != 0 && bornAt(&src.st) != entry.Born:
+	case src.st.Ino != entry.Ino:
+		return ErrReplaced
+	case entry.Born == 0 && bornAt(&src.st) != 0:
+		// The filesystem knows when the object was created and the log
+		// line does not say: the inode number alone is not enough.
+		return ErrNoIdentity
+	case bornAt(&src.st) != entry.Born:
 		return ErrReplaced
 	case e.device(&src.st) != e.device(&dir):
 		return ErrCrossDevice
 	}
 
-	return e.deny.itself(idOf(&src.st))
+	return e.hard.itself(idOf(&src.st))
 }
 
 // access reports whether entries can be added to or taken from the
@@ -661,18 +828,20 @@ func (d *restoreDest) undo() {
 // destination validates the original path of an entry as a place to
 // put it and opens the directory it goes into. With create unset it
 // changes nothing and reports the directories that are missing; with
-// create set it makes them. claimed holds the paths earlier items of
-// a dry run take.
+// create set it makes them. run has the log, and in a dry run what
+// earlier items of the plan do.
 //
 // On an error the destination is returned closed, for what it says
 // about the path: whether it is taken, and what is missing.
 func (e *Engine) destination(
-	entry Trashed, src *trashedEntry, keepBoth, create bool, claimed map[string]bool,
+	entry Trashed, src *trashedEntry, keepBoth, create bool, run *restoreRun,
 ) (*restoreDest, error) {
 	// The original path was allowed when the entry was trashed. It is
 	// checked again as a destination: nothing is put into a directory
-	// that nothing may touch.
-	err := e.deny.byName(entry.Path, core.DisposalTrash)
+	// that nothing may touch. The user's exclusions are not part of
+	// that check: an exclusion keeps broom from removing, and an entry
+	// goes back to where it was even if that place is excluded now.
+	err := e.hard.byName(entry.Path, core.DisposalTrash)
 	if err != nil {
 		return nil, err
 	}
@@ -692,9 +861,11 @@ func (e *Engine) destination(
 		return nil, ErrRootItself
 	}
 
-	err = e.denyResolved(core.Finding{Path: entry.Path, Disposal: core.DisposalTrash}, filepath.Join(realBase, rel))
+	asked := core.Finding{Path: entry.Path, Disposal: core.DisposalTrash}
+
+	err = denyResolvedIn(e.hard, asked, filepath.Join(realBase, rel))
 	if err == nil {
-		err = e.deny.abovePath(realBase, core.DisposalTrash)
+		err = e.hard.abovePath(realBase, core.DisposalTrash)
 	}
 
 	if err != nil {
@@ -702,13 +873,15 @@ func (e *Engine) destination(
 	}
 
 	// Missing directories are made inside the home directory only.
-	d, err := e.openParent(base, realBase, rel, create && base == e.env.Home, !create && base == e.env.Home)
+	walk := parentWalk{create: create && base == e.env.Home, note: !create && base == e.env.Home, run: run}
+
+	d, err := e.openParent(base, realBase, rel, walk)
 	if err == nil {
 		err = e.checkSides(d, src)
 	}
 
 	if err == nil {
-		err = e.pickName(d, keepBoth, claimed)
+		err = e.pickName(d, keepBoth, run)
 	}
 
 	if err != nil {
@@ -723,11 +896,25 @@ func (e *Engine) destination(
 	return d, nil
 }
 
+// parentWalk says what a walk to the directory of a destination does
+// about a directory that is missing.
+type parentWalk struct {
+	// create makes it; note records it for a dry run. With neither it
+	// is the end of the walk: nothing is made outside the home.
+	create, note bool
+	run          *restoreRun
+}
+
 // openParent walks from the base directory down to the directory the
 // entry goes into, one component at a time, never following a
-// symbolic link. A directory that is missing is made when create is
-// set, noted when note is set, and is the end of it otherwise.
-func (e *Engine) openParent(base, realBase, rel string, create, note bool) (*restoreDest, error) {
+// symbolic link.
+//
+// A directory that is missing is first looked for in the Trash. If
+// the log has it there, it is not made again as an empty one: either
+// an earlier item of the same dry run brings it back, and the walk
+// goes on inside it where it lies now, or the walk ends with a
+// *FolderInTrashError that names it.
+func (e *Engine) openParent(base, realBase, rel string, walk parentWalk) (*restoreDest, error) {
 	dir, err := unix.Open(realBase, dirFlags, 0)
 	if err != nil {
 		return nil, classify(err)
@@ -738,28 +925,16 @@ func (e *Engine) openParent(base, realBase, rel string, create, note bool) (*res
 	d := &restoreDest{dir: dir, parent: filepath.Dir(filepath.Join(base, rel)), original: name, name: name}
 	at := base
 
-	for i, comp := range comps[:len(comps)-1] {
+	for _, comp := range comps[:len(comps)-1] {
 		at = filepath.Join(at, comp)
 
-		next, _, err := e.descend(d.dir, comp, core.DisposalTrash)
-		made := false
-
-		switch {
-		case errors.Is(err, ErrVanished) && note:
-			// Nothing below a missing directory exists either.
-			d.note(at, comps[i+1:len(comps)-1])
-
-			return d, nil
-		case errors.Is(err, ErrVanished) && create:
-			next, made, err = e.makeDir(d.dir, comp)
-		case errors.Is(err, ErrVanished):
-			err = ErrNoParent
-		case errors.Is(err, unix.ENOTDIR):
-			err = fmt.Errorf("%w: %w", ErrNoParent, err)
-		}
-
+		next, made, err := e.enter(d, comp, at, walk)
 		if err != nil {
 			return d, err
+		}
+
+		if next < 0 {
+			continue // a dry run: the directory is not there yet
 		}
 
 		// The descriptor of a directory that holds a new one is kept,
@@ -770,22 +945,110 @@ func (e *Engine) openParent(base, realBase, rel string, create, note bool) (*res
 			_ = unix.Close(d.dir)
 		}
 
-		d.dir = next
+		d.dir, d.absent = next, false
 	}
 
 	return d, nil
 }
 
-// note records, for a dry run, that the directory at path is missing,
-// and with it the ones named below it, each inside the one before.
-func (d *restoreDest) note(path string, below []string) {
-	d.absent = true
-	d.dirs = append(d.dirs, newDir{parent: -1, name: filepath.Base(path), path: path})
+// enter opens the directory comp, whose path is at, inside the
+// directory the walk has reached. It returns -1 without an error when
+// a dry run finds the directory missing and notes that it would be
+// made, or that an earlier item makes it.
+func (e *Engine) enter(d *restoreDest, comp, at string, walk parentWalk) (int, bool, error) {
+	if !d.absent {
+		next, _, err := e.descendIn(e.hard, d.dir, comp, core.DisposalTrash)
 
-	for _, name := range below {
-		path = filepath.Join(path, name)
-		d.dirs = append(d.dirs, newDir{parent: -1, name: name, path: path})
+		switch {
+		case errors.Is(err, unix.ENOTDIR):
+			return -1, false, fmt.Errorf("%w: %w", ErrNoParent, err)
+		case !errors.Is(err, ErrVanished):
+			return next, false, err
+		}
 	}
+
+	// An earlier item of this dry run takes the path.
+	if what, ok := walk.run.claims.find(at, d.dir); ok {
+		if what.entry == nil {
+			d.absent = true // a folder that item makes: nothing is in it yet
+
+			return -1, false, nil
+		}
+
+		next, err := e.openClaimed(*what.entry)
+
+		return next, false, err
+	}
+
+	// The folder is in the Trash: the real one goes back, not an
+	// empty one in its place.
+	if folder, ok := e.folderInTrash(walk.run, at); ok {
+		return -1, false, &FolderInTrashError{Folder: folder}
+	}
+
+	switch {
+	case walk.create:
+		return e.makeDir(d.dir, comp)
+	case walk.note:
+		d.absent = true
+		d.dirs = append(d.dirs, newDir{parent: -1, name: comp, path: at})
+
+		return -1, false, nil
+	default:
+		return -1, false, ErrNoParent
+	}
+}
+
+// openClaimed opens, for a dry run, the folder an earlier item of the
+// plan brings back, where it lies now: in the Trash. What the dry run
+// then finds inside is what the real run finds once the folder is
+// back.
+func (e *Engine) openClaimed(entry Trashed) (int, error) {
+	src, err := e.openTrashed(entry)
+	if err != nil {
+		return -1, err
+	}
+
+	defer src.close()
+
+	if !isDir(&src.st) {
+		return -1, fmt.Errorf("%w: %w", ErrNoParent, unix.ENOTDIR)
+	}
+
+	fd, err := openDir(src.dir, src.name)
+	if err != nil {
+		return -1, err
+	}
+
+	var st unix.Stat_t
+
+	if unix.Fstat(fd, &st) != nil || idOf(&st) != idOf(&src.st) {
+		_ = unix.Close(fd)
+
+		return -1, ErrReplaced
+	}
+
+	return fd, nil
+}
+
+// folderInTrash reports whether the log has a folder that was at path
+// and is in the Trash now, and which entry it is.
+func (e *Engine) folderInTrash(run *restoreRun, path string) (Trashed, bool) {
+	for _, entry := range run.live[path] {
+		src, err := e.openTrashed(entry)
+		if err != nil {
+			continue
+		}
+
+		folder := isDir(&src.st)
+		src.close()
+
+		if folder {
+			return entry, true
+		}
+	}
+
+	return Trashed{}, false
 }
 
 // makeDir makes the directory name inside dir and opens it. It
@@ -838,10 +1101,10 @@ func (e *Engine) checkSides(d *restoreDest, src *trashedEntry) error {
 // pickName settles the name the entry gets: its own when that is
 // free, the next free numbered one when it is taken and keepBoth is
 // set. A taken name without keepBoth is ErrOccupied.
-func (e *Engine) pickName(d *restoreDest, keepBoth bool, claimed map[string]bool) error {
+func (e *Engine) pickName(d *restoreDest, keepBoth bool, run *restoreRun) error {
 	d.name, d.attempt = d.original, 1
 
-	taken, err := e.taken(d, claimed)
+	taken, err := e.taken(d, run)
 	if err != nil || !taken {
 		return err
 	}
@@ -852,22 +1115,22 @@ func (e *Engine) pickName(d *restoreDest, keepBoth bool, claimed map[string]bool
 		return ErrOccupied
 	}
 
-	return e.nextName(d, claimed)
+	return e.nextName(d, run)
 }
 
 // nextName moves on to the next numbered name that is free and that
 // the denylist allows.
-func (e *Engine) nextName(d *restoreDest, claimed map[string]bool) error {
+func (e *Engine) nextName(d *restoreDest, run *restoreRun) error {
 	for d.attempt < maxRestoreNames {
 		d.attempt++
 		d.name = restoreName(d.original, d.attempt)
 
-		err := e.deny.byName(d.path(), core.DisposalTrash)
+		err := e.hard.byName(d.path(), core.DisposalTrash)
 		if err != nil {
 			return err
 		}
 
-		taken, err := e.taken(d, claimed)
+		taken, err := e.taken(d, run)
 		if err != nil || !taken {
 			return err
 		}
@@ -878,8 +1141,8 @@ func (e *Engine) nextName(d *restoreDest, claimed map[string]bool) error {
 
 // taken reports whether the name the destination has now is in use:
 // on disk, or by an earlier item of the same dry run.
-func (e *Engine) taken(d *restoreDest, claimed map[string]bool) (bool, error) {
-	if claimed[fold(d.path())] {
+func (e *Engine) taken(d *restoreDest, run *restoreRun) (bool, error) {
+	if _, claimed := run.claims.find(d.path(), d.dir); claimed {
 		return true, nil
 	}
 
@@ -895,12 +1158,6 @@ func (e *Engine) taken(d *restoreDest, claimed map[string]bool) (bool, error) {
 	}
 
 	return err == nil, classify(err)
-}
-
-// fold makes the paths of one plan comparable the way the default
-// macOS volume compares names: without regard to letter case.
-func fold(path string) string {
-	return strings.ToLower(path)
 }
 
 // restoreName returns the name to try next to a taken one, the way
@@ -922,7 +1179,9 @@ func restoreName(name string, attempt int) string {
 // descriptor on both sides and without replacing anything. Before
 // each attempt it calls announce with the exact path the entry is
 // about to get, and does not move when that fails.
-func (e *Engine) move(src *trashedEntry, dst *restoreDest, keepBoth bool, announce func(dest string) error) error {
+func (e *Engine) move(
+	src *trashedEntry, dst *restoreDest, keepBoth bool, run *restoreRun, announce func(dest string) error,
+) error {
 	for {
 		err := announce(dst.path())
 		if err != nil {
@@ -946,7 +1205,7 @@ func (e *Engine) move(src *trashedEntry, dst *restoreDest, keepBoth bool, announ
 				return ErrOccupied
 			}
 
-			err = e.nextName(dst, nil)
+			err = e.nextName(dst, run)
 			if err != nil {
 				return err
 			}

@@ -7,6 +7,7 @@ package history
 import (
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 
@@ -25,7 +26,7 @@ var (
 // State is where a trashed entry stands now.
 type State string
 
-// The states of an entry. Only the first two are offered for
+// The states of an entry. Only the first three are offered for
 // restoring.
 const (
 	// StateInTrash: in the Trash, and its original path is free.
@@ -33,6 +34,10 @@ const (
 	// StateOccupied: in the Trash, and something else is at its
 	// original path. It can be put next to that under a new name.
 	StateOccupied State = "occupied"
+	// StateWithFolder: in the Trash, and so is the folder it was in.
+	// It can be put back, after that folder: a restore brings the
+	// folder back first, with everything in it.
+	StateWithFolder State = "with_folder"
 	// StateBlocked: in the Trash, and it cannot be put back: its folder
 	// is gone outside the home directory, the path is protected now.
 	StateBlocked State = "blocked"
@@ -57,6 +62,9 @@ type Entry struct {
 	// Check is what the engine says about putting the entry back at
 	// its original path, on its own.
 	Check safedelete.RestoreCheck
+	// Pulled is set in a plan on a folder nobody chose: it is in the
+	// Trash, a chosen entry was inside it, and it goes back first.
+	Pulled bool
 }
 
 // State classifies the entry.
@@ -68,6 +76,8 @@ func (e Entry) State() State {
 		return StateInTrash
 	case e.Check.InTrash && errors.Is(err, safedelete.ErrOccupied):
 		return StateOccupied
+	case e.Check.InTrash && errors.Is(err, safedelete.ErrFolderInTrash):
+		return StateWithFolder
 	case e.Check.InTrash:
 		return StateBlocked
 	case errors.Is(err, safedelete.ErrRestored):
@@ -89,7 +99,7 @@ func (e Entry) State() State {
 func (e Entry) Restorable() bool {
 	state := e.State()
 
-	return state == StateInTrash || state == StateOccupied
+	return state == StateInTrash || state == StateOccupied || state == StateWithFolder
 }
 
 // InTrash reports whether the entry is still in the Trash.
@@ -103,6 +113,8 @@ func (e Entry) Reason() string {
 		return ""
 	case StateRestored:
 		return "restored already"
+	case StateWithFolder:
+		return "its folder is in the Trash too and is restored first"
 	case StateBlocked:
 		return "in the Trash, cannot be put back: " + safedelete.Explain(e.Check.Err)
 	case StateOccupied, StateGone, StateReplaced, StateNotMounted, StateSuperseded, StateUnknown:
@@ -187,8 +199,19 @@ type Overview struct {
 	Runs []Run
 	// PermanentOnly counts the runs that only removed for good.
 	PermanentOnly int
+	// Newest is the most recent run that took anything off the disk,
+	// whether it moved it to the Trash or removed it for good.
+	Newest Newest
 	// Unread counts the lines of the log that were not understood.
 	Unread int
+}
+
+// Newest names the most recent run of the log.
+type Newest struct {
+	ID   string
+	Time time.Time
+	// Trashed tells whether that run moved anything to the Trash.
+	Trashed bool
 }
 
 // Load reads the removal log and asks the engine where each trashed
@@ -200,6 +223,11 @@ func Load(e env.Env, engine *safedelete.Engine) (Overview, error) {
 	}
 
 	o := Overview{Unread: logged.Unread}
+
+	if len(logged.Runs) > 0 {
+		newest := logged.Runs[0]
+		o.Newest = Newest{ID: newest.ID, Time: newest.Time, Trashed: len(newest.Trashed) > 0}
+	}
 
 	var all []safedelete.Trashed
 
@@ -315,6 +343,107 @@ func RemovedForGood(e env.Env, path string) (time.Time, bool) {
 	}
 
 	return time.Time{}, false
+}
+
+// Plan is what a restore of some entries does, in the order it does
+// it.
+type Plan struct {
+	// Entries are the chosen entries in the order they are restored:
+	// a folder before what was inside it. A folder that is in the
+	// Trash and held a chosen entry is among them, marked Pulled:
+	// the entry goes back into the real folder, never into an empty
+	// one made in its place.
+	Entries []Entry
+	// Checks are the engine's verdicts on Entries, one for one, as
+	// parts of one plan.
+	Checks []safedelete.RestoreCheck
+}
+
+// Items returns what the engine would act on: the items of the plan
+// it accepts, in order.
+func (p Plan) Items() []safedelete.RestoreItem {
+	var items []safedelete.RestoreItem
+
+	for _, check := range p.Checks {
+		if check.Err == nil {
+			items = append(items, check.Item)
+		}
+	}
+
+	return items
+}
+
+// Plan asks the engine what a restore of the chosen entries would do.
+// It changes nothing.
+func (o Overview) Plan(engine *safedelete.Engine, chosen []Entry, keepBoth bool) Plan {
+	key := func(entry safedelete.Trashed) string { return entry.Run + "/" + strconv.Itoa(entry.Seq) }
+
+	entries := make(map[string]Entry, len(chosen))
+	items := make([]safedelete.RestoreItem, 0, len(chosen))
+
+	add := func(entry Entry) bool {
+		if _, known := entries[key(entry.Trashed)]; known {
+			return false
+		}
+
+		entries[key(entry.Trashed)] = entry
+		items = append(items, safedelete.RestoreItem{Entry: entry.Trashed, KeepBoth: keepBoth})
+
+		return true
+	}
+
+	for _, entry := range chosen {
+		add(entry)
+	}
+
+	for {
+		items = safedelete.InRestoreOrder(items)
+		checks := engine.PlanRestore(items)
+
+		// A folder the plan lacks: it joins, and the plan is made again.
+		grown := false
+
+		for _, check := range checks {
+			var missing *safedelete.FolderInTrashError
+
+			if !errors.As(check.Err, &missing) {
+				continue
+			}
+
+			if folder, ok := o.entry(missing.Folder); ok {
+				folder.Pulled = true
+				grown = add(folder) || grown
+			}
+		}
+
+		if grown {
+			continue
+		}
+
+		plan := Plan{Checks: checks, Entries: make([]Entry, 0, len(items))}
+		for _, it := range items {
+			plan.Entries = append(plan.Entries, entries[key(it.Entry)])
+		}
+
+		return plan
+	}
+}
+
+// entry finds the entry of the overview that a logged entry is.
+func (o Overview) entry(logged safedelete.Trashed) (Entry, bool) {
+	for _, run := range o.Runs {
+		if run.ID != logged.Run {
+			continue
+		}
+
+		for _, entry := range run.Entries {
+			if entry.Seq == logged.Seq {
+				return entry, true
+			}
+		}
+	}
+
+	return Entry{}, false
 }
 
 // Items turns entries into what the engine restores.

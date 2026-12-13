@@ -1,9 +1,9 @@
  ╱╱ broom  ›  Undo                                              sandbox  2 runs
 ────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ 2026-12-13 06:39:46 · junk                             2 items    3.5 MB
+  [ ] ▾ 2026-12-13 07:27:47 · junk                             2 items    3.5 MB
   [ ]     ~/Library/Deve…ode/Archives/2026-01-01                          2.6 MB
   [ ]     ~/.m2/repository/org  path is taken                             922 kB
-▌ [ ] ▾ 2026-12-13 06:39:44 · junk                             2 items     25 MB
+▌ [ ] ▾ 2026-12-13 07:27:46 · junk                             2 items     25 MB
   [ ]     ~/Library/Appl…008030-000A51DA3C22802E                           15 MB
    ·      ~/Library/Appl…008030-001C29E82E38802E  not in the Trash        9.2 MB
   [ ] ▸ Removed permanently  cannot be restored                2 items     15 MB
@@ -12,10 +12,10 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Run of 2026-12-13 06:39:44 · junk
+  Run of 2026-12-13 07:27:46 · junk
   Moved 2 items to the Trash, 25 MB. Still there: 1 item, 15 MB.
   2 items of this run went for good and cannot be restored.
-  20261213T023944.948461000Z-78647
+  20261213T032746.270571000Z-36133
 
 
 ────────────────────────────────────────────────────────────────────────────────

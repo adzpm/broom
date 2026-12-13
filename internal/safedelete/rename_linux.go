@@ -21,6 +21,12 @@ func openSearchOnly(dir int, name string) (int, error) {
 	return unix.Openat(dir, name, unix.O_PATH|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
 }
 
+// caseSensitive reports whether the volume of the open directory
+// tells names apart by letter case: here, it does.
+func caseSensitive(int) bool {
+	return true
+}
+
 // mountPoint is only asked about per-volume Trash folders, which do
 // not exist here.
 func mountPoint(int) (string, error) {

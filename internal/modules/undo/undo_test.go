@@ -425,6 +425,53 @@ func TestScreenNeverReplacesWhatIsAtTheOriginalPath(t *testing.T) {
 	assert.Equal(t, "the report", x.content(x.env.HomePath("Documents", "report 2.pdf")))
 }
 
+// A file was trashed, and later the folder it had been in. Selecting
+// the file alone brings the folder back first, and the confirmation
+// says so before anything moves.
+func TestScreenBringsBackTheFolderOfAnEntryFirst(t *testing.T) {
+	e := historytest.Ticking(envtest.New(t))
+	engine := safedelete.New(e)
+
+	dir := e.HomePath("Movies", "Project")
+	raw := filepath.Join(dir, "raw.mov")
+	cut := filepath.Join(dir, "cut.mov")
+
+	x := &fixture{t: t, env: e, engine: engine, screen: NewScreen(ui.Deps{Env: e, Engine: engine, Dark: true})}
+	x.put(raw, "raw")
+	x.put(cut, "cut")
+
+	historytest.Trash(t, e, engine, raw)
+	historytest.Trash(t, e, engine, dir)
+
+	x.open()
+	x.keys("down", "down", "enter", "down") // the file of the older run
+
+	view := x.view()
+	assert.Contains(t, view, "~/Movies/Project/raw.mov  with its folder")
+	assert.Contains(t, view, "so is the folder it was in. That folder comes back first")
+
+	x.keys("space", "u")
+	require.Equal(t, stateConfirm, x.screen.state)
+
+	view = x.view()
+	assert.Contains(t, view, "Restore 2 items · ≈ 8.2 kB")
+	assert.Contains(t, view, "! 1 folder is in the Trash too and held what you selected. It comes back")
+	assert.Contains(t, view, "first, with everything in it: ~/Movies/Project")
+	assert.Regexp(t, `4\.1 kB  ~/Movies/Project\s*\n\s+4\.1 kB  ~/Movies/Project/raw\.mov`, view,
+		"the folder first, then the file")
+	assert.NotContains(t, view, "made again")
+
+	x.deliver(x.keys("y"))
+
+	view = x.view()
+	assert.Contains(t, view, "Done · ≈ 8.2 kB put back")
+	assert.Contains(t, view, "Restored   2 items")
+	assert.NotContains(t, view, "Made")
+
+	assert.Equal(t, "raw", x.content(raw))
+	assert.Equal(t, "cut", x.content(cut))
+}
+
 func TestScreenSaysWhichFoldersItMakesAgain(t *testing.T) {
 	x := newFixture(t)
 

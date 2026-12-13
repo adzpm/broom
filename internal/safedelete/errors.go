@@ -75,6 +75,14 @@ var (
 	// ever replaced or merged; the entry stays in the Trash unless it
 	// is restored next to it under a new name.
 	ErrOccupied = errors.New("something else is at the original path now")
+	// ErrFolderInTrash: the folder the entry was in is in the Trash
+	// too. The engine does not make an empty folder in its place: the
+	// real one is put back first (*FolderInTrashError says which).
+	ErrFolderInTrash = errors.New("the folder it was in is in the Trash too")
+	// ErrNoIdentity: the log line has no creation time for the entry,
+	// and the filesystem records one. An inode number alone does not
+	// say that the object is the one that was trashed.
+	ErrNoIdentity = errors.New("the log has no creation time to recognize the entry by")
 	// ErrNoParent: the folder the entry was in is gone and the engine
 	// will not recreate it (it recreates folders inside the home
 	// directory only), or something that is not a folder stands there.
@@ -153,6 +161,10 @@ func explainRestore(err error) string {
 		return "another entry has its name in the Trash now"
 	case errors.Is(err, ErrOccupied):
 		return "something else is at the original path now"
+	case errors.Is(err, ErrFolderInTrash):
+		return "its folder is in the Trash too: restore that first"
+	case errors.Is(err, ErrNoIdentity):
+		return "the log has no creation time to recognize it by"
 	case errors.Is(err, ErrNoParent):
 		return explainNoParent(err)
 	case errors.Is(err, ErrNotMounted):
@@ -169,6 +181,20 @@ func explainRestore(err error) string {
 		return err.Error()
 	}
 }
+
+// FolderInTrashError names the folder that has to be put back before
+// an entry that was inside it.
+type FolderInTrashError struct {
+	// Folder is the entry of the log that is the folder.
+	Folder Trashed
+}
+
+func (e *FolderInTrashError) Error() string {
+	return ErrFolderInTrash.Error() + ": " + e.Folder.Path
+}
+
+// Is makes errors.Is(err, ErrFolderInTrash) true.
+func (e *FolderInTrashError) Is(target error) bool { return target == ErrFolderInTrash }
 
 // explainNoParent tells the two ways a destination folder can be
 // unusable apart: gone where the engine does not recreate it, or

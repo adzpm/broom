@@ -1,9 +1,9 @@
  ╱╱ broom  ›  Undo                                              sandbox  2 runs
 ────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ 2026-12-13 06:39:46 · junk                             2 items    3.5 MB
+  [ ] ▾ 2026-12-13 07:27:47 · junk                             2 items    3.5 MB
   [ ]     ~/Library/Deve…ode/Archives/2026-01-01                          2.6 MB
   [ ]     ~/.m2/repository/org  path is taken                             922 kB
-  [ ] ▾ 2026-12-13 06:39:44 · junk                             2 items     25 MB
+  [ ] ▾ 2026-12-13 07:27:46 · junk                             2 items     25 MB
   [ ]     ~/Library/Appl…008030-000A51DA3C22802E                           15 MB
 ▌  ·      ~/Library/Appl…008030-001C29E82E38802E  not in the Trash        9.2 MB
   [ ] ▸ Removed permanently  cannot be restored                2 items     15 MB
@@ -16,7 +16,7 @@
   Was at  ~/Library/Application Support/MobileSync/Backup/00008030-
   001C29E82E38802E
   Went to ~/.Trash/00008030-001C29E82E38802E
-  Moved to the Trash on 2026-12-13 06:39:44 by junk (ios-backups)
+  Moved to the Trash on 2026-12-13 07:27:46 by junk (ios-backups)
 
 ────────────────────────────────────────────────────────────────────────────────
  Selected 0 of 3 that can be restored · ≈ 0 B

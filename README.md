@@ -145,6 +145,15 @@ again.
   folders are never merged.
 - A folder that is gone is made again only inside your home directory,
   and reported. Elsewhere the entry is left in the Trash.
+- When the folder an entry was in is in the Trash too, that folder comes
+  back first, with everything in it, and the entry goes into it. The plan
+  lists the folder before anything moves. An empty folder is never made
+  in place of one that is in the Trash.
+- `--last` is the run you just made. If that run only removed for good,
+  there is nothing to undo, and an older run is not restored in its place:
+  name it with `--run`.
+- An exclusion added to the configuration since does not keep an entry
+  from coming back to where it was.
 - An entry trashed on another volume is restored on that volume only; if
   the volume is not mounted, undo says so.
 - What was removed permanently cannot be restored. It is listed as such
