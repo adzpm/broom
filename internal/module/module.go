@@ -22,12 +22,19 @@ type Info struct {
 	Description string
 	// Order sorts modules on the main screen, lowest first.
 	Order int
+	// Explicit marks a module that never chooses for the user: none of
+	// its findings is preselected, and "broom clean" takes only the
+	// paths named with --path, never a whole rule.
+	Explicit bool
 }
 
 // ScanOptions is what a scan works with.
 type ScanOptions struct {
 	Env    env.Env
 	Config config.Config
+	// Values are the settings given on the command line, by name (see
+	// Tunable). Empty means the module's defaults.
+	Values map[string]string
 }
 
 // Module is one area of cleanup.
@@ -49,4 +56,33 @@ type Module interface {
 
 	// Screen builds the module's view for the terminal interface.
 	Screen(deps ui.Deps) ui.Screen
+}
+
+// Setting is a value a module's scan can be given from the command
+// line, as a flag of scan and clean: "broom scan --module large
+// --min-size 1GB". The module parses and checks the value itself.
+type Setting struct {
+	// Name is the flag name without dashes: "min-size".
+	Name string
+	// Usage is one line for --help.
+	Usage string
+	// Default is shown in --help; the module applies it when the
+	// setting is not given.
+	Default string
+}
+
+// Tunable is implemented by a module whose scan takes settings.
+type Tunable interface {
+	Settings() []Setting
+}
+
+// Scoped is implemented by a module whose rules are narrowed to each
+// finding at scan time instead of covering fixed folders: the rules
+// that Rules returns declare no roots, so the engine refuses anything
+// handed to it under them, and RuleFor returns, for one finding, the
+// rule with the single root and entry that finding needs. A module
+// returns its rule without roots for a finding it would not report,
+// so the engine refuses it.
+type Scoped interface {
+	RuleFor(e env.Env, f core.Finding) core.Rule
 }

@@ -169,6 +169,11 @@ var protectedNames = []string{
 	".DocumentRevisions-V100",
 }
 
+// ProtectedName reports whether a single path component is protected
+// by its name alone (library packages, backup stores), wherever it is.
+// A scan uses it to stay out of what the engine would refuse anyway.
+func ProtectedName(name string) bool { return protectedName(name) }
+
 // protectedName reports whether a single path component is protected
 // by its name alone.
 func protectedName(name string) bool {

@@ -74,8 +74,11 @@ func typeOf(st *unix.Stat_t) fs.FileMode {
 func stampOf(st *unix.Stat_t) core.Stamp {
 	stamp := core.Stamp{Dev: devOf(st), Ino: st.Ino, Type: typeOf(st), Born: bornAt(st)}
 
-	if isDir(st) {
+	switch {
+	case isDir(st):
 		stamp.Modified = st.Mtim.Nano()
+	case modeOf(st)&unix.S_IFMT == unix.S_IFREG:
+		stamp.Modified, stamp.Size = st.Mtim.Nano(), st.Size
 	}
 
 	return stamp

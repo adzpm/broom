@@ -5,6 +5,7 @@ import (
 	"go/parser"
 	"go/token"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -50,10 +51,17 @@ var forbiddenMethods = []string{"Remove", "RemoveAll", "Rename", "Truncate"}
 var dotImportBanned = []string{"os", "syscall", "unix", "exec"}
 
 // allowed lists the few places outside this package that may run an
-// external command, with the reason.
-var allowed = map[string]string{
+// external command, and the programs each may run: a constant of the
+// file, by name, that must hold exactly the path given here. Nothing
+// else may be run there.
+var allowed = map[string]map[string]string{
 	// ps and lsappinfo, both read-only, to list running processes.
-	"internal/env/procs.go": "exec",
+	"internal/env/procs.go": {"psPath": "/bin/ps", "lsappinfoPath": "/usr/bin/lsappinfo"},
+	// lsof, to tell which files are open; mdls, to read Spotlight's
+	// metadata; open -R, to show a file in Finder. All read-only.
+	"internal/modules/large/commands.go": {
+		"lsofPath": "/usr/sbin/lsof", "mdlsPath": "/usr/bin/mdls", "openPath": "/usr/bin/open",
+	},
 }
 
 // TestOnlyTheEngineRemovesFiles reads every production source file of
@@ -121,6 +129,9 @@ func violations(t *testing.T, path, rel string) []string {
 
 	var out []string
 
+	commands, bad := allowedCommands(fset, file, imports, allowed[rel])
+	out = append(out, bad...)
+
 	for _, imp := range file.Imports {
 		pkg := filepath.Base(strings.Trim(imp.Path.Value, `"`))
 
@@ -139,7 +150,7 @@ func violations(t *testing.T, path, rel string) []string {
 
 		if ident, ok := sel.X.(*ast.Ident); ok {
 			if pkg, imported := imports[ident.Name]; imported {
-				if slices.Contains(forbidden[pkg], sel.Sel.Name) && allowed[rel] != pkg {
+				if slices.Contains(forbidden[pkg], sel.Sel.Name) && !commands[sel] {
 					out = append(out, where+": "+pkg+"."+sel.Sel.Name+" is reserved for internal/safedelete")
 				}
 
@@ -155,6 +166,97 @@ func violations(t *testing.T, path, rel string) []string {
 	})
 
 	return out
+}
+
+// stringConstants maps the string constants of a file to their values.
+func stringConstants(file *ast.File) map[string]string {
+	values := make(map[string]string)
+
+	for _, decl := range file.Decls {
+		gen, isGen := decl.(*ast.GenDecl)
+		if !isGen || gen.Tok != token.CONST {
+			continue
+		}
+
+		for _, spec := range gen.Specs {
+			vs, _ := spec.(*ast.ValueSpec)
+			for i, name := range vs.Names {
+				if i >= len(vs.Values) {
+					continue
+				}
+
+				if lit, isLit := vs.Values[i].(*ast.BasicLit); isLit && lit.Kind == token.STRING {
+					values[name.Name] = strings.Trim(lit.Value, "`\"")
+				}
+			}
+		}
+	}
+
+	return values
+}
+
+func identName(id *ast.Ident, ok bool) string {
+	if !ok {
+		return ""
+	}
+
+	return id.Name
+}
+
+// allowedCommands finds the calls of exec.Command and
+// exec.CommandContext that run one of the programs a file may run: the
+// program is named by one of the given constants, declared in the file
+// as an absolute path. Programs that are not are reported.
+func allowedCommands(
+	fset *token.FileSet, file *ast.File, imports map[string]string, programs map[string]string,
+) (map[*ast.SelectorExpr]bool, []string) {
+	ok := make(map[*ast.SelectorExpr]bool)
+
+	if len(programs) == 0 {
+		return ok, nil
+	}
+
+	paths := stringConstants(file)
+
+	var bad []string
+
+	ast.Inspect(file, func(n ast.Node) bool {
+		call, isCall := n.(*ast.CallExpr)
+		if !isCall {
+			return true
+		}
+
+		sel, isSel := call.Fun.(*ast.SelectorExpr)
+		if !isSel {
+			return true
+		}
+
+		pkg, isPkg := sel.X.(*ast.Ident)
+		if !isPkg || imports[pkg.Name] != "exec" {
+			return true
+		}
+
+		arg := 0
+		if sel.Sel.Name == "CommandContext" {
+			arg = 1
+		}
+
+		if len(call.Args) <= arg {
+			return true
+		}
+
+		program, isIdent := call.Args[arg].(*ast.Ident)
+		if want, named := programs[identName(program, isIdent)]; named && paths[program.Name] == want {
+			ok[sel] = true
+		} else {
+			bad = append(bad, fset.Position(call.Pos()).String()+": runs a program that is not one of "+
+				strings.Join(slices.Sorted(maps.Values(programs)), ", "))
+		}
+
+		return true
+	})
+
+	return ok, bad
 }
 
 // moduleRoot finds the directory that holds go.mod.

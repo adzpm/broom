@@ -53,7 +53,9 @@ func scan(ctx context.Context, m module.Module, s session) ([]core.Finding, map[
 		rules[r.ID] = r
 	}
 
-	findings, err := m.Scan(ctx, module.ScanOptions{Env: s.env, Config: s.cfg}, func(ui.ScanEvent) {})
+	opts := module.ScanOptions{Env: s.env, Config: s.cfg, Values: s.values}
+
+	findings, err := m.Scan(ctx, opts, func(ui.ScanEvent) {})
 	if err != nil {
 		return nil, nil, err
 	}
@@ -74,6 +76,13 @@ func (a *App) Scan(ctx context.Context, cmd *cli.Command) error {
 	}
 
 	s, err := a.session()
+	if err != nil {
+		return err
+	}
+
+	s.module = m
+
+	s.values, err = a.settingValues(cmd, m)
 	if err != nil {
 		return err
 	}
@@ -101,7 +110,7 @@ func (a *App) Scan(ctx context.Context, cmd *cli.Command) error {
 func wouldTake(s session, findings []core.Finding, rules map[string]core.Rule) map[string]bool {
 	taken := make(map[string]bool)
 
-	for _, check := range s.engine.Plan(choose(findings, rules, nil, false)) {
+	for _, check := range s.engine.Plan(scoped(s, choose(findings, rules, nil, false))) {
 		if check.Err == nil {
 			taken[check.Item.Finding.Path] = true
 		}
@@ -190,9 +199,15 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 		}
 	}
 
-	fmt.Fprintf(a.out, "\nFound %s, ≈ %s. 'broom clean' would take %s, ≈ %s.\n",
-		core.Plural(len(findings), "item"), core.FormatBytes(total),
-		core.Plural(selectedCount, "item"), core.FormatBytes(selected))
+	if s.module != nil && s.module.Info().Explicit {
+		fmt.Fprintf(a.out, "\nFound %s, ≈ %s. Nothing is chosen for you: clean a file by naming it,\n"+
+			"'broom clean --module %s --path <path>'.\n",
+			core.Plural(len(findings), "item"), core.FormatBytes(total), s.module.Info().ID)
+	} else {
+		fmt.Fprintf(a.out, "\nFound %s, ≈ %s. 'broom clean' would take %s, ≈ %s.\n",
+			core.Plural(len(findings), "item"), core.FormatBytes(total),
+			core.Plural(selectedCount, "item"), core.FormatBytes(selected))
+	}
 
 	if blind > 0 {
 		fmt.Fprintf(a.out, "%s could not be read. %s\n", core.Plural(blind, "location"), core.FullDiskAccessHint)

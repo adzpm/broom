@@ -156,11 +156,16 @@ type Stamp struct {
 	// records one (macOS does), and zero elsewhere. It tells an entry
 	// from a new one that was given the same inode number.
 	Born int64
-	// Modified is the modification time of a directory in nanoseconds,
-	// and zero for anything else. It changes when an entry directly
-	// inside the directory is added, removed or renamed, so a directory
-	// that gained or lost something since the scan is recognized.
+	// Modified is the modification time in nanoseconds of a directory
+	// or a regular file, and zero for anything else. A directory's
+	// changes when an entry directly inside it is added, removed or
+	// renamed; a file's when it is written to. Either way an entry that
+	// changed since the scan is recognized.
 	Modified int64
+	// Size is the length of a regular file in bytes, and zero for
+	// anything else: a file written to in place since the scan, with
+	// its modification time put back, is recognized too.
+	Size int64
 }
 
 // IsZero reports whether the stamp was never taken.
