@@ -179,15 +179,23 @@ type restoreRun struct {
 	// original path: the folders among them are not made again as
 	// empty ones.
 	live map[string][]Trashed
+	// moved holds every entry the log says was moved to the Trash, by
+	// its original path, whatever became of it since: what stood at a
+	// path at a given moment is told from these.
+	moved map[string][]Trashed
 	// claims is set in a dry run that is one plan.
 	claims *claims
 }
 
 func newRestoreRun(history History, claims *claims) *restoreRun {
-	run := &restoreRun{history: history, live: make(map[string][]Trashed), claims: claims}
+	run := &restoreRun{
+		history: history, live: make(map[string][]Trashed), moved: make(map[string][]Trashed), claims: claims,
+	}
 
 	for _, logged := range history.Runs {
 		for _, entry := range logged.Trashed {
+			run.moved[entry.Path] = append(run.moved[entry.Path], entry)
+
 			if entry.Restored == nil && !entry.Superseded {
 				run.live[entry.Path] = append(run.live[entry.Path], entry)
 			}
@@ -195,6 +203,28 @@ func newRestoreRun(history History, claims *claims) *restoreRun {
 	}
 
 	return run
+}
+
+// stoodAt returns the entry of the log that stood at path when the
+// entry inside left it: the first one moved to the Trash from that
+// path after inside was. A folder trashed before inside was is an
+// earlier folder of the same name, and one trashed after that first
+// one is a later folder: inside was never in either. Without such an
+// entry the log does not know what became of the folder inside was
+// in.
+func (r *restoreRun) stoodAt(path string, inside Trashed) (Trashed, bool) {
+	var (
+		first Trashed
+		found bool
+	)
+
+	for _, entry := range r.moved[path] {
+		if entry.line > inside.line && (!found || entry.line < first.line) {
+			first, found = entry, true
+		}
+	}
+
+	return first, found
 }
 
 // claim is what an earlier item of a dry run does at a path.
@@ -873,7 +903,9 @@ func (e *Engine) destination(
 	}
 
 	// Missing directories are made inside the home directory only.
-	walk := parentWalk{create: create && base == e.env.Home, note: !create && base == e.env.Home, run: run}
+	walk := parentWalk{
+		create: create && base == e.env.Home, note: !create && base == e.env.Home, run: run, entry: entry,
+	}
 
 	d, err := e.openParent(base, realBase, rel, walk)
 	if err == nil {
@@ -903,6 +935,9 @@ type parentWalk struct {
 	// is the end of the walk: nothing is made outside the home.
 	create, note bool
 	run          *restoreRun
+	// entry is the entry the walk is made for: a folder that is missing
+	// is looked for in the Trash as the folder this entry was in.
+	entry Trashed
 }
 
 // openParent walks from the base directory down to the directory the
@@ -913,7 +948,9 @@ type parentWalk struct {
 // the log has it there, it is not made again as an empty one: either
 // an earlier item of the same dry run brings it back, and the walk
 // goes on inside it where it lies now, or the walk ends with a
-// *FolderInTrashError that names it.
+// *FolderInTrashError that names it. When the Trash holds more than
+// one folder of that path, it is the one the entry was in, by the
+// log, not the most recent.
 func (e *Engine) openParent(base, realBase, rel string, walk parentWalk) (*restoreDest, error) {
 	dir, err := unix.Open(realBase, dirFlags, 0)
 	if err != nil {
@@ -982,7 +1019,7 @@ func (e *Engine) enter(d *restoreDest, comp, at string, walk parentWalk) (int, b
 
 	// The folder is in the Trash: the real one goes back, not an
 	// empty one in its place.
-	if folder, ok := e.folderInTrash(walk.run, at); ok {
+	if folder, ok := e.folderInTrash(walk.run, at, walk.entry); ok {
 		return -1, false, &FolderInTrashError{Folder: folder}
 	}
 
@@ -1032,18 +1069,43 @@ func (e *Engine) openClaimed(entry Trashed) (int, error) {
 }
 
 // folderInTrash reports whether the log has a folder that was at path
-// and is in the Trash now, and which entry it is.
-func (e *Engine) folderInTrash(run *restoreRun, path string) (Trashed, bool) {
-	for _, entry := range run.live[path] {
+// and is in the Trash now, and which entry of the log it is.
+//
+// The Trash may hold several folders that were at the same path one
+// after another. The one the entry inside came out of is told by the
+// log: the first entry moved to the Trash from that path after inside
+// was (stoodAt). It is recognized wherever the log has it now by what
+// it is, its inode and creation time: put back and trashed again, it
+// is a later entry of the log and still the same folder. That folder
+// is the answer when it is in the Trash, however many folders of the
+// same path were trashed after it.
+//
+// When it is not there (it was removed by hand, the Trash was emptied
+// of it, the log never had it), any folder of that path in the Trash
+// still stands in the way: an empty one is not made in its place, and
+// the most recent of them is named.
+func (e *Engine) folderInTrash(run *restoreRun, path string, inside Trashed) (Trashed, bool) {
+	inTrash := func(entry Trashed) bool {
 		src, err := e.openTrashed(entry)
 		if err != nil {
-			continue
+			return false
 		}
 
-		folder := isDir(&src.st)
-		src.close()
+		defer src.close()
 
-		if folder {
+		return isDir(&src.st)
+	}
+
+	if stood, ok := run.stoodAt(path, inside); ok {
+		for _, entry := range run.live[path] {
+			if entry.Ino == stood.Ino && entry.Born == stood.Born && inTrash(entry) {
+				return entry, true
+			}
+		}
+	}
+
+	for _, entry := range run.live[path] {
+		if inTrash(entry) {
 			return entry, true
 		}
 	}

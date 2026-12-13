@@ -50,6 +50,12 @@ type Trashed struct {
 	// the same place in the Trash again (it had been taken out by
 	// hand in between): that later item is the one to undo.
 	Superseded bool
+
+	// line is the line of the log the entry was read from: the outcome
+	// of its move or, without one, its announcement. The log is only
+	// ever appended to, so of two entries the one with the smaller
+	// line was moved first.
+	line int
 }
 
 // Restoration is what the log says about an entry that was put back.
@@ -170,6 +176,8 @@ type loggedItem struct {
 	// the entry went.
 	start *LogRecord
 	done  *LogRecord
+	// startLine and doneLine number those two lines in the log.
+	startLine, doneLine int
 }
 
 type loggedRun struct {
@@ -185,11 +193,15 @@ type historyParser struct {
 	runs     map[string]*loggedRun
 	restores map[itemKey]Restoration
 	unread   int
+	// lines counts the lines taken so far.
+	lines int
 }
 
 // line takes one line of the log.
 func (p *historyParser) line(line []byte) {
 	var rec LogRecord
+
+	p.lines++
 
 	// Every version up to the current one is read. A line of a later
 	// version is not guessed at: its fields may mean something else.
@@ -205,7 +217,8 @@ func (p *historyParser) line(line []byte) {
 		case !named(&rec):
 			p.unread++
 		case rec.Disposal == string(core.DisposalTrash) && rec.TrashPath != "":
-			p.item(&rec).start = &rec
+			it := p.item(&rec)
+			it.start, it.startLine = &rec, p.lines
 		}
 	case EventDone:
 		if !named(&rec) {
@@ -214,7 +227,8 @@ func (p *historyParser) line(line []byte) {
 			return
 		}
 
-		p.item(&rec).done = &rec
+		it := p.item(&rec)
+		it.done, it.doneLine = &rec, p.lines
 	case EventRestore:
 		if rec.Result == string(RestoreDone) && rec.UndoRun != "" && rec.UndoSeq != nil {
 			p.restores[itemKey{run: rec.UndoRun, seq: *rec.UndoSeq}] = Restoration{Time: rec.Time, To: rec.RestoredTo}
@@ -317,7 +331,7 @@ func (p *historyParser) history() History {
 // trashed reports the entry an item moved to the Trash, if it did:
 // its outcome says so, or it announced the move and has no outcome.
 func (it *loggedItem) trashed() (Trashed, bool) {
-	rec := it.done
+	rec, line := it.done, it.doneLine
 
 	switch {
 	case rec != nil && rec.Result != string(OutcomeTrashed):
@@ -325,7 +339,7 @@ func (it *loggedItem) trashed() (Trashed, bool) {
 	case rec == nil && it.start == nil:
 		return Trashed{}, false
 	case rec == nil:
-		rec = it.start
+		rec, line = it.start, it.startLine
 	}
 
 	path := rec.TrashPath
@@ -342,6 +356,7 @@ func (it *loggedItem) trashed() (Trashed, bool) {
 		Path: rec.Path, TrashPath: path, Size: rec.Size,
 		Dev: rec.Dev, Ino: rec.Ino, Born: rec.Born,
 		Unfinished: it.done == nil,
+		line:       line,
 	}, true
 }
 
