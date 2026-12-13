@@ -475,7 +475,7 @@ func (f *Flow) confirmList(rows int) []string {
 
 		// A path too long for the line loses its middle, not its end:
 		// the end is what tells two entries apart.
-		room := f.textWidth() - lipgloss.Width(line)
+		room := f.textWidth() - StringWidth(line)
 
 		lines = append(lines, margin+line+FitMiddle(f.deps.Env.Tilde(it.Finding.Path), room))
 	}
@@ -635,7 +635,7 @@ func (f *Flow) viewSummary() []string {
 		margin+th.Muted.Render(i18n.T("flow.freed_estimate", "log", f.deps.Env.Tilde(safedelete.LogPath(f.deps.Env)))),
 	)
 
-	return f.dust(lines, origin, len(margin)+lipgloss.Width(digits[len(digits)/2])/2)
+	return f.dust(lines, origin, len(margin)+StringWidth(digits[len(digits)/2])/2)
 }
 
 // outcomeRows count what a run did, one row per outcome that

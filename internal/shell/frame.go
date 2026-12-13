@@ -5,8 +5,6 @@ import (
 	"strings"
 
 	"charm.land/bubbles/v2/key"
-	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/x/ansi"
 
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
@@ -97,9 +95,9 @@ func (a *App) entering(lines []string) []string {
 	for i, l := range lines {
 		switch {
 		case off > 0:
-			out[i] = ansi.Truncate(strings.Repeat(" ", off)+l, a.width, "")
+			out[i] = ui.Truncate(strings.Repeat(" ", off)+l, a.width, "")
 		case off < 0:
-			out[i] = ansi.TruncateLeft(l, -off, "")
+			out[i] = ui.TruncateLeft(l, -off, "")
 		default:
 			out[i] = l
 		}
@@ -140,9 +138,9 @@ func (a *App) titleBar() []string {
 // spread puts a at the start of a line of width w and b at its end;
 // when both do not fit, a gives way.
 func spread(a, b string, w int) string {
-	gap := w - lipgloss.Width(a) - lipgloss.Width(b)
+	gap := w - ui.StringWidth(a) - ui.StringWidth(b)
 	if gap < 1 {
-		return ui.Fit(a, max(w-lipgloss.Width(b)-1, 0)) + " " + b
+		return ui.Fit(a, max(w-ui.StringWidth(b)-1, 0)) + " " + b
 	}
 
 	return a + strings.Repeat(" ", gap) + b
@@ -208,7 +206,7 @@ func (a *App) factLines() []string {
 
 	for i, p := range pairs {
 		labels[i] = th.Label(p[0], th.Hot)
-		widest = max(widest, lipgloss.Width(labels[i]))
+		widest = max(widest, ui.StringWidth(labels[i]))
 	}
 
 	out := make([]string, len(pairs))
@@ -238,12 +236,12 @@ func mastheadLines(facts, keys, logo []string, width int) ([]string, bool) {
 	lw := 0
 
 	for _, l := range logo {
-		lw = max(lw, lipgloss.Width(l))
+		lw = max(lw, ui.StringWidth(l))
 	}
 
 	fw := 0
 	for _, f := range facts {
-		fw = max(fw, lipgloss.Width(f))
+		fw = max(fw, ui.StringWidth(f))
 	}
 
 	fw = min(fw, max(width-lw-gap-1, 0))
@@ -279,7 +277,7 @@ func mastheadLines(facts, keys, logo []string, width int) ([]string, bool) {
 		}
 
 		line = b.String()
-		out[r] = line + strings.Repeat(" ", max(width-lipgloss.Width(line)-lw, 1)) + logo[r]
+		out[r] = line + strings.Repeat(" ", max(width-ui.StringWidth(line)-lw, 1)) + logo[r]
 	}
 
 	return out, fits
@@ -295,7 +293,7 @@ func keyColumns(keys []string, rows, gap int) ([]int, int) {
 	for c := range cols {
 		for r := range rows {
 			if i := c*rows + r; i < len(keys) {
-				widths[c] = max(widths[c], lipgloss.Width(keys[i])+gap)
+				widths[c] = max(widths[c], ui.StringWidth(keys[i])+gap)
 			}
 		}
 
@@ -377,7 +375,7 @@ func (a *App) helpLines(height int) []string {
 	// The key column is as wide as the widest key, as the eye sees it.
 	keyColumn := 0
 	for _, e := range entries {
-		keyColumn = max(keyColumn, lipgloss.Width(th.Chip(e.key)))
+		keyColumn = max(keyColumn, ui.StringWidth(th.Chip(e.key)))
 	}
 
 	rows := max(height-headingRows, 1)

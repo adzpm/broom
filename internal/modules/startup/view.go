@@ -124,7 +124,7 @@ func (s *screen) viewReview() string {
 		pane := ui.Box(s.pane(sideText, true), sideText, bodyHeight)
 		sep := strings.TrimSuffix(strings.Repeat(th.Rule.Render("│")+"\n", bodyHeight), "\n")
 
-		body := lipgloss.JoinHorizontal(lipgloss.Top, s.tree.View(), sep, " ", pane)
+		body := ui.JoinHorizontal(s.tree.View(), sep, " ", pane)
 		lines := append(strings.Split(body, "\n"), th.Line(s.width), bottom)
 
 		return ui.Box(lines, s.width, s.height)
@@ -793,7 +793,7 @@ func cut(text string, width int) []string {
 	)
 
 	for _, r := range text {
-		w := lipgloss.Width(string(r))
+		w := ui.StringWidth(string(r))
 
 		if used+w > width && used > 0 {
 			pieces = append(pieces, piece.String())

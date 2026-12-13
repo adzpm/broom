@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
-	"charm.land/lipgloss/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -158,7 +157,7 @@ func TestHomeFitsTheTerminalExactlyWithAnyNumberOfModules(t *testing.T) {
 				require.Len(t, lines, size.h, "%d modules at %dx%d, step %d", count, size.w, size.h, step)
 
 				for _, line := range lines {
-					require.LessOrEqual(t, lipgloss.Width(line), size.w,
+					require.LessOrEqual(t, ui.StringWidth(line), size.w,
 						"%d modules at %dx%d, step %d: %q", count, size.w, size.h, step, line)
 				}
 

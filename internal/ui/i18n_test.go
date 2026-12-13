@@ -5,7 +5,6 @@ import (
 	"strings"
 	"testing"
 
-	"charm.land/lipgloss/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -86,7 +85,7 @@ func TestTheFlowFitsWordsOfAnyLengthAndWidth(t *testing.T) {
 				require.Len(t, lines, size.height, "%s %s at %dx%d", lang.name, state, size.width, size.height)
 
 				for _, line := range lines {
-					require.Equal(t, size.width, lipgloss.Width(line),
+					require.Equal(t, size.width, StringWidth(line),
 						"%s %s at %dx%d: %q", lang.name, state, size.width, size.height, line)
 				}
 			}

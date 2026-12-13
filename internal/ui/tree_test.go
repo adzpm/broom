@@ -263,7 +263,7 @@ func TestTreeViewFitsItsAreaExactly(t *testing.T) {
 		require.Len(t, lines, 12)
 
 		for _, line := range lines {
-			assert.Equal(t, width, lipgloss.Width(line), "width %d: %q", width, line)
+			assert.Equal(t, width, StringWidth(line), "width %d: %q", width, line)
 		}
 	}
 }

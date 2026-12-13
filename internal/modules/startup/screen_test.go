@@ -686,7 +686,7 @@ func TestTheScreenFillsExactlyTheSpaceItIsGiven(t *testing.T) {
 			require.Len(t, lines, height, "%s at %dx%d", state, width, height)
 
 			for i, line := range lines {
-				require.Equal(t, width, lipgloss.Width(line), "%s at %dx%d, line %d: %q", state, width, height, i, line)
+				require.Equal(t, width, ui.StringWidth(line), "%s at %dx%d, line %d: %q", state, width, height, i, line)
 			}
 		}
 	}
@@ -758,7 +758,7 @@ func TestKeysOfEveryState(t *testing.T) {
 
 	fits := func(state string) {
 		t.Helper()
-		assert.LessOrEqual(t, lipgloss.Width(footer()), 80, "%s: %q", state, footer())
+		assert.LessOrEqual(t, ui.StringWidth(footer()), 80, "%s: %q", state, footer())
 	}
 
 	fits("scanning")

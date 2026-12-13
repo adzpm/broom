@@ -104,7 +104,7 @@ func (s *Screen) viewScanning() []string {
 	lines := []string{
 		"",
 		margin + s.spin.View() + " " + th.Heading(i18n.T("diskusage.measuring")) + " " +
-			ui.FitMiddle(what, s.textWidth()-lipgloss.Width(s.spin.View()+" "+th.Upper(i18n.T("diskusage.measuring"))+" ")),
+			ui.FitMiddle(what, s.textWidth()-ui.StringWidth(s.spin.View()+" "+th.Upper(i18n.T("diskusage.measuring"))+" ")),
 		margin + th.Muted.Render(i18n.T("flow.nothing_changed")),
 		"",
 		margin + i18n.N("diskusage.entries_so_far", p.Entries(), "size", i18n.Bytes(p.Bytes()), "time", seconds(elapsed)),
@@ -217,11 +217,11 @@ func (s *Screen) renderRow(r Row, current bool, total int64) string {
 
 	left := cursor + padLeft(size, sizeColumn) + "  " + padLeft(pct, percentColumn) + "  " + bar + "  "
 
-	room := s.width - lipgloss.Width(left)
+	room := s.width - ui.StringWidth(left)
 
 	if mark != "" {
 		mark = "  [" + mark + "]"
-		room -= lipgloss.Width(mark)
+		room -= ui.StringWidth(mark)
 	}
 
 	label := ui.FitMiddle(name, max(room, 1))
@@ -347,7 +347,7 @@ func (s *Screen) noteLine() string {
 }
 
 func padLeft(text string, width int) string {
-	return strings.Repeat(" ", max(width-lipgloss.Width(text), 0)) + text
+	return strings.Repeat(" ", max(width-ui.StringWidth(text), 0)) + text
 }
 
 // items counts entries for display: "1 item", "12,345 items", as the

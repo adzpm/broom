@@ -7,7 +7,6 @@ import (
 	"testing"
 	"time"
 
-	"charm.land/lipgloss/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -246,7 +245,7 @@ func TestConfirmationKeepsTheEndOfLongPaths(t *testing.T) {
 		"the beginning stays too")
 
 	for line := range strings.SplitSeq(x.flow.View(80, 20), "\n") {
-		assert.Equal(t, 80, lipgloss.Width(line))
+		assert.Equal(t, 80, StringWidth(line))
 	}
 }
 
@@ -267,12 +266,12 @@ func TestFitMiddle(t *testing.T) {
 	const path = "~/Library/Application Support/MobileSync/Backup/00008030-001C29E82E38802E"
 
 	assert.Equal(t, path, FitMiddle(path, 200), "what fits is left alone")
-	assert.Equal(t, path, FitMiddle(path, lipgloss.Width(path)))
+	assert.Equal(t, path, FitMiddle(path, StringWidth(path)))
 
 	for _, width := range []int{60, 40, 20, 10, 3} {
 		got := FitMiddle(path, width)
 
-		assert.Equal(t, width, lipgloss.Width(got), got)
+		assert.Equal(t, width, StringWidth(got), got)
 		assert.True(t, strings.HasPrefix(got, "~"), got)
 		assert.True(t, strings.HasSuffix(got, "E"), got)
 		assert.Contains(t, got, "…")

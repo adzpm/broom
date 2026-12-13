@@ -509,7 +509,7 @@ func TestViewsFitTheirAreaExactly(t *testing.T) {
 			require.Len(t, lines, size[1], "%s at %dx%d", state, size[0], size[1])
 
 			for i, line := range lines {
-				require.Equal(t, size[0], lipgloss.Width(line), "%s at %dx%d, line %d: %q",
+				require.Equal(t, size[0], ui.StringWidth(line), "%s at %dx%d, line %d: %q",
 					state, size[0], size[1], i, ansi.Strip(line))
 			}
 		}

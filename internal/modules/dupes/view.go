@@ -6,8 +6,6 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/lipgloss/v2"
-
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
@@ -323,7 +321,7 @@ func (s *Screen) groupDetails(g *Group, current *Copy, rows int) []string {
 	// Why it is an estimate is said in full where there is room, and
 	// on the confirmation and the summary in any case.
 	estimate := " " + i18n.T("dupes.estimate_long")
-	if lipgloss.Width(head+estimate) > s.textWidth() {
+	if ui.StringWidth(head+estimate) > s.textWidth() {
 		estimate = " " + i18n.T("dupes.estimate_short")
 	}
 
@@ -406,7 +404,7 @@ func (s *Screen) copyLine(g *Group, c *Copy, current bool) string {
 	}
 
 	prefix := margin + mark + role + "  " + date(c.Born) + "  " + date(c.Modified) + "  "
-	path := ui.FitMiddle(s.show(c.Path), s.width-lipgloss.Width(prefix)-1)
+	path := ui.FitMiddle(s.show(c.Path), s.width-ui.StringWidth(prefix)-1)
 
 	if current {
 		path = th.Current.Render(path)
@@ -577,11 +575,11 @@ func (s *Screen) confirmList(rows int) []string {
 		case l.stays:
 			prefix := margin + th.Good.Render(ui.PadRight(i18n.Text(badgeStays), markWidth())) +
 				strings.Repeat(" ", sizeColumn) + "  "
-			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-lipgloss.Width(prefix)-1))
+			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-ui.StringWidth(prefix)-1))
 		default:
 			prefix := margin + th.Warn.Render(ui.PadRight(i18n.T("flow.to_trash"), markWidth())) +
 				padLeft(i18n.Bytes(l.size), sizeColumn) + "  "
-			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-lipgloss.Width(prefix)-1))
+			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-ui.StringWidth(prefix)-1))
 		}
 	}
 
@@ -611,7 +609,7 @@ func markWidth() int {
 
 // padLeft right-aligns s in a column of the given width.
 func padLeft(text string, width int) string {
-	return strings.Repeat(" ", max(width-lipgloss.Width(text), 0)) + text
+	return strings.Repeat(" ", max(width-ui.StringWidth(text), 0)) + text
 }
 
 func (s *Screen) viewMoving() []string {
@@ -729,7 +727,7 @@ func (s *Screen) leftAlone(left []safedelete.Result, room int) []string {
 		}
 
 		why := " · " + ui.Explain(r.Err)
-		path := ui.FitMiddle(s.show(r.Item.Finding.Path), s.textWidth()-len(margin)-lipgloss.Width(why))
+		path := ui.FitMiddle(s.show(r.Item.Finding.Path), s.textWidth()-len(margin)-ui.StringWidth(why))
 
 		lines = append(lines, margin+margin+th.Bad.Render(path)+th.Muted.Render(why))
 	}
