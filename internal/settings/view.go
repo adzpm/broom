@@ -173,7 +173,8 @@ func (s *Screen) viewMain(width int) []string {
 	lines := []string{"", margin + th.Heading(i18n.T("settings.heading")), ""}
 
 	for _, w := range s.cfg.Warnings() {
-		lines = append(lines, s.wrapped("! "+i18n.Text(w), width, th.Warn.Render)...)
+		text := strings.ReplaceAll(i18n.Text(w), s.env.Home+"/", "~/")
+		lines = append(lines, s.wrapped("! "+text, width, th.Warn.Render)...)
 	}
 
 	if len(s.cfg.Problems) > 0 {

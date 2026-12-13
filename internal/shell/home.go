@@ -168,8 +168,12 @@ func (a *App) configLines() []string {
 
 	// What could not be read of the configuration, in plain sight:
 	// each on one line, cut to the width.
+	// The file is named on the line above: each warning says only
+	// what is wrong with it.
 	for _, w := range cfg.Warnings() {
-		lines = append(lines, indent+th.Warn.Render(ui.Fit("! "+i18n.Text(w), max(a.width-len(indent), 1))))
+		text := strings.TrimPrefix(i18n.Text(w), cfg.Path+": ")
+		text = strings.ReplaceAll(text, a.deps.Env.Home+"/", "~/")
+		lines = append(lines, indent+th.Warn.Render(ui.Fit("! "+text, max(a.width-len(indent), 1))))
 	}
 
 	if cfg.Degraded() {

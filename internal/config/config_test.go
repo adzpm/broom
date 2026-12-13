@@ -121,6 +121,7 @@ func TestABrokenFileFallsBackAndSaysSo(t *testing.T) {
 
 			if c.protective {
 				require.ErrorIs(t, cfg.Protective(), c.is)
+				require.ErrorIs(t, Save(e, cfg), ErrLossy, "what could not be read is not written over")
 			}
 		})
 	}

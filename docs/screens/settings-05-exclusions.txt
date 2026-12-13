@@ -1,0 +1,24 @@
+ ╱╱ broom   SETTINGS                                             SANDBOX  saved
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  EXCLUSIONS
+
+  Paths broom never scans and never removes, with everything inside. They only
+  add protection: what macOS and broom protect stays protected whatever is
+  here.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  add   d  remove   esc  back   ?  help

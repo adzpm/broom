@@ -1,0 +1,24 @@
+ ╱╱ broom   SETTINGS   SANDBOX  ~/Library/Application Support/broom/config.json
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SETTINGS
+
+    Language                               Automatic (English)
+    Motion                                 Automatic
+  ▶ Large files: at least                  [100 MB                             …
+    Old files: not opened or changed for   1y
+    Old files: at least                    10 MB
+    Duplicates: at least                   1.0 MB
+    Exclusions                             0 paths
+    Rules                                  68 of 68 on
+
+  files at least this size are large. Default: 100 MB. Sizes like 100MB or
+  1.5GB, ages like 1y, 18m (months), 6w or 90d.
+
+
+
+
+
+
+
+  enter  save   esc  cancel

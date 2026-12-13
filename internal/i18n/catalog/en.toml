@@ -740,6 +740,7 @@ config_dupes_folder = "{path}: folder to search for duplicates is not an absolut
 config_dupes_size = "{path}: smallest duplicate size is negative: {value}"
 inherited = "it is set in the configuration file of an earlier version; change it there"
 read_only = "the configuration was written by a newer broom and is not saved over"
+lossy = "the configuration file could not be read in full; fix it in a text editor first, so that nothing it says is lost"
 settings_path = "the settings file is not a plain file in a plain folder: {path}"
 
 # Large and old files.

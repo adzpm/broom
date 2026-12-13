@@ -306,7 +306,7 @@ func TestANewerFileIsNotSavedOver(t *testing.T) {
 	require.NoError(t, os.WriteFile(f.env.ConfigPath(), []byte(`{"version": 9, "exclude": ["/opt/a"]}`), 0o600))
 
 	f.open(config.Load(f.env))
-	assert.Contains(t, f.view(), "newer broom")
+	assert.Contains(t, f.view(), "written by a newer")
 
 	f.press("right")
 	assert.Contains(t, f.view(), "Not saved")
@@ -348,4 +348,22 @@ func TestTheScreenKeepsItsShapeInEveryLanguage(t *testing.T) {
 			}
 		}
 	}
+}
+
+// A file that could not be read in full is not saved over: what it
+// says that could not be read (an exclusion under a misspelled key)
+// would be lost.
+func TestAFileReadInPartIsNotSavedOver(t *testing.T) {
+	f := newFixture(t)
+	require.NoError(t, os.MkdirAll(f.env.ConfigDir, 0o700))
+	require.NoError(t, os.WriteFile(f.env.ConfigPath(), []byte(`{"exlude": ["~/Music"]}`), 0o600))
+
+	f.open(config.Load(f.env))
+	f.press("right")
+	assert.Contains(t, f.view(), "Not saved")
+	assert.Contains(t, f.view(), "fix it in a text editor first")
+
+	data, err := os.ReadFile(f.env.ConfigPath())
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"exlude": ["~/Music"]}`, string(data))
 }

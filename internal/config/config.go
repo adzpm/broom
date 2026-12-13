@@ -97,6 +97,10 @@ var (
 	// what is in force.
 	ErrNotInForce = errors.New("nothing was changed: the configuration could not be read in full, " +
 		"so an exclusion or a switched-off rule may not be in force; fix it (see 'broom config path') and run again")
+	// ErrLossy: the configuration cannot be saved over because part of
+	// it could not be read, and saving would lose that part.
+	ErrLossy = errors.New("the configuration file could not be read in full; fix it in a text editor first, " +
+		"so that nothing it says is lost")
 	// ErrReadOnly: the configuration cannot be saved over (it was
 	// written by a newer broom).
 	ErrReadOnly = errors.New("the configuration was written by a newer broom and is not saved over")
@@ -153,6 +157,10 @@ type Config struct {
 	// Moving is set while the configuration is read from the file of
 	// an earlier version: saving writes the new file.
 	Moving bool
+	// Lossy is set when part of the file could not be read: saving
+	// over it would lose what it says (a misspelled key, an exclusion
+	// written as a pattern), so it is not saved over until it is fixed.
+	Lossy bool
 }
 
 // Duplicates is what the duplicate finder searches. The zero value is
@@ -241,7 +249,9 @@ func Load(e env.Env) Config {
 		if !found {
 			// No file in the new place: the old one is the
 			// configuration, and saving moves it.
-			old.Path, old.Moving = path, true
+			// The old file is never written, so saving loses nothing
+			// of it, read in full or not.
+			old.Path, old.Moving, old.Lossy = path, true, false
 			cfg, found = old, true
 
 			continue
@@ -266,6 +276,7 @@ func readFile(e env.Env, path string) (Config, bool) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		cfg.problemf(true, "%s: %w: %w", path, ErrUnreadable, err)
+		cfg.Lossy = true
 
 		return cfg, true
 	}
@@ -617,6 +628,7 @@ func (c *Config) parse(e env.Env, path string, data []byte) {
 	err := json.Unmarshal(data, &raw)
 	if err != nil || raw == nil {
 		c.problemf(true, "%s: %w (%w)", path, ErrNotJSON, errOr(err, "not an object"))
+		c.Lossy = true
 
 		return
 	}
@@ -635,6 +647,7 @@ func (c *Config) parse(e env.Env, path string, data []byte) {
 	for _, name := range slices.Sorted(maps.Keys(raw)) {
 		if !slices.Contains(fields, name) {
 			c.problemf(true, "%s: %w: %q", path, ErrUnknownSetting, name)
+			c.Lossy = true
 		}
 	}
 
@@ -703,6 +716,7 @@ func (c *Config) parseExclude(e env.Env, path string, raw json.RawMessage) {
 	err := json.Unmarshal(raw, &list)
 	if err != nil {
 		c.problemf(true, "%s: %w: exclude", path, ErrBadValue)
+		c.Lossy = true
 
 		return
 	}
@@ -713,6 +727,7 @@ func (c *Config) parseExclude(e env.Env, path string, raw json.RawMessage) {
 		err := json.Unmarshal(item, &exclusion)
 		if err != nil {
 			c.problemf(true, "%s: %w: exclude", path, ErrBadValue)
+			c.Lossy = true
 
 			continue
 		}
@@ -720,6 +735,7 @@ func (c *Config) parseExclude(e env.Env, path string, raw json.RawMessage) {
 		clean, err := CheckExclusion(e, exclusion)
 		if err != nil {
 			c.problemf(true, "%s: %w: %q", path, err, exclusion)
+			c.Lossy = true
 
 			continue
 		}
@@ -740,6 +756,7 @@ func (c *Config) parseRules(path string, raw json.RawMessage) {
 	err := json.Unmarshal(raw, &rules)
 	if err != nil {
 		c.problemf(true, "%s: %w: rules", path, ErrBadValue)
+		c.Lossy = true
 
 		return
 	}
@@ -750,6 +767,7 @@ func (c *Config) parseRules(path string, raw json.RawMessage) {
 		err := json.Unmarshal(rules[id], &on)
 		if err != nil {
 			c.problemf(true, "%s: %w: rules: %q", path, ErrBadValue, id)
+			c.Lossy = true
 
 			continue
 		}
@@ -816,10 +834,15 @@ func (c *Config) parseModules(path string, raw json.RawMessage) {
 
 // Save writes the configuration to the file of the environment
 // (e.ConfigPath()), atomically and for the user alone. A configuration
-// read from a newer file is not saved over it (ErrReadOnly).
+// read from a newer file is not saved over it (ErrReadOnly), and
+// neither is one read from a file that could not be read in full
+// (ErrLossy).
 func Save(e env.Env, c Config) error {
-	if c.ReadOnly {
+	switch {
+	case c.ReadOnly:
 		return ErrReadOnly
+	case c.Lossy:
+		return ErrLossy
 	}
 
 	data, err := c.Encode(e)

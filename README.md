@@ -27,7 +27,8 @@ are here.
 - [Rules](#rules)
 - [Large and old files](#large-and-old-files)
 - [Startup items](#startup-items)
-- [Configuration](#configuration)
+- [Settings and configuration](#settings-and-configuration)
+- [Languages](#languages)
 - [How removal is kept safe](#how-removal-is-kept-safe)
 - [Full Disk Access](#full-disk-access)
 - [Development](#development)
@@ -74,8 +75,8 @@ the public module proxy, which does not have broom, and the install fails.
 With it Go fetches from GitHub directly, with your git credentials.
 
 To update, pull and install again. To remove broom, delete the binary; what
-it leaves is its log in `~/Library/Logs/broom` and, if you wrote one, the
-configuration in `~/.config/broom`.
+it leaves is its log in `~/Library/Logs/broom` and, if you changed any, its
+settings in `~/Library/Application Support/broom`.
 
 ## The interface
 
@@ -91,6 +92,7 @@ Run `broom`.
 | `a` / `n` | select what broom suggests / nothing |
 | `c` | clean what is selected (lists every entry and asks first) |
 | `r` | scan again |
+| `s` | settings (on the main screen) |
 | `?` | help |
 | `esc` | back |
 | `q` | quit |
@@ -114,7 +116,11 @@ seconds without a key, and then costs nothing.
 
 `BROOM_REDUCED_MOTION=1` turns all of it off: springs jump to where they
 go, and no frame is drawn that a key or the work did not ask for. Output
-that is not a terminal never animates. With `NO_COLOR` the cursor is a
+that is not a terminal never animates. The setting *Motion* (see
+[Settings](#settings-and-configuration)) is Automatic, On or Off:
+Automatic also stops all motion when *Reduce motion* is on in the
+Accessibility settings of macOS; `BROOM_REDUCED_MOTION=1` wins over the
+setting. With `NO_COLOR` the cursor is a
 reversed band with a `▶`, and every state is a word or a shape, not only
 a color.
 
@@ -246,6 +252,9 @@ broom clean --yes          # remove without asking
 broom clean --yes --rule npm-cache --rule go-build-cache
 broom undo                 # list the runs that moved something to the Trash
 broom undo --last          # put back what the most recent of them trashed
+broom config get           # every setting and its value
+broom config set language ru
+broom --lang ru scan       # in Russian this once
 broom --version
 ```
 
@@ -726,15 +735,38 @@ every user but its format is not documented, so when broom does not
 recognize it, it says that login items could not be read instead of
 guessing, and the details of every item read from it name the source.
 
-## Configuration
+## Settings and configuration
 
-Optional, at `~/.config/broom/config.json` (or under `$XDG_CONFIG_HOME`):
+Press `s` on the main screen. A change is saved at once, as macOS saves
+its own settings, and takes effect at once:
+
+| Setting | |
+|---|---|
+| Language | Automatic, or one of the languages broom speaks, each in its own name |
+| Motion | Automatic, On or Off (see [Motion](#motion)) |
+| Large files: at least, Old files: ... | the limits of the large and old files scan |
+| Duplicates: at least | the smallest file the duplicate finder compares |
+| Exclusions | paths broom never scans and never removes, with everything inside |
+| Rules | every rule of every module, on or off |
+
+Taking an exclusion away is the one change that lets broom reach more, so
+it asks first. From the command line, `broom config path`, `broom config
+get [key]` and `broom config set <key> <value>` do the same (`broom config
+--help` lists the keys).
+
+The settings are a JSON file, `~/Library/Application
+Support/broom/config.json`, written atomically and readable by you alone
+(0600):
 
 ```json
 {
+  "version": 1,
+  "language": "ru",
+  "motion": "auto",
   "exclude": ["~/Library/Caches/com.example.keep"],
   "rules": {"trash": false},
-  "duplicates": {"folders": ["~/Pictures", "/Volumes/Archive"], "min_size": 1000000}
+  "duplicates": {"folders": ["~/Pictures", "/Volumes/Archive"], "min_size": 1000000},
+  "modules": {"large": {"min-size": "1GB", "older-than": "2y", "old-min-size": "10MB"}}
 }
 ```
 
@@ -745,14 +777,51 @@ Optional, at `~/.config/broom/config.json` (or under `$XDG_CONFIG_HOME`):
 - `duplicates.folders`: the folders the duplicate finder searches instead
   of the home directory. `duplicates.min_size`: the smallest file it
   compares, in bytes (default 1000000).
+- `modules`: the limits of a module's scan, as its flags take them; a
+  flag given on the command line wins.
 
-A configuration broom cannot honor stops it rather than being ignored: a
-file that cannot be parsed, a rule ID that does not exist, an exclusion
-written as a pattern, a file in both `~/.config/broom` and
-`$XDG_CONFIG_HOME/broom`. An exclusion that names nothing on disk is
-reported as a warning, and so is a switch for the rule of an application
+**Settings only add protection.** An exclusion or a rule switched off
+keeps broom away from more, never from less: nothing in the file can
+reach the paths broom always protects (the system, your keys, cloud
+storage, the libraries of Photos and Music, ...), and what you made goes
+to the Trash, never away for good, whatever the file says.
+
+A file broom cannot read in full never stops it: what can be read of it
+is used, the rest is the default, and every problem is a warning on the
+main screen and in the output of `scan` and `clean`. When something that
+may protect a path could not be read (the file is not JSON, an exclusion
+is written as a pattern, a rule ID is misspelled, a setting is unknown),
+the command line removes nothing (`clean` and `startup` exit with an
+error) until the file is fixed; a dry run still shows what would go. A
+file written by a newer broom is read for its exclusions and switched-off
+rules only, and is never saved over. An exclusion that names nothing on
+disk is a warning, and so is a switch for the rule of an application
 (`uninstall-...`) that is not installed right now: applications come and
 go. `scan` and `clean` say which file they read.
+
+Earlier versions kept the file in `~/.config/broom/config.json` (or under
+`$XDG_CONFIG_HOME`). Such a file is still read and never written: while
+there is no file in the new place it is the configuration, and the first
+change saves everything in the new place; after that, what the old file
+excludes or switches off still counts, and the settings screen marks it
+`old file`.
+
+## Languages
+
+broom speaks English and Russian; other languages join as their catalogs
+are written (see [docs/TRANSLATING.md](docs/TRANSLATING.md)). The language
+is the first of:
+
+1. `--lang` or `BROOM_LANG` (`en`, `ru`, ...),
+2. the setting *Language*,
+3. `LC_ALL`, `LC_MESSAGES`, `LANG` (`ru_RU.UTF-8`),
+4. the languages of macOS (System Settings > General > Language & Region),
+5. English,
+
+that names a language broom has a catalog for. Numbers, sizes and dates are
+written the way the language writes them (`1,5 ГБ`). What is for programs
+stays English in every language: `--json`, the names of commands and flags,
+the removal log, the configuration file.
 
 ## How removal is kept safe
 
