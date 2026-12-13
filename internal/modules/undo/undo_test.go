@@ -187,7 +187,7 @@ func TestScreenReadsTheLogWhenOpened(t *testing.T) {
 	cmd := x.screen.Init()
 	assert.Equal(t, stateLoading, x.screen.state)
 	assert.Equal(t, "reading the log", x.screen.Status())
-	assert.Contains(t, x.view(), "Reading the removal log")
+	assert.Contains(t, x.view(), "READING THE REMOVAL LOG")
 	assert.Contains(t, x.view(), "nothing is changed on disk")
 	assert.False(t, x.screen.Busy())
 	assert.False(t, x.screen.Capturing())
@@ -209,7 +209,7 @@ func TestScreenWithoutHistory(t *testing.T) {
 	x.open()
 
 	view := x.view()
-	assert.Contains(t, view, "Nothing to undo.")
+	assert.Contains(t, view, "NOTHING TO UNDO")
 	assert.Contains(t, view, "1 run removed entries permanently. What is removed permanently cannot be")
 
 	assert.Nil(t, x.keys("u", "space", "y"), "nothing to act on")
@@ -228,15 +228,15 @@ func TestScreenListsRunsAndWhereTheirEntriesStand(t *testing.T) {
 
 	view := x.view()
 	rows := strings.Split(view, "\n")
-	assert.Regexp(t, `^▌?\s*\[ \] ▾ 2026-01-02 15:04:\d\d · test\s+1 item\s+4\.1 kB$`, strings.TrimRight(rows[0], " "))
-	assert.Regexp(t, `\[ \]\s+~/Documents/project\s+4\.1 kB`, rows[1])
-	assert.Regexp(t, `\[ \] ▾ 2026-01-02 15:04:\d\d · test\s+2 items\s+8\.2 kB`, rows[2])
-	assert.Regexp(t, `\[ \]\s+~/Documents/report\.pdf  path is taken\s+4\.1 kB`, rows[3])
-	assert.Regexp(t, ` · \s+~/Pictures/photo\.jpg  not in the Trash\s+4\.1 kB`, rows[4],
+	assert.Regexp(t, `^▶?\s*◻ ▾ 2026-01-02 15:04:\d\d · test\s+1 item\s+4\.1 kB$`, strings.TrimRight(rows[0], " "))
+	assert.Regexp(t, `◻\s+~/Documents/project\s+4\.1 kB`, rows[1])
+	assert.Regexp(t, `◻ ▾ 2026-01-02 15:04:\d\d · test\s+2 items\s+8\.2 kB`, rows[2])
+	assert.Regexp(t, `◻\s+~/Documents/report\.pdf  PATH IS TAKEN\s+4\.1 kB`, rows[3])
+	assert.Regexp(t, ` · \s+~/Pictures/photo\.jpg  NOT IN THE TRASH\s+4\.1 kB`, rows[4],
 		"an entry that is gone cannot be checked")
-	assert.Regexp(t, `▸ Removed permanently  cannot be restored\s+1 item`, rows[5])
+	assert.Regexp(t, `▸ Removed permanently  CANNOT BE RESTORED\s+1 item`, rows[5])
 
-	assert.Contains(t, view, "Selected 0 of 2 that can be restored · ≈ 0 B", "nothing is selected for the user")
+	assert.Contains(t, view, "≈ 0 B   SELECTED 0 OF 2 THAT CAN BE RESTORED", "nothing is selected for the user")
 }
 
 func TestScreenDetails(t *testing.T) {
@@ -288,10 +288,10 @@ func TestScreenSaysWhenItCannotLookIntoTheTrash(t *testing.T) {
 	x.keys("down")
 
 	view := x.view()
-	assert.Contains(t, view, "~/Documents/project  cannot be checked")
+	assert.Contains(t, view, "~/Documents/project  CANNOT BE CHECKED")
 	assert.Contains(t, view, "Cannot be restored · no access")
 	assert.Contains(t, view, "Grant Full Disk Access to your terminal")
-	assert.Contains(t, view, "Selected 0 of 0 that can be restored")
+	assert.Contains(t, view, "SELECTED 0 OF 0 THAT CAN BE RESTORED")
 
 	x.keys("space", "u")
 	assert.Equal(t, stateReview, x.screen.state, "what cannot be checked cannot be selected")
@@ -345,7 +345,7 @@ func TestScreenRestoresWhatWasConfirmed(t *testing.T) {
 	assert.Equal(t, "confirm", x.screen.Status())
 
 	view := x.view()
-	assert.Contains(t, view, "Restore 2 items · ≈ 8.2 kB")
+	assert.Contains(t, view, "RESTORE 2 ITEMS · ≈ 8.2 kB")
 	assert.Contains(t, view, "4.1 kB  ~/Documents/report.pdf")
 	assert.Contains(t, view, "4.1 kB  ~/Pictures/photo.jpg")
 	assert.Contains(t, view, "Nothing is replaced. Every restore is written to the log.")
@@ -363,14 +363,14 @@ func TestScreenRestoresWhatWasConfirmed(t *testing.T) {
 	cmd := x.keys("y")
 	require.Equal(t, stateRestoring, x.screen.state)
 	assert.True(t, x.screen.Busy(), "the shell does not quit in the middle of a restore")
-	assert.Contains(t, x.view(), "Restoring")
+	assert.Contains(t, x.view(), "RESTORING")
 
 	x.deliver(cmd)
 	require.Equal(t, stateSummary, x.screen.state)
 	assert.False(t, x.screen.Busy())
 
 	view = x.view()
-	assert.Contains(t, view, "Done · ≈ 8.2 kB put back")
+	assert.Contains(t, view, "DONE · ≈ 8.2 kB put back")
 	assert.Contains(t, view, "Restored   2 items")
 	assert.Contains(t, view, "Log: ~/Library/Logs/broom/removals.jsonl")
 
@@ -384,9 +384,9 @@ func TestScreenRestoresWhatWasConfirmed(t *testing.T) {
 	require.Equal(t, stateReview, x.screen.state)
 
 	x.keys("down", "down", "enter")
-	assert.Contains(t, x.view(), "nothing left in the Trash")
-	assert.Contains(t, x.view(), "~/Documents/report.pdf  restored")
-	assert.Contains(t, x.view(), "Selected 0 of 1 that can be restored")
+	assert.Contains(t, x.view(), "NOTHING LEFT IN THE TRASH")
+	assert.Contains(t, x.view(), "~/Documents/report.pdf  RESTORED")
+	assert.Contains(t, x.view(), "SELECTED 0 OF 1 THAT CAN BE RESTORED")
 }
 
 func TestScreenNeverReplacesWhatIsAtTheOriginalPath(t *testing.T) {
@@ -398,7 +398,7 @@ func TestScreenNeverReplacesWhatIsAtTheOriginalPath(t *testing.T) {
 	require.Equal(t, stateConfirm, x.screen.state)
 
 	view := x.view()
-	assert.Contains(t, view, "Restore 1 item · ≈ 4.1 kB")
+	assert.Contains(t, view, "RESTORE 1 ITEM · ≈ 4.1 kB")
 	assert.Contains(t, view, "! 1 item has something else at the original path now and will stay in the")
 	assert.Contains(t, view, "Press b to put it next to that under a new")
 	assert.NotContains(t, view, "report.pdf")
@@ -406,12 +406,12 @@ func TestScreenNeverReplacesWhatIsAtTheOriginalPath(t *testing.T) {
 	x.keys("b")
 
 	view = x.view()
-	assert.Contains(t, view, "Restore 2 items · ≈ 8.2 kB")
+	assert.Contains(t, view, "RESTORE 2 ITEMS · ≈ 8.2 kB")
 	assert.Contains(t, view, "will be put next to")
 	assert.Contains(t, view, "4.1 kB  new name  ~/Documents/report 2.pdf")
 
 	x.keys("b")
-	assert.Contains(t, x.view(), "Restore 1 item ")
+	assert.Contains(t, x.view(), "RESTORE 1 ITEM ")
 
 	x.keys("b")
 	x.deliver(x.keys("y"))
@@ -447,14 +447,14 @@ func TestScreenBringsBackTheFolderOfAnEntryFirst(t *testing.T) {
 	x.keys("down", "down", "enter", "down") // the file of the older run
 
 	view := x.view()
-	assert.Contains(t, view, "~/Movies/Project/raw.mov  with its folder")
+	assert.Contains(t, view, "~/Movies/Project/raw.mov  WITH ITS FOLDER")
 	assert.Contains(t, view, "so is the folder it was in. That folder comes back first")
 
 	x.keys("space", "u")
 	require.Equal(t, stateConfirm, x.screen.state)
 
 	view = x.view()
-	assert.Contains(t, view, "Restore 2 items · ≈ 8.2 kB")
+	assert.Contains(t, view, "RESTORE 2 ITEMS · ≈ 8.2 kB")
 	assert.Contains(t, view, "! 1 folder is in the Trash too and held what you selected. It comes back")
 	assert.Contains(t, view, "first, with everything in it: ~/Movies/Project")
 	assert.Regexp(t, `4\.1 kB  ~/Movies/Project\s*\n\s+4\.1 kB  ~/Movies/Project/raw\.mov`, view,
@@ -464,7 +464,7 @@ func TestScreenBringsBackTheFolderOfAnEntryFirst(t *testing.T) {
 	x.deliver(x.keys("y"))
 
 	view = x.view()
-	assert.Contains(t, view, "Done · ≈ 8.2 kB put back")
+	assert.Contains(t, view, "DONE · ≈ 8.2 kB put back")
 	assert.Contains(t, view, "Restored   2 items")
 	assert.NotContains(t, view, "Made")
 
@@ -498,7 +498,7 @@ func TestScreenReportsWhatChangedSinceTheListWasRead(t *testing.T) {
 	x.keys("u")
 
 	view := x.view()
-	assert.Contains(t, view, "Restore 1 item · ≈ 4.1 kB")
+	assert.Contains(t, view, "RESTORE 1 ITEM · ≈ 4.1 kB")
 	assert.Contains(t, view, "! 1 item will be left alone: no longer in the Trash")
 
 	// And once more between the confirmation and the restore.
@@ -507,7 +507,7 @@ func TestScreenReportsWhatChangedSinceTheListWasRead(t *testing.T) {
 	x.deliver(x.keys("y"))
 
 	view = x.view()
-	assert.Contains(t, view, "Finished with problems · ≈ 0 B put back")
+	assert.Contains(t, view, "FINISHED WITH PROBLEMS · ≈ 0 B put back")
 	assert.Contains(t, view, "Skipped    1 item")
 	assert.Contains(t, view, "~/Pictures/photo.jpg · no longer in the Trash")
 }
@@ -538,7 +538,7 @@ func TestScreenRestoreCanBeStopped(t *testing.T) {
 	x.deliver(cmd)
 
 	view := x.view()
-	assert.Contains(t, view, "Finished with problems")
+	assert.Contains(t, view, "FINISHED WITH PROBLEMS")
 	assert.Regexp(t, `Canceled\s+2 items\s+not touched`, view)
 	assert.False(t, envtest.Exists(t, x.report))
 }
@@ -682,7 +682,7 @@ func TestScreenLongConfirmationScrolls(t *testing.T) {
 	x.keys("space", "u")
 
 	view := x.view()
-	assert.Contains(t, view, "Restore 30 items")
+	assert.Contains(t, view, "RESTORE 30 ITEMS")
 	assert.Contains(t, view, "Showing 1 to ")
 	assert.Contains(t, view, "~/Documents/notes/a.txt")
 

@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"time"
 
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
@@ -162,6 +163,10 @@ type revealedMsg struct{ err error }
 
 // Update handles a message.
 func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
+	if f, ok := msg.(ui.FrameMsg); ok {
+		return s, s.frame(f)
+	}
+
 	if bg, ok := msg.(tea.BackgroundColorMsg); ok {
 		s.theme = ui.NewTheme(bg.IsDark())
 	}
@@ -363,9 +368,10 @@ func (s *Screen) scanningView(width, height int) []string {
 
 	lines := []string{
 		"",
-		margin + spinnerFrames[p.done%len(spinnerFrames)] + " " + th.Title.Render("Scanning your home folder") +
-			th.Muted.Render("  nothing is changed on disk"),
+		margin + th.Heading("Scanning your home folder") + th.Muted.Render("   nothing is changed on disk"),
 		margin + th.Muted.Render(ui.Fit("Files "+s.settings.Describe(), text)),
+		"",
+		margin + th.Lane(min(text, laneWidth), ratio(p.done, p.total), laneClock()),
 		"",
 		margin + fmt.Sprintf("%d of %d folders read · found %s, %s", p.done, p.total,
 			core.Plural(p.found, "file"), core.FormatBytes(p.bytes)),
@@ -377,7 +383,7 @@ func (s *Screen) scanningView(width, height int) []string {
 		return lines
 	}
 
-	lines = append(lines, margin+th.Title.Render("Largest so far"))
+	lines = append(lines, margin+th.Heading("Largest so far"))
 
 	const sizeColumn = 8
 
@@ -458,7 +464,23 @@ func (l *live) snapshot() live {
 	}
 }
 
-var spinnerFrames = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
+// laneWidth is the widest the lane of the scan gets.
+const laneWidth = 72
+
+// laneClock is the time in seconds for the dust of the lane, which
+// needs nothing but a moment that moves.
+func laneClock() float64 {
+	return float64(time.Now().UnixMilli()) / float64(time.Second/time.Millisecond)
+}
+
+// ratio is done of total as a fraction, 0 while the total is unknown.
+func ratio(done, total int) float64 {
+	if total <= 0 {
+		return 0
+	}
+
+	return float64(done) / float64(total)
+}
 
 const (
 	margin = "  "

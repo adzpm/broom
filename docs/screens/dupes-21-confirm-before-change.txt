@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Duplicate files                                  sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DUPLICATE FILES                                    SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Move 3 extra copies to the Trash · ≈ 31 MB
+  MOVE 3 EXTRA COPIES TO THE TRASH · ≈ 31 MB
   One copy of each stays where it is. Right before a copy moves, it is
   compared with the one that stays once more, byte for byte.
 
   stays               ~/Movies/trip-2024.mov
-  to Trash     25 MB  ~/Downloads/trip-2024 (1).mov
+  to Trash     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
 
   stays               ~/Pictures/2023/IMG_0412.heic
   to Trash    3.2 MB  ~/Downloads/IMG_0412.heic
   to Trash    3.2 MB  ~/Pictures/unsorted/IMG_0412.heic
   Sizes are estimates: APFS clones share blocks. Undo with: broom undo
 
-  y  move to the Trash    n / esc  go back
+  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  MOVE TO THE TRASH ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └────────────┘
 
 
 
 
 
-
-────────────────────────────────────────────────────────────────────────────────
- y yes, move to Trash  ·  n/esc go back  ·  ? help
+  y  yes, move to Trash   n/esc  go back   ?  help

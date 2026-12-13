@@ -1,13 +1,15 @@
- ╱╱ broom  ›  Large and old files                             sandbox  scanning
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   LARGE AND OLD FILES                               SANDBOX  scanning
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  ⠹ Scanning your home folder  nothing is changed on disk
+  SCANNING YOUR HOME FOLDER   nothing is changed on disk
   Files at least 100 MB, or not opened or changed for 1 year and at least 10 …
 
-  19992 of 20004 folders read · found 6 files, 1.0 GB
-  ~/projects/generated/218/136
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╲╲╲·
 
-  Largest so far
+  35722 of 35740 folders read · found 6 files, 1.0 GB
+  ~/projects/generated/260/11
+
+  LARGEST SO FAR
     252 MB  ~/Movies/Holiday 2019.mov
     252 MB  ~/Movies/Holiday 2019 (same file).mov
     157 MB  ~/Downloads/ubuntu-24.04-desktop.iso
@@ -19,6 +21,4 @@
 
 
 
-
-────────────────────────────────────────────────────────────────────────────────
- esc back  ·  ? help
+  esc  back   ?  help

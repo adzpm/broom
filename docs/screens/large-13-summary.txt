@@ -1,9 +1,12 @@
- ╱╱ broom  ›  Large and old files                                 sandbox  done
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   LARGE AND OLD FILES                                   SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Done · ≈ 0 B freed
+  DONE · ≈ 15 MB to the Trash
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
 
-  Trashed    3 items    ≈ 390 MB now in the Trash
+  Trashed  1 item  ≈ 15 MB now in the Trash
 
   Changed your mind? broom undo moves back from the Trash what this run put
   there, while it is still in it.
@@ -18,7 +21,4 @@
 
 
 
-
-
-────────────────────────────────────────────────────────────────────────────────
- enter scan again  ·  esc back  ·  ? help
+  enter  scan again   esc  back   ?  help

@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Large and old files                              sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   LARGE AND OLD FILES                                SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Clean 3 items · ≈ 390 MB
-  Moved to Trash         3 items     ≈ 390 MB
-  ! Large files: Your own files. They go to the Trash, and 'broom undo' can
-    move them back from there while they are still in it.
+  CLEAN 1 ITEM · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Moved to Trash  1 item  ≈ 15 MB
   ! Old files: Old is not unneeded: look at each one. They go to the Trash,
     and 'broom undo' can move them back from there while they are still in it.
-  ! In use right now: sleep. Quit first for a clean result.
-  ! 1 item will be left alone: opened by a running process since the scan, now
-    marked in use
 
-    252 MB  to Trash  ~/Movies/Holiday 2019 (same file).mov
-     13 MB  to Trash  ~/Documents/old/report-2021.pdf
-    126 MB  to Trash  in use  ~/Desktop/Screen Recording.mov
+     15 MB  to Trash  ~/Downloads/[draft] cut*.mp4
   Sizes are estimates. Every removal is written to the log.
 
-  y  clean now    n / esc  go back
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- y yes, clean  ·  n/esc go back  ·  ? help
+
+
+  y  yes, clean   n/esc  go back   ?  help

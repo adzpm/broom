@@ -1,11 +1,11 @@
- ╱╱ broom  ›  Duplicate files                           sandbox  choose folders
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DUPLICATE FILES                             SANDBOX  choose folders
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   Finds files that are byte for byte identical. One copy of each always stays
   where it is; the others can be moved to the Trash.
 
-  Folders to search
-▌ ~
+  FOLDERS TO SEARCH
+▶ ~
 
   Smallest file  1.0 MB and more   - and + change it
 
@@ -16,9 +16,9 @@
   code; files not downloaded from iCloud; symbolic links.
   Comparing reads the files, so their access times change. Nothing else does.
 
-  Folder: ~/.Trash
+  Folder: ~/
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- enter accept  ·  esc cancel
+
+  enter  accept   esc  cancel

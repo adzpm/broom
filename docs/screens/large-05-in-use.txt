@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Large and old files               sandbox  by type, largest first
-────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ Video                                                  3 items    392 MB
-  [ ]      6.9y  ~/Movies/Holiday 2019 (same file).mov                    252 MB
-▌ [ ]     today  ~/Desktop/Screen Recording.mov  in use                   126 MB
-  [ ]      3.7y  ~/Downloads/[draft] cut*.mp4                              15 MB
-  [ ] ▾ Archive                                                 1 item    136 MB
-  [ ]        4y  ~/Documents/backups/photos-2022.zip                      136 MB
-  [ ] ▾ Disk image                                              1 item    157 MB
-  [ ]      2.5y  ~/Downloads/ubuntu-24.04-desktop.iso                     157 MB
-  [ ] ▾ Installer                                               1 item    115 MB
-  [ ]     today  ~/Downloads/Zoom.pkg                                     115 MB
-  [ ] ▾ Other                                                  2 items     39 MB
+ ╱╱ broom   LARGE AND OLD FILES                 SANDBOX  by type, largest first
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Video                                                      1 item    126 MB
+▶◻     today  ~/Desktop/Screen Recording.mov                              126 MB
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────
   Screen Recording.mov
   ~/Desktop
   Video · 126 MB · moved to Trash
-  Open in sleep. It is not selected for you; select it on its own row to take it
-  anyway.
   Last changed today, 13 Dec 2026. macOS has no later record of it being opened,
-────────────────────────────────────────────────────────────────────────────────
- Selected 0 of 8 · ≈ 0 B
-────────────────────────────────────────────────────────────────────────────────
- space select  ·  / filter  ·  c clean selected  ·  s sort  ·  v view  ·  ? help
+  so the age goes by the change.
+  Listed as large: at least 100 MB. Modified 13 Dec 2026.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 0 B   SELECTED 0 OF 8   filter: screen rec (esc clears)
+
+  space  select   /  filter   c  clean selected   s  sort   v  view   ?  help

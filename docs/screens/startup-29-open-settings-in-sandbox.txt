@@ -1,14 +1,14 @@
- ╱╱ broom  ›  Startup items                    sandbox  22 items · read in 0.0s
-────────────────────────────────────────────────────────────────────────────────
-   ·  ▾ Login items                                                      4 items
-   ·      Example  on
-   ·      ExampleHelper  on
-   ·      Notes Plus  off in Settings
-   ·      OldTool  broken
-   ·  ▸ Background items of applications                                  1 item
-   ·  ▸ Launch agents for all users                                      2 items
-   ·  ▸ Launch daemons                                                   3 items
-▌  ·    macOS itself  5 agents and 3 daemons under /System, not listed
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ · ▾ Login items                                                         4 items
+ ·     Example  ON
+ ·     ExampleHelper  ON
+ ·     Notes Plus  OFF IN SETTINGS
+ ·     OldTool  BROKEN
+ · ▸ Background items of applications                                     1 item
+ · ▸ Launch agents for all users                                         2 items
+ · ▸ Launch daemons                                                      3 items
+▶·   macOS itself  5 AGENTS AND 3 DAEMONS UNDER /SYSTEM, NOT LISTED
 ────────────────────────────────────────────────────────────────────────────────
   macOS itself
   Part of macOS: 5 agents and 3 daemons under /System, not listed. They cannot
@@ -20,5 +20,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────
  Sandbox: System Settings is not opened from here.
-────────────────────────────────────────────────────────────────────────────────
- d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

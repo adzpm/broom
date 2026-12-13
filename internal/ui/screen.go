@@ -65,3 +65,16 @@ type BackMsg struct{}
 
 // Back is the command a screen returns to close itself.
 func Back() tea.Msg { return BackMsg{} }
+
+// Worker is implemented by screens that can tell when they are at
+// work (scanning, measuring, checking), not only when they change the
+// disk: the frame shows it.
+type Worker interface {
+	Working() bool
+}
+
+// Phased is implemented by screens with views of their own (a list, a
+// confirmation, a summary): a change of phase brings the new view in.
+type Phased interface {
+	Phase() int
+}

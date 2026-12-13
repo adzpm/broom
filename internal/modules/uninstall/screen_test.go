@@ -207,16 +207,16 @@ func TestListShowsTheApplications(t *testing.T) {
 	view := d.view()
 	lines := strings.Split(view, "\n")
 
-	assert.Contains(t, lines[0], "Application")
-	assert.Contains(t, lines[0], "Last used")
-	assert.Regexp(t, `▌ Browser +131\.0 +[\d.]+ [kM]B +2026-12-12 +running`, lines[1])
+	assert.Contains(t, lines[0], "APPLICATION")
+	assert.Contains(t, lines[0], "LAST USED")
+	assert.Regexp(t, `▶ Browser +131\.0 +[\d.]+ [kM]B +2026-12-12 +RUNNING`, lines[1])
 	assert.Regexp(t, `  Editor +4\.2 +[\d.]+ [kM]B +2026-11-30 *$`, lines[2])
 	assert.Regexp(t, `  Notes Plus +— +[\d.]+ [kM]B +2025-03-02 +App Store`, lines[3])
-	assert.Regexp(t, `  Safari +— +— +— +part of macOS`, lines[4])
+	assert.Regexp(t, `  Safari +— +— +— +PART OF MACOS`, lines[4])
 
 	assert.Contains(t, view, e.SysPath("Applications", "Browser.app")[len(e.SysPath("Applications")):])
 	assert.Contains(t, view, "Browser is running. Quit it first, then scan again.")
-	assert.Contains(t, view, "4 applications")
+	assert.Contains(t, view, "4 APPLICATIONS")
 	assert.Contains(t, view, "sorted by name")
 }
 
@@ -243,7 +243,7 @@ func TestListSortsAndFilters(t *testing.T) {
 	d.keys("enter")
 	assert.False(t, d.s.Capturing())
 	assert.Contains(t, d.view(), "filter: note (esc clears)")
-	assert.Contains(t, d.view(), "1 application ")
+	assert.Contains(t, d.view(), "1 APPLICATION ")
 
 	d.keys("esc")
 	assert.Len(t, d.rows(), 4, "the first escape clears the filter")
@@ -304,14 +304,14 @@ func TestUninstallFromTheInterface(t *testing.T) {
 	assert.Equal(t, "Uninstall › Editor", d.s.Title())
 
 	view := d.view()
-	assert.Regexp(t, `\[x\] ▾ Editor +4 items`, view)
-	assert.Regexp(t, `\[x\] +Editor\.app`, view)
-	assert.Regexp(t, `\[x\] +Application Support/Editor`, view)
-	assert.Regexp(t, `\[x\] +Caches/com\.example\.editor`, view)
-	assert.Regexp(t, `\[x\] +Preferences/com\.example\.editor\.plist`, view)
+	assert.Regexp(t, `◼ ▾ Editor +4 items`, view)
+	assert.Regexp(t, `◼ +Editor\.app`, view)
+	assert.Regexp(t, `◼ +Application Support/Editor`, view)
+	assert.Regexp(t, `◼ +Caches/com\.example\.editor`, view)
+	assert.Regexp(t, `◼ +Preferences/com\.example\.editor\.plist`, view)
 	assert.Contains(t, view, "Needs administrator rights, not removed")
-	assert.Regexp(t, ` · +/Library/Application Support/Editor +needs admin rights`, view)
-	assert.Contains(t, view, "Selected 4 of 5")
+	assert.Regexp(t, ` · +/Library/Application Support/Editor +NEEDS ADMIN RIGHTS`, view)
+	assert.Contains(t, view, "SELECTED 4 OF 5")
 	assert.Contains(t, view, "Settings, sign-ins and data stored in these folders go with it.")
 
 	// Why an entry is on the list is on screen with it.
@@ -321,7 +321,7 @@ func TestUninstallFromTheInterface(t *testing.T) {
 	// The confirmation names everything that goes, and nothing else.
 	d.keys("c")
 	confirm := d.view()
-	assert.Contains(t, confirm, "Clean 4 items")
+	assert.Contains(t, confirm, "CLEAN 4 ITEMS")
 	assert.Contains(t, confirm, "Moved to Trash")
 	assert.Contains(t, confirm, "Editor.app")
 	assert.Contains(t, confirm, "~/Library/Caches/com.example.editor")
@@ -331,7 +331,7 @@ func TestUninstallFromTheInterface(t *testing.T) {
 	d.keys("y")
 
 	summary := d.view()
-	assert.Contains(t, summary, "Trashed    4 items")
+	assert.Contains(t, summary, "Trashed  4 items")
 	assert.Contains(t, summary, "Changed your mind? broom undo moves back from the Trash what this run put")
 	assert.Contains(t, summary, "In the Trash now:")
 	assert.Contains(t, summary, "~/Library/Application Support/Editor")
@@ -359,15 +359,15 @@ func TestARunningApplicationCanBeLookedAtAndNotRemoved(t *testing.T) {
 	d.keys("enter")
 
 	view := d.view()
-	assert.Contains(t, view, "Browser  running: quit it first")
-	assert.Regexp(t, ` · +Browser\.app +in use`, view)
-	assert.Regexp(t, ` · +Caches/com\.web\.browser +in use`, view)
-	assert.Contains(t, view, "Selected 0 of 2")
+	assert.Contains(t, view, "Browser  RUNNING: QUIT IT FIRST")
+	assert.Regexp(t, ` · +Browser\.app +IN USE`, view)
+	assert.Regexp(t, ` · +Caches/com\.web\.browser +IN USE`, view)
+	assert.Contains(t, view, "SELECTED 0 OF 2")
 
 	// Neither a key on the row, nor one on the group, nor "select
 	// suggested" checks anything; there is nothing to confirm.
 	d.keys("space", "down", "space", "a", "c")
-	assert.Contains(t, d.view(), "Selected 0 of 2")
+	assert.Contains(t, d.view(), "SELECTED 0 OF 2")
 	assert.NotContains(t, d.view(), "clean now")
 
 	d.keys("esc")
@@ -389,15 +389,15 @@ func TestAnApplicationThatNeedsAdministratorRightsIsShownWithTheReason(t *testin
 	d := drive(t, e, f)
 
 	d.goTo("Editor")
-	assert.Regexp(t, `Editor +4\.2 .* needs admin rights`, d.view())
+	assert.Regexp(t, `Editor +4\.2 .* NEEDS ADMIN RIGHTS`, d.view())
 	assert.Contains(t, d.view(), "You have no right to move it")
 
 	d.keys("enter")
 
 	view := d.view()
-	assert.Regexp(t, ` · +Editor\.app +needs admin rights`, view)
-	assert.Regexp(t, ` · +Caches/com\.example\.editor +stays`, view)
-	assert.Contains(t, view, "Selected 0 of 5")
+	assert.Regexp(t, ` · +Editor\.app +NEEDS ADMIN RIGHTS`, view)
+	assert.Regexp(t, ` · +Caches/com\.example\.editor +STAYS`, view)
+	assert.Contains(t, view, "SELECTED 0 OF 5")
 
 	d.keys("a", "c")
 	assert.NotContains(t, d.view(), "clean now")
@@ -413,14 +413,14 @@ func TestOrphansAreNeverSelectedForTheUser(t *testing.T) {
 	assert.Equal(t, "Uninstall › Leftovers of removed apps", d.s.Title())
 
 	view := d.view()
-	assert.Regexp(t, `\[ \] ▾ com\.gone\.painter  check first +2 items`, view)
-	assert.Regexp(t, `\[ \] +Application Support/com\.gone\.painter`, view)
-	assert.Regexp(t, `\[ \] ▾ org\.oldtool\.player  check first +1 item`, view)
-	assert.Contains(t, view, "Selected 0 of 3")
+	assert.Regexp(t, `◻ ▾ com\.gone\.painter  CHECK FIRST +2 items`, view)
+	assert.Regexp(t, `◻ +Application Support/com\.gone\.painter`, view)
+	assert.Regexp(t, `◻ ▾ org\.oldtool\.player  CHECK FIRST +1 item`, view)
+	assert.Contains(t, view, "SELECTED 0 OF 3")
 	assert.NotContains(t, view, "com.example.editor", "what belongs to an installed application is not an orphan")
 
 	d.keys("a")
-	assert.Contains(t, d.view(), "Selected 0 of 3", "select suggested suggests none of them")
+	assert.Contains(t, d.view(), "SELECTED 0 OF 3", "select suggested suggests none of them")
 
 	// The reason is on screen with the entry.
 	d.keys("down")
@@ -428,11 +428,11 @@ func TestOrphansAreNeverSelectedForTheUser(t *testing.T) {
 
 	// Pointing at an identifier takes what is named after it.
 	d.keys("up", "space")
-	assert.Contains(t, d.view(), "Selected 2 of 3")
+	assert.Contains(t, d.view(), "SELECTED 2 OF 3")
 
 	d.keys("c")
 	confirm := d.view()
-	assert.Contains(t, confirm, "Clean 2 items")
+	assert.Contains(t, confirm, "CLEAN 2 ITEMS")
 	assert.Contains(t, confirm, "! Leftovers of removed applications: If one of these applications is only")
 
 	d.keys("y")
@@ -480,7 +480,7 @@ func TestKeysDescribeEachState(t *testing.T) {
 	require.Len(t, keys, 1)
 	assert.True(t, key.Matches(tea.KeyPressMsg{Code: tea.KeyEscape}, keys[0][0]))
 	assert.Equal(t, "looking for applications", fresh.Status())
-	assert.Contains(t, ansi.Strip(fresh.View(80, 20)), "Looking for applications")
+	assert.Contains(t, ansi.Strip(fresh.View(80, 20)), "LOOKING FOR APPLICATIONS")
 }
 
 func TestScanAgainForgetsWhatTheToolsSaid(t *testing.T) {
@@ -529,7 +529,7 @@ func TestViewsFitTheirAreaExactly(t *testing.T) {
 func TestEmptyMachine(t *testing.T) {
 	d := drive(t, envtest.New(t), &fake{})
 
-	assert.Contains(t, d.view(), "No applications found.")
+	assert.Contains(t, d.view(), "NO APPLICATIONS FOUND")
 	assert.Equal(t, "0 applications", d.s.Status())
 
 	d.keys("enter", "j", "s")
@@ -577,7 +577,7 @@ func TestAnOrphanStaysWhenItsApplicationStartedAfterTheScan(t *testing.T) {
 
 	d := drive(t, e, f)
 	d.keys("o")
-	require.Regexp(t, `\[ \] ▾ com\.gone\.painter  check first +2 items`, d.view())
+	require.Regexp(t, `◻ ▾ com\.gone\.painter  CHECK FIRST +2 items`, d.view())
 
 	// The application starts now, from a disk image.
 	procs.list = append(procs.list, env.Proc{

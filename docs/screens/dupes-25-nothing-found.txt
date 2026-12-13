@@ -1,11 +1,9 @@
- ╱╱ broom  ›  Duplicate files                         sandbox  searched in 0.0s
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DUPLICATE FILES                           SANDBOX  searched in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  No duplicates found.
+  NO DUPLICATES FOUND
 
-  1 file seen, 1 large enough to compare (1.0 MB and more).
-
-
+  4 files seen, 4 large enough to compare (1.0 MB and more).
 
 
 
@@ -20,5 +18,7 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- r search again  ·  esc back  ·  ? help
+
+
+
+  r  search again   esc  back   ?  help

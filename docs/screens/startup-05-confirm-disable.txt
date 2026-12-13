@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Startup items                                    sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   STARTUP ITEMS                                      SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Disable 2 launch agents
+  DISABLE 1 LAUNCH AGENT
   Tells launchd not to load each agent again, and unloads it from this
   session. Nothing is deleted; e enables it again.
   Sandbox: the commands go to a simulated launchd, not to the real one.
 
-  com.example.sync
-      launchctl disable gui/501/com.example.sync
-      launchctl bootout gui/501/com.example.sync
   com.example.updater
       launchctl disable gui/501/com.example.updater
       launchctl bootout gui/501/com.example.updater
   Every command is written to the log before it runs.
 
-  y  run now    n / esc  go back
+  ┏━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  RUN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━┛   └────────────┘
 
 
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- y yes, run  ·  n/esc go back  ·  ? help
+
+
+  y  yes, run   n/esc  go back   ?  help

@@ -1,9 +1,9 @@
- ╱╱ broom  ›  Undo                                              sandbox  2 runs
-────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ 2026-12-13 07:29:08 · large                             1 item    4.1 kB
-  [ ]     ~/Movies/Project                                                4.1 kB
-  [ ] ▾ 2026-12-13 07:29:07 · large                             1 item    4.1 kB
-▌ [ ]     ~/Movies/Project/raw.mov  with its folder                       4.1 kB
+ ╱╱ broom   UNDO                                                SANDBOX  2 runs
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ 2026-12-13 16:28:32 · diskusage                            1 item       0 B
+ ◻     ~/Movies/Project                                                      0 B
+ ◻ ▾ 2026-12-13 16:28:23 · diskusage                            1 item    4.1 kB
+▶◻     ~/Movies/Project/raw.mov  WITH ITS FOLDER                          4.1 kB
 
 
 
@@ -16,9 +16,9 @@
   everything in it.
   Was at  ~/Movies/Project/raw.mov
   Went to ~/.Trash/raw.mov
-  Moved to the Trash on 2026-12-13 07:29:07 by large (large-files)
+  Moved to the Trash on 2026-12-13 16:28:23 by diskusage (diskusage-trash)
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 0 of 2 that can be restored · ≈ 0 B
-────────────────────────────────────────────────────────────────────────────────
- space select  ·  enter expand  ·  u restore selected  ·  ? help
+  ≈ 0 B   SELECTED 0 OF 2 THAT CAN BE RESTORED
+
+  space  select   enter  expand   u  restore selected   ?  help

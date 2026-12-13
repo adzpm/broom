@@ -1,40 +1,36 @@
- ╱╱ broom  ›  Duplicate files                                                                                     sandbox  searched in 0.0s
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  [-] ▾ trip-2024.mov · 3 copies of 25 MB                                                                                  3 items     49 MB
-  [x]     ~/Desktop/old stuff/trip-2024 copy.mov                                                                                       25 MB
-▌ [x]     ~/Downloads/trip-2024 (1).mov                                                                                                25 MB
-   ·      ~/Movies/trip-2024.mov  stays                                                                                                  0 B
-  [-] ▾ shared.mov · 2 copies of 12 MB                                                                                     2 items     12 MB
-   ·      ~/Documents/Dropbox/shared.mov  stays                                                                                          0 B
-  [x]     ~/Documents/Image-Line/Downloads/LibTorch/libtorch_cpu.dylib                                                                 12 MB
-  [-] ▾ IMG_0412.heic · 4 copies of 3.2 MB                                                                                 4 items    9.5 MB
-  [x]     ~/Downloads/IMG_0412.heic                                                                                                   3.2 MB
-   ·      ~/Pictures/2023/IMG_0412.heic  stays                                                                                           0 B
-  [ ]     ~/Pictures/favorites/IMG_0412.heic  tags differ                                                                             3.2 MB
-  [x]     ~/Pictures/unsorted/IMG_0412.heic                                                                                           3.2 MB
-  [-] ▾ 01 intro (hard link).flac · 2 copies of 5.3 MB                                                                     2 items    5.3 MB
-   ·      ~/Music/01 intro (hard link).flac  stays                                                                                       0 B
-  [x]     ~/Music/album (backup)/01 intro.flac                                                                                        5.3 MB
-  [-] ▾ 2025-return.pdf · 2 copies of 1.8 MB                                                                               2 items    1.8 MB
-   ·      ~/Documents/taxes/2025-return.pdf  stays                                                                                       0 B
-  [x]     ~/Downloads/2025-return.pdf                                                                                                 1.8 MB
-  [ ] ▾ Not searched                                                                                                        1 item       0 B
-   ·      ~/Documents/scans  no access                                                                                                   0 B
+ HOME     ~  SANDBOX                                                             ██ ██  ██
+ VOLUME   167 GB free of 494 GB                                                 ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ LAST RUN none yet                                                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ NOW      Duplicate files · searched in 0.0s                                  ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◧ ▾ trip-2024.mov · 3 copies of 25 MB                                                                 3 items     49 MB
+ ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
+ ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
+ ·     ~/Movies/trip-2024.mov  STAYS                                                                                 0 B
+ ◧ ▾ IMG_0412.heic · 5 copies of 3.2 MB                                                                5 items     13 MB
+ ◼     ~/Documents/scans/IMG_0412.heic                                                                            3.2 MB
+ ◼     ~/Downloads/IMG_0412.heic                                                                                  3.2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic  STAYS                                                                          0 B
+ ◻     ~/Pictures/favorites/IMG_0412.heic  TAGS DIFFER                                                            3.2 MB
+ ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3.2 MB
+ ◧ ▾ 01 intro (hard link).flac · 2 copies of 5.3 MB                                                    2 items    5.3 MB
+ ·     ~/Music/01 intro (hard link).flac  STAYS                                                                      0 B
+ ◼     ~/Music/album (backup)/01 intro.flac                                                                       5.3 MB
+ ◧ ▾ 2025-return.pdf · 2 copies of 1.8 MB                                                              2 items    1.8 MB
+ ·     ~/Documents/taxes/2025-return.pdf  STAYS                                                                      0 B
+ ◼     ~/Downloads/2025-return.pdf                                                                                1.8 MB
 
 
 
-
-
-
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Selected 7 extra copies in 4 groups.
   3 identical copies of 25 MB · moving the others frees ≈ 49 MB (an estimate: APFS clones share blocks)
            created     modified    path
     extra  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
-  ▸ extra  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    extra  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
     stays  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ≈ 66 MB   SELECTED 7 OF 8 EXTRA COPIES
 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Selected 7 of 8 extra copies · ≈ 74 MB   ! 1 folder not searched: no access
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- space select  ·  enter keep this  ·  s smart select  ·  c to Trash  ·  ? help
+  space  select   enter  open/close   s  smart select   c  to Trash   ?  help

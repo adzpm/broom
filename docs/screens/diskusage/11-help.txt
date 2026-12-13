@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DISK USAGE                                SANDBOX  measured in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Keys
+  KEYS
 
-  enter      open folder                 q          quit
-  ⌫          up a folder
-  t          move to Trash               ctrl+c     quit at any time
-  s          sort
-  ?          help
+   enter   open folder                    q       quit
+   ⌫       up a folder
+   t       move to Trash                  ctrl+c  quit at any time
+   s       sort
+   ?       help
 
-  ↑/k        up
-  ↓/j        down
-  pgup       page up
-  pgdn       page down
-  g/home     first
-  G/end      last
+   ↑/k     up
+   ↓/j     down
+   pgup    page up
+   pgdn    page down
+   g/home  first
+   G/end   last
 
-  r          measure again
-  o          other location
-  esc        back
+   r       measure again
+   o       other location
+   esc     back
 
-────────────────────────────────────────────────────────────────────────────────
- ? or esc closes help
+
+  ?  or  esc  closes help

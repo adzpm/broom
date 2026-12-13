@@ -110,7 +110,7 @@ func NewScreen(deps ui.Deps) *Screen {
 		deps:  deps,
 		theme: theme,
 		keys:  defaultKeys(),
-		spin:  spinner.New(spinner.WithSpinner(spinner.MiniDot)),
+		spin:  ui.NewSpinner(ui.NewTheme(deps.Dark)),
 		tree:  ui.NewTree(nil, theme),
 	}
 }
@@ -211,6 +211,10 @@ func (p *progress) snapshot() progress {
 // Update handles a message.
 func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 	switch msg := msg.(type) {
+	case ui.FrameMsg:
+		s.frame(msg)
+
+		return s, nil
 	case tea.BackgroundColorMsg:
 		s.theme = ui.NewTheme(msg.IsDark())
 		s.tree.SetTheme(s.theme)
@@ -257,7 +261,7 @@ func (s *Screen) load() tea.Cmd {
 
 	run, e, engine := s.run, s.deps.Env, s.deps.Engine
 
-	return tea.Batch(s.spin.Tick, func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), func() tea.Msg {
 		overview, err := history.Load(e, engine)
 
 		return loadedMsg{run: run, overview: overview, err: err}
@@ -433,7 +437,7 @@ func (s *Screen) restore() tea.Cmd {
 
 	progress, engine := s.progress, s.deps.Engine
 
-	return tea.Batch(s.spin.Tick, s.tick(), func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		results, err := engine.Restore(ctx, items, progress.record)
 
 		return restoredMsg{results: results, err: err}

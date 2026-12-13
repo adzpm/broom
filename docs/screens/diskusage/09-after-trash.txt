@@ -1,9 +1,17 @@
- ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
-────────────────────────────────────────────────────────────────────────────────
- ~ › Movies
- 0 B · 1 item · sorted by name
-────────────────────────────────────────────────────────────────────────────────
-  This folder is empty.
+ ╱╱ broom   DISK USAGE                                            SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DONE · ≈ 252 MB to the Trash
+    ▀▀█ █▀▀ ▀▀█
+  ≈ █▀▀ ▀▀█ █▀▀
+    ▀▀▀ ▀▀▀ ▀▀▀ MB
+
+  Trashed  1 item  ≈ 252 MB now in the Trash
+
+  Changed your mind? broom undo moves back from the Trash what this run put
+  there, while it is still in it.
+
+  Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
 
 
 
@@ -13,12 +21,4 @@
 
 
 
-
-
-
-────────────────────────────────────────────────────────────────────────────────
- Moved holiday.mov to the Trash (≈ 41 MB). To put it back: broom undo. The space
- is free once the Trash is emptied.
- Volume: 494 GB, 366 GB used, 128 GB available (apfs)
-────────────────────────────────────────────────────────────────────────────────
- enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help
+  esc  back   ?  help

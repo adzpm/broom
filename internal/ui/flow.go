@@ -165,6 +165,9 @@ type Flow struct {
 	results []safedelete.Result
 	runErr  error
 
+	// anim is what moves on the flow's screens.
+	anim flowAnim
+
 	// direct is set for a flow that opens on the confirmation of
 	// findings another screen chose (NewConfirmFlow): there is no scan
 	// and no review to go back to, so going back closes the flow.
@@ -194,9 +197,10 @@ func NewFlow(cfg FlowConfig, deps Deps) *Flow {
 		theme:  theme,
 		keys:   defaultFlowKeys(),
 		rules:  rules,
-		spin:   spinner.New(spinner.WithSpinner(spinner.MiniDot)),
+		spin:   NewSpinner(theme),
 		filter: filter,
 		tree:   NewTree(nil, theme),
+		anim:   newFlowAnim(),
 	}
 }
 
@@ -378,6 +382,11 @@ func (f *Flow) Update(msg tea.Msg) (Screen, tea.Cmd) {
 	case tea.BackgroundColorMsg:
 		f.theme = NewTheme(msg.IsDark())
 		f.tree.SetTheme(f.theme)
+		f.spin.Style = f.theme.Hot
+
+		return f, nil
+	case FrameMsg:
+		f.frame(msg)
 
 		return f, nil
 	case spinner.TickMsg:
@@ -395,6 +404,8 @@ func (f *Flow) Update(msg tea.Msg) (Screen, tea.Cmd) {
 			return f, nil
 		}
 
+		f.follow()
+
 		return f, f.tick()
 	case scanDoneMsg:
 		return f.scanDone(msg)
@@ -403,6 +414,7 @@ func (f *Flow) Update(msg tea.Msg) (Screen, tea.Cmd) {
 	case cleanDoneMsg:
 		f.results, f.runErr = msg.results, msg.err
 		f.state = stateSummary
+		f.summaryStarted()
 
 		return f, nil
 	case tea.KeyPressMsg:
@@ -447,10 +459,12 @@ func (f *Flow) startScan() tea.Cmd {
 	f.filtering = false
 	f.filter.SetValue("")
 
+	f.scanStarted()
+
 	run, progress, scan := f.run, f.progress, f.cfg.Scan
 
-	return tea.Batch(f.spin.Tick, f.tick(), func() tea.Msg {
-		findings, err := scan(ctx, progress.record)
+	return tea.Batch(SpinnerTick(f.spin), f.tick(), func() tea.Msg {
+		findings, err := scan(ctx, paced(progress.record))
 
 		return scanDoneMsg{run: run, findings: findings, err: err}
 	})
@@ -465,9 +479,10 @@ func (f *Flow) startClean() tea.Cmd {
 	f.cleaning = &cleanProgress{total: len(f.plan.items)}
 
 	items, progress, engine := f.plan.items, f.cleaning, f.deps.Engine
+	f.cleanStarted()
 
-	return tea.Batch(f.spin.Tick, f.tick(), func() tea.Msg {
-		results, err := engine.Execute(ctx, items, progress.record)
+	return tea.Batch(SpinnerTick(f.spin), f.tick(), func() tea.Msg {
+		results, err := engine.Execute(ctx, items, pacedClean(progress.record))
 
 		return cleanDoneMsg{results: results, err: err}
 	})
@@ -492,6 +507,7 @@ func (f *Flow) scanDone(msg scanDoneMsg) (Screen, tea.Cmd) {
 
 	f.tree = NewTree(f.cfg.Group(f.findings, f.rules), f.theme)
 	f.state = stateReview
+	f.reviewStarted()
 
 	return f, nil
 }
@@ -593,6 +609,7 @@ func (f *Flow) reviewKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 	}
 
 	f.tree.Update(msg)
+	f.totalChanged()
 
 	return f, nil
 }
@@ -685,7 +702,7 @@ func (f *Flow) startCheck() tea.Cmd {
 
 	run, progress, env, engine := f.run, f.checking, f.deps.Env, f.deps.Engine
 
-	return tea.Batch(f.spin.Tick, f.tick(), func() tea.Msg {
+	return tea.Batch(SpinnerTick(f.spin), f.tick(), func() tea.Msg {
 		p := makePlan(ctx, env, engine, in, func(n int) { progress.entries.Store(int64(n)) })
 
 		return checkDoneMsg{run: run, plan: p, err: ctx.Err()}

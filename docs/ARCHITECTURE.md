@@ -28,10 +28,11 @@ internal/modules/dupes the duplicate finder: one copy of each set stays; own scr
 internal/modules/uninstall  the application uninstaller (rules written by its scan)
 internal/modules/startup
                        the startup items module: launch agents, login items
-internal/ui            theme, checkbox tree, Flow (scan/review/confirm/clean/summary)
+internal/ui            theme, motion, logo, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, title bar, key hints, help overlay
 internal/cli           command tree: scan, clean, rules, the interface
 scripts/sandbox.sh     builds a fixture home to try broom on
+scripts/screens.sh     captures docs/screens from a sandbox
 ```
 
 Dependencies point one way: `core` and `env` know nothing of the rest;
@@ -1122,3 +1123,36 @@ The junk module's tests are the template (`internal/modules/junk/junk_test.go`):
 CI runs lint, vet and the tests on Linux, and the full suite once on macOS.
 Code that only makes sense on macOS belongs in a `_darwin.go` file with a
 Linux counterpart, as `internal/safedelete/rename_*.go` does.
+
+## Drawing a screen
+
+Every screen draws with `ui.Theme` (`ui.NewTheme(deps.Dark)`, rebuilt on
+`tea.BackgroundColorMsg`). Use its pieces rather than styles of your own:
+
+- `Heading` for a heading and `Label` for a badge or a column head: they
+  put text in capitals through `Theme.Upper`, the one place that changes
+  case. Never call `strings.ToUpper` in a view: Chinese, Japanese,
+  Korean, Thai, Hindi and Bengali have no case, and Turkish capitalizes
+  `i` as `İ` (`Theme.Lang` decides, `ui.SetLanguage` sets it).
+- `Selected(line, width)` for the row under the cursor of a list of your
+  own: a band in the brand gradient with a `▶`, which reads without color.
+  A `ui.Tree` draws its cursor so itself.
+- `Bar` and `Lane` for progress, `Big` for a size that matters, `Chip`,
+  `KeyLine` and `Buttons` for keys and answers.
+- Measure text as it is seen, never with `len` or `%-10s`: `ui.Fit`,
+  `ui.PadRight`, `ui.PadLeft`, `ui.StringWidth`, `ui.Graphemes`. A CJK
+  character takes two cells, a Devanagari syllable with its marks one,
+  and a label in another language is longer than the English one: let
+  columns take the width of their widest label, and let text wrap or cut.
+
+Motion has one switch, `ui.Motion()`; `BROOM_REDUCED_MOTION` and a
+terminal decide it at start (`ui.MotionFromEnvironment`), and a setting
+will call `ui.SetMotion`. The shell runs one clock for the whole
+interface and sends `ui.FrameMsg` to the open screen only while
+something moves. A screen that moves implements `ui.Animator`
+(`Activity`), hands frames to what it holds (`Tree.Frame`, a `Flow`),
+and may implement `ui.Worker` (`Working`, so the frame shimmers while it
+works) and `ui.Phased` (`Phase`, so that a new view slides in). Use
+`ui.Spring` and `ui.Pulse`: with motion off they jump and never run.
+Spinners come from `ui.NewSpinner` and start with `ui.SpinnerTick`, which
+does nothing with motion off.

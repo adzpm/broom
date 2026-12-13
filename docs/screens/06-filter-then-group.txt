@@ -1,9 +1,9 @@
- ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
-────────────────────────────────────────────────────────────────────────────────
-  [x] ▾ System junk                                             1 item    5.3 MB
-▌ [x]   ▾ Trash  caution                                        1 item    5.3 MB
-  [x]       old-installer.dmg                                             5.3 MB
-
+ ╱╱ broom   JUNK CLEANUP                               SANDBOX  scanned in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◼ ▾ System junk                                               2 items    5.3 MB
+▶◼   ▾ Trash  CAUTION                                          2 items    5.3 MB
+ ◼       old-installer.dmg                                                5.3 MB
+ ◼       notes.txt                                                        8.2 kB
 
 
 
@@ -18,7 +18,7 @@
   ~/.Trash
 
 
-────────────────────────────────────────────────────────────────────────────────
- Selected 1 of 35 · ≈ 5.3 MB   filter: installer (esc clears)
-────────────────────────────────────────────────────────────────────────────────
- space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 88 MB   SELECTED 23 OF 39   filter: trash (esc clears)
+
+  space  select   enter  expand   /  filter   c  clean selected   ?  help

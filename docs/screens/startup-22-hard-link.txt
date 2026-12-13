@@ -1,14 +1,14 @@
- ╱╱ broom  ›  Startup items                    sandbox  22 items · read in 0.0s
-────────────────────────────────────────────────────────────────────────────────
-   ·      com.example.cloud  label clash
-  [ ]     com.example.editor.sync  not loaded
-  [ ]     com.example.editor.updater  not loaded
-  [ ]     com.example.sync  disabled
-  [ ]     com.example.updater  loaded
-  [ ]     com.vendor.telemetry  disabled
-   ·      leftover  unreadable
-  [ ]     net.homelab.lookalike  not loaded
-▌  ·      net.homelab.mirror  hard link
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Your launch agents                                                   1 item
+▶·     net.homelab.mirror  HARD LINK
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────
   net.homelab.mirror · launch agent of yours · hard link
   ! The file has 2 names (hard links): it may be another service's property list
@@ -19,6 +19,6 @@
   File    ~/Library/LaunchAgents/net.homelab.mirror.plist
   broom leaves this one alone.
 ────────────────────────────────────────────────────────────────────────────────
- 12 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
-────────────────────────────────────────────────────────────────────────────────
- d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help
+ 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: mirror…
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

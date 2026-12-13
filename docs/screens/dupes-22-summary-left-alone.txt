@@ -1,7 +1,7 @@
- ╱╱ broom  ›  Duplicate files                                     sandbox  done
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DUPLICATE FILES                                       SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Finished with problems · 1 copy moved to the Trash, ≈ 25 MB
+  FINISHED WITH PROBLEMS · 1 copy moved to the Trash, ≈ 25 MB
 
   In the Trash  1 copy     the space is free once the Trash is emptied
   Left alone    2 copies   still where they were
@@ -20,5 +20,5 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- enter search again  ·  esc back  ·  ? help
+
+  enter  search again   esc  back   ?  help

@@ -1,12 +1,12 @@
- ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DISK USAGE                                SANDBOX  measured in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ~ › Movies
- 0 B · 2 items · sorted by name
+  301 MB  · 5 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
-▌      41 MB          ────────────────  holiday.mov  [hard link, counted once]
-
-
-
+▶     252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holiday 2019 (same file).mov
+      252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holi…2019.mov  [hard link, counted once]
+       25 MB    8.2%  ━╸──────────────  other-trip.mov
+       25 MB    8.2%  ━╸──────────────  trip-2024.mov
 
 
 
@@ -17,8 +17,8 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- A hard link: its data is counted once, at another name.
- Volume: 494 GB, 366 GB used, 128 GB available (apfs)
+ A file · t moves it to the Trash
+ Volume: 494 GB, 327 GB used, 167 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
-────────────────────────────────────────────────────────────────────────────────
- enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help
+
+  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help

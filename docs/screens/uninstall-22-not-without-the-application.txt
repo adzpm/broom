@@ -1,7 +1,11 @@
- ╱╱ broom  ›  Uninstall › Notes Plus                           sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   UNINSTALL › NOTES PLUS                             SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Clean 0 items · ≈ 0 B
+  CLEAN 0 ITEMS · ≈ 0 B
+    █▀█
+  ≈ █ █
+    ▀▀▀ B
+
   ! 1 item will be left alone: the application itself stays, so what it keeps
     stays with it
 
@@ -17,8 +21,4 @@
 
 
 
-
-
-
-────────────────────────────────────────────────────────────────────────────────
- y yes, clean  ·  n/esc go back  ·  ? help
+  y  yes, clean   n/esc  go back   ?  help

@@ -1,10 +1,10 @@
- ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.0s
+ ╱╱ broom   DISK USAGE                                SANDBOX  measured in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ /sandbox/Volumes/BroomTestVol
+  12 MB  · 4 items · sorted by size
 ────────────────────────────────────────────────────────────────────────────────
- /private/tmp/broom-du-sb2-59731/Volumes/BroomTestVol
- 11 MB · 4 items · sorted by size
-────────────────────────────────────────────────────────────────────────────────
-▌     8.2 MB   72.7%  ━━━━━━━━━━━─────  Footage/
-      3.1 MB   27.3%  ━━━━────────────  old.zip
+▶     8.4 MB   72.7%  ━━━━━━━━━━━━────  Footage/
+      3.1 MB   27.3%  ━━━━╸───────────  old.zip
 
 
 
@@ -20,5 +20,5 @@
  2 items · enter opens it
  Volume: 67 MB, 12 MB used, 55 MB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
-────────────────────────────────────────────────────────────────────────────────
- enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help
+
+  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help

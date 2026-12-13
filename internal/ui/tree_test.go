@@ -229,7 +229,7 @@ func TestTreeFilter(t *testing.T) {
 	tree.SetFilter("zzz")
 	assert.Empty(t, labels(tree))
 	assert.Nil(t, tree.Current())
-	assert.Contains(t, tree.View(), "Nothing matches.")
+	assert.Contains(t, stripANSI(tree.View()), "Nothing matches.")
 
 	tree.SetFilter("")
 	assert.Equal(t, []string{"Alpha", "Caches", "Logs", "Beta", "Risky"}, labels(tree))
@@ -243,13 +243,13 @@ func TestTreeScrollsToKeepTheCursorVisible(t *testing.T) {
 
 	keys(tree, "G")
 
-	view := tree.View()
+	view := stripANSI(tree.View())
 	assert.Contains(t, view, "Risky")
 	assert.NotContains(t, view, "Alpha")
 	assert.Equal(t, 3, lipgloss.Height(view))
 
 	keys(tree, "g")
-	assert.Contains(t, tree.View(), "Alpha")
+	assert.Contains(t, stripANSI(tree.View()), "Alpha")
 }
 
 func TestTreeViewFitsItsAreaExactly(t *testing.T) {
@@ -278,13 +278,13 @@ func TestTreeViewReadsWithoutColor(t *testing.T) {
 
 	lines := strings.Split(stripANSI(tree.View()), "\n")
 
-	assert.Contains(t, lines[0], "  [-] ▾ Alpha")
-	assert.Contains(t, lines[1], "▌ [-]   ▾ Caches", "the cursor is a mark, a mixed group a dash")
-	assert.Contains(t, lines[2], "[x]       a1")
-	assert.Contains(t, lines[3], "[ ]       a2")
-	assert.Contains(t, lines[4], "a3  in use")
-	assert.Contains(t, lines[5], " ·        a4  no access", "a disabled leaf has no box")
-	assert.Contains(t, lines[6], "[x]   ▸ Logs")
+	assert.Contains(t, lines[0], " ◧ ▾ Alpha")
+	assert.Contains(t, lines[1], "▶◧   ▾ Caches", "the cursor is a mark, a mixed group a half box")
+	assert.Contains(t, lines[2], " ◼       a1")
+	assert.Contains(t, lines[3], " ◻       a2")
+	assert.Contains(t, lines[4], "a3  IN USE")
+	assert.Contains(t, lines[5], " ·       a4  NO ACCESS", "a disabled leaf has no box")
+	assert.Contains(t, lines[6], " ◼   ▸ Logs")
 	assert.Regexp(t, `Caches\s+4 items\s+1\.0 kB$`, strings.TrimRight(lines[1], " "))
 	assert.Regexp(t, `a1\s+100 B$`, strings.TrimRight(lines[2], " "))
 }

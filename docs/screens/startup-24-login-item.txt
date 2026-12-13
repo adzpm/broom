@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Startup items                    sandbox  22 items · read in 0.0s
-────────────────────────────────────────────────────────────────────────────────
-   ·      leftover  unreadable
-  [ ]     net.homelab.lookalike  not loaded
-   ·      net.homelab.mirror  hard link
-  [ ]     net.homelab.tunnel  not loaded
-   ·      zz-not-a-file  unreadable
-   ·  ▾ Login items                                                      4 items
-   ·      Example  on
-   ·      ExampleHelper  on
-▌  ·      Notes Plus  off in Settings
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ · ▾ Login items                                                          1 item
+▶·     Notes Plus  OFF IN SETTINGS
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────
   Notes Plus · login item · off in Settings
   ! Switched off in System Settings > General > Login Items & Extensions.
-  By      Notes Plus GmbH (NOTES45678)
+  By      Notes Plus GmbH (NOTES45678), recorded by macOS
   File    /Applications/Notes Plus.app
   From    the background items store of macOS (undocumented format)
   broom does not change this one. Switch it in System Settings > General > Login
   Items & Extensions (o opens it).
 
 ────────────────────────────────────────────────────────────────────────────────
- 12 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
-────────────────────────────────────────────────────────────────────────────────
- d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help
+ 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: notes …
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

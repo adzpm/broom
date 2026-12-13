@@ -1,9 +1,17 @@
- ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.0s
-────────────────────────────────────────────────────────────────────────────────
- /private/tmp/broom-du-sb2-59731/Volumes/BroomTestVol
- 8.2 MB · 3 items · sorted by size
-────────────────────────────────────────────────────────────────────────────────
-▌     8.2 MB  100.0%  ━━━━━━━━━━━━━━━━  Footage/
+ ╱╱ broom   DISK USAGE                                            SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DONE · ≈ 3.1 MB to the Trash
+    ▀▀█   ▀█
+  ≈  ▀█    █
+    ▀▀▀ ▀ ▀▀▀ MB
+
+  Trashed  1 item  ≈ 3.1 MB now in the Trash
+
+  Changed your mind? broom undo moves back from the Trash what this run put
+  there, while it is still in it.
+
+  Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
 
 
 
@@ -13,12 +21,4 @@
 
 
 
-
-
-
-────────────────────────────────────────────────────────────────────────────────
- Moved old.zip to the Trash (≈ 3.1 MB). To put it back: broom undo. The space is
- free once the Trash is emptied.
- Volume: 67 MB, 12 MB used, 55 MB available (apfs)
-────────────────────────────────────────────────────────────────────────────────
- enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help
+  esc  back   ?  help

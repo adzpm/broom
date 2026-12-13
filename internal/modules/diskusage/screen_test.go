@@ -138,7 +138,7 @@ func TestScreenMeasuresTheHomeFolderWhenOpened(t *testing.T) {
 	require.NotNil(t, cmd)
 	assert.Equal(t, stateScanning, x.s.state)
 	assert.Equal(t, "measuring", x.s.Status())
-	assert.Contains(t, x.view(), "Measuring ~")
+	assert.Contains(t, x.view(), "MEASURING ~")
 	assert.Contains(t, x.view(), "nothing is changed on disk")
 
 	x.run(cmd)
@@ -205,7 +205,7 @@ func TestScreenMovesAnEntryToTheTrash(t *testing.T) {
 
 	require.NotNil(t, x.s.child, "the confirmation is open")
 	view := x.view()
-	assert.Contains(t, view, "Clean 1 item")
+	assert.Contains(t, view, "CLEAN 1 ITEM")
 	assert.Contains(t, view, "Moved to Trash")
 	assert.Contains(t, view, "~/Movies/film.mov")
 	assert.Contains(t, view, "broom undo")
@@ -348,7 +348,7 @@ func TestScreenMeasuresAnotherLocation(t *testing.T) {
 
 	x.keys("o")
 	view := x.view()
-	assert.Contains(t, view, "Choose what to measure")
+	assert.Contains(t, view, "CHOOSE WHAT TO MEASURE")
 	assert.Contains(t, view, "Home folder")
 	assert.Contains(t, view, "Whole disk")
 	assert.Contains(t, view, "read-only")
@@ -474,8 +474,8 @@ func TestScreenChecksOffTheInterface(t *testing.T) {
 	require.NotNil(t, cmd, "the check is a command, not a wait")
 	require.NotNil(t, x.s.child)
 	assert.Equal(t, "checking", x.s.Status())
-	assert.Contains(t, x.view(), "Checking 1 item")
-	assert.Contains(t, x.view(), "esc stops")
+	assert.Contains(t, x.view(), "CHECKING 1 ITEM")
+	assert.Contains(t, x.view(), "stops")
 
 	x.keys("esc")
 	x.run(cmd)
@@ -488,5 +488,5 @@ func TestScreenChecksOffTheInterface(t *testing.T) {
 	x.at("Projects")
 	x.run(x.keys("t"))
 	require.NotNil(t, x.s.child)
-	assert.Contains(t, x.view(), "Clean 1 item")
+	assert.Contains(t, x.view(), "CLEAN 1 ITEM")
 }

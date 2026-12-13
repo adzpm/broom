@@ -258,7 +258,7 @@ func TestEmptyPropertyListOnScreen(t *testing.T) {
 
 	// It cannot be disabled, and the screen says why.
 	x.keys("d")
-	assert.Contains(t, x.view(), "Nothing to disable")
+	assert.Contains(t, x.view(), "NOTHING TO DISABLE")
 	assert.Contains(t, flat(x.view()), "an empty property list: launchd ignores it; it can only be moved to the Trash")
 	x.keys("n")
 
@@ -266,12 +266,12 @@ func TestEmptyPropertyListOnScreen(t *testing.T) {
 	require.Equal(t, stateConfirm, x.scr.state)
 
 	view = x.view()
-	assert.Contains(t, view, "Move 1 property list to the Trash")
+	assert.Contains(t, view, "MOVE 1 PROPERTY LIST TO THE TRASH")
 	assert.Contains(t, view, "move to the Trash: ~/Library/LaunchAgents/com.vendor.placeholder.plist")
 	assert.NotContains(t, view, "launchctl", "no command: nothing is loaded from an empty file")
 
 	x.confirm()
-	assert.Contains(t, x.view(), "Done · 1 moved to the Trash")
+	assert.Contains(t, x.view(), "DONE · 1 moved to the Trash")
 	assert.False(t, envtest.Exists(t, path))
 	assert.Empty(t, x.sim.Changes())
 }
@@ -289,7 +289,7 @@ func TestEmptyPropertyListWithALoadedJobOnScreen(t *testing.T) {
 	assert.Contains(t, view, "broom leaves this one alone.")
 
 	x.keys("x")
-	assert.Contains(t, x.view(), "Nothing to remove")
+	assert.Contains(t, x.view(), "NOTHING TO REMOVE")
 	assert.Contains(t, x.view(), "a job of this name is loaded")
 }
 

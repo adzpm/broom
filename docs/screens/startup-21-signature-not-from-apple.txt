@@ -1,5 +1,5 @@
- ╱╱ broom  ›  Startup items                    sandbox  22 items · read in 0.0s
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   net.homelab.lookalike · launch agent of yours · not loaded
   Runs    /Users/sandbox/bin/lookalike
@@ -11,7 +11,7 @@
   d disables it: unloads it now and keeps it from loading again. e undoes
   that.
 
-  Property list
+  PROPERTY LIST
   Label: net.homelab.lookalike
   Program: /Users/sandbox/bin/lookalike
 
@@ -20,5 +20,5 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- esc back  ·  ? help
+
+  esc  back   ?  help

@@ -1,0 +1,36 @@
+ HOME     ~  SANDBOX                y  yes, clean                                ██ ██  ██
+ VOLUME   167 GB free of 494 GB     n/esc  go back                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ LAST RUN none yet                  ?  help                                    ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ NOW      Junk cleanup · confirm                                              ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CLEAN 21 ITEMS · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Removed permanently  21 items  ≈ 83 MB
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2.5 MB  ~/Library/Caches/com.example.editor
+    1.9 MB  ~/Library/Caches/com.gone.painter
+    463 kB  ~/Library/Logs/Example App
+    123 kB  ~/Library/Logs/zoom.us
+     94 kB  ~/Library/Logs/Example Editor
+     41 kB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    8.2 MB  ~/Library/Caches/Homebrew/downloads
+    3.4 MB  ~/.npm/_cacache
+     33 kB  ~/.npm/_logs
+    1.1 MB  ~/Library/Caches/pip/http-v2
+    5.2 MB  ~/Library/Caches/go-build
+  Showing 1 to 18 of 21. Scroll with the arrow keys to see all of them.
+
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘

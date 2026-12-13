@@ -1,15 +1,17 @@
- ╱╱ broom  ›  Undo                                             sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   UNDO                                               SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Restore 2 items · ≈ 8.2 kB
+  RESTORE 2 ITEMS · ≈ 4.1 kB
   ! 1 folder is in the Trash too and held what you selected. It comes back
     first, with everything in it: ~/Movies/Project
 
-    4.1 kB  ~/Movies/Project
+       0 B  ~/Movies/Project
     4.1 kB  ~/Movies/Project/raw.mov
   Nothing is replaced. Every restore is written to the log.
 
-  y  restore now    n / esc  go back
+  ┏━━━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  RESTORE NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━━━┛   └────────────┘
 
 
 
@@ -19,6 +21,4 @@
 
 
 
-
-────────────────────────────────────────────────────────────────────────────────
- y yes, restore  ·  n/esc go back  ·  ? help
+  y  yes, restore   n/esc  go back   ?  help

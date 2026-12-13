@@ -260,7 +260,7 @@ func TestAnApplicationStartedWhileTheConfirmationIsOpenStays(t *testing.T) {
 	d := drive(t, e, &fake{})
 	d.goTo("Editor")
 	d.keys("enter", "c")
-	require.Contains(t, d.view(), "Clean 3 items", "the confirmation is open")
+	require.Contains(t, d.view(), "CLEAN 3 ITEMS", "the confirmation is open")
 
 	// The user switches to the Dock and opens the application, or a
 	// login item starts it.
@@ -269,7 +269,7 @@ func TestAnApplicationStartedWhileTheConfirmationIsOpenStays(t *testing.T) {
 	d.keys("y")
 
 	view := d.view()
-	assert.Contains(t, view, "Finished with problems")
+	assert.Contains(t, view, "FINISHED WITH PROBLEMS")
 	assert.Contains(t, view, "Editor was started: quit it first")
 
 	assert.True(t, envtest.Exists(t, e.SysPath("Applications", "Editor.app")),

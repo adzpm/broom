@@ -7,19 +7,7 @@ A terminal cleaner for macOS. It finds what a Mac no longer needs (caches, logs,
 the Trash, browser data, leftovers of developer tools), shows it as a list
 with sizes, and removes only what you confirmed.
 
-```
- ╱╱ broom  ›  Junk cleanup                                     scanned in 8.7s
-────────────────────────────────────────────────────────────────────────────────
-▌ [-] ▾ System junk                                           50 items    6.4 GB
-  [-]   ▸ Application caches                                  31 items    2.5 GB
-  [x]   ▸ Application logs                                     4 items     13 MB
-  [ ]   ▸ Trash  caution                                      14 items    3.9 GB
-  [-] ▾ Developer                                             46 items     33 GB
-  [x]   ▸ npm cache                                            3 items    3.9 GB
-  [ ]   ▸ Go module cache  caution                            20 items    4.1 GB
-────────────────────────────────────────────────────────────────────────────────
- Selected 41 of 107 · ≈ 30 GB
-```
+![broom: the main screen, a scan, the review, the confirmation and what was freed](docs/broom.gif)
 
 Work in progress: junk cleanup, the application uninstaller, the large
 file and duplicate finders, the disk usage view, startup items and undo
@@ -114,6 +102,25 @@ and is not selected for you either.
 
 Sizes are what the files occupy on disk, hard links counted once. Freed
 space is an estimate: APFS can share blocks between files.
+
+### Motion
+
+The interface moves where it helps: the cursor glides between rows, a
+checkbox flashes when it changes, the selected total counts to its new
+value, a scan sweeps across its lane, a new screen slides in, and freed
+space counts up with a burst of dust. Animation never slows a scan or a
+clean and never holds a key back; on the main screen it rests after 45
+seconds without a key, and then costs nothing.
+
+`BROOM_REDUCED_MOTION=1` turns all of it off: springs jump to where they
+go, and no frame is drawn that a key or the work did not ask for. Output
+that is not a terminal never animates. With `NO_COLOR` the cursor is a
+reversed band with a `▶`, and every state is a word or a shape, not only
+a color.
+
+A terminal of 80x24 is enough. From 30 rows (and on the main screen from
+24) the top of the screen is a masthead: the volume's free space, the last
+run, what is open, the keys, and the logo.
 
 ## Duplicate files
 
@@ -805,7 +812,10 @@ task sandbox    # build a fixture home full of junk to try broom on
 
 `BROOM_SANDBOX=<dir> broom` runs against a fixture built by
 `scripts/sandbox.sh` instead of your home directory; the title bar says
-`sandbox`. Tests never touch real data: inside a test binary the engine
+`sandbox`. `scripts/screens.sh` captures the text screens in
+[docs/screens](docs/screens) from a sandbox, and `scripts/demo.tape`
+records the GIF above with [VHS](https://github.com/charmbracelet/vhs)
+(see the comment at its top). Tests never touch real data: inside a test binary the engine
 refuses any path outside the temporary directory.
 
 To add a module, read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

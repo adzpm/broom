@@ -1,10 +1,10 @@
- ╱╱ broom  ›  Undo                                               sandbox  1 run
-────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ 2026-12-13 07:28:00 · junk  nothing left in the Trash  3 items     27 MB
-▌  ·      ~/Library/Deve…ode/Archives/2026-01-01  restored                2.6 MB
-   ·      ~/Library/Appl…008030-000A51DA3C22802E  restored                 15 MB
-   ·      ~/Library/Appl…008030-001C29E82E38802E  restored                9.2 MB
-  [ ] ▸ Removed permanently  cannot be restored                2 items    586 kB
+ ╱╱ broom   UNDO                                                SANDBOX  2 runs
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ 2026-12-13 16:26:08 · junk  NOTHING LEFT IN THE TRASH     2 items     25 MB
+▶·     ~/Library/Appl…008030-000A51DA3C22802E  RESTORED                    15 MB
+ ·     ~/Library/Appl…008030-001C29E82E38802E  NOT IN THE TRASH           9.2 MB
+ ◻ ▸ 2026-12-13 16:26:03 · junk  NOTHING LEFT IN THE TRASH     2 items    3.5 MB
+ ◻ ▸ Removed permanently  CANNOT BE RESTORED                  21 items     83 MB
 
 
 
@@ -13,12 +13,12 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Not offered · restored already
-  Was at  ~/Library/Developer/Xcode/Archives/2026-01-01
-  Went to ~/.Trash/2026-01-01
-  Moved to the Trash on 2026-12-13 07:28:00 by junk (xcode-archives)
-
+  Was at  ~/Library/Application Support/MobileSync/Backup/00008030-
+  000A51DA3C22802E
+  Went to ~/.Trash/00008030-000A51DA3C22802E
+  Moved to the Trash on 2026-12-13 16:26:08 by junk (ios-backups)
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 0 of 0 that can be restored · ≈ 0 B
-────────────────────────────────────────────────────────────────────────────────
- space select  ·  enter expand  ·  u restore selected  ·  ? help
+  ≈ 0 B   SELECTED 0 OF 0 THAT CAN BE RESTORED
+
+  space  select   enter  expand   u  restore selected   ?  help

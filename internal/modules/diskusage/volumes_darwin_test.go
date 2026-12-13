@@ -590,7 +590,7 @@ func TestTheInterfaceDoesNotMoveAFolderWithAVolumeInside(t *testing.T) {
 	}
 
 	for line := range strings.SplitSeq(x.view(), "\n") {
-		if strings.Contains(line, "~/work") || strings.Contains(line, "Clean 1 item") {
+		if strings.Contains(line, "~/work") || strings.Contains(line, "CLEAN 1 ITEM") {
 			t.Logf("the confirmation: %s", strings.TrimSpace(line))
 		}
 	}

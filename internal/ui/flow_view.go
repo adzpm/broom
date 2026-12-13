@@ -3,6 +3,7 @@ package ui
 import (
 	"errors"
 	"fmt"
+	"math"
 	"slices"
 	"strings"
 	"time"
@@ -54,75 +55,99 @@ func (f *Flow) textWidth() int {
 }
 
 func (f *Flow) barWidth() int {
-	const widest = 60
+	const widest = 72
 
 	return min(f.textWidth(), widest)
+}
+
+// roomy reports whether the screen has rows for big digits.
+func (f *Flow) roomy() bool { return f.height >= roomyRows }
+
+// headline is a state's heading with a quiet remark after it.
+func (f *Flow) headline(heading, remark string) string {
+	return margin + f.theme.Heading(heading) + "   " + f.theme.Muted.Render(remark)
+}
+
+// big draws a size in big digits, or in one bold line on a low screen.
+func (f *Flow) big(size string) []string {
+	if !f.roomy() {
+		return []string{margin + f.theme.Title.Render(size)}
+	}
+
+	rows := f.theme.Big(size)
+
+	return []string{margin + rows[0], margin + rows[1], margin + rows[2]}
 }
 
 func (f *Flow) viewScanning() []string {
 	p := f.progress.snapshot()
 	th := f.theme
 
-	fraction := 0.0
+	pct := ""
 	if p.total > 0 {
-		fraction = float64(p.done) / float64(p.total)
+		pct = fmt.Sprintf("  ·  %d%%", int(math.Round(f.anim.scan.Pos*100))) //nolint:mnd // percent
 	}
 
-	return []string{
+	found := fmt.Sprintf("Found %s, %s so far", core.Plural(p.found, "item"), core.FormatBytes(p.bytes))
+
+	lines := []string{
 		"",
-		margin + f.spin.View() + " " + th.Title.Render("Scanning") + th.Muted.Render("  nothing is changed on disk"),
+		f.headline("Scanning", "nothing is changed on disk"),
 		"",
-		margin + th.Bar(f.barWidth(), fraction),
-		margin + th.Muted.Render(fmt.Sprintf("%d of %d entries measured", p.done, p.total)),
+		margin + th.Lane(f.barWidth(), f.anim.scan.Pos, f.anim.seconds()),
 		"",
-		margin + fmt.Sprintf("Found %s, %s so far", core.Plural(p.found, "item"), core.FormatBytes(p.bytes)),
-		margin + th.Muted.Render(p.current),
 	}
+	lines = append(lines, f.big(core.FormatBytes(int64(f.anim.bytes.Pos)))...)
+
+	return append(lines,
+		"",
+		margin+th.Title.Render(found)+th.Muted.Render(pct),
+		margin+th.Muted.Render(fmt.Sprintf("%d of %d entries measured", p.done, p.total)),
+		margin+th.Muted.Render(FitMiddle(p.current, f.textWidth())),
+	)
 }
 
 func (f *Flow) viewReview() string {
 	th := f.theme
 
 	if len(f.findings) == 0 {
-		lines := []string{"", margin + th.Title.Render("Nothing to clean."), ""}
+		lines := []string{"", margin + th.Heading("Nothing to clean"), margin + th.Muted.Render("All clean here.")}
 		if f.scanErr != nil {
-			lines = []string{
-				"", margin + th.Bad.Render("The scan failed: "+f.scanErr.Error()), "",
-			}
+			lines = append(lines[:1], margin+th.Label("The scan failed", th.Bad))
+			lines = append(lines, wrapped(f.scanErr.Error(), f.textWidth(), th.Text)...)
 		}
 
 		return Box(lines, f.width, f.height)
 	}
 
-	bottom := f.totalsLine()
+	bottom := f.totalsLines()
 
 	if f.width >= wideLayout {
-		// One column for the separator, one for the gap after it; one
-		// row each for the line and the totals below.
+		// One column for the brand stripe and one for the gap after it.
 		const sideText = sideWidth - 2
 
 		treeWidth := f.width - sideWidth - 1
-		bodyHeight := f.height - 1 - 1
+		bodyHeight := f.height - len(bottom)
 
 		f.tree.SetSize(treeWidth, bodyHeight)
 
-		side := Box(f.paneLines(sideText), sideText, bodyHeight)
-		sep := strings.TrimSuffix(strings.Repeat(th.Rule.Render("│")+"\n", bodyHeight), "\n")
+		side := strings.Split(Box(f.paneLines(sideText), sideText, bodyHeight), "\n")
+		tree := strings.Split(f.tree.View(), "\n")
+		lines := make([]string, 0, f.height)
 
-		body := lipgloss.JoinHorizontal(lipgloss.Top, f.tree.View(), sep, " ", side)
-		lines := append(strings.Split(body, "\n"), th.Line(f.width), bottom)
+		for i := range bodyHeight {
+			stripe := th.Grad("▌", float64(i)/float64(max(bodyHeight, 1))*stripeSpan)
+			lines = append(lines, tree[i]+stripe+" "+side[i])
+		}
 
-		return Box(lines, f.width, f.height)
+		return Box(append(lines, bottom...), f.width, f.height)
 	}
 
-	// Two separators and the totals line are fixed; the tree and the
-	// details share the rest, the tree first.
-	const (
-		fixedRows = 3
-		minTree   = 3
-	)
+	// The separator and the totals are fixed; the tree and the details
+	// share the rest, the tree first.
+	const minTree = 3
 
-	avail := max(f.height-fixedRows, 1)
+	avail := max(f.height-len(bottom)-1, 1)
 	treeHeight := max(avail-detailRows, min(avail, minTree))
 	detailHeight := avail - treeHeight
 
@@ -135,31 +160,63 @@ func (f *Flow) viewReview() string {
 		lines = append(lines, strings.Split(Box(f.paneLines(f.width), f.width, detailHeight), "\n")...)
 	}
 
-	lines = append(lines, th.Line(f.width), bottom)
-
-	return Box(lines, f.width, f.height)
+	return Box(append(lines, bottom...), f.width, f.height)
 }
 
-// totalsLine is the running total of the selection, or the filter
-// while it is being typed.
-func (f *Flow) totalsLine() string {
-	th := f.theme
+// stripeSpan is how much of the ramp the stripe beside the tree runs
+// through, top to bottom.
+const stripeSpan = 0.5
 
-	if f.filtering {
-		return " " + f.filter.View()
+// wrapped wraps text into lines after the margin, in one style.
+func wrapped(text string, width int, style lipgloss.Style) []string {
+	lines := Wrap(text, width)
+	out := make([]string, 0, len(lines))
+
+	for _, l := range lines {
+		out = append(out, margin+style.Render(l))
 	}
 
-	checked, total, size, _ := f.tree.Totals()
+	return out
+}
 
-	line := " " + th.Title.Render(fmt.Sprintf("Selected %d of %d", checked, total)) +
-		th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(size))
+// totalsLines are the brand's rule and the running total of the
+// selection: the size as a chip that counts to its new value and kicks
+// when it changes, or the filter while it is being typed.
+func (f *Flow) totalsLines() []string {
+	th := f.theme
+	rule := th.Faint.Render(strings.Repeat("▔", max(f.width, 0)))
+
+	if f.filtering {
+		return []string{rule, " " + f.filter.View()}
+	}
+
+	checked, total, _, _ := f.tree.Totals()
+
+	bump := 0.0
+	if f.anim.bump.Running() {
+		bump = 1 - f.anim.bump.Progress()
+	}
+
+	chip := th.Band(" ≈ "+core.FormatBytes(int64(math.Round(f.anim.size.Pos)))+" ", bump*bumpShift)
+	if bump > 0 {
+		chip += th.Hot.Render(strings.Repeat("◂", int(math.Ceil(bump*bumpKicks))))
+	}
+
+	line := " " + chip + "  " + th.Label(fmt.Sprintf("Selected %d of %d", checked, total), th.Title)
 
 	if filter := f.tree.Filter(); filter != "" {
 		line += th.Muted.Render("   filter: ") + filter + th.Muted.Render(" (esc clears)")
 	}
 
-	return line
+	return []string{rule, line}
 }
+
+// How the chip of the total kicks when the selection changes: its
+// gradient shifts, and arrows point at it.
+const (
+	bumpShift = 0.5
+	bumpKicks = 3
+)
 
 // details describes the node under the cursor, for a pane of the
 // given width.
@@ -296,21 +353,36 @@ func (f *Flow) viewConfirm() []string {
 	th := f.theme
 	c := summarize(f.plan.items)
 	total := c.permanent + c.trashed
+	size := core.FormatBytes(c.permanentSize + c.trashSize)
 
-	head := []string{
-		"",
-		margin + th.Title.Render("Clean "+core.Plural(total, "item")) + th.Muted.Render(" · ") +
-			th.Accent.Render("≈ "+core.FormatBytes(c.permanentSize+c.trashSize)),
-	}
+	// The size is said in words too, for whoever reads the screen
+	// aloud or copies it; the big digits are for the eye.
+	head := []string{"", margin + th.Heading("Clean "+core.Plural(total, "item")) + th.Muted.Render(" · ") +
+		th.Title.Render("≈ "+size)}
+	head = append(head, f.big("≈ "+size)...)
+	head = append(head, "")
+
+	// The label column is as wide as its widest label, as it is seen.
+	type row struct{ label, count, size string }
+
+	var rows []row
 
 	if c.permanent > 0 {
-		head = append(head, margin+fmt.Sprintf("%-22s %-11s ≈ %s", "Removed permanently",
-			core.Plural(c.permanent, "item"), core.FormatBytes(c.permanentSize)))
+		rows = append(rows, row{"Removed permanently", core.Plural(c.permanent, "item"), core.FormatBytes(c.permanentSize)})
 	}
 
 	if c.trashed > 0 {
-		head = append(head, margin+fmt.Sprintf("%-22s %-11s ≈ %s", "Moved to Trash",
-			core.Plural(c.trashed, "item"), core.FormatBytes(c.trashSize)))
+		rows = append(rows, row{"Moved to Trash", core.Plural(c.trashed, "item"), core.FormatBytes(c.trashSize)})
+	}
+
+	labels, counts := 0, 0
+	for _, r := range rows {
+		labels, counts = max(labels, StringWidth(r.label)), max(counts, StringWidth(r.count))
+	}
+
+	for _, r := range rows {
+		head = append(head, margin+th.Muted.Render(PadRight(r.label, labels+2))+ //nolint:mnd // a gap
+			th.Text.Render(PadRight(r.count, counts+2)+"≈ "+r.size)) //nolint:mnd // a gap
 	}
 
 	for _, warning := range f.warnings(c) {
@@ -328,11 +400,7 @@ func (f *Flow) viewConfirm() []string {
 		return append(head, "", margin+th.Muted.Render("Nothing left to clean. Press n to go back."))
 	}
 
-	tail := []string{
-		"",
-		margin + th.Key.Render("y") + "  clean now    " + th.Key.Render("n") + th.Muted.Render(" / ") +
-			th.Key.Render("esc") + "  go back",
-	}
+	tail := append([]string{""}, f.buttons()...)
 
 	// Everything that goes is named, between the summary and the keys.
 	const frame = 2 // the blank line above the list and the line below it
@@ -340,6 +408,11 @@ func (f *Flow) viewConfirm() []string {
 	list := f.confirmList(f.height - len(head) - len(tail) - frame)
 
 	return slices.Concat(head, []string{""}, list, tail)
+}
+
+// buttons are the answers of the confirmation.
+func (f *Flow) buttons() []string {
+	return f.theme.Answers(f.height, f.anim.seconds(), margin, "clean now", "go back")
 }
 
 // warnings is what the user should know before saying yes.
@@ -453,15 +526,19 @@ func reasons(checks []safedelete.Check) string {
 func (f *Flow) viewChecking() []string {
 	th := f.theme
 
+	// The broom goes to and fro: how long a check takes is not known.
+	at := (1 - math.Cos(f.anim.seconds()*math.Pi/2)) / 2 //nolint:mnd // there and back in four seconds
+
 	return []string{
 		"",
-		margin + f.spin.View() + " " + th.Title.Render("Checking ") + core.Plural(f.checking.items, "item") +
-			th.Muted.Render("  nothing is changed on disk"),
+		f.headline("Checking "+core.Plural(f.checking.items, "item"), "nothing is changed on disk"),
+		"",
+		margin + th.Lane(f.barWidth(), at, f.anim.seconds()),
 		"",
 		margin + th.Muted.Render(fmt.Sprintf("%d entries looked at inside, for what must not go with them",
 			f.checking.entries.Load())),
 		"",
-		margin + th.Muted.Render("esc stops"),
+		margin + th.Chip("esc") + th.Muted.Render(" stops"),
 	}
 }
 
@@ -469,21 +546,20 @@ func (f *Flow) viewCleaning() []string {
 	p := f.cleaning.snapshot()
 	th := f.theme
 
-	fraction := 0.0
-	if p.total > 0 {
-		fraction = float64(p.done) / float64(p.total)
+	lines := []string{
+		"",
+		f.headline("Cleaning", "esc stops after the entry in hand"),
+		"",
+		margin + th.Lane(f.barWidth(), f.anim.clean.Pos, f.anim.seconds()),
+		"",
 	}
+	lines = append(lines, f.big(core.FormatBytes(int64(f.anim.freed.Pos)))...)
 
-	return []string{
+	return append(lines,
 		"",
-		margin + f.spin.View() + " " + th.Title.Render("Cleaning"),
-		"",
-		margin + th.Bar(f.barWidth(), fraction),
-		margin + th.Muted.Render(fmt.Sprintf("%d of %d items", p.done, p.total)),
-		"",
-		margin + "Freed so far ≈ " + core.FormatBytes(p.freed),
-		margin + th.Muted.Render(f.deps.Env.Tilde(p.last)),
-	}
+		margin+th.Title.Render(fmt.Sprintf("%d of %d", p.done, p.total))+th.Muted.Render(" items · freed so far"),
+		margin+th.Muted.Render(FitMiddle(f.deps.Env.Tilde(p.last), f.textWidth())),
+	)
 }
 
 // outcome counts the results of a run.
@@ -521,35 +597,26 @@ func (f *Flow) viewSummary() []string {
 	th := f.theme
 
 	if f.runErr != nil {
-		return []string{
-			"",
-			margin + th.Bad.Render("Nothing was removed."),
-			margin + f.runErr.Error(),
-		}
+		return append([]string{"", margin + th.Label("Nothing was removed", th.Bad)},
+			wrapped(f.runErr.Error(), f.textWidth(), th.Text)...)
 	}
 
 	o := tally(f.results)
-	freed := th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(o.freed)+" freed")
 
-	head := th.Good.Render("Done") + freed
+	head := th.Heading("Done")
 	if len(o.failed) > 0 || o.canceled > 0 {
-		head = th.Warn.Render("Finished with problems") + freed
+		head = th.Label("Finished with problems", th.Warn)
 	}
 
-	lines := []string{"", margin + head, ""}
+	// The freed space is said in words, and counts up in big digits
+	// for the eye; dust bursts out of them.
+	freed := th.Title.Render(freedWords(o))
+	lines := []string{"", margin + head + th.Muted.Render(" · ") + freed}
+	digits := f.big("≈ " + core.FormatBytes(int64(math.Round(f.anim.freed.Pos))))
+	origin := len(lines) + len(digits)/2 //nolint:mnd // the middle of the digits
+	lines = append(append(lines, digits...), "")
 
-	row := func(label string, n int, note string) {
-		if n > 0 {
-			lines = append(lines,
-				margin+fmt.Sprintf("%-10s %-10s %s", label, core.Plural(n, "item"), th.Muted.Render(note)))
-		}
-	}
-
-	row("Removed", o.removed, "")
-	row("Trashed", o.trashed, "≈ "+core.FormatBytes(o.trashedSize)+" now in the Trash")
-	row("Skipped", o.skipped, "already gone")
-	row("Canceled", o.canceled, "not touched")
-	row("Failed", len(o.failed), "")
+	lines = append(lines, f.outcomeRows(o)...)
 
 	// Leave room for the access hint and the log line below.
 	const reserved = 5
@@ -558,26 +625,109 @@ func (f *Flow) viewSummary() []string {
 	lines = append(lines, "")
 
 	if noAccess(o.failed) {
-		for _, l := range Wrap(core.FullDiskAccessHint, f.textWidth()) {
-			lines = append(lines, margin+th.Warn.Render(l))
-		}
-
-		lines = append(lines, "")
+		lines = append(append(lines, wrapped(core.FullDiskAccessHint, f.textWidth(), th.Warn)...), "")
 	}
 
 	if o.trashed > 0 {
-		for _, l := range Wrap("Changed your mind? broom undo moves back from the Trash what this run put "+
-			"there, while it is still in it.", f.textWidth()) {
-			lines = append(lines, margin+l)
-		}
+		lines = append(append(lines, wrapped("Changed your mind? broom undo moves back from the Trash what this run put "+
+			"there, while it is still in it.", f.textWidth(), th.Text)...), "")
+	}
 
+	lines = append(f.moduleSummary(lines),
+		margin+th.Muted.Render("Freed space is an estimate. Log: "+f.deps.Env.Tilde(safedelete.LogPath(f.deps.Env))),
+	)
+
+	return f.dust(lines, origin, len(margin)+lipgloss.Width(digits[len(digits)/2])/2)
+}
+
+// outcomeRows count what a run did, one row per outcome that
+// happened, the labels in a column as wide as the widest of them.
+func (f *Flow) outcomeRows(o outcome) []string {
+	th := f.theme
+
+	type row struct {
+		label string
+		n     int
+		note  string
+	}
+
+	rows := []row{
+		{"Removed", o.removed, ""},
+		{"Trashed", o.trashed, "≈ " + core.FormatBytes(o.trashedSize) + " now in the Trash"},
+		{"Skipped", o.skipped, "already gone"},
+		{"Canceled", o.canceled, "not touched"},
+		{"Failed", len(o.failed), ""},
+	}
+
+	labels, counts := 0, 0
+
+	for _, r := range rows {
+		if r.n > 0 {
+			labels = max(labels, StringWidth(r.label))
+			counts = max(counts, StringWidth(core.Plural(r.n, "item")))
+		}
+	}
+
+	var lines []string
+
+	for _, r := range rows {
+		if r.n > 0 {
+			lines = append(lines, margin+th.Muted.Render(PadRight(r.label, labels+2))+ //nolint:mnd // a gap
+				th.Title.Render(PadRight(core.Plural(r.n, "item"), counts+2))+th.Muted.Render(r.note)) //nolint:mnd // a gap
+		}
+	}
+
+	return lines
+}
+
+// freedWords says what a run freed: removed for good, and moved to the
+// Trash, where the space is free once the Trash is emptied.
+func freedWords(o outcome) string {
+	var parts []string
+
+	if o.freed > 0 || o.trashedSize == 0 {
+		parts = append(parts, "≈ "+core.FormatBytes(o.freed)+" freed")
+	}
+
+	if o.trashedSize > 0 {
+		parts = append(parts, "≈ "+core.FormatBytes(o.trashedSize)+" to the Trash")
+	}
+
+	return strings.Join(parts, ", ")
+}
+
+// dust draws the burst of the summary over its lines, around the
+// text and never over it, fading as it falls.
+func (f *Flow) dust(lines []string, oy, ox int) []string {
+	if !f.anim.burst.Running() {
+		return lines
+	}
+
+	th := f.theme
+	life := 1 - f.anim.burst.Progress()
+	colors := blend(16, th.Ramp...) //nolint:mnd // a few hues
+
+	for len(lines) < f.height {
 		lines = append(lines, "")
 	}
 
-	return append(f.moduleSummary(lines),
-		margin+th.Muted.Render("Freed space is an estimate. Log: "+f.deps.Env.Tilde(safedelete.LogPath(f.deps.Env))),
-	)
+	for _, d := range f.anim.dust {
+		pos := d.p.Position()
+		x, y := ox+int(math.Round(pos.X)), oy+int(math.Round(pos.Y))
+
+		if y < 0 || y >= len(lines) || x < 0 || x >= f.width || !blankAt(lines[y], x) {
+			continue
+		}
+
+		c := Mix(th.Faint.GetForeground(), colors[int(d.hue*float64(len(colors)-1))], math.Min(life*fadeLate, 1))
+		lines[y] = Splice(lines[y], x, lipgloss.NewStyle().Foreground(c).Bold(true).Render(d.glyph))
+	}
+
+	return lines
 }
+
+// fadeLate keeps the dust bright for the first part of its life.
+const fadeLate = 1.5
 
 // moduleSummary appends what the module adds to the summary, in the
 // rows that are free.

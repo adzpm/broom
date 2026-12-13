@@ -1,17 +1,18 @@
- ╱╱ broom  ›  Uninstall › Leftovers of removed apps               sandbox  done
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   UNINSTALL › LEFTOVERS OF REMOVED APPS                 SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Done · ≈ 0 B freed
+  DONE · ≈ 4.9 MB to the Trash
+    █ █   █▀█
+  ≈ ▀▀█   ▀▀█
+      ▀ ▀ ▀▀▀ MB
 
-  Trashed    3 items    ≈ 6.9 MB now in the Trash
+  Trashed  1 item  ≈ 4.9 MB now in the Trash
 
   Changed your mind? broom undo moves back from the Trash what this run put
   there, while it is still in it.
 
   In the Trash now:
     ~/Library/Application Support/com.gone.painter
-    ~/Library/Caches/com.gone.painter
-    ~/Library/Preferences/com.gone.painter.plist
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
 
@@ -20,5 +21,4 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- enter scan again  ·  esc back  ·  ? help
+  enter  scan again   esc  back   ?  help

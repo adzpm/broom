@@ -1,9 +1,9 @@
- ╱╱ broom  ›  Uninstall › Zed                          sandbox  scanned in 0.0s
-────────────────────────────────────────────────────────────────────────────────
-▌ [x] ▾ Zed                                                    3 items     11 MB
-  [x]     Zed.app                                                         8.2 MB
-  [x]     Application Support/Zed                                         2.2 MB
-  [x]     Caches/Zed                                                      717 kB
+ ╱╱ broom   UNINSTALL › ZED                            SANDBOX  scanned in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◼ ▾ Zed                                                       3 items     11 MB
+ ◼     Zed.app                                                            8.2 MB
+ ◼     Application Support/Zed                                            2.2 MB
+ ◼     Caches/Zed                                                         717 kB
 
 
 
@@ -18,7 +18,7 @@
   ~/Library/Application Support
   ~/Library/Caches
   ~/Applications
-────────────────────────────────────────────────────────────────────────────────
- Selected 3 of 3 · ≈ 11 MB
-────────────────────────────────────────────────────────────────────────────────
- space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 11 MB   SELECTED 3 OF 3
+
+  space  select   enter  expand   /  filter   c  clean selected   ?  help

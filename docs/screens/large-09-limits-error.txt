@@ -1,9 +1,9 @@
- ╱╱ broom  ›  Large and old files                               sandbox  limits
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   LARGE AND OLD FILES                                 SANDBOX  limits
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Limits of the scan
+  LIMITS OF THE SCAN
 
-  ▌ Large files: at least                 [x            ]
+  ▶ Large files: at least                 [x            ]
     Old files: not opened or changed for  [1y           ]
     Old files: at least                   [10 MB        ]
 
@@ -13,12 +13,12 @@
 
   "x" is not a size like 100MB or 1.5GB
 
-  enter scan again    tab next field    esc cancel
+   enter  scan again     tab  next field     esc  cancel
 
 
 
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- tab next field  ·  enter scan again  ·  esc cancel
+
+  tab  next field   enter  scan again   esc  cancel

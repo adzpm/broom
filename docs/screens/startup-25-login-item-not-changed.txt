@@ -1,7 +1,7 @@
- ╱╱ broom  ›  Startup items                                    sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   STARTUP ITEMS                                      SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Nothing to disable
+  NOTHING TO DISABLE
 
   ! Left alone: Notes Plus: broom changes only your own launch agents; change
     this one in System Settings
@@ -20,5 +20,5 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- n/esc go back  ·  ? help
+
+  n/esc  go back   ?  help

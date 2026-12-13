@@ -80,15 +80,17 @@ func (s *Screen) viewSetup() []string {
 	lines := s.wrapped("Finds files that are byte for byte identical. One copy of each always stays "+
 		"where it is; the others can be moved to the Trash.", th.Text.Render)
 	lines = append([]string{""}, lines...)
-	lines = append(lines, "", margin+th.Title.Render("Folders to search"))
+	lines = append(lines, "", margin+th.Heading("Folders to search"))
+
+	band := s.band.Row(s.cursor)
 
 	for i, folder := range s.opts.Folders {
-		cursor, label := margin, s.show(folder)
-		if i == s.cursor {
-			cursor, label = th.Accent.Render("▌ "), th.Current.Render(label)
+		line := margin + ui.FitMiddle(s.show(folder), s.textWidth())
+		if i == band {
+			line = th.Selected(line, s.width)
 		}
 
-		lines = append(lines, cursor+ui.FitMiddle(label, s.textWidth()))
+		lines = append(lines, line)
 	}
 
 	if len(s.opts.Folders) == 0 {
@@ -155,7 +157,7 @@ func (s *Screen) viewSearching() []string {
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Title.Render("Searching") + th.Muted.Render("  nothing is changed on disk"),
+		margin + s.spin.View() + " " + th.Heading("Searching") + th.Muted.Render("   nothing is changed on disk"),
 		"",
 		margin + th.Bar(s.barWidth(), fraction),
 		margin + ui.Fit(step, s.textWidth()),
@@ -210,9 +212,9 @@ func (s *Screen) viewReview() []string {
 func (s *Screen) viewNothing() []string {
 	th := s.theme
 
-	lines := []string{"", margin + th.Title.Render("No duplicates found."), ""}
+	lines := []string{"", margin + th.Heading("No duplicates found"), ""}
 	if s.scanErr != nil {
-		lines = []string{"", margin + th.Bad.Render("The search failed: "+s.scanErr.Error()), ""}
+		lines = []string{"", margin + th.Label("The search failed", th.Bad) + " " + th.Text.Render(s.scanErr.Error()), ""}
 	}
 
 	st := s.result.Stats
@@ -238,7 +240,7 @@ func (s *Screen) unsearchedLines() []string {
 	}
 
 	if len(lines) > 0 {
-		lines = append([]string{"", margin + th.Title.Render("Not searched")}, lines...)
+		lines = append([]string{"", margin + th.Heading("Not searched")}, lines...)
 	}
 
 	if len(s.result.Denied) > 0 {
@@ -261,8 +263,8 @@ func (s *Screen) totalsLine() string {
 	count, frees := s.selection()
 	extras, _ := s.result.Totals()
 
-	line := " " + th.Title.Render(fmt.Sprintf("Selected %d of %s", count, plural(extras, "extra copy", "extra copies"))) +
-		th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(frees))
+	line := " " + th.Band(" ≈ "+core.FormatBytes(frees)+" ", 0) + "  " +
+		th.Label(fmt.Sprintf("Selected %d of %s", count, plural(extras, "extra copy", "extra copies")), th.Title)
 
 	// One remark fits beside the total: the filter while there is one,
 	// otherwise the folders the search was not let into.
@@ -427,18 +429,18 @@ func date(t time.Time) string {
 func (s *Screen) viewMenu() []string {
 	th := s.theme
 
-	lines := []string{"", margin + th.Title.Render("Smart selection"), ""}
+	lines := []string{"", margin + th.Heading("Smart selection"), ""}
 	lines = append(lines, s.wrapped("Chooses which copy stays in every group at once, and checks the others. "+
 		"Nothing is moved until you confirm.", th.Muted.Render)...)
 	lines = append(lines, "")
 
 	for i, st := range strategies() {
-		cursor, label := margin, st.label
+		line := margin + st.label
 		if i == s.menuCursor {
-			cursor, label = th.Accent.Render("▌ "), th.Current.Render(label)
+			line = th.Selected(line, s.width)
 		}
 
-		lines = append(lines, cursor+label)
+		lines = append(lines, line)
 	}
 
 	if s.tree.Filter() != "" {
@@ -502,7 +504,7 @@ func (s *Screen) viewConfirm() []string {
 
 	head := []string{
 		"",
-		margin + th.Title.Render("Move "+plural(total, "extra copy", "extra copies")+" to the Trash") +
+		margin + th.Heading("Move "+plural(total, "extra copy", "extra copies")+" to the Trash") +
 			th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(size)),
 	}
 
@@ -524,11 +526,7 @@ func (s *Screen) viewConfirm() []string {
 		return append(head, "", margin+th.Muted.Render("Nothing left to move. Press n to go back."))
 	}
 
-	tail := []string{
-		"",
-		margin + th.Key.Render("y") + "  move to the Trash    " + th.Key.Render("n") + th.Muted.Render(" / ") +
-			th.Key.Render("esc") + "  go back",
-	}
+	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, "move to the Trash", "go back")...)
 
 	// Everything that goes is named, between the summary and the keys,
 	// below a blank line.
@@ -606,7 +604,7 @@ func (s *Screen) viewMoving() []string {
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Title.Render("Moving to the Trash"),
+		margin + s.spin.View() + " " + th.Heading("Moving to the Trash"),
 		"",
 		margin + th.Bar(s.barWidth(), ratio(int64(done), int64(total))),
 		margin + th.Muted.Render(fmt.Sprintf("%d of %s compared with the one that stays and dealt with",
@@ -651,16 +649,16 @@ func (s *Screen) viewSummary() []string {
 	if s.runErr != nil {
 		return []string{
 			"",
-			margin + th.Bad.Render("Nothing was moved."),
+			margin + th.Label("Nothing was moved", th.Bad),
 			margin + s.runErr.Error(),
 		}
 	}
 
 	o := tally(s.results)
 
-	head := th.Good.Render("Done")
+	head := th.Heading("Done")
 	if len(o.left) > 0 || o.canceled > 0 {
-		head = th.Warn.Render("Finished with problems")
+		head = th.Label("Finished with problems", th.Warn)
 	}
 
 	lines := []string{
@@ -670,10 +668,13 @@ func (s *Screen) viewSummary() []string {
 		"",
 	}
 
+	const labelColumn, countColumn = 13, 10
+
 	row := func(label string, n int, note string) {
 		if n > 0 {
-			lines = append(lines, margin+fmt.Sprintf("%-13s %-10s %s", label, plural(n, "copy", "copies"),
-				th.Muted.Render(note)))
+			// The columns are padded by width as it is seen.
+			lines = append(lines, margin+ui.PadRight(label, labelColumn)+" "+
+				ui.PadRight(plural(n, "copy", "copies"), countColumn)+" "+th.Muted.Render(note))
 		}
 	}
 

@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Uninstall applications                    sandbox  9 applications
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   UNINSTALL APPLICATIONS                     SANDBOX  11 applications
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Keys
+  KEYS
 
-  enter      open
-  /          filter                      ctrl+c     quit at any time
-  s          sort
-  o          orphaned leftovers
-  ?          help
+   enter   open
+   /       filter                         ctrl+c  quit at any time
+   s       sort
+   o       orphaned leftovers
+   ?       help
 
-  ↑/k        up
-  ↓/j        down
-  pgup       page up
-  pgdn       page down
-  g          top
-  G          bottom
+   ↑/k     up
+   ↓/j     down
+   pgup    page up
+   pgdn    page down
+   g       top
+   G       bottom
 
-  r          scan again
-  esc        back
+   r       scan again
+   esc     back
 
-  q          quit
-────────────────────────────────────────────────────────────────────────────────
- ? or esc closes help
+   q       quit
+
+  ?  or  esc  closes help

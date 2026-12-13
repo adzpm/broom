@@ -1,9 +1,9 @@
- ╱╱ broom  ›  Duplicate files                                     sandbox  done
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DUPLICATE FILES                                       SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Done · 5 copies moved to the Trash, ≈ 68 MB
+  DONE · 7 copies moved to the Trash, ≈ 66 MB
 
-  In the Trash  5 copies   the space is free once the Trash is emptied
+  In the Trash  7 copies   the space is free once the Trash is emptied
 
   To bring them back: broom undo
   Freed space is an estimate: APFS clones share blocks. Log:
@@ -20,5 +20,5 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- enter search again  ·  esc back  ·  ? help
+
+  enter  search again   esc  back   ?  help

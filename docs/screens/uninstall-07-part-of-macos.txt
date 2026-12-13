@@ -1,7 +1,7 @@
- ╱╱ broom  ›  Uninstall applications                    sandbox  9 applications
-────────────────────────────────────────────────────────────────────────────────
-  Application           Version           Size  Last used   Status
-▌ Safari                18.0                 —  —           part of macOS
+ ╱╱ broom   UNINSTALL APPLICATIONS                     SANDBOX  11 applications
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  APPLICATION           VERSION           SIZE  LAST USED   STATUS
+▶ Safari                18.0                 —  —           PART OF MACOS
 
 
 
@@ -15,10 +15,10 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  /private/tmp/broom-uninstall-d…2/sb/Applications/Safari.app · com.apple.Safari
+  /sandbox/Applications/Safari.app · com.apple.Safari
   Part of macOS: it lives on the system volume.
 
 ────────────────────────────────────────────────────────────────────────────────
- 1 application · ≈ 0 B   sorted by name   filter: safari (esc clears)
-────────────────────────────────────────────────────────────────────────────────
- enter open  ·  / filter  ·  s sort  ·  o orphaned leftovers  ·  ? help
+  ≈ 0 B   1 APPLICATION   sorted by name   filter: safari (esc clears)
+
+  enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help

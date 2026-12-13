@@ -1,7 +1,7 @@
- ╱╱ broom  ›  Startup items                                       sandbox  done
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   STARTUP ITEMS                                         SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Done · 1 moved to the Trash
+  DONE · 1 moved to the Trash
 
   ok  org.updatetool.agent  moved to the Trash
       in the Trash: ~/.Trash/org.updatetool.agent.plist
@@ -20,5 +20,5 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- enter back to the list  ·  ? help
+
+  enter  back to the list   ?  help

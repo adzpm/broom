@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Junk cleanup                                     sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   JUNK CLEANUP                                       SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Clean 20 items · ≈ 100 MB
-  Removed permanently    18 items    ≈ 76 MB
-  Moved to Trash         2 items     ≈ 25 MB
-  ! iOS device backups: A backup that is gone cannot restore a device. Check
-    that the device is backed up elsewhere first. Backups go to the Trash, not
-    away.
+  CLEAN 21 ITEMS · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
 
+  Removed permanently  21 items  ≈ 83 MB
+
+    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    8.2 MB  ~/Library/Caches/Homebrew/downloads
     3.4 MB  ~/.npm/_cacache
-     33 kB  ~/.npm/_logs
-    1.1 MB  ~/Library/Caches/pip/http-v2
-    5.2 MB  ~/Library/Caches/go-build
-    4.5 MB  ~/.gradle/caches/modules-2
-    6.8 MB  ~/Library/Caches/JetBrains/GoLand2026.2/index
-    3.8 MB  ~/Library/Caches/Google/AndroidStudio2026.2.1/index
-     15 MB  to Trash  ~/Library/Application …/Backup/00008030-000A51DA3C22802E
-    9.2 MB  to Trash  ~/Library/Application …/Backup/00008030-001C29E82E38802E
-  Showing 12 to 20 of 20. Scroll with the arrow keys to see all of them.
+  Showing 9 to 15 of 21. Scroll with the arrow keys to see all of them.
 
-  y  clean now    n / esc  go back
-────────────────────────────────────────────────────────────────────────────────
- y yes, clean  ·  n/esc go back  ·  ? help
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
+
+  y  yes, clean   n/esc  go back   ?  help

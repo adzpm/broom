@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DISK USAGE                                SANDBOX  measured in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ~ › Library
- ≥ 114 MB · 120 items · sorted by size
+  ≥ 172 MB  · 195 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
-       61 MB   53.2%  ━━━━━━━━────────  Caches/
-       27 MB   23.4%  ━━━─────────────  Application Support/
-       26 MB   22.9%  ━━━─────────────  Developer/
-      631 kB    0.6%  ────────────────  Logs/
-       61 kB    0.1%  ────────────────  Keychains/
-      4.1 kB    0.0%  ────────────────  Preferences/
-▌    unknown          ────────────────  Locked/  [no access]
-
-
-
-
-
-
+▶     4.1 kB    0.0%  ────────────────  Application Scripts/
+       62 MB   35.8%  ━━━━━━──────────  Application Support/
+       79 MB   46.1%  ━━━━━━━╸────────  Caches/
+      2.2 MB    1.2%  ╸───────────────  Containers/
+      4.1 kB    0.0%  ────────────────  Cookies/
+       26 MB   15.2%  ━━╸─────────────  Developer/
+      1.6 MB    1.0%  ╸───────────────  Group Containers/
+      127 kB    0.1%  ────────────────  HTTPStorages/
+       61 kB    0.0%  ────────────────  Keychains/
+       53 kB    0.0%  ────────────────  LaunchAgents/
+     unknown          ────────────────  Locked/  [no access]
+      725 kB    0.4%  ────────────────  Logs/
+       29 kB    0.0%  ────────────────  Preferences/
 ────────────────────────────────────────────────────────────────────────────────
- Size unknown: no access. Full Disk Access for your terminal (System Settings >
- Privacy & Security) may help.
- Volume: 494 GB, 366 GB used, 128 GB available (apfs)
-────────────────────────────────────────────────────────────────────────────────
- enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help
+ 3 items · enter opens it
+ Volume: 494 GB, 327 GB used, 167 GB available (apfs)
+ APFS: approximate totals. Purgeable space and snapshots are not shown.
+
+  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help

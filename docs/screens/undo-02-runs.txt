@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Undo                                              sandbox  2 runs
-────────────────────────────────────────────────────────────────────────────────
-▌ [ ] ▾ 2026-12-13 07:27:47 · junk                             2 items    3.5 MB
-  [ ]     ~/Library/Deve…ode/Archives/2026-01-01                          2.6 MB
-  [ ]     ~/.m2/repository/org  path is taken                             922 kB
-  [ ] ▸ 2026-12-13 07:27:46 · junk                             2 items     25 MB
-  [ ] ▸ Removed permanently  cannot be restored                2 items     15 MB
+ ╱╱ broom   UNDO                                                 SANDBOX  1 run
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ 2026-12-13 16:21:50 · uninstall                            1 item    4.1 MB
+ ◻     /private/tmp/b…ions/Example Viewer.app                             4.1 MB
 
 
 
 
 
 
-────────────────────────────────────────────────────────────────────────────────
-  Run of 2026-12-13 07:27:47 · junk
-  Moved 2 items to the Trash, 3.5 MB. Still there: 2 items, 3.5 MB.
-  20261213T032747.548566000Z-36146
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 0 of 3 that can be restored · ≈ 0 B
+  Run of 2026-12-13 16:21:50 · uninstall
+  Moved 1 item to the Trash, 4.1 MB. Still there: 1 item, 4.1 MB.
+  20261213T122150.481644000Z-11836
+
+
+
 ────────────────────────────────────────────────────────────────────────────────
- space select  ·  enter expand  ·  u restore selected  ·  ? help
+  ≈ 0 B   SELECTED 0 OF 1 THAT CAN BE RESTORED
+
+  space  select   enter  expand   u  restore selected   ?  help

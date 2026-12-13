@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Large and old files                      sandbox  scanned in 1.1s
+ ╱╱ broom   LARGE AND OLD FILES                        SANDBOX  scanned in 0.2s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ Video                                                      1 item     15 MB
+ ◻      3.7y  ~/Downloads/[draft] cut*.mp4                                 15 MB
+ ◻ ▾ Disk image                                                 1 item    157 MB
+ ◻      2.5y  ~/Downloads/ubuntu-24.04-desktop.iso                        157 MB
+ ◻ ▾ Installer                                                  1 item    115 MB
+ ◻     today  ~/Downloads/Zoom.pkg                                        115 MB
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────
-▌ [ ] ▾ ~/Downloads                                            3 items    287 MB
-  [ ]      3.7y  video    [draft] cut*.mp4                                 15 MB
-  [ ]      2.5y  image    ubuntu-24.04-desktop.iso                        157 MB
-  [ ]     today  install  Zoom.pkg                                        115 MB
-
-
-
-
-
-
-
-────────────────────────────────────────────────────────────────────────────────
-  ~/Downloads
-  3 files, 287 MB
+  Video
+  3 files, 392 MB
   Files at least 100 MB, or not opened or changed for 1 year and at least 10 MB.
   Press t to change the limits.
 
 
-────────────────────────────────────────────────────────────────────────────────
- / down
-────────────────────────────────────────────────────────────────────────────────
- enter keep filter  ·  esc clear filter
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+ / downloads
+
+  enter  keep filter   esc  clear filter

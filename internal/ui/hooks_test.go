@@ -99,7 +99,7 @@ func TestFlowSummaryCarriesTheLinesOfTheModule(t *testing.T) {
 	assert.Positive(t, room)
 	assert.Equal(t, room, strings.Count(view, "module line"), "no more of its lines than there are free rows")
 	assert.Contains(t, view, "  module line A")
-	assert.Contains(t, view, "Done")
+	assert.Contains(t, view, "DONE")
 	assert.Contains(t, lines[len(lines)-1], "Log: ~/Library/Logs/broom/removals.jsonl",
 		"the line about the log stays on screen")
 
@@ -176,7 +176,7 @@ func TestFlowAsksTheModuleAboutWhatTheEngineAccepted(t *testing.T) {
 	require.Len(t, x.flow.plan.refused, 1)
 
 	view := x.view()
-	assert.Contains(t, view, "Clean 1 item")
+	assert.Contains(t, view, "CLEAN 1 ITEM")
 	assert.Contains(t, view, "1 item will be left alone: the application itself stays")
 	assert.NotContains(t, view, "~/Library/Caches/com.example.two")
 

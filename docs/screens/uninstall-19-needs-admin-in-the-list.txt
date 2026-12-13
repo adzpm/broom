@@ -1,7 +1,7 @@
- ╱╱ broom  ›  Uninstall applications                    sandbox  8 applications
-────────────────────────────────────────────────────────────────────────────────
-  Application           Version           Size  Last used   Status
-▌ Locked Tool           3.1             2.1 MB  —           needs admin rights
+ ╱╱ broom   UNINSTALL APPLICATIONS                     SANDBOX  11 applications
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  APPLICATION           VERSION           SIZE  LAST USED   STATUS
+▶ Locked Tool           3.1             2.1 MB  —           NEEDS ADMIN RIGHTS
 
 
 
@@ -15,10 +15,10 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  /private/tmp/broom-uninstall-d…cations/Locked Tool.app · com.vendor.lockedtool
+  /sandbox/Applications/Locked Tool.app · com.vendor.lockedtool
   You have no right to move it: it belongs to another user, usually root.
   Finder can move it to the Trash, and asks for the password.
 ────────────────────────────────────────────────────────────────────────────────
- 1 application · ≈ 2.1 MB   sorted by name   filter: locked (esc clears)
-────────────────────────────────────────────────────────────────────────────────
- enter open  ·  / filter  ·  s sort  ·  o orphaned leftovers  ·  ? help
+  ≈ 2.1 MB   1 APPLICATION   sorted by name   filter: locked (esc clears)
+
+  enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help

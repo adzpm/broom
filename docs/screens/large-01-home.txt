@@ -1,24 +1,24 @@
- ╱╱ broom                                                              sandbox
-────────────────────────────────────────────────────────────────────────────────
+ HOME     ~  SANDBOX                     ██ ██  ██
+ VOLUME   167 GB free of 494 GB         ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ LAST RUN none yet                     ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ CONFIG   none                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   Sweeps what your Mac no longer needs.
   Nothing is removed before you have seen it and said yes.
 
-  Junk cleanup
-  Caches, logs, Trash, browser data and developer leftovers
-
-▌ Large and old files
-  Biggest files in your home folder, and ones not opened or changed for long
+  01  Junk cleanup
+  02  Uninstall applications
+ ▶ 03  Large and old files
+      Biggest files in your home folder, and ones not opened or changed for long
+  04  Duplicate files
+  05  Startup items
+  06  Disk usage
+  07  Undo
 
   Configuration: none
 
 
 
 
-
-
-
-
-
-────────────────────────────────────────────────────────────────────────────────
- ↑/k up  ·  ↓/j down  ·  enter open  ·  ? help  ·  q quit
+  ↑/k  up   ↓/j  down   enter  open   ?  help   q  quit

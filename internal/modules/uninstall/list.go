@@ -121,6 +121,7 @@ func (s *screen) clamp() {
 	}
 
 	s.offset = max(min(s.offset, len(s.rows)-rows), 0)
+	s.band.To(s.cursor - s.offset)
 }
 
 // listRows is how many applications fit on screen.
@@ -143,14 +144,19 @@ func (s *screen) View(width, height int) string {
 	case s.loading:
 		return ui.Box([]string{
 			"",
-			margin + s.spin.View() + " " + th.Title.Render("Looking for applications") +
+			margin + s.spin.View() + " " + th.Heading("Looking for applications") +
 				th.Muted.Render("  nothing is changed on disk"),
 		}, width, height)
 	case s.err != nil:
-		return ui.Box([]string{"", margin + th.Bad.Render("The scan failed: "+s.err.Error())}, width, height)
+		lines := []string{"", margin + th.Label("The scan failed", th.Bad)}
+		for _, l := range ui.Wrap(s.err.Error(), width-2*len(margin)) {
+			lines = append(lines, margin+th.Text.Render(l))
+		}
+
+		return ui.Box(lines, width, height)
 	case len(s.apps) == 0:
 		return ui.Box([]string{
-			"", margin + th.Title.Render("No applications found."),
+			"", margin + th.Heading("No applications found"),
 			margin + th.Muted.Render("Press o for what applications that are gone left behind."),
 		}, width, height)
 	}
@@ -159,8 +165,10 @@ func (s *screen) View(width, height int) string {
 	lines := make([]string, 0, height)
 	lines = append(lines, s.header())
 
+	band := s.offset + s.band.Row(s.cursor-s.offset)
+
 	for i := s.offset; i < len(s.rows) && i < s.offset+rows; i++ {
-		lines = append(lines, s.row(s.rows[i], i == s.cursor))
+		lines = append(lines, s.row(s.rows[i], i == band))
 	}
 
 	if len(s.rows) == 0 {
@@ -188,9 +196,11 @@ func (s *screen) nameColumn() int {
 func (s *screen) header() string {
 	gap := strings.Repeat(" ", columnGap)
 
-	return s.theme.Muted.Render(ui.Fit(margin+ui.Fit("Application", s.nameColumn())+gap+
-		ui.Fit("Version", versionColumn)+gap+padLeft("Size", sizeColumn)+gap+
-		ui.Fit("Last used", usedColumn)+gap+"Status", s.width))
+	up := s.theme.Upper
+
+	return s.theme.Muted.Render(ui.Fit(margin+ui.Fit(up("Application"), s.nameColumn())+gap+
+		ui.Fit(up("Version"), versionColumn)+gap+padLeft(up("Size"), sizeColumn)+gap+
+		ui.Fit(up("Last used"), usedColumn)+gap+up("Status"), s.width))
 }
 
 // row draws one application.
@@ -198,10 +208,8 @@ func (s *screen) row(a *app, current bool) string {
 	th := s.theme
 	gap := strings.Repeat(" ", columnGap)
 
-	cursor, name := margin, ui.Fit(a.name, s.nameColumn())
-	if current {
-		cursor, name = th.Accent.Render("▌ "), th.Current.Render(name)
-	} else if !a.openable() {
+	name := ui.Fit(a.name, s.nameColumn())
+	if !current && !a.openable() {
 		name = th.Muted.Render(name)
 	}
 
@@ -218,8 +226,12 @@ func (s *screen) row(a *app, current bool) string {
 		used = t.In(s.deps.Env.Now().Location()).Format(time.DateOnly)
 	}
 
-	line := cursor + name + gap + ui.Fit(cmp.Or(a.version, unknown), versionColumn) + gap +
+	line := margin + name + gap + ui.Fit(cmp.Or(a.version, unknown), versionColumn) + gap +
 		padLeft(size, sizeColumn) + gap + ui.Fit(used, usedColumn) + gap + s.status(a)
+
+	if current {
+		return th.Selected(line, s.width)
+	}
 
 	return ui.Fit(line, s.width)
 }
@@ -231,17 +243,17 @@ func (s *screen) status(a *app) string {
 
 	switch a.block {
 	case blockSystem:
-		return th.Muted.Render("part of macOS")
+		return th.Label("part of macOS", th.Muted)
 	case blockLink:
-		return th.Muted.Render("a link")
+		return th.Label("a link", th.Muted)
 	case blockConfig:
-		return th.Muted.Render("off in configuration")
+		return th.Label("off in configuration", th.Muted)
 	case blockRunning:
-		return th.Warn.Render("running")
+		return th.Label("running", th.Warn)
 	case blockLocked:
-		return th.Warn.Render("needs admin rights")
+		return th.Label("needs admin rights", th.Warn)
 	case blockFlagged:
-		return th.Warn.Render("locked in Finder")
+		return th.Label("locked in Finder", th.Warn)
 	case blockUnread:
 		return th.Warn.Render("Info.plist not read")
 	case blockNone:
@@ -304,8 +316,8 @@ func (s *screen) totals() string {
 		total += n
 	}
 
-	line := " " + th.Title.Render(core.Plural(len(s.rows), "application")) +
-		th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(total))
+	line := " " + th.Band(" ≈ "+core.FormatBytes(total)+" ", 0) + "  " +
+		th.Label(core.Plural(len(s.rows), "application"), th.Title)
 
 	if s.measuring {
 		line += th.Muted.Render(" so far")

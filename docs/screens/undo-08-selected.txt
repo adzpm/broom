@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Undo                                              sandbox  2 runs
-────────────────────────────────────────────────────────────────────────────────
-  [x] ▾ 2026-12-13 07:27:47 · junk                             2 items    3.5 MB
-  [x]     ~/Library/Deve…ode/Archives/2026-01-01                          2.6 MB
-  [x]     ~/.m2/repository/org  path is taken                             922 kB
-▌ [-] ▾ 2026-12-13 07:27:46 · junk                             2 items     25 MB
-  [x]     ~/Library/Appl…008030-000A51DA3C22802E                           15 MB
-   ·      ~/Library/Appl…008030-001C29E82E38802E  not in the Trash        9.2 MB
-  [ ] ▾ Removed permanently  cannot be restored                2 items     15 MB
-  [ ]   ▾ 2026-12-13 07:27:46 · junk                           2 items     15 MB
-   ·        ~/Library/Caches/com.spotify.client                            12 MB
-   ·        ~/Library/Caches/com.example.editor                           2.5 MB
+ ╱╱ broom   UNDO                                                 SANDBOX  1 run
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◼ ▾ 2026-12-13 16:22:21 · uninstall                            1 item    4.1 MB
+ ◼     /private/tmp/b…ions/Example Viewer.app                             4.1 MB
 
-────────────────────────────────────────────────────────────────────────────────
-  Run of 2026-12-13 07:27:46 · junk
-  Moved 2 items to the Trash, 25 MB. Still there: 1 item, 15 MB.
-  2 items of this run went for good and cannot be restored.
-  20261213T032746.270571000Z-36133
+
+
+
+
+
+
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 3 of 3 that can be restored · ≈ 19 MB
+  Run of 2026-12-13 16:22:21 · uninstall
+  Moved 1 item to the Trash, 4.1 MB. Still there: 1 item, 4.1 MB.
+  20261213T122221.806548000Z-13731
+
+
+
 ────────────────────────────────────────────────────────────────────────────────
- space select  ·  enter expand  ·  u restore selected  ·  ? help
+  ≈ 4.1 MB   SELECTED 1 OF 1 THAT CAN BE RESTORED
+
+  space  select   enter  expand   u  restore selected   ?  help

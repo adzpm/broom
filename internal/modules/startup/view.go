@@ -26,8 +26,6 @@ const (
 	paneRows = 8
 	// margin is the left indent of text blocks.
 	margin = "  "
-	// fieldWidth is the column of the field names in the details.
-	fieldWidth = 8
 	// sandboxNotice says where the commands of a sandbox run go.
 	sandboxNotice = "Sandbox: the commands go to a simulated launchd, not to the real one."
 	// storeSource names where login items are read from, and
@@ -85,7 +83,7 @@ func (s *screen) viewScanning() []string {
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Title.Render("Reading startup items") +
+		margin + s.spin.View() + " " + th.Heading("Reading startup items") +
 			th.Muted.Render("  nothing is changed"),
 		"",
 		margin + th.Bar(s.barWidth(), fraction),
@@ -99,9 +97,9 @@ func (s *screen) viewReview() string {
 	th := s.theme
 
 	if len(s.inv.Items) == 0 {
-		lines := []string{"", margin + th.Title.Render("Nothing here starts by itself."), ""}
+		lines := []string{"", margin + th.Heading("Nothing here starts by itself"), ""}
 		if s.scanErr != nil {
-			lines = []string{"", margin + th.Bad.Render("The scan failed: "+s.scanErr.Error()), ""}
+			lines = []string{"", margin + th.Label("The scan failed", th.Bad) + " " + th.Text.Render(s.scanErr.Error()), ""}
 		}
 
 		for _, note := range s.inv.Notes {
@@ -351,8 +349,8 @@ func (sh *sheet) field(name, value string) {
 		return
 	}
 
-	room := sh.width - fieldWidth
-	head := sh.name.Render(ui.Fit(name, fieldWidth))
+	room := sh.width - fieldWidth()
+	head := sh.name.Render(ui.Fit(name, fieldWidth()))
 
 	if !sh.full {
 		sh.lines = append(sh.lines, head+ui.FitMiddle(value, room))
@@ -362,7 +360,7 @@ func (sh *sheet) field(name, value string) {
 
 	for i, l := range ui.Wrap(value, room) {
 		if i > 0 {
-			head = strings.Repeat(" ", fieldWidth)
+			head = strings.Repeat(" ", fieldWidth())
 		}
 
 		sh.lines = append(sh.lines, head+l)
@@ -404,6 +402,22 @@ func (it Item) when() string {
 	}
 }
 
+// fieldNames are the names of the fields of the details, and
+// fieldWidth the column they take: the widest of them as it is seen,
+// and a gap, so that a longer name in another language still fits.
+var fieldNames = []string{"Runs", "By", "When", "File", "From", "Signed", "Says", "Shown"}
+
+func fieldWidth() int {
+	const gap = 2
+
+	widest := 0
+	for _, n := range fieldNames {
+		widest = max(widest, ui.StringWidth(n))
+	}
+
+	return widest + gap
+}
+
 // itemLines describes one item in lines of at most width columns:
 // the short form for the pane, or everything with the property list.
 func (s *screen) itemLines(item Item, width int, full bool) []string {
@@ -436,13 +450,13 @@ func (s *screen) itemLines(item Item, width int, full bool) []string {
 	// Who made it is never cut: "not verified" must not be what a
 	// narrow pane leaves out.
 	if by := item.by(); by != "" {
-		for i, l := range ui.Wrap(by, width-fieldWidth) {
+		for i, l := range ui.Wrap(by, width-fieldWidth()) {
 			name := "By"
 			if i > 0 {
 				name = ""
 			}
 
-			sh.lines = append(sh.lines, th.Muted.Render(ui.Fit(name, fieldWidth))+l)
+			sh.lines = append(sh.lines, th.Muted.Render(ui.Fit(name, fieldWidth()))+l)
 		}
 	}
 
@@ -465,7 +479,7 @@ func (s *screen) itemLines(item Item, width int, full bool) []string {
 	}
 
 	if full && len(item.Job.Raw) > 0 {
-		sh.lines = append(sh.lines, "", th.Title.Render("Property list"))
+		sh.lines = append(sh.lines, "", th.Heading("Property list"))
 
 		for _, raw := range item.Job.Raw {
 			sh.lines = append(sh.lines, ui.Wrap(raw, width)...)
@@ -825,7 +839,7 @@ func (s *screen) viewConfirm() []string {
 	th := s.theme
 	plans := accepted(s.plans)
 
-	head := []string{"", margin + th.Title.Render(confirmTitle(s.action, len(plans)))}
+	head := []string{"", margin + th.Heading(confirmTitle(s.action, len(plans)))}
 
 	if len(plans) > 0 {
 		for _, l := range ui.Wrap(promise(s.action), s.textWidth()) {
@@ -845,11 +859,7 @@ func (s *screen) viewConfirm() []string {
 
 	list = append(list, s.refusedLines()...)
 
-	tail := []string{
-		"",
-		margin + th.Key.Render("y") + "  run now    " + th.Key.Render("n") + th.Muted.Render(" / ") +
-			th.Key.Render("esc") + "  go back",
-	}
+	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, "run now", "go back")...)
 	if len(plans) == 0 {
 		tail = []string{"", margin + th.Muted.Render("Nothing to run. Press n to go back.")}
 	}
@@ -885,7 +895,7 @@ func (s *screen) viewWorking() []string {
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Title.Render("Working"),
+		margin + s.spin.View() + " " + th.Heading("Working"),
 		"",
 		margin + th.Bar(s.barWidth(), fraction),
 		margin + th.Muted.Render(fmt.Sprintf("%d of %d agents", done, total)),
@@ -936,7 +946,7 @@ func (s *screen) viewSummary() []string {
 	if s.runErr != nil {
 		return []string{
 			"",
-			margin + th.Bad.Render("Nothing was changed."),
+			margin + th.Label("Nothing was changed", th.Bad),
 			margin + s.runErr.Error(),
 		}
 	}
@@ -955,10 +965,10 @@ func (s *screen) viewSummary() []string {
 		list = append(list, s.resultLines(r)...)
 	}
 
-	head := th.Good.Render("Done") + th.Muted.Render(" · ") +
+	head := th.Heading("Done") + th.Muted.Render(" · ") +
 		th.Accent.Render(fmt.Sprintf("%d %s", done, s.action.Past()))
 	if failed > 0 {
-		head = th.Warn.Render("Finished with problems") + th.Muted.Render(" · ") +
+		head = th.Label("Finished with problems", th.Warn) + th.Muted.Render(" · ") +
 			th.Accent.Render(fmt.Sprintf("%d %s, %d failed", done, s.action.Past(), failed))
 	}
 

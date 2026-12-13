@@ -1,7 +1,7 @@
- ╱╱ broom  ›  Startup items                                    sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   STARTUP ITEMS                                      SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Nothing to disable
+  NOTHING TO DISABLE
 
   ! Left alone: org.updatetool.agent: an empty property list: launchd ignores
     it; it can only be moved to the Trash
@@ -20,5 +20,5 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- n/esc go back  ·  ? help
+
+  n/esc  go back   ?  help

@@ -110,6 +110,10 @@ type Screen struct {
 	child   *ui.Flow
 	pending Row
 	parent  *Dir
+
+	// The cursor's bands, gliding between rows: of the folder, and of
+	// the places to choose from.
+	band, pickBand ui.Glide
 }
 
 func newScreen(deps ui.Deps) *Screen {
@@ -117,7 +121,10 @@ func newScreen(deps ui.Deps) *Screen {
 		deps:  deps,
 		theme: ui.NewTheme(deps.Dark),
 		keys:  defaultKeys(),
-		spin:  spinner.New(spinner.WithSpinner(spinner.MiniDot)),
+		spin:  ui.NewSpinner(ui.NewTheme(deps.Dark)),
+		band:  ui.NewGlide(),
+
+		pickBand: ui.NewGlide(),
 	}
 }
 
@@ -173,6 +180,10 @@ func (s *Screen) Keys() [][]key.Binding {
 
 // Update handles a message.
 func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
+	if f, ok := msg.(ui.FrameMsg); ok {
+		return s, s.frame(f)
+	}
+
 	if bg, ok := msg.(tea.BackgroundColorMsg); ok {
 		s.theme = ui.NewTheme(bg.IsDark())
 	}
@@ -251,7 +262,7 @@ func (s *Screen) start(place Location) tea.Cmd {
 
 	run, progress, now := s.run, s.progress, s.deps.Env.Now
 
-	return tea.Batch(s.spin.Tick, s.tick(), func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		res, err := Scan(ctx, place.Path, progress, now)
 
 		var vol Volume
@@ -270,7 +281,7 @@ func (s *Screen) measure() tea.Cmd {
 
 	run, progress, now, res, dir := s.run, s.progress, s.deps.Env.Now, s.res, s.dir
 
-	return tea.Batch(s.spin.Tick, s.tick(), func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		fresh, err := res.Measure(ctx, dir, progress, now)
 
 		return measureDoneMsg{run: run, old: dir, fresh: fresh, err: err}
@@ -370,8 +381,10 @@ func (s *Screen) pickKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 	switch {
 	case key.Matches(msg, s.keys.Up):
 		s.pick = max(s.pick-1, 0)
+		s.pickBand.To(s.pick)
 	case key.Matches(msg, s.keys.Down):
 		s.pick = min(s.pick+1, len(s.places)-1)
+		s.pickBand.To(s.pick)
 	case key.Matches(msg, s.keys.Scan):
 		return s, s.start(s.places[s.pick])
 	case key.Matches(msg, s.keys.Back):
@@ -444,6 +457,22 @@ func (s *Screen) say(t tone, text string) {
 func (s *Screen) move(delta int) {
 	s.cursor = min(max(s.cursor+delta, 0), max(len(s.list)-1, 0))
 	s.message = ""
+	s.scroll()
+	s.band.To(s.cursor - s.top)
+}
+
+// scroll keeps the cursor on screen, in the rows the list had when it
+// was last drawn.
+func (s *Screen) scroll() {
+	if s.cursor < s.top {
+		s.top = s.cursor
+	}
+
+	if s.cursor >= s.top+s.rows {
+		s.top = s.cursor - s.rows + 1
+	}
+
+	s.top = min(max(s.top, 0), max(len(s.list)-s.rows, 0))
 }
 
 // enter shows the folder d with the cursor on row at.

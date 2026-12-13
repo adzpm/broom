@@ -39,7 +39,7 @@ func (s *Screen) View(width, height int) string {
 	case stateLoading:
 		lines = []string{
 			"",
-			margin + s.spin.View() + " " + s.theme.Title.Render("Reading the removal log") +
+			margin + s.spin.View() + " " + s.theme.Heading("Reading the removal log") +
 				s.theme.Muted.Render("  nothing is changed on disk"),
 		}
 	case stateReview:
@@ -82,7 +82,7 @@ func (s *Screen) viewEmpty() string {
 	case s.loadErr != nil:
 		lines = s.wrapped(lines, "The removal log could not be read: "+s.loadErr.Error(), th.Bad)
 	default:
-		lines = append(lines, margin+th.Title.Render("Nothing to undo."))
+		lines = append(lines, margin+th.Heading("Nothing to undo"))
 		lines = s.wrapped(lines, "broom has not moved anything to the Trash.", th.Muted)
 	}
 
@@ -167,8 +167,8 @@ func (s *Screen) totalsLine() string {
 		size += entry.Size
 	}
 
-	return " " + th.Title.Render(fmt.Sprintf("Selected %d of %d that can be restored", len(chosen), offered)) +
-		th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(size))
+	return " " + th.Band(" ≈ "+core.FormatBytes(size)+" ", 0) + "  " +
+		th.Label(fmt.Sprintf("Selected %d of %d that can be restored", len(chosen), offered), th.Title)
 }
 
 // details describes the node under the cursor, for a pane of the
@@ -286,7 +286,7 @@ func (s *Screen) viewConfirm() []string {
 
 	head := []string{
 		"",
-		margin + th.Title.Render("Restore "+core.Plural(len(going), "item")) + th.Muted.Render(" · ") +
+		margin + th.Heading("Restore "+core.Plural(len(going), "item")) + th.Muted.Render(" · ") +
 			th.Accent.Render("≈ "+core.FormatBytes(size)),
 	}
 
@@ -305,14 +305,11 @@ func (s *Screen) viewConfirm() []string {
 		return append(head, "", margin+th.Muted.Render("Nothing left to restore. Press n to go back."))
 	}
 
-	keys := margin + th.Key.Render("y") + "  restore now    " + th.Key.Render("n") + th.Muted.Render(" / ") +
-		th.Key.Render("esc") + "  go back"
-
 	// Everything that comes back is named, between the summary and the
-	// keys.
+	// answers.
 	const frame = 2 // the blank line above the list and the line below it
 
-	tail := []string{"", keys}
+	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, "restore now", "go back")...)
 	list := s.confirmList(going, s.height-len(head)-len(tail)-frame)
 
 	return slices.Concat(head, []string{""}, list, tail)
@@ -460,7 +457,7 @@ func (s *Screen) viewRestoring() []string {
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Title.Render("Restoring"),
+		margin + s.spin.View() + " " + th.Heading("Restoring"),
 		"",
 		margin + th.Bar(min(s.textWidth(), widest), fraction),
 		margin + th.Muted.Render(fmt.Sprintf("%d of %d items", p.done, p.total)),
@@ -474,23 +471,27 @@ func (s *Screen) viewSummary() []string {
 	th := s.theme
 
 	if s.runErr != nil {
-		return s.wrapped([]string{"", margin + th.Bad.Render("Nothing was restored.")}, s.runErr.Error(), th.Text)
+		return s.wrapped([]string{"", margin + th.Label("Nothing was restored", th.Bad)}, s.runErr.Error(), th.Text)
 	}
 
 	o := tally(s.results)
 	back := th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(o.size)+" put back")
 
-	head := th.Good.Render("Done") + back
+	head := th.Heading("Done") + back
 	if len(o.failed) > 0 || o.canceled > 0 || o.skipped > 0 {
-		head = th.Warn.Render("Finished with problems") + back
+		head = th.Label("Finished with problems", th.Warn) + back
 	}
 
 	lines := []string{"", margin + head, ""}
 
+	// The columns are padded by width as it is seen.
+	const labelColumn = 10
+
 	row := func(label string, n int, noun, note string) {
 		if n > 0 {
 			lines = append(lines,
-				margin+fmt.Sprintf("%-10s %-10s %s", label, core.Plural(n, noun), th.Muted.Render(note)))
+				margin+ui.PadRight(label, labelColumn)+" "+ui.PadRight(core.Plural(n, noun), labelColumn)+" "+
+					th.Muted.Render(note))
 		}
 	}
 

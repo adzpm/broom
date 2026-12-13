@@ -165,15 +165,22 @@ func (s *Screen) byFolderNodes(files []listedFile) []*ui.Node {
 
 // leaf is the row of one file: its age, its type when the groups do
 // not say it, and its name or path. Nothing is checked to begin with.
+// Columns of a file's row before its name.
+const (
+	ageColumn  = 5
+	kindColumn = 7
+)
+
 func (s *Screen) leaf(f listedFile, name string, withKind bool) *ui.Node {
 	age := ShortAge(f.file.Age(s.deps.Env.Now()))
 	if f.file.Basis == BasisUnknown {
 		age = "?"
 	}
 
-	label := fmt.Sprintf("%5s  ", age)
+	// Columns are padded by width as it is seen, whatever the language.
+	label := ui.PadLeft(age, ageColumn) + "  "
 	if withKind {
-		label += fmt.Sprintf("%-7s  ", f.file.Kind.Short())
+		label += ui.PadRight(f.file.Kind.Short(), kindColumn) + "  "
 	}
 
 	n := &ui.Node{

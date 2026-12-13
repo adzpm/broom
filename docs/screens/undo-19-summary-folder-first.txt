@@ -1,7 +1,7 @@
- ╱╱ broom  ›  Undo                                                sandbox  done
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   UNDO                                                  SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Done · ≈ 8.2 kB put back
+  DONE · ≈ 4.1 kB put back
 
   Restored   2 items
 
@@ -20,5 +20,5 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- enter back to the list  ·  esc back  ·  ? help
+
+  enter  back to the list   esc  back   ?  help

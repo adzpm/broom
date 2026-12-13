@@ -1,12 +1,12 @@
- ╱╱ broom  ›  Duplicate files                         sandbox  searched in 0.0s
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DUPLICATE FILES                           SANDBOX  searched in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Smart selection
+  SMART SELECTION
 
   Chooses which copy stays in every group at once, and checks the others.
   Nothing is moved until you confirm.
 
-▌ Keep the oldest copy of each, select the others
+▶ Keep the oldest copy of each, select the others
   Keep the newest copy of each, select the others
   Keep the copies in a folder, select the others…
   Keep what is marked, select every other copy
@@ -20,5 +20,5 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- enter apply  ·  esc close  ·  ? help
+
+  enter  apply   esc  close   ?  help

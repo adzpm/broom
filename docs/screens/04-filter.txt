@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
+ ╱╱ broom   JUNK CLEANUP                               SANDBOX  scanned in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ Browsers                                                  6 items     10 MB
+ ◻   ▾ Chrome cache                                            2 items    9.0 MB
+ ◻       Default  IN USE                                                  8.2 MB
+ ◻       Profile 1  IN USE                                                819 kB
+ ◻   ▾ Chrome history  CAUTION                                 2 items    934 kB
+ ◻       Default/History  IN USE                                          922 kB
+ ◻       Default/History-journal  IN USE                                   12 kB
+ ◻   ▾ Chrome cookies  CAUTION                                  1 item    307 kB
+ ◻       Default/Cookies  IN USE                                          307 kB
+ ◻   ▾ Chrome sessions  CAUTION                                 1 item    205 kB
+ ◻       Default/Sessions/Session_1  IN USE                               205 kB
 ────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ Browsers                                               6 items     10 MB
-  [ ]   ▾ Chrome cache                                         2 items    9.0 MB
-  [ ]       Default  in use                                               8.2 MB
-  [ ]       Profile 1  in use                                             819 kB
-▌ [ ]   ▾ Chrome history  caution                              2 items    934 kB
-  [ ]       Default/History  in use                                       922 kB
-  [ ]       Default/History-journal  in use                                12 kB
-  [ ]   ▾ Chrome cookies  caution                               1 item    307 kB
-  [ ]       Default/Cookies  in use                                       307 kB
-  [ ]   ▾ Chrome sessions  caution                              1 item    205 kB
-  [ ]       Default/Sessions/Session_1  in use                            205 kB
-────────────────────────────────────────────────────────────────────────────────
-  Chrome history · caution · removed permanently
-  The list of pages visited in every Chrome profile.
-  The browsing history is gone, and the address bar stops suggesting visited
-  pages.
-  ~/Library/Application Support/Google/Chrome
+  Browsers
+  9 items, 14 MB in 7 rules
 
-────────────────────────────────────────────────────────────────────────────────
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
  / chrome
-────────────────────────────────────────────────────────────────────────────────
- enter keep filter  ·  esc clear filter
+
+  enter  keep filter   esc  clear filter

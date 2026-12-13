@@ -132,14 +132,15 @@ func TestHomeListsTheModules(t *testing.T) {
 	app, _ := newApp(t)
 	view := text(app)
 
-	assert.Contains(t, view, "╱╱ broom")
-	assert.Contains(t, view, "▌ First module")
-	assert.Contains(t, view, "Does one thing")
-	assert.Contains(t, view, "  Second module")
-	assert.Contains(t, view, "enter open")
-	assert.Contains(t, view, "? help")
-	assert.Contains(t, view, "q quit")
-	assert.Contains(t, view, "sandbox", "a sandboxed environment is always labeled")
+	assert.Contains(t, view, "██", "the masthead has the logo")
+	assert.Contains(t, view, "▶ 01  First module", "the chosen module is marked, not only colored")
+	assert.Contains(t, view, "Does one thing", "with what it does under it")
+	assert.Contains(t, view, "  02  Second module")
+	assert.NotContains(t, view, "Does another", "the others take one row each")
+	assert.Regexp(t, `enter\s+open`, view)
+	assert.Regexp(t, `\?\s+help`, view)
+	assert.Regexp(t, `q\s+quit`, view)
+	assert.Contains(t, view, "SANDBOX", "a sandboxed environment is always labeled")
 
 	assert.True(t, app.View().AltScreen)
 }
@@ -148,10 +149,11 @@ func TestHomeNavigation(t *testing.T) {
 	app, _ := newApp(t)
 
 	press(app, "j", "j", "j")
-	assert.Contains(t, text(app), "▌ Second module", "the cursor stops at the last module")
+	assert.Contains(t, text(app), "▶ 02  Second module", "the cursor stops at the last module")
+	assert.Contains(t, text(app), "Does another")
 
 	press(app, "k", "k")
-	assert.Contains(t, text(app), "▌ First module")
+	assert.Contains(t, text(app), "▶ 01  First module")
 }
 
 func TestOpenAndCloseAModule(t *testing.T) {
@@ -161,18 +163,18 @@ func TestOpenAndCloseAModule(t *testing.T) {
 	require.True(t, screen.initialized)
 
 	view := text(app)
-	assert.Contains(t, view, "╱╱ broom  ›  Fake module")
+	assert.Contains(t, view, "╱╱ broom   FAKE MODULE", "a screen's title is a heading of the title bar")
 	assert.Contains(t, view, "idle")
 	assert.Contains(t, view, "fake screen body")
-	assert.Contains(t, view, "x do the thing")
-	assert.Contains(t, view, "? help")
+	assert.Regexp(t, `x\s+do the thing`, view)
+	assert.Regexp(t, `\?\s+help`, view)
 
 	press(app, "x")
 	assert.Equal(t, []string{"x"}, screen.keys, "other keys go to the screen")
 
 	back := press(app, "esc")
 	app.Update(back())
-	assert.Contains(t, text(app), "▌ First module")
+	assert.Contains(t, text(app), "▶ 01  First module")
 }
 
 func TestHelpIsOneKeyAway(t *testing.T) {
@@ -180,12 +182,12 @@ func TestHelpIsOneKeyAway(t *testing.T) {
 
 	press(app, "?")
 	view := text(app)
-	assert.Contains(t, view, "Keys")
-	assert.Contains(t, view, "enter      open")
-	assert.Contains(t, view, "ctrl+c     quit at any time")
+	assert.Contains(t, view, "KEYS")
+	assert.Regexp(t, `enter\s+open`, view)
+	assert.Regexp(t, `ctrl\+c\s+quit at any time`, view)
 
 	press(app, "x", "j")
-	assert.Contains(t, text(app), "Keys", "help swallows other keys")
+	assert.Contains(t, text(app), "KEYS", "help swallows other keys")
 
 	press(app, "esc")
 	assert.NotContains(t, text(app), "quit at any time")
@@ -193,9 +195,9 @@ func TestHelpIsOneKeyAway(t *testing.T) {
 	// Inside a module the help lists the module's keys as well.
 	press(app, "enter", "?")
 	view = text(app)
-	assert.Contains(t, view, "x          do the thing")
-	assert.Contains(t, view, "z          second group")
-	assert.Contains(t, view, "q          quit")
+	assert.Regexp(t, `x\s+do the thing`, view)
+	assert.Regexp(t, `z\s+second group`, view)
+	assert.Regexp(t, ` q \s+quit`, view)
 	assert.Empty(t, screen.keys, "the help key does not reach the screen")
 
 	press(app, "?")

@@ -1,14 +1,14 @@
- ╱╱ broom  ›  Startup items                    sandbox  24 items · read in 0.0s
-────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ Your launch agents                                              14 items
-  [ ]     com.acme.backup  broken
-   ·      com.example.cloud  label clash
-  [ ]     com.example.editor.sync  not loaded
-  [ ]     com.example.editor.updater  not loaded
-  [ ]     com.example.sync  disabled
-▌ [ ]     com.example.updater  disabled
-  [ ]     com.vendor.telemetry  disabled
-   ·      leftover  unreadable
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Your launch agents                                                   1 item
+▶◻     com.example.updater  DISABLED
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────
   com.example.updater · launch agent of yours · disabled
   ! Disabled: launchd will not load it (launchctl disable).
@@ -19,6 +19,6 @@
   e enables it again.
 
 ────────────────────────────────────────────────────────────────────────────────
- 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
-────────────────────────────────────────────────────────────────────────────────
- d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help
+ 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: exampl…
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
