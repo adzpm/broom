@@ -337,6 +337,19 @@ func Packaged(dir string) bool {
 // an object file, an executable of another system. A program needs it
 // where it is, whoever downloaded it and however many copies there
 // are.
+//
+// The name is all the two modules share here, on purpose. The
+// large-files module goes one step further on its own (programFile in
+// internal/modules/large/scope.go): a file with the permission to run
+// it and no extension of a known user type (a film, an archive, a disk
+// image, an installer) counts as a program there too. The duplicate
+// finder does not take that step, and must not be given it by moving
+// the rule here: it compares what files hold, a photo copied from a
+// camera card or any FAT or exFAT disk is marked executable as often
+// as not, and with that rule exactly the duplicates people have most
+// of would never be found. So an executable without a telling name is
+// left out by the one module and compared by the other, and that is
+// the one difference between them that is meant.
 func Code(name string) bool {
 	lower := strings.ToLower(name)
 
