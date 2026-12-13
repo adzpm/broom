@@ -229,9 +229,6 @@ func (b *builder) packageManagers() {
 		b.at(".npm", "_cacache"),
 		b.at(".npm", "_npx"),
 		b.at(".npm", "_logs"))
-	b.add(safe("yarn-cache", "Yarn cache", catDev,
-		"Packages downloaded by Yarn. Yarn downloads them again when needed."),
-		b.at("Library/Caches/Yarn", "*"))
 	b.add(safe("pnpm-cache", "pnpm cache", catDev,
 		"Package metadata cached by pnpm. pnpm fetches it again when needed."),
 		b.at("Library/Caches/pnpm", "*"))

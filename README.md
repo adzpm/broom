@@ -162,7 +162,6 @@ nothing and exits with an error.
 | `simulator-caches` | safe | Caches of the iOS Simulator runtimes. |
 | `homebrew-cache` | safe | Downloaded bottles and source archives. Homebrew downloads them again when needed. |
 | `npm-cache` | safe | Downloaded packages, npx installs and npm logs. npm downloads packages again when needed. |
-| `yarn-cache` | safe | Packages downloaded by Yarn. Yarn downloads them again when needed. |
 | `pnpm-cache` | safe | Package metadata cached by pnpm. pnpm fetches it again when needed. |
 | `pip-cache` | safe | Wheels and downloads cached by pip. pip downloads them again when needed. |
 | `go-build-cache` | safe | Compiled packages and test results. The next build recompiles what it needs. |
