@@ -15,7 +15,9 @@ import (
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/history"
+	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/shell"
 )
 
 // Errors of the undo command.
@@ -36,6 +38,30 @@ var (
 	// ErrNeverTrashed is returned for a path the log does not have.
 	ErrNeverTrashed = errors.New("the removal log has nothing moved to the Trash from")
 )
+
+// ErrOwnCommand is returned when scan, clean or rules is asked for a
+// module that is not theirs to serve: it has a command of its own.
+var ErrOwnCommand = errors.New("has nothing to scan, clean or list rules for")
+
+// commander is a module whose work is done by a command of its own,
+// not by scan, clean and rules. Undo is one: it is listed among the
+// modules for the main screen only.
+type commander interface {
+	// Command names that command: "undo".
+	Command() string
+}
+
+// ownCommand refuses a module that scan, clean and rules do not
+// serve, and names the command that does. Answering "nothing to
+// clean" would be true and beside the point.
+func ownCommand(m module.Module) error {
+	own, ok := m.(commander)
+	if !ok {
+		return nil
+	}
+
+	return fmt.Errorf("the %s module %w: use '%s %s'", m.Info().ID, ErrOwnCommand, shell.Name, own.Command())
+}
 
 // recentRuns is how many runs the list shows without --all.
 const recentRuns = 10

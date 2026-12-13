@@ -76,6 +76,18 @@ That is all. The module appears on the main screen, and `broom scan
 --module <name>`, `broom clean --module <name>` and `broom rules --module
 <name>` work.
 
+The main screen gives every module three rows (title, description, a gap)
+while all of them fit. When they do not, each gets one row, title and
+description side by side; when even that does not fit, the list scrolls
+with the cursor and says how many modules are above and below. Eight
+modules fit an 80x24 terminal without scrolling, so a new module never
+pushes another off the screen.
+
+A module whose work is not scanning and cleaning, and is done by a command
+of its own, implements `Command() string` (undo returns `"undo"`): `scan`,
+`clean` and `rules` then refuse it and point at that command instead of
+answering "Nothing to clean".
+
 Conventions that keep parallel work apart:
 
 - `Info().Order` sorts the main screen. Reserved: junk 10, application

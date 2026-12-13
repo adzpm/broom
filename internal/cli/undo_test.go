@@ -605,6 +605,38 @@ func TestUndoJSON(t *testing.T) {
 	})
 }
 
+// Undo is listed among the modules for the main screen. The commands
+// that work on a module's rules and findings have nothing to do for
+// it, and say where to go instead of "Nothing to clean".
+func TestScanCleanAndRulesRefuseTheUndoModule(t *testing.T) {
+	u := newUndoFixture(t)
+
+	for _, args := range [][]string{
+		{"scan", "--module", "undo"},
+		{"scan", "--module", "undo", "--json"},
+		{"clean", "--module", "undo"},
+		{"clean", "--module", "undo", "--dry-run"},
+		{"clean", "--module", "undo", "--yes"},
+		{"clean", "-m", "undo", "--yes"},
+		{"rules", "--module", "undo"},
+		{"rules", "--module", "undo", "--json"},
+	} {
+		out, err := run(t, u.env, "y\n", true, args...)
+
+		require.ErrorIs(t, err, ErrOwnCommand, "%v", args)
+		assert.Equal(t, "the undo module has nothing to scan, clean or list rules for: use 'broom undo'", err.Error())
+		assert.NotContains(t, out, "Nothing to clean", "%v", args)
+		assert.NotContains(t, out, "[]", "%v", args)
+	}
+
+	assert.False(t, envtest.Exists(t, u.report), "and nothing was restored on the way")
+
+	// The modules that clean are served as before.
+	out, err := run(t, u.env, "", false, "scan", "--module", "junk")
+	require.NoError(t, err)
+	assert.NotEmpty(t, out)
+}
+
 func TestUndoIsInTheHelp(t *testing.T) {
 	out, err := run(t, envtest.New(t), "", false, "--help")
 	require.NoError(t, err)

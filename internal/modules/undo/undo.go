@@ -1,6 +1,7 @@
 // Package undo is the screen that puts back what broom moved to the
 // Trash. It is a module only to be listed on the main screen: it has
-// no rules and finds nothing to clean. What it shows comes from the
+// no rules and finds nothing to clean, and the scan, clean and rules
+// commands refuse it in favor of 'broom undo'. What it shows comes from the
 // removal log (package history), and what it does is done by the
 // engine (safedelete.Engine.Restore).
 package undo
@@ -40,8 +41,12 @@ func (Module) Info() module.Info {
 // Rules is empty: the module removes nothing.
 func (Module) Rules(env.Env) []core.Rule { return nil }
 
-// Scan finds nothing: there is nothing here to clean. The command
-// line counterpart of the screen is 'broom undo'.
+// Command names the command that does on the command line what the
+// screen does: 'broom undo'. The scan, clean and rules commands refuse
+// this module and point there.
+func (Module) Command() string { return ID }
+
+// Scan finds nothing: there is nothing here to clean.
 func (Module) Scan(context.Context, module.ScanOptions, func(ui.ScanEvent)) ([]core.Finding, error) {
 	return nil, nil
 }
