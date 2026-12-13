@@ -1,0 +1,24 @@
+ ╱╱ broom   KALDIR › EXAMPLE EDİTOR            KORUMALI ALAN  0,0 sn'de tarandı
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Example Editor                                              1 öğe    3,3 MB
+ ·     Application Support/Example Editor  KALIR                          3,3 MB
+ ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                       1 öğe     16 KB
+▶·     /Library/Application Support/Example Editor  YÖNETİCİ HAKLARI G…    16 KB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Sistem genelindeki artıklar ve kilitli uygulamalar · dikkat · kaldırılmaz
+  /sandbox/Library/Application
+  Support/Example Editor
+  broom yönetici haklarını kullanmaz: bunların hiçbiri kaldırılmaz.
+  Uygulamanın adını taşıyor. It is in a system-wide folder, which needs
+  administrator rights. broom does not use them.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   SEÇİLEN 15 / 21   filtre: support/example editor (esc temizler)
+
+  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım

@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ          KORUMALI ALAN  24 öğe · 0,0 sn'de okundu
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Başlatma aracılarınız                                                 1 öğe
+▶◻     com.example.updater  DEVRE DIŞI
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  com.example.updater · kendi başlatma aracınız · devre dışı
+  ! Devre dışı: launchd onu yüklemez (launchctl disable).
+  Çalıştırır  /Applications/Example.app/Contents/MacOS/updater
+  Yapan       Example Inc (EXAMPLE123), doğrulanmadı · Example parçası
+  Ne zaman    girişte, her 1h
+  Dosya       ~/Library/LaunchAgents/com.example.updater.plist
+  e onu yeniden etkinleştirir.
+
+────────────────────────────────────────────────────────────────────────────────
+ 14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon   filtre…
+
+  d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntıl…

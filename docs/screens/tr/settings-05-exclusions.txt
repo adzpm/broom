@@ -1,0 +1,24 @@
+ ╱╱ broom   AYARLAR                                             KORUMALI ALAN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  İSTİSNALAR
+
+  broom'un hiçbir zaman taramadığı ve kaldırmadığı yollar, içindekilerle
+  birlikte. Yalnızca koruma ekler: macOS'un ve broom'un koruduğu şeyler burada
+  ne yazarsa yazsın korunur.
+
+  İstisna yok. Yol eklemek için a'ya basın.
+
+  Hariç tutulacak yol (/ veya ~/ ile başlar):
+  [~/Music                                  ]
+
+
+
+
+
+
+
+
+
+
+  enter  kaydet   esc  vazgeç

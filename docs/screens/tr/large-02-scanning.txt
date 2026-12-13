@@ -1,0 +1,24 @@
+ ╱╱ broom   BÜYÜK VE ESKİ DOSYALAR                     KORUMALI ALAN  taranıyor
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ANA KLASÖRÜNÜZ TARANIYOR   diskte hiçbir şey değişmez
+  Dosyalar: en az 100 MB veya 1 yıl boyunca açılmamış ya da değiştirilmemiş v…
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╲╲╲·
+
+  32.629 klasörden 32.619 okundu · 6 dosya bulundu, 1,1 GB
+  ~/projects/generated/247/165
+
+  ŞİMDİLİK EN BÜYÜKLER
+    253 MB  ~/Movies/Holiday 2019.mov
+    253 MB  ~/Movies/Holiday 2019 (same file).mov
+    169 MB  ~/Downloads/ubuntu-24.04-desktop.iso
+    136 MB  ~/Documents/backups/photos-2022.zip
+    126 MB  ~/Desktop/Screen Recording.mov
+    115 MB  ~/Downloads/Zoom.pkg
+
+
+
+
+
+  esc  geri   ?  yardım

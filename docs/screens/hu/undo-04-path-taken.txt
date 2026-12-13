@@ -1,0 +1,24 @@
+ ╱╱ broom   VISSZAVONÁS                                    HOMOKOZÓ  1 futtatás
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ 2026-12-13 21:56:27 · junk                                 2 elem    3,5 MB
+ ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2,6 MB
+ ◻     ~/.m2/repository/org  AZ ÚTVONAL FOGLALT                           922 kB
+ ◻ ▾ Véglegesen törölve  NEM ÁLLÍTHATÓ VISSZA                  21 elem     83 MB
+▶◻   ▸ 2026-12-13 21:56:27 · junk                              21 elem     83 MB
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  2026-12-13 21:56:27 futtatása · junk
+  A Kukába került: 2 elem, 3,5 MB. Még ott van: 2 elem, 3,5 MB.
+  A futtatás 21 eleme végleg eltűnt, és nem állítható vissza.
+  20261213T175626.061506000Z-5782
+
+
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 bájt   2 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE
+
+  space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó

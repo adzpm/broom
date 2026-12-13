@@ -1,0 +1,24 @@
+ ╱╱ broom   KALDIR › EXAMPLE EDİTOR            KORUMALI ALAN  0,0 sn'de tarandı
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Example Editor                                              1 öğe    717 KB
+▶·     Group Containers/EXAMPLE123.com.example.suite  KALIR               717 KB
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · dikkat · Çöp Sepeti'ne taşınır
+  ~/Library/Group Containers/EXAMPLE123.com.example.suite
+  Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
+  Bu geliştiricinin EXAMPLE123.com.example.suite uygulama grubu. Ayrıca kurulu
+  kalan Example Viewer uygulamasına da ait: kaldırılmaz.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   SEÇİLEN 15 / 21   filtre: suite (esc temizler)
+
+  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım

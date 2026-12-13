@@ -1,0 +1,24 @@
+ ╱╱ broom   LEMEZHASZNÁLAT                                       HOMOKOZÓ  kész
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  KÉSZ · ≈ 160 MB a Kukába
+    ▀█  █▀▀ █▀█
+  ≈  █  █▀█ █ █
+    ▀▀▀ ▀▀▀ ▀▀▀ MB
+
+  Kukába került  1 elem  ≈ 160 MB most a Kukában
+
+  Meggondolta magát? A broom undo visszahozza a Kukából, amit ez a futtatás
+  oda tett, amíg még ott van.
+
+  A felszabadított hely becslés. Napló: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+  esc  vissza   ?  súgó

@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ          KORUMALI ALAN  24 öğe · 0,0 sn'de okundu
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  net.homelab.lookalike · kendi başlatma aracınız · yüklü değil
+  Çalıştırır  /Users/sandbox/bin/lookalike
+  Yapan       bilinmiyor: Apple'ın vermediği bir sertifikayla imzalı
+  Ne zaman    yalnızca bir şey başlattığında
+  Dosya       ~/Library/LaunchAgents/net.homelab.lookalike.plist
+  İmza        Apple'ın vermediği, Software Signing adlı bir sertifikayla:
+              herkes istediği adda bir tane yapabilir · tanımlayıcı updater
+  d onu devre dışı bırakır: şimdi kaldırır ve yeniden yüklenmesini engeller. e
+  bunu geri alır.
+
+  PLİST DOSYASI
+  Label: net.homelab.lookalike
+  Program: /Users/sandbox/bin/lookalike
+
+
+
+
+
+
+
+  esc  geri   ?  yardım

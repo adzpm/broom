@@ -1,0 +1,16 @@
+ ╱╱ broom   DUPLIKÁLT FÁJLOK                              HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  7 FELESLEGES MÁSOLAT ÁTHELYEZÉSE A KUKÁBA · ≈ 66 MB
+  Mindegyikből egy példány a helyén marad. Közvetlenül az áthelyezés előtt a
+  másolatot még egyszer összehasonlítja a megmaradóval, bájtról bájtra.
+
+  marad             ~/Pictures/2023/IMG_0412.heic
+  Kukába    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  Kukába    3,2 MB  ~/Downloads/IMG_0412.heic
+  Kukába    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  14 sorból 5–8. A nyilakkal görgetve mind megnézheti.
+
+   y  Kukába     n  /  esc  vissza
+
+  y  igen, Kukába   n/esc  vissza   ?  súgó

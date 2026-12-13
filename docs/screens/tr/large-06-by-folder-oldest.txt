@@ -1,0 +1,24 @@
+ ╱╱ broom   BÜYÜK VE ESKİ DOSYALAR    KORUMALI ALAN  klasöre göre, en eski önce
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ ~/Movies                                                    1 öğe    253 MB
+ ◻      6,9y  video    Holiday 2019 (same file).mov                       253 MB
+ ◻ ▾ ~/Documents/old                                             1 öğe     13 MB
+ ◻      5,8y  diğer    report-2021.pdf                                     13 MB
+ ◻ ▾ ~/Music                                                     1 öğe     26 MB
+ ◻      4,3y  diğer    demo take 3.wav                                     26 MB
+ ◻ ▾ ~/Documents/backups                                         1 öğe    136 MB
+ ◻        4y  arşiv    photos-2022.zip                                    136 MB
+ ◻ ▾ ~/Downloads                                                 3 öğe    290 MB
+ ◻      3,7y  video    [draft] cut*.mp4                                    15 MB
+ ◻      2,5y  imaj     ubuntu-24.04-desktop.iso                           157 MB
+────────────────────────────────────────────────────────────────────────────────
+  ~/Movies
+  1 dosya, 253 MB
+  Dosyalar: en az 100 MB veya 1 yıl boyunca açılmamış ya da değiştirilmemiş ve
+  en az 10 MB. Sınırları değiştirmek için t'ye basın.
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 0 bayt   SEÇİLEN 0 / 8
+
+  space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ?  ya…

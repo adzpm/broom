@@ -1,0 +1,24 @@
+ ╱╱ broom   DUPLIKÁLT FÁJLOK                                     HOMOKOZÓ  kész
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PROBLÉMÁKKAL FEJEZŐDÖTT BE · 1 másolat a Kukába került, ≈ 25 MB
+
+  A Kukában     1 másolat  a hely a Kuka kiürítése után szabadul fel
+  Érintetlen    2 másolat  még ott, ahol voltak
+    ~/Downlo…MG_0412.heic · a megmaradó másolat az ellenőrzés óta megváltozott
+    ~/Pictur…MG_0412.heic · a megmaradó másolat az ellenőrzés óta megváltozott
+
+  Visszahozásukhoz: broom undo
+  A felszabadított hely becslés: az APFS-klónok osztoznak a blokkokon. Napló:
+  ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+  enter  keresés újra   esc  vissza   ?  súgó

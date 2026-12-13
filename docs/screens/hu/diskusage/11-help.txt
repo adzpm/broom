@@ -1,0 +1,24 @@
+ ╱╱ broom   LEMEZHASZNÁLAT                      HOMOKOZÓ  megmérve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BILLENTYŰK
+
+   enter   mappa megnyitása               q       kilépés
+   ⌫       egy mappával fel
+   t       Kukába                         ctrl+c  kilépés bármikor
+   s       rendezés
+   ?       súgó
+
+   ↑/k     fel
+   ↓/j     le
+   pgup    lap fel
+   pgdn    lap le
+   g/home  első
+   G/end   utolsó
+
+   r       újramérés
+   o       másik hely
+   esc     vissza
+
+
+  ?  vagy  esc  bezárja a súgót

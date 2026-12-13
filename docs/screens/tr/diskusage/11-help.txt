@@ -1,0 +1,24 @@
+ ╱╱ broom   DİSK KULLANIMI                 KORUMALI ALAN  0,0 sn içinde ölçüldü
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  TUŞLAR
+
+   enter   klasörü aç                     q       çık
+   ⌫       bir üst klasör
+   t       Çöp Sepeti'ne taşı             ctrl+c  istediğiniz an çıkın
+   s       sırala
+   ?       yardım
+
+   ↑/k     yukarı
+   ↓/j     aşağı
+   pgup    sayfa yukarı
+   pgdn    sayfa aşağı
+   g/home  ilk
+   G/end   son
+
+   r       yeniden ölç
+   o       başka konum
+   esc     geri
+
+
+  ?  veya  esc  yardımı kapatır

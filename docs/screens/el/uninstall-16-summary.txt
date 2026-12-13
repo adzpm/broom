@@ -1,0 +1,24 @@
+ ╱╱ broom   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR                  ΔΟΚΙΜΑΣΤΙΚΟ  έτοιμο
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ΟΛΟΚΛΗΡΩΘΗΚΕ · ≈ 32 MB στον Κάδο
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  Στον Κάδο  15 στοιχεία  ≈ 32 MB τώρα στον Κάδο
+
+  Αλλάξατε γνώμη; Το broom undo επαναφέρει από τον Κάδο ό,τι έβαλε εκεί αυτή η
+  εκτέλεση, όσο βρίσκεται ακόμη μέσα.
+
+  Τώρα στον Κάδο:
+    /sandbox/Applications/Example Editor…
+    ~/Library/Application Support/com.example.editor.helper
+    ~/Library/Caches/com.example.editor
+    ~/Library/Caches/com.example.editor.ShipIt
+    ~/Library/Preferences/com.example.editor.plist
+    και 10 ακόμη, δείτε το αρχείο καταγραφής
+
+  Ο ελεύθερος χώρος είναι εκτίμηση. Αρχείο καταγραφής: ~/Library/Logs/broom/rem…
+
+  enter  νέα σάρωση   esc  πίσω   ?  βοήθεια

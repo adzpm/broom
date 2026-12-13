@@ -1,0 +1,16 @@
+ ╱╱ broom   YİNELENEN DOSYALAR                              KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  7 FAZLA KOPYAYI ÇÖP SEPETİ'NE TAŞI · ≈ 66 MB
+  Her birinin bir kopyası yerinde kalır. Bir kopya taşınmadan hemen önce,
+  kalan kopyayla bir kez daha bayt bayt karşılaştırılır.
+
+  kalır                 ~/Pictures/2023/IMG_0412.heic
+  Çöp Sepeti    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  Çöp Sepeti    3,2 MB  ~/Downloads/IMG_0412.heic
+  Çöp Sepeti    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  14 satırdan 5–8. Hepsini görmek için ok tuşlarıyla kaydırın.
+
+   y  çöpe taşı     n  /  esc  geri dön
+
+  y  evet, çöpe taşı   n/esc  geri dön   ?  yardım

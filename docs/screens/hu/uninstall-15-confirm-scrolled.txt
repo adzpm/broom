@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › EXAMPLE EDITOR                  HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  15 ELEM TÖRLÉSE · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  Kukába kerül  15 elem  ≈ 32 MB
+  ! Example Editor: Az ezekben a mappákban tárolt beállítások, bejelentkezések
+    és adatok vele együtt eltűnnek.
+
+    614 kB  Kukába  ~/Library/Containers/com.example.editor
+     12 kB  Kukába  ~/Library/Saved Applic…State/com.example.editor.savedState
+     82 kB  Kukába  ~/Library/HTTPStorages/com.example.editor
+    4,1 kB  Kukába  ~/Library/HTTPStorages/com.example.editor.binarycookies
+    258 kB  Kukába  ~/Library/WebKit/com.example.editor
+  15 közül 7–11 látható. A nyilakkal görgetve mind megnézheti.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  TÖRLÉS MOST ┃   │ n  VISSZA │
+  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+
+  y  igen, törlés   n/esc  vissza   ?  súgó

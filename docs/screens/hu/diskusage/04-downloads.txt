@@ -1,0 +1,24 @@
+ ╱╱ broom   LEMEZHASZNÁLAT                      HOMOKOZÓ  megmérve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ~ › Downloads
+  348 MB  · 8 elem · rendezés: méret
+────────────────────────────────────────────────────────────────────────────────
+▶     157 MB   45.2%  ━━━━━━━╸────────  ubuntu-24.04-desktop.iso
+      115 MB   33.1%  ━━━━━╸──────────  Zoom.pkg
+       31 MB    9.0%  ━╸──────────────  recent-notes.zip
+       25 MB    7.1%  ━╸──────────────  trip-2024 (1).mov
+       15 MB    4.2%  ━───────────────  [draft] cut*.mp4
+      3,2 MB    0.9%  ╸───────────────  IMG_0412.heic
+      1,8 MB    0.5%  ────────────────  2025-return.pdf
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Fájl · a t a Kukába helyezi
+ Kötet: 494 GB, 349 GB használt, 146 GB elérhető (apfs)
+ APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek …
+
+  enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  …

@@ -1,0 +1,36 @@
+ OTTHON   ~  HOMOKOZÓ                                                            ██ ██  ██
+ KÖTET    146 GB szabad ennyiből: 494 GB                                        ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ LEGUTÓBB még nem volt                                                         ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ MOST     Indítási elemek · 24 elem · beolvasva 0,0 mp alatt                  ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Saját indítóügynökök                              1 elem│   com.example.cloud · indítóügynök minden felhasználónak
+ ·     com.example.cloud  CÍMKEÜTKÖZÉS                       │   · fut (pid: 4713)
+ · ▾ Indítóügynökök minden felhasználónak              1 elem│   Futtatja    /Library/Application Support/Example/cloud
+▶·     com.example.cloud  FUT                                │   Készítő     aláíratlan
+                                                             │   Mikor       bejelentkezéskor
+                                                             │   Fájl        /Library/LaunchAgents/com.example.cloud.pl
+                                                             │               ist
+                                                             │   Aláírás     nincs aláírva
+                                                             │   A broom ezt nem módosítja. Kapcsolja itt:
+                                                             │   Rendszerbeállítások > Általános > Bejelentkezési
+                                                             │   elemek és bővítmények (az o megnyitja).
+                                                             │
+                                                             │   PLIST FÁJL
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   szűrő: example.cloud (esc törli)
+
+  d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ?  súgó

@@ -1,0 +1,24 @@
+ ╱╱ broom   DUPLIKÁLT FÁJLOK                      HOMOKOZÓ  mappák kiválasztása
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Megkeresi a bájtról bájtra azonos fájlokat. Mindegyikből egy példány mindig
+  a helyén marad; a többit a Kukába lehet helyezni.
+
+  ÁTVIZSGÁLANDÓ MAPPÁK
+▶ ~
+
+  Legkisebb fájl  1,0 MB és nagyobb   a - és a + módosítja
+
+  Kimarad, hacsak nem adja hozzá: ~/Library, rejtett mappák, szinkronmappák
+  (Dropbox és hasonlók), a Dokumentumokban lévő alkalmazásmappák, más kötetek.
+  Soha nem keresi: a Kuka, gyorsítótárak, naplók és ideiglenes mappák;
+  tárolók; projektek függőségei és környezetei; csomagok; programkód; az
+  iCloudból le nem töltött fájlok; szimbolikus hivatkozások.
+  Az összehasonlítás beolvassa a fájlokat, ezért megváltozik a hozzáférési
+  idejük. Más nem változik.
+
+  ~/Code/site/assets: tárolón belül, ahol minden fájlra szükség van a helyén
+
+
+
+  enter  keresés   a  mappa hozzáadása   d  mappa elvétele   -/+  méret   ?  sú…

@@ -1,0 +1,12 @@
+ ╱╱ broom                                                            HOMOKOZÓ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  04  Duplikált fájlok                                                 ↑ még 3
+  05  Indítási elemek
+  06  Lemezhasználat
+ ▶ 07  Visszavonás
+      Visszateszi, amit a broom a Kukába helyezett
+
+  Beállítások: nincsenek
+
+  ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés

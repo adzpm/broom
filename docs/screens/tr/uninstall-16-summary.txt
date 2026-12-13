@@ -1,0 +1,24 @@
+ ╱╱ broom   KALDIR › EXAMPLE EDİTOR                        KORUMALI ALAN  bitti
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BİTTİ · ≈ 32 MB Çöp Sepeti'ne
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  Çöp Sepeti'ne taşındı  15 öğe  ≈ 32 MB şimdi Çöp Sepeti'nde
+
+  Fikrinizi mi değiştirdiniz? broom undo, bu çalıştırmanın Çöp Sepeti'ne
+  koyduklarını, hâlâ orada olduğu sürece geri taşır.
+
+  Şu an Çöp Sepeti'nde:
+    /sandbox/Applications/Example Editor…
+    ~/Library/Application Support/com.example.editor.helper
+    ~/Library/Caches/com.example.editor
+    ~/Library/Caches/com.example.editor.ShipIt
+    ~/Library/Preferences/com.example.editor.plist
+    ve 10 tane daha, günlüğe bakın
+
+  Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
+
+  enter  yeniden tara   esc  geri   ?  yardım

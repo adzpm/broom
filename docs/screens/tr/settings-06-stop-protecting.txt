@@ -1,0 +1,24 @@
+ ╱╱ broom   AYARLAR                                   KORUMALI ALAN  kaydedildi
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  İSTİSNALAR
+
+  broom'un hiçbir zaman taramadığı ve kaldırmadığı yollar, içindekilerle
+  birlikte. Yalnızca koruma ekler: macOS'un ve broom'un koruduğu şeyler burada
+  ne yazarsa yazsın korunur.
+
+    ~/Music
+
+  ~/Music artık korunmasın mı? broom o zaman onu tarayabilir ve içindekileri
+  temizlik için önerebilir.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  KORUMAYI BIRAK ┃   │ n  KORU │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+  y  korumayı bırak   n  koru

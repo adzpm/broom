@@ -1,0 +1,24 @@
+ ╱╱ broom   BÜYÜK VE ESKİ DOSYALAR                          KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 ÖĞEYİ TEMİZLE · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Çöp Sepeti'ne taşınır  1 öğe  ≈ 15 MB
+  ! Eski dosyalar: Eski, gereksiz demek değildir: her birine bakın. Çöp
+    Sepeti'ne gider ve hâlâ orada oldukları sürece 'broom undo' onları geri
+    taşıyabilir.
+
+     15 MB  Çöp Sepeti  ~/Downloads/[draft] cut*.mp4
+  Boyutlar tahminidir. Her kaldırma günlüğe yazılır.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ŞİMDİ TEMİZLE ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+  y  evet, temizle   n/esc  geri dön   ?  yardım

@@ -1,0 +1,24 @@
+ ╱╱ broom   YİNELENEN DOSYALAR                             KORUMALI ALAN  bitti
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SORUNLARLA BİTTİ · 1 kopya Çöp Sepeti'ne taşındı, ≈ 25 MB
+
+  Çöp Sepeti'nde 1 kopya    alan, Çöp Sepeti boşaltılınca serbest kalır
+  Dokunulmayanlar 2 kopya    hâlâ eski yerlerinde
+    ~/Downloads/IMG_0412.heic · kalması gereken kopya taramadan sonra değişti
+    ~/Pictures…d/IMG_0412.heic · kalması gereken kopya taramadan sonra değişti
+
+  Geri getirmek için: broom undo
+  Boşaltılan alan tahminidir: APFS klonları blokları paylaşır. Günlük:
+  ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+  enter  yeniden ara   esc  geri   ?  yardım

@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Saját indítóügynökök                                                 1 elem
+▶·     net.homelab.mirror  HARD LINK
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  net.homelab.mirror · saját indítóügynök · hard link
+  ! A fájlnak 2 neve van (hard linkek): lehet egy másik szolgáltatás plist
+    fájlja második néven, ezért a broom nem nyúl hozzá.
+  Futtatja    /Users/sandbox/bin/mirror
+  Készítő     aláíratlan
+  Mikor       csak ha valami elindítja
+  Fájl        ~/Library/LaunchAgents/net.homelab.mirror.plist
+  A broom ezt nem módosítja.
+────────────────────────────────────────────────────────────────────────────────
+ 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…
+
+  d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ? …

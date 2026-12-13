@@ -1,0 +1,24 @@
+ OTTHON   ~  HOMOKOZÓ                     ██ ██  ██                            …
+ KÖTET    148 GB szabad ennyiből: …      ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
+ LEGUTÓBB még nem volt                  ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
+ BEÁLL.   ~/Library/Application Su…    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ ▶ 01  Szemét eltakarítása
+      Gyorsítótárak, naplók, Kuka, böngészőadatok és fejlesztői maradékok
+  02  Alkalmazások eltávolítása
+  03  Nagy és régi fájlok
+  04  Duplikált fájlok
+  05  Indítási elemek
+  06  Lemezhasználat
+  07  Visszavonás
+
+  Beállítások: ~/Library/Application Support/broom/config.json (0 kivétel, 0
+  szabály kikapcsolva)
+  ! a beállítások egyikének olyan értéke van, amit a broom nem tud használni: r…
+  ! ismeretlen beállítás a beállításokban: "exlude"
+  ! A beállítások egy része nem olvasható: a parancssor addig nem töröl semmit,…
+
+
+
+  ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés

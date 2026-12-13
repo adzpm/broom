@@ -1,0 +1,24 @@
+ ╱╱ broom   DİSK KULLANIMI                 KORUMALI ALAN  0,0 sn içinde ölçüldü
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ~
+  1,4 GB  · 341 öğe · sıralama: ad
+────────────────────────────────────────────────────────────────────────────────
+       13 MB    1.0%  ╸───────────────  .cache/
+      4,5 MB    0.3%  ────────────────  .gradle/
+      922 KB    0.1%  ────────────────  .m2/
+      3,4 MB    0.3%  ────────────────  .npm/
+▶     4,1 KB    0.0%  ────────────────  .ssh/
+      5,3 MB    0.4%  ────────────────  .Trash/
+       44 MB    3.3%  ━───────────────  Applications/
+       12 KB    0.0%  ────────────────  bin/
+       14 MB    1.1%  ╸───────────────  Code/
+      150 MB   11.1%  ━━──────────────  Desktop/
+      189 MB   13.9%  ━━╸─────────────  Documents/
+      360 MB   26.5%  ━━━━╸───────────  Downloads/
+      614 KB    0.0%  ────────────────  go/
+────────────────────────────────────────────────────────────────────────────────
+ Taşınmadı: broom ana klasörünüzün en üstündeki gizli öğeleri taşımaz: bunlar
+ ayardır; artık temizliği onların önbelleklerini halleder.
+ Disk: 494 GB, 344 GB kullanılan, 150 GB kullanılabilir (apfs)
+
+  enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

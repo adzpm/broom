@@ -1,0 +1,24 @@
+ ╱╱ broom   LEMEZHASZNÁLAT                      HOMOKOZÓ  megmérve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ~ › Library
+  ≥ 172 MB  · 195 elem · rendezés: név
+────────────────────────────────────────────────────────────────────────────────
+▶     4,1 kB    0.0%  ────────────────  Application Scripts/
+       62 MB   35.8%  ━━━━━━──────────  Application Support/
+       79 MB   46.1%  ━━━━━━━╸────────  Caches/
+      2,2 MB    1.2%  ╸───────────────  Containers/
+      4,1 kB    0.0%  ────────────────  Cookies/
+       26 MB   15.2%  ━━╸─────────────  Developer/
+      1,6 MB    1.0%  ╸───────────────  Group Containers/
+      127 kB    0.1%  ────────────────  HTTPStorages/
+       61 kB    0.0%  ────────────────  Keychains/
+       53 kB    0.0%  ────────────────  LaunchAgents/
+  ismeretlen          ────────────────  Locked/  [nincs hozzáférés]
+      725 kB    0.4%  ────────────────  Logs/
+       29 kB    0.0%  ────────────────  Preferences/
+────────────────────────────────────────────────────────────────────────────────
+ 3 elem · az enter megnyitja
+ Kötet: 494 GB, 346 GB használt, 149 GB elérhető (apfs)
+ APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek …
+
+  enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  …

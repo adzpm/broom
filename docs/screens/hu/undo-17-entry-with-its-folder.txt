@@ -1,0 +1,24 @@
+ ╱╱ broom   VISSZAVONÁS                                    HOMOKOZÓ  2 futtatás
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ 2026-12-13 22:00:12 · diskusage                            1 elem    0 bájt
+ ◻     ~/Movies/Project                                                   0 bájt
+ ◻ ▾ 2026-12-13 22:00:03 · diskusage                            1 elem    4,1 kB
+▶◻     ~/Movies/Project/raw.mov  A MAPPÁJÁVAL EGYÜTT                      4,1 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  A Kukában · a mappája is, amelyben volt. Az a mappa kerül vissza előbb,
+  mindennel, ami benne van.
+  Itt volt   ~/Movies/Project/raw.mov
+  Ide került ~/.Trash/raw.mov
+  A Kukába került: 2026-12-13 22:00:04, ezzel: diskusage (diskusage-trash)
+
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 bájt   2 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE
+
+  space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó

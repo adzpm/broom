@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › NOTES PLUS                      HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  0 ELEM TÖRLÉSE · ≈ 0 bájt
+    █▀█
+  ≈ █ █
+    ▀▀▀ bájt
+
+  ! 1 elemhez nem nyúl a program: maga az alkalmazás marad, ezért marad vele
+    az is, amit tárol
+
+  Nincs több törölnivaló. A visszatéréshez nyomja meg az n billentyűt.
+
+
+
+
+
+
+
+
+
+
+
+  y  igen, törlés   n/esc  vissza   ?  súgó

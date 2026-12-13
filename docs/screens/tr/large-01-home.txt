@@ -1,0 +1,24 @@
+ EV      ~  KORUMALI ALAN                ██ ██  ██
+ DİSK    494 GB içinde 143 GB boş       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ SON KEZ henüz yok                     ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ AYAR    yok                          ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Mac'inizin artık ihtiyaç duymadığı şeyleri süpürür.
+  Siz görüp onay vermeden hiçbir şey kaldırılmaz.
+
+  01  Artık temizliği
+  02  Uygulama kaldırma
+ ▶ 03  Büyük ve eski dosyalar
+      Ana klasörünüzdeki en büyük dosyalar ve uzun süredir açılmayan veya değiş…
+  04  Yinelenen dosyalar
+  05  Başlangıç öğeleri
+  06  Disk kullanımı
+  07  Geri al
+
+  Yapılandırma: yok
+
+
+
+
+  ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

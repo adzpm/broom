@@ -1,0 +1,24 @@
+ ╱╱ broom   GERİ AL                                 KORUMALI ALAN  1 çalıştırma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  TUŞLAR
+
+   space   seç
+   enter   genişlet                       q       çık
+   u       seçileni geri al
+   ?       yardım                         ctrl+c  istediğiniz an çıkın
+
+   ↑/k     yukarı
+   ↓/j     aşağı
+   pgup    sayfa yukarı
+   pgdn    sayfa aşağı
+   g       başa git
+   G       sona git
+   →/l     aç
+   ←/h     kapat
+
+   n       seçimi kaldır
+   r       günlüğü yenile
+   esc     geri
+
+  ?  veya  esc  yardımı kapatır

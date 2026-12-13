@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  KALDIRILACAK BİR ŞEY YOK
+
+  ! Dokunulmadı: com.example.sync: programı yerinde; bunun yerine devre dışı
+    bırakın
+
+  Çalıştırılacak bir şey yok. Geri dönmek için n'ye basın.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  geri dön   ?  yardım

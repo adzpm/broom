@@ -1,0 +1,24 @@
+ ╱╱ broom   DUPLIKÁLT FÁJLOK                                     HOMOKOZÓ  kész
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  KÉSZ · 7 másolat a Kukába került, ≈ 66 MB
+
+  A Kukában     7 másolat  a hely a Kuka kiürítése után szabadul fel
+
+  Visszahozásukhoz: broom undo
+  A felszabadított hely becslés: az APFS-klónok osztoznak a blokkokon. Napló:
+  ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  keresés újra   esc  vissza   ?  súgó

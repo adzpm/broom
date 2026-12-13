@@ -1,0 +1,24 @@
+ ╱╱ broom   DİSK KULLANIMI                             KORUMALI ALAN  ölçülüyor
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ╲   ÖLÇÜLÜYOR ~
+  diskte hiçbir şey değişmez
+
+  20.445 öğe · şimdilik 1,4 GB · 0,6 sn
+  ~/projects/webapp/node_modules/pkg124/lib/51
+
+   esc  durur
+
+
+
+
+
+
+
+
+
+
+
+
+
+  esc  durdur   ?  yardım

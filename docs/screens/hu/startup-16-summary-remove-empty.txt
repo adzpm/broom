@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK                                      HOMOKOZÓ  kész
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  KÉSZ · 1 indítóügynök a Kukába került
+
+  ok  org.updatetool.agent  moved to the Trash
+      a Kukában: ~/.Trash/org.updatetool.agent.plist
+
+  Napló: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  a listához   ?  súgó

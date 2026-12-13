@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DEVRE DIŞI BIRAKILACAK BİR ŞEY YOK
+
+  ! Dokunulmadı: com.example.cloud: başka bir plist dosyası aynı etiketi
+    tanımlıyor ve bir launchctl komutu onun üzerinde işlem yapardı:
+    /Library/LaunchAgents/com.example.cloud.plist
+
+  Çalıştırılacak bir şey yok. Geri dönmek için n'ye basın.
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  geri dön   ?  yardım

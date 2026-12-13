@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DEVRE DIŞI BIRAKILACAK BİR ŞEY YOK
+
+  ! Dokunulmadı: net.homelab.mirror: dosyanın bir yerde başka bir adı var
+    (sabit bağlantı): başka bir hizmetin plist dosyası olabilir
+
+  Çalıştırılacak bir şey yok. Geri dönmek için n'ye basın.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  geri dön   ?  yardım

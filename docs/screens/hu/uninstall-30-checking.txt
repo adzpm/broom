@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › EXAMPLE EDITOR                   HOMOKOZÓ  ellenőrzés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  15 ELEM ELLENŐRZÉSE   semmi sem változik a lemezen
+
+  ━━╲╲╲∙ ˙ ∙∙∙∙ ••  ·   ˙ ∙ •  ·˙  ·∙      ∙ ··   •  ˙•  ∙•
+
+  0 elem belsejébe nézett a program, hogy ne vigyen velük olyat, aminek maradni…
+
+   esc  leállít
+
+
+
+
+
+
+
+
+
+
+
+
+
+  esc  leállítás   ?  súgó

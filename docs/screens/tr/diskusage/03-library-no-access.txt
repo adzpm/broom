@@ -1,0 +1,24 @@
+ ╱╱ broom   DİSK KULLANIMI                 KORUMALI ALAN  0,0 sn içinde ölçüldü
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ~ › Library
+  ≥ 172 MB  · 195 öğe · sıralama: ad
+────────────────────────────────────────────────────────────────────────────────
+▶     4,1 KB    0.0%  ────────────────  Application Scripts/
+       62 MB   35.8%  ━━━━━━──────────  Application Support/
+       79 MB   46.1%  ━━━━━━━╸────────  Caches/
+      2,2 MB    1.2%  ╸───────────────  Containers/
+      4,1 KB    0.0%  ────────────────  Cookies/
+       26 MB   15.2%  ━━╸─────────────  Developer/
+      1,6 MB    1.0%  ╸───────────────  Group Containers/
+      127 KB    0.1%  ────────────────  HTTPStorages/
+       61 KB    0.0%  ────────────────  Keychains/
+       53 KB    0.0%  ────────────────  LaunchAgents/
+  bilinmiyor          ────────────────  Locked/  [erişim yok]
+      725 KB    0.4%  ────────────────  Logs/
+       29 KB    0.0%  ────────────────  Preferences/
+────────────────────────────────────────────────────────────────────────────────
+ 3 öğe · enter açar
+ Disk: 494 GB, 346 GB kullanılan, 148 GB kullanılabilir (apfs)
+ APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
+
+  enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

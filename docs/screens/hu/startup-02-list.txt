@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ Saját indítóügynökök                                                14 elem
+ ◻     com.acme.backup  HIBÁS
+ ·     com.example.cloud  CÍMKEÜTKÖZÉS
+ ◻     com.example.editor.sync  FUT
+ ◻     com.example.editor.updater  NINCS BETÖLTVE
+ ◻     com.example.sync  BETÖLTÖTTE
+ ◻     com.example.updater  FUT
+ ◻     com.vendor.telemetry  LETILTVA
+ ·     leftover  NEM OLVASHATÓ
+────────────────────────────────────────────────────────────────────────────────
+  Saját indítóügynökök · 14 elem
+  Programok, amelyeket a launchd az Ön számára indít a ~/Library/LaunchAgents
+  mappából. Az Önéi: a d kikapcsol egyet, az e újra bekapcsolja, az x eltávolít
+  egy hibásat vagy üreset.
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon
+
+  d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ? …

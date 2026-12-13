@@ -1,0 +1,24 @@
+ ╱╱ broom   NAGY ÉS RÉGI FÁJLOK                           HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 ELEM TÖRLÉSE · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Kukába kerül  1 elem  ≈ 15 MB
+  ! Régi fájlok: A régi nem jelent szükségteleneket: nézze meg mindegyiket. A
+    Kukába kerülnek, és a 'broom undo' visszahozhatja őket onnan, amíg még ott
+    vannak.
+
+     15 MB  Kukába  ~/Downloads/[draft] cut*.mp4
+  A méretek becslések. Minden törlés bekerül a naplóba.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  TÖRLÉS MOST ┃   │ n  VISSZA │
+  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  igen, törlés   n/esc  vissza   ?  súgó

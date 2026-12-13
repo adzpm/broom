@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  com.example.updater · saját indítóügynök · fut (pid: 4711)
+  Futtatja    /Applications/Example.app/Contents/MacOS/updater
+  Készítő     Example Inc (EXAMPLE123), nincs ellenőrizve · a(z) Example része
+  Mikor       bejelentkezéskor, 1h időközönként
+  Fájl        ~/Library/LaunchAgents/com.example.updater.plist
+  Aláírás     Developer ID Application: Example Inc (EXAMPLE123), az aláírás
+              szerint (nincs ellenőrizve) · azonosító: com.example.updater
+  Állítja     ide tartozik: com.example.app
+  Megjelenik  szerepel a Rendszerbeállításokban, bekapcsolva; innen olvasva: a
+              macOS háttérelem-tára (dokumentálatlan formátum)
+  A d letiltja: most kiveszi a betöltésből, és megakadályozza az
+  újratöltődését. Az e visszavonja.
+
+  PLIST FÁJL
+  AssociatedBundleIdentifiers: com.example.app
+  Label: com.example.updater
+  Program: /Applications/Example.app/Contents/MacOS/updater
+
+  19 sorból 1–17. Görgessen a nyilakkal.
+
+  esc  vissza   ?  súgó

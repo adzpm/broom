@@ -1,0 +1,24 @@
+ ╱╱ broom   SZEMÉT ELTAKARÍTÁSA              HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◼ ▾ Rendszerszemét                                             2 elem    5,3 MB
+▶◼   ▾ Kuka  ÓVATOSAN                                           2 elem    5,3 MB
+ ◼       old-installer.dmg                                                5,3 MB
+ ◼       notes.txt                                                        8,2 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Kuka · óvatosan · véglegesen törlődik
+  Minden, ami a saját kötet Kukájában van.
+  A Kuka elemei a kiürítés után már nem tehetők vissza.
+  ~/.Trash
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 88 MB   KIJELÖLVE: 23 / 39   szűrő: trash (esc törli)
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

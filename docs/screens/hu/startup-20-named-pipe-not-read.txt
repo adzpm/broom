@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Saját indítóügynökök                                                 1 elem
+▶·     zz-not-a-file  NEM OLVASHATÓ
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  zz-not-a-file · saját indítóügynök · nem olvasható
+  ! Névvel ellátott csővezeték, eszköz vagy socket, nem fájl: soha nem olvassa.
+  Fájl        ~/Library/LaunchAgents/zz-not-a-file.plist
+  A broom ezt nem módosítja.
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…
+
+  d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ? …

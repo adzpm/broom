@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NINCS MIT ELTÁVOLÍTANI
+
+  ! Érintetlen: com.example.sync: a programja megvan; inkább tiltsa le
+
+  Nincs mit futtatni. A visszatéréshez nyomja meg az n billentyűt.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  vissza   ?  súgó

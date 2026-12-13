@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › EXAMPLE EDITOR     HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◧ ▾ Example Editor                                            19 elem     36 MB
+ ◼     Example Editor.app                                                  22 MB
+ ·     Application Support/Example Editor  MARAD                          3,3 MB
+ ◼     Application Support/com.example.editor.helper                       41 kB
+ ◼     Caches/com.example.editor                                          2,5 MB
+ ◼     Caches/com.example.editor.ShipIt                                   5,2 MB
+ ◼     Preferences/com.example.editor.plist                               4,1 kB
+ ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…   4,1 kB
+ ◼     Containers/com.example.editor                                      614 kB
+ ◼     Saved Application State/com.example.editor.savedState               12 kB
+ ◼     HTTPStorages/com.example.editor                                     82 kB
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · óvatosan · Kukába kerül
+  Example Editor 4.2.1 · com.example.editor · /private/tmp/broom-i18n-tr-uk-el-
+  hu/w/bs.MHQ5/s/Applications/Example Editor.app.
+  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
+  együtt eltűnnek.
+  ~/Library/Preferences/ByHost
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   KIJELÖLVE: 15 / 21
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

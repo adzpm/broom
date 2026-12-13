@@ -1,0 +1,24 @@
+ ╱╱ broom   LEMEZHASZNÁLAT                      HOMOKOZÓ  megmérve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ~
+  1,4 GB  · 341 elem · rendezés: méret
+────────────────────────────────────────────────────────────────────────────────
+▶     371 MB   26.4%  ━━━━╸───────────  Downloads/
+      313 MB   22.3%  ━━━━────────────  Movies/
+      205 MB   14.6%  ━━╸─────────────  Documents/
+      172 MB   12.3%  ━━──────────────  Library/
+      160 MB   11.4%  ━━──────────────  Desktop/
+       44 MB    3.2%  ━───────────────  Applications/
+       37 MB    2.6%  ╸───────────────  Music/
+       35 MB    2.5%  ╸───────────────  projects/
+       25 MB    1.8%  ╸───────────────  Pictures/
+       14 MB    1.0%  ╸───────────────  Code/
+       13 MB    1.0%  ╸───────────────  .cache/
+      5,3 MB    0.4%  ────────────────  .Trash/
+      4,5 MB    0.3%  ────────────────  .gradle/
+────────────────────────────────────────────────────────────────────────────────
+ 8 elem · az enter megnyitja
+ Kötet: 494 GB, 350 GB használt, 145 GB elérhető (apfs)
+ APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek …
+
+  enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  …

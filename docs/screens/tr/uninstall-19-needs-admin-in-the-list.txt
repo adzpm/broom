@@ -1,0 +1,24 @@
+ ╱╱ broom   UYGULAMA KALDIRMA                        KORUMALI ALAN  11 uygulama
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  UYGULAMA              SÜRÜM            BOYUT  SON KULL.   DURUM
+▶ Locked Tool           3.1             2,1 MB  —           YÖNETİCİ GEREKİR
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /private/tmp/broom-i18n-tr-uk-…cations/Locked Tool.app · com.vendor.lockedtool
+  Onu taşıma hakkınız yok: başka bir kullanıcıya, genellikle root'a ait.
+  Finder onu Çöp Sepeti'ne taşıyabilir ve parola ister.
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 2,1 MB   1 UYGULAMA   sıralama: ad   filtre: locked (esc temizler)
+
+  enter  aç   /  filtre   s  sırala   o  artık dosyalar   ?  yardım

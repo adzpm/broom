@@ -1,0 +1,24 @@
+ ╱╱ broom   ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ                              ΔΟΚΙΜΑΣΤΙΚΟ  έτοιμο
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ΟΛΟΚΛΗΡΩΘΗΚΕ · 1 πράκτορας εκκίνησης μετακινήθηκε στον Κάδο
+
+  ok  org.oldtool.helper  ξεφορτώθηκε και moved to the Trash
+      εκτελέστηκε: launchctl bootout gui/501/org.oldtool.helper
+      στον Κάδο: ~/.Trash/org.oldtool.helper.plist
+
+  Αρχείο καταγραφής: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  πίσω στη λίστα   ?  βοήθεια

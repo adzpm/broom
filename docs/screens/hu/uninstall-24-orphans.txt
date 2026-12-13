@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKA… HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ com.spotify.client  NÉZZE MEG                              1 elem     12 MB
+ ◻     Caches/com.spotify.client                                           12 MB
+ ◻ ▾ com.gone.painter  NÉZZE MEG                                3 elem    6,9 MB
+ ◻     Application Support/com.gone.painter                               4,9 MB
+ ◻     Caches/com.gone.painter                                            1,9 MB
+ ◻     Preferences/com.gone.painter.plist                                 4,1 kB
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Eltávolított alkalmazások maradékai · óvatosan · Kukába kerül
+  Olyan csomagazonosítóról elnevezett beállítások, gyorsítótárak és adatok,
+  amelyet egyetlen telepített alkalmazás, azok segédprogramjai, semmi, amiről a
+  Spotlight tud, és egyetlen parancssori eszköz sem birtokol. Egyenként vihetők
+  el: a felületen, vagy útvonallal a --path kapcsolóval.
+  Ha egy ilyen alkalmazás csak olyan helyen van telepítve, ahol a broom nem
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 0 bájt   KIJELÖLVE: 0 / 4
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

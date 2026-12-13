@@ -1,0 +1,24 @@
+ ╱╱ broom   VISSZAVONÁS                                   HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  2 ELEM VISSZAÁLLÍTÁSA · ≈ 3,5 MB
+  ! 1 elem eredeti útvonalán most valami más van, ezért új néven mellé kerül.
+    Ha inkább a Kukában hagyná, nyomja meg a b billentyűt.
+  ! 1 mappa eltűnt, és újra létrejön: ~/Library/Developer/Xcode/Archives
+
+    2,6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 kB  új név  ~/.m2/repository/org 2
+  Semmi sem íródik felül. Minden visszaállítás bekerül a naplóba.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  VISSZAÁLLÍTÁS MOST ┃   │ n  VISSZA │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+
+  y  igen, vissza   n/esc  vissza   b  mindkettő/Kukában   ?  súgó

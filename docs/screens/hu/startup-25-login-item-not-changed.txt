@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NINCS MIT LETILTANI
+
+  ! Érintetlen: Notes Plus: a broom csak a saját indítóügynököket módosítja;
+    ezt a Rendszerbeállításokban módosítsa
+
+  Nincs mit futtatni. A visszatéréshez nyomja meg az n billentyűt.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  vissza   ?  súgó

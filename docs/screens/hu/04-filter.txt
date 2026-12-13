@@ -1,0 +1,24 @@
+ ╱╱ broom   SZEMÉT ELTAKARÍTÁSA              HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ Böngészők                                                  6 elem     10 MB
+ ◻   ▾ Chrome gyorsítótár                                       2 elem    9,0 MB
+ ◻       Default  HASZNÁLATBAN                                            8,2 MB
+ ◻       Profile 1  HASZNÁLATBAN                                          819 kB
+ ◻   ▾ Chrome előzmények  ÓVATOSAN                              2 elem    934 kB
+ ◻       Default/History  HASZNÁLATBAN                                    922 kB
+ ◻       Default/History-journal  HASZNÁLATBAN                             12 kB
+ ◻   ▾ Chrome sütik  ÓVATOSAN                                   1 elem    307 kB
+ ◻       Default/Cookies  HASZNÁLATBAN                                    307 kB
+ ◻   ▾ Chrome munkamenetek  ÓVATOSAN                            1 elem    205 kB
+ ◻       Default/Sessions/Session_1  HASZNÁLATBAN                         205 kB
+────────────────────────────────────────────────────────────────────────────────
+  Böngészők
+  9 elem, 14 MB, 7 szabályban
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+ / chrome
+
+  enter  szűrő megtartása   esc  szűrő törlése

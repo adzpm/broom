@@ -1,0 +1,24 @@
+ ╱╱ broom   ВИДАЛЕННЯ › EXAMPLE EDITOR                        ПІСОЧНИЦЯ  готово
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ГОТОВО · ≈ 32 МБ до Смітника
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ МБ
+
+  У Смітнику  15 елементів  ≈ 32 МБ тепер у Смітнику
+
+  Передумали? broom undo повертає зі Смітника те, що туди переклав цей запуск,
+  поки воно ще там.
+
+  Тепер у Смітнику:
+    /sandbox/Applications/Example Editor…
+    ~/Library/Application Support/com.example.editor.helper
+    ~/Library/Caches/com.example.editor
+    ~/Library/Caches/com.example.editor.ShipIt
+    ~/Library/Preferences/com.example.editor.plist
+    і ще 10, див. журнал
+
+  Звільнене місце приблизне. Журнал: ~/Library/Logs/broom/removals.jsonl
+
+  enter  перевірити знову   esc  назад   ?  довідка

@@ -1,0 +1,24 @@
+ ╱╱ broom   KALDIR › EXAMPLE EDİTOR            KORUMALI ALAN  0,0 sn'de tarandı
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◼ ▾ Example Editor                                              1 öğe    5,2 MB
+▶◼     Caches/com.example.editor.ShipIt                                   5,2 MB
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · dikkat · Çöp Sepeti'ne taşınır
+  ~/Library/Caches/com.example.editor.ShipIt
+  Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
+  Adı com.example.editor paket kimliğiyle başlıyor.
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   SEÇİLEN 15 / 21   filtre: shipit (esc temizler)
+
+  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım

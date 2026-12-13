@@ -1,0 +1,24 @@
+ ╱╱ broom   ЕЛЕМЕНТИ АВТОЗАПУСКУ                              ПІСОЧНИЦЯ  готово
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ГОТОВО · 1 агент запуску переміщено до Смітника
+
+  готово  org.oldtool.helper  вивантажено й moved to the Trash
+      виконано: launchctl bootout gui/501/org.oldtool.helper
+      у Смітнику: ~/.Trash/org.oldtool.helper.plist
+
+  Журнал: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  до списку   ?  довідка

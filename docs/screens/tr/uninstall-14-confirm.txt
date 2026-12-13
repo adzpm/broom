@@ -1,0 +1,24 @@
+ ╱╱ broom   KALDIR › EXAMPLE EDİTOR                         KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  15 ÖĞEYİ TEMİZLE · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  Çöp Sepeti'ne taşınır  15 öğe  ≈ 32 MB
+  ! Example Editor: Bu klasörlerde saklanan ayarlar, oturumlar ve veriler
+    onunla birlikte gider.
+
+     22 MB  Çöp Sepeti  /private/tmp/broom-i1…/Applications/Example Editor.app
+     41 KB  Çöp Sepeti  ~/Library/Application…upport/com.example.editor.helper
+    2,5 MB  Çöp Sepeti  ~/Library/Caches/com.example.editor
+    5,2 MB  Çöp Sepeti  ~/Library/Caches/com.example.editor.ShipIt
+    4,1 KB  Çöp Sepeti  ~/Library/Preferences/com.example.editor.plist
+  15 öğeden 1–5 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ŞİMDİ TEMİZLE ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+  y  evet, temizle   n/esc  geri dön   ?  yardım

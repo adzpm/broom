@@ -1,0 +1,24 @@
+ ╱╱ broom   UYGULAMA KALDIRMA                        KORUMALI ALAN  11 uygulama
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  UYGULAMA              SÜRÜM            BOYUT  SON KULL.   DURUM
+▶ Safari                18.0                 —  —           MACOS'UN PARÇASI
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /private/tmp/broom-i18n-tr-uk-…IR/s/Applications/Safari.app · com.apple.Safari
+  macOS'un parçası: sistem diskinde bulunur.
+
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 bayt   1 UYGULAMA   sıralama: ad   filtre: safari (esc temizler)
+
+  enter  aç   /  filtre   s  sırala   o  artık dosyalar   ?  yardım

@@ -1,0 +1,24 @@
+ ╱╱ broom   ARTIK TEMİZLİĞİ                    KORUMALI ALAN  0,0 sn'de tarandı
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  TUŞLAR
+
+   space   seç                            r       yeniden tara
+   enter   genişlet                       esc     geri
+   /       filtre
+   c       seçileni temizle               q       çık
+   ?       yardım
+                                          ctrl+c  istediğiniz an çıkın
+   ↑/k     yukarı
+   ↓/j     aşağı
+   pgup    sayfa yukarı
+   pgdn    sayfa aşağı
+   g       başa git
+   G       sona git
+   →/l     aç
+   ←/h     kapat
+
+   a       önerileni seç
+   n       seçimi kaldır
+
+  ?  veya  esc  yardımı kapatır

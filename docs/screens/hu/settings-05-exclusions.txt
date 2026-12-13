@@ -1,0 +1,24 @@
+ ╱╱ broom   BEÁLLÍTÁSOK                                        HOMOKOZÓ  mentve
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  KIVÉTELEK
+
+  Útvonalak, amelyeket a broom soha nem ellenőriz és nem töröl, a bennük lévő
+  mindennel együtt. Csak védelmet adnak: amit a macOS és a broom véd, az
+  védett marad, bármi áll is itt.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  hozzáadás   d  eltávolítás   esc  vissza   ?  súgó

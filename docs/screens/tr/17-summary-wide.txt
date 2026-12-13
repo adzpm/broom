@@ -1,0 +1,36 @@
+ EV      ~  KORUMALI ALAN            enter  yeniden tara                         ██ ██  ██
+ DİSK    494 GB içinde 145 GB boş    esc  geri                                  ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ SON KEZ henüz yok                   ?  yardım                                 ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ ŞİMDİ   Artık temizliği · bitti                                              ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BİTTİ · ≈ 83 MB boşaltıldı
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Kaldırıldı  21 öğe
+
+  Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

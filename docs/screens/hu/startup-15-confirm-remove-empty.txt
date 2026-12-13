@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 PLIST FÁJL ÁTHELYEZÉSE A KUKÁBA
+  A hibás ügynök előbb kikerül a betöltésből; üres fájlnál nincs mit kivenni.
+  Semmi sem törlődik: a 'broom undo' visszateszi a plist fájlt.
+  Homokozó: a parancsok egy szimulált launchd-hez mennek, nem az igazihoz.
+
+  org.updatetool.agent
+      áthelyezés a Kukába: ~/Library/LaunchAgents/org.updatetool.agent.plist
+  Minden parancs bekerül a naplóba, mielőtt lefut.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  FUTTATÁS MOST ┃   │ n  VISSZA │
+  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+
+  y  igen, futtatás   n/esc  vissza   ?  súgó

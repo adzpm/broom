@@ -1,0 +1,24 @@
+ ╱╱ broom   KALDIR › EXAMPLE EDİTOR                 KORUMALI ALAN  denetleniyor
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  15 ÖĞE DENETLENİYOR   diskte hiçbir şey değişmez
+
+  ━╲╲╲·∙ ˙ ∙∙∙∙ ••  ·   ˙   •  ·˙  ·∙      ∙ ··   •  ˙•  ∙•
+
+  0 öğenin içine, birlikte gitmemesi gerekenler için bakıldı
+
+   esc  durur
+
+
+
+
+
+
+
+
+
+
+
+
+
+  esc  durdur   ?  yardım

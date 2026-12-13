@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 BAŞLATMA ARACISINI ETKİNLEŞTİR
+  launchd'nin her aracıyı yeniden yüklemesine izin verir ve şimdi yükler.
+  Korumalı alan: komutlar gerçek launchd'ye değil, sahte bir launchd'ye gider.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /private/tmp/broom-i18n-tr-uk-el-hu/w/bs.l
+        AIR/s/Users/sandbox/Library/LaunchAgents/com.example.updater.plist
+  Her komut çalışmadan önce günlüğe yazılır.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ŞİMDİ ÇALIŞTIR ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+
+  y  evet, çalıştır   n/esc  geri dön   ?  yardım

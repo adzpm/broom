@@ -1,0 +1,24 @@
+ ╱╱ broom   YİNELENEN DOSYALAR                      KORUMALI ALAN  klasör seçin
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Bayt bayt aynı olan dosyaları bulur. Her birinin bir kopyası daima yerinde
+  kalır; diğerleri Çöp Sepeti'ne taşınabilir.
+
+  ARANACAK KLASÖRLER
+▶ ~
+
+  En küçük dosya  1,0 MB ve üstü   - ve + değiştirir
+
+  Siz eklemedikçe dışarıda kalanlar: ~/Library, gizli klasörler, eşzamanlama
+  klasörleri (Dropbox ve benzerleri), Belgeler içindeki uygulama klasörleri,
+  diğer diskler.
+  Hiç aranmayanlar: Çöp Sepeti, önbellekler, günlükler ve geçici klasörler;
+  depolar; projelerin bağımlılıkları ve ortamları; paketler; program kodu;
+  iCloud'dan indirilmemiş dosyalar; sembolik bağlantılar.
+  Karşılaştırma dosyaları okur, bu yüzden erişim zamanları değişir. Başka
+  hiçbir şey değişmez.
+
+
+
+
+  enter  ara   a  klasör ekle   d  klasörü çıkar   -/+  boyut   ?  yardım

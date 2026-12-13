@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ          KORUMALI ALAN  24 öğe · 0,0 sn'de okundu
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  com.example.updater · kendi başlatma aracınız · çalışıyor (pid 4711)
+  Çalıştırır  /Applications/Example.app/Contents/MacOS/updater
+  Yapan       Example Inc (EXAMPLE123), doğrulanmadı · Example parçası
+  Ne zaman    girişte, her 1h
+  Dosya       ~/Library/LaunchAgents/com.example.updater.plist
+  İmza        Developer ID Application: Example Inc (EXAMPLE123), imzanın
+              dediği gibi (doğrulanmadı) · tanımlayıcı com.example.updater
+  Söylediği   com.example.app öğesine ait
+  Gösterilen  Sistem Ayarları'nda listeli, açık; macOS'un arka plan öğeleri
+              deposu (belgelenmemiş biçim) içinden okundu
+  d onu devre dışı bırakır: şimdi kaldırır ve yeniden yüklenmesini engeller. e
+  bunu geri alır.
+
+  PLİST DOSYASI
+  AssociatedBundleIdentifiers: com.example.app
+  Label: com.example.updater
+  Program: /Applications/Example.app/Contents/MacOS/updater
+
+  19 satırdan 1–17. Ok tuşlarıyla kaydırın.
+
+  esc  geri   ?  yardım
