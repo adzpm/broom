@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+  [ ] ▾ Browsers                                               6 items     10 MB
+  [ ]   ▾ Chrome cache                                         2 items    9.0 MB
+  [ ]       Default  in use                                               8.2 MB
+  [ ]       Profile 1  in use                                             819 kB
+▌ [ ]   ▾ Chrome history  caution                              2 items    934 kB
+  [ ]       Default/History  in use                                       922 kB
+  [ ]       Default/History-journal  in use                                12 kB
+  [ ]   ▾ Chrome cookies  caution                               1 item    307 kB
+  [ ]       Default/Cookies  in use                                       307 kB
+  [ ]   ▾ Chrome sessions  caution                              1 item    205 kB
+  [ ]       Default/Sessions/Session_1  in use                            205 kB
+────────────────────────────────────────────────────────────────────────────────
+  Chrome history · caution · removed permanently
+  The list of pages visited in every Chrome profile.
+  The browsing history is gone, and the address bar stops suggesting visited
+  pages.
+  ~/Library/Application Support/Google/Chrome
+
+────────────────────────────────────────────────────────────────────────────────
+ / chrome
+────────────────────────────────────────────────────────────────────────────────
+ enter keep filter  ·  esc clear filter

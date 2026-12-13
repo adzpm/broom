@@ -1,0 +1,140 @@
+package fsscan
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+	"syscall"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/env/envtest"
+)
+
+// onDisk is what a file really occupies on this filesystem.
+func onDisk(t *testing.T, path string) int64 {
+	t.Helper()
+
+	info, err := os.Lstat(path)
+	require.NoError(t, err)
+
+	st, ok := info.Sys().(*syscall.Stat_t)
+	require.True(t, ok)
+
+	return st.Blocks * blockSize
+}
+
+func TestMeasureAFileAndATree(t *testing.T) {
+	dir := t.TempDir()
+	a := filepath.Join(dir, "tree", "a")
+	b := filepath.Join(dir, "tree", "sub", "deep", "b")
+
+	envtest.Write(t, a, 100_000)
+	envtest.Write(t, b, 5)
+
+	u, err := Measure(context.Background(), a, nil)
+	require.NoError(t, err)
+	assert.Equal(t, Usage{Bytes: onDisk(t, a), Entries: 1}, u)
+	assert.GreaterOrEqual(t, u.Bytes, int64(100_000), "allocated size, not length")
+
+	u, err = Measure(context.Background(), filepath.Join(dir, "tree"), NewLinks())
+	require.NoError(t, err)
+	assert.Equal(t, int64(5), u.Entries, "two files and three directories")
+	assert.GreaterOrEqual(t, u.Bytes, onDisk(t, a)+onDisk(t, b))
+	assert.Equal(t, core.AccessFull, u.Access())
+}
+
+func TestMeasureCountsHardLinksOnce(t *testing.T) {
+	dir := t.TempDir()
+	a := filepath.Join(dir, "one", "a")
+
+	envtest.Write(t, a, 200_000)
+	envtest.Mkdir(t, filepath.Join(dir, "two"))
+	require.NoError(t, os.Link(a, filepath.Join(dir, "one", "again")))
+	require.NoError(t, os.Link(a, filepath.Join(dir, "two", "elsewhere")))
+
+	single := onDisk(t, a)
+	links := NewLinks()
+
+	one, err := Measure(context.Background(), filepath.Join(dir, "one"), links)
+	require.NoError(t, err)
+	assert.Equal(t, int64(3), one.Entries)
+	assert.Less(t, one.Bytes, 2*single, "two names, one file")
+
+	two, err := Measure(context.Background(), filepath.Join(dir, "two"), links)
+	require.NoError(t, err)
+	assert.Less(t, two.Bytes, single, "already counted in the same scan")
+
+	fresh, err := Measure(context.Background(), filepath.Join(dir, "two"), NewLinks())
+	require.NoError(t, err)
+	assert.GreaterOrEqual(t, fresh.Bytes, single, "a new scan counts it again")
+}
+
+func TestMeasureDoesNotFollowSymbolicLinks(t *testing.T) {
+	dir := t.TempDir()
+	big := filepath.Join(dir, "outside", "big")
+
+	envtest.Write(t, big, 1<<20)
+	envtest.Symlink(t, filepath.Join(dir, "outside"), filepath.Join(dir, "tree", "dir-link"))
+	envtest.Symlink(t, big, filepath.Join(dir, "tree", "file-link"))
+
+	u, err := Measure(context.Background(), filepath.Join(dir, "tree"), nil)
+	require.NoError(t, err)
+	assert.Equal(t, int64(3), u.Entries)
+	assert.Less(t, u.Bytes, int64(1<<20))
+
+	u, err = Measure(context.Background(), filepath.Join(dir, "tree", "dir-link"), nil)
+	require.NoError(t, err)
+	assert.Equal(t, int64(1), u.Entries, "a link is measured as a link")
+}
+
+func TestMeasureCountsWhatItCannotRead(t *testing.T) {
+	if os.Getuid() == 0 {
+		t.Skip("root ignores file permissions")
+	}
+
+	dir := t.TempDir()
+	shut := filepath.Join(dir, "tree", "shut")
+
+	envtest.Write(t, filepath.Join(dir, "tree", "open", "a"), 10)
+	envtest.Write(t, filepath.Join(shut, "b"), 10)
+	require.NoError(t, os.Chmod(shut, 0))
+
+	t.Cleanup(func() { _ = os.Chmod(shut, 0o700) })
+
+	u, err := Measure(context.Background(), filepath.Join(dir, "tree"), nil)
+	require.NoError(t, err)
+	assert.Equal(t, int64(1), u.Denied)
+	assert.Equal(t, core.AccessPartial, u.Access())
+
+	require.Error(t, Readable(shut))
+	assert.True(t, Denied(Readable(shut)))
+	require.NoError(t, Readable(filepath.Join(dir, "tree")))
+}
+
+func TestMeasureErrors(t *testing.T) {
+	dir := t.TempDir()
+
+	_, err := Measure(context.Background(), filepath.Join(dir, "missing"), nil)
+	require.ErrorIs(t, err, os.ErrNotExist)
+	assert.False(t, Denied(err))
+
+	envtest.Write(t, filepath.Join(dir, "tree", "a"), 10)
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	_, err = Measure(ctx, filepath.Join(dir, "tree"), nil)
+	require.ErrorIs(t, err, context.Canceled)
+
+	assert.True(t, Denied(syscall.EPERM), "macOS privacy protection reports EPERM")
+	assert.True(t, Denied(syscall.EACCES))
+	assert.False(t, Denied(nil))
+
+	require.NoError(t, Readable(dir))
+	envtest.Mkdir(t, filepath.Join(dir, "empty"))
+	require.NoError(t, Readable(filepath.Join(dir, "empty")), "an empty directory is readable")
+}

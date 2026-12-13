@@ -1,0 +1,345 @@
+package junk
+
+import (
+	"path/filepath"
+
+	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/env"
+)
+
+// Categories, in display order.
+const (
+	catSystem   = "System junk"
+	catBrowsers = "Browsers"
+	catDev      = "Developer"
+	catOther    = "Other"
+)
+
+// target says where a rule looks: a root directory and a pattern below
+// it. Pattern segments are matched with path.Match against one name
+// each; the last segment names the entries the rule reports, the ones
+// before it must be real directories. The pattern wholeDir reports the
+// root directory itself as a single entry.
+type target struct {
+	root    string
+	pattern string
+}
+
+// wholeDir is the pattern of a target that reports its root directory
+// as one entry, for directories whose content is meaningless to list.
+const wholeDir = "."
+
+// spec is a rule together with how to find its entries.
+type spec struct {
+	core.Rule
+
+	targets []target
+	// catchAll rules list a whole shared directory (~/Library/Caches)
+	// and leave out whatever another rule declares as its own.
+	catchAll bool
+	// ownerByName rules name their entries after the application that
+	// owns them (a bundle identifier or an application name), so each
+	// entry is checked against running applications on its own.
+	ownerByName bool
+	// knownOwnersOnly rules preselect an entry only when its name is a
+	// bundle identifier, the way applications name their cache folder.
+	// Anything else is listed for the user to judge.
+	knownOwnersOnly bool
+	// skip lists entry names the rule never reports.
+	skip []string
+}
+
+// toTrash makes a rule move its entries to the Trash: for data that
+// does not come back by itself.
+func toTrash(s spec) spec {
+	s.Disposal = core.DisposalTrash
+
+	return s
+}
+
+type builder struct {
+	env   env.Env
+	specs []spec
+}
+
+// at builds a target below the home directory.
+func (b *builder) at(root, pattern string) target {
+	return target{root: b.env.HomePath(filepath.FromSlash(root)), pattern: pattern}
+}
+
+// whole builds a target that is one directory below the home
+// directory, reported and removed as a whole.
+func (b *builder) whole(dir string) target {
+	return target{root: b.env.HomePath(filepath.FromSlash(dir)), pattern: wholeDir}
+}
+
+func (b *builder) add(s spec, targets ...target) {
+	if s.Disposal == "" {
+		s.Disposal = core.DisposalPermanent
+	}
+
+	s.targets = targets
+
+	// A root is declared to the engine together with the patterns the
+	// rule looks for below it, so the engine refuses anything else
+	// there even if a scan were to report it.
+	index := make(map[string]int, len(targets))
+
+	for _, t := range targets {
+		i, seen := index[t.root]
+		if !seen {
+			i = len(s.Roots)
+			index[t.root] = i
+
+			s.Roots = append(s.Roots, core.Root{Path: t.root})
+		}
+
+		if t.pattern == wholeDir {
+			s.Roots[i].AllowSelf = true
+		} else {
+			s.Roots[i].Entries = append(s.Roots[i].Entries, t.pattern)
+		}
+	}
+
+	b.specs = append(b.specs, s)
+}
+
+func safe(id, title, category, description string, apps ...core.App) spec {
+	return spec{Rule: core.Rule{ //nolint:modernize // the embedded type is named for clarity
+		ID: id, Title: title, Category: category, Description: description,
+		Risk: core.RiskSafe, Apps: apps,
+	}}
+}
+
+func caution(id, title, category, description, loss string, apps ...core.App) spec {
+	return spec{Rule: core.Rule{ //nolint:modernize // the embedded type is named for clarity
+		ID: id, Title: title, Category: category, Description: description,
+		Risk: core.RiskCaution, Caution: loss, Apps: apps,
+	}}
+}
+
+func app(name, bundleID string, bundles ...string) core.App {
+	return core.App{Name: name, BundleIDs: []string{bundleID}, Bundles: bundles}
+}
+
+// specs returns every junk rule for an environment, in display order.
+func specs(e env.Env) []spec {
+	b := &builder{env: e}
+
+	b.system()
+	b.browsers()
+	b.xcode()
+	b.packageManagers()
+	b.ides()
+	b.other()
+
+	return b.specs
+}
+
+func (b *builder) system() {
+	caches := safe("user-caches", "Application caches", catSystem,
+		"Per-application caches in ~/Library/Caches. Applications rebuild them when needed.")
+	caches.catchAll = true
+	caches.ownerByName = true
+	caches.knownOwnersOnly = true
+	// Folders that tools keep in ~/Library/Caches without their content
+	// being a cache: Poetry's virtual environments, Deno's local
+	// storage, browsers installed by Playwright and Cypress, and the
+	// working files of running programs.
+	caches.skip = []string{"pypoetry", "deno", "ms-playwright", "Cypress", "TemporaryItems"}
+	b.add(caches, b.at("Library/Caches", "*"))
+
+	logs := safe("user-logs", "Application logs", catSystem,
+		"Log files applications wrote to ~/Library/Logs.")
+	logs.catchAll = true
+	logs.ownerByName = true
+	logs.skip = []string{"broom"} // the removal log of broom itself
+	b.add(logs, b.at("Library/Logs", "*"))
+
+	b.add(safe("crash-reports", "Crash and diagnostic reports", catSystem,
+		"Reports written when an application crashed or hung. Useful only while investigating that crash."),
+		b.at("Library/Logs/DiagnosticReports", "*"),
+		b.at("Library/Logs/CrashReporter", "*"))
+
+	b.add(caution("trash", "Trash", catSystem,
+		"Everything in the Trash of your home volume.",
+		"Items in the Trash can no longer be put back once it is emptied."),
+		b.at(".Trash", "*"))
+}
+
+// chromium describes a browser built on Chromium. Its profiles live in
+// dataDir under ~/Library/Application Support, and Chromium keeps the
+// cache of each profile under the same relative path in
+// ~/Library/Caches.
+type chromium struct {
+	id, name, dataDir string
+	app               core.App
+}
+
+func (b *builder) browsers() {
+	safari := app("Safari", "com.apple.Safari", "Safari.app")
+	b.add(safe("safari-cache", "Safari cache", catBrowsers,
+		"Copies of pages, images and scripts Safari keeps to load sites faster.", safari),
+		b.at("Library/Caches/com.apple.Safari", "*"))
+
+	for _, c := range []chromium{
+		{"chrome", "Chrome", "Google/Chrome", app("Google Chrome", "com.google.Chrome", "Google Chrome.app")},
+		{"edge", "Edge", "Microsoft Edge", app("Microsoft Edge", "com.microsoft.edgemac", "Microsoft Edge.app")},
+		{"brave", "Brave", "BraveSoftware/Brave-Browser", app("Brave", "com.brave.Browser", "Brave Browser.app")},
+		{"arc", "Arc", "Arc/User Data", app("Arc", "company.thebrowser.Browser", "Arc.app")},
+		{"vivaldi", "Vivaldi", "Vivaldi", app("Vivaldi", "com.vivaldi.Vivaldi", "Vivaldi.app")},
+		{"chromium", "Chromium", "Chromium", app("Chromium", "org.chromium.Chromium", "Chromium.app")},
+	} {
+		b.chromium(c)
+	}
+
+	firefox := app("Firefox", "org.mozilla.firefox", "Firefox.app")
+	b.add(safe("firefox-cache", "Firefox cache", catBrowsers,
+		"Copies of pages, images and scripts Firefox keeps to load sites faster.", firefox),
+		b.at("Library/Caches/Firefox/Profiles", "*"))
+	b.add(caution("firefox-cookies", "Firefox cookies", catBrowsers,
+		"Cookies of every Firefox profile.",
+		"You are signed out of websites and they forget their settings.", firefox),
+		b.at("Library/Application Support/Firefox/Profiles", "*/cookies.sqlite"),
+		b.at("Library/Application Support/Firefox/Profiles", "*/cookies.sqlite-wal"),
+		b.at("Library/Application Support/Firefox/Profiles", "*/cookies.sqlite-shm"))
+	b.add(caution("firefox-sessions", "Firefox sessions", catBrowsers,
+		"Open windows and tabs Firefox saved to restore them.",
+		"Firefox can no longer restore the windows and tabs of the last session.", firefox),
+		b.at("Library/Application Support/Firefox/Profiles", "*/sessionstore.jsonlz4"),
+		b.at("Library/Application Support/Firefox/Profiles", "*/sessionstore-backups"))
+}
+
+func (b *builder) chromium(c chromium) {
+	data := "Library/Application Support/" + c.dataDir
+
+	b.add(safe(c.id+"-cache", c.name+" cache", catBrowsers,
+		"Copies of pages, images and scripts "+c.name+" keeps to load sites faster.", c.app),
+		b.at("Library/Caches/"+c.dataDir, "*"))
+	b.add(caution(c.id+"-history", c.name+" history", catBrowsers,
+		"The list of pages visited in every "+c.name+" profile.",
+		"The browsing history is gone, and the address bar stops suggesting visited pages.", c.app),
+		b.at(data, "*/History"),
+		b.at(data, "*/History-journal"))
+	b.add(caution(c.id+"-cookies", c.name+" cookies", catBrowsers,
+		"Cookies of every "+c.name+" profile.",
+		"You are signed out of websites and they forget their settings.", c.app),
+		b.at(data, "*/Cookies"),
+		b.at(data, "*/Cookies-journal"))
+	b.add(caution(c.id+"-sessions", c.name+" sessions", catBrowsers,
+		"Open windows and tabs "+c.name+" saved to restore them.",
+		c.name+" can no longer restore the windows and tabs of the last session.", c.app),
+		b.at(data, "*/Sessions/*"))
+}
+
+func (b *builder) xcode() {
+	xcode := app("Xcode", "com.apple.dt.Xcode", "Xcode.app")
+
+	b.add(safe("xcode-derived-data", "Xcode DerivedData", catDev,
+		"Build products, indexes and logs of Xcode projects. The next build recreates them.", xcode),
+		b.at("Library/Developer/Xcode/DerivedData", "*"))
+	b.add(safe("xcode-device-support", "Xcode device support", catDev,
+		"Debug symbols copied from connected devices. Xcode copies them again when a device connects.", xcode),
+		b.at("Library/Developer/Xcode", "* DeviceSupport/*"))
+	b.add(toTrash(caution("xcode-archives", "Xcode archives", catDev,
+		"Archived builds of your applications, kept by the Xcode Organizer.",
+		"Released builds can no longer be exported again, and their crash logs can no longer be symbolicated. "+
+			"They go to the Trash, not away.",
+		xcode)),
+		b.at("Library/Developer/Xcode/Archives", "*"))
+	b.add(safe("simulator-caches", "Simulator caches", catDev,
+		"Caches of the iOS Simulator runtimes.",
+		xcode, app("Simulator", "com.apple.iphonesimulator", "Simulator.app")),
+		b.at("Library/Developer/CoreSimulator/Caches", "*"))
+}
+
+func (b *builder) packageManagers() {
+	b.add(safe("homebrew-cache", "Homebrew cache", catDev,
+		"Downloaded bottles and source archives. Homebrew downloads them again when needed."),
+		b.at("Library/Caches/Homebrew", "*"))
+	b.add(safe("npm-cache", "npm cache", catDev,
+		"Downloaded packages, npx installs and npm logs. npm downloads packages again when needed."),
+		b.at(".npm", "_cacache"),
+		b.at(".npm", "_npx"),
+		b.at(".npm", "_logs"))
+	b.add(safe("pnpm-cache", "pnpm cache", catDev,
+		"Package metadata cached by pnpm. pnpm fetches it again when needed."),
+		b.at("Library/Caches/pnpm", "*"))
+	b.add(safe("pip-cache", "pip cache", catDev,
+		"Wheels and downloads cached by pip. pip downloads them again when needed."),
+		b.at("Library/Caches/pip", "*"))
+	b.add(safe("go-build-cache", "Go build cache", catDev,
+		"Compiled packages and test results. The next build recompiles what it needs."),
+		b.whole("Library/Caches/go-build"))
+	b.add(caution("go-module-cache", "Go module cache", catDev,
+		"Source code of every Go module downloaded so far.",
+		"Every module is downloaded again on the next build, and builds fail while you are offline."),
+		b.at("go/pkg/mod", "*"))
+	b.add(safe("gradle-cache", "Gradle caches", catDev,
+		"Downloaded dependencies and build caches of Gradle. Gradle fetches and rebuilds them when needed."),
+		b.at(".gradle/caches", "*"))
+	b.add(toTrash(caution("maven-repository", "Maven local repository", catDev,
+		"Artifacts Maven downloaded or installed into ~/.m2/repository.",
+		"Artifacts you built and installed locally (mvn install) are not downloaded again. "+
+			"They go to the Trash, not away.")),
+		b.at(".m2/repository", "*"))
+	b.add(safe("cocoapods-cache", "CocoaPods cache", catDev,
+		"Downloaded pods. CocoaPods downloads them again on the next install."),
+		b.at("Library/Caches/CocoaPods", "*"))
+	b.add(safe("cargo-registry-cache", "Cargo registry cache", catDev,
+		"Downloaded crate archives and their unpacked sources. Cargo downloads and unpacks them again when needed."),
+		b.at(".cargo/registry/cache", "*"),
+		b.at(".cargo/registry/src", "*"))
+}
+
+// ideRebuilt are the only folders of a JetBrains IDE's system directory
+// the rules take: the search indexes and the temporary files, which
+// the IDE rebuilds without losing anything.
+//
+// Everything else there stays. In particular "caches" is not a cache
+// to throw away: it is the IDE's virtual file system (content.dat,
+// records.dat), where Local History keeps the content of every
+// revision, and an IDE that finds it rebuilt deletes Local History on
+// its next start. Local History is the IDE's record of every edit,
+// which people recover lost work from.
+var ideRebuilt = []string{"index", "tmp"}
+
+func (b *builder) ides() {
+	jetbrains := core.App{
+		Name:         "A JetBrains IDE",
+		BundlePrefix: "com.jetbrains.",
+		Except:       []string{"com.jetbrains.toolbox"}, // the launcher, not an IDE
+	}
+
+	ides := make([]target, 0, len(ideRebuilt))
+	studio := make([]target, 0, len(ideRebuilt))
+
+	for _, dir := range ideRebuilt {
+		ides = append(ides, b.at("Library/Caches/JetBrains", "*/"+dir))
+		studio = append(studio, b.at("Library/Caches/Google", "AndroidStudio*/"+dir))
+	}
+
+	const kept = " Nothing else of the IDE is touched: its file system cache and Local History stay."
+
+	b.add(safe("jetbrains-caches", "JetBrains indexes", catDev,
+		"The index and tmp folders of JetBrains IDEs: search indexes and temporary files. "+
+			"An IDE builds its indexes again on the next start, which takes a while."+kept,
+		jetbrains),
+		ides...)
+	b.add(safe("jetbrains-logs", "JetBrains logs", catDev,
+		"Log files of JetBrains IDEs.", jetbrains),
+		b.at("Library/Logs/JetBrains", "*"))
+	b.add(safe("android-studio-caches", "Android Studio indexes", catDev,
+		"The index and tmp folders of Android Studio: search indexes and temporary files. "+
+			"It builds its indexes again on the next start, which takes a while."+kept,
+		app("Android Studio", "com.google.android.studio", "Android Studio.app")),
+		studio...)
+}
+
+func (b *builder) other() {
+	b.add(toTrash(caution("ios-backups", "iOS device backups", catOther,
+		"Backups of iPhone and iPad made by Finder on this Mac.",
+		"A backup that is gone cannot restore a device. Check that the device is backed up elsewhere first. "+
+			"Backups go to the Trash, not away.")),
+		b.at("Library/Application Support/MobileSync/Backup", "*"))
+}

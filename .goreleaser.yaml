@@ -1,0 +1,48 @@
+version: 2
+
+project_name: broom
+
+before:
+  hooks:
+    - task tidy
+
+builds:
+  - id: broom
+    main: ./cmd/broom
+    binary: broom
+    env:
+      - CGO_ENABLED=0
+    # broom cleans macOS and nothing else.
+    goos:
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - formats: [tar.gz]
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+
+# No Homebrew cask yet: publishing to the tap is a separate decision.
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+release:
+  github:
+    owner: adzpm
+    name: broom

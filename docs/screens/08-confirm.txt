@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                                     sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Clean 20 items · ≈ 100 MB
+  Removed permanently    18 items    ≈ 76 MB
+  Moved to Trash         2 items     ≈ 25 MB
+  ! iOS device backups: A backup that is gone cannot restore a device. Check
+    that the device is backed up elsewhere first. Backups go to the Trash, not
+    away.
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    2.5 MB  ~/Library/Caches/com.example.editor
+    463 kB  ~/Library/Logs/Example App
+    123 kB  ~/Library/Logs/zoom.us
+     41 kB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
+  Showing 1 to 9 of 20. Scroll with the arrow keys to see all of them.
+
+  y  clean now    n / esc  go back
+────────────────────────────────────────────────────────────────────────────────
+ y yes, clean  ·  n/esc go back  ·  ? help

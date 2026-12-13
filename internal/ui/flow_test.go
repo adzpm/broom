@@ -1,0 +1,614 @@
+package ui
+
+import (
+	"context"
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/safedelete"
+)
+
+var (
+	errNoLog      = errors.New("cannot open the removal log")
+	errScanFailed = errors.New("disk on fire")
+)
+
+// flowFixture is a flow over real files in a sandbox, with a scan
+// that reports them, so that a confirmed clean really removes them.
+type flowFixture struct {
+	t        *testing.T
+	env      env.Env
+	flow     *Flow
+	findings []core.Finding
+	scans    int
+}
+
+var testRules = []core.Rule{
+	{
+		ID: "caches", Title: "Application caches", Category: "System junk",
+		Description: "Caches that applications rebuild.", Risk: core.RiskSafe, Disposal: core.DisposalPermanent,
+	},
+	{
+		ID: "trash", Title: "Trash", Category: "System junk",
+		Description: "Everything in the Trash.", Risk: core.RiskCaution, Disposal: core.DisposalPermanent,
+		Caution: "Items in the Trash can no longer be put back.",
+	},
+	{
+		ID: "browser", Title: "Browser cache", Category: "Browsers",
+		Description: "Copies of pages.", Risk: core.RiskSafe, Disposal: core.DisposalPermanent,
+	},
+}
+
+func newFlowFixture(t *testing.T) *flowFixture {
+	t.Helper()
+
+	e := envtest.New(t)
+	x := &flowFixture{t: t, env: e}
+
+	rules := make([]core.Rule, len(testRules))
+	copy(rules, testRules)
+
+	rules[0].Roots = []core.Root{{Path: e.HomePath("Library", "Caches")}}
+	rules[1].Roots = []core.Root{{Path: e.HomePath(".Trash")}}
+	rules[2].Roots = []core.Root{{Path: e.HomePath("Library", "Browser")}}
+
+	x.add("caches", "Library/Caches/com.example.one", 300_000, "")
+	x.add("caches", "Library/Caches/com.example.two", 200_000, "")
+	x.add("trash", ".Trash/old.dmg", 500_000, "")
+	x.add("browser", "Library/Browser/Default", 100_000, "Browser")
+
+	x.flow = NewFlow(FlowConfig{
+		Title: "Junk cleanup",
+		Rules: rules,
+		Scan: func(context.Context, func(ScanEvent)) ([]core.Finding, error) {
+			x.scans++
+
+			return x.findings, nil
+		},
+	}, Deps{Env: e, Engine: safedelete.New(e), Dark: true})
+
+	return x
+}
+
+func (x *flowFixture) add(rule, rel string, size int, running string) {
+	x.t.Helper()
+
+	path := x.env.HomePath(filepath.FromSlash(rel))
+	envtest.Write(x.t, filepath.Join(path, "blob"), size)
+
+	stamp, err := safedelete.Stamp(path)
+	require.NoError(x.t, err)
+
+	risk := core.RiskSafe
+	if rule == "trash" {
+		risk = core.RiskCaution
+	}
+
+	x.findings = append(x.findings, core.Finding{
+		Module: "test", RuleID: rule, Path: path, Size: int64(size), Files: 2,
+		Risk: risk, Disposal: core.DisposalPermanent, RunningApp: running, Stamp: stamp,
+	})
+}
+
+// scanned brings the flow to the review state.
+func (x *flowFixture) scanned() *flowFixture {
+	x.t.Helper()
+
+	require.NotNil(x.t, x.flow.Init())
+	x.flow.Update(scanDoneMsg{run: x.flow.run, findings: x.findings})
+	require.Equal(x.t, stateReview, x.flow.state)
+
+	return x
+}
+
+func (x *flowFixture) keys(names ...string) tea.Cmd {
+	var cmd tea.Cmd
+
+	for _, name := range names {
+		_, cmd = x.flow.Update(press(name))
+	}
+
+	return cmd
+}
+
+func (x *flowFixture) view() string {
+	return stripANSI(x.flow.View(80, 20))
+}
+
+// settle runs a command and everything batched inside it, and returns
+// the messages produced.
+func settle(cmd tea.Cmd) []tea.Msg {
+	if cmd == nil {
+		return nil
+	}
+
+	msg := cmd()
+
+	batch, ok := msg.(tea.BatchMsg)
+	if !ok {
+		return []tea.Msg{msg}
+	}
+
+	var out []tea.Msg
+	for _, c := range batch {
+		out = append(out, settle(c)...)
+	}
+
+	return out
+}
+
+func find[T any](msgs []tea.Msg) (T, bool) {
+	for _, m := range msgs {
+		if v, ok := m.(T); ok {
+			return v, true
+		}
+	}
+
+	var zero T
+
+	return zero, false
+}
+
+func TestFlowScansWhenOpened(t *testing.T) {
+	x := newFlowFixture(t)
+
+	cmd := x.flow.Init()
+	assert.Equal(t, stateScanning, x.flow.state)
+	assert.Equal(t, "scanning", x.flow.Status())
+	assert.Contains(t, x.view(), "Scanning")
+	assert.Contains(t, x.view(), "nothing is changed on disk")
+
+	done, ok := find[scanDoneMsg](settle(cmd))
+	require.True(t, ok)
+	assert.Equal(t, 1, x.scans)
+
+	x.flow.Update(done)
+	assert.Equal(t, stateReview, x.flow.state)
+	assert.Contains(t, x.flow.Status(), "scanned in")
+}
+
+func TestFlowShowsScanProgress(t *testing.T) {
+	x := newFlowFixture(t)
+	x.flow.Init()
+
+	x.flow.progress.record(ScanEvent{Total: 10})
+	x.flow.progress.record(ScanEvent{Done: 4, Total: 10, Current: "Application caches", Finding: &x.findings[0]})
+
+	view := x.view()
+	assert.Contains(t, view, "4 of 10 entries measured")
+	assert.Contains(t, view, "Found 1 item, 300 kB so far")
+	assert.Contains(t, view, "Application caches")
+}
+
+func TestFlowIgnoresAScanThatWasReplaced(t *testing.T) {
+	x := newFlowFixture(t)
+	x.flow.Init()
+
+	stale := x.flow.run
+	x.flow.Init() // a second scan starts
+
+	x.flow.Update(scanDoneMsg{run: stale, findings: nil})
+	assert.Equal(t, stateScanning, x.flow.state)
+}
+
+func TestFlowCancelsAScanOnEscape(t *testing.T) {
+	x := newFlowFixture(t)
+
+	var canceled bool
+
+	x.flow.cfg.Scan = func(ctx context.Context, _ func(ScanEvent)) ([]core.Finding, error) {
+		<-ctx.Done()
+
+		canceled = true
+
+		return nil, ctx.Err()
+	}
+
+	scan := x.flow.Init()
+	back := x.keys("esc")
+
+	_, isBack := back().(BackMsg)
+	assert.True(t, isBack)
+
+	settle(scan)
+	assert.True(t, canceled)
+}
+
+func TestFlowReviewTree(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	view := x.view()
+	assert.Contains(t, view, "[-] ▾ System junk")
+	assert.Contains(t, view, "[x]   ▸ Application caches")
+	assert.Contains(t, view, "[ ]   ▸ Trash  caution")
+	assert.Contains(t, view, "[ ]   ▸ Browser cache")
+	assert.Contains(t, view, "Selected 2 of 4 · ≈ 500 kB",
+		"safe findings are preselected, caution and in-use ones are not")
+
+	// Open the caches rule and look at an entry.
+	x.keys("down", "enter", "down")
+
+	view = x.view()
+	assert.Contains(t, view, "com.example.one")
+	assert.Contains(t, view, "Application caches · safe · removed permanently")
+	assert.Contains(t, view, "~/Library/Caches/com.example.one")
+	assert.Contains(t, view, "Caches that applications rebuild.")
+
+	x.keys("space")
+	assert.Contains(t, x.view(), "Selected 1 of 4 · ≈ 200 kB", "the running total follows the selection")
+}
+
+func TestFlowDetailsExplainWhatIsNotPreselected(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.keys("G", "enter", "down") // Browser cache > Default
+	view := x.view()
+	assert.Contains(t, view, "Default  in use")
+	assert.Contains(t, view, "Browser is running and may be using this.")
+
+	x.keys("g", "down", "down") // the Trash rule
+	view = x.view()
+	assert.Contains(t, view, "Trash · caution · removed permanently")
+	assert.Contains(t, view, "Items in the Trash can no longer be put back.")
+	assert.Contains(t, view, "~/.Trash")
+}
+
+func TestFlowFilter(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.keys("/")
+	assert.True(t, x.flow.Capturing(), "letters now belong to the filter")
+
+	x.keys("t", "w", "o")
+	view := x.view()
+	assert.Contains(t, view, "com.example.two")
+	assert.NotContains(t, view, "com.example.one")
+	assert.NotContains(t, view, "Browsers")
+	assert.Contains(t, view, "/ two")
+
+	x.keys("enter")
+	assert.False(t, x.flow.Capturing())
+	assert.Contains(t, x.view(), "filter: two")
+
+	// Escape clears the filter first, and leaves the screen second.
+	assert.Nil(t, x.keys("esc"))
+	assert.Contains(t, x.view(), "Browsers")
+
+	_, isBack := x.keys("esc")().(BackMsg)
+	assert.True(t, isBack)
+}
+
+func TestFlowFilterCanBeAbandoned(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.keys("/", "q", "esc")
+
+	assert.False(t, x.flow.Capturing())
+	assert.Empty(t, x.flow.tree.Filter())
+	assert.Contains(t, x.view(), "Browsers")
+}
+
+func TestFlowConfirmation(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	// Add the Trash rule (caution) through its row, and the in-use
+	// browser entry through its own: a rule row does not take it.
+	x.keys("down", "down", "space", "G", "space")
+	assert.Contains(t, x.view(), "Selected 3 of 4", "an entry in use is not taken along with its rule")
+
+	x.keys("enter", "down", "space", "c")
+	require.Equal(t, stateConfirm, x.flow.state)
+
+	view := x.view()
+	assert.Contains(t, view, "Clean 4 items · ≈ 1.1 MB")
+	assert.Regexp(t, `Removed permanently\s+4 items\s+≈ 1\.1 MB`, view)
+	assert.Contains(t, view, "! Trash: Items in the Trash can no longer be put back.")
+	assert.Contains(t, view, "! In use right now: Browser.")
+	assert.Contains(t, view, "y  clean now")
+
+	// Every entry that goes is named, with its size.
+	assert.Regexp(t, `300 kB\s+~/Library/Caches/com\.example\.one`, view)
+	assert.Regexp(t, `200 kB\s+~/Library/Caches/com\.example\.two`, view)
+	assert.Regexp(t, `500 kB\s+~/\.Trash/old\.dmg`, view)
+	assert.Regexp(t, `100 kB\s+in use\s+~/Library/Browser/Default`, view)
+
+	// Declining changes nothing.
+	x.keys("n")
+	assert.Equal(t, stateReview, x.flow.state)
+	assert.DirExists(t, x.findings[0].Path)
+	assert.NoFileExists(t, safedelete.LogPath(x.env))
+
+	// Neither does any key that is not "y".
+	x.keys("c", "enter", "space", "j")
+	assert.Equal(t, stateConfirm, x.flow.state)
+	assert.DirExists(t, x.findings[0].Path)
+}
+
+func TestFlowDoesNotConfirmAnEmptySelection(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.keys("n", "c")
+	assert.Equal(t, stateReview, x.flow.state)
+}
+
+func TestFlowCleansWhatWasConfirmed(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	cmd := x.keys("c", "y")
+	require.Equal(t, stateCleaning, x.flow.state)
+	assert.True(t, x.flow.Busy())
+	assert.Contains(t, x.view(), "Cleaning")
+
+	done, ok := find[cleanDoneMsg](settle(cmd))
+	require.True(t, ok)
+
+	x.flow.Update(done)
+	require.Equal(t, stateSummary, x.flow.state)
+	assert.False(t, x.flow.Busy())
+
+	view := x.view()
+	assert.Contains(t, view, "Done · ≈")
+	assert.Regexp(t, `Removed\s+2 items`, view)
+	assert.Contains(t, view, "Log: ~/Library/Logs/broom/removals.jsonl")
+
+	assert.NoDirExists(t, x.findings[0].Path)
+	assert.NoDirExists(t, x.findings[1].Path)
+	assert.DirExists(t, x.findings[2].Path, "the Trash entry was not selected")
+	assert.DirExists(t, x.findings[3].Path, "the in-use entry was not selected")
+
+	// Enter scans again.
+	x.findings = x.findings[2:]
+	x.keys("enter")
+	assert.Equal(t, stateScanning, x.flow.state)
+}
+
+func TestFlowShowsWhatTheEngineWillLeaveAlone(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	// Between the scan and the confirmation one entry is replaced and
+	// another disappears. The old directory is kept under another name,
+	// so the new one cannot be given its inode number.
+	require.NoError(t, os.Rename(x.findings[0].Path, x.findings[0].Path+".old"))
+	envtest.Write(t, filepath.Join(x.findings[0].Path, "new"), 10)
+	require.NoError(t, os.RemoveAll(x.findings[1].Path))
+
+	x.keys("c")
+	require.Equal(t, stateConfirm, x.flow.state)
+
+	view := x.view()
+	assert.Contains(t, view, "2 items will be left alone")
+	assert.Contains(t, view, "changed since the scan")
+	assert.Contains(t, view, "already gone")
+	assert.Contains(t, view, "Nothing left to clean.")
+
+	assert.Nil(t, x.keys("y"), "there is nothing to say yes to")
+	assert.FileExists(t, filepath.Join(x.findings[0].Path, "new"))
+}
+
+func TestFlowSummaryListsFailures(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	item := safedelete.Item{Rule: x.flow.rules["caches"], Finding: x.findings[0]}
+
+	x.flow.Update(cleanDoneMsg{results: []safedelete.Result{
+		{Item: item, Outcome: safedelete.OutcomeRemoved, Freed: 300_000},
+		{Item: item, Outcome: safedelete.OutcomeTrashed, Freed: 50_000},
+		{Item: item, Outcome: safedelete.OutcomeSkipped, Err: safedelete.ErrVanished},
+		{Item: item, Outcome: safedelete.OutcomeFailed, Err: safedelete.ErrNoAccess},
+		{Item: item, Outcome: safedelete.OutcomeRefused, Err: safedelete.ErrChanged},
+		{Item: item, Outcome: safedelete.OutcomeCanceled, Err: context.Canceled},
+	}})
+
+	view := x.view()
+	assert.Contains(t, view, "Finished with problems · ≈ 300 kB freed")
+	assert.Regexp(t, `Removed\s+1 item`, view)
+	assert.Regexp(t, `Trashed\s+1 item\s+≈ 50 kB now in the Trash`, view)
+	assert.Regexp(t, `Skipped\s+1 item\s+already gone`, view)
+	assert.Regexp(t, `Canceled\s+1 item`, view)
+	assert.Regexp(t, `Failed\s+2 items`, view)
+	assert.Contains(t, view, "~/Library/Caches/com.example.one · no access")
+	assert.Contains(t, view, "Grant Full Disk Access to your terminal")
+	assert.Contains(t, view, "~/Library/Caches/com.example.one · changed since the scan")
+}
+
+func TestFlowSummaryWhenNothingCouldRun(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.flow.Update(cleanDoneMsg{err: errNoLog})
+
+	view := x.view()
+	assert.Contains(t, view, "Nothing was removed.")
+	assert.Contains(t, view, "cannot open the removal log")
+}
+
+func TestFlowStopsACleanOnRequest(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.keys("c", "y")
+
+	var canceled bool
+
+	ctx, cancel := context.WithCancel(context.Background())
+	x.flow.cancel = func() { canceled = true; cancel() }
+
+	x.keys("q")
+	assert.True(t, canceled)
+	assert.Equal(t, stateCleaning, x.flow.state, "the screen waits for the engine to stop")
+	require.Error(t, ctx.Err())
+}
+
+func TestFlowWithNothingFound(t *testing.T) {
+	x := newFlowFixture(t)
+	x.findings = nil
+	x.scanned()
+
+	assert.Contains(t, x.view(), "Nothing to clean.")
+	assert.Nil(t, x.keys("c", "space", "/"))
+	assert.False(t, x.flow.Capturing())
+
+	x.keys("r")
+	assert.Equal(t, stateScanning, x.flow.state)
+}
+
+func TestFlowShowsAScanError(t *testing.T) {
+	x := newFlowFixture(t)
+	x.flow.Init()
+	x.flow.Update(scanDoneMsg{run: x.flow.run, err: errScanFailed})
+
+	assert.Contains(t, x.view(), "The scan failed: disk on fire")
+}
+
+func TestFlowViewsFitTheirAreaExactly(t *testing.T) {
+	sizes := []struct{ width, height int }{{80, 20}, {50, 8}, {140, 40}, {200, 60}}
+
+	states := map[string]func(x *flowFixture){
+		"scanning": func(x *flowFixture) { x.flow.Init() },
+		"review":   func(x *flowFixture) { x.scanned().keys("down", "enter", "down") },
+		"filter":   func(x *flowFixture) { x.scanned().keys("/", "o") },
+		"confirm":  func(x *flowFixture) { x.scanned().keys("c") },
+		"cleaning": func(x *flowFixture) { x.scanned().keys("c", "y") },
+		"summary": func(x *flowFixture) {
+			x.scanned()
+			x.flow.Update(cleanDoneMsg{})
+		},
+	}
+
+	for name, prepare := range states {
+		for _, size := range sizes {
+			x := newFlowFixture(t)
+			prepare(x)
+
+			lines := strings.Split(x.flow.View(size.width, size.height), "\n")
+			require.Len(t, lines, size.height, "%s at %dx%d", name, size.width, size.height)
+
+			for _, line := range lines {
+				require.Equal(t, size.width, lipgloss.Width(line), "%s at %dx%d: %q", name, size.width, size.height, line)
+			}
+		}
+	}
+}
+
+func TestFlowWideLayoutPutsDetailsBesideTheTree(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+	x.keys("down")
+
+	view := stripANSI(x.flow.View(140, 30))
+	first, _, _ := strings.Cut(view, "\n")
+
+	assert.Contains(t, first, "System junk")
+	assert.Contains(t, first, "│")
+	assert.Contains(t, first, "Application caches · safe", "details share the first row with the tree")
+}
+
+func TestFlowFollowsTheTerminalBackground(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+	require.True(t, x.flow.theme.Dark)
+
+	x.flow.Update(tea.BackgroundColorMsg{Color: lipgloss.Color("#ffffff")})
+	assert.False(t, x.flow.theme.Dark)
+	assert.False(t, x.flow.tree.theme.Dark)
+}
+
+func TestFlowKeysDescribeEachState(t *testing.T) {
+	x := newFlowFixture(t)
+
+	helps := func() string {
+		var out []string
+
+		for _, group := range x.flow.Keys() {
+			for _, b := range group {
+				out = append(out, b.Help().Key+" "+b.Help().Desc)
+			}
+		}
+
+		return strings.Join(out, ", ")
+	}
+
+	x.flow.Init()
+	assert.Equal(t, "esc back", helps())
+
+	x.scanned()
+
+	for _, want := range []string{
+		"space select", "enter expand", "/ filter", "c clean selected",
+		"↑/k up", "↓/j down", "r scan again", "esc back",
+	} {
+		assert.Contains(t, helps(), want)
+	}
+
+	x.keys("/")
+	assert.Equal(t, "enter keep filter, esc clear filter", helps())
+
+	x.keys("esc", "c")
+	assert.Equal(t, "y yes, clean, n/esc go back, ↑/k scroll the list up, ↓/j scroll the list down, "+
+		"pgup page up, pgdn page down", helps())
+
+	x.keys("y")
+	assert.Equal(t, "esc stop", helps())
+
+	x.flow.Update(cleanDoneMsg{})
+	assert.Equal(t, "enter scan again, esc back", helps())
+}
+
+func TestGroupByRule(t *testing.T) {
+	x := newFlowFixture(t)
+	x.findings[1].Access = core.AccessNone
+	x.findings[0].Access = core.AccessPartial
+
+	roots := GroupByRule(x.findings, x.flow.rules)
+
+	require.Len(t, roots, 2)
+	assert.Equal(t, "System junk", roots[0].Label)
+	assert.True(t, roots[0].Expanded)
+	assert.Equal(t, "Browsers", roots[1].Label)
+
+	caches := roots[0].Children[0]
+	assert.Equal(t, "Application caches", caches.Label)
+	assert.False(t, caches.Expanded)
+	require.Len(t, caches.Children, 2)
+
+	partly, blocked := caches.Children[0], caches.Children[1]
+	assert.Equal(t, "com.example.one", partly.Label)
+	assert.Equal(t, "partly readable", partly.Badge)
+	assert.True(t, partly.Checked)
+
+	assert.Equal(t, "no access", blocked.Badge)
+	assert.True(t, blocked.Disabled)
+	assert.False(t, blocked.Checked)
+
+	trash := roots[0].Children[1]
+	assert.Equal(t, "caution", trash.Badge)
+	assert.True(t, trash.Children[0].Reserved)
+	assert.False(t, trash.Children[0].Checked)
+
+	inUse := roots[1].Children[0].Children[0]
+	assert.Equal(t, "in use", inUse.Badge)
+	assert.True(t, inUse.Reserved)
+	assert.False(t, inUse.Checked)
+}
+
+func TestThemeHelpers(t *testing.T) {
+	assert.Equal(t, "abc  ", Fit("abc", 5))
+	assert.Equal(t, "ab…", Fit("abcdef", 3))
+	assert.Empty(t, Fit("abc", 0))
+	assert.Equal(t, "a \n  ", Box([]string{"a"}, 2, 2))
+	assert.Equal(t, []string{"one two", "three"}, Wrap("one two three", 8))
+	assert.Nil(t, Wrap("text", 0))
+
+	th := NewTheme(true)
+	assert.Equal(t, "━━━━━─────", stripANSI(th.Bar(10, 0.5)))
+	assert.Equal(t, "━━━━", stripANSI(th.Bar(4, 7)))
+	assert.Empty(t, th.Bar(0, 1))
+	assert.Equal(t, "───", stripANSI(th.Line(3)))
+}

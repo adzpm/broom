@@ -1,0 +1,107 @@
+version: "2"
+
+linters:
+  default: all
+  disable:
+    # Requires an explicit allowlist of every import; policy tooling for
+    # monorepos, pure maintenance overhead for a small CLI.
+    - depguard
+    # Requires every struct literal to set every field; unusable with
+    # cli.Command (~40 fields per command definition) and with rules,
+    # findings and nodes, whose zero values are meaningful defaults.
+    - exhaustruct
+    - exhaustruct_v5
+    # The CLI flag definitions and the error values are package-level
+    # by design.
+    - gochecknoglobals
+    # Deprecated in favor of gomodguard_v2, which `default: all` already
+    # enables; keeping the old one only prints a warning on every run.
+    - gomodguard
+    # Bans the idiomatic `if err := f(); err != nil` form, contradicting
+    # standard Go style (and its autofix produces uncompilable code).
+    - noinlineerr
+    # Most tests work on a shared fixture directory and change file
+    # permissions in it; running them in parallel buys nothing and
+    # t.Setenv is incompatible with t.Parallel.
+    - paralleltest
+    # White-box tests are a deliberate choice here: the engine's device
+    # seam and the models' state are worth testing directly.
+    - testpackage
+    # Bans idiomatic short names (e, f, t, n) for receivers and locals.
+    - varnamelen
+    # Wrapping every error from every external call adds noise; static
+    # sentinel errors (err113) already provide context where it matters.
+    - wrapcheck
+    # Deprecated in favor of wsl_v5, which `default: all` already enables.
+    - wsl
+    # Bubble Tea is built on returning interfaces: Update returns a
+    # tea.Model, a command returns a tea.Msg, a module returns its
+    # ui.Screen and registers itself as a module.Module.
+    - ireturn
+  settings:
+    errcheck:
+      exclude-functions:
+        # Terminal output: nowhere to report a stdout write error anyway.
+        - fmt.Fprintln
+        - fmt.Fprintf
+    forbidigo:
+      analyze-types: true
+      forbid:
+        # The default of the linter: no stray debug printing.
+        - pattern: ^(fmt\.Print(|f|ln)|print|println)$
+        # The safe-delete rule: whatever leaves the disk leaves through
+        # internal/safedelete. A test there enforces the same without
+        # the linter (TestOnlyTheEngineRemovesFiles).
+        - pattern: ^os\.(Remove|RemoveAll|Rename|Truncate|OpenRoot|OpenInRoot|Create|WriteFile|OpenFile|CopyFS)$
+          msg: only internal/safedelete may remove, move or overwrite files
+        - pattern: ^(syscall|unix)\.(Unlink|Unlinkat|Rmdir|Rename|Renameat|Renameat2|RenameatxNp|RenamexNp|Truncate|Ftruncate|Exchangedata|Syscall|Syscall6|Syscall9|RawSyscall|RawSyscall6)$
+          msg: only internal/safedelete may remove, move or overwrite files
+        - pattern: ^os\.Root\.(Remove|RemoveAll|Rename)$
+          pkg: ^os$
+          msg: only internal/safedelete may remove or move files
+    cyclop:
+      # Key handlers and view builders are one flat switch over states
+      # or keys; splitting them to reach the default of 10 scatters
+      # what reads best in one place.
+      max-complexity: 15
+    gosec:
+      excludes:
+        # G304 (file inclusion via variable): reading files at computed
+        # paths is what a disk scanner does.
+        - G304
+        # G703 (path traversal via taint): the same finding by another
+        # analysis; paths come from the scan, the engine validates them.
+        - G703
+    tagliatelle:
+      case:
+        rules:
+          json: snake
+  exclusions:
+    rules:
+      # The engine is the one place allowed to remove and move files.
+      - path: internal/safedelete/
+        linters:
+          - forbidigo
+      # Module registration is an init() per file by design: it keeps
+      # parallel work on different modules out of each other's lines.
+      - path: internal/registry/
+        linters:
+          - gochecknoinits
+      # Tests: stub writers ignore errors on purpose, repeated literals
+      # are readable fixtures, gosec's permission/error findings do not
+      # apply to throwaway temp files, and tests build and break their
+      # fixtures with the os package.
+      - path: _test\.go
+        linters:
+          - errcheck
+          - goconst
+          - gosec
+          - forbidigo
+          # Table-driven tests are long lists of cases, not long logic.
+          - funlen
+      # The helpers that build test fixtures create world-readable
+      # files in a temporary directory on purpose.
+      - path: internal/env/envtest/
+        linters:
+          - gosec
+          - forbidigo

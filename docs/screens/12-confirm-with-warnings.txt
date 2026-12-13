@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                                     sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Clean 2 items · ≈ 9.0 MB
+  Removed permanently    2 items     ≈ 9.0 MB
+  ! In use right now: Google Chrome. Quit first for a clean result.
+  ! 1 item will be left alone: already gone
+
+    8.2 MB  in use  ~/Library/Caches/Google/Chrome/Default
+    819 kB  in use  ~/Library/Caches/Google/Chrome/Profile 1
+  Sizes are estimates. Every removal is written to the log.
+
+  y  clean now    n / esc  go back
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ y yes, clean  ·  n/esc go back  ·  ? help

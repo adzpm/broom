@@ -1,0 +1,23 @@
+# --- Build artifacts ---
+/broom
+/dist/
+
+# --- Test & coverage output ---
+coverage.out
+*.test
+*.prof
+
+# --- IDEs & editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- Environment / local secrets ---
+.dev/
+.env
+.env.*

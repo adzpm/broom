@@ -1,0 +1,188 @@
+// Package fsscan measures what is on disk without changing it: the
+// allocated size of a file or a directory tree, hard links counted
+// once, symbolic links never followed, other filesystems never
+// entered, unreadable directories counted instead of failing.
+package fsscan
+
+import (
+	"context"
+	"errors"
+	"io"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"sync"
+	"syscall"
+
+	"github.com/adzpm/broom/internal/core"
+)
+
+// blockSize is the unit of Stat_t.Blocks on every Unix.
+const blockSize = 512
+
+// Usage is what a tree occupies.
+type Usage struct {
+	// Bytes is the allocated size on disk, hard links counted once.
+	Bytes int64
+	// Entries is the number of filesystem entries, the top one included.
+	Entries int64
+	// Denied is the number of directories and entries that could not
+	// be read. When it is not zero, Bytes is a lower bound.
+	Denied int64
+}
+
+// Access maps the usage onto the access level of a finding.
+func (u *Usage) Access() core.Access {
+	if u.Denied > 0 {
+		return core.AccessPartial
+	}
+
+	return core.AccessFull
+}
+
+// Links remembers hard-linked files already counted, so that a file
+// with several names is counted once across a whole scan. It is safe
+// for concurrent use.
+type Links struct {
+	mu   sync.Mutex
+	seen map[inode]struct{}
+}
+
+type inode struct {
+	dev uint64
+	ino uint64
+}
+
+// NewLinks returns an empty set.
+func NewLinks() *Links {
+	return &Links{seen: make(map[inode]struct{})}
+}
+
+// first reports whether the file was not counted before, and marks it.
+func (l *Links) first(st *syscall.Stat_t) bool {
+	if l == nil {
+		return true
+	}
+
+	key := inode{dev: devOf(st), ino: st.Ino}
+
+	l.mu.Lock()
+	defer l.mu.Unlock()
+
+	if _, dup := l.seen[key]; dup {
+		return false
+	}
+
+	l.seen[key] = struct{}{}
+
+	return true
+}
+
+// Measure walks the tree at path and adds it up. The error is non-nil
+// only when path itself cannot be examined, or the context ends.
+func Measure(ctx context.Context, path string, links *Links) (Usage, error) {
+	info, err := os.Lstat(path)
+	if err != nil {
+		return Usage{}, err
+	}
+
+	top, ok := info.Sys().(*syscall.Stat_t)
+	if !ok {
+		return Usage{}, errors.ErrUnsupported
+	}
+
+	var u Usage
+
+	if !info.IsDir() {
+		u.add(top, links)
+
+		return u, nil
+	}
+
+	err = filepath.WalkDir(path, func(_ string, d fs.DirEntry, walkErr error) error {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+
+		return u.visit(d, walkErr, devOf(top), links)
+	})
+
+	return u, err
+}
+
+// visit accounts for one entry of a walk.
+func (u *Usage) visit(d fs.DirEntry, walkErr error, dev uint64, links *Links) error {
+	if walkErr != nil {
+		// A directory that cannot be listed: count it and move on.
+		u.Denied++
+
+		return nil //nolint:nilerr // an unreadable directory is counted, not fatal
+	}
+
+	info, err := d.Info()
+	if err != nil {
+		if !errors.Is(err, fs.ErrNotExist) {
+			u.Denied++
+		}
+
+		return nil
+	}
+
+	st, ok := info.Sys().(*syscall.Stat_t)
+	if !ok {
+		return nil
+	}
+
+	// Another filesystem mounted inside the tree is not part of it.
+	if devOf(st) != dev {
+		if d.IsDir() {
+			return filepath.SkipDir
+		}
+
+		return nil
+	}
+
+	u.add(st, links)
+
+	return nil
+}
+
+func (u *Usage) add(st *syscall.Stat_t, links *Links) {
+	u.Entries++
+
+	isDir := st.Mode&syscall.S_IFMT == syscall.S_IFDIR
+	if !isDir && st.Nlink > 1 && !links.first(st) {
+		return
+	}
+
+	u.Bytes += st.Blocks * blockSize
+}
+
+func devOf(st *syscall.Stat_t) uint64 {
+	return uint64(st.Dev) //nolint:unconvert,gosec,nolintlint // int32 on Darwin, uint64 on Linux
+}
+
+// Readable reports whether a directory can be listed, and the error
+// when it cannot.
+func Readable(dir string) error {
+	f, err := os.Open(dir)
+	if err != nil {
+		return err
+	}
+
+	defer func() { _ = f.Close() }()
+
+	_, err = f.Readdirnames(1)
+	if err != nil && !errors.Is(err, io.EOF) {
+		return err
+	}
+
+	return nil
+}
+
+// Denied reports whether an error means the system refused access:
+// file permissions, or macOS privacy protection, which reports
+// "operation not permitted".
+func Denied(err error) bool {
+	return errors.Is(err, fs.ErrPermission) || errors.Is(err, syscall.EPERM) || errors.Is(err, syscall.EACCES)
+}
