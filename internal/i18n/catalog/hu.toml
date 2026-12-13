@@ -357,6 +357,8 @@ folder_locked = "nem helyezhető át: a mappája zárolt (Finder: Információk,
 folder_not_writable = "nem helyezhető át: a mappájába nem lehet írni"
 other_user = "nem helyezhető át: másik felhasználóé, vagy csak olvasható"
 sticky = "nem helyezhető át: a mappája csak az elem tulajdonosának engedi az áthelyezést"
+started = "az alkalmazása az ellenőrzés óta elindult"
+opened = "az ellenőrzés óta megnyitotta egy futó folyamat, most használatban lévőként megjelölve"
 
 [flow]
 scanning = "Ellenőrzés"
@@ -645,6 +647,7 @@ macos_service = "Ezt a gyorsítótárat egy macOS-szolgáltatás tartja, és min
 maybe_running = "egy alkalmazás, amely futhat"
 no_process_list = "A futó alkalmazások listája nem érhető el, ezért ez az elem nincs Ön helyett kijelölve."
 unattributed = "Ez a mappa nem egy alkalmazásról kapta a nevét, ezért a broom nem tudja, hogy csak gyorsítótárat tartalmaz-e. Kijelölés előtt nézze meg, mi ez."
+partly_read_item = "Egy része nem olvasható; a mérete alsó határ. {hint}"
 
 [data.userfiles]
 packages = "alkalmazáscsomagok"
@@ -774,6 +777,15 @@ limits_hint = "Méretek, például 100MB vagy 1.5GB. Korok, például 1y, 18m (h
 [data.large]
 unknown_holder = "egy folyamat, amely megnyitva tarthatja"
 not_an_age = "hibás beállítás: a(z) {value} nem kor, mint az 1y, 18m (hónap), 6w vagy 90d"
+note_open_unknown = "A megnyitott fájlok listája nem érhető el, ezért ez a fájl nincs Ön helyett kijelölve."
+note_open_in = "Megnyitva itt: {app}."
+note_hard_links = "Ennek a fájlnak {count} neve van (hard linkek); az egyik Kukába helyezése nem szabadít fel helyet, amíg másik megmarad."
+note_age_unknown = "Nem ismert, mikor használták utoljára: a macOS nem jegyezte fel a megnyitását, és a dátumai sem árulják el."
+note_age_by = "A kor ez alapján lett megállapítva: {basis}."
+basis_opened = "a macOS által feljegyzett utolsó megnyitás dátuma"
+basis_modified = "az utolsó módosítás; a macOS-nek nincs későbbi feljegyzése a megnyitásáról"
+basis_none = "semmi megbízható"
+no_open_files = "a megnyitott fájlok listája nem érhető el"
 
 [dupes]
 intro = "Megkeresi a bájtról bájtra azonos fájlokat. Mindegyikből egy példány mindig a helyén marad; a többit a Kukába lehet helyezni."
@@ -1074,6 +1086,8 @@ library = "a broom nem mozgatja a ~/Library tartalmát: az alkalmazások beáll�
 hidden = "a broom nem mozgatja a saját mappa legfelső szintjén lévő rejtett elemeket: ezek beállítások; a gyorsítótáraikat a szemét eltakarítása kezeli"
 holds_mount = "egy másik kötet van csatlakoztatva benne; a fájljai a mappával együtt a Kukába kerülnének"
 partly = "Egy része nem olvasható: többet tartalmaz, mint amennyit a méret mutat. {hint}"
+unread = "a broom nem tudta beolvasni, ezért a mérete ismeretlen"
+missing = "nem létezik"
 
 [uninstall]
 looking = "Alkalmazások keresése"
@@ -1178,6 +1192,14 @@ looked_at = "{total} közül {done} átnézve"
 nothing = "Itt semmi sem indul magától"
 selected.one = "{count} kijelölve"
 selected.other = "{count} kijelölve"
+raw_cut.one = "{text}… (összesen {count} bájt)"
+raw_cut.other = "{text}… (összesen {count} bájt)"
+raw_more.one = "… és még {count} sor, nem látszik"
+raw_more.other = "… és még {count} sor, nem látszik"
+raw_data.one = "({count} bájt adat)"
+raw_data.other = "({count} bájt adat)"
+raw_same.one = "(ugyanaz a {count} bájt, mint a(z) {line}. sorban)"
+raw_same.other = "(ugyanaz a {count} bájt, mint a(z) {line}. sorban)"
 short_yours.one = "{count} saját"
 short_yours.other = "{count} saját"
 short_login.one = "{count} bejelentk."

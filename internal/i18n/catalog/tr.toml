@@ -357,6 +357,8 @@ folder_locked = "taşınamaz: klasörü kilitli (Finder: Bilgi Al, Kilitli)"
 folder_not_writable = "taşınamaz: klasörüne yazılamıyor"
 other_user = "taşınamaz: başka bir kullanıcıya ait veya salt okunur"
 sticky = "taşınamaz: klasörü bir öğeyi yalnızca sahibinin taşımasına izin veriyor"
+started = "uygulaması taramadan sonra başlatıldı"
+opened = "taramadan sonra çalışan bir işlem tarafından açıldı, şimdi kullanımda olarak işaretlendi"
 
 [flow]
 scanning = "Taranıyor"
@@ -645,6 +647,7 @@ macos_service = "Bir macOS hizmeti bu önbelleği tutuyor ve her zaman çalış�
 maybe_running = "çalışıyor olabilecek bir uygulama"
 no_process_list = "Çalışan uygulamaların listesi alınamıyor, bu yüzden bu öğe sizin için seçilmedi."
 unattributed = "Bu klasör bir uygulamanın adını taşımıyor, bu yüzden broom içinde yalnızca önbellek olup olmadığını bilemez. Seçmeden önce ne olduğuna bakın."
+partly_read_item = "Bir kısmı okunamadı; boyutu alt sınırdır. {hint}"
 
 [data.userfiles]
 packages = "uygulama paketleri"
@@ -774,6 +777,15 @@ limits_hint = "100MB veya 1.5GB gibi boyutlar. 1y, 18m (ay), 6w veya 90d gibi s�
 [data.large]
 unknown_holder = "onu açık tutuyor olabilecek bir işlem"
 not_an_age = "hatalı ayar: {value}, 1y, 18m (ay), 6w veya 90d gibi bir süre değil"
+note_open_unknown = "Açık dosyaların listesi alınamıyor, bu yüzden bu dosya sizin için seçilmedi."
+note_open_in = "{app} içinde açık."
+note_hard_links = "Bu dosyanın {count} adı var (sabit bağlantılar); biri kaldığı sürece birini Çöp Sepeti'ne atmak alan boşaltmaz."
+note_age_unknown = "En son ne zaman kullanıldığı bilinmiyor: macOS'un açıldığına dair kaydı yok ve tarihleri de bunu söylemiyor."
+note_age_by = "Yaş şuna göre belirlendi: {basis}."
+basis_opened = "macOS'un kaydettiği son açılış tarihi"
+basis_modified = "son değişiklik; macOS'un açıldığına dair daha yeni kaydı yok"
+basis_none = "güvenilir hiçbir şey"
+no_open_files = "açık dosyaların listesi alınamıyor"
 
 [dupes]
 intro = "Bayt bayt aynı olan dosyaları bulur. Her birinin bir kopyası daima yerinde kalır; diğerleri Çöp Sepeti'ne taşınabilir."
@@ -1074,6 +1086,8 @@ library = "broom ~/Library içindekileri taşımaz: bunlar uygulamaların ayarla
 hidden = "broom ana klasörünüzün en üstündeki gizli öğeleri taşımaz: bunlar ayardır; artık temizliği onların önbelleklerini halleder"
 holds_mount = "içinde başka bir disk bağlı; dosyaları klasörle birlikte Çöp Sepeti'ne giderdi"
 partly = "Bir kısmı okunamadı: boyutun söylediğinden fazlasını içeriyor. {hint}"
+unread = "broom onu okuyamadı, bu yüzden boyutu bilinmiyor"
+missing = "mevcut değil"
 
 [uninstall]
 looking = "Uygulamalar aranıyor"
@@ -1178,6 +1192,14 @@ looked_at = "{total} içinde {done} incelendi"
 nothing = "Burada kendiliğinden başlayan bir şey yok"
 selected.one = "{count} seçildi"
 selected.other = "{count} seçildi"
+raw_cut.one = "{text}… (toplam {count} bayt)"
+raw_cut.other = "{text}… (toplam {count} bayt)"
+raw_more.one = "… ve gösterilmeyen {count} satır daha"
+raw_more.other = "… ve gösterilmeyen {count} satır daha"
+raw_data.one = "({count} bayt veri)"
+raw_data.other = "({count} bayt veri)"
+raw_same.one = "({line}. satırdakiyle aynı {count} bayt)"
+raw_same.other = "({line}. satırdakiyle aynı {count} bayt)"
 short_yours.one = "{count} sizin"
 short_yours.other = "{count} sizin"
 short_login.one = "{count} giriş"
