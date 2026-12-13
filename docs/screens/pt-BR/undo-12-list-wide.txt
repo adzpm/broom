@@ -5,8 +5,8 @@
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◼ ▾ 2026-12-13 20:06:29 · uninstall                     1 item    4,1 MB│   Execução de 2026-12-13 20:06:29 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
-                                                                         │   Movidos 1 item para a Lixeira, 4,1 MB.
-                                                                         │   Ainda lá: 1 item, 4,1 MB.
+                                                                         │   Movidos 1 item para o Lixo, 4,1 MB. Ainda
+                                                                         │   lá: 1 item, 4,1 MB.
                                                                          │   20261213T160629.061535000Z-57008
                                                                          │
                                                                          │

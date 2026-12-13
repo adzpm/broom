@@ -1,14 +1,14 @@
  ╱╱ broom   ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ                         ΔΟΚΙΜΑΣΤΙΚΟ  επιβεβαίωση
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  ΕΝΕΡΓΟΠΟΙΗΣΗ 1 ΠΡΑΚΤΟΡΑ ΕΚΚΙΝΗΣΗΣ
-  Αφήνει το launchd να φορτώσει ξανά κάθε πράκτορα και τον φορτώνει τώρα.
+  ΕΝΕΡΓΟΠΟΙΗΣΗ 1 ΠΑΡΑΓΟΝΤΑ ΕΚΚΙΝΗΣΗΣ
+  Αφήνει το launchd να φορτώσει ξανά κάθε παράγοντα και τον φορτώνει τώρα.
   Δοκιμαστικό περιβάλλον: οι εντολές πηγαίνουν σε προσομοιωμένο launchd, όχι στ…
 
   com.example.updater
       launchctl enable gui/501/com.example.updater
-      launchctl bootstrap gui/501 /private/tmp/broom-i18n-tr-uk-el-hu/w/bs.D
-        7YY/s/Users/sandbox/Library/LaunchAgents/com.example.updater.plist
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
   Κάθε εντολή καταγράφεται στο αρχείο καταγραφής πριν εκτελεστεί.
 
   ┏━━━━━━━━━━━━━━━━━━┓   ┌──────────────┐

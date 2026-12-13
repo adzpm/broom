@@ -1,6 +1,6 @@
  ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- · ▾ Bejelentkezési elemek                                                4 elem
+ · ▾ Indítóelemek                                                         4 elem
  ·     Example  BE
  ·     ExampleHelper  BE
  ·     Notes Plus  KIKAPCSOLVA A BEÁLLÍTÁSOKBAN

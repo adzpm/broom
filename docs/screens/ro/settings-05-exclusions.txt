@@ -7,10 +7,8 @@
   ce conțin. Adaugă doar protecție: ce protejează macOS și broom rămâne
   protejat, orice ar fi aici.
 
-▶   ~/Music
-
-  Calea de exclus (începe cu / sau ~/):
-  [~/Library/Caches/pip                     ]
+    ~/Music
+▶   ~/Library/Caches/pip
 
 
 
@@ -21,4 +19,6 @@
 
 
 
-  enter  salvează   esc  anulează
+
+
+  a  adaugă   d  scoate   esc  înapoi   ?  ajutor

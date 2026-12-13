@@ -33,4 +33,4 @@
  Volume: 494 GB, 342 GB usados, 153 GB disponíveis (apfs)
  APFS: totais aproximados. Espaço purgável e snapshots não são mostrados.
 
-  enter  abrir pasta   ⌫  pasta acima   t  para a Lixeira   s  ordenar   ?  ajuda
+  enter  abrir pasta   ⌫  pasta acima   t  para o Lixo   s  ordenar   ?  ajuda

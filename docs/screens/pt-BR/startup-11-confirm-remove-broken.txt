@@ -1,7 +1,7 @@
  ╱╱ broom   ITENS DE INICIALIZAÇÃO                          SIMULADO  confirmar
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  MOVER 1 LISTA DE PROPRIEDADES PARA A LIXEIRA
+  MOVER 1 LISTA DE PROPRIEDADES PARA O LIXO
   Um agente quebrado é descarregado antes; um arquivo vazio não tem nada para
   descarregar. Nada é apagado: 'broom undo' recoloca uma lista de
   propriedades.
@@ -9,7 +9,7 @@
 
   org.oldtool.helper
       launchctl bootout gui/501/org.oldtool.helper
-      mover para a Lixeira: ~/Library/LaunchAgents/org.oldtool.helper.plist
+      mover para o Lixo: ~/Library/LaunchAgents/org.oldtool.helper.plist
   Cada comando é gravado no registro antes de ser executado.
 
   ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐

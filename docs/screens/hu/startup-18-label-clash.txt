@@ -16,7 +16,7 @@
   Mikor       bejelentkezéskor
   Fájl        /Library/LaunchAgents/com.example.cloud.plist
   A broom ezt nem módosítja. Kapcsolja itt: Rendszerbeállítások > Általános >
-  Bejelentkezési elemek és bővítmények (az o megnyitja).
+  Indítóelemek és bővítmények (az o megnyitja).
 
 ────────────────────────────────────────────────────────────────────────────────
  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…

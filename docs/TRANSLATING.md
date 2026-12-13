@@ -134,7 +134,7 @@ accents one):
 | `flow.to_trash`, `flow.in_use`, `undo.new_name` (marks before a path) | 10 |
 | `cli.outcome.*`, `cli.clean.*` words of the first column | 13 |
 | `cli.undo.not_restorable` ... (the first column of undo) | 15 |
-| `large.short_*` (the kind column) | 7 |
+| `large.short_*` (the kind column) | 7 (the column takes the width of its widest label, so a four-character Japanese word of 8 cells is fine) |
 | `large.short_years` ... (the age column) | 5 |
 | `uninstall.col_*` (column heads) | Version 10, Size 8, Last used 10 |
 | `dupes.role_extra`, `data.badge.stays` | 8 |
@@ -184,20 +184,38 @@ System Settings write them: a reader recognizes them, and finds the
 place broom points at. Look them up on a Mac switched to your language,
 or in Apple's glossaries (applelocalization.com).
 
+Every Mac carries them. The names of the System Settings panes are in
+`/System/Library/ExtensionKit/Extensions/*.appex/Contents/Resources/`
+(`InfoPlist.loctable` for a name, `Localizable.loctable` for the texts
+in it: Login Items is `LoginItems.appex`), the words of Finder in
+`/System/Library/CoreServices/Finder.app/Contents/Resources/<lang>.lproj/`
+(`LocalizableMerged.strings`; the "Locked" checkbox of Get Info is
+`InfoWindowGeneralView.strings`). Read them without changing anything:
+
+```sh
+plutil -convert json -o - \
+  /System/Library/ExtensionKit/Extensions/LoginItems.appex/Contents/Resources/Localizable.loctable
+```
+
+They may change with the version of macOS, so check the latest macOS you
+can, and take what you find there over what you remember. macOS has no
+Bengali: `bn` can only be checked against the other Indian languages and
+common usage.
+
 | English | Russian, as macOS writes it | Note |
 |---|---|---|
 | Trash | Корзина | Always capitalized, like a name: "в Корзину", "из Корзины". |
 | Applications (the folder) | Программы | |
 | Downloads, Documents, Desktop | Загрузки, Документы, Рабочий стол | |
 | Library (the folder) | Библиотеки | Paths stay as they are: `~/Library/Caches`. |
-| Finder | Finder | Never translated. |
+| Finder | Finder | Never translated in Russian (only Simplified Chinese macOS calls it 访达). |
 | Get Info, Locked | Свойства, Защита | The window and the checkbox of Finder. |
-| Put Back | Вернуть | The command of Finder for an item in the Trash. |
+| Put Back | Восстановить | The command of Finder for an item in the Trash. |
 | System Settings | Системные настройки | |
 | General | Основные | |
 | Login Items & Extensions | Объекты входа и расширения | |
 | Privacy & Security | Конфиденциальность и безопасность | |
-| Full Disk Access | Полный доступ к диску | |
+| Full Disk Access | Доступ к диску | |
 | Accessibility | Универсальный доступ | |
 | Reduce motion | Уменьшить движение | |
 | Language & Region | Язык и регион | |

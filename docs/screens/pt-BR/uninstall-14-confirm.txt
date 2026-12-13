@@ -6,15 +6,15 @@
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
 
-  Movido para a Lixeira  15 itens  ≈ 32 MB
+  Movido para o Lixo  15 itens  ≈ 32 MB
   ! Example Editor: Ajustes, logins e dados guardados nestas pastas vão com
     ele.
 
-     22 MB  p/ Lixeira  /sandbox/Applications/Example Editor.app
-     41 KB  p/ Lixeira  ~/Library/Application…upport/com.example.editor.helper
-    2,5 MB  p/ Lixeira  ~/Library/Caches/com.example.editor
-    5,2 MB  p/ Lixeira  ~/Library/Caches/com.example.editor.ShipIt
-    4,1 KB  p/ Lixeira  ~/Library/Preferences/com.example.editor.plist
+     22 MB  p/ Lixo  /sandbox/Applications/Example Editor.app
+     41 KB  p/ Lixo  ~/Library/Application Support/com.example.editor.helper
+    2,5 MB  p/ Lixo  ~/Library/Caches/com.example.editor
+    5,2 MB  p/ Lixo  ~/Library/Caches/com.example.editor.ShipIt
+    4,1 KB  p/ Lixo  ~/Library/Preferences/com.example.editor.plist
   Mostrando de 1 a 5 de 15. Use as setas para ver todos.
 
   ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐

@@ -7,7 +7,7 @@
     ▀▀▀ ▜ ▀▀▀ MB
 
   Removido definitivamente  1 item  ≈ 5,3 MB
-  ! Lixeira: Depois que a Lixeira é esvaziada, os itens não podem mais ser
+  ! Lixo: Depois que o Lixo é esvaziado, os itens não podem mais ser
     recolocados.
 
     5,3 MB  ~/.Trash/old-installer.dmg

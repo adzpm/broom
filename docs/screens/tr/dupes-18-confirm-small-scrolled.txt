@@ -11,6 +11,6 @@
   Çöp Sepeti    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
   14 satırdan 5–8. Hepsini görmek için ok tuşlarıyla kaydırın.
 
-   y  çöpe taşı     n  /  esc  geri dön
+   y  Çöp Sepeti'ne taşı     n  /  esc  geri dön
 
   y  evet, çöpe taşı   n/esc  geri dön   ?  yardım

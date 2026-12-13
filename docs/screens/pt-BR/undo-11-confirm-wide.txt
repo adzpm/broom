@@ -1,21 +1,21 @@
  INÍCIO     ~  SIMULADO                y  sim, restaurar                                             ██ ██  ██
  VOLUME     154 GB livres de 494 GB    n/esc  voltar                                                ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ ainda não                  ?  ajuda                                                    ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AGORA      Desfazer · confirmar                                                                  ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+ ÚLTIMA VEZ ainda não                  b  deixar no Lixo                                           ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ AGORA      Desfazer · confirmar       ?  ajuda                                                   ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   RESTAURAR 2 ITENS · ≈ 18 MB
+  ! 1 item tem agora outra coisa no caminho original e será colocado ao lado, com um novo nome. Pressione b para deixá-lo no Lixo.
   ! 1 pasta não existe mais e será criada de novo: ~/Library/Developer/Xcode/Archives
 
      15 MB  ~/Library/Application Support/MobileSync/Backup/00008030-000A51DA3C22802E
     2,6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 KB  novo nome  ~/.m2/repository/org 2
   Nada é substituído. Cada restauração é gravada no registro.
 
   ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
   ┃ y  RESTAURAR AGORA ┃   │ n  VOLTAR │
   ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
-
-
 
 
 

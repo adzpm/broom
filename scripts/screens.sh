@@ -16,6 +16,11 @@
 #                 (tools/designer) imports these
 #   pattern       only screens whose name matches
 #
+# Runs may go in parallel (one per language, say): every run has a
+# directory of its own (mktemp) for the sandbox, the binary and a tmux
+# server of its own, and removes nothing but that directory. Only the
+# captures of the language asked for are written to docs/screens.
+#
 # Motion is off (BROOM_REDUCED_MOTION=1), so that a capture never
 # catches a screen half way in. The build carries the "demo" tag, which
 # lets BROOM_DEMO_PACE slow a scan down for the screens that show one
@@ -27,9 +32,21 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/docs/screens"
 # A short place, so that the paths of the sandbox on screen are short.
+# Everything the run makes lives in it: the sandbox, the binary, and
+# the socket of the run's own tmux server.
 WORK="$(mktemp -d /tmp/bs.XXXX)"
+case "$WORK" in /tmp/bs.????) ;; *)
+	echo "screens.sh: unexpected temporary directory: $WORK" >&2
+	exit 1
+	;;
+esac
 BIN="$WORK/broom"
 SESSION="broom-screens-$$"
+# Not the tmux server of the user, nor of another run: tmux takes its
+# socket from TMUX_TMPDIR, and from TMUX when this runs inside tmux.
+unset TMUX
+mkdir -p "$WORK/tmux"
+export TMUX_TMPDIR="$WORK/tmux"
 LANGUAGE="en"
 if [ "${1:-}" = "--lang" ]; then
 	LANGUAGE="${2:?--lang needs a language}"
@@ -64,12 +81,16 @@ detach() {
 }
 
 cleanup() {
-	tmux kill-session -t "$SESSION" 2>/dev/null || true
+	trap - EXIT
+	# Only the tmux server of this run (its socket is in $WORK), only
+	# this run's directory.
+	tmux kill-server 2>/dev/null || true
 	detach
 	chmod -R u+rwx "$WORK" 2>/dev/null || true
 	rm -rf "$WORK"
 }
 trap cleanup EXIT
+trap 'exit 130' INT TERM
 
 go build -tags demo -o "$BIN" "$ROOT/cmd/broom"
 

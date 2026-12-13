@@ -11,14 +11,14 @@
                                                              │   Dosya       /Library/LaunchAgents/com.example.cloud.pl
                                                              │               ist
                                                              │   İmza        imzasız
-                                                             │   broom buna dokunmaz. Sistem Ayarları > Genel > Giriş
-                                                             │   Öğeleri ve Uzantıları içinden açıp kapatın (o açar).
+                                                             │   broom buna dokunmaz. Sistem Ayarları > Genel > Oturum
+                                                             │   Açma Öğeleri ve Genişletmeler içinden açıp kapatın (o
+                                                             │   açar).
                                                              │
                                                              │   PLİST DOSYASI
                                                              │   Label: com.example.cloud
                                                              │   Program: /Library/Application Support/Example/cloud
                                                              │   RunAtLoad: true
-                                                             │
                                                              │
                                                              │
                                                              │

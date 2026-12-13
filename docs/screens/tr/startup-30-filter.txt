@@ -6,7 +6,7 @@
  ◻     com.example.editor.updater  YÜKLÜ DEĞİL
  ◻     com.example.sync  YÜKLÜ
  ◻     com.example.updater  ÇALIŞIYOR
- · ▾ Giriş öğeleri                                                         2 öğe
+ · ▾ Oturum açma öğeleri                                                   2 öğe
  ·     Example  AÇIK
  ·     ExampleHelper  AÇIK
 ────────────────────────────────────────────────────────────────────────────────

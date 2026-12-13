@@ -16,7 +16,7 @@
   Mikor       igény szerint
   Fájl        /Library/LaunchDaemons/com.example.helperd.plist
   A broom ezt nem módosítja. Kapcsolja itt: Rendszerbeállítások > Általános >
-  Bejelentkezési elemek és bővítmények (az o megnyitja).
+  Indítóelemek és bővítmények (az o megnyitja).
 
 ────────────────────────────────────────────────────────────────────────────────
  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…

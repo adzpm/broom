@@ -12,8 +12,8 @@
                                                              │               ist
                                                              │   Assinatura  sem assinatura
                                                              │   O broom não altera este. Ligue ou desligue em Ajustes
-                                                             │   do Sistema > Geral > Itens de Login e Extensões (o
-                                                             │   abre).
+                                                             │   do Sistema > Geral > Itens de Início de Sessão e
+                                                             │   Extensões (o abre).
                                                              │
                                                              │   LISTA DE PROPRIEDADES
                                                              │   Label: com.example.cloud
@@ -31,6 +31,6 @@
                                                              │
                                                              │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 seus · 4 de login · 1 em apps · 2 agentes globais · 3 daemons   filtro: example.cloud (esc limpa)
+ 14 seus · 4 de início · 1 em apps · 2 agentes globais · 3 daemons   filtro: example.cloud (esc limpa)
 
   d  desativar   e  ativar   x  remover quebrados   enter  detalhes   ?  ajuda

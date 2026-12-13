@@ -13,7 +13,7 @@
                                                              │   Signature  non signé
                                                              │   broom ne modifie pas celui-ci. Activez-le ou
                                                              │   désactivez-le dans Réglages Système > Général >
-                                                             │   Éléments de connexion et extensions (o l'ouvre).
+                                                             │   Ouverture et extensions (o l'ouvre).
                                                              │
                                                              │   LISTE DE PROPRIÉTÉS
                                                              │   Label: com.example.cloud
@@ -31,6 +31,6 @@
                                                              │
                                                              │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 à vous · 4 de connexion · 1 dans des apps · 2 agents globaux · 3 démons   filtre : example.cloud (échap l'efface)
+ 14 à vous · 4 d'ouverture · 1 dans des apps · 2 agents globaux · 3 démons   filtre : example.cloud (échap l'efface)
 
   d  désactiver   e  activer   x  retirer cassés   enter  détails   ?  aide
