@@ -8,6 +8,10 @@
 //	  "exclude": ["~/Library/Caches/com.example.keep"],
 //	  "rules": {"trash": false}
 //	}
+//
+// A configuration that says something broom cannot honor is an error,
+// never a silent no-op: an exclusion that protects nothing or a rule
+// that stays on because of a typo costs data.
 package config
 
 import (
@@ -18,13 +22,29 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
+	"sort"
+	"strings"
 
 	"github.com/adzpm/broom/internal/env"
 )
 
-// ErrRelativeExclusion is returned for an exclusion that is neither
-// absolute nor starts with ~/.
-var ErrRelativeExclusion = errors.New("exclusion is not an absolute path")
+// Errors of a configuration file.
+var (
+	// ErrRelativeExclusion: an exclusion is neither absolute nor starts
+	// with ~/.
+	ErrRelativeExclusion = errors.New("exclusion is not an absolute path")
+	// ErrExclusionPattern: an exclusion looks like a shell pattern.
+	// Exclusions are plain paths; a pattern would protect nothing.
+	ErrExclusionPattern = errors.New("exclusion is a pattern, and exclusions are plain paths")
+	// ErrUnknownRule: the file switches a rule that does not exist.
+	ErrUnknownRule = errors.New("unknown rule in the configuration")
+	// ErrTwoFiles: a configuration file exists in both places it may be.
+	ErrTwoFiles = errors.New("two configuration files; keep one")
+)
+
+// fileName is the configuration file inside the configuration directory.
+const fileName = "config.json"
 
 // Config is the user's configuration. The zero value is the default:
 // nothing excluded, every rule on.
@@ -35,41 +55,128 @@ type Config struct {
 	// Rules switches single rules off (false) by ID. Rules not named
 	// are on.
 	Rules map[string]bool `json:"rules,omitempty"`
+
+	// Path is the file the configuration was read from; empty when
+	// there is none.
+	Path string `json:"-"`
 }
 
 // Load reads the configuration of an environment. A missing file is
 // the default configuration; a broken one is an error, so that a typo
 // never silently drops an exclusion.
 func Load(e env.Env) (Config, error) {
-	data, err := os.ReadFile(e.ConfigPath())
-	if errors.Is(err, fs.ErrNotExist) {
-		return Config{}, nil
+	path, err := locate(e)
+	if err != nil || path == "" {
+		return Config{}, err
 	}
 
+	data, err := os.ReadFile(path)
 	if err != nil {
-		return Config{}, fmt.Errorf("cannot read %s: %w", e.ConfigPath(), err)
+		return Config{}, fmt.Errorf("cannot read %s: %w", path, err)
 	}
 
-	var cfg Config
+	cfg := Config{Path: path}
 
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
 
 	err = dec.Decode(&cfg)
 	if err != nil {
-		return Config{}, fmt.Errorf("cannot parse %s: %w", e.ConfigPath(), err)
+		return Config{}, fmt.Errorf("cannot parse %s: %w", path, err)
 	}
 
-	for i, path := range cfg.Exclude {
-		expanded := e.Expand(path)
+	for i, exclusion := range cfg.Exclude {
+		if strings.ContainsAny(exclusion, "*?[") {
+			return Config{}, fmt.Errorf("%s: %w: %q", path, ErrExclusionPattern, exclusion)
+		}
+
+		expanded := e.Expand(exclusion)
 		if !filepath.IsAbs(expanded) {
-			return Config{}, fmt.Errorf("%s: %w: %q", e.ConfigPath(), ErrRelativeExclusion, path)
+			return Config{}, fmt.Errorf("%s: %w: %q", path, ErrRelativeExclusion, exclusion)
 		}
 
 		cfg.Exclude[i] = filepath.Clean(expanded)
 	}
 
 	return cfg, nil
+}
+
+// locate finds the configuration file among the places it may be. It
+// returns an empty path when there is none.
+func locate(e env.Env) (string, error) {
+	var found []string
+
+	for _, dir := range []string{e.ConfigDir, e.OtherConfigDir} {
+		if dir == "" {
+			continue
+		}
+
+		path := filepath.Join(dir, fileName)
+
+		_, err := os.Lstat(path)
+		switch {
+		case err == nil:
+			found = append(found, path)
+		case !errors.Is(err, fs.ErrNotExist):
+			return "", fmt.Errorf("cannot read %s: %w", path, err)
+		}
+	}
+
+	switch len(found) {
+	case 0:
+		return "", nil
+	case 1:
+		return found[0], nil
+	default:
+		return "", fmt.Errorf("%w: %s", ErrTwoFiles, strings.Join(found, " and "))
+	}
+}
+
+// Validate checks the rule switches against the rules that exist.
+func (c Config) Validate(known []string) error {
+	var unknown []string
+
+	for id := range c.Rules {
+		if !slices.Contains(known, id) {
+			unknown = append(unknown, id)
+		}
+	}
+
+	if len(unknown) == 0 {
+		return nil
+	}
+
+	sort.Strings(unknown)
+
+	return fmt.Errorf("%s: %w: %s (see 'broom rules')", c.Path, ErrUnknownRule, strings.Join(unknown, ", "))
+}
+
+// Missing returns the exclusions that name nothing on disk right now.
+// Such an exclusion may be a typo; it is worth a warning, not an
+// error, because the path may simply not exist yet.
+func (c Config) Missing() []string {
+	var missing []string
+
+	for _, path := range c.Exclude {
+		if _, err := os.Lstat(path); errors.Is(err, fs.ErrNotExist) {
+			missing = append(missing, path)
+		}
+	}
+
+	return missing
+}
+
+// Off returns the number of rules the configuration switches off.
+func (c Config) Off() int {
+	n := 0
+
+	for _, on := range c.Rules {
+		if !on {
+			n++
+		}
+	}
+
+	return n
 }
 
 // Enabled reports whether a rule is switched on.

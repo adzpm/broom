@@ -14,6 +14,7 @@ import (
 	"golang.org/x/term"
 
 	"github.com/adzpm/broom/internal/config"
+	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/registry"
@@ -37,6 +38,10 @@ var (
 	ErrUnknownRule = errors.New("unknown rule")
 	// ErrSomeFailed is returned when clean could not remove everything.
 	ErrSomeFailed = errors.New("some items could not be removed")
+	// ErrUnexpectedArgument is returned for an argument that is not a
+	// flag. A rule or a path given that way would be ignored, and the
+	// command would act on far more than was meant.
+	ErrUnexpectedArgument = errors.New("unexpected argument")
 )
 
 var (
@@ -72,7 +77,7 @@ var (
 
 	includeRunningFlag = &cli.BoolFlag{
 		Name:  "include-running",
-		Usage: "also clean data of applications that are running",
+		Usage: "also clean data of applications that are running (never of macOS services)",
 	}
 )
 
@@ -155,6 +160,9 @@ func (a *App) Root() *cli.Command {
 				Description: "Without --rule, cleans what the interface would preselect: safe rules,\n" +
 					"nothing that belongs to a running application. With --rule, cleans exactly\n" +
 					"those rules, caution ones included.\n\n" +
+					"Entries a scan holds back on its own (caches of macOS services, folders it\n" +
+					"cannot attribute to an application) are never cleaned from the command line;\n" +
+					"select them in the interface.\n\n" +
 					"Removes nothing unless --yes is given or the question is answered in a terminal.",
 				Flags:  []cli.Flag{dryRunFlag, yesFlag, ruleFlag, includeRunningFlag, moduleFlag},
 				Action: a.Clean,
@@ -209,7 +217,47 @@ func (a *App) session() (session, error) {
 		return session{}, err
 	}
 
+	var known []string
+
+	for _, m := range a.modules {
+		for _, r := range m.Rules(e) {
+			known = append(known, r.ID)
+		}
+	}
+
+	err = cfg.Validate(known)
+	if err != nil {
+		return session{}, err
+	}
+
 	return session{env: e, cfg: cfg, engine: safedelete.New(e, safedelete.WithExclusions(cfg.Exclude))}, nil
+}
+
+// noArguments refuses anything on the command line that is not a flag.
+func noArguments(cmd *cli.Command) error {
+	if cmd.Args().Present() {
+		return fmt.Errorf("%w %q: name rules with --rule, see 'broom %s --help'",
+			ErrUnexpectedArgument, cmd.Args().First(), cmd.Name)
+	}
+
+	return nil
+}
+
+// about prints which configuration the run uses, so that exclusions
+// that were not read are never a surprise.
+func (a *App) about(s session) {
+	if s.cfg.Path == "" {
+		fmt.Fprintf(a.out, "Configuration: none (%s does not exist)\n", s.env.Tilde(s.env.ConfigPath()))
+	} else {
+		fmt.Fprintf(a.out, "Configuration: %s (%s, %s switched off)\n", s.env.Tilde(s.cfg.Path),
+			core.Plural(len(s.cfg.Exclude), "exclusion"), core.Plural(s.cfg.Off(), "rule"))
+	}
+
+	for _, path := range s.cfg.Missing() {
+		fmt.Fprintf(a.out, "Warning: the exclusion %s does not exist; check its spelling.\n", s.env.Tilde(path))
+	}
+
+	fmt.Fprintln(a.out)
 }
 
 func (a *App) module(cmd *cli.Command) (module.Module, error) {

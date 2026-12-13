@@ -37,6 +37,11 @@ type scanJSON struct {
 	SelectedCount int           `json:"selected_count"`
 	// SizeNote reminds a script that the numbers are estimates.
 	SizeNote string `json:"size_note"`
+	// Config is the configuration file that was read; empty when there
+	// is none.
+	Config string `json:"config"`
+	// MissingExclusions are exclusions that name nothing on disk.
+	MissingExclusions []string `json:"missing_exclusions,omitempty"`
 }
 
 const sizeNote = "allocated size on disk, hard links counted once; freed space is an estimate"
@@ -58,6 +63,11 @@ func scan(ctx context.Context, m module.Module, s session) ([]core.Finding, map[
 
 // Scan handles the scan command.
 func (a *App) Scan(ctx context.Context, cmd *cli.Command) error {
+	err := noArguments(cmd)
+	if err != nil {
+		return err
+	}
+
 	m, err := a.module(cmd)
 	if err != nil {
 		return err
@@ -73,17 +83,38 @@ func (a *App) Scan(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
+	taken := wouldTake(s, findings, rules)
+
 	if cmd.Bool(jsonFlag.Name) {
-		return a.scanJSON(findings, rules)
+		return a.scanJSON(s, findings, rules, taken)
 	}
 
-	a.scanText(s, findings, rules)
+	a.about(s)
+	a.scanText(s, findings, rules, taken)
 
 	return nil
 }
 
-func (a *App) scanJSON(findings []core.Finding, rules map[string]core.Rule) error {
-	out := scanJSON{Findings: make([]findingJSON, 0, len(findings)), SizeNote: sizeNote}
+// wouldTake returns the paths a plain 'broom clean' would act on:
+// what it would choose, minus what the engine refuses. The scan asks
+// the engine, so that it never promises more than clean does.
+func wouldTake(s session, findings []core.Finding, rules map[string]core.Rule) map[string]bool {
+	taken := make(map[string]bool)
+
+	for _, check := range s.engine.Plan(choose(findings, rules, nil, false)) {
+		if check.Err == nil {
+			taken[check.Item.Finding.Path] = true
+		}
+	}
+
+	return taken
+}
+
+func (a *App) scanJSON(s session, findings []core.Finding, rules map[string]core.Rule, taken map[string]bool) error {
+	out := scanJSON{
+		Findings: make([]findingJSON, 0, len(findings)), SizeNote: sizeNote,
+		Config: s.cfg.Path, MissingExclusions: s.cfg.Missing(),
+	}
 
 	for _, f := range findings {
 		access := string(f.Access)
@@ -94,12 +125,12 @@ func (a *App) scanJSON(findings []core.Finding, rules map[string]core.Rule) erro
 		out.Findings = append(out.Findings, findingJSON{
 			Module: f.Module, Rule: f.RuleID, Category: rules[f.RuleID].Category, Path: f.Path,
 			Size: f.Size, Files: f.Files, Risk: string(f.Risk), Disposal: string(f.Disposal),
-			Access: access, RunningApp: f.RunningApp, Note: f.Note, Selected: f.Preselected(),
+			Access: access, RunningApp: f.RunningApp, Note: f.Note, Selected: taken[f.Path],
 		})
 
 		out.TotalSize += f.Size
 
-		if f.Preselected() {
+		if taken[f.Path] {
 			out.SelectedSize += f.Size
 			out.SelectedCount++
 		}
@@ -111,7 +142,7 @@ func (a *App) scanJSON(findings []core.Finding, rules map[string]core.Rule) erro
 	return enc.Encode(out)
 }
 
-func (a *App) scanText(s session, findings []core.Finding, rules map[string]core.Rule) {
+func (a *App) scanText(s session, findings []core.Finding, rules map[string]core.Rule, taken map[string]bool) {
 	if len(findings) == 0 {
 		fmt.Fprintln(a.out, "Nothing to clean.")
 
@@ -145,11 +176,11 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 				core.Plural(count, "item"), core.FormatBytes(size))
 		}
 
-		fmt.Fprintf(a.out, "    %8s  %s%s\n", core.FormatBytes(f.Size), s.env.Tilde(f.Path), remark(f))
+		fmt.Fprintf(a.out, "    %8s  %s%s\n", core.FormatBytes(f.Size), s.env.Tilde(f.Path), remark(f, r))
 
 		total += f.Size
 
-		if f.Preselected() {
+		if taken[f.Path] {
 			selected += f.Size
 			selectedCount++
 		}
@@ -185,17 +216,25 @@ func ruleTotals(findings []core.Finding, rule string) (int, int64) {
 }
 
 // remark is the bracketed note after a path.
-func remark(f core.Finding) string {
+func remark(f core.Finding, rule core.Rule) string {
 	switch {
 	case f.Access == core.AccessNone:
 		return "  [no access]"
 	case f.RunningApp != "":
 		return "  [in use by " + f.RunningApp + "]"
+	case heldBack(f, rule):
+		return "  [not selected for you: check what it is]"
 	case f.Access == core.AccessPartial:
 		return "  [partly readable]"
 	default:
 		return ""
 	}
+}
+
+// heldBack reports whether the scan itself decided that an entry of a
+// safe rule must not be taken without the user looking at it.
+func heldBack(f core.Finding, rule core.Rule) bool {
+	return f.Risk == core.RiskCaution && rule.Risk != core.RiskCaution
 }
 
 // ruleJSON is one rule in the JSON output of rules.
@@ -214,6 +253,11 @@ type ruleJSON struct {
 
 // Rules handles the rules command.
 func (a *App) Rules(_ context.Context, cmd *cli.Command) error {
+	err := noArguments(cmd)
+	if err != nil {
+		return err
+	}
+
 	m, err := a.module(cmd)
 	if err != nil {
 		return err
@@ -227,25 +271,7 @@ func (a *App) Rules(_ context.Context, cmd *cli.Command) error {
 	rules := m.Rules(s.env)
 
 	if cmd.Bool(jsonFlag.Name) {
-		out := make([]ruleJSON, 0, len(rules))
-
-		for _, r := range rules {
-			roots := make([]string, 0, len(r.Roots))
-			for _, root := range r.Roots {
-				roots = append(roots, root.Path)
-			}
-
-			out = append(out, ruleJSON{
-				ID: r.ID, Title: r.Title, Description: r.Description, Category: r.Category,
-				Risk: string(r.Risk), Caution: r.Caution, Disposal: string(r.Disposal),
-				RequiresAdmin: r.RequiresAdmin, Enabled: s.cfg.Enabled(r.ID), Roots: roots,
-			})
-		}
-
-		enc := json.NewEncoder(a.out)
-		enc.SetIndent("", "  ")
-
-		return enc.Encode(out)
+		return a.rulesJSON(s, rules)
 	}
 
 	category := ""
@@ -265,12 +291,34 @@ func (a *App) Rules(_ context.Context, cmd *cli.Command) error {
 			state = "  [off in config]"
 		}
 
-		fmt.Fprintf(a.out, "  %-24s %-8s %s%s\n", r.ID, r.Risk, r.Title, state)
+		fmt.Fprintf(a.out, "  %-24s %-8s %-10s %s%s\n", r.ID, r.Risk, r.Disposal, r.Title, state)
 
 		if r.Risk == core.RiskCaution {
-			fmt.Fprintf(a.out, "  %-24s %-8s %s\n", "", "", r.Caution)
+			fmt.Fprintf(a.out, "  %-24s %-8s %-10s %s\n", "", "", "", r.Caution)
 		}
 	}
 
 	return nil
+}
+
+func (a *App) rulesJSON(s session, rules []core.Rule) error {
+	out := make([]ruleJSON, 0, len(rules))
+
+	for _, r := range rules {
+		roots := make([]string, 0, len(r.Roots))
+		for _, root := range r.Roots {
+			roots = append(roots, root.Path)
+		}
+
+		out = append(out, ruleJSON{
+			ID: r.ID, Title: r.Title, Description: r.Description, Category: r.Category,
+			Risk: string(r.Risk), Caution: r.Caution, Disposal: string(r.Disposal),
+			RequiresAdmin: r.RequiresAdmin, Enabled: s.cfg.Enabled(r.ID), Roots: roots,
+		})
+	}
+
+	enc := json.NewEncoder(a.out)
+	enc.SetIndent("", "  ")
+
+	return enc.Encode(out)
 }

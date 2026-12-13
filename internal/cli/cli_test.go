@@ -23,7 +23,10 @@ import (
 func fixture(t *testing.T) env.Env {
 	t.Helper()
 
-	e := envtest.New(t, env.Proc{PID: 1, Path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
+	e := envtest.New(t, env.Proc{
+		PID: 1, Path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+		Name: "Google Chrome", BundleID: "com.google.Chrome",
+	})
 
 	for rel, size := range map[string]int{
 		"Library/Caches/com.example.app/blob":             64 * 1024,
@@ -140,7 +143,7 @@ func TestScanOfAnEmptyHome(t *testing.T) {
 	out, err := run(t, envtest.New(t), "", false, "scan")
 
 	require.NoError(t, err)
-	assert.Equal(t, "Nothing to clean.\n", out)
+	assert.Equal(t, "Configuration: none (~/.config/broom/config.json does not exist)\n\nNothing to clean.\n", out)
 }
 
 func TestRules(t *testing.T) {
@@ -176,7 +179,7 @@ func TestRulesShowWhatTheConfigSwitchedOff(t *testing.T) {
 
 	out, err := run(t, e, "", false, "rules")
 	require.NoError(t, err)
-	assert.Regexp(t, `trash\s+caution\s+Trash\s+\[off in config\]`, out)
+	assert.Regexp(t, `trash\s+caution\s+permanent\s+Trash\s+\[off in config\]`, out)
 
 	out, err = run(t, e, "", false, "scan")
 	require.NoError(t, err)
@@ -226,7 +229,8 @@ func TestDryRunListsExactlyWhatARealRunRemoves(t *testing.T) {
 
 	data, err := os.ReadFile(safedelete.LogPath(e))
 	require.NoError(t, err)
-	assert.Equal(t, 3, strings.Count(string(data), "\n"), "one log line per removal")
+	assert.Equal(t, 3, strings.Count(string(data), `"event":"start"`), "a line before each removal")
+	assert.Equal(t, 3, strings.Count(string(data), `"result":"removed"`), "and a line with its outcome")
 }
 
 func TestCleanDeletesNothingWithoutYesOrATerminal(t *testing.T) {

@@ -16,6 +16,11 @@ import (
 
 // Clean handles the clean command.
 func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
+	err := noArguments(cmd)
+	if err != nil {
+		return err
+	}
+
 	m, err := a.module(cmd)
 	if err != nil {
 		return err
@@ -37,6 +42,8 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 			return fmt.Errorf("%w %q, see 'broom rules'", ErrUnknownRule, id)
 		}
 	}
+
+	a.about(s)
 
 	items := choose(findings, rules, only, cmd.Bool(includeRunningFlag.Name))
 
@@ -97,6 +104,13 @@ func choose(findings []core.Finding, rules map[string]core.Rule, only []string, 
 
 	for _, f := range findings {
 		if !f.Selectable() || (f.RunningApp != "" && !includeRunning) {
+			continue
+		}
+
+		// What the scan itself held back is for the interface, where
+		// each entry is looked at: not for --rule, not for
+		// --include-running.
+		if heldBack(f, rules[f.RuleID]) {
 			continue
 		}
 
