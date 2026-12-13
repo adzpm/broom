@@ -1,0 +1,16 @@
+ ╱╱ broom   FIȘIERE DUPLICATE                                 SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MUTĂ 7 COPII ÎN PLUS ÎN COȘ · ≈ 66 MB
+  O copie a fiecăruia rămâne unde este. Chiar înainte să fie mutată o copie, e
+  comparată încă o dată, octet cu octet, cu cea care rămâne.
+
+  rămâne            ~/Pictures/2023/IMG_0412.heic
+  în Coș    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  în Coș    3,2 MB  ~/Downloads/IMG_0412.heic
+  în Coș    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Liniile 5 până la 8 din 14. Derulează cu săgețile ca să le vezi pe toate.
+
+   y  mută în Coș     n  /  esc  înapoi
+
+  y  da, în Coș   n/esc  înapoi   ?  ajutor

@@ -1,0 +1,24 @@
+ ╱╱ broom   ÉLÉMENTS DE DÉMARRAGE                        BAC À SABLE  confirmer
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  METTRE 1 LISTE DE PROPRIÉTÉS À LA CORBEILLE
+  Un agent cassé est d'abord déchargé ; un fichier vide n'a rien à décharger.
+  Rien n'est supprimé : 'broom undo' remet une liste de propriétés.
+  Bac à sable : les commandes vont à un launchd simulé, pas au vrai.
+
+  org.oldtool.helper
+      launchctl bootout gui/501/org.oldtool.helper
+      mettre à la Corbeille : ~/Library/LaunchAgents/org.oldtool.helper.plis
+        t
+  Chaque commande est écrite dans le journal avant d'être exécutée.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  EXÉCUTER ┃   │ n  REVENIR │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+
+  y  oui, exécuter   n/esc  revenir   ?  aide

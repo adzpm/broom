@@ -1,0 +1,24 @@
+ ╱╱ broom   DÉSINSTALLER › EXAMPLE EDITOR                BAC À SABLE  confirmer
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NETTOYER 15 ÉLÉMENTS · ≈ 32 Mo
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ Mo
+
+  Mis à la Corbeille  15 éléments  ≈ 32 Mo
+  ! Example Editor: Les réglages, connexions et données conservés dans ces
+    dossiers partent avec elle.
+
+     22 Mo  Corbeille  /sandbox/Applications/Example Editor.app
+     41 Ko  Corbeille  ~/Library/Application Support/com.example.editor.helper
+    2,5 Mo  Corbeille  ~/Library/Caches/com.example.editor
+    5,2 Mo  Corbeille  ~/Library/Caches/com.example.editor.ShipIt
+    4,1 Ko  Corbeille  ~/Library/Preferences/com.example.editor.plist
+  Affichage de 1 à 5 sur 15. Faites défiler avec les flèches pour tout voir.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  NETTOYER ┃   │ n  REVENIR │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+  y  oui, nettoyer   n/esc  revenir   ?  aide

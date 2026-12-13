@@ -1,0 +1,24 @@
+ ╱╱ broom   RÉGLAGES                                    BAC À SABLE  enregistré
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  EXCLUSIONS
+
+  Chemins que broom n'analyse ni ne supprime jamais, avec tout ce qu'ils
+  contiennent. Ils n'ajoutent que de la protection : ce que macOS et broom
+  protègent reste protégé, quoi qu'il y ait ici.
+
+    ~/Music
+
+  Ne plus protéger ~/Music ? broom pourra alors l'analyser et proposer son
+  contenu au nettoyage.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  NE PLUS PROTÉGER ┃   │ n  GARDER │
+  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+  y  ne plus protéger   n  garder

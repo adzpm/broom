@@ -1,0 +1,24 @@
+ ╱╱ broom   ARCHIVOS DUPLICADOS                              PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MOVER 3 COPIAS EXTRA A LA PAPELERA · ≈ 31 MB
+  Una copia de cada uno se queda donde está. Justo antes de mover una copia,
+  se vuelve a comparar byte a byte con la que se queda.
+
+  se queda              ~/Movies/trip-2024.mov
+  a Papelera     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+
+  se queda              ~/Pictures/2023/IMG_0412.heic
+  a Papelera    3,2 MB  ~/Downloads/IMG_0412.heic
+  a Papelera    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Los tamaños son estimaciones: los clones de APFS comparten bloques. Para
+  deshacer: broom undo
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  MOVER A LA PAPELERA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  sí, a la Papelera   n/esc  volver   ?  ayuda

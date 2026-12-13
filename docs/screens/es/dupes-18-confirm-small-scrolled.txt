@@ -1,0 +1,16 @@
+ ╱╱ broom   ARCHIVOS DUPLICADOS                              PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MOVER 7 COPIAS EXTRA A LA PAPELERA · ≈ 66 MB
+  Una copia de cada uno se queda donde está. Justo antes de mover una copia,
+  se vuelve a comparar byte a byte con la que se queda.
+
+  se queda              ~/Pictures/2023/IMG_0412.heic
+  a Papelera    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  a Papelera    3,2 MB  ~/Downloads/IMG_0412.heic
+  a Papelera    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Líneas 5 a 8 de 14. Usa las flechas para verlas todas.
+
+   y  mover a la Papelera     n  /  esc  volver
+
+  y  sí, a la Papelera   n/esc  volver   ?  ayuda

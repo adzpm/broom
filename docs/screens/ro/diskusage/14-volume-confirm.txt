@@ -1,0 +1,24 @@
+ ╱╱ broom   SPAȚIU PE DISC                                    SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CURĂȚĂ 1 ELEMENT · ≈ 3,1 MB
+    ▀▀█   ▀█
+  ≈  ▀█    █
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Mutat în Coș  1 element  ≈ 3,1 MB
+  ! Mută în Coș: Merge în Coș, nu dispare: 'broom undo' îl pune la loc, iar
+    spațiul se eliberează când Coșul e golit.
+
+    3,1 MB  în Coș  /sandbox/Volumes/BroomTestVol/old.zip
+  Mărimile sunt estimări. Fiecare ștergere e scrisă în jurnal.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  CURĂȚĂ ACUM ┃   │ n  ÎNAPOI │
+  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+  y  da, curăță   n/esc  înapoi   ?  ajutor

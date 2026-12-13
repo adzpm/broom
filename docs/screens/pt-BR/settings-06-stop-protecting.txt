@@ -1,0 +1,24 @@
+ ╱╱ broom   AJUSTES                                             SIMULADO  salvo
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  EXCLUSÕES
+
+  Caminhos que o broom nunca verifica nem remove, com tudo o que há dentro. Só
+  acrescentam proteção: o que o macOS e o broom protegem continua protegido,
+  seja o que for que esteja aqui.
+
+    ~/Music
+
+  Parar de proteger ~/Music? O broom poderá então verificá-lo e oferecer o que
+  há dentro para limpeza.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  PARAR DE PROTEGER ┃   │ n  MANTER │
+  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+  y  não proteger   n  manter

@@ -1,0 +1,24 @@
+ ╱╱ broom   SETĂRI                                                    SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SETĂRI
+  Salvat în ~/Library/Application Support/broom/config.json
+
+    Limbă                           Automat (Română)
+    Animație                        Automată
+  ▶ Fișiere mari: cel puțin         [100 MB                                   ]
+    Fișiere vechi: neutilizate de   1y
+    Fișiere vechi: cel puțin        10 MB
+    Duplicate: cel puțin            1,0 MB
+    Excluderi                       0 căi
+    Reguli                          68 din 68 active
+
+  fișierele de cel puțin această mărime sunt mari. Implicit: 100 MB. Mărimi ca
+  100MB sau 1.5GB, vârste ca 1y, 18m (luni), 6w sau 90d.
+
+
+
+
+
+
+  enter  salvează   esc  anulează

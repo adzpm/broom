@@ -1,0 +1,24 @@
+ ╱╱ broom   DESHACER                                         PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RECUPERAR 2 ELEMENTOS · ≈ 4,1 KB
+  ! 1 carpeta también está en la Papelera y contenía lo que elegiste. Vuelve
+    primero, con todo lo que contiene: ~/Movies/Project
+
+   0 bytes  ~/Movies/Project
+    4,1 KB  ~/Movies/Project/raw.mov
+  No se reemplaza nada. Cada recuperación se anota en el registro.
+
+  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  RECUPERAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+
+
+  y  sí, recuperar   n/esc  volver   ?  ayuda

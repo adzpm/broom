@@ -1,0 +1,24 @@
+ ╱╱ broom   ELEMENTE DE PORNIRE         SANDBOX  24 de elemente · citit în 0,0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ · ▾ Elemente de conectare                                            4 elemente
+ ·     Example  PORNIT
+ ·     ExampleHelper  PORNIT
+ ·     Notes Plus  OPRIT ÎN SETĂRI
+ ·     OldTool  STRICAT
+ · ▸ Elemente de fundal ale aplicațiilor                               1 element
+ · ▸ Agenți de lansare pentru toți utilizatorii                       2 elemente
+ · ▸ Daemoni de lansare                                               3 elemente
+▶·   macOS însuși  5 AGENȚI ȘI 3 DAEMONI DIN /SYSTEM, NELISTAȚI
+────────────────────────────────────────────────────────────────────────────────
+  macOS însuși
+  Parte din macOS: 5 agenți și 3 daemoni din /System, nelistați. Nu pot fi
+  modificați, iar broom nu îi arată.
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Sandbox: Setările de sistem nu se deschid de aici.
+
+  d  dezactivează   e  activează   x  scoate stricate   enter  detalii   ?  aju…

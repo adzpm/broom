@@ -1,0 +1,24 @@
+ ╱╱ broom   ÍTEMS DE INICIO               PRUEBAS  24 elementos · leído en 0,0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ · ▾ Ítems de inicio de sesión                                       4 elementos
+ ·     Example  ACTIVADO
+ ·     ExampleHelper  ACTIVADO
+ ·     Notes Plus  DESACTIVADO EN AJUSTES
+ ·     OldTool  ROTO
+ · ▸ Ítems en segundo plano de aplicaciones                           1 elemento
+ · ▸ Agentes de lanzamiento para todos los usuarios                  2 elementos
+ · ▸ Demonios de lanzamiento                                         3 elementos
+▶·   El propio macOS  5 AGENTES Y 3 DEMONIOS DE /SYSTEM, NO SE MUESTRAN
+────────────────────────────────────────────────────────────────────────────────
+  El propio macOS
+  Parte de macOS: 5 agentes y 3 demonios de /System, no se muestran. No se
+  pueden cambiar y broom no los muestra.
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Entorno de pruebas: Ajustes del Sistema no se abre desde aquí.
+
+  d  desactivar   e  activar   x  quitar rotos   enter  detalles   ?  ayuda

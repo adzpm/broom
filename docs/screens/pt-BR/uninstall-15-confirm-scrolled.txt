@@ -1,0 +1,24 @@
+ ╱╱ broom   DESINSTALAR › EXAMPLE EDITOR                    SIMULADO  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LIMPAR 15 ITENS · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  Movido para a Lixeira  15 itens  ≈ 32 MB
+  ! Example Editor: Ajustes, logins e dados guardados nestas pastas vão com
+    ele.
+
+    614 KB  p/ Lixeira  ~/Library/Containers/com.example.editor
+     12 KB  p/ Lixeira  ~/Library/Saved Appli…te/com.example.editor.savedState
+     82 KB  p/ Lixeira  ~/Library/HTTPStorages/com.example.editor
+    4,1 KB  p/ Lixeira  ~/Library/HTTPStorage…com.example.editor.binarycookies
+    258 KB  p/ Lixeira  ~/Library/WebKit/com.example.editor
+  Mostrando de 7 a 11 de 15. Use as setas para ver todos.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  LIMPAR AGORA ┃   │ n  VOLTAR │
+  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+  y  sim, limpar   n/esc  voltar   ?  ajuda

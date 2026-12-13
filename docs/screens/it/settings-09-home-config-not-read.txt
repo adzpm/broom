@@ -1,0 +1,24 @@
+ HOME    ~  SANDBOX                       ██ ██  ██                            …
+ VOLUME  156 GB liberi su 494 GB         ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
+ ULTIMA  ancora no                      ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
+ CONFIG. ~/Library/Application Sup…    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ ▶ 01  Pulizia dei file inutili
+      Cache, registri, Cestino, dati dei browser e resti dello sviluppo
+  02  Disinstalla applicazioni
+  03  File grandi e vecchi
+  04  File duplicati
+  05  Elementi di avvio
+  06  Uso del disco
+  07  Annulla
+
+  Configurazione: ~/Library/Application Support/broom/config.json (0 esclusioni,
+  0 regole disattivate)
+  ! un'impostazione nella configurazione ha un valore che broom non può usare: …
+  ! impostazione sconosciuta nella configurazione: "exlude"
+  ! Una parte della configurazione non è stata letta: la riga di comando non ri…
+
+
+
+  ↑/k  su   ↓/j  giù   enter  apri   s  impostazioni   ?  aiuto   q  esci

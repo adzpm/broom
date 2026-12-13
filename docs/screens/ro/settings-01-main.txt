@@ -1,0 +1,24 @@
+ ╱╱ broom   SETĂRI                                                    SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SETĂRI
+  Salvat în ~/Library/Application Support/broom/config.json
+
+▶   Limbă                           ‹ Automat (Română) ›
+    Animație                        Automată
+    Fișiere mari: cel puțin         100 MB
+    Fișiere vechi: neutilizate de   1y
+    Fișiere vechi: cel puțin        10 MB
+    Duplicate: cel puțin            1,0 MB
+    Excluderi                       0 căi
+    Reguli                          68 din 68 active
+
+  Automat urmează limba macOS și variabila LANG a terminalului. Opțiunea --
+  lang și BROOM_LANG au prioritate față de această setare.
+
+
+
+
+
+
+  ↑/k  sus   ↓/j  jos   ←/→  schimbă   esc  înapoi   ?  ajutor

@@ -1,0 +1,24 @@
+ ╱╱ broom   AJUSTES                                             SIMULADO  salvo
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  EXCLUSÕES
+
+  Caminhos que o broom nunca verifica nem remove, com tudo o que há dentro. Só
+  acrescentam proteção: o que o macOS e o broom protegem continua protegido,
+  seja o que for que esteja aqui.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  adicionar   d  remover   esc  voltar   ?  ajuda

@@ -1,0 +1,24 @@
+ ╱╱ broom   FICHIERS VOLUMINEUX ET ANCIENS               BAC À SABLE  confirmer
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NETTOYER 1 ÉLÉMENT · ≈ 15 Mo
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ Mo
+
+  Mis à la Corbeille  1 élément  ≈ 15 Mo
+  ! Fichiers anciens: Ancien ne veut pas dire inutile : regardez chacun d'eux.
+    Ils vont à la Corbeille, et 'broom undo' peut les y reprendre tant qu'ils
+    y sont.
+
+     15 Mo  Corbeille  ~/Downloads/[draft] cut*.mp4
+  Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  NETTOYER ┃   │ n  REVENIR │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+  y  oui, nettoyer   n/esc  revenir   ?  aide

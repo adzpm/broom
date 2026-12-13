@@ -1,0 +1,24 @@
+ ╱╱ broom   ELEMENTE DE PORNIRE                               SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DEZACTIVEAZĂ 1 AGENT DE LANSARE
+  Spune launchd să nu mai încarce fiecare agent și îl descarcă din această
+  sesiune. Nu se șterge nimic; e îl reactivează.
+  Sandbox: comenzile merg la un launchd simulat, nu la cel real.
+
+  com.example.updater
+      launchctl disable gui/501/com.example.updater
+      launchctl bootout gui/501/com.example.updater
+  Fiecare comandă e scrisă în jurnal înainte să ruleze.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  RULEAZĂ ACUM ┃   │ n  ÎNAPOI │
+  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  da, rulează   n/esc  înapoi   ?  ajutor

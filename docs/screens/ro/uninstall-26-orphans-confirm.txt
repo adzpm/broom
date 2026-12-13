@@ -1,0 +1,24 @@
+ ╱╱ broom   DEZINSTALEAZĂ › RESTURI ALE APLICAȚIILOR ȘTERSE   SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CURĂȚĂ 1 ELEMENT · ≈ 4,9 MB
+    █ █   █▀█
+  ≈ ▀▀█   ▀▀█
+      ▀ ▜ ▀▀▀ MB
+
+  Mutat în Coș  1 element  ≈ 4,9 MB
+  ! Resturi ale aplicațiilor șterse: Dacă una dintre aceste aplicații e
+    instalată doar unde broom nu se uită, își pierde setările și datele.
+
+    4,9 MB  în Coș  ~/Library/Application Support/com.gone.painter
+  Mărimile sunt estimări. Fiecare ștergere e scrisă în jurnal.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  CURĂȚĂ ACUM ┃   │ n  ÎNAPOI │
+  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+  y  da, curăță   n/esc  înapoi   ?  ajutor

@@ -1,0 +1,24 @@
+ ╱╱ broom   AJUSTES                                           PRUEBAS  guardado
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  EXCLUSIONES
+
+  Rutas que broom nunca analiza ni elimina, con todo lo que contienen. Solo
+  añaden protección: lo que macOS y broom protegen sigue protegido sea cual
+  sea lo que haya aquí.
+
+    ~/Music
+
+  ¿Dejar de proteger ~/Music? Entonces broom podrá analizarla y ofrecer su
+  contenido para limpiar.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  DEJAR DE PROTEGER ┃   │ n  MANTENER │
+  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+  y  no proteger   n  mantener

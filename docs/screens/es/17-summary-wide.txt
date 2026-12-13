@@ -1,0 +1,36 @@
+ INICIO     ~  PRUEBAS                    enter  analizar de nuevo               ██ ██  ██
+ VOLUMEN    151 GB libres de 494 GB       esc  atrás                            ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ ÚLTIMA VEZ aún no                        ?  ayuda                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ AHORA      Limpieza de basura · listo                                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LISTO · ≈ 83 MB liberados
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Eliminados  21 elementos
+
+  El espacio liberado es una estimación. Registro: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

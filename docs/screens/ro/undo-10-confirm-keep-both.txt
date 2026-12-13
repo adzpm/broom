@@ -1,0 +1,24 @@
+ ╱╱ broom   ANULARE                                           SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RESTAUREAZĂ 2 ELEMENTE · ≈ 3,5 MB
+  ! 1 element are acum altceva la calea originală și va fi pus alături, cu un
+    nume nou. Apasă b ca să-l lași în Coș.
+  ! 1 dosar a dispărut și va fi recreat: ~/Library/Developer/Xcode/Archives
+
+    2,6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 KB  nume nou  ~/.m2/repository/org 2
+  Nimic nu e înlocuit. Fiecare restaurare e scrisă în jurnal.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  RESTAUREAZĂ ACUM ┃   │ n  ÎNAPOI │
+  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+
+  y  da, restaurează   n/esc  înapoi   b  lasă în Coș   ?  ajutor

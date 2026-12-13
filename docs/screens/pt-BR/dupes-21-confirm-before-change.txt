@@ -1,0 +1,24 @@
+ ╱╱ broom   ARQUIVOS DUPLICADOS                             SIMULADO  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MOVER 3 CÓPIAS EXTRAS PARA A LIXEIRA · ≈ 31 MB
+  Uma cópia de cada um fica onde está. Logo antes de mover uma cópia, ela é
+  comparada de novo, byte a byte, com a que fica.
+
+  fica                  ~/Movies/trip-2024.mov
+  p/ Lixeira     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+
+  fica                  ~/Pictures/2023/IMG_0412.heic
+  p/ Lixeira    3,2 MB  ~/Downloads/IMG_0412.heic
+  p/ Lixeira    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Os tamanhos são estimativas: clones do APFS compartilham blocos. Para
+  desfazer: broom undo
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  MOVER P/ A LIXEIRA ┃   │ n  VOLTAR │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  sim, p/ Lixeira   n/esc  voltar   ?  ajuda

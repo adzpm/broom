@@ -1,0 +1,24 @@
+ ╱╱ broom   ELEMENTI DI AVVIO              SANDBOX  24 elementi · letto in 0,0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ · ▾ Elementi login                                                   4 elementi
+ ·     Example  ATTIVO
+ ·     ExampleHelper  ATTIVO
+ ·     Notes Plus  DISATTIVO NELLE IMPOSTAZIONI
+ ·     OldTool  ROTTO
+ · ▸ Elementi in background delle applicazioni                        1 elemento
+ · ▸ Agenti di avvio per tutti gli utenti                             2 elementi
+ · ▸ Daemon di avvio                                                  3 elementi
+▶·   macOS stesso  5 AGENTI E 3 DAEMON IN /SYSTEM, NON ELENCATI
+────────────────────────────────────────────────────────────────────────────────
+  macOS stesso
+  Parte di macOS: 5 agenti e 3 daemon in /System, non elencati. Non si possono
+  modificare e broom non li mostra.
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Sandbox: le Impostazioni di Sistema non si aprono da qui.
+
+  d  disattiva   e  attiva   x  togli rotti/vuoti   enter  dettagli   ?  aiuto

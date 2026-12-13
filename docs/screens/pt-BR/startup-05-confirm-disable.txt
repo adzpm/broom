@@ -1,0 +1,24 @@
+ ╱╱ broom   ITENS DE INICIALIZAÇÃO                          SIMULADO  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DESATIVAR 1 AGENTE DE INICIALIZAÇÃO
+  Diz ao launchd para não carregar cada agente de novo, e o descarrega desta
+  sessão. Nada é apagado; e o ativa de novo.
+  Ambiente simulado: os comandos vão para um launchd simulado, não para o real.
+
+  com.example.updater
+      launchctl disable gui/501/com.example.updater
+      launchctl bootout gui/501/com.example.updater
+  Cada comando é gravado no registro antes de ser executado.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  EXECUTAR AGORA ┃   │ n  VOLTAR │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  sim, executar   n/esc  voltar   ?  ajuda

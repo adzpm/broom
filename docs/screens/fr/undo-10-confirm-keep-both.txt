@@ -1,0 +1,24 @@
+ ╱╱ broom   ANNULER                                      BAC À SABLE  confirmer
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RESTAURER 2 ÉLÉMENTS · ≈ 3,5 Mo
+  ! 1 élément a maintenant autre chose à son chemin d'origine et sera mis à
+    côté sous un nouveau nom. Appuyez sur b pour le laisser à la Corbeille.
+  ! 1 dossier n'existe plus et sera recréé :
+    ~/Library/Developer/Xcode/Archives
+
+    2,6 Mo  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 Ko  nouveau nom  ~/.m2/repository/org 2
+  Rien n'est remplacé. Chaque restauration est écrite dans le journal.
+
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  RESTAURER ┃   │ n  REVENIR │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+
+
+  y  oui, restaurer   n/esc  revenir   b  laisser Corbeille   ?  aide

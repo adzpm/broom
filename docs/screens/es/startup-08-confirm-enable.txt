@@ -1,0 +1,24 @@
+ ╱╱ broom   ÍTEMS DE INICIO                                  PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ACTIVAR 1 AGENTE DE LANZAMIENTO
+  Deja que launchd cargue de nuevo cada agente, y lo carga ahora.
+  Entorno de pruebas: los comandos van a un launchd simulado, no al real.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  Cada comando se anota en el registro antes de ejecutarse.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  EJECUTAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  sí, ejecutar   n/esc  volver   ?  ayuda

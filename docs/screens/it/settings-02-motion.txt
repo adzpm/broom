@@ -1,0 +1,24 @@
+ ╱╱ broom   IMPOSTAZIONI                                              SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  IMPOSTAZIONI
+  Salvato in ~/Library/Application Support/broom/config.json
+
+    Lingua                      Automatica (Italiano)
+▶   Animazione                  ‹ Automatica ›
+    File grandi: almeno         100 MB
+    File vecchi: non usati da   1y
+    File vecchi: almeno         10 MB
+    Duplicati: almeno           1,0 MB
+    Esclusioni                  0 percorsi
+    Regole                      68 di 68 attive
+
+  Automatica si muove in un terminale, a meno che Riduci movimento non sia
+  attivo nelle impostazioni di Accessibilità di macOS. BROOM_REDUCED_MOTION=1
+  ferma sempre ogni movimento.
+
+
+
+
+
+  ↑/k  su   ↓/j  giù   ←/→  cambia   esc  indietro   ?  aiuto

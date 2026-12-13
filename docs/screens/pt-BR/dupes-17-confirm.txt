@@ -1,0 +1,24 @@
+ ╱╱ broom   ARQUIVOS DUPLICADOS                             SIMULADO  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MOVER 7 CÓPIAS EXTRAS PARA A LIXEIRA · ≈ 66 MB
+  Uma cópia de cada um fica onde está. Logo antes de mover uma cópia, ela é
+  comparada de novo, byte a byte, com a que fica.
+
+  fica                  ~/Movies/trip-2024.mov
+  p/ Lixeira     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+  p/ Lixeira     25 MB  ~/Downloads/trip-2024 (1).mov
+
+  fica                  ~/Pictures/2023/IMG_0412.heic
+  p/ Lixeira    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  p/ Lixeira    3,2 MB  ~/Downloads/IMG_0412.heic
+  p/ Lixeira    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+
+  fica                  ~/Music/01 intro (hard link).flac
+  Linhas 1 a 10 de 14. Use as setas para ver todas.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  MOVER P/ A LIXEIRA ┃   │ n  VOLTAR │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+  y  sim, p/ Lixeira   n/esc  voltar   ?  ajuda

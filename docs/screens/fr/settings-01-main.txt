@@ -1,0 +1,24 @@
+ ╱╱ broom   RÉGLAGES                                              BAC À SABLE
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RÉGLAGES
+  Enregistré dans ~/Library/Application Support/broom/config.json
+
+▶   Langue                               ‹ Automatique (Français) ›
+    Animation                            Automatique
+    Fichiers volumineux : au moins       100 Mo
+    Fichiers anciens : inactifs depuis   1y
+    Fichiers anciens : au moins          10 Mo
+    Doublons : au moins                  1,0 Mo
+    Exclusions                           0 chemin
+    Règles                               68 sur 68 activées
+
+  Automatique suit la langue de macOS et le LANG du terminal. L'option --lang
+  et BROOM_LANG l'emportent sur ce réglage.
+
+
+
+
+
+
+  ↑/k  haut   ↓/j  bas   ←/→  changer   esc  retour   ?  aide

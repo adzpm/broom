@@ -1,0 +1,24 @@
+ ACASĂ   ~  SANDBOX                       ██ ██  ██                            …
+ VOLUM   141 GB libere din 494 GB        ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
+ ULTIMA  încă nu                        ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
+ CONFIG. ~/Library/Application Sup…    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ ▶ 01  Curățarea gunoiului
+      Cache-uri, jurnale, Coș, date de browser și resturi de dezvoltare
+  02  Dezinstalează aplicații
+  03  Fișiere mari și vechi
+  04  Fișiere duplicate
+  05  Elemente de pornire
+  06  Spațiu pe disc
+  07  Anulare
+
+  Configurație: ~/Library/Application Support/broom/config.json (0 excluderi, 0
+  reguli dezactivate)
+  ! o setare din configurație are o valoare pe care broom nu o poate folosi: ru…
+  ! setare necunoscută în configurație: "exlude"
+  ! O parte din configurație n-a putut fi citită: linia de comandă nu șterge ni…
+
+
+
+  ↑/k  sus   ↓/j  jos   enter  deschide   s  setări   ?  ajutor   q  ieșire

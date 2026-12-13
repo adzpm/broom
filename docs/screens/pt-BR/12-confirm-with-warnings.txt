@@ -1,0 +1,24 @@
+ ╱╱ broom   LIMPEZA DE LIXO                                 SIMULADO  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LIMPAR 23 ITENS · ≈ 88 MB
+    █▀█ █▀█
+  ≈ █▀█ █▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Removido definitivamente  23 itens  ≈ 88 MB
+  ! Lixeira: Depois que a Lixeira é esvaziada, os itens não podem mais ser
+    recolocados.
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 MB  ~/Library/Caches/com.example.editor
+    1,9 MB  ~/Library/Caches/com.gone.painter
+    463 KB  ~/Library/Logs/Example App
+  Mostrando de 1 a 5 de 23. Use as setas para ver todos.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  LIMPAR AGORA ┃   │ n  VOLTAR │
+  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+  y  sim, limpar   n/esc  voltar   ?  ajuda

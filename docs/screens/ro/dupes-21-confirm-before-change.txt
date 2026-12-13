@@ -1,0 +1,24 @@
+ ╱╱ broom   FIȘIERE DUPLICATE                                 SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MUTĂ 3 COPII ÎN PLUS ÎN COȘ · ≈ 31 MB
+  O copie a fiecăruia rămâne unde este. Chiar înainte să fie mutată o copie, e
+  comparată încă o dată, octet cu octet, cu cea care rămâne.
+
+  rămâne            ~/Movies/trip-2024.mov
+  în Coș     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+
+  rămâne            ~/Pictures/2023/IMG_0412.heic
+  în Coș    3,2 MB  ~/Downloads/IMG_0412.heic
+  în Coș    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Mărimile sunt estimări: clonele APFS împart blocuri. Pentru anulare: broom
+  undo
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  MUTĂ ÎN COȘ ┃   │ n  ÎNAPOI │
+  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  da, în Coș   n/esc  înapoi   ?  ajutor

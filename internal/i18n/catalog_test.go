@@ -193,4 +193,4 @@ func TestShippedCatalogsAreComplete(t *testing.T) {
 
 // complete are the catalogs that translate every key. A language joins
 // when its catalog is whole.
-var complete = []string{"en", "ru", "de", "nl", "sv", "pl", "cs"}
+var complete = []string{"en", "ru", "de", "nl", "sv", "pl", "cs", "es", "pt-BR", "fr", "it", "ro"}

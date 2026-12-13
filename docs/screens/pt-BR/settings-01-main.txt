@@ -1,0 +1,24 @@
+ ╱╱ broom   AJUSTES                                                  SIMULADO
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AJUSTES
+  Salvo em ~/Library/Application Support/broom/config.json
+
+▶   Idioma                         ‹ Automático (Português (Brasil)) ›
+    Animação                       Automática
+    Arquivos grandes: pelo menos   100 MB
+    Arquivos antigos: sem uso há   1y
+    Arquivos antigos: pelo menos   10 MB
+    Duplicatas: pelo menos         1,0 MB
+    Exclusões                      0 caminho
+    Regras                         68 de 68 ativadas
+
+  Automático segue o idioma do macOS e o LANG do terminal. A opção --lang e
+  BROOM_LANG têm prioridade sobre este ajuste.
+
+
+
+
+
+
+  ↑/k  para cima   ↓/j  para baixo   ←/→  alterar   esc  voltar   ?  ajuda

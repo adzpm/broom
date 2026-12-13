@@ -1,0 +1,16 @@
+ ╱╱ broom   FILE DUPLICATI                                    SANDBOX  conferma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SPOSTA 7 COPIE EXTRA NEL CESTINO · ≈ 66 MB
+  Una copia di ciascuno resta dov'è. Subito prima di spostare una copia, viene
+  confrontata ancora una volta, byte per byte, con quella che resta.
+
+  resta                  ~/Pictures/2023/IMG_0412.heic
+  nel Cestino    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  nel Cestino    3,2 MB  ~/Downloads/IMG_0412.heic
+  nel Cestino    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Righe da 5 a 8 di 14. Scorri con le frecce per vederle tutte.
+
+   y  sposta nel Cestino     n  /  esc  indietro
+
+  y  sì, nel Cestino   n/esc  torna indietro   ?  aiuto

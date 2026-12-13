@@ -1,0 +1,24 @@
+ ╱╱ broom   ÍTEMS DE INICIO                                  PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DESACTIVAR 1 AGENTE DE LANZAMIENTO
+  Le dice a launchd que no cargue de nuevo cada agente, y lo descarga de esta
+  sesión. No se borra nada; e lo activa de nuevo.
+  Entorno de pruebas: los comandos van a un launchd simulado, no al real.
+
+  com.example.updater
+      launchctl disable gui/501/com.example.updater
+      launchctl bootout gui/501/com.example.updater
+  Cada comando se anota en el registro antes de ejecutarse.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  EJECUTAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  sí, ejecutar   n/esc  volver   ?  ayuda

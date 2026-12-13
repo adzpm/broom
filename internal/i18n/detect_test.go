@@ -36,7 +36,7 @@ func TestDetectionOrder(t *testing.T) {
 	env := func(vars map[string]string) func(string) string {
 		return func(k string) string { return vars[k] }
 	}
-	apple := func() []string { return []string{"fr-FR", "ru-RU", "en-RU"} }
+	apple := func() []string { return []string{"eo-001", "ru-RU", "en-RU"} }
 
 	cases := []struct {
 		name  string

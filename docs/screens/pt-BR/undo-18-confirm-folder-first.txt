@@ -1,0 +1,24 @@
+ ╱╱ broom   DESFAZER                                        SIMULADO  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RESTAURAR 1 ITEM · ≈ 4,1 KB
+
+    4,1 KB  ~/Movies/Project/raw.mov
+  Nada é substituído. Cada restauração é gravada no registro.
+
+  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  RESTAURAR AGORA ┃   │ n  VOLTAR │
+  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+  y  sim, restaurar   n/esc  voltar   ?  ajuda

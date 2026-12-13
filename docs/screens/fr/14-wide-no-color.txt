@@ -1,0 +1,36 @@
+ DOSSIER  ~  BAC À SABLE                                                         ██ ██  ██
+ VOLUME   154 Go libres sur 494 Go                                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ DERNIER  aucun                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ EN COURS Nettoyage des fichiers inutiles · analysé en 0,0 s                  ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Fichiers inutiles du système                     1 élément    5,3 Mo▌   Corbeille · prudence · supprimé
+ ◻   ▾ Corbeille  PRUDENCE                            1 élément    5,3 Mo▌   définitivement
+▶◻       old-installer.dmg                                         5,3 Mo▌   ~/.Trash/old-installer.dmg
+                                                                         ▌   Les éléments de la Corbeille ne peuvent
+                                                                         ▌   plus être remis à leur place une fois
+                                                                         ▌   celle-ci vidée.
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 83 Mo   COCHÉS 21 SUR 39   filtre : old-installer (échap l'efface)
+
+  space  cocher   enter  déplier   /  filtrer   c  nettoyer sélection   ?  aide

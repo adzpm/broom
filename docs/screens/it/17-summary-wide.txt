@@ -1,0 +1,36 @@
+ HOME   ~  SANDBOX                          enter  nuova scansione               ██ ██  ██
+ VOLUME 145 GB liberi su 494 GB             esc  indietro                       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ ULTIMA ancora no                           ?  aiuto                           ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ ORA    Pulizia dei file inutili · fatto                                      ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  FATTO · ≈ 83 MB liberati
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Rimossi  21 elementi
+
+  Lo spazio liberato è una stima. Registro: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

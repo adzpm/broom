@@ -1,0 +1,36 @@
+ INÍCIO     ~  SIMULADO                space  marcar                             ██ ██  ██
+ VOLUME     151 GB livres de 494 GB    enter  expandir                          ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ ÚLTIMA VEZ ainda não                  u  restaurar marcados                   ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ AGORA      Desfazer · 1 execução      ?  ajuda                               ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◼ ▾ 2026-12-13 20:06:29 · uninstall                     1 item    4,1 MB│   Execução de 2026-12-13 20:06:29 ·
+ ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
+                                                                         │   Movidos 1 item para a Lixeira, 4,1 MB.
+                                                                         │   Ainda lá: 1 item, 4,1 MB.
+                                                                         │   20261213T160629.061535000Z-57008
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ≈ 4,1 MB   MARCADOS 1 DE 1 RESTAURÁVEL

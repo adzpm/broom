@@ -1,0 +1,24 @@
+ ╱╱ broom   ELEMENTI DI AVVIO                                 SANDBOX  conferma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SPOSTA 1 LISTA DELLE PROPRIETÀ NEL CESTINO
+  Un agente rotto viene scaricato prima; un file vuoto non ha nulla da
+  scaricare. Nulla viene eliminato: 'broom undo' rimette a posto una lista
+  delle proprietà.
+  Sandbox: i comandi vanno a un launchd simulato, non a quello reale.
+
+  org.oldtool.helper
+      launchctl bootout gui/501/org.oldtool.helper
+      sposta nel Cestino: ~/Library/LaunchAgents/org.oldtool.helper.plist
+  Ogni comando viene scritto nel registro prima di essere eseguito.
+
+  ┏━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ESEGUI ORA ┃   │ n  INDIETRO │
+  ┗━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+  y  sì, esegui   n/esc  torna indietro   ?  aiuto

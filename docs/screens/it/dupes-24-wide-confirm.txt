@@ -1,0 +1,24 @@
+ ╱╱ broom   FILE DUPLICATI                                                        SANDBOX  conferma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SPOSTA 7 COPIE EXTRA NEL CESTINO · ≈ 66 MB
+  Una copia di ciascuno resta dov'è. Subito prima di spostare una copia, viene confrontata ancora
+  una volta, byte per byte, con quella che resta.
+
+  resta                  ~/Movies/trip-2024.mov
+  nel Cestino     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+  nel Cestino     25 MB  ~/Downloads/trip-2024 (1).mov
+
+  resta                  ~/Pictures/2023/IMG_0412.heic
+  nel Cestino    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  nel Cestino    3,2 MB  ~/Downloads/IMG_0412.heic
+  nel Cestino    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+
+  resta                  ~/Music/01 intro (hard link).flac
+  Righe da 1 a 10 di 14. Scorri con le frecce per vederle tutte.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  SPOSTA NEL CESTINO ┃   │ n  INDIETRO │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+  y  sì, nel Cestino   n/esc  torna indietro   ?  aiuto
