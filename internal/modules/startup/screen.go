@@ -2,7 +2,6 @@ package startup
 
 import (
 	"context"
-	"fmt"
 	"sync"
 	"time"
 
@@ -11,7 +10,6 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/ui"
@@ -153,7 +151,7 @@ func newScreen(m Module, deps ui.Deps) *screen {
 
 	filter := textinput.New()
 	filter.Prompt = "/ "
-	filter.Placeholder = "label, program or developer"
+	filter.Placeholder = i18n.T("startup.filter_placeholder")
 
 	return &screen{
 		mod:  m,
@@ -186,15 +184,16 @@ func (s *screen) Busy() bool { return s.state == stateWorking }
 func (s *screen) Status() string {
 	switch s.state {
 	case stateScanning:
-		return "scanning"
+		return i18n.T("flow.status_scanning")
 	case stateReview, stateDetails:
-		return fmt.Sprintf("%s · read in %.1fs", core.Plural(len(s.inv.Items), "item"), s.took.Seconds())
+		return i18n.T("startup.status_read", "items", i18n.N("flow.items", len(s.inv.Items)),
+			"seconds", i18n.Decimal(s.took.Seconds(), 1))
 	case stateConfirm:
-		return "confirm"
+		return i18n.T("flow.status_confirm")
 	case stateWorking:
-		return "working"
+		return i18n.T("startup.status_working")
 	case stateSummary:
-		return "done"
+		return i18n.T("flow.status_done")
 	default:
 		return ""
 	}
@@ -284,9 +283,9 @@ func (s *screen) update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 
 		return s, nil
 	case settingsMsg:
-		s.remark = "System Settings is open at Login Items & Extensions."
+		s.remark = i18n.T("startup.settings_opened")
 		if msg.err != nil {
-			s.remark = "System Settings could not be opened: " + msg.err.Error()
+			s.remark = i18n.T("startup.settings_not_opened", "error", i18n.Text(msg.err.Error()))
 		}
 
 		return s, nil
@@ -564,7 +563,7 @@ func (s *screen) chosen() []Item {
 func (s *screen) ask(action Action) {
 	items := s.chosen()
 	if len(items) == 0 {
-		s.remark = "Point at an item, or select some with space, then press the key again."
+		s.remark = i18n.T("startup.point_at")
 
 		return
 	}
@@ -580,7 +579,7 @@ func (s *screen) ask(action Action) {
 // nothing and says so.
 func (s *screen) openSettings() tea.Cmd {
 	if s.deps.Env.Sandboxed {
-		s.remark = "Sandbox: System Settings is not opened from here."
+		s.remark = i18n.T("startup.sandbox_settings")
 
 		return nil
 	}
@@ -600,7 +599,7 @@ func newTree(inv Inventory, theme ui.Theme) *ui.Tree {
 
 	for _, kind := range kinds {
 		group := &ui.Node{
-			Label:    kind.Title(),
+			Label:    i18n.Text(kind.Title()),
 			Expanded: kind == KindUserAgent || kind == KindLoginItem,
 			Disabled: kind != KindUserAgent,
 			Data:     kind,
@@ -630,10 +629,10 @@ func newTree(inv Inventory, theme ui.Theme) *ui.Tree {
 	}
 
 	if len(inv.Notes) > 0 {
-		group := &ui.Node{Label: "Not read", Tone: ui.ToneWarn, Expanded: true, Disabled: true}
+		group := &ui.Node{Label: i18n.T("startup.not_read"), Tone: ui.ToneWarn, Expanded: true, Disabled: true}
 
 		for _, note := range inv.Notes {
-			group.Children = append(group.Children, &ui.Node{Label: note, Disabled: true, Data: note})
+			group.Children = append(group.Children, &ui.Node{Label: i18n.Text(note), Disabled: true, Data: note})
 		}
 
 		roots = append(roots, group)
@@ -641,9 +640,9 @@ func newTree(inv Inventory, theme ui.Theme) *ui.Tree {
 
 	if inv.SystemAgents+inv.SystemDaemons > 0 {
 		roots = append(roots, &ui.Node{
-			Label: "macOS itself",
-			Badge: fmt.Sprintf("%s and %s under /System, not listed",
-				core.Plural(inv.SystemAgents, "agent"), core.Plural(inv.SystemDaemons, "daemon")),
+			Label: i18n.T("startup.macos_itself_label"),
+			Badge: i18n.T("startup.macos_itself_badge", "agents", i18n.N("startup.agents", inv.SystemAgents),
+				"daemons", i18n.N("startup.daemons", inv.SystemDaemons)),
 			Disabled: true,
 		})
 	}

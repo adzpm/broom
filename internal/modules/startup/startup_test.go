@@ -924,7 +924,7 @@ func TestKindsHaveNames(t *testing.T) {
 	seen := make(map[string]bool)
 
 	for _, kind := range append([]Kind{}, kinds...) {
-		for _, name := range []string{kind.Title(), kind.Slug(), kind.Where(), kind.short(), kind.one(), kind.about()} {
+		for _, name := range []string{kind.Title(), kind.Slug(), kind.Where(), kind.short(1), kind.one(), kind.about()} {
 			assert.NotEmpty(t, name)
 		}
 

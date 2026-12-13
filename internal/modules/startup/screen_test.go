@@ -236,7 +236,7 @@ func TestScreenListsEverythingByKind(t *testing.T) {
 	view := x.view()
 	assert.Contains(t, view, "◻ ▾ Your launch agents")
 	assert.Contains(t, view, " · ▾ Login items", "a group that cannot be changed has no box")
-	assert.Contains(t, view, "4 yours · 1 login · 1 agents for all · 1 daemons")
+	assert.Contains(t, view, "4 yours · 1 login · 1 agent for all · 1 daemon")
 	assert.NotContains(t, view, " B ", "nothing here is measured in bytes")
 }
 
@@ -365,7 +365,7 @@ func TestDisableShowsTheExactCommandsAndRunsThem(t *testing.T) {
 		"exactly the commands that were shown")
 
 	view = x.view()
-	assert.Contains(t, view, "DONE · 1 disabled")
+	assert.Contains(t, view, "DONE · 1 launch agent disabled")
 	assert.Contains(t, view, "ok  com.example.updater  disabled and unloaded")
 	assert.Contains(t, view, "ran: launchctl disable "+target)
 	assert.Contains(t, view, "ran: launchctl bootout "+target)
@@ -394,7 +394,7 @@ func TestDisableShowsTheExactCommandsAndRunsThem(t *testing.T) {
 	assert.Contains(t, whole, "launchctlbootstrap"+x.gui+path)
 
 	x.confirm()
-	assert.Contains(t, x.view(), "DONE · 1 enabled")
+	assert.Contains(t, x.view(), "DONE · 1 launch agent enabled")
 
 	x.finishScan(x.keys("enter"))
 	x.seek("com.example.updater")
@@ -448,7 +448,7 @@ func TestRemoveOfABrokenAgentOnScreen(t *testing.T) {
 	x.confirm()
 
 	view = x.view()
-	assert.Contains(t, view, "DONE · 1 moved to the Trash")
+	assert.Contains(t, view, "DONE · 1 launch agent moved to the Trash")
 	assert.Contains(t, view, "in the Trash: ~/.Trash/org.oldtool.helper.plist")
 	assert.False(t, envtest.Exists(t, path))
 	assert.True(t, envtest.Exists(t, x.env.HomePath(".Trash", "org.oldtool.helper.plist")))
@@ -522,7 +522,7 @@ func TestSelectedAgentsAreChangedTogether(t *testing.T) {
 
 	x.confirm()
 
-	assert.Contains(t, x.view(), "DONE · 2 disabled")
+	assert.Contains(t, x.view(), "DONE · 2 launch agents disabled")
 	assert.Len(t, x.sim.Changes(), 4)
 	assert.True(t, x.sim.IsDisabled(x.target("com.example.sync")))
 	assert.True(t, x.sim.IsDisabled(x.target("com.example.updater")))
@@ -539,7 +539,7 @@ func TestAFailureIsShownWithTheCommandThatFailed(t *testing.T) {
 	x.confirm()
 
 	view := x.view()
-	assert.Contains(t, view, "FINISHED WITH PROBLEMS · 0 disabled, 1 failed")
+	assert.Contains(t, view, "FINISHED WITH PROBLEMS · 0 launch agents disabled, 1 failed")
 	assert.Contains(t, view, "failed  com.example.updater")
 	assert.Contains(t, view, "ran: launchctl disable "+target)
 	assert.Contains(t, view, "failed: launchctl bootout "+target)

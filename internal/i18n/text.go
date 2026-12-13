@@ -83,8 +83,13 @@ func translateData(s *state, english string) string {
 // stays."), one sentence at a time, when it is not in the catalog as a
 // whole. A sentence that is not there either stays in English.
 func bySentence(english string) string {
-	parts := sentences(english)
+	parts, sep := sentences(english), " "
 	if len(parts) < 2 { //nolint:mnd // one sentence was looked for already
+		// A list the code joined with commas ("at login, on demand").
+		parts, sep = strings.Split(english, ", "), ", "
+	}
+
+	if len(parts) < 2 { //nolint:mnd // a single phrase was looked for already
 		return english
 	}
 
@@ -100,7 +105,7 @@ func bySentence(english string) string {
 		return english
 	}
 
-	return strings.Join(parts, " ")
+	return strings.Join(parts, sep)
 }
 
 // sentences splits a text after every full stop, question or
