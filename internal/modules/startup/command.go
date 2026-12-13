@@ -402,7 +402,7 @@ func (c command) change(ctx context.Context, cmd *cli.Command, action Action) er
 
 		return nil
 	case !cmd.Bool(flagYes):
-		err := c.ask(action, summary)
+		err := c.ask(ctx, action, summary)
 		if err != nil {
 			return err
 		}
@@ -446,7 +446,7 @@ func (c command) show(deps ui.Deps, plans []Plan) int {
 }
 
 // ask gets a yes from the terminal, or explains why it cannot.
-func (c command) ask(action Action, summary string) error {
+func (c command) ask(ctx context.Context, action Action, summary string) error {
 	if !c.ctx.Interactive() {
 		fmt.Fprintln(c.text())
 
@@ -455,8 +455,16 @@ func (c command) ask(action Action, summary string) error {
 
 	fmt.Fprintf(c.text(), "\n%s: run %s? [y/N] ", action.Verb(), summary)
 
-	answer, err := bufio.NewReader(c.ctx.In).ReadString('\n')
-	if err != nil && !errors.Is(err, io.EOF) {
+	// An interruption while it waits (Ctrl-C) is a no: the command ends
+	// there, and what is typed afterwards is not an answer.
+	answer, err := module.Answer(ctx, bufio.NewReader(c.ctx.In))
+
+	switch {
+	case ctx.Err() != nil:
+		fmt.Fprintln(c.text())
+
+		return fmt.Errorf("%w: interrupted", ErrDeclined)
+	case err != nil && !errors.Is(err, io.EOF):
 		return err
 	}
 

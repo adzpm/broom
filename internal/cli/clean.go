@@ -29,7 +29,11 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 
 	m := s.module
 
-	findings, rules, err := scan(ctx, m, s)
+	if m.Info().Explicit && len(cmd.StringSlice(pathFlag.Name)) == 0 {
+		return a.nothingNamed(s, cmd)
+	}
+
+	findings, rules, err := scan(ctx, m, &s)
 	if err != nil {
 		return err
 	}
@@ -40,6 +44,7 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	}
 
 	a.about(s)
+	a.warn(s)
 
 	items, err := a.items(ctx, s, findings, rules, cmd)
 	if err != nil {
@@ -66,13 +71,29 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 
 		return nil
 	case !cmd.Bool(yesFlag.Name):
-		err := a.ask(summary)
+		err := a.ask(ctx, summary)
 		if err != nil {
 			return err
 		}
 	}
 
 	return a.execute(ctx, s, accepted)
+}
+
+// nothingNamed answers 'clean' for a module that never chooses for the
+// user when no path was named. Such a module takes only what is
+// named, so there is nothing to take, and nothing to scan for either:
+// a search for duplicates reads the disk for minutes, and all of it
+// for an error.
+func (a *App) nothingNamed(s session, cmd *cli.Command) error {
+	err := knownRules(ruleIDs(cmd), ruleSet(s.module.Rules(s.env)))
+	if err != nil {
+		return err
+	}
+
+	a.about(s)
+
+	return a.needPaths(s)
 }
 
 // moduleSession is the session of a command that works with one
@@ -255,8 +276,10 @@ func verb(d core.Disposal) string {
 	return "remove"
 }
 
-// ask gets a yes from the terminal, or explains why it cannot.
-func (a *App) ask(summary string) error {
+// ask gets a yes from the terminal, or explains why it cannot. An
+// interruption while it waits (Ctrl-C) is a no: the command ends
+// there, and what is typed afterwards is not an answer.
+func (a *App) ask(ctx context.Context, summary string) error {
 	if !a.interactive() {
 		fmt.Fprintln(a.out)
 
@@ -265,7 +288,12 @@ func (a *App) ask(summary string) error {
 
 	fmt.Fprintf(a.out, "\nClean %s? Sizes are estimates. [y/N] ", summary)
 
-	answer, _ := bufio.NewReader(a.in).ReadString('\n')
+	answer, _ := module.Answer(ctx, bufio.NewReader(a.in))
+	if ctx.Err() != nil {
+		fmt.Fprintln(a.out)
+
+		return fmt.Errorf("%w: interrupted", ErrDeclined)
+	}
 
 	switch strings.ToLower(strings.TrimSpace(answer)) {
 	case "y", "yes":

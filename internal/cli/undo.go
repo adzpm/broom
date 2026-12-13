@@ -184,7 +184,7 @@ func (a *App) Undo(ctx context.Context, cmd *cli.Command) error {
 		a.about(s)
 	}
 
-	chosen, err := a.undoChoice(s, overview, opts, ways == 0)
+	chosen, err := a.undoChoice(ctx, s, overview, opts, ways == 0)
 	if err != nil || chosen == nil {
 		return err
 	}
@@ -200,10 +200,12 @@ func (a *App) Undo(ctx context.Context, cmd *cli.Command) error {
 
 // undoChoice works out what to restore. It returns nil when there is
 // nothing to do beyond the list it printed.
-func (a *App) undoChoice(s session, o history.Overview, opts undoOptions, list bool) (*choice, error) {
+func (a *App) undoChoice(
+	ctx context.Context, s session, o history.Overview, opts undoOptions, list bool,
+) (*choice, error) {
 	switch {
 	case list:
-		return a.undoList(s, o, opts)
+		return a.undoList(ctx, s, o, opts)
 	case len(opts.paths) > 0:
 		return a.undoPaths(s, o, opts.paths)
 	case opts.last:
@@ -274,7 +276,7 @@ func (a *App) undoPaths(s session, o history.Overview, paths []string) (*choice,
 }
 
 // undoList prints the runs and, in a terminal, asks which to restore.
-func (a *App) undoList(s session, o history.Overview, opts undoOptions) (*choice, error) {
+func (a *App) undoList(ctx context.Context, s session, o history.Overview, opts undoOptions) (*choice, error) {
 	runs := o.Runs
 	if !opts.all && len(runs) > recentRuns {
 		runs = runs[:recentRuns]
@@ -292,7 +294,13 @@ func (a *App) undoList(s session, o history.Overview, opts undoOptions) (*choice
 
 	fmt.Fprintf(a.out, "\nRestore which run? [1-%d, enter for none] ", len(runs))
 
-	answer, _ := opts.in.ReadString('\n')
+	answer, _ := module.Answer(ctx, opts.in)
+	if ctx.Err() != nil {
+		fmt.Fprintln(a.out)
+
+		return nil, fmt.Errorf("%w: interrupted", ErrUndoDeclined)
+	}
+
 	answer = strings.TrimSpace(answer)
 
 	if answer == "" {
@@ -398,7 +406,7 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 		fmt.Fprintf(a.out, "\n%s something else at the original path now. Restore next to it under a new name? [y/N] ",
 			counted(taken, "entry has", "entries have"))
 
-		if yes(opts.in) {
+		if yes(ctx, opts.in) {
 			fmt.Fprintln(a.out)
 
 			plan = chosen.overview.Plan(s.engine, offered, true)
@@ -429,7 +437,13 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 
 		fmt.Fprintf(a.out, "\nRestore %s? [y/N] ", summary)
 
-		if !yes(opts.in) {
+		if !yes(ctx, opts.in) {
+			if ctx.Err() != nil {
+				fmt.Fprintln(a.out)
+
+				return fmt.Errorf("%w: interrupted", ErrUndoDeclined)
+			}
+
 			return ErrUndoDeclined
 		}
 	}
@@ -491,9 +505,13 @@ func (a *App) undoRest(s session, rest []history.Entry, removed []safedelete.Rem
 	}
 }
 
-// yes reads an answer from the terminal.
-func yes(in *bufio.Reader) bool {
-	answer, _ := in.ReadString('\n')
+// yes reads an answer from the terminal. An interruption while it
+// waits (Ctrl-C) is a no, and so is every question after it.
+func yes(ctx context.Context, in *bufio.Reader) bool {
+	answer, _ := module.Answer(ctx, in)
+	if ctx.Err() != nil {
+		return false
+	}
 
 	answer = strings.ToLower(strings.TrimSpace(answer))
 

@@ -21,10 +21,10 @@ import (
 // hostile is a file name made to lie: it clears the screen, starts a
 // line of its own that reads like output of broom, goes back to the
 // start of the line, and turns the direction of what follows.
-const hostile = "evil\x1b[2J\x1b[31m\nremoved 9 GB  Documents\rall \u202egpj.exe"
+const hostile = "evil\x1b[2J\x1b[31m\nremoved 9 GB  Documents\rall \u202efdp.txt"
 
 // hostileShown is how any line of output writes that name.
-const hostileShown = `evil\x1b[2J\x1b[31m\nremoved 9 GB  Documents\rall \u202egpj.exe`
+const hostileShown = `evil\x1b[2J\x1b[31m\nremoved 9 GB  Documents\rall \u202efdp.txt`
 
 // assertPlain checks what a person reads: no character in it does
 // anything but draw, apart from the line feeds between the lines, and

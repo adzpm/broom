@@ -221,6 +221,9 @@ type session struct {
 	// settings given for it on the command line.
 	module module.Module
 	values map[string]string
+	// warnings are what the scan of the module said that is not a
+	// finding (module.ScanOptions.Warn): printed with the result.
+	warnings []string
 }
 
 // shown is a path as a line of output names it: in the ~ form, and
@@ -324,6 +327,17 @@ func (a *App) about(s session) {
 	}
 
 	fmt.Fprintln(a.out)
+}
+
+// warn prints what the scan had to say besides its findings.
+func (a *App) warn(s session) {
+	for _, text := range s.warnings {
+		fmt.Fprintf(a.out, "Warning: %s.\n", core.OneLine(text))
+	}
+
+	if len(s.warnings) > 0 {
+		fmt.Fprintln(a.out)
+	}
 }
 
 func (a *App) module(cmd *cli.Command) (module.Module, error) {

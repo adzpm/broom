@@ -4,17 +4,20 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/history/historytest"
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
@@ -372,4 +375,48 @@ func TestHelpAndVersion(t *testing.T) {
 	for _, want := range []string{"--dry-run", "--yes", "--rule", "--include-running"} {
 		assert.Contains(t, out, want)
 	}
+}
+
+// From the integration review of main: Ctrl-C at the question of
+// 'broom clean' did not end the command; a "y" typed afterwards was
+// taken as the answer. An interruption is a no, at once.
+func TestAnInterruptionAtTheQuestionEndsTheCommand(t *testing.T) {
+	e := fixture(t)
+
+	for _, args := range [][]string{{"clean"}, {"undo", "--last"}} {
+		// Something for undo to offer.
+		if args[0] == "undo" {
+			historytest.Trash(t, e, safedelete.New(e), e.HomePath("Documents", "thesis.docx"))
+		}
+
+		// A terminal nobody types in, and a run that is interrupted while
+		// the question stands.
+		nobody, typing := io.Pipe()
+
+		ctx, cancel := context.WithCancel(context.Background())
+		time.AfterFunc(100*time.Millisecond, cancel)
+
+		var out bytes.Buffer
+
+		root := New(WithEnv(e), WithOutput(&out), WithInput(nobody, true)).Root()
+		root.ErrWriter = &out
+
+		done := make(chan error, 1)
+
+		go func() { done <- root.Run(ctx, append([]string{"broom"}, args...)) }()
+
+		select {
+		case err := <-done:
+			require.Error(t, err, args)
+			assert.Contains(t, err.Error(), "interrupted", args)
+			assert.Contains(t, out.String(), "[y/N]", "%v: the question was asked", args)
+		case <-time.After(20 * time.Second):
+			t.Fatalf("%v: still waiting for an answer after the run was interrupted", args)
+		}
+
+		_ = typing.Close()
+	}
+
+	assert.True(t, exists(t, e, "Library/Caches/com.example.app"), "nothing was removed")
+	assert.False(t, exists(t, e, "Documents/thesis.docx"), "and nothing was restored")
 }

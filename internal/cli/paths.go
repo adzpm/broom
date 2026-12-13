@@ -134,10 +134,7 @@ func (a *App) named(
 ) ([]safedelete.Item, error) {
 	paths := cmd.StringSlice(pathFlag.Name)
 	if len(paths) == 0 {
-		fmt.Fprintf(a.out, "This module never chooses for you. Name each file with --path <absolute path>;\n"+
-			"'broom scan --module %s' lists what can be named.\n", s.module.Info().ID)
-
-		return nil, ErrNeedPaths
+		return nil, a.needPaths(s)
 	}
 
 	only := ruleIDs(cmd)
@@ -181,6 +178,15 @@ func (a *App) named(
 	}
 
 	return items, nil
+}
+
+// needPaths says how a module that never chooses for the user is told
+// what to take, and returns ErrNeedPaths.
+func (a *App) needPaths(s session) error {
+	fmt.Fprintf(a.out, "This module never chooses for you. Name each file with --path <absolute path>;\n"+
+		"'broom scan --module %s' lists what can be named.\n", s.module.Info().ID)
+
+	return ErrNeedPaths
 }
 
 // pickNamed finds what a named path stands for: a finding of the scan
