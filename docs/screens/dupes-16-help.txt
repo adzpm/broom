@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Duplicate files                         sandbox  searched in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+
+  Keys
+
+  space      select                      /          filter
+  enter      keep this                   r          search again
+  s          smart select                esc        back
+  c          to Trash
+  ?          help                        q          quit
+
+  ↑/k        up                          ctrl+c     quit at any time
+  ↓/j        down
+  pgup       page up
+  pgdn       page down
+  g          top
+  G          bottom
+  →/l        open
+  ←/h        close
+
+  a          select every extra copy
+  n          select none
+────────────────────────────────────────────────────────────────────────────────
+ ? or esc closes help

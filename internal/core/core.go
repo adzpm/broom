@@ -4,6 +4,7 @@
 package core
 
 import (
+	"context"
 	"io/fs"
 	"path"
 	"strings"
@@ -143,6 +144,16 @@ type Rule struct {
 	// Apps own the data. A finding of a rule whose app is running is
 	// marked and never selected silently.
 	Apps []App
+	// Guard, when set, is asked by the engine right before it acts on
+	// a finding of the rule, after every check of its own has passed.
+	// An error leaves the entry alone and is the reason reported. It
+	// is for what only the module knows about the moment of removal:
+	// the duplicate finder checks that the copy it keeps is still
+	// there and still identical. A guard reads; it never changes the
+	// disk. It may take its time: once it has agreed, the engine makes
+	// sure the entry is still the one it validated. A dry run does not
+	// ask it.
+	Guard func(ctx context.Context, f Finding) error
 }
 
 // Stamp is the identity of a filesystem entry at scan time. The engine

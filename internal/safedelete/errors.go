@@ -3,6 +3,7 @@ package safedelete
 import (
 	"errors"
 	"fmt"
+	"strings"
 
 	"golang.org/x/sys/unix"
 )
@@ -48,6 +49,9 @@ var (
 	ErrNoAccess = errors.New("no access")
 	// ErrIncomplete: a directory could not be emptied completely.
 	ErrIncomplete = errors.New("some entries inside could not be removed")
+	// ErrGuard: the guard of the rule held the entry back right before
+	// it would have gone. The reason is wrapped.
+	ErrGuard = errors.New("held back")
 	// ErrTestGuard: a test binary tried to act outside the temporary directory.
 	ErrTestGuard = errors.New("test binary refused to act outside the temporary directory")
 )
@@ -147,6 +151,8 @@ func Explain(err error) string {
 		return "not something its rule covers"
 	case errors.Is(err, ErrLog):
 		return "the removal log could not be written"
+	case errors.Is(err, ErrGuard):
+		return strings.TrimPrefix(err.Error(), ErrGuard.Error()+": ")
 	default:
 		return explainRestore(err)
 	}

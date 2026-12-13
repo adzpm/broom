@@ -6,7 +6,8 @@
 //
 //	{
 //	  "exclude": ["~/Library/Caches/com.example.keep"],
-//	  "rules": {"trash": false}
+//	  "rules": {"trash": false},
+//	  "duplicates": {"folders": ["~/Pictures", "/Volumes/Archive"], "min_size": 1000000}
 //	}
 //
 // A configuration that says something broom cannot honor is an error,
@@ -39,6 +40,11 @@ var (
 	ErrExclusionPattern = errors.New("exclusion is a pattern, and exclusions are plain paths")
 	// ErrUnknownRule: the file switches a rule that does not exist.
 	ErrUnknownRule = errors.New("unknown rule in the configuration")
+	// ErrDuplicatesFolder: a folder to search for duplicates is neither
+	// absolute nor starts with ~/.
+	ErrDuplicatesFolder = errors.New("folder to search for duplicates is not an absolute path")
+	// ErrDuplicatesMinSize: the smallest file to compare is negative.
+	ErrDuplicatesMinSize = errors.New("smallest duplicate size is negative")
 	// ErrTwoFiles: a configuration file exists in both places it may be.
 	ErrTwoFiles = errors.New("two configuration files; keep one")
 )
@@ -55,10 +61,23 @@ type Config struct {
 	// Rules switches single rules off (false) by ID. Rules not named
 	// are on.
 	Rules map[string]bool `json:"rules,omitempty"`
+	// Duplicates configures the duplicate finder.
+	Duplicates Duplicates `json:"duplicates,omitzero"`
 
 	// Path is the file the configuration was read from; empty when
 	// there is none.
 	Path string `json:"-"`
+}
+
+// Duplicates is what the duplicate finder searches. The zero value is
+// the default: the home directory, files of 1 MB and more.
+type Duplicates struct {
+	// Folders are searched instead of the home directory. A leading ~
+	// means the home directory. To leave a folder out, exclude it.
+	Folders []string `json:"folders,omitempty"`
+	// MinSize is the size in bytes of the smallest file compared.
+	// Zero means the default.
+	MinSize int64 `json:"min_size,omitempty"`
 }
 
 // Load reads the configuration of an environment. A missing file is
@@ -96,6 +115,19 @@ func Load(e env.Env) (Config, error) {
 		}
 
 		cfg.Exclude[i] = filepath.Clean(expanded)
+	}
+
+	for i, folder := range cfg.Duplicates.Folders {
+		expanded := e.Expand(folder)
+		if !filepath.IsAbs(expanded) {
+			return Config{}, fmt.Errorf("%s: %w: %q", path, ErrDuplicatesFolder, folder)
+		}
+
+		cfg.Duplicates.Folders[i] = filepath.Clean(expanded)
+	}
+
+	if cfg.Duplicates.MinSize < 0 {
+		return Config{}, fmt.Errorf("%s: %w: %d", path, ErrDuplicatesMinSize, cfg.Duplicates.MinSize)
 	}
 
 	return cfg, nil
