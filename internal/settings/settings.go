@@ -150,8 +150,8 @@ func checkSize(v string) error {
 
 // keys are the bindings of the screen.
 type keys struct {
-	Up, Down, Change, Back, Open, Edit, Accept, Cancel, Add, Remove, Toggle key.Binding
-	Yes, No                                                                 key.Binding
+	Up, Down, Change, Back, Open, Edit, Accept, Cancel, Add, Drop, Toggle key.Binding
+	Yes, No                                                               key.Binding
 }
 
 func newKeys() keys {
@@ -165,7 +165,7 @@ func newKeys() keys {
 		Accept: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("settings.key_save"))),
 		Cancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.cancel"))),
 		Add:    key.NewBinding(key.WithKeys("a", "+"), key.WithHelp("a", i18n.T("settings.key_add"))),
-		Remove: key.NewBinding(key.WithKeys("d", "x", "delete", "-"), key.WithHelp("d", i18n.T("settings.key_remove"))),
+		Drop:   key.NewBinding(key.WithKeys("d", "x", "delete", "-"), key.WithHelp("d", i18n.T("settings.key_remove"))),
 		Toggle: key.NewBinding(key.WithKeys("space"), key.WithHelp("space", i18n.T("settings.key_toggle"))),
 		Yes:    key.NewBinding(key.WithKeys("y"), key.WithHelp("y", i18n.T("settings.key_stop_protecting"))),
 		No:     key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n", i18n.T("settings.key_keep"))),
@@ -220,7 +220,7 @@ func (s *Screen) Keys() [][]key.Binding {
 	case s.editing != nil:
 		return [][]key.Binding{{k.Accept, k.Cancel}}
 	case s.view == viewExclusions:
-		return [][]key.Binding{{k.Add, k.Remove, k.Back}, {k.Up, k.Down}}
+		return [][]key.Binding{{k.Add, k.Drop, k.Back}, {k.Up, k.Down}}
 	case s.view == viewRules:
 		t := s.rules.Keys
 

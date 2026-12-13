@@ -3,6 +3,9 @@ package module
 import (
 	"bufio"
 	"context"
+	"strings"
+
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // Answer reads one line of an answer from in: what was typed after a
@@ -42,4 +45,26 @@ func Answer(ctx context.Context, in *bufio.Reader) (string, error) {
 	case <-ctx.Done():
 		return "", ctx.Err()
 	}
+}
+
+// Yes reports whether an answer to a [y/N] question is yes: y or yes,
+// and the words for yes of the language in force (д and да in Russian).
+// Anything else is no.
+func Yes(answer string) bool {
+	a := strings.ToLower(strings.TrimSpace(answer))
+	if a == "" {
+		return false
+	}
+
+	if a == "y" || a == "yes" {
+		return true
+	}
+
+	for _, word := range strings.Split(i18n.T("cli.yes_answers"), ",") {
+		if a == strings.ToLower(strings.TrimSpace(word)) {
+			return true
+		}
+	}
+
+	return false
 }

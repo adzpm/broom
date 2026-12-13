@@ -44,7 +44,7 @@ func ParseSize(text string) (int64, error) {
 
 	n, err := strconv.ParseFloat(t, 64)
 	if err != nil || n < 0 || n*factor > maxSize {
-		return 0, fmt.Errorf("%w: %q", ErrNotASize, text)
+		return 0, fmt.Errorf("%q is %w", text, ErrNotASize)
 	}
 
 	return int64(n * factor), nil

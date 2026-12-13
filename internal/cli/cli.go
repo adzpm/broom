@@ -200,8 +200,11 @@ func New(opts ...Option) *App {
 	return a
 }
 
-// Root builds the command tree.
+// Root builds the command tree, with its help in the language the run
+// will speak.
 func (a *App) Root() *cli.Command {
+	a.speakEarly()
+
 	root := &cli.Command{
 		Name:  shell.Name,
 		Usage: "sweep junk off a Mac, after showing what would go",
@@ -253,6 +256,8 @@ func (a *App) Root() *cli.Command {
 
 	// Modules that bring a command of their own (module.Commander).
 	root.Commands = append(root.Commands, a.moduleCommands()...)
+
+	translateHelp(root)
 
 	return root
 }
@@ -314,6 +319,25 @@ func (a *App) Interface(ctx context.Context, cmd *cli.Command) error {
 	_, err = tea.NewProgram(app, tea.WithContext(ctx)).Run()
 
 	return err
+}
+
+// speakEarly chooses the language for the help, before the arguments
+// are parsed; speak decides again once they are.
+func (a *App) speakEarly() {
+	flag := langArgument(osArgs())
+	if i18n.Match(flag) == "" {
+		flag = ""
+	}
+
+	var setting string
+
+	if e, err := a.env(); err == nil {
+		setting = config.Load(e).Language
+	}
+
+	tag := a.languageOf(flag, setting)
+	_ = i18n.Set(tag)
+	ui.SetLanguage(tag)
 }
 
 // speak chooses the language before any command runs: --lang or

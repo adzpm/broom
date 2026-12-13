@@ -9,6 +9,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -205,7 +206,7 @@ func (a *App) scanJSON(s session, findings []core.Finding, rules map[string]core
 
 func (a *App) scanText(s session, findings []core.Finding, rules map[string]core.Rule, taken map[string]bool) {
 	if len(findings) == 0 {
-		fmt.Fprintln(a.out, "Nothing to clean.")
+		fmt.Fprintln(a.out, i18n.T("cli.nothing_to_clean"))
 
 		return
 	}
@@ -226,18 +227,18 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 				fmt.Fprintln(a.out)
 			}
 
-			fmt.Fprintln(a.out, core.OneLine(category))
+			fmt.Fprintln(a.out, core.OneLine(i18n.Text(category)))
 		}
 
 		if f.RuleID != rule {
 			rule = f.RuleID
 
 			count, size := ruleTotals(findings, rule)
-			fmt.Fprintf(a.out, "  %s (%s) · %s · %s, %s\n", core.OneLine(r.Title), r.ID, r.Risk,
-				core.Plural(count, "item"), core.FormatBytes(size))
+			fmt.Fprintf(a.out, "  %s (%s) · %s · %s, %s\n", core.OneLine(i18n.Text(r.Title)), r.ID, riskWord(r.Risk),
+				i18n.N("flow.items", count), i18n.Bytes(size))
 		}
 
-		fmt.Fprintf(a.out, "    %8s  %s%s\n", core.FormatBytes(f.Size), s.shown(f.Path), remark(f, r))
+		fmt.Fprintf(a.out, "    %s  %s%s\n", padLeft(i18n.Bytes(f.Size), sizeColumn), s.shown(f.Path), remark(f, r))
 
 		total += f.Size
 
@@ -252,17 +253,15 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 	}
 
 	if s.module != nil && s.module.Info().Explicit {
-		fmt.Fprintf(a.out, "\nFound %s, ≈ %s. Nothing is chosen for you: clean a file by naming it,\n"+
-			"'broom clean --module %s --path <path>'.\n",
-			core.Plural(len(findings), "item"), core.FormatBytes(total), s.module.Info().ID)
+		fmt.Fprintln(a.out, "\n"+i18n.N("cli.scan.found_explicit", len(findings), "size", i18n.Bytes(total),
+			"module", s.module.Info().ID))
 	} else {
-		fmt.Fprintf(a.out, "\nFound %s, ≈ %s. 'broom clean' would take %s, ≈ %s.\n",
-			core.Plural(len(findings), "item"), core.FormatBytes(total),
-			core.Plural(selectedCount, "item"), core.FormatBytes(selected))
+		fmt.Fprintln(a.out, "\n"+i18n.N("cli.scan.found", len(findings), "size", i18n.Bytes(total),
+			"taken", i18n.N("flow.items", selectedCount), "taken_size", i18n.Bytes(selected)))
 	}
 
 	if blind > 0 {
-		fmt.Fprintf(a.out, "%s could not be read. %s\n", core.Plural(blind, "location"), core.FullDiskAccessHint)
+		fmt.Fprintln(a.out, i18n.N("cli.scan.unreadable", blind, "hint", i18n.Text(core.FullDiskAccessHint)))
 	}
 }
 
@@ -287,15 +286,15 @@ func ruleTotals(findings []core.Finding, rule string) (int, int64) {
 func remark(f core.Finding, rule core.Rule) string {
 	switch {
 	case f.Access == core.AccessNone:
-		return "  [no access]"
+		return "  [" + i18n.T("cli.scan.no_access") + "]"
 	case f.RunningApp != "":
-		return "  [in use by " + core.OneLine(f.RunningApp) + "]"
+		return "  [" + i18n.T("cli.scan.in_use_by", "app", core.OneLine(f.RunningApp)) + "]"
 	case f.Stays != "":
-		return "  [stays: " + core.OneLine(f.Stays) + "]"
+		return "  [" + i18n.T("cli.scan.stays", "why", core.OneLine(i18n.Text(f.Stays))) + "]"
 	case heldBack(f, rule):
-		return "  [not selected for you: check what it is]"
+		return "  [" + i18n.T("cli.scan.held_back") + "]"
 	case f.Access == core.AccessPartial:
-		return "  [partly readable]"
+		return "  [" + i18n.T("cli.scan.partly_readable") + "]"
 	default:
 		return ""
 	}
@@ -353,18 +352,20 @@ func (a *App) Rules(_ context.Context, cmd *cli.Command) error {
 			}
 
 			category = r.Category
-			fmt.Fprintln(a.out, category)
+			fmt.Fprintln(a.out, core.OneLine(i18n.Text(category)))
 		}
 
 		state := ""
 		if !s.cfg.Enabled(r.ID) {
-			state = "  [off in config]"
+			state = "  [" + i18n.T("cli.rules.off") + "]"
 		}
 
-		fmt.Fprintf(a.out, "  %-24s %-8s %-10s %s%s\n", r.ID, r.Risk, r.Disposal, core.OneLine(r.Title), state)
+		fmt.Fprintf(a.out, "  %-24s %s %s %s%s\n", r.ID, pad(riskWord(r.Risk), riskColumn),
+			pad(disposalWord(r.Disposal), disposalColumn), core.OneLine(i18n.Text(r.Title)), state)
 
 		if r.Risk == core.RiskCaution {
-			fmt.Fprintf(a.out, "  %-24s %-8s %-10s %s\n", "", "", "", core.OneLine(r.Caution))
+			fmt.Fprintf(a.out, "  %-24s %s %s %s\n", "", pad("", riskColumn), pad("", disposalColumn),
+				core.OneLine(i18n.Text(r.Caution)))
 		}
 	}
 

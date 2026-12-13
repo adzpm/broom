@@ -119,9 +119,113 @@ yes_move_to_trash = "yes, move to Trash"
 yes_restore = "yes, restore"
 yes_run = "yes, run"
 
+# What the command line prints for a person. JSON output, the names of
+# the commands and flags, and the removal log stay in English.
 [cli]
 # A warning on the command line; {text} is translated where it can be.
 warning = "Warning: {text}"
+# The line an error ends the program with.
+error = "error: {text}"
+# What counts as yes to a [y/N] question, besides y and yes, comma-separated.
+yes_answers = "y, yes"
+nothing_to_clean = "Nothing to clean."
+refused = "refused"
+disposal_trash = "trash"
+disposal_permanent = "permanent"
+
+# What happened to an entry, in the first column of a run.
+# At most 13 cells.
+[cli.outcome]
+removed = "removed"
+trashed = "trashed"
+skipped = "skipped"
+refused = "refused"
+failed = "failed"
+canceled = "canceled"
+restored = "restored"
+
+[cli.paths]
+needs_admin = "needs administrator rights, which broom does not use: it is listed, not removed, by path or by rule"
+stays = "stays ({why}): it is listed, not removed, by path or by rule"
+by_rule = "taken by its rule, not by path: --rule {rule}"
+need_paths = "This module never chooses for you. Name each file with --path <absolute path>;\n'broom scan --module {module}' lists what can be named."
+not_in_rules = "not in the rules named with --rule"
+not_absolute = "not an absolute path"
+not_clean = "not a clean path: write it without '.', '..' or '//'"
+inside_also_named = "inside {path}, also named"
+not_found = "not something this scan found"
+unreadable = "could not be read"
+in_use = "in use by {app}; add --include-running to take it anyway"
+
+[cli.scan]
+found_explicit.one = "Found {count} item, ≈ {size}. Nothing is chosen for you: clean a file by naming it,\n'broom clean --module {module} --path <path>'."
+found_explicit.other = "Found {count} items, ≈ {size}. Nothing is chosen for you: clean a file by naming it,\n'broom clean --module {module} --path <path>'."
+# {taken} is flow.items.
+found.one = "Found {count} item, ≈ {size}. 'broom clean' would take {taken}, ≈ {taken_size}."
+found.other = "Found {count} items, ≈ {size}. 'broom clean' would take {taken}, ≈ {taken_size}."
+unreadable.one = "{count} location could not be read. {hint}"
+unreadable.other = "{count} locations could not be read. {hint}"
+no_access = "no access"
+in_use_by = "in use by {app}"
+stays = "stays: {why}"
+held_back = "not selected for you: check what it is"
+partly_readable = "partly readable"
+
+[cli.rules]
+off = "off in config"
+
+[cli.clean]
+# {items} is flow.items.
+summary = "{items}, ≈ {size}"
+dry_run = "Dry run: {summary} would be cleaned. Nothing was changed."
+leave_alone = "leave alone"
+would_trash = "would trash"
+would_remove = "would remove"
+# Keep [y/N] as it is: y and the words of yes_answers are taken as yes.
+question = "Clean {summary}? Sizes are estimates. [y/N]"
+cleaned.one = "Cleaned {count} item, ≈ {size} freed. Log: {log}"
+cleaned.other = "Cleaned {count} items, ≈ {size} freed. Log: {log}"
+
+[cli.undo]
+which_run = "Restore which run? [1-{last}, enter for none]"
+nothing = "Nothing to undo: broom has not moved anything to the Trash."
+runs = "Runs that moved entries to the Trash, most recent first:"
+# Column heads of the list of runs. When: at most 19 cells; Module: 10;
+# Trashed: 18; Still in the Trash: 20.
+col_when = "When"
+col_module = "Module"
+col_trashed = "Trashed"
+col_in_trash = "Still in the Trash"
+col_run = "Run"
+older_not_shown.one = "{count} older run not shown; list them with --all."
+older_not_shown.other = "{count} older runs not shown; list them with --all."
+permanent_only.one = "{count} other run removed entries permanently and moved nothing to the Trash: nothing to restore there."
+permanent_only.other = "{count} other runs removed entries permanently and moved nothing to the Trash: nothing to restore there."
+unread_lines.one = "{count} line of the log could not be read and was skipped."
+unread_lines.other = "{count} lines of the log could not be read and were skipped."
+trash_unreadable = "The Trash could not be looked into. {hint}"
+how = "Restore a run with 'broom undo --run <run>', the most recent one with 'broom undo --last',\nsingle entries with 'broom undo <original path>'. Add --dry-run to look first."
+run_of = "Run of {when} ({module}, {run}):"
+occupied_question.one = "{count} entry has something else at the original path now. Restore next to it under a new name? [y/N]"
+occupied_question.other = "{count} entries have something else at the original path now. Restore next to it under a new name? [y/N]"
+dry_run = "Dry run: {summary} would be restored. Nothing was changed."
+question = "Restore {summary}? [y/N]"
+# The first column of the plan of a restore: at most 15 cells.
+not_restorable = "not restorable"
+leave_in_trash = "leave in Trash"
+would_restore = "would restore"
+would_create = "would create"
+created = "created"
+restored_as = "{reason}, as {path}"
+is_taken = "{path} is taken"
+pulled = "the folder of an entry below: it is in the Trash too and comes back first, with all it holds"
+keep_both_hint = "{reason}; --keep-both restores it next to that"
+folder_gone = "a folder that is gone"
+restored.one = "Restored {count} item, ≈ {size}."
+restored.other = "Restored {count} items, ≈ {size}."
+folders_made.one = "{count} folder was made again."
+folders_made.other = "{count} folders were made again."
+log = "Log: {log}"
 
 [cli.config]
 none = "Settings: none saved yet ({path} does not exist)"
@@ -358,7 +462,7 @@ more_see_log.other = "and {count} more, see the log"
 filter_placeholder = "name or path"
 # The state of a module, on the right of the title bar. Short.
 status_scanning = "scanning"
-status_scanned = "scanned in {seconds} s"
+status_scanned = "scanned in {seconds}s"
 status_checking = "checking"
 status_confirm = "confirm"
 status_cleaning = "cleaning"

@@ -28,7 +28,7 @@ func (s *Screen) exclusionsKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		s.exBand.To(s.excluded)
 	case key.Matches(msg, k.Add):
 		s.startEdit("~/")
-	case key.Matches(msg, k.Remove):
+	case key.Matches(msg, k.Drop):
 		if s.excluded >= n {
 			return s, nil
 		}

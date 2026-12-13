@@ -108,20 +108,29 @@ func TestPositionalArgumentsAreRefused(t *testing.T) {
 	}
 }
 
-// A rule switched off under a misspelled ID is an error, not a rule
-// that silently stays on.
-func TestMisspelledRuleInTheConfigurationStopsEverything(t *testing.T) {
+// A rule switched off under a misspelled ID is never a rule that
+// silently stays on: every command says so, and clean removes nothing
+// until it is fixed. Looking (scan, rules, a dry run) goes on, with
+// the warning in plain sight.
+func TestMisspelledRuleInTheConfigurationStopsCleaning(t *testing.T) {
 	e := fixture(t)
 
 	envtest.Mkdir(t, e.ConfigDir)
 	require.NoError(t, os.WriteFile(e.ConfigPath(),
 		[]byte(`{"rules": {"user_caches": false, "user-log": false}}`), 0o600))
 
-	for _, args := range [][]string{{"clean", "--yes"}, {"scan"}, {"rules"}, {"clean", "--dry-run"}} {
-		_, err := run(t, e, "", false, args...)
+	out, err := run(t, e, "", false, "clean", "--yes")
+	require.ErrorIs(t, err, config.ErrUnknownRule)
+	require.ErrorIs(t, err, ErrConfigNotInForce)
+	assert.Contains(t, err.Error(), "user-log, user_caches")
+	assert.Contains(t, out, "Warning: ")
+	assert.NotContains(t, out, "would remove")
 
-		require.ErrorIs(t, err, config.ErrUnknownRule, args)
-		assert.Contains(t, err.Error(), "user-log, user_caches")
+	for _, args := range [][]string{{"scan"}, {"clean", "--dry-run"}} {
+		out, err := run(t, e, "", false, args...)
+
+		require.NoError(t, err, args)
+		assert.Contains(t, out, "Warning: "+e.ConfigPath()+": unknown rule in the configuration: user-log, user_caches")
 	}
 
 	assert.True(t, exists(t, e, "Library/Caches/com.example.app/blob"))
@@ -138,7 +147,7 @@ func TestExclusionsThatProtectNothingAreNotSilent(t *testing.T) {
 		[]byte(`{"exclude": ["~/Library/Caches/com.example.*"]}`), 0o600))
 
 	_, err := run(t, e, "", false, "clean", "--yes")
-	require.ErrorIs(t, err, config.ErrExclusionPattern)
+	require.ErrorIs(t, err, config.ErrExclusionPattern, "an exclusion that protects nothing stops clean")
 	assert.True(t, exists(t, e, "Library/Caches/com.example.app/blob"))
 
 	require.NoError(t, os.WriteFile(e.ConfigPath(), []byte(`{"exclude": ["~/Library/Cache/pip"]}`), 0o600))
@@ -147,7 +156,7 @@ func TestExclusionsThatProtectNothingAreNotSilent(t *testing.T) {
 		out, err := run(t, e, "", false, args...)
 
 		require.NoError(t, err)
-		assert.Contains(t, out, "Configuration: ~/.config/broom/config.json (1 exclusion, 0 rules switched off)")
+		assert.Contains(t, out, "Configuration: ~/Library/Application Support/broom/config.json (1 exclusion, 0 rules switched off)")
 		assert.Contains(t, out, "Warning: the exclusion ~/Library/Cache/pip does not exist; check its spelling.")
 	}
 }
@@ -159,7 +168,7 @@ func TestEveryRunSaysWhichConfigurationItUses(t *testing.T) {
 		out, err := run(t, e, "", false, args...)
 
 		require.NoError(t, err)
-		assert.Contains(t, out, "Configuration: none (~/.config/broom/config.json does not exist)")
+		assert.Contains(t, out, "Configuration: none (~/Library/Application Support/broom/config.json does not exist)")
 	}
 
 	out, err := run(t, e, "", false, "scan", "--json")
