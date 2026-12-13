@@ -19,6 +19,7 @@ internal/module        the Module interface
 internal/registry      the list of modules, one file per module
 internal/modules/junk  the junk cleanup module (the reference module)
 internal/history       the removal log as an undo sees it: runs, and where each trashed entry stands
+internal/modules/large large and old files: rules narrowed per finding, own screen
 internal/modules/undo  the undo screen (listed as a module; it has no rules and removes nothing)
 internal/ui            theme, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, title bar, key hints, help overlay
@@ -47,6 +48,12 @@ code. Two things enforce it:
   parses every production source file and fails on a forbidden call. It runs
   with plain `go test`.
 - `forbidigo` in `.golangci.yml` reports the same calls at lint time.
+
+Running an external program is reserved the same way. Two files may,
+and only the programs named for them, by constants holding an absolute
+path: `internal/env/procs.go` (`ps`, `lsappinfo`) and
+`internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`), all
+read-only.
 
 A module describes what should go; the engine decides whether it may, and
 does it. If your module seems to need its own deletion, it needs a new
@@ -176,9 +183,10 @@ How to fill a finding:
 - `Stamp`: `safedelete.Stamp(path)`. The engine refuses a finding without
   one, and refuses one whose stamp no longer matches the disk: that is what
   makes "what is removed is what the user saw" true. The stamp is the type,
-  device, inode and creation time of the entry and, for a directory, its
+  device, inode and creation time of the entry; for a directory its
   modification time, so a directory that gained or lost a direct child
-  since the scan is refused too. Changes deeper inside are not seen; the
+  since the scan is refused too; for a regular file its modification time
+  and size, so a file written to in place since the scan is refused. Changes deeper inside are not seen; the
   interface warns when a scan is more than ten minutes old.
 - `Risk`: the rule's, unless the scan has a reason to hold one entry back.
   The junk module sets `core.RiskCaution` on caches of macOS services and
@@ -204,6 +212,45 @@ How to fill a finding:
 
 `Finding.Preselected()` and `Finding.Selectable()` are the single source of
 truth for selection; the interface and `broom clean` both use them.
+
+### Rules narrowed at scan time
+
+A module that works on files anywhere in the home folder (large files,
+duplicates) cannot declare fixed folders. It returns rules without `Roots`
+from `Rules`, so the engine refuses anything handed to it under them as
+they are, and implements `module.Scoped`:
+
+```go
+RuleFor(e env.Env, f core.Finding) core.Rule
+```
+
+`RuleFor` checks that the finding is one its scan would report and returns
+the rule with a single root, the finding's folder, and a single entry, the
+finding's name (escaped, so `*`, `?` and `[` in a name match only
+themselves). Anything else gets the rule without roots. `broom clean` and
+`FlowConfig.RuleFor` ask it for every item. See `internal/modules/large`.
+
+### Modules that never choose for you
+
+`Info.Explicit` marks a module none of whose findings is ever chosen for
+the user (large files, duplicates, disk usage). `broom clean` then takes
+nothing by rule, not even with `--rule` or `--yes`: only the absolute
+paths named with `--path`, each of which must be a selectable finding of
+the same scan (and not in use, unless `--include-running`). If any named
+path is refused, by this check or by the engine's plan, nothing is
+cleaned and the reasons are printed; `--dry-run` shows the same. The
+check is made before the run: an entry that changes while the run is
+under way is left alone, and what was already moved stays in the Trash
+and in the removal log. `--path` is an error
+for other modules. No module code is needed for this beyond the flag.
+
+### Settings from the command line
+
+A module whose scan takes values implements `module.Tunable`:
+`Settings() []module.Setting` (name, usage, default). Each becomes a flag
+of `scan` and `clean` (modules that use the same name share one flag); the
+values given reach `Scan` in `ScanOptions.Values`, and the module parses
+them. A setting given to a module that does not take it is an error.
 
 ## The safe-delete engine
 
@@ -491,6 +538,20 @@ func (m Module) Screen(deps ui.Deps) ui.Screen {
 duplicate set, by application). Put the `*core.Finding` in `Node.Data` of
 each leaf: the flow removes exactly the checked leaves whose data is a
 finding.
+
+Optional hooks, for modules that need more than the default:
+
+- `RuleFor`: the rule of each finding, for a `module.Scoped` module.
+- `InUse`: asked right before the confirmation which checked findings are
+  open in a running process. One not marked in use at the scan is marked
+  now, unchecked and left out; the user can select it again on its own.
+- `Details`: the details pane of a node, instead of the standard one.
+
+A module's own screen can wrap a flow: `Scanning()`, `Reviewing()` and
+`Current()` say where it is, and `Regroup()` builds the tree again with
+`Group` (after the module changed how it groups or sorts), keeping the
+selection, the filter and the cursor. `internal/modules/large/screen.go`
+does that.
 
 What the flow guarantees, so a module does not have to:
 

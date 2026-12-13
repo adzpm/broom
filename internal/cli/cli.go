@@ -151,7 +151,7 @@ func (a *App) Root() *cli.Command {
 			{
 				Name:   "scan",
 				Usage:  "list what could be cleaned; changes nothing",
-				Flags:  []cli.Flag{jsonFlag, moduleFlag},
+				Flags:  append([]cli.Flag{jsonFlag, moduleFlag}, a.settingFlags()...),
 				Action: a.Scan,
 			},
 			{
@@ -163,9 +163,16 @@ func (a *App) Root() *cli.Command {
 					"Entries a scan holds back on its own (caches of macOS services, folders it\n" +
 					"cannot attribute to an application) are never cleaned from the command line;\n" +
 					"select them in the interface.\n\n" +
+					"Modules that never choose for you (large) clean only the files named with\n" +
+					"--path, each of which must be something the scan found; --rule and\n" +
+					"--include-running alone take nothing there.\n\n" +
 					"Removes nothing unless --yes is given or the question is answered in a terminal.",
-				Flags:  []cli.Flag{dryRunFlag, yesFlag, ruleFlag, includeRunningFlag, moduleFlag},
+				Flags: append([]cli.Flag{dryRunFlag, yesFlag, ruleFlag, pathFlag, includeRunningFlag, moduleFlag},
+					a.settingFlags()...),
 				Action: a.Clean,
+				// A path may contain a comma: --path values are taken
+				// whole, --rule values are split by ruleIDs.
+				DisableSliceFlagSeparator: true,
 			},
 			{
 				Name:   "rules",
@@ -183,6 +190,10 @@ type session struct {
 	env    env.Env
 	cfg    config.Config
 	engine *safedelete.Engine
+	// module is the module the command works with, and values the
+	// settings given for it on the command line.
+	module module.Module
+	values map[string]string
 }
 
 // Interface opens the terminal interface.

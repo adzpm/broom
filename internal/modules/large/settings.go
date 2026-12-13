@@ -1,0 +1,203 @@
+package large
+
+import (
+	"errors"
+	"fmt"
+	"math"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/adzpm/broom/internal/core"
+)
+
+// Names of the settings, as flags of scan and clean.
+const (
+	settingMinSize    = "min-size"
+	settingOlderThan  = "older-than"
+	settingOldMinSize = "old-min-size"
+)
+
+// Settings decide what the scan reports.
+type Settings struct {
+	// MinSize makes a file large: at least this many bytes on disk.
+	MinSize int64
+	// OlderThan makes a file old: not used for at least this long.
+	OlderThan time.Duration
+	// OldMinSize leaves out old files smaller than this: a small file
+	// frees nothing worth a look.
+	OldMinSize int64
+}
+
+const (
+	megabyte = 1000 * 1000
+	day      = 24 * time.Hour
+	week     = 7 * day
+	// year and month are calendar averages, for ages shown and typed.
+	year  = 365 * day
+	month = 30 * day
+)
+
+// Defaults are the settings without any flag.
+func Defaults() Settings {
+	const largeMB, oldMB = 100, 10
+
+	return Settings{MinSize: largeMB * megabyte, OlderThan: year, OldMinSize: oldMB * megabyte}
+}
+
+// ErrBadSetting is returned for a setting that cannot be understood.
+var ErrBadSetting = errors.New("bad setting")
+
+// Apply returns the settings with the given values in place of the
+// defaults.
+func (s Settings) Apply(values map[string]string) (Settings, error) {
+	var err error
+
+	for name, value := range values {
+		switch name {
+		case settingMinSize:
+			s.MinSize, err = ParseSize(value)
+		case settingOldMinSize:
+			s.OldMinSize, err = ParseSize(value)
+		case settingOlderThan:
+			s.OlderThan, err = ParseAge(value)
+		default:
+			err = fmt.Errorf("%w: unknown setting %q", ErrBadSetting, name)
+		}
+
+		if err != nil {
+			return s, fmt.Errorf("--%s: %w", name, err)
+		}
+	}
+
+	return s, nil
+}
+
+// Describe says what the settings select, in a few words.
+func (s Settings) Describe() string {
+	return fmt.Sprintf("at least %s, or not opened or changed for %s and at least %s",
+		core.FormatBytes(s.MinSize), FormatAge(s.OlderThan), core.FormatBytes(s.OldMinSize))
+}
+
+// sizeUnits are decimal, as Finder and the rest of broom show sizes.
+var sizeUnits = []struct {
+	suffix string
+	factor float64
+}{
+	{"tb", 1e12}, {"t", 1e12},
+	{"gb", 1e9}, {"g", 1e9},
+	{"mb", 1e6}, {"m", 1e6},
+	{"kb", 1e3}, {"k", 1e3},
+	{"b", 1},
+}
+
+// ParseSize reads a size such as "100MB", "1.5 GB", "500m" or "2000000".
+// Units are decimal.
+func ParseSize(text string) (int64, error) {
+	t := strings.ToLower(strings.ReplaceAll(strings.TrimSpace(text), " ", ""))
+	factor := 1.0
+
+	for _, u := range sizeUnits {
+		if rest, ok := strings.CutSuffix(t, u.suffix); ok {
+			t, factor = rest, u.factor
+
+			break
+		}
+	}
+
+	n, err := strconv.ParseFloat(t, 64)
+	if err != nil || n < 0 || n*factor > 1e18 {
+		return 0, fmt.Errorf("%w: %q is not a size like 100MB or 1.5GB", ErrBadSetting, text)
+	}
+
+	return int64(n * factor), nil
+}
+
+// ageUnits are the units an age is typed in; m is months, as nobody
+// asks for files unused for minutes.
+var ageUnits = []struct {
+	suffix string
+	unit   time.Duration
+}{
+	{"years", year}, {"year", year}, {"y", year},
+	{"months", month}, {"month", month}, {"mo", month}, {"m", month},
+	{"weeks", week}, {"week", week}, {"w", week},
+	{"days", day}, {"day", day}, {"d", day},
+}
+
+// ParseAge reads an age such as "1y", "18m" (months), "6w" or "90d".
+func ParseAge(text string) (time.Duration, error) {
+	t := strings.ToLower(strings.ReplaceAll(strings.TrimSpace(text), " ", ""))
+
+	for _, u := range ageUnits {
+		if !strings.HasSuffix(t, u.suffix) {
+			continue
+		}
+
+		n, err := strconv.ParseFloat(strings.TrimSuffix(t, u.suffix), 64)
+		if err != nil || n <= 0 || n > 1000 {
+			break
+		}
+
+		return time.Duration(n * float64(u.unit)), nil
+	}
+
+	return 0, fmt.Errorf("%w: %q is not an age like 1y, 18m (months), 6w or 90d", ErrBadSetting, text)
+}
+
+// FormatAge renders an age in the largest unit that fits: "2.5 years",
+// "8 months", "3 weeks", "5 days".
+func FormatAge(d time.Duration) string {
+	switch {
+	case d >= year:
+		y := years(d)
+		if y == math.Trunc(y) {
+			return plural(int(y), "year")
+		}
+
+		return fmt.Sprintf("%.1f years", y)
+	case d >= month:
+		return plural(int(d/month), "month")
+	case d >= week:
+		return plural(int(d/week), "week")
+	default:
+		return plural(int(d/day), "day")
+	}
+}
+
+// ShortAge renders an age for a column: "2.5y", "8mo", "3w", "5d".
+func ShortAge(d time.Duration) string {
+	switch {
+	case d >= year:
+		y := years(d)
+		if y == math.Trunc(y) {
+			return fmt.Sprintf("%dy", int(y))
+		}
+
+		return fmt.Sprintf("%.1fy", y)
+	case d >= month:
+		return fmt.Sprintf("%dmo", int(d/month))
+	case d >= week:
+		return fmt.Sprintf("%dw", int(d/week))
+	case d >= day:
+		return fmt.Sprintf("%dd", int(d/day))
+	default:
+		return "today"
+	}
+}
+
+func plural(n int, unit string) string { return core.Plural(n, unit) }
+
+// tenYears is the age from which years are counted whole.
+const tenYears = 10
+
+// years is an age in years: rounded to one decimal place below ten
+// years, whole above.
+func years(d time.Duration) float64 {
+	y := float64(d) / float64(year)
+	if y >= tenYears {
+		return math.Floor(y)
+	}
+
+	return math.Round(y*tenYears) / tenYears
+}

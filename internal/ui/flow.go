@@ -29,6 +29,20 @@ type FlowConfig struct {
 	// Group arranges findings into a tree. Nil groups them by category
 	// and rule, see GroupByRule.
 	Group func(findings []core.Finding, rules map[string]core.Rule) []*Node
+
+	// RuleFor returns the rule the engine judges a finding by, for a
+	// module whose rules are narrowed to each finding at scan time.
+	// Nil looks the rule up by the finding's RuleID.
+	RuleFor func(f core.Finding) core.Rule
+	// InUse is asked, right before the confirmation, which of the
+	// checked findings are open in a running process now, by path, with
+	// what holds each. One that was not marked in use at the scan is
+	// marked now, unchecked and left out, so it is never taken
+	// silently. Nil skips the check.
+	InUse func(ctx context.Context, findings []core.Finding) (map[string]string, error)
+	// Details describes a node for the details pane, in lines of at
+	// most width columns. Nil, or a nil result, gives the standard pane.
+	Details func(n *Node, width int) []string
 }
 
 type flowState int
@@ -507,11 +521,17 @@ func (f *Flow) filterKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 type plan struct {
 	items   []safedelete.Item
 	refused []safedelete.Check
+	// notes are warnings about the plan as a whole.
+	notes []string
 }
 
 // errStarted is why an entry is left alone when its application was
 // not running at the scan and is now.
 var errStarted = errors.New("its application was started since the scan")
+
+// errOpened is why an entry is left alone when a process opened it
+// after the scan. It is marked in use now; selecting it again takes it.
+var errOpened = errors.New("opened by a running process since the scan, now marked in use")
 
 // makePlan asks the engine about every checked finding. Entries whose
 // application started after the scan are left alone: the user never
@@ -525,6 +545,7 @@ func (f *Flow) makePlan() plan {
 	// Without a process list there is nothing to compare with; the
 	// marks of the scan stand.
 	running, _ := f.deps.Env.Running(context.Background())
+	open := f.openNow(&p)
 
 	for _, n := range f.tree.Checked() {
 		finding, ok := n.Data.(*core.Finding)
@@ -532,10 +553,18 @@ func (f *Flow) makePlan() plan {
 			continue
 		}
 
-		item := safedelete.Item{Rule: f.rules[finding.RuleID], Finding: *finding}
+		item := safedelete.Item{Rule: f.ruleFor(*finding), Finding: *finding}
 
 		if finding.RunningApp == "" && startedSince(running, item) {
 			p.refused = append(p.refused, safedelete.Check{Item: item, Err: errStarted})
+
+			continue
+		}
+
+		if holder := open[finding.Path]; holder != "" && finding.RunningApp == "" {
+			markInUse(n, finding, holder)
+
+			p.refused = append(p.refused, safedelete.Check{Item: item, Err: errOpened})
 
 			continue
 		}

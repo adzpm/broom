@@ -21,31 +21,29 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
-	m, err := a.module(cmd)
+	s, err := a.moduleSession(cmd)
 	if err != nil {
 		return err
 	}
 
-	s, err := a.session()
-	if err != nil {
-		return err
-	}
+	m := s.module
 
 	findings, rules, err := scan(ctx, m, s)
 	if err != nil {
 		return err
 	}
 
-	only := cmd.StringSlice(ruleFlag.Name)
-	for _, id := range only {
-		if _, ok := rules[id]; !ok {
-			return fmt.Errorf("%w %q, see 'broom rules'", ErrUnknownRule, id)
-		}
+	err = knownRules(ruleIDs(cmd), rules)
+	if err != nil {
+		return err
 	}
 
 	a.about(s)
 
-	items := choose(findings, rules, only, cmd.Bool(includeRunningFlag.Name))
+	items, err := a.items(s, findings, rules, cmd)
+	if err != nil {
+		return err
+	}
 
 	// One plan serves the listing, the question and the run: what is
 	// printed here is what gets handed to the engine below.
@@ -53,6 +51,11 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	summary := fmt.Sprintf("%s, ≈ %s", core.Plural(len(accepted), "item"), core.FormatBytes(size))
 
 	switch {
+	case m.Info().Explicit && len(accepted) < len(items):
+		// Named paths go all together or not at all.
+		fmt.Fprintln(a.out)
+
+		return ErrPathsRefused
 	case len(accepted) == 0:
 		fmt.Fprintln(a.out, "Nothing to clean.")
 
@@ -69,6 +72,65 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	}
 
 	return a.execute(ctx, s, accepted)
+}
+
+// moduleSession is the session of a command that works with one
+// module and its settings.
+func (a *App) moduleSession(cmd *cli.Command) (session, error) {
+	m, err := a.module(cmd)
+	if err != nil {
+		return session{}, err
+	}
+
+	s, err := a.session()
+	if err != nil {
+		return session{}, err
+	}
+
+	s.module = m
+
+	s.values, err = a.settingValues(cmd, m)
+	if err != nil {
+		return session{}, err
+	}
+
+	return s, nil
+}
+
+// knownRules checks the rules named with --rule.
+func knownRules(only []string, rules map[string]core.Rule) error {
+	for _, id := range only {
+		if _, ok := rules[id]; !ok {
+			return fmt.Errorf("%w %q, see 'broom rules'", ErrUnknownRule, id)
+		}
+	}
+
+	return nil
+}
+
+// items are what clean hands to the engine: the paths named with
+// --path for a module that never chooses for the user, otherwise what
+// choose takes. Each carries the rule its module narrowed to it.
+func (a *App) items(
+	s session, findings []core.Finding, rules map[string]core.Rule, cmd *cli.Command,
+) ([]safedelete.Item, error) {
+	var items []safedelete.Item
+
+	switch {
+	case s.module.Info().Explicit:
+		named, err := a.named(s, findings, rules, cmd)
+		if err != nil {
+			return nil, err
+		}
+
+		items = named
+	case len(cmd.StringSlice(pathFlag.Name)) > 0:
+		return nil, ErrPathNotHere
+	default:
+		items = choose(findings, rules, ruleIDs(cmd), cmd.Bool(includeRunningFlag.Name))
+	}
+
+	return scoped(s, items), nil
 }
 
 // list prints the plan and returns the items the engine accepts, with

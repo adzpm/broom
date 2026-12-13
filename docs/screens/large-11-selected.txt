@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Large and old files              sandbox  by folder, oldest first
+────────────────────────────────────────────────────────────────────────────────
+  [x]      5.8y  other    report-2021.pdf                                  13 MB
+  [ ] ▾ ~/Music                                                 1 item     26 MB
+  [ ]      4.3y  other    demo take 3.wav                                  26 MB
+  [ ] ▾ ~/Documents/backups                                     1 item    136 MB
+  [ ]        4y  archive  photos-2022.zip                                 136 MB
+  [-] ▾ ~/Downloads                                            3 items    287 MB
+▌ [x]      3.7y  video    [draft] cut*.mp4                                 15 MB
+  [ ]      2.5y  image    ubuntu-24.04-desktop.iso                        157 MB
+  [ ]     today  install  Zoom.pkg                                        115 MB
+  [x] ▾ ~/Desktop                                               1 item    126 MB
+  [x]     today  video    Screen Recording.mov  in use                    126 MB
+────────────────────────────────────────────────────────────────────────────────
+  [draft] cut*.mp4
+  ~/Downloads
+  Video · 15 MB · moved to Trash
+  Last opened 3.7 years ago, 1 Apr 2023, as macOS recorded it.
+  Listed as old: not opened for 1 year or more. Modified 1 Apr 2023.
+
+────────────────────────────────────────────────────────────────────────────────
+ Selected 4 of 8 · ≈ 405 MB
+────────────────────────────────────────────────────────────────────────────────
+ space select  ·  / filter  ·  c clean selected  ·  s sort  ·  v view  ·  ? help

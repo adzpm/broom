@@ -104,7 +104,7 @@ func (f *Flow) viewReview() string {
 
 		f.tree.SetSize(treeWidth, bodyHeight)
 
-		side := Box(f.details(sideText), sideText, bodyHeight)
+		side := Box(f.paneLines(sideText), sideText, bodyHeight)
 		sep := strings.TrimSuffix(strings.Repeat(th.Rule.Render("│")+"\n", bodyHeight), "\n")
 
 		body := lipgloss.JoinHorizontal(lipgloss.Top, f.tree.View(), sep, " ", side)
@@ -130,7 +130,7 @@ func (f *Flow) viewReview() string {
 	lines = append(lines, th.Line(f.width))
 
 	if detailHeight > 0 {
-		lines = append(lines, strings.Split(Box(f.details(f.width), f.width, detailHeight), "\n")...)
+		lines = append(lines, strings.Split(Box(f.paneLines(f.width), f.width, detailHeight), "\n")...)
 	}
 
 	lines = append(lines, th.Line(f.width), bottom)
@@ -332,7 +332,7 @@ func (f *Flow) viewConfirm() []string {
 
 // warnings is what the user should know before saying yes.
 func (f *Flow) warnings(c confirmation) []string {
-	warnings := append([]string{}, c.cautions...)
+	warnings := append(append([]string{}, c.cautions...), f.plan.notes...)
 
 	if len(c.running) > 0 {
 		warnings = append(warnings,
@@ -510,6 +510,15 @@ func (f *Flow) viewSummary() []string {
 	if noAccess(o.failed) {
 		for _, l := range Wrap(core.FullDiskAccessHint, f.textWidth()) {
 			lines = append(lines, margin+th.Warn.Render(l))
+		}
+
+		lines = append(lines, "")
+	}
+
+	if o.trashed > 0 {
+		for _, l := range Wrap("Changed your mind? broom undo moves back from the Trash what this run put "+
+			"there, while it is still in it.", f.textWidth()) {
+			lines = append(lines, margin+l)
 		}
 
 		lines = append(lines, "")

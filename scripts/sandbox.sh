@@ -84,6 +84,56 @@ fill "$HOME_DIR/.ssh/id_ed25519" 1
 fill "$L/Keychains/login.keychain-db" 60
 fill "$L/Preferences/com.example.editor.plist" 4
 
+# Large and old files. Big files are written as zeros, which is quick.
+# Old ones get timestamps from years ago and the record macOS keeps of
+# the last opening (a fixture just written has a fresh change time, so
+# without that record its age would not be known).
+big() {
+	mkdir -p "$(dirname "$1")"
+	dd if=/dev/zero of="$1" bs=1048576 count="$2" 2>/dev/null
+}
+le64() { # le64 <n>: n as 8 bytes, little-endian, in hex
+	n=$1 i=0 hex=""
+	while [ $i -lt 8 ]; do hex="$hex$(printf '%02x' $((n % 256)))"; n=$((n / 256)); i=$((i + 1)); done
+	printf '%s' "$hex"
+}
+old() {
+	touch -a -m -t "$1" "$2"
+	sec=$(date -j -f %Y%m%d%H%M "$1" +%s)
+	xattr -wx 'com.apple.lastuseddate#PS' "$(le64 "$sec")$(le64 0)" "$2"
+}
+big "$HOME_DIR/Movies/Holiday 2019.mov" 240
+old 202001151200 "$HOME_DIR/Movies/Holiday 2019.mov"
+ln "$HOME_DIR/Movies/Holiday 2019.mov" "$HOME_DIR/Movies/Holiday 2019 (same file).mov"
+big "$HOME_DIR/Downloads/ubuntu-24.04-desktop.iso" 150
+old 202406011200 "$HOME_DIR/Downloads/ubuntu-24.04-desktop.iso"
+big "$HOME_DIR/Downloads/Zoom.pkg" 110
+big "$HOME_DIR/Documents/backups/photos-2022.zip" 130
+old 202212311200 "$HOME_DIR/Documents/backups/photos-2022.zip"
+big "$HOME_DIR/Desktop/Screen Recording.mov" 120
+big "$HOME_DIR/Documents/old/report-2021.pdf" 12
+old 202103011200 "$HOME_DIR/Documents/old/report-2021.pdf"
+big "$HOME_DIR/Music/demo take 3.wav" 25
+old 202209011200 "$HOME_DIR/Music/demo take 3.wav"
+big "$HOME_DIR/Downloads/[draft] cut*.mp4" 14
+old 202304011200 "$HOME_DIR/Downloads/[draft] cut*.mp4"
+big "$HOME_DIR/Downloads/recent-notes.zip" 30
+ln -s "$HOME_DIR/Movies/Holiday 2019.mov" "$HOME_DIR/Desktop/Holiday link.mov"
+# Old files where the large file scan must not look.
+for f in "Pictures/Photos Library.photoslibrary/originals/IMG_0001.heic" \
+	"Applications/Tool.app/Contents/MacOS/tool" \
+	"projects/app/.git/objects/pack/pack-1.pack" \
+	"projects/app/node_modules/electron/dist/Electron" \
+	".cache/huggingface/model.bin" \
+	"Library/Caches/old-big.bin" \
+	"Documents/Talk.key/Data/movie.mov" \
+	"Documents/Image-Line/Downloads/LibTorch/libtorch_cpu.dylib" \
+	"projects/api/venv/lib/python3.12/site-packages/grpc/cygrpc.so" \
+	"Documents/Dropbox/shared.mov"; do
+	big "$HOME_DIR/$f" 11
+	old 201901011200 "$HOME_DIR/$f"
+done
+
 # A link out of the caches: the link may go, its target must stay.
 ln -s "$HOME_DIR/Documents" "$L/Caches/link-to-documents"
 

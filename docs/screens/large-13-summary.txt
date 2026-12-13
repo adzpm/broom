@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Large and old files                                 sandbox  done
+────────────────────────────────────────────────────────────────────────────────
+
+  Done · ≈ 0 B freed
+
+  Trashed    3 items    ≈ 390 MB now in the Trash
+
+  Changed your mind? broom undo moves back from the Trash what this run put
+  there, while it is still in it.
+
+  Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ enter scan again  ·  esc back  ·  ? help

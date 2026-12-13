@@ -1,0 +1,34 @@
+ ╱╱ broom  ›  Large and old files                                                                           sandbox  by type, largest first
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  [ ] ▾ Video                                                               2 items    266 MB│   Holiday 2019.mov
+▌ [ ]      6.9y  ~/Movies/Holiday 2019.mov                                             252 MB│   ~/Movies
+  [ ]      3.7y  ~/Downloads/[draft] cut*.mp4  in use                                   15 MB│   Video · 252 MB · moved to Trash
+  [ ] ▾ Archive                                                              1 item    136 MB│   This file has 2 names (hard links).
+  [ ]        4y  ~/Documents/backups/photos-2022.zip                                   136 MB│   Trashing this one frees no space while
+  [ ] ▾ Disk image                                                           1 item    157 MB│   another remains.
+  [ ]      2.5y  ~/Downloads/ubuntu-24.04-desktop.iso                                  157 MB│   Last opened 6.9 years ago, 15 Jan 2020, as
+  [ ] ▾ Installer                                                            1 item    115 MB│   macOS recorded it.
+  [ ]     today  ~/Downloads/Zoom.pkg                                                  115 MB│   Listed as large: at least 100 MB, and old:
+  [ ] ▾ Other                                                                1 item     26 MB│   not opened for 1 year or more. Modified 15
+  [ ]      4.3y  ~/Music/demo take 3.wav                                                26 MB│   Jan 2020.
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+                                                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Selected 0 of 6 · ≈ 0 B
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ space select  ·  / filter  ·  c clean selected  ·  s sort  ·  v view  ·  ? help
