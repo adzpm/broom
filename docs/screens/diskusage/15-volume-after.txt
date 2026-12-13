@@ -1,0 +1,24 @@
+ ╱╱ broom   DISK USAGE                                            SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DONE · ≈ 3.1 MB to the Trash
+    ▀▀█   ▀█
+  ≈  ▀█    █
+    ▀▀▀ ▀ ▀▀▀ MB
+
+  Trashed  1 item  ≈ 3.1 MB now in the Trash
+
+  Changed your mind? broom undo moves back from the Trash what this run put
+  there, while it is still in it.
+
+  Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+  esc  back   ?  help

@@ -6,9 +6,9 @@
     4.1 MB  /sandbox/Applications/Example Viewer.app
   Nothing is replaced. Every restore is written to the log.
 
-   y  restore now     n  /  esc  go back
-
-
+  ┏━━━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  RESTORE NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━━━┛   └────────────┘
 
 
 

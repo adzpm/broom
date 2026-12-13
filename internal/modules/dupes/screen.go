@@ -113,6 +113,9 @@ type Screen struct {
 	// Summary.
 	results []safedelete.Result
 	runErr  error
+
+	// band is the cursor's band in the list of folders, gliding.
+	band ui.Glide
 }
 
 func newScreen(deps ui.Deps, opts Options) *Screen {
@@ -123,6 +126,7 @@ func newScreen(deps ui.Deps, opts Options) *Screen {
 		theme: theme,
 		keys:  defaultKeys(),
 		spin:  ui.NewSpinner(ui.NewTheme(deps.Dark)),
+		band:  ui.NewGlide(),
 		input: textinput.New(),
 		opts:  opts,
 		tree:  ui.NewTree(nil, theme),
@@ -414,8 +418,10 @@ func (s *Screen) setupKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		return s, s.startSearch()
 	case key.Matches(msg, s.keys.Up):
 		s.cursor = max(s.cursor-1, 0)
+		s.band.To(s.cursor)
 	case key.Matches(msg, s.keys.Down):
 		s.cursor = min(s.cursor+1, max(len(s.opts.Folders)-1, 0))
+		s.band.To(s.cursor)
 	case key.Matches(msg, s.keys.Add):
 		return s, s.ask(typingFolder, "Folder: ", "~/")
 	case key.Matches(msg, s.keys.Drop):

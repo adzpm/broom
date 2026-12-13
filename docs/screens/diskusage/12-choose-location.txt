@@ -1,0 +1,24 @@
+ ╱╱ broom   DISK USAGE                                                SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CHOOSE WHAT TO MEASURE
+
+▶ Home folder  ~  ·  167 GB available of 494 GB
+    Everything in ~.
+
+  Whole disk  /sandbox  ·  167 GB available of 494 GB
+    The system volume, read-only: outside your home folder broom only measures.
+
+  BroomTestVol  /sandbox/Volumes/BroomTestVol  ·  55 MB available…
+    Another volume, measured on its own.
+
+
+
+
+
+
+
+
+
+
+  enter  measure   esc  back   ?  help

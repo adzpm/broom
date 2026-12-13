@@ -15,10 +15,10 @@
   to Trash    3.2 MB  ~/Pictures/unsorted/IMG_0412.heic
 
   stays               ~/Music/01 intro (hard link).flac
-  to Trash    5.3 MB  ~/Music/album (backup)/01 intro.flac
+  Lines 1 to 10 of 14. Scroll with the arrow keys to see all of them.
 
-  Lines 1 to 12 of 14. Scroll with the arrow keys to see all of them.
-
-   y  move to the Trash     n  /  esc  go back
+  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  MOVE TO THE TRASH ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └────────────┘
 
   y  yes, move to Trash   n/esc  go back   ?  help

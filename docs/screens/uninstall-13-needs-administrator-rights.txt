@@ -1,0 +1,24 @@
+ ╱╱ broom   UNINSTALL › EXAMPLE EDITOR                 SANDBOX  scanned in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Needs administrator rights, not removed                    1 item    4.1 kB
+▶·     /Library/LaunchDaemons/com.example.editor.daemon.plist  NEEDS A…   4.1 kB
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  System-wide leftovers and locked applications · caution · not removed
+  /sandbox/Library/LaunchDaemons/com.example.editor.daemon.plist
+  broom does not use administrator rights: none of this is removed.
+  Its name starts with the bundle identifier com.example.editor. It is in a
+  system-wide folder, which needs administrator rights. broom does not use them.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   SELECTED 15 OF 21   filter: daemon (esc clears)
+
+  space  select   enter  expand   /  filter   c  clean selected   ?  help

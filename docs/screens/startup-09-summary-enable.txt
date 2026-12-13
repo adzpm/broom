@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                                         SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DONE · 1 enabled
+
+  ok  com.example.updater  enabled and loaded
+      ran: launchctl enable gui/501/com.example.updater
+      ran: launchctl bootstrap gui/501 /sandbox/Users/sandbox/
+        Library/LaunchAgents/com.example.updater.plist
+
+  Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  back to the list   ?  help

@@ -1,0 +1,24 @@
+ ╱╱ broom   DISK USAGE                                SANDBOX  measured in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ~ › Library
+  ≥ 172 MB  · 195 items · sorted by name
+────────────────────────────────────────────────────────────────────────────────
+▶     4.1 kB    0.0%  ────────────────  Application Scripts/
+       62 MB   35.8%  ━━━━━━──────────  Application Support/
+       79 MB   46.1%  ━━━━━━━╸────────  Caches/
+      2.2 MB    1.2%  ╸───────────────  Containers/
+      4.1 kB    0.0%  ────────────────  Cookies/
+       26 MB   15.2%  ━━╸─────────────  Developer/
+      1.6 MB    1.0%  ╸───────────────  Group Containers/
+      127 kB    0.1%  ────────────────  HTTPStorages/
+       61 kB    0.0%  ────────────────  Keychains/
+       53 kB    0.0%  ────────────────  LaunchAgents/
+     unknown          ────────────────  Locked/  [no access]
+      725 kB    0.4%  ────────────────  Logs/
+       29 kB    0.0%  ────────────────  Preferences/
+────────────────────────────────────────────────────────────────────────────────
+ 3 items · enter opens it
+ Volume: 494 GB, 327 GB used, 167 GB available (apfs)
+ APFS: approximate totals. Purgeable space and snapshots are not shown.
+
+  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help

@@ -1,0 +1,24 @@
+ ╱╱ broom   JUNK CLEANUP                                       SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CLEAN 1 ITEM · ≈ 5.3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▀ ▀▀▀ MB
+
+  Removed permanently  1 item  ≈ 5.3 MB
+  ! Trash: Items in the Trash can no longer be put back once it is emptied.
+
+    5.3 MB  ~/.Trash/old-installer.dmg
+  Sizes are estimates. Every removal is written to the log.
+
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+
+  y  yes, clean   n/esc  go back   ?  help

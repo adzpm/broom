@@ -1,0 +1,24 @@
+ ╱╱ broom   DUPLICATE FILES                             SANDBOX  choose folders
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Finds files that are byte for byte identical. One copy of each always stays
+  where it is; the others can be moved to the Trash.
+
+  FOLDERS TO SEARCH
+▶ ~
+
+  Smallest file  1.0 MB and more   - and + change it
+
+  Left out unless you add them: ~/Library, hidden folders, sync folders
+  (Dropbox and the like), application folders in Documents, other volumes.
+  Never searched: the Trash, caches, logs and temporary folders; repositories;
+  dependencies and environments of projects; bundles and packages; program
+  code; files not downloaded from iCloud; symbolic links.
+  Comparing reads the files, so their access times change. Nothing else does.
+
+  ~/.Trash: the Trash: a copy there is not one to keep
+
+
+
+
+  enter  search   a  add folder   d  drop folder   -/+  size   ?  help

@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                                      SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NOTHING TO DISABLE
+
+  ! Left alone: net.homelab.mirror: the file has another name somewhere (a
+    hard link): it may be another service's property list
+
+  Nothing to run. Press n to go back.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  go back   ?  help

@@ -6,7 +6,13 @@ import "github.com/adzpm/broom/internal/ui"
 func (s *screen) frame(msg ui.FrameMsg) { s.tree.Frame(msg) }
 
 // Activity tells the frame how often this screen needs frames.
-func (s *screen) Activity() ui.Activity { return s.tree.Activity() }
+func (s *screen) Activity() ui.Activity {
+	if s.state == stateConfirm {
+		return max(s.tree.Activity(), ui.Ambient) // the button breathes
+	}
+
+	return s.tree.Activity()
+}
 
 // Working reports whether the screen is reading or changing items.
 func (s *screen) Working() bool { return s.state == stateScanning || s.state == stateWorking }

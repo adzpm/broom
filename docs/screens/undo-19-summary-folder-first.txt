@@ -1,0 +1,24 @@
+ ╱╱ broom   UNDO                                                  SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DONE · ≈ 4.1 kB put back
+
+  Restored   2 items
+
+  Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  back to the list   esc  back   ?  help

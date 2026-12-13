@@ -305,13 +305,11 @@ func (s *Screen) viewConfirm() []string {
 		return append(head, "", margin+th.Muted.Render("Nothing left to restore. Press n to go back."))
 	}
 
-	keys := margin + th.KeyLine("y", "restore now", "go back")
-
 	// Everything that comes back is named, between the summary and the
-	// keys.
+	// answers.
 	const frame = 2 // the blank line above the list and the line below it
 
-	tail := []string{"", keys}
+	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, "restore now", "go back")...)
 	list := s.confirmList(going, s.height-len(head)-len(tail)-frame)
 
 	return slices.Concat(head, []string{""}, list, tail)

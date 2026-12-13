@@ -71,6 +71,8 @@ func (s *Screen) viewPick() []string {
 		lines = append(lines, "")
 	}
 
+	band := s.pickBand.Row(s.pick)
+
 	for i, p := range s.places {
 		where := s.deps.Env.Tilde(p.Path)
 		if vol, err := VolumeOf(p.Path); err == nil {
@@ -78,7 +80,7 @@ func (s *Screen) viewPick() []string {
 		}
 
 		title := margin + th.Title.Render(p.Title) + th.Muted.Render("  "+where)
-		if i == s.pick {
+		if i == band {
 			title = th.Selected(title, s.width)
 		}
 
@@ -132,23 +134,15 @@ func (s *Screen) viewBrowse() []string {
 
 	s.rows = max(s.height-headRows-footRows, 1)
 
-	// Keep the cursor on screen.
-	if s.cursor < s.top {
-		s.top = s.cursor
-	}
-
-	if s.cursor >= s.top+s.rows {
-		s.top = s.cursor - s.rows + 1
-	}
-
-	s.top = min(max(s.top, 0), max(len(s.list)-s.rows, 0))
+	s.scroll()
+	band := s.top + s.band.Row(s.cursor-s.top)
 
 	if len(s.list) == 0 {
 		lines = append(lines, margin+th.Muted.Render("This folder is empty."))
 	}
 
 	for i := s.top; i < min(s.top+s.rows, len(s.list)); i++ {
-		lines = append(lines, s.renderRow(s.list[i], i == s.cursor, d.Size))
+		lines = append(lines, s.renderRow(s.list[i], i == band, d.Size))
 	}
 
 	for len(lines) < headRows+s.rows {

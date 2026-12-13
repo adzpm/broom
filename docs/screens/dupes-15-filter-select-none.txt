@@ -1,0 +1,24 @@
+ ╱╱ broom   DUPLICATE FILES                           SANDBOX  searched in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ IMG_0412.heic · 5 copies of 3.2 MB                        5 items     13 MB
+ ◻     ~/Documents/scans/IMG_0412.heic                                    3.2 MB
+▶◻     ~/Downloads/IMG_0412.heic                                          3.2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic  STAYS                                  0 B
+ ◻     ~/Pictures/favorites/IMG_0412.heic  TAGS DIFFER                    3.2 MB
+ ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3.2 MB
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  5 identical copies of 3.2 MB · moving the others frees ≈ 13 MB (estimate)
+           created     modified    path
+    extra  2026-12-13  2026-12-13  ~/Documents/scans/IMG_0412.heic
+  ▸ extra  2026-12-13  2026-12-13  ~/Downloads/IMG_0412.heic
+    stays  2024-01-15  2024-01-15  ~/Pictures/2023/IMG_0412.heic
+    extra  2026-12-13  2026-12-13  ~/Pictures/favorites/IMG_0412.heic
+    extra  2026-12-13  2026-12-13  ~/Pictures/unsorted/IMG_0412.heic
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 56 MB   SELECTED 4 OF 8 EXTRA COPIES   filter: img_0412 (esc clears)
+
+  space  select   enter  keep this   s  smart select   c  to Trash   ?  help

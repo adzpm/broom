@@ -121,6 +121,7 @@ func (s *screen) clamp() {
 	}
 
 	s.offset = max(min(s.offset, len(s.rows)-rows), 0)
+	s.band.To(s.cursor - s.offset)
 }
 
 // listRows is how many applications fit on screen.
@@ -164,8 +165,10 @@ func (s *screen) View(width, height int) string {
 	lines := make([]string, 0, height)
 	lines = append(lines, s.header())
 
+	band := s.offset + s.band.Row(s.cursor-s.offset)
+
 	for i := s.offset; i < len(s.rows) && i < s.offset+rows; i++ {
-		lines = append(lines, s.row(s.rows[i], i == s.cursor))
+		lines = append(lines, s.row(s.rows[i], i == band))
 	}
 
 	if len(s.rows) == 0 {

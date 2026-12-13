@@ -1,0 +1,24 @@
+ ╱╱ broom   UNINSTALL › NOTES PLUS                             SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CLEAN 0 ITEMS · ≈ 0 B
+    █▀█
+  ≈ █ █
+    ▀▀▀ B
+
+  ! 1 item will be left alone: the application itself stays, so what it keeps
+    stays with it
+
+  Nothing left to clean. Press n to go back.
+
+
+
+
+
+
+
+
+
+
+
+  y  yes, clean   n/esc  go back   ?  help

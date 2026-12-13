@@ -1,0 +1,24 @@
+ ╱╱ broom   UNINSTALL › EXAMPLE EDITOR                 SANDBOX  scanned in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Example Editor                                             1 item    717 kB
+▶·     Group Containers/EXAMPLE123.com.example.suite  STAYS               717 kB
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · caution · moved to Trash
+  ~/Library/Group Containers/EXAMPLE123.com.example.suite
+  Settings, sign-ins and data stored in these folders go with it.
+  The application group EXAMPLE123.com.example.suite of this developer. Also
+  belongs to Example Viewer, which stays installed: not removed.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   SELECTED 15 OF 21   filter: suite (esc clears)
+
+  space  select   enter  expand   /  filter   c  clean selected   ?  help

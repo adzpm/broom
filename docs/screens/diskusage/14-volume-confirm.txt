@@ -1,0 +1,24 @@
+ ╱╱ broom   DISK USAGE                                         SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CLEAN 1 ITEM · ≈ 3.1 MB
+    ▀▀█   ▀█
+  ≈  ▀█    █
+    ▀▀▀ ▀ ▀▀▀ MB
+
+  Moved to Trash  1 item  ≈ 3.1 MB
+  ! Move to Trash: It goes to the Trash, not away: 'broom undo' puts it back,
+    and the space is free once the Trash is emptied.
+
+    3.1 MB  to Trash  /sandbox/Volumes/BroomTestVol/old.zip
+  Sizes are estimates. Every removal is written to the log.
+
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+  y  yes, clean   n/esc  go back   ?  help

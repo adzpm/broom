@@ -1,0 +1,24 @@
+ ╱╱ broom   UNDO                                               SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RESTORE 3 ITEMS · ≈ 19 MB
+  ! 1 item has something else at the original path now and will be put next to
+    it under a new name. Press b to leave it in the Trash instead.
+  ! 1 folder is gone and will be made again:
+    ~/Library/Developer/Xcode/Archives
+
+     15 MB  ~/Library/Application Supp…leSync/Backup/00008030-000A51DA3C22802E
+    2.6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 kB  new name  ~/.m2/repository/org 2
+  Nothing is replaced. Every restore is written to the log.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  RESTORE NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+
+  y  yes, restore   n/esc  go back   b  keep both / leave in Trash   ?  help

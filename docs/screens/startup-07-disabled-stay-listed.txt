@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Your launch agents                                                   1 item
+▶◻     com.example.updater  DISABLED
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  com.example.updater · launch agent of yours · disabled
+  ! Disabled: launchd will not load it (launchctl disable).
+  Runs    /Applications/Example.app/Contents/MacOS/updater
+  By      Example Inc (EXAMPLE123), not verified · part of Example
+  When    at login, every 1h
+  File    ~/Library/LaunchAgents/com.example.updater.plist
+  e enables it again.
+
+────────────────────────────────────────────────────────────────────────────────
+ 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: exampl…
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

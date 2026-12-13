@@ -1,0 +1,24 @@
+ ╱╱ broom   JUNK CLEANUP                                          SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  FINISHED WITH PROBLEMS · ≈ 0 B freed
+    █▀█
+  ≈ █ █
+    ▀▀▀ B
+
+  Failed  1 item
+    ~/Library/Caches/Google/Chrome/Profile 1 · no access
+
+  No access. Grant Full Disk Access to your terminal in System Settings >
+  Privacy & Security, then scan again.
+
+  Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+  enter  scan again   esc  back   ?  help

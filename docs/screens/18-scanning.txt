@@ -1,0 +1,24 @@
+ ╱╱ broom   JUNK CLEANUP                                      SANDBOX  scanning
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SCANNING   nothing is changed on disk
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━╲╲╲ ·˙  ·∙ ˙   ˙∙ ··   •  ˙•  ∙•
+
+  █ █ █ █
+  ▀▀█ ▀▀█
+    ▀   ▀ MB
+
+  Found 15 items, 44 MB so far  ·  40%
+  16 of 40 entries measured
+  Safari cache
+
+
+
+
+
+
+
+
+
+  esc  back   ?  help

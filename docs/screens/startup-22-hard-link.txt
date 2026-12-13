@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Your launch agents                                                   1 item
+▶·     net.homelab.mirror  HARD LINK
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  net.homelab.mirror · launch agent of yours · hard link
+  ! The file has 2 names (hard links): it may be another service's property list
+    under a second name, so broom leaves it alone.
+  Runs    /Users/sandbox/bin/mirror
+  By      unsigned
+  When    only when something starts it
+  File    ~/Library/LaunchAgents/net.homelab.mirror.plist
+  broom leaves this one alone.
+────────────────────────────────────────────────────────────────────────────────
+ 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: mirror…
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

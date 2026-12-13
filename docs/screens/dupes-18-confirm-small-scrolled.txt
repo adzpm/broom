@@ -1,0 +1,16 @@
+ ╱╱ broom   DUPLICATE FILES                                    SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MOVE 7 EXTRA COPIES TO THE TRASH · ≈ 66 MB
+  One copy of each stays where it is. Right before a copy moves, it is
+  compared with the one that stays once more, byte for byte.
+
+  stays               ~/Pictures/2023/IMG_0412.heic
+  to Trash    3.2 MB  ~/Documents/scans/IMG_0412.heic
+  to Trash    3.2 MB  ~/Downloads/IMG_0412.heic
+  to Trash    3.2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Lines 5 to 8 of 14. Scroll with the arrow keys to see all of them.
+
+   y  move to the Trash     n  /  esc  go back
+
+  y  yes, move to Trash   n/esc  go back   ?  help

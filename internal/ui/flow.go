@@ -404,6 +404,8 @@ func (f *Flow) Update(msg tea.Msg) (Screen, tea.Cmd) {
 			return f, nil
 		}
 
+		f.follow()
+
 		return f, f.tick()
 	case scanDoneMsg:
 		return f.scanDone(msg)

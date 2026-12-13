@@ -61,11 +61,7 @@ func (f *Flow) barWidth() int {
 }
 
 // roomy reports whether the screen has rows for big digits.
-func (f *Flow) roomy() bool {
-	const rows = 18
-
-	return f.height >= rows
-}
+func (f *Flow) roomy() bool { return f.height >= roomyRows }
 
 // headline is a state's heading with a quiet remark after it.
 func (f *Flow) headline(heading, remark string) string {
@@ -416,16 +412,7 @@ func (f *Flow) viewConfirm() []string {
 
 // buttons are the answers of the confirmation.
 func (f *Flow) buttons() []string {
-	if !f.roomy() {
-		return []string{margin + f.theme.KeyLine("y", "clean now", "go back")}
-	}
-
-	out := f.theme.Buttons("y", "Clean now", "n", "Go back", f.anim.seconds())
-	for i := range out {
-		out[i] = margin + out[i]
-	}
-
-	return out
+	return f.theme.Answers(f.height, f.anim.seconds(), margin, "clean now", "go back")
 }
 
 // warnings is what the user should know before saying yes.

@@ -150,6 +150,8 @@ type screen struct {
 	sort   sortKey
 	cursor int
 	offset int
+	// band is the cursor's band, gliding between rows.
+	band ui.Glide
 
 	filter    textinput.Model
 	filtering bool
@@ -177,6 +179,7 @@ func newScreen(deps ui.Deps, f facts) *screen {
 		spin:   ui.NewSpinner(ui.NewTheme(deps.Dark)),
 		filter: filter,
 		sizes:  newSizes(),
+		band:   ui.NewGlide(),
 	}
 }
 

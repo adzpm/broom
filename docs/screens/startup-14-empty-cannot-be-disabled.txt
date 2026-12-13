@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                                      SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NOTHING TO DISABLE
+
+  ! Left alone: org.updatetool.agent: an empty property list: launchd ignores
+    it; it can only be moved to the Trash
+
+  Nothing to run. Press n to go back.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  go back   ?  help

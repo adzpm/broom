@@ -859,10 +859,7 @@ func (s *screen) viewConfirm() []string {
 
 	list = append(list, s.refusedLines()...)
 
-	tail := []string{
-		"",
-		margin + th.KeyLine("y", "run now", "go back"),
-	}
+	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, "run now", "go back")...)
 	if len(plans) == 0 {
 		tail = []string{"", margin + th.Muted.Render("Nothing to run. Press n to go back.")}
 	}

@@ -1,0 +1,24 @@
+ ╱╱ broom   UNINSTALL › ZED                            SANDBOX  scanned in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◼ ▾ Zed                                                       3 items     11 MB
+ ◼     Zed.app                                                            8.2 MB
+ ◼     Application Support/Zed                                            2.2 MB
+ ◼     Caches/Zed                                                         717 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Zed · caution · moved to Trash
+  Zed 0.165 · dev.zed.Zed · ~/Applications/Zed.app.
+  Settings, sign-ins and data stored in these folders go with it.
+  ~/Library/Application Support
+  ~/Library/Caches
+  ~/Applications
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 11 MB   SELECTED 3 OF 3
+
+  space  select   enter  expand   /  filter   c  clean selected   ?  help

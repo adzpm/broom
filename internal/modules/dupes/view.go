@@ -82,9 +82,11 @@ func (s *Screen) viewSetup() []string {
 	lines = append([]string{""}, lines...)
 	lines = append(lines, "", margin+th.Heading("Folders to search"))
 
+	band := s.band.Row(s.cursor)
+
 	for i, folder := range s.opts.Folders {
 		line := margin + ui.FitMiddle(s.show(folder), s.textWidth())
-		if i == s.cursor {
+		if i == band {
 			line = th.Selected(line, s.width)
 		}
 
@@ -524,10 +526,7 @@ func (s *Screen) viewConfirm() []string {
 		return append(head, "", margin+th.Muted.Render("Nothing left to move. Press n to go back."))
 	}
 
-	tail := []string{
-		"",
-		margin + th.KeyLine("y", "move to the Trash", "go back"),
-	}
+	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, "move to the Trash", "go back")...)
 
 	// Everything that goes is named, between the summary and the keys,
 	// below a blank line.

@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶· ▾ Login items                                                         4 items
+ ·     Example  ON
+ ·     ExampleHelper  ON
+ ·     Notes Plus  OFF IN SETTINGS
+ ·     OldTool  BROKEN
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Login items · 4 items
+  Applications and helpers that open when you log in. broom does not change
+  them: switch them in System Settings > General > Login Items & Extensions (o
+  opens it). The list is read from the store System Settings uses; Apple does
+  not document its format, so it may be incomplete.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: login …
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

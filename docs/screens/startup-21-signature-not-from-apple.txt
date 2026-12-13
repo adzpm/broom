@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  net.homelab.lookalike · launch agent of yours · not loaded
+  Runs    /Users/sandbox/bin/lookalike
+  By      unknown: signed with a certificate Apple did not issue
+  When    only when something starts it
+  File    ~/Library/LaunchAgents/net.homelab.lookalike.plist
+  Signed  with a certificate Apple did not issue, named Software Signing:
+          anybody can make one of any name · identifier updater
+  d disables it: unloads it now and keeps it from loading again. e undoes
+  that.
+
+  PROPERTY LIST
+  Label: net.homelab.lookalike
+  Program: /Users/sandbox/bin/lookalike
+
+
+
+
+
+
+
+  esc  back   ?  help

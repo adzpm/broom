@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                                      SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ENABLE 1 LAUNCH AGENT
+  Lets launchd load each agent again, and loads it now.
+  Sandbox: the commands go to a simulated launchd, not to the real one.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  Every command is written to the log before it runs.
+
+  ┏━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  RUN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+
+
+  y  yes, run   n/esc  go back   ?  help

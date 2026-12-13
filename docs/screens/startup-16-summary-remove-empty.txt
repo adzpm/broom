@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                                         SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DONE · 1 moved to the Trash
+
+  ok  org.updatetool.agent  moved to the Trash
+      in the Trash: ~/.Trash/org.updatetool.agent.plist
+
+  Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  back to the list   ?  help

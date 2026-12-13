@@ -129,3 +129,19 @@ func TestATreeGlidesAndFlashesOnlyWithMotion(t *testing.T) {
 		assert.Equal(t, Still, tree.Activity(), "and then it rests")
 	}
 }
+
+func TestWithoutMotionProgressStillFollowsTheWork(t *testing.T) {
+	withMotion(t, false)
+
+	x := newFlowFixture(t)
+	x.flow.Init()
+	x.flow.progress.record(ScanEvent{Done: 5, Total: 10, Finding: &x.findings[0]})
+
+	// No frames come without motion: the refresh of the progress moves
+	// the numbers.
+	x.flow.Update(tickMsg{run: x.flow.run})
+
+	assert.InDelta(t, 0.5, x.flow.anim.scan.Pos, 0)
+	assert.InDelta(t, float64(x.findings[0].Size), x.flow.anim.bytes.Pos, 0)
+	assert.Contains(t, stripANSI(x.flow.View(80, 24)), "300 kB so far")
+}

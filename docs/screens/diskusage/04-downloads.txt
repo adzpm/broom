@@ -17,8 +17,8 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- A file: nothing to open. Press t to move it to the Trash.
- Volume: 494 GB, 418 GB used, 76 GB available (apfs)
+ A file · t moves it to the Trash
+ Volume: 494 GB, 327 GB used, 167 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
   enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help

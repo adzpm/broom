@@ -1,0 +1,24 @@
+ ╱╱ broom   STARTUP ITEMS                                      SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MOVE 1 PROPERTY LIST TO THE TRASH
+  A broken agent is unloaded first; an empty file has nothing to unload.
+  Nothing is deleted: 'broom undo' puts a property list back.
+  Sandbox: the commands go to a simulated launchd, not to the real one.
+
+  org.updatetool.agent
+      move to the Trash: ~/Library/LaunchAgents/org.updatetool.agent.plist
+  Every command is written to the log before it runs.
+
+  ┏━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  RUN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+
+
+
+  y  yes, run   n/esc  go back   ?  help

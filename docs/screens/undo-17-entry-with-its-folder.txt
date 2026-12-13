@@ -1,0 +1,24 @@
+ ╱╱ broom   UNDO                                                SANDBOX  2 runs
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ 2026-12-13 16:28:32 · diskusage                            1 item       0 B
+ ◻     ~/Movies/Project                                                      0 B
+ ◻ ▾ 2026-12-13 16:28:23 · diskusage                            1 item    4.1 kB
+▶◻     ~/Movies/Project/raw.mov  WITH ITS FOLDER                          4.1 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  In the Trash · so is the folder it was in. That folder comes back first, with
+  everything in it.
+  Was at  ~/Movies/Project/raw.mov
+  Went to ~/.Trash/raw.mov
+  Moved to the Trash on 2026-12-13 16:28:23 by diskusage (diskusage-trash)
+
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 B   SELECTED 0 OF 2 THAT CAN BE RESTORED
+
+  space  select   enter  expand   u  restore selected   ?  help

@@ -4,6 +4,7 @@ import (
 	"image/color"
 	"math"
 	"strings"
+	"time"
 	"unicode"
 
 	"charm.land/lipgloss/v2"
@@ -397,6 +398,33 @@ func (t Theme) Buttons(yesKey, yes, noKey, no string, seconds float64) []string 
 			t.Muted.Render("│") + t.Text.Render(no) + t.Muted.Render("│"),
 		t.Grad("┗"+strings.Repeat("━", yw)+"┛", phase) + "   " + t.Muted.Render("└"+strings.Repeat("─", nw)+"┘"),
 	}
+}
+
+// Answers are the answers of a confirmation, ready to be put under it
+// with margin before each line: big buttons on a screen of at least
+// roomyRows rows, else a line of keys. The button that acts breathes
+// as seconds go by.
+func (t Theme) Answers(height int, seconds float64, margin, yes, no string) []string {
+	if height < roomyRows {
+		return []string{margin + t.KeyLine("y", yes, no)}
+	}
+
+	out := t.Buttons("y", yes, "n", no, seconds)
+	for i := range out {
+		out[i] = margin + out[i]
+	}
+
+	return out
+}
+
+// roomyRows is the height from which a screen has room for big digits
+// and buttons.
+const roomyRows = 18
+
+// Seconds is a moment in seconds that only moves on, for what breathes
+// or stirs on a screen that keeps no time of its own.
+func Seconds() float64 {
+	return float64(time.Now().UnixMilli()) / float64(time.Second/time.Millisecond)
 }
 
 // KeyLine is the answers of a confirmation on one line, for a low

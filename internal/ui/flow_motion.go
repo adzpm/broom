@@ -119,23 +119,7 @@ func (f *Flow) Phase() int { return int(f.state) }
 func (f *Flow) frame(msg FrameMsg) {
 	steps := max(msg.Steps, 1)
 
-	switch f.state {
-	case stateScanning:
-		p := f.progress.snapshot()
-		if p.total > 0 {
-			f.anim.scan.Set(float64(p.done) / float64(p.total))
-		}
-
-		f.anim.bytes.Set(float64(p.bytes))
-	case stateCleaning:
-		p := f.cleaning.snapshot()
-		if p.total > 0 {
-			f.anim.clean.Set(float64(p.done) / float64(p.total))
-		}
-
-		f.anim.freed.Set(float64(p.freed))
-	case stateReview, stateChecking, stateConfirm, stateSummary:
-	}
+	f.follow()
 
 	for _, s := range f.anim.springs() {
 		s.Step(steps)
@@ -174,6 +158,29 @@ func (f *Flow) totalChanged() {
 	f.anim.last = size
 	f.anim.size.Set(float64(size))
 	f.anim.bump.Start(bumpTime)
+}
+
+// follow sets what the progress springs go to, from the work in hand.
+// It runs on every frame, and on every refresh of the progress: with
+// motion off there are no frames, and the springs jump to it.
+func (f *Flow) follow() {
+	switch f.state {
+	case stateScanning:
+		p := f.progress.snapshot()
+		if p.total > 0 {
+			f.anim.scan.Set(float64(p.done) / float64(p.total))
+		}
+
+		f.anim.bytes.Set(float64(p.bytes))
+	case stateCleaning:
+		p := f.cleaning.snapshot()
+		if p.total > 0 {
+			f.anim.clean.Set(float64(p.done) / float64(p.total))
+		}
+
+		f.anim.freed.Set(float64(p.freed))
+	case stateReview, stateChecking, stateConfirm, stateSummary:
+	}
 }
 
 // selectedSize is the size of what is checked.

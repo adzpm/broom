@@ -9,6 +9,8 @@ import (
 // frame hands a frame to the open flow.
 func (s *screen) frame(msg ui.FrameMsg) tea.Cmd {
 	if s.sub == nil {
+		s.band.Frame(msg)
+
 		return nil
 	}
 
@@ -25,7 +27,7 @@ func (s *screen) Activity() ui.Activity {
 		return ui.ActivityOf(s.sub)
 	}
 
-	return ui.Still
+	return s.band.Activity()
 }
 
 // Working reports whether the screen is looking for applications,

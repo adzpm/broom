@@ -1,0 +1,24 @@
+ ╱╱ broom   UNINSTALL › EXAMPLE EDITOR                 SANDBOX  scanned in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Example Editor                                             1 item    3.3 MB
+ ·     Application Support/Example Editor  STAYS                          3.3 MB
+ ◻ ▾ Needs administrator rights, not removed                    1 item     16 kB
+▶·     /Library/Application Support/Example Editor  NEEDS ADMIN RIGHTS     16 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  System-wide leftovers and locked applications · caution · not removed
+  /sandbox/Library/Application Support/Example Editor
+  broom does not use administrator rights: none of this is removed.
+  Named after the application. It is in a system-wide folder, which needs
+  administrator rights. broom does not use them.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   SELECTED 15 OF 21   filter: support/example editor (esc clears)
+
+  space  select   enter  expand   /  filter   c  clean selected   ?  help

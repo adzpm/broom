@@ -8,6 +8,9 @@ import (
 
 // frame hands a frame to the confirmation, when one is open.
 func (s *Screen) frame(msg ui.FrameMsg) tea.Cmd {
+	s.band.Frame(msg)
+	s.pickBand.Frame(msg)
+
 	if s.child == nil {
 		return nil
 	}
@@ -23,7 +26,7 @@ func (s *Screen) Activity() ui.Activity {
 		return s.child.Activity()
 	}
 
-	return ui.Still
+	return ui.Most(s.band.Activity(), s.pickBand.Activity())
 }
 
 // Working reports whether the screen is measuring, or its

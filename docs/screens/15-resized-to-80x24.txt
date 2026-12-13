@@ -1,0 +1,24 @@
+ ╱╱ broom   JUNK CLEANUP                               SANDBOX  scanned in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ System junk                                                1 item    5.3 MB
+ ◻   ▾ Trash  CAUTION                                           1 item    5.3 MB
+▶◻       old-installer.dmg                                                5.3 MB
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Trash · caution · removed permanently
+  ~/.Trash/old-installer.dmg
+  Items in the Trash can no longer be put back once it is emptied.
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 83 MB   SELECTED 21 OF 39   filter: old-installer (esc clears)
+
+  space  select   enter  expand   /  filter   c  clean selected   ?  help

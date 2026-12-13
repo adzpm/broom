@@ -1,5 +1,5 @@
  HOME     ~  SANDBOX                        space  select        ?  help         ██ ██  ██
- VOLUME   105 GB free of 494 GB             enter  expand                       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ VOLUME   167 GB free of 494 GB             enter  expand                       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
  LAST RUN none yet                          /  filter                          ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
  NOW      Junk cleanup · scanned in 0.0s    c  clean selected                 ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀

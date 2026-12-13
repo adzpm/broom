@@ -1,0 +1,24 @@
+ ╱╱ broom   DUPLICATE FILES                           SANDBOX  searched in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NO DUPLICATES FOUND
+
+  4 files seen, 4 large enough to compare (1.0 MB and more).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  r  search again   esc  back   ?  help

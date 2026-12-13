@@ -7,7 +7,11 @@
 # Usage: scripts/screens.sh [pattern]    only screens whose name matches
 #
 # Motion is off (BROOM_REDUCED_MOTION=1), so that a capture never
-# catches a screen half way in. Needs tmux.
+# catches a screen half way in. The build carries the "demo" tag, which
+# lets BROOM_DEMO_PACE slow a scan down for the screens that show one
+# half way. Some screens change the sandbox between keys (a folder
+# without access, a disk image mounted inside the sandbox); nothing
+# outside it is touched. Needs tmux, and hdiutil for the volume.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -18,20 +22,37 @@ BIN="$WORK/broom"
 SESSION="broom-screens-$$"
 ONLY="${1:-}"
 
+# detach lets go of a disk image a screen mounted in the sandbox.
+detach() {
+	if [ -d "$WORK/s/Volumes/BroomTestVol" ] && mount | grep -q "$WORK/s/Volumes/BroomTestVol"; then
+		hdiutil detach -force "$WORK/s/Volumes/BroomTestVol" >/dev/null 2>&1 || true
+	fi
+}
+
 cleanup() {
 	tmux kill-session -t "$SESSION" 2>/dev/null || true
-	chmod -R u+w "$WORK" 2>/dev/null || true
+	detach
+	chmod -R u+rwx "$WORK" 2>/dev/null || true
 	rm -rf "$WORK"
 }
 trap cleanup EXIT
 
-go build -o "$BIN" "$ROOT/cmd/broom"
+go build -tags demo -o "$BIN" "$ROOT/cmd/broom"
 
 # key <token>: a tmux key name (Enter, Escape, Space, Down, BSpace...),
-# "=text" typed as it is, or "@" to wait for a scan.
+# "=text" typed as it is, "@" to wait for a scan, "%seconds" to wait
+# that long, "^COLSxROWS" to resize the terminal, or "!command" to run
+# a shell command on the sandbox, which it finds in $S (its home in $H;
+# the tmux session is $SESSION, for a command that moves the cursor).
 key() {
 	case "$1" in
 	@) sleep 1.5 ;;
+	%*) sleep "${1#%}" ;;
+	^*)
+		local size="${1#^}"
+		tmux resize-window -t "$SESSION" -x "${size%x*}" -y "${size#*x}" && sleep 0.5
+		;;
+	!*) SESSION="$SESSION" S="$WORK/s" H="$WORK/s/Users/sandbox" bash -c "${1#!}" ;;
 	=*) tmux send-keys -t "$SESSION" -l "${1#=}" && sleep 0.2 ;;
 	*) tmux send-keys -t "$SESSION" "$1" && sleep 0.2 ;;
 	esac
@@ -47,8 +68,9 @@ shot() {
 	fi
 
 	local sandbox="$WORK/s"
+	detach
 	if [ -e "$sandbox" ]; then
-		chmod -R u+w "$sandbox" && rm -rf "$sandbox"
+		chmod -R u+rwx "$sandbox" && rm -rf "$sandbox"
 	fi
 
 	sh "$ROOT/scripts/sandbox.sh" "$sandbox" >/dev/null
@@ -58,11 +80,16 @@ shot() {
 		"env $extra BROOM_REDUCED_MOTION=1 BROOM_SANDBOX=$sandbox $BIN; sleep 60"
 	sleep 1
 
+	local k
 	for k in "$@"; do
 		key "$k"
 	done
 
-	sleep 0.5
+	# A screen that is caught on the way ends with a wait of its own.
+	if [[ "${k:-}" != %* ]]; then
+		sleep 0.5
+	fi
+
 	mkdir -p "$(dirname "$OUT/$name.txt")"
 	# The sandbox's own path, when a screen shows it, is the same in
 	# every capture; tmux writes runs of blanks as tabs.
@@ -71,6 +98,7 @@ shot() {
 	echo "$name"
 }
 
+BIG='!python3 -c "import os,sys; d=os.path.join(sys.argv[1],\"Projects/webapp/node_modules\"); [os.makedirs(os.path.join(d,\"pkg%d\" % i,\"lib\",str(j)),exist_ok=True) for i in range(400) for j in range(200)]" "$H"'
 N=""                     # 80x24
 W="120 36"               # wide
 J=(Enter @)              # open junk cleanup and wait for its scan
@@ -91,6 +119,13 @@ shot 14-wide-no-color $W "NO_COLOR=1" "${J[@]}" / =old-installer Enter G
 shot 16-confirm-wide $W "$N" "${J[@]}" c
 shot 17-summary-wide $W "$N" "${J[@]}" c y @
 
+shot 07-confirm-one 80 24 "$N" "${J[@]}" n / =old-installer Enter G Space c
+shot 13-summary-with-problems 80 24 "$N" "${J[@]}" n / "=profile 1" Enter G Space \
+	'!chmod 000 "$H/Library/Caches/Google/Chrome/Profile 1"' c y @
+shot 15-resized-to-80x24 120 36 "$N" "${J[@]}" / =old-installer Enter G ^80x24
+shot 18-scanning 80 24 "BROOM_DEMO_PACE=150" Enter %2
+shot 20-nothing-to-clean 80 24 "$N" '!rm -rf "$H/Library" "$H/.Trash" "$H/.npm" "$H/.gradle" "$H/.m2"; chmod -R u+w "$H/go"; rm -rf "$H/go"' "${J[@]}"
+
 # The uninstaller: the list of applications, and one application.
 U=(Down Enter @)
 shot uninstall-01-home 80 24 "$N" Down
@@ -109,6 +144,23 @@ shot uninstall-20-needs-admin-application 80 24 "$N" "${U[@]}" / =locked Enter E
 shot uninstall-24-orphans 80 24 "$N" "${U[@]}" o @
 shot uninstall-28-wide $W "$N" "${U[@]}" / =viewer Enter Enter @
 
+shot uninstall-30-checking 80 24 "$N" '!python3 -c "import os,sys; d=os.path.join(sys.argv[1],\"Applications/Example Editor.app/Contents/Resources/big\"); [os.makedirs(os.path.join(d,str(i),str(j)),exist_ok=True) for i in range(300) for j in range(300)]" "$S"' \
+	"${U[@]}" / "=example editor" Enter Enter %4 '!tmux send-keys -t "$SESSION" c' %0.05
+shot uninstall-04-sorted-by-last-use 80 24 "$N" "${U[@]}" s s
+shot uninstall-09-name-another-application-may-share 80 24 "$N" "${U[@]}" / "=example editor" Enter Enter @ \
+	/ "=support/example editor" Enter G
+shot uninstall-10-why-it-matched 80 24 "$N" "${U[@]}" / "=example editor" Enter Enter @ / =shipit Enter G
+shot uninstall-11-shared-group-stays 80 24 "$N" "${U[@]}" / "=example editor" Enter Enter @ / =suite Enter G
+shot uninstall-12-launch-agent-loaded 80 24 "$N" "${U[@]}" / "=example editor" Enter Enter @ / =editor.sync Enter G
+shot uninstall-13-needs-administrator-rights 80 24 "$N" "${U[@]}" / "=example editor" Enter Enter @ / =daemon Enter G
+shot uninstall-15-confirm-scrolled 80 24 "$N" "${U[@]}" / "=example editor" Enter Enter @ c Down Down Down Down Down Down
+shot uninstall-21-app-store-application 80 24 "$N" "${U[@]}" / "=notes plus" Enter Down Enter @
+shot uninstall-22-not-without-the-application 80 24 "$N" "${U[@]}" / "=notes plus" Enter Down Enter @ Down Space c
+shot uninstall-23-name-match-goes 80 24 "$N" "${U[@]}" / =zed Enter Enter @
+shot uninstall-25-orphan-reason 80 24 "$N" "${U[@]}" o @ / =painter Enter Down Down
+shot uninstall-26-orphans-confirm 80 24 "$N" "${U[@]}" o @ / =painter Enter Down Space c
+shot uninstall-27-orphans-summary 80 24 "$N" "${U[@]}" o @ / =painter Enter Down Space c y @
+
 # Large and old files.
 L=(Down Down Enter @)
 shot large-01-home 80 24 "$N" Down Down
@@ -123,6 +175,12 @@ shot large-12-confirm 80 24 "$N" "${L[@]}" / =draft Enter G Space c
 shot large-13-summary 80 24 "$N" "${L[@]}" / =draft Enter G Space c y @
 shot large-15-wide-no-color $W "NO_COLOR=1" "${L[@]}" / =holiday Enter G
 
+GEN='!python3 -c "import os,sys; d=os.path.join(sys.argv[1],\"projects/generated\"); [os.makedirs(os.path.join(d,str(i),str(j)),exist_ok=True) for i in range(400) for j in range(200)]" "$H"'
+shot large-02-scanning 80 24 "$N" "$GEN" Down Down Enter %0.6
+shot large-05-in-use 80 24 "$N" "${L[@]}" / "=screen rec" Enter G
+shot large-09-limits-error 80 24 "$N" "${L[@]}" t BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace =x Enter
+shot large-14-after 80 24 "$N" "${L[@]}" v s / =draft Enter G Space c y @ Escape Enter @
+
 # Duplicate files.
 D=(Down Down Down Enter)
 shot dupes-01-home 80 24 "$N" Down Down Down
@@ -136,6 +194,25 @@ shot dupes-16-help 80 24 "$N" "${D[@]}" Enter @ ?
 shot dupes-17-confirm 80 24 "$N" "${D[@]}" Enter @ s Enter c
 shot dupes-19-summary 80 24 "$N" "${D[@]}" Enter @ s Enter c y @
 shot dupes-23-wide-no-color $W "NO_COLOR=1" "${D[@]}" Enter @ s Enter
+
+shot dupes-04a-trash-refused 80 24 "$N" "${D[@]}" a =.Trash Enter
+shot dupes-04b-repository-refused 80 24 "$N" "${D[@]}" a =Code/site/assets Enter
+shot dupes-05-folder-added 80 24 "$N" "${D[@]}" a "=Library/Application Support" Enter
+shot dupes-08-not-searched 80 24 "$N" '!chmod 000 "$H/Documents/scans"' "${D[@]}" Enter @ G
+shot dupes-11-keep-in-folder-ask 80 24 "$N" "${D[@]}" Enter @ s Down Down Enter
+shot dupes-12-keep-in-folder 80 24 "$N" "${D[@]}" Enter @ s Down Down Enter BSpace BSpace BSpace BSpace BSpace BSpace \
+	=Downloads Enter
+shot dupes-13-keep-this-one 80 24 "$N" "${D[@]}" Enter @ s Enter Down Down Enter
+shot dupes-14-filter 80 24 "$N" "${D[@]}" Enter @ s Enter / =img_0412 Enter Down Down
+shot dupes-15-filter-select-none 80 24 "$N" "${D[@]}" Enter @ s Enter / =img_0412 Enter Down Down n
+shot dupes-18-confirm-small-scrolled 80 16 "$N" "${D[@]}" Enter @ s Enter c Down Down Down Down
+shot dupes-20-after 80 24 "$N" "${D[@]}" Enter @ / =trip Enter Down Space c y @ Enter @
+shot dupes-21-confirm-before-change 80 24 "$N" "${D[@]}" Enter @ / =trip Enter Down Space Escape / =img_0412 Enter Down Space \
+	Down Down Down Space Escape c
+shot dupes-22-summary-left-alone 80 24 "$N" "${D[@]}" Enter @ / =trip Enter Down Space Escape / =img_0412 Enter Down Space \
+	Down Down Down Space Escape c '!echo changed >> "$H/Pictures/2023/IMG_0412.heic"' y @
+shot dupes-24-wide-confirm 100 24 "$N" "${D[@]}" Enter @ s Enter c
+shot dupes-25-nothing-found 80 24 "$N" "${D[@]}" d a =Downloads Enter '!rm -f "$H/Downloads/trip-2024 (1).mov" "$H/Downloads/IMG_0412.heic" "$H/Downloads/2025-return.pdf"' Enter @
 
 # Startup items.
 S=(Down Down Down Down Enter @)
@@ -155,17 +232,57 @@ shot startup-27-launch-daemon 80 24 "$N" "${S[@]}" / =helperd Enter G
 shot startup-31-help 80 24 "$N" "${S[@]}" ?
 shot startup-32-wide-no-color $W "NO_COLOR=1" "${S[@]}" / =example.cloud Enter G
 
-# Disk usage.
-K=(Down Down Down Down Down Enter)
+shot startup-07-disabled-stay-listed 80 24 "$N" "${S[@]}" / =example.updater Enter G d y @ Enter / =example.updater Enter G
+shot startup-08-confirm-enable 80 24 "$N" "${S[@]}" / =example.updater Enter G d y @ Enter / =example.updater Enter G e
+shot startup-09-summary-enable 80 24 "$N" "${S[@]}" / =example.updater Enter G d y @ Enter / =example.updater Enter G e y @
+shot startup-12-summary-remove-broken 80 24 "$N" "${S[@]}" / =oldtool.helper Enter G x y @
+shot startup-14-empty-cannot-be-disabled 80 24 "$N" "${S[@]}" / =updatetool Enter G d
+shot startup-15-confirm-remove-empty 80 24 "$N" "${S[@]}" / =updatetool Enter G x
+shot startup-16-summary-remove-empty 80 24 "$N" "${S[@]}" / =updatetool Enter G x y @
+shot startup-17-action-refused 80 24 "$N" "${S[@]}" / =example.sync Enter G x
+shot startup-19-label-clash-left-alone 80 24 "$N" "${S[@]}" / "=copy of cloud" Enter G d
+shot startup-21-signature-not-from-apple 80 24 "$N" "${S[@]}" / =lookalike Enter G Enter
+shot startup-22-hard-link 80 24 "$N" "${S[@]}" / =mirror Enter G
+shot startup-23-hard-link-left-alone 80 24 "$N" "${S[@]}" / =mirror Enter G d
+shot startup-25-login-item-not-changed 80 24 "$N" "${S[@]}" / "=notes plus" Enter G d
+shot startup-26-login-items-group 80 24 "$N" "${S[@]}" / "=login items" Enter
+shot startup-28-macos-itself 80 24 "$N" "${S[@]}" G
+shot startup-29-open-settings-in-sandbox 80 24 "$N" "${S[@]}" G o
+shot startup-30-filter 80 24 "$N" "${S[@]}" / =example
+
+# Disk usage: it opens on the home folder; o chooses another place.
+K=(Down Down Down Down Down Enter @)
 shot diskusage/00-main 80 24 "$N" Down Down Down Down Down
-shot diskusage/01-choose 80 24 "$N" "${K[@]}"
-shot diskusage/02-home 80 24 "$N" "${K[@]}" Enter @
-shot diskusage/04-downloads 80 24 "$N" "${K[@]}" Enter @ Enter @
-shot diskusage/06-sorted-by-name 80 24 "$N" "${K[@]}" Enter @ s
-shot diskusage/07-confirm 80 24 "$N" "${K[@]}" Enter @ Enter @ t @
-shot diskusage/08-summary 80 24 "$N" "${K[@]}" Enter @ Enter @ t @ y @
-shot diskusage/11-help 80 24 "$N" "${K[@]}" Enter @ ?
-shot diskusage/18-wide $W "$N" "${K[@]}" Enter @
+shot diskusage/02-home 80 24 "$N" "${K[@]}"
+shot diskusage/04-downloads 80 24 "$N" "${K[@]}" Enter @
+shot diskusage/06-sorted-by-name 80 24 "$N" "${K[@]}" s
+shot diskusage/07-confirm 80 24 "$N" "${K[@]}" Enter @ t @
+shot diskusage/08-summary 80 24 "$N" "${K[@]}" Enter @ t @ y @
+shot diskusage/11-help 80 24 "$N" "${K[@]}" ?
+shot diskusage/18-wide $W "$N" "${K[@]}"
+
+# The special states of disk usage: a large tree being measured, a
+# folder without access, a hard link, a refusal, and another volume (a
+# disk image mounted inside the sandbox).
+VOL='!hdiutil create -quiet -size 64m -fs APFS -volname BroomTestVol "$S/vol.dmg" && mkdir -p "$S/Volumes/BroomTestVol" && hdiutil attach -quiet -nobrowse -mountpoint "$S/Volumes/BroomTestVol" "$S/vol.dmg" && mkdir "$S/Volumes/BroomTestVol/Footage" && dd if=/dev/zero of="$S/Volumes/BroomTestVol/Footage/take1.mov" bs=1m count=8 2>/dev/null && dd if=/dev/zero of="$S/Volumes/BroomTestVol/old.zip" bs=1m count=3 2>/dev/null'
+
+# to <name> <dir>: the cursor of a folder sorted by name goes to name.
+to() {
+	echo "!n=\$(ls -A \"$2\" | LC_ALL=C sort -f | grep -nx '$1' | cut -d: -f1); for i in \$(seq 2 \$n); do tmux send-keys -t \$SESSION Down; sleep 0.05; done"
+}
+
+shot diskusage/01-measuring 80 24 "$N" "$BIG" Down Down Down Down Down Enter %0.4
+shot diskusage/03-library-no-access 80 24 "$N" '!mkdir -p "$H/Library/Locked" && chmod 000 "$H/Library/Locked"' "${K[@]}" \
+	s g "$(to Library '$H')" Enter @
+shot diskusage/05-movies-hard-link 80 24 "$N" "${K[@]}" s g "$(to Movies '$H')" Enter @
+shot diskusage/09-after-trash 80 24 "$N" "${K[@]}" s g "$(to Movies '$H')" Enter @ t @ y @
+shot diskusage/10-refused 80 24 "$N" "${K[@]}" s g "$(to .ssh '$H')" t @
+shot diskusage/12-choose-location 80 24 "$N" "$VOL" "${K[@]}" o
+shot diskusage/13-volume 80 24 "$N" "$VOL" "${K[@]}" o Down Down Enter @
+shot diskusage/14-volume-confirm 80 24 "$N" "$VOL" "${K[@]}" o Down Down Enter @ Down t @
+shot diskusage/15-volume-after 80 24 "$N" "$VOL" "${K[@]}" o Down Down Enter @ Down t @ y @
+shot diskusage/16-whole-disk 80 24 "$N" "$VOL" "${K[@]}" o Down Enter @
+shot diskusage/17-mount-point 80 24 "$N" "$VOL" "${K[@]}" o Down Enter @ s g "$(to Volumes '$S')" Enter @
 
 # Undo: an application goes to the Trash first, so that there is a
 # run to undo.
@@ -177,3 +294,30 @@ shot undo-08-selected 80 24 "$N" "${R[@]}" Space
 shot undo-09-confirm 80 24 "$N" "${R[@]}" Space u @
 shot undo-13-summary 80 24 "$N" "${R[@]}" Space u @ y @
 shot undo-12-list-wide $W "$N" "${R[@]}" Space
+
+# Undo after two runs of junk cleanup that moved entries to the Trash
+# (Xcode archives, Maven's repository, the backups of devices, which go
+# there; the first run removed the caches it suggests for good), and the
+# sandbox changed since: a path taken again, an entry
+# gone from the Trash, a folder gone.
+J2=("${J[@]}" / =archives Enter Down Space Escape / =maven Enter Down Space Escape c y @ Escape
+	Enter @ n / =backups Enter Down Space Escape c y @ Escape)
+AFTER='!mkdir -p "$H/.m2/repository/org" && rmdir "$H/Library/Developer/Xcode/Archives" 2>/dev/null; rm -rf "$H/.Trash/00008030-001C29E82E38802E"'
+R2=("${J2[@]}" "$AFTER" Down Down Down Down Down Down Enter @)
+shot undo-03-older-run 80 24 "$N" "${R2[@]}" Down Down Down Right
+shot undo-04-path-taken 80 24 "$N" "${R2[@]}" Down Down Down Right Down Down
+shot undo-05-gone-from-trash 80 24 "$N" "${R2[@]}" Down Down
+shot undo-06-removed-permanently 80 24 "$N" "${R2[@]}" G Right
+shot undo-10-confirm-keep-both 80 24 "$N" "${R2[@]}" Space Down Down Down Space u @ b
+shot undo-11-confirm-wide 140 34 "$N" "${R2[@]}" Space Down Down Down Space u @ b
+shot undo-14-after-restore 80 24 "$N" "${R2[@]}" Space Down Down Down Space u @ b y @ Enter @
+shot undo-15-no-color 80 24 "NO_COLOR=1" "${R2[@]}" Space Down Down Down Space u @ b y @ Enter @ Down
+shot undo-16-home-short-terminal 79 12 "$N" Down Down Down Down Down Down
+
+# Undo of an entry whose folder went to the Trash after it.
+F=('!mkdir -p "$H/Movies/Project" && dd if=/dev/zero of="$H/Movies/Project/raw.mov" bs=1k count=4 2>/dev/null'
+	"${K[@]}" s g "$(to Movies '$H')" Enter @ g "$(to Project '$H/Movies')" Enter @ t @ y @ Escape @
+	BSpace @ r @ g "$(to Project '$H/Movies')" t @ y @ Escape @ Escape Down Enter @)
+shot undo-17-entry-with-its-folder 80 24 "$N" "${F[@]}" G Right Down
+shot undo-18-confirm-folder-first 80 24 "$N" "${F[@]}" G Right Down Space u @
+shot undo-19-summary-folder-first 80 24 "$N" "${F[@]}" G Right Down Space u @ y @

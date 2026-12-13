@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Every command is written to the log before it runs.
 
-   y  run now     n  /  esc  go back
-
-
+  ┏━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  RUN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━┛   └────────────┘
 
 
 
