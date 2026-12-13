@@ -369,7 +369,7 @@ func TestScreenSearchesAndShowsProgress(t *testing.T) {
 	assert.Contains(t, x.view(), "nothing is changed on disk")
 
 	x.screen.progress.record(Progress{Phase: PhaseList, Files: 4096, Current: x.env.HomePath("Pictures")})
-	assert.Contains(t, x.view(), "Step 1 of 3 · listing files: 4096 seen")
+	assert.Contains(t, x.view(), "Step 1 of 3 · listing files: 4,096 seen")
 	assert.Contains(t, x.view(), "~/Pictures")
 
 	x.screen.progress.record(Progress{Phase: PhaseRead, Done: 2, Total: 8, Bytes: 3_000_000, BytesTotal: 12_000_000})

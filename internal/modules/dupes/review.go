@@ -1,7 +1,6 @@
 package dupes
 
 import (
-	"fmt"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -9,7 +8,6 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
@@ -74,7 +72,7 @@ func (s *Screen) buildTree() {
 
 // unsearchedNode lists the folders the search did not enter.
 func (s *Screen) unsearchedNode() *ui.Node {
-	node := &ui.Node{Label: "Not searched", Expanded: true}
+	node := &ui.Node{Label: i18n.T("dupes.not_searched"), Expanded: true}
 
 	for _, dir := range s.result.Denied {
 		node.Children = append(node.Children, &ui.Node{
@@ -101,7 +99,7 @@ func (s *Screen) unsearchedNode() *ui.Node {
 // The copy that stays cannot be checked; that is the one place the
 // choice of what goes is made, and plan checks it again.
 func (s *Screen) dress(g *Group, node *ui.Node) {
-	node.Label = fmt.Sprintf("%s · %d copies of %s", printable(g.Label()), len(g.Copies), core.FormatBytes(g.Size))
+	node.Label = i18n.N("dupes.group_label", len(g.Copies), "name", printable(g.Label()), "size", i18n.Bytes(g.Size))
 
 	for i, c := range g.Copies {
 		row := s.rows[c]
@@ -207,27 +205,27 @@ type strategy struct {
 func strategies() []strategy {
 	return []strategy{
 		{
-			label:   "Keep the oldest copy of each, select the others",
+			label:   i18n.T("dupes.smart_oldest"),
 			keeper:  func(g *Group) (int, bool) { return g.Oldest(), true },
 			selects: true,
 		},
 		{
-			label:   "Keep the newest copy of each, select the others",
+			label:   i18n.T("dupes.smart_newest"),
 			keeper:  func(g *Group) (int, bool) { return g.Newest(), true },
 			selects: true,
 		},
 		{
-			label:       "Keep the copies in a folder, select the others…",
+			label:       i18n.T("dupes.smart_folder"),
 			needsFolder: true,
 			selects:     true,
 		},
 		{
-			label:   "Keep what is marked, select every other copy",
+			label:   i18n.T("dupes.smart_marked"),
 			keeper:  func(g *Group) (int, bool) { return g.Keep, true },
 			selects: true,
 		},
 		{
-			label:  "Select nothing",
+			label:  i18n.T("dupes.smart_nothing"),
 			keeper: func(g *Group) (int, bool) { return g.Keep, true },
 		},
 	}
@@ -248,7 +246,7 @@ func (s *Screen) menuKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		s.menu = false
 
 		if chosen.needsFolder {
-			return s, s.ask(typingKeepIn, "Keep the copies in: ", s.folderOf())
+			return s, s.ask(typingKeepIn, i18n.T("dupes.prompt_keep_in")+" ", s.folderOf())
 		}
 
 		s.apply(chosen)
@@ -267,7 +265,7 @@ func (s *Screen) keepInKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 	case key.Matches(msg, s.keys.InputApply):
 		folder := filepath.Clean(s.deps.Env.Expand(s.answered()))
 		if !filepath.IsAbs(folder) {
-			s.notice = "Not a folder: give a path that starts with / or ~/."
+			s.notice = i18n.T("dupes.not_a_folder")
 
 			return s, nil
 		}
@@ -325,15 +323,15 @@ func (s *Screen) apply(st strategy) {
 
 	switch {
 	case st.folder != "" && groups == 0:
-		s.notice = "No group has a copy in " + s.show(st.folder) + ". Nothing was changed."
+		s.notice = i18n.T("dupes.no_group_in", "folder", s.show(st.folder))
 	case st.folder != "":
-		s.notice = fmt.Sprintf("Kept the copies in %s in %s; selected %s.", s.show(st.folder),
-			core.Plural(groups, "group"), plural(checked, "other copy", "other copies"))
+		s.notice = i18n.T("dupes.kept_in", "folder", s.show(st.folder), "groups", i18n.N("dupes.groups", groups),
+			"copies", i18n.N("dupes.other_copies", checked))
 	case st.selects:
-		s.notice = fmt.Sprintf("Selected %s in %s.", plural(checked, "extra copy", "extra copies"),
-			core.Plural(groups, "group"))
+		s.notice = i18n.T("dupes.selected_in", "copies", i18n.N("dupes.extra_copies", checked),
+			"groups", i18n.N("dupes.groups", groups))
 	default:
-		s.notice = "Nothing is selected."
+		s.notice = i18n.T("dupes.nothing_selected")
 	}
 }
 
@@ -342,13 +340,6 @@ func (s *Screen) anyShown(g *Group) bool {
 }
 
 // plural is core.Plural for nouns that do not take an s.
-func plural(n int, one, many string) string {
-	if n == 1 {
-		return "1 " + one
-	}
-
-	return fmt.Sprintf("%d %s", n, many)
-}
 
 // picks are the checked copies, each with the copy that stays in its
 // group. A checked row that is the copy that stays cannot exist (the
@@ -379,7 +370,7 @@ func (s *Screen) picks() []pick {
 func (s *Screen) makePlan() {
 	picks := s.picks()
 	if len(picks) == 0 {
-		s.notice = "Nothing is selected. Check the copies to move with space, or press s."
+		s.notice = i18n.T("dupes.nothing_selected_hint")
 
 		return
 	}
@@ -433,7 +424,7 @@ func refusedReasons(checks []safedelete.Check) string {
 	seen := make(map[string]bool)
 
 	for _, c := range checks {
-		text := safedelete.Explain(c.Err)
+		text := ui.Explain(c.Err)
 		if !seen[text] {
 			seen[text] = true
 

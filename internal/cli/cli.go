@@ -468,7 +468,7 @@ func (a *App) about(s session) {
 // warn prints what the scan had to say besides its findings.
 func (a *App) warn(s session) {
 	for _, text := range s.warnings {
-		fmt.Fprintf(a.out, "Warning: %s.\n", core.OneLine(text))
+		fmt.Fprintln(a.out, i18n.T("cli.warning", "text", core.OneLine(i18n.Text(text))+"."))
 	}
 
 	if len(s.warnings) > 0 {
