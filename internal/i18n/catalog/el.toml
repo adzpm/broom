@@ -627,7 +627,7 @@ if_one_of_these_applications_is_only_ins = "Αν μία από αυτές τις
 [data.setting]
 large_files_at_least = "Μεγάλα αρχεία: τουλάχιστον"
 files_at_least_this_size_are_large = "αρχεία τουλάχιστον αυτού του μεγέθους θεωρούνται μεγάλα"
-old_files_not_opened_or_changed_for = "Παλιά αρχεία: χωρίς άνοιγμα ή αλλαγή για"
+old_files_not_opened_or_changed_for = "Παλιά: χωρίς άνοιγμα/αλλαγή για"
 files_not_opened_or_changed_this_long_ar = "αρχεία που δεν έχουν ανοιχτεί ή αλλάξει τόσο καιρό θεωρούνται παλιά: 1y, 18m (μήνες), 6w, 90d"
 old_files_at_least = "Παλιά αρχεία: τουλάχιστον"
 old_files_smaller_than_this_are_left_out = "τα παλιά αρχεία μικρότερα από αυτό το μέγεθος παραλείπονται"

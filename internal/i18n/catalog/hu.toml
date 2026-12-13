@@ -627,7 +627,7 @@ if_one_of_these_applications_is_only_ins = "Ha egy ilyen alkalmazás csak olyan 
 [data.setting]
 large_files_at_least = "Nagy fájlok: legalább"
 files_at_least_this_size_are_large = "az ekkora vagy nagyobb fájlok nagynak számítanak"
-old_files_not_opened_or_changed_for = "Régi fájlok: nem nyitották meg és nem módosították"
+old_files_not_opened_or_changed_for = "Régi fájlok: ennyi ideje érintetlen"
 files_not_opened_or_changed_this_long_ar = "az ennyi ideje meg nem nyitott és nem módosított fájlok régiek: 1y, 18m (hónap), 6w, 90d"
 old_files_at_least = "Régi fájlok: legalább"
 old_files_smaller_than_this_are_left_out = "az ennél kisebb régi fájlok kimaradnak"

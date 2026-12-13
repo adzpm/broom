@@ -627,7 +627,7 @@ if_one_of_these_applications_is_only_ins = "Bu uygulamalardan biri yalnızca bro
 [data.setting]
 large_files_at_least = "Büyük dosyalar: en az"
 files_at_least_this_size_are_large = "bu boyutta veya daha büyük dosyalar büyük sayılır"
-old_files_not_opened_or_changed_for = "Eski dosyalar: açılmayan veya değiştirilmeyen süre"
+old_files_not_opened_or_changed_for = "Eski: açılmamış/değişmemiş süre"
 files_not_opened_or_changed_this_long_ar = "bu süredir açılmayan veya değiştirilmeyen dosyalar eski sayılır: 1y, 18m (ay), 6w, 90d"
 old_files_at_least = "Eski dosyalar: en az"
 old_files_smaller_than_this_are_left_out = "bundan küçük eski dosyalar dışarıda bırakılır"
