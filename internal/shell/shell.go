@@ -384,6 +384,11 @@ func (a *App) configLines() []string {
 			"! The exclusion "+a.deps.Env.Tilde(path)+" does not exist; check its spelling."))
 	}
 
+	for _, id := range cfg.Absent {
+		lines = append(lines, indent+th.Warn.Render(
+			"! No rule "+id+" right now; its switch has no effect."))
+	}
+
 	return lines
 }
 

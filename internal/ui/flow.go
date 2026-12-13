@@ -44,6 +44,24 @@ type FlowConfig struct {
 	// Details describes a node for the details pane, in lines of at
 	// most width columns. Nil, or a nil result, gives the standard pane.
 	Details func(n *Node, width int) []string
+
+	// ScanRules, when set, is asked after every scan for the rules the
+	// findings of that scan refer to; they replace Rules. It is for a
+	// module that writes its rules while it scans (the uninstaller
+	// declares, per application, exactly the entries the scan matched).
+	ScanRules func() []core.Rule
+	// Summary, when set, adds lines of the module's own to the summary
+	// of a run: what went where, how to bring it back. It gets the
+	// results and the number of rows that are free, and what it
+	// returns beyond those rows is cut.
+	Summary func(results []safedelete.Result, rows int) []string
+	// Prepare, when set, gives the module a say of its own about the
+	// items the engine accepted, when the confirmation is built. It
+	// returns one check per item, in order: with an error for what
+	// must stay after all, which the confirmation then names with the
+	// reason; and with the item, whose rule it may have given a
+	// core.Rule.Guard, for what goes.
+	Prepare func(items []safedelete.Item) []safedelete.Check
 }
 
 type flowState int
@@ -464,6 +482,14 @@ func (f *Flow) scanDone(msg scanDoneMsg) (Screen, tea.Cmd) {
 	f.took = f.scanned.Sub(f.started)
 	f.scanErr = msg.err
 	f.findings = msg.findings
+
+	if f.cfg.ScanRules != nil {
+		f.rules = make(map[string]core.Rule)
+		for _, r := range f.cfg.ScanRules() {
+			f.rules[r.ID] = r
+		}
+	}
+
 	f.tree = NewTree(f.cfg.Group(f.findings, f.rules), f.theme)
 	f.state = stateReview
 
@@ -622,11 +648,13 @@ type checkProgress struct {
 }
 
 // checkInput is what a check works with, taken on the interface
-// thread: the checked findings with the rule each goes under, and the
-// module's question about open files.
+// thread: the checked findings with the rule each goes under, the
+// module's question about open files, and the module's say about
+// what the engine accepted.
 type checkInput struct {
-	items []safedelete.Item
-	inUse func(ctx context.Context, findings []core.Finding) (map[string]string, error)
+	items   []safedelete.Item
+	inUse   func(ctx context.Context, findings []core.Finding) (map[string]string, error)
+	prepare func(items []safedelete.Item) []safedelete.Check
 }
 
 // startCheck asks the engine about every checked finding, off the
@@ -645,7 +673,7 @@ func (f *Flow) startCheck() tea.Cmd {
 	f.run++
 	f.state = stateChecking
 
-	in := checkInput{inUse: f.cfg.InUse}
+	in := checkInput{inUse: f.cfg.InUse, prepare: f.cfg.Prepare}
 
 	for _, n := range f.tree.Checked() {
 		if finding, ok := n.Data.(*core.Finding); ok {
@@ -740,6 +768,21 @@ func makePlan(ctx context.Context, e env.Env, engine *safedelete.Engine, in chec
 		}
 
 		p.items = append(p.items, check.Item)
+	}
+
+	// The module's own say comes last, about what the engine accepted:
+	// what it holds back is named on the confirmation with its reason.
+	if in.prepare != nil && ctx.Err() == nil {
+		accepted := p.items
+		p.items = nil
+
+		for _, check := range in.prepare(accepted) {
+			if check.Err != nil {
+				p.refused = append(p.refused, check)
+			} else {
+				p.items = append(p.items, check.Item)
+			}
+		}
 	}
 
 	return p

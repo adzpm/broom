@@ -209,6 +209,11 @@ type Finding struct {
 	RunningApp string
 	// Note is an optional remark shown in the details pane.
 	Note string
+	// Stays, when set, says in a word or two why the entry is listed
+	// and will not go ("shared"): something that stays uses it too. A
+	// scan reports such an entry for the user to see, and no rule
+	// declares it.
+	Stays string
 	// Stamp is the identity taken at scan time.
 	Stamp Stamp
 }

@@ -11,6 +11,7 @@ require (
 	github.com/urfave/cli/v3 v3.15.0
 	golang.org/x/sys v0.51.0
 	golang.org/x/term v0.49.0
+	howett.net/plist v1.0.1
 )
 
 require (

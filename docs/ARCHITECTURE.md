@@ -22,6 +22,7 @@ internal/history       the removal log as an undo sees it: runs, and where each 
 internal/modules/large large and old files: rules narrowed per finding, own screen
 internal/modules/undo  the undo screen (listed as a module; it has no rules and removes nothing)
 internal/modules/dupes the duplicate finder: one copy of each set stays; own screen
+internal/modules/uninstall  the application uninstaller (rules written by its scan)
 internal/ui            theme, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, title bar, key hints, help overlay
 internal/cli           command tree: scan, clean, rules, the interface
@@ -138,6 +139,48 @@ type Module interface {
 - It does not follow a symbolic link, including one that stands where a
   rule's folder should be (the engine would refuse what is found there).
 
+### Rules written by a scan
+
+A module whose rules depend on what is on disk (the uninstaller writes one
+rule per installed application, declaring exactly the entries its scan
+matched) implements one more, optional interface:
+
+```go
+type RuleScanner interface {
+    ScanRules(ctx context.Context, opts ScanOptions,
+        emit func(ui.ScanEvent)) ([]core.Finding, []core.Rule, error)
+}
+```
+
+`broom scan` and `broom clean` then take the rules from the scan, so a rule
+and its findings come from the same look at the disk. `Rules` still has to
+answer, cheaply and without running a tool, with every rule ID that may
+come up: it runs on every start, to validate the configuration. Such rules
+come and go with what is on disk, so the interface also has `RulePrefix()`:
+a switch in the configuration for a rule with that prefix that does not
+exist right now is a warning (`Config.Absent`), where any other unknown
+rule is an error. In the
+interface the same is done with `FlowConfig.ScanRules`, which the flow asks
+after every scan for the rules of that scan.
+
+Declare only what may go right now. What a scan lists for the user's
+information (an entry another application shares, data of a running
+application, anything that needs administrator rights) is declared by no
+rule, so the engine refuses it whatever the interface or the command line
+is asked to do. Rules with `RequiresAdmin` are refused as a whole. Set
+`Finding.Stays` to a word or two ("shared") on what is listed and stays:
+`broom scan` then marks the line and leaves it out of the rule's total.
+
+A module with a say of its own about what the engine accepted implements
+`module.Preparer`, and hands the same function to its flow as
+`FlowConfig.Prepare`. It gets the accepted items and returns a check for
+each: with an error for what must stay after all (the confirmation and the
+dry run name it with that reason), or with the item, whose rule it may have
+given a `Guard`. The uninstaller's guard looks again, right before each
+entry moves, whether the application was started, whether launchd has an
+agent loaded, and whether the bundle, which goes first, is gone before what
+the application kept follows.
+
 ## Rules and findings
 
 ```go
@@ -178,7 +221,11 @@ A pattern is relative to the root and matched one path segment at a time
 (`*` is any direct child, `*/History` a file of that name one level down).
 The engine refuses everything else below the root with `ErrNotDeclared`,
 whatever a scan reports: a browser profile holds the history and the saved
-passwords, and only a pattern tells them apart.
+passwords, and only a pattern tells them apart. A literal name that goes
+into `Entries` must be escaped (`*`, `?`, `[`, `\`): it is a pattern. When
+one root lies inside another (`Preferences/ByHost` inside `Preferences`),
+list the inner one first: the engine judges a path by the first root that
+holds it.
 
 A module that works on the user's own files cannot name its roots in
 advance: a duplicate may be anywhere. The duplicate finder's `Rules`
@@ -279,6 +326,13 @@ under way is left alone, and what was already moved stays in the Trash
 and in the removal log. `--path` is an error
 for other modules. No module code is needed for this beyond the flag.
 
+A module that chooses by rule may keep some rules for `--path` alone
+(`module.ByPath`): the uninstaller's leftovers of removed applications.
+Naming such a rule takes nothing of it; naming paths takes exactly those,
+all or none as above, and only findings of such a rule can be named. The
+uninstaller hands out that rule without roots and narrows it to the named
+entry through `module.Scoped`.
+
 ### Settings from the command line
 
 A module whose scan takes values implements `module.Tunable`:
@@ -321,6 +375,8 @@ What the engine guarantees, whatever a module hands it:
 | A directory going to the Trash has no volume mounted inside, holds nothing protected by name, and can be looked through in full | `ErrHoldsMount`, `ErrProtected`, `ErrUnchecked` |
 | Entry still exists | `ErrVanished` (outcome `skipped`, not a failure) |
 | Hard denylist and user exclusions, by name and by file identity | `ErrProtected` (`*DeniedError` says which and why) |
+| Entry is not a symbolic link into a `ProtectTree` (by spelling, and by where it really leads) | `ErrProtected` |
+| For the Trash: the user may write to the folder of the entry and, for a directory, to the directory itself; in a sticky folder owns one of the two; neither the entry nor its folder is locked (`uchg` and its kin) | `ErrNotMovable` (the wrapping error says which) |
 | Rule does not need administrator rights | `ErrRequiresAdmin` |
 | The rule's `Guard`, if any, agrees (`Execute` only) | `ErrGuard` |
 | Entry is still the object the scan stamped once the guard has run | `ErrChanged` |
@@ -360,6 +416,11 @@ setting. Three levels:
   `/usr`, `/bin`, `/sbin`, `~/.ssh`, `~/.gnupg`, `~/Library/Keychains`,
   `~/Library/Mobile Documents`, cloud storage, the mail and messages stores,
   broom's own log, ...
+
+A symbolic link whose target lies in a `ProtectTree` is protected like the
+tree: `/Applications/Safari.app` is a link to the system volume, and it is
+how macOS puts Safari among the applications. This is about the entry a
+finding names; a link inside a directory that goes is removed with it.
 
 A protected path also protects every directory above it. Library packages
 (`*.photoslibrary`, `*.musiclibrary`, ...) and backup stores
@@ -557,7 +618,14 @@ fixed clock (`envtest.Epoch`) and the processes you pass. `envtest.Write`,
 
 By hand: `scripts/sandbox.sh <dir>` builds a fixture home, and
 `BROOM_SANDBOX=<dir> broom` runs against it (the title bar says `sandbox`).
-`<dir>/processes.json` lists what "runs" there.
+`<dir>/processes.json` lists what "runs" there, and `<dir>/uninstall.json`
+says what `codesign`, Spotlight and `launchd` would say about its
+applications: a sandbox never asks the tools of the real machine.
+
+Running an external command is reserved like removing is: the same test
+that guards removal lists the files that may call `os/exec`, with the
+reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind` and
+`launchctl list` in the uninstaller, all of them only reading).
 
 ## The terminal interface
 
@@ -606,7 +674,15 @@ func (m Module) Screen(deps ui.Deps) ui.Screen {
 `FlowConfig.Group` arranges the findings into your own tree (by folder, by
 duplicate set, by application). Put the `*core.Finding` in `Node.Data` of
 each leaf: the flow removes exactly the checked leaves whose data is a
-finding.
+finding. `FlowConfig.Summary` adds lines of your own to the summary of a
+run (the uninstaller names what went to the Trash and how to bring it
+back); it gets the results and the number of free rows.
+
+A screen may also host a flow: the uninstaller shows its list of
+applications and opens a flow per application on top of it. Wrap the
+commands the flow returns, and turn its `ui.Back` into your own message:
+the shell would close the whole module on it (`closing` in
+`internal/modules/uninstall/screen.go`).
 
 Optional hooks, for modules that need more than the default:
 

@@ -62,6 +62,12 @@ var allowed = map[string]map[string]string{
 	"internal/modules/large/commands.go": {
 		"lsofPath": "/usr/sbin/lsof", "mdlsPath": "/usr/bin/mdls", "openPath": "/usr/bin/open",
 	},
+	// codesign, mdls, mdfind and launchctl list, all read-only, to
+	// tell what an application is and whether anything of it runs.
+	"internal/modules/uninstall/tools.go": {
+		"codesignPath": "/usr/bin/codesign", "mdlsPath": "/usr/bin/mdls", "mdfindPath": "/usr/bin/mdfind",
+		"launchctlPath": "/bin/launchctl",
+	},
 }
 
 // TestOnlyTheEngineRemovesFiles reads every production source file of

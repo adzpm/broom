@@ -184,7 +184,7 @@ func (f *Flow) details(width int) []string {
 		rule := f.rules[data.RuleID]
 
 		add(th.Title.Render(rule.Title) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
-			th.Muted.Render(" · "+disposalPhrase(data.Disposal)))
+			th.Muted.Render(" · "+fate(rule, data.Disposal)))
 		add(f.deps.Env.Tilde(data.Path))
 
 		if rule.Risk == core.RiskCaution {
@@ -201,7 +201,7 @@ func (f *Flow) details(width int) []string {
 		}
 	case *core.Rule:
 		add(th.Title.Render(data.Title) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
-			th.Muted.Render(" · "+disposalPhrase(data.Disposal)))
+			th.Muted.Render(" · "+fate(*data, data.Disposal)))
 		add(data.Description)
 
 		if data.Risk == core.RiskCaution {
@@ -228,6 +228,16 @@ func (f *Flow) riskLabel(risk core.Risk) string {
 	}
 
 	return f.theme.Good.Render("safe")
+}
+
+// fate says what happens to the findings of a rule: where they go,
+// or that they stay, for a rule the engine never executes.
+func fate(rule core.Rule, d core.Disposal) string {
+	if rule.RequiresAdmin {
+		return "not removed"
+	}
+
+	return disposalPhrase(d)
 }
 
 func disposalPhrase(d core.Disposal) string {
@@ -564,9 +574,34 @@ func (f *Flow) viewSummary() []string {
 		lines = append(lines, "")
 	}
 
-	return append(lines,
+	return append(f.moduleSummary(lines),
 		margin+th.Muted.Render("Freed space is an estimate. Log: "+f.deps.Env.Tilde(safedelete.LogPath(f.deps.Env))),
 	)
+}
+
+// moduleSummary appends what the module adds to the summary, in the
+// rows that are free.
+func (f *Flow) moduleSummary(lines []string) []string {
+	if f.cfg.Summary == nil {
+		return lines
+	}
+
+	// One row stays for the line about the log, one for the blank
+	// line after the module's own.
+	const kept = 2
+
+	rows := max(f.height-len(lines)-kept, 0)
+	extra := f.cfg.Summary(f.results, rows)
+
+	for _, l := range extra[:min(len(extra), rows)] {
+		lines = append(lines, margin+l)
+	}
+
+	if len(extra) > 0 && rows > 0 {
+		lines = append(lines, "")
+	}
+
+	return lines
 }
 
 // failures lists what failed and why, in at most room lines.

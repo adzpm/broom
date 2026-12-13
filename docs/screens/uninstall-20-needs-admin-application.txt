@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Uninstall › Locked Tool                  sandbox  scanned in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+▌ [ ] ▾ Locked Tool  needs admin rights                         1 item    4.1 kB
+   ·      Preferences/com.vendor.lockedtool.plist  stays                  4.1 kB
+  [ ] ▾ Needs administrator rights, not removed                 1 item    2.1 MB
+   ·      Locked Tool.app  needs admin rights                             2.1 MB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Locked Tool · caution · moved to Trash
+  Locked Tool 3.1 · com.vendor.lockedtool · /private/tmp/broom-uninstall-
+  d51d9fb2/sb/Applications/Locked Tool.app. You have no right to move it: it
+  belongs to another user, usually root. Finder can move it to the Trash, and
+  asks for the password.
+  Settings, sign-ins and data stored in these folders go with it.
+────────────────────────────────────────────────────────────────────────────────
+ Selected 0 of 2 · ≈ 0 B
+────────────────────────────────────────────────────────────────────────────────
+ space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

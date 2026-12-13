@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Uninstall › Google Chrome                sandbox  scanned in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+▌ [ ] ▾ Google Chrome  running: quit it first                   1 item    9.2 MB
+   ·      Google Chrome.app  in use                                       9.2 MB
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Google Chrome · caution · moved to Trash
+  Google Chrome 131.0 · com.google.Chrome · /private/tmp/broom-uninstall-
+  d51d9fb2/sb/Applications/Google Chrome.app. Google Chrome is running. Quit it
+  first, then scan again.
+  Settings, sign-ins and data stored in these folders go with it.
+
+────────────────────────────────────────────────────────────────────────────────
+ Selected 0 of 1 · ≈ 0 B
+────────────────────────────────────────────────────────────────────────────────
+ space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

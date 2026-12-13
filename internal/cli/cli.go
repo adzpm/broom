@@ -244,15 +244,24 @@ func (a *App) session() (session, error) {
 		return session{}, err
 	}
 
-	var known []string
+	var known, comeAndGo []string
 
 	for _, m := range a.modules {
 		for _, r := range m.Rules(e) {
 			known = append(known, r.ID)
 		}
+
+		if rs, ok := m.(module.RuleScanner); ok {
+			comeAndGo = append(comeAndGo, rs.RulePrefix())
+		}
 	}
 
-	err = cfg.Validate(known)
+	// A switch for a rule that comes and goes (an application that is
+	// not installed right now) is not a mistake; every other unknown
+	// rule is.
+	cfg.Absent = cfg.AbsentRules(known, comeAndGo)
+
+	err = cfg.Validate(append(known, cfg.Absent...))
 	if err != nil {
 		return session{}, err
 	}
@@ -282,6 +291,11 @@ func (a *App) about(s session) {
 
 	for _, path := range s.cfg.Missing() {
 		fmt.Fprintf(a.out, "Warning: the exclusion %s does not exist; check its spelling.\n", s.env.Tilde(path))
+	}
+
+	for _, id := range s.cfg.Absent {
+		fmt.Fprintf(a.out, "Warning: the rule %s in the configuration names nothing that is here now; "+
+			"it has no effect.\n", id)
 	}
 
 	fmt.Fprintln(a.out)

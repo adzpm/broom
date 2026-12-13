@@ -1,0 +1,29 @@
+Configuration: none (~/.config/broom/config.json does not exist)
+
+Applications
+  Example Viewer (uninstall-com-example-viewer) · caution · 2 items, 4.8 MB
+      4.1 MB  /private/tmp/broom-uninstall-d51d9fb2/sb/Applications/Example Viewer.app
+      717 kB  ~/Library/Group Containers/EXAMPLE123.com.example.suite
+  Google Chrome (uninstall-com-google-chrome) · caution · 1 item, 9.2 MB
+      9.2 MB  /private/tmp/broom-uninstall-d51d9fb2/sb/Applications/Google Chrome.app  [in use by Google Chrome]
+  Locked Tool (uninstall-com-vendor-lockedtool) · caution · 0 items, 0 B
+      4.1 kB  ~/Library/Preferences/com.vendor.lockedtool.plist  [stays: the application stays]
+  Notes Plus (uninstall-com-vendor-notesplus) · caution · 2 items, 7.7 MB
+      6.2 MB  /private/tmp/broom-uninstall-d51d9fb2/sb/Applications/Utilities/Notes Plus.app
+...
+Configuration: none (~/.config/broom/config.json does not exist)
+
+would trash     4.1 MB  uninstall-com-example-viewer /private/tmp/broom-uninstall-d51d9fb2/sb/Applications/Example Viewer.app
+would trash     717 kB  uninstall-com-example-viewer ~/Library/Group Containers/EXAMPLE123.com.example.suite
+
+Dry run: 2 items, ≈ 4.8 MB would be cleaned. Nothing was changed.
+...
+Configuration: none (~/.config/broom/config.json does not exist)
+
+Nothing to clean.
+...
+Configuration: none (~/.config/broom/config.json does not exist)
+
+would trash      12 MB  uninstall-orphans      ~/Library/Caches/com.spotify.client
+
+Dry run: 1 item, ≈ 12 MB would be cleaned. Nothing was changed.

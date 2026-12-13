@@ -11,6 +11,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
@@ -47,11 +48,11 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 
 	// One plan serves the listing, the question and the run: what is
 	// printed here is what gets handed to the engine below.
-	accepted, size := a.list(s, s.engine.PlanWith(ctx, items, nil))
+	accepted, size := a.list(s, prepare(m, s, s.engine.PlanWith(ctx, items, nil)))
 	summary := fmt.Sprintf("%s, ≈ %s", core.Plural(len(accepted), "item"), core.FormatBytes(size))
 
 	switch {
-	case m.Info().Explicit && len(accepted) < len(items):
+	case (m.Info().Explicit || len(cmd.StringSlice(pathFlag.Name)) > 0) && len(accepted) < len(items):
 		// Named paths go all together or not at all.
 		fmt.Fprintln(a.out)
 
@@ -116,6 +117,11 @@ func (a *App) items(
 ) ([]safedelete.Item, error) {
 	var items []safedelete.Item
 
+	// The rules of a module that chooses by rule which are taken only
+	// by path: none for most modules.
+	reserved := pathRules(s.module)
+	byPath := func(f core.Finding) bool { return slices.Contains(reserved, f.RuleID) }
+
 	switch {
 	case s.module.Info().Explicit:
 		named, err := a.named(ctx, s, findings, rules, cmd)
@@ -124,13 +130,63 @@ func (a *App) items(
 		}
 
 		items = named
-	case len(cmd.StringSlice(pathFlag.Name)) > 0:
+	case len(cmd.StringSlice(pathFlag.Name)) > 0 && len(reserved) == 0:
 		return nil, ErrPathNotHere
+	case len(cmd.StringSlice(pathFlag.Name)) > 0:
+		// Only what the module keeps for --path can be named: the rest
+		// of what it finds goes by rule.
+		err := a.notByPath(s, findings, byPath, cmd)
+		if err != nil {
+			return nil, err
+		}
+
+		named, err := a.named(ctx, s, keep(findings, byPath), rules, cmd)
+		if err != nil {
+			return nil, err
+		}
+
+		items = named
 	default:
-		items = choose(findings, rules, ruleIDs(cmd), cmd.Bool(includeRunningFlag.Name))
+		// And naming such a rule takes nothing of it.
+		byRule := keep(findings, func(f core.Finding) bool { return !byPath(f) })
+		items = choose(byRule, rules, ruleIDs(cmd), cmd.Bool(includeRunningFlag.Name))
 	}
 
 	return scoped(s, items), nil
+}
+
+// prepare lets a module that has a say of its own judge what the
+// engine accepted. What the module holds back joins the refused
+// checks, with its reason; what it lets go may come back guarded.
+func prepare(m module.Module, s session, checks []safedelete.Check) []safedelete.Check {
+	p, ok := m.(module.Preparer)
+	if !ok {
+		return checks
+	}
+
+	var accepted []safedelete.Item
+
+	for _, c := range checks {
+		if c.Err == nil {
+			accepted = append(accepted, c.Item)
+		}
+	}
+
+	judged := p.Prepare(module.ScanOptions{Env: s.env, Config: s.cfg, Values: s.values}, accepted)
+	if len(judged) != len(accepted) {
+		return checks // not an answer per item: the engine's stands
+	}
+
+	next := 0
+
+	for i, c := range checks {
+		if c.Err == nil {
+			checks[i] = judged[next]
+			next++
+		}
+	}
+
+	return checks
 }
 
 // list prints the plan and returns the items the engine accepts, with

@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Uninstall applications                    sandbox  8 applications
+────────────────────────────────────────────────────────────────────────────────
+  Application           Version           Size  Last used   Status
+▌ Example Viewer        1.0             4.1 MB  —
+  Google Chrome         131.0           9.2 MB  2026-12-12  running
+  Locked Tool           3.1             2.1 MB  —           needs admin rights
+  Notes Plus            2.0             6.2 MB  2025-03-02  App Store
+  Player                —                25 MB  —
+  Safari                18.0                 —  —           part of macOS
+  Tool                  —                12 MB  —
+  Zed                   0.165           8.2 MB  2026-12-01
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /private/tmp/broom-uninstall-d…cations/Example Viewer.app · com.example.viewer
+  Press enter to see what would go to the Trash. Nothing is removed before you
+  confirm.
+────────────────────────────────────────────────────────────────────────────────
+ 8 applications · ≈ 66 MB   sorted by name
+────────────────────────────────────────────────────────────────────────────────
+ enter open  ·  / filter  ·  s sort  ·  o orphaned leftovers  ·  ? help

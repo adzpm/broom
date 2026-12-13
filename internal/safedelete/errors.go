@@ -54,6 +54,10 @@ var (
 	// ErrNoAccess: the system denied the operation (file permissions or
 	// macOS privacy protection).
 	ErrNoAccess = errors.New("no access")
+	// ErrNotMovable: the entry cannot be moved to the Trash: it, or
+	// the folder it is in, belongs to another user or is locked. The
+	// error that wraps it says which.
+	ErrNotMovable = errors.New("cannot be moved")
 	// ErrIncomplete: a directory could not be emptied completely.
 	ErrIncomplete = errors.New("some entries inside could not be removed")
 	// ErrGuard: the guard of the rule held the entry back right before
@@ -143,7 +147,7 @@ func Explain(err error) string {
 	case errors.As(err, &denied):
 		return "protected: " + denied.Reason
 	case errors.Is(err, context.Canceled), errors.Is(err, ErrHoldsMount), errors.Is(err, ErrUnchecked),
-		errors.Is(err, ErrGuard):
+		errors.Is(err, ErrGuard), errors.Is(err, ErrNotMovable):
 		return explainCheck(err)
 	case errors.Is(err, ErrNoAccess):
 		return "no access"

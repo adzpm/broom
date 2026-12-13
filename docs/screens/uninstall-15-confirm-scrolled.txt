@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Uninstall › Example Editor                       sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Clean 15 items · ≈ 32 MB
+  Moved to Trash         15 items    ≈ 32 MB
+  ! Example Editor: Settings, sign-ins and data stored in these folders go
+    with it.
+
+    4.1 kB  to Trash  ~/Library/Preferences/com.example.editor.plist
+    4.1 kB  to Trash  ~/Library/Preferences/…0000-4000-8000-00000000C0DE.plist
+    614 kB  to Trash  ~/Library/Containers/com.example.editor
+     12 kB  to Trash  ~/Library/Saved Applic…ate/com.example.editor.savedState
+     82 kB  to Trash  ~/Library/HTTPStorages/com.example.editor
+    4.1 kB  to Trash  ~/Library/HTTPStorages/com.example.editor.binarycookies
+    258 kB  to Trash  ~/Library/WebKit/com.example.editor
+    4.1 kB  to Trash  ~/Library/Cookies/com.example.editor.binarycookies
+    4.1 kB  to Trash  ~/Library/LaunchAgents/com.example.editor.updater.plist
+    4.1 kB  to Trash  ~/Library/Application Scripts/com.example.editor
+    922 kB  to Trash  ~/Library/Group Containers/EXAMPLE123.com.example.shared
+  Showing 5 to 15 of 15. Scroll with the arrow keys to see all of them.
+
+  y  clean now    n / esc  go back
+────────────────────────────────────────────────────────────────────────────────
+ y yes, clean  ·  n/esc go back  ·  ? help
