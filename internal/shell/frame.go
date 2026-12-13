@@ -1,7 +1,6 @@
 package shell
 
 import (
-	"math"
 	"strings"
 
 	"charm.land/bubbles/v2/key"
@@ -23,9 +22,6 @@ const (
 	// homeMastheadHeight is the height from which the main screen has
 	// the masthead: it has rows to spare.
 	homeMastheadHeight = 24
-	// enterShift is how far, as a share of the width, a new screen
-	// starts to the right of its place.
-	enterShift = 0.3
 )
 
 func (a *App) render() string {
@@ -64,10 +60,6 @@ func (a *App) render() string {
 		body = a.homeLines(height)
 	}
 
-	if a.look.enter.Moving() {
-		body = a.entering(body)
-	}
-
 	lines := make([]string, 0, a.height)
 	lines = append(lines, top...)
 	lines = append(lines, strings.Split(ui.Box(body, a.width, height), "\n")...)
@@ -84,26 +76,6 @@ func (a *App) mastheadOn() bool {
 	}
 
 	return a.height >= mastheadHeight || (a.screen == nil && a.height >= homeMastheadHeight)
-}
-
-// entering slides a screen that is still arriving in from the right;
-// its spring overshoots, so it lands with a small bounce.
-func (a *App) entering(lines []string) []string {
-	off := int(math.Round((1 - a.look.enter.Pos) * float64(a.width) * enterShift))
-	out := make([]string, len(lines))
-
-	for i, l := range lines {
-		switch {
-		case off > 0:
-			out[i] = ui.Truncate(strings.Repeat(" ", off)+l, a.width, "")
-		case off < 0:
-			out[i] = ui.TruncateLeft(l, -off, "")
-		default:
-			out[i] = l
-		}
-	}
-
-	return out
 }
 
 // shimmer is the phase of the brand rule: it runs while the screen

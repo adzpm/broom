@@ -16,6 +16,3 @@ func (s *Screen) Activity() ui.Activity {
 
 // Working reports whether the screen is reading the log or restoring.
 func (s *Screen) Working() bool { return s.state == stateLoading || s.state == stateRestoring }
-
-// Phase is the view on screen, so that a new one is brought in.
-func (s *Screen) Phase() int { return int(s.state) }

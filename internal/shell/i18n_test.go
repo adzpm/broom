@@ -106,6 +106,5 @@ func TestWithoutMotionNothingAsksForFrames(t *testing.T) {
 	press(app, "j", "j", "enter")
 
 	assert.Equal(t, ui.Still, app.activity(), "nothing moves, so the clock stands")
-	assert.False(t, app.look.enter.Moving())
 	assert.False(t, app.look.greet.Running())
 }
