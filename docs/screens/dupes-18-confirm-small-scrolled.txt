@@ -1,15 +1,15 @@
  ╱╱ broom  ›  Duplicate files                                  sandbox  confirm
 ────────────────────────────────────────────────────────────────────────────────
 
-  Move 4 extra copies to the Trash · ≈ 56 MB
+  Move 5 extra copies to the Trash · ≈ 68 MB
   One copy of each stays where it is. Right before a copy moves, it is
   compared with the one that stays once more, byte for byte.
 
-  stays               ~/Music/01 intro (hard link).flac
-  to Trash    5.3 MB  ~/Music/album (backup)/01 intro.flac
+  stays               ~/Documents/Dropbox/shared.mov
+  to Trash     12 MB  ~/Documents/Image-Line…nloads/LibTorch/libtorch_cpu.dylib
 
-  stays               ~/Documents/taxes/2025-return.pdf
-  Lines 5 to 8 of 9. Scroll with the arrow keys to see all of them.
+  stays               ~/Music/01 intro (hard link).flac
+  Lines 5 to 8 of 12. Scroll with the arrow keys to see all of them.
 
   y  move to the Trash    n / esc  go back
 ────────────────────────────────────────────────────────────────────────────────

@@ -5,13 +5,13 @@
   [x]     ~/Downloads/trip-2024 (1).mov                                    25 MB
   [x]     ~/Library/Application Support/Player/demo.mov                    25 MB
    ·      ~/Movies/trip-2024.mov  stays                                      0 B
+  [-] ▾ shared.mov · 2 copies of 12 MB                         2 items     12 MB
+   ·      ~/Documents/Dropbox/shared.mov  stays                              0 B
+  [x]     ~/Documents/Image-L…s/LibTorch/libtorch_cpu.dylib                12 MB
   [-] ▾ IMG_0412.heic · 4 copies of 3.2 MB                     4 items    9.5 MB
   [x]     ~/Downloads/IMG_0412.heic                                       3.2 MB
-   ·      ~/Pictures/2023/IMG_0412.heic  stays                               0 B
-  [ ]     ~/Pictures/favorites/IMG_0412.heic  tags differ                 3.2 MB
-  [x]     ~/Pictures/unsorted/IMG_0412.heic                               3.2 MB
 ────────────────────────────────────────────────────────────────────────────────
-  Selected 7 extra copies in 4 groups.
+  Selected 8 extra copies in 5 groups.
   4 identical copies of 25 MB · moving the others frees ≈ 74 MB (estimate)
            created     modified    path
     extra  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
@@ -19,6 +19,6 @@
     extra  2026-12-13  2026-12-13  ~/Library/Applica…on Support/Player/demo.mov
     stays  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 ────────────────────────────────────────────────────────────────────────────────
- Selected 7 of 8 extra copies · ≈ 87 MB   ! 1 folder not searched: no access
+ Selected 8 of 9 extra copies · ≈ 99 MB   ! 1 folder not searched: no access
 ────────────────────────────────────────────────────────────────────────────────
  space select  ·  enter open/close  ·  s smart select  ·  c to Trash  ·  ? help

@@ -29,7 +29,7 @@ var pathFlag = &cli.StringSliceFlag{
 	Name:    "path",
 	Aliases: []string{"p"},
 	Usage: "clean exactly this file, by absolute path; repeat for several. Required by modules " +
-		"that never choose for you (large)",
+		"that never choose for you (large, dupes)",
 }
 
 // ruleIDs are the rules named with --rule. The clean command does not

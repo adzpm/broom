@@ -5,8 +5,8 @@
 
   In the Trash  1 copy     the space is free once the Trash is emptied
   Left alone    2 copies   still where they were
-    ~/Downloads/IMG_0412.heic · no longer identical to the copy that stays
-    ~/Pictures/…ted/IMG_0412.heic · no longer identical to the copy that stays
+    ~/Downlo…/IMG_0412.heic · the copy that was to stay changed since the scan
+    ~/Pictur…/IMG_0412.heic · the copy that was to stay changed since the scan
 
   To bring them back: broom undo
   Freed space is an estimate: APFS clones share blocks. Log:

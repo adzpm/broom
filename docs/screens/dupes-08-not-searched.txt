@@ -19,6 +19,6 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 0 of 8 extra copies · ≈ 0 B   ! 1 folder not searched: no access
+ Selected 0 of 9 extra copies · ≈ 0 B   ! 1 folder not searched: no access
 ────────────────────────────────────────────────────────────────────────────────
  space select  ·  enter open/close  ·  s smart select  ·  c to Trash  ·  ? help

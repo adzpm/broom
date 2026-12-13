@@ -163,8 +163,8 @@ func (a *App) Root() *cli.Command {
 					"Entries a scan holds back on its own (caches of macOS services, folders it\n" +
 					"cannot attribute to an application) are never cleaned from the command line;\n" +
 					"select them in the interface.\n\n" +
-					"Modules that never choose for you (large) clean only the files named with\n" +
-					"--path, each of which must be something the scan found; --rule and\n" +
+					"Modules that never choose for you (large, dupes) clean only the files named\n" +
+					"with --path, each of which must be something the scan found; --rule and\n" +
 					"--include-running alone take nothing there.\n\n" +
 					"Removes nothing unless --yes is given or the question is answered in a terminal.",
 				Flags: append([]cli.Flag{dryRunFlag, yesFlag, ruleFlag, pathFlag, includeRunningFlag, moduleFlag},

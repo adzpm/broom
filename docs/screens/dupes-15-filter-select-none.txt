@@ -19,6 +19,6 @@
     extra  2026-12-13  2026-12-13  ~/Pictures/unsorted/IMG_0412.heic
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 4 of 8 extra copies · ≈ 56 MB   filter: heic (esc clears)
+ Selected 5 of 9 extra copies · ≈ 68 MB   filter: heic (esc clears)
 ────────────────────────────────────────────────────────────────────────────────
  space select  ·  enter keep this  ·  s smart select  ·  c to Trash  ·  ? help

@@ -48,7 +48,11 @@ func TestFilesWithDifferentResourceForksAreNotDuplicates(t *testing.T) {
 func TestAResourceForkChangedSinceTheScanHoldsTheCopyBack(t *testing.T) {
 	x := newTrio(t)
 
+	// Writing a fork changes the modification time, which the engine's
+	// own check of the entry would see. With the time put back, only
+	// the comparison can tell.
 	require.NoError(t, unix.Setxattr(x.first, resourceFork, blob(9, 512), 0))
+	age(t, x.first, 10)
 
 	results := x.run(t)
 
@@ -61,6 +65,7 @@ func TestAResourceForkChangedSinceTheScanHoldsTheCopyBack(t *testing.T) {
 	y := newTrio(t)
 
 	require.NoError(t, unix.Setxattr(y.keeper, resourceFork, blob(9, 512), 0))
+	age(t, y.keeper, 100)
 
 	for _, r := range y.run(t) {
 		assert.Equal(t, safedelete.OutcomeRefused, r.Outcome)

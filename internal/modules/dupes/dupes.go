@@ -17,6 +17,7 @@ package dupes
 
 import (
 	"context"
+	"sync"
 
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
@@ -29,6 +30,17 @@ import (
 type Module struct {
 	// swept lists the folders other parts of broom empty, see Swept.
 	swept func(env.Env) []string
+
+	// last is what the last Scan offered, for RuleFor.
+	mu   sync.Mutex
+	last *offered
+}
+
+// offered is the outcome of a scan run through the Module interface:
+// the extra copies it reported, each with the copy that stays.
+type offered struct {
+	env   env.Env
+	picks map[string]pick
 }
 
 // Option adjusts the module.
@@ -62,23 +74,52 @@ func (*Module) Info() module.Info {
 		Title:       title,
 		Description: "Identical files; one copy of each stays, the others go to the Trash",
 		Order:       order,
+		// Which copies go is never chosen for the user: the command
+		// line takes only the copies named with --path.
+		Explicit: true,
 	}
 }
 
 // Rules returns the one rule of the module, without roots: it covers
 // no path, and the engine refuses whatever it is handed under it.
-// Which copy of a set stays is the user's choice, and the rule that
-// lets copies go is built from that choice in the interface, with
-// exactly the chosen copies as its entries (see plan). So nothing
-// moves on a choice the user did not make: the command line lists the
-// extra copies and cleans none.
+// The rule that lets a copy go is made for that copy alone: in the
+// interface from what the user chose (see plan), on the command line
+// by RuleFor for a copy the user named.
 func (*Module) Rules(env.Env) []core.Rule {
 	return []core.Rule{baseRule()}
 }
 
+// RuleFor returns the rule for one finding: for an extra copy the
+// last scan of this environment reported, still the file that scan
+// saw, the rule that declares that copy alone, with the guard that
+// compares it with the copy that stays right before it moves. For
+// anything else (the copy that stays, a path the scan did not report,
+// a finding made up or out of date) it returns the rule without
+// roots, and the engine refuses it.
+//
+// The copy that stays is the oldest of its set and is not a finding,
+// so it cannot be named; and with it out of reach, no naming of paths
+// takes every copy of a set.
+func (m *Module) RuleFor(e env.Env, f core.Finding) core.Rule {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+
+	if m.last == nil || m.last.env.Root != e.Root || m.last.env.Home != e.Home {
+		return baseRule()
+	}
+
+	p, ok := m.last.picks[f.Path]
+	if !ok || f.RuleID != RuleID || f.Stamp != p.extra.Stamp {
+		return baseRule()
+	}
+
+	return plan(e, []pick{p}).rule
+}
+
 // Scan searches the folders the configuration names, or the home
-// directory. Its findings are the extra copies if the oldest copy of
-// each set stayed. They are for listing: see Rules.
+// directory. Its findings are the extra copies there are if the
+// oldest copy of each set stays: the copy that stays is not a
+// finding. The scan is remembered for RuleFor.
 func (m *Module) Scan(
 	ctx context.Context, opts module.ScanOptions, emit func(ui.ScanEvent),
 ) ([]core.Finding, error) {
@@ -93,7 +134,27 @@ func (m *Module) Scan(
 		return nil, err
 	}
 
-	out := plan(opts.Env, suggested(res.Groups))
+	picks := suggested(res.Groups)
+	out := plan(opts.Env, picks)
+
+	// What the plan kept of the picks is what is reported, and what
+	// may be named afterwards.
+	reported := make(map[string]bool, len(out.items))
+	for _, it := range out.items {
+		reported[it.Finding.Path] = true
+	}
+
+	last := &offered{env: opts.Env, picks: make(map[string]pick, len(out.items))}
+
+	for _, p := range picks {
+		if reported[p.extra.Path] {
+			last.picks[p.extra.Path] = p
+		}
+	}
+
+	m.mu.Lock()
+	m.last = last
+	m.mu.Unlock()
 
 	findings := make([]core.Finding, 0, len(out.items)+len(res.Denied))
 

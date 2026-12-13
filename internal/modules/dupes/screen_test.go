@@ -796,8 +796,10 @@ func TestAGroupWhoseKeeperChangedIsLeftAlone(t *testing.T) {
 
 	require.NoError(t, os.Remove(x.report[0]))
 
+	// Edited, with the same length and the modification time put back.
 	edited := blob(9, 200_000)
 	require.NoError(t, os.WriteFile(x.photo[0], edited, 0o644))
+	age(t, x.photo[0], 400)
 
 	x.moved()
 

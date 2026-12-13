@@ -287,22 +287,13 @@ func TestRightBeforeTheMoveTheCopiesAreComparedAgain(t *testing.T) {
 				_, err = f.WriteAt([]byte{x.content[size-1] ^ 0x80}, size-1)
 				require.NoError(t, err)
 				require.NoError(t, f.Close())
+
+				// With its modification time put back, the engine's own
+				// check of the entry does not see the edit; the
+				// comparison does.
+				age(t, x.first, 10)
 			},
 			want: errDiffers,
-			only: true,
-		},
-		"an extra copy grew": {
-			change: func(t *testing.T, x *trio) {
-				t.Helper()
-
-				f, err := os.OpenFile(x.first, os.O_WRONLY|os.O_APPEND, 0)
-				require.NoError(t, err)
-
-				_, err = f.WriteString("more")
-				require.NoError(t, err)
-				require.NoError(t, f.Close())
-			},
-			want: errMoved,
 			only: true,
 		},
 	}
@@ -353,6 +344,28 @@ func TestAnExtraCopyReplacedSinceTheScanIsRefusedByTheEngine(t *testing.T) {
 	require.ErrorIs(t, results[x.first].Err, safedelete.ErrChanged)
 	assert.FileExists(t, x.first)
 	assert.Equal(t, safedelete.OutcomeTrashed, results[x.next].Outcome)
+}
+
+// An extra copy written to since the scan is not the file the user
+// saw: the engine's own check of the entry refuses it, before the
+// comparison is even asked.
+func TestAnExtraCopyWrittenToSinceTheScanIsRefusedByTheEngine(t *testing.T) {
+	x := newTrio(t)
+
+	f, err := os.OpenFile(x.first, os.O_WRONLY|os.O_APPEND, 0)
+	require.NoError(t, err)
+
+	_, err = f.WriteString("more")
+	require.NoError(t, err)
+	require.NoError(t, f.Close())
+
+	results := x.run(t)
+
+	assert.Equal(t, safedelete.OutcomeRefused, results[x.first].Outcome)
+	require.ErrorIs(t, results[x.first].Err, safedelete.ErrChanged)
+	assert.FileExists(t, x.first)
+	assert.Equal(t, safedelete.OutcomeTrashed, results[x.next].Outcome)
+	assert.FileExists(t, x.keeper)
 }
 
 func TestAnExtraCopyThatIsGoneIsSkipped(t *testing.T) {
@@ -473,8 +486,9 @@ func TestTheEngineRefusesProtectedPlacesWhateverThePlanSays(t *testing.T) {
 
 // Through the Module interface, which is what the command line uses,
 // the copy that stays is chosen by the scan and not by the user. The
-// findings are for listing; the rule covers nothing, before a scan
-// and after it, so the engine moves none of them.
+// rule as the module declares it covers nothing, before a scan and
+// after it: handed the findings under it, the engine moves none. A
+// copy goes only under the rule made for it, see RuleFor.
 func TestTheModuleRuleCoversNothing(t *testing.T) {
 	x := newTrio(t)
 	m := New()
@@ -694,5 +708,117 @@ func TestAFileSavedOverAnExtraCopyWhileItIsComparedIsNotMoved(t *testing.T) {
 
 	// The rest of the run is not disturbed.
 	assert.Equal(t, safedelete.OutcomeTrashed, results[1].Outcome)
+	assert.FileExists(t, x.keeper)
+}
+
+// On the command line a copy goes under the rule RuleFor makes for
+// it: for an extra copy the last scan reported, that copy alone, with
+// the comparison against the copy that stays; for anything else, the
+// rule that covers nothing.
+func TestRuleForCoversOneReportedCopyAndNothingElse(t *testing.T) {
+	x := newTrio(t)
+
+	m, ok := New().(*Module)
+	require.True(t, ok)
+
+	assert.True(t, m.Info().Explicit, "the command line takes only what is named")
+
+	cfg := config.Config{Duplicates: config.Duplicates{MinSize: 1}}
+	scan := func() []core.Finding {
+		findings, err := m.Scan(context.Background(), module.ScanOptions{Env: x.env, Config: cfg}, func(ui.ScanEvent) {})
+		require.NoError(t, err)
+		require.Len(t, findings, 2)
+
+		return findings
+	}
+
+	// Before any scan nothing is covered.
+	assert.Empty(t, m.RuleFor(x.env, x.removal.items[0].Finding).Roots)
+
+	findings := scan()
+	items := make([]safedelete.Item, 0, len(findings))
+
+	for _, f := range findings {
+		rule := m.RuleFor(x.env, f)
+
+		assert.Equal(t, []core.Root{{Path: filepath.Dir(f.Path), Entries: []string{literal(filepath.Base(f.Path))}}},
+			rule.Roots)
+		assert.Equal(t, core.DisposalTrash, rule.Disposal)
+		require.NotNil(t, rule.Guard)
+
+		items = append(items, safedelete.Item{Rule: rule, Finding: f})
+	}
+
+	// The copy that stays, described as a finding by whoever: nothing.
+	stamp, err := safedelete.Stamp(x.keeper)
+	require.NoError(t, err)
+
+	keeper := findings[0]
+	keeper.Path, keeper.Stamp = x.keeper, stamp
+
+	forged := map[string]core.Finding{"the copy that stays": keeper}
+
+	stale := findings[0]
+	stale.Stamp.Modified++
+	forged["a finding that is out of date"] = stale
+
+	other := findings[0]
+	other.RuleID = "user-caches"
+	forged["a finding of another rule"] = other
+
+	bystander := findings[0]
+	bystander.Path = x.env.HomePath("Documents", "thesis.docx")
+	forged["a path the scan did not report"] = bystander
+
+	for name, f := range forged {
+		rule := m.RuleFor(x.env, f)
+		assert.Empty(t, rule.Roots, name)
+		assert.Nil(t, rule.Guard, name)
+
+		check := x.engine.Plan([]safedelete.Item{{Rule: rule, Finding: f}})[0]
+		require.Error(t, check.Err, name)
+	}
+
+	// A scan of another home says nothing about this one.
+	assert.Empty(t, m.RuleFor(envtest.New(t), findings[0]).Roots)
+
+	// The rule of one copy does not cover the other.
+	crossed := safedelete.Item{Rule: m.RuleFor(x.env, findings[0]), Finding: findings[1]}
+	require.Error(t, x.engine.Plan([]safedelete.Item{crossed})[0].Err)
+
+	// With the copy that stays gone, the comparison holds both back.
+	held := newTrio(t)
+
+	hm, ok := New().(*Module)
+	require.True(t, ok)
+
+	hf, err := hm.Scan(context.Background(), module.ScanOptions{Env: held.env, Config: cfg}, func(ui.ScanEvent) {})
+	require.NoError(t, err)
+
+	heldItems := make([]safedelete.Item, 0, len(hf))
+	for _, f := range hf {
+		heldItems = append(heldItems, safedelete.Item{Rule: hm.RuleFor(held.env, f), Finding: f})
+	}
+
+	require.NoError(t, os.Remove(held.keeper))
+
+	results, err := held.engine.Execute(context.Background(), heldItems, nil)
+	require.NoError(t, err)
+
+	for _, r := range results {
+		assert.Equal(t, safedelete.OutcomeRefused, r.Outcome)
+		require.ErrorIs(t, r.Err, errKeeperGone)
+	}
+
+	held.untouched(t)
+
+	// Untouched, the named copies go and the oldest stays.
+	results, err = x.engine.Execute(context.Background(), items, nil)
+	require.NoError(t, err)
+
+	for _, r := range results {
+		assert.Equal(t, safedelete.OutcomeTrashed, r.Outcome, "%v", r.Err)
+	}
+
 	assert.FileExists(t, x.keeper)
 }

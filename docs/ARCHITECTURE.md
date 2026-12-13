@@ -183,12 +183,16 @@ passwords, and only a pattern tells them apart.
 A module that works on the user's own files cannot name its roots in
 advance: a duplicate may be anywhere. The duplicate finder's `Rules`
 returns its rule **without roots**, which covers nothing: the engine
-refuses whatever it is handed under it, so the command line lists and
-moves nothing. The rule that lets copies go is built in the interface
-from what the user chose (`dupes/plan.go`): one root per folder, with the
-exact names chosen there as `Entries` (escape `*`, `?`, `[` and `\`: a
-name is a pattern), deeper folders first, because the engine asks the
-first root that holds a path.
+refuses whatever it is handed under it. The rule that lets a copy go is
+made for the copies that go and nothing else. In the interface it is
+built from what the user chose (`dupes/plan.go`): one root per folder,
+with the exact names chosen there as `Entries` (escape `*`, `?`, `[` and
+`\`: a name is a pattern), deeper folders first, because the engine asks
+the first root that holds a path. On the command line the module is
+`Explicit` and `Scoped` (see "Rules narrowed at scan time" below):
+`RuleFor` gives an extra copy the last scan reported the rule for that
+copy alone, and everything else, the copy that stays included, the rule
+without roots.
 
 `Rule.Guard` is for what only the module knows about the moment of
 removal. The engine calls it in `Execute`, after all of its own checks

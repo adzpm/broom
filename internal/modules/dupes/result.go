@@ -277,7 +277,9 @@ func isDir(st *unix.Stat_t) bool {
 	return uint32(st.Mode)&unix.S_IFMT == unix.S_IFDIR //nolint:unconvert,nolintlint // uint16 on Darwin
 }
 
-// stampOf is the identity of a regular file, as the engine takes it.
+// stampOf is the identity of a regular file, as the engine takes it:
+// which file it is, and its length and modification time, so that a
+// file written to since is another one.
 func stampOf(st *unix.Stat_t) core.Stamp {
-	return core.Stamp{Dev: devOf(st), Ino: st.Ino, Born: bornAt(st)}
+	return core.Stamp{Dev: devOf(st), Ino: st.Ino, Born: bornAt(st), Modified: st.Mtim.Nano(), Size: st.Size}
 }

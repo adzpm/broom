@@ -16,6 +16,7 @@ import (
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
 	"github.com/adzpm/broom/internal/modules/dupes"
+	"github.com/adzpm/broom/internal/safedelete"
 )
 
 // home is a home directory with a movie in three places and a file
@@ -91,7 +92,8 @@ func TestCommandLineScanListsTheExtraCopies(t *testing.T) {
 	assert.Contains(t, out, "~/Downloads/trip (1).mov")
 	assert.NotContains(t, out, "~/Movies/trip.mov", "the copy that stays is not a finding")
 	assert.NotContains(t, out, "thesis")
-	assert.Contains(t, out, "'broom clean' would take 0 items", "nothing goes without --rule")
+	assert.Contains(t, out, "Nothing is chosen for you: clean a file by naming it")
+	assert.Contains(t, out, "'broom clean --module dupes --path <path>'")
 
 	untouched(t, e, paths)
 
@@ -123,57 +125,143 @@ func TestCommandLineScanListsTheExtraCopies(t *testing.T) {
 	}
 }
 
-// The command line never chooses which copy of a set stays, so it
-// moves nothing, however it is asked; and a dry run says the same as
-// a real run.
-func TestCommandLineCleanMovesNothing(t *testing.T) {
+// The command line never chooses which copies go. Without --path a
+// clean takes nothing, however it is asked.
+func TestCommandLineCleanTakesNothingWithoutPaths(t *testing.T) {
 	e, paths := home(t)
 
 	for _, args := range [][]string{
+		{"clean", "--module", "dupes"},
 		{"clean", "--module", "dupes", "--dry-run"},
 		{"clean", "--module", "dupes", "--yes"},
-	} {
-		out, err := run(t, e, args...)
-		require.NoError(t, err)
-		assert.Contains(t, out, "Nothing to clean.")
-		assert.NotContains(t, out, "trip")
-
-		untouched(t, e, paths)
-	}
-
-	// With the rule named, every copy is listed as left alone.
-	for _, args := range [][]string{
 		{"clean", "--module", "dupes", "--rule", "dupes-files", "--dry-run"},
 		{"clean", "--module", "dupes", "--rule", "dupes-files", "--yes"},
-		{"clean", "--module", "dupes", "--rule", "dupes-files"},
+		{"clean", "--module", "dupes", "--rule", "dupes-files", "--include-running", "--yes"},
 	} {
 		out, err := run(t, e, args...)
-		require.NoError(t, err)
-
-		assert.Equal(t, 2, strings.Count(out, "leave alone "), "%v", args)
-		assert.Contains(t, out, "~/Desktop/trip copy.mov")
-		assert.Contains(t, out, "~/Downloads/trip (1).mov")
-		assert.NotContains(t, out, "would trash")
-		assert.NotContains(t, out, "would remove")
-		assert.NotContains(t, out, "\ntrashed ")
-		assert.NotContains(t, out, "~/Movies/trip.mov")
-		assert.Contains(t, out, "Nothing to clean.")
+		require.ErrorIs(t, err, cli.ErrNeedPaths, "%v", args)
+		assert.Contains(t, out, "This module never chooses for you. Name each file with --path")
+		assert.NotContains(t, out, "trashed")
 
 		untouched(t, e, paths)
 	}
 
-	// Answering yes in a terminal is no different: there is nothing
-	// to say yes to.
+	// Answering yes in a terminal is no different: nothing is asked.
 	var asked bytes.Buffer
 
 	app := cli.New(cli.WithEnv(e), cli.WithOutput(&asked), cli.WithInput(strings.NewReader("y\n"), true),
 		cli.WithModules(dupes.New()))
 
 	err := app.Root().Run(context.Background(), []string{"broom", "clean", "--module", "dupes", "--rule", "dupes-files"})
-	require.NoError(t, err)
-	assert.Contains(t, asked.String(), "Nothing to clean.")
+	require.ErrorIs(t, err, cli.ErrNeedPaths)
 
 	untouched(t, e, paths)
+}
+
+// A copy named with --path goes, when it is an extra copy this scan
+// found: exactly that one.
+func TestCommandLineCleanTakesTheNamedExtraCopies(t *testing.T) {
+	e, paths := home(t)
+
+	// A dry run names it and changes nothing.
+	out, err := run(t, e, "clean", "--module", "dupes", "--path", paths[2], "--dry-run")
+	require.NoError(t, err)
+	assert.Contains(t, out, "would trash")
+	assert.Contains(t, out, "~/Downloads/trip (1).mov")
+	assert.NotContains(t, out, "trip copy.mov")
+	assert.NotContains(t, out, "would remove", "duplicates only ever go to the Trash")
+	assert.Contains(t, out, "Dry run: 1 item")
+
+	untouched(t, e, paths)
+
+	// Without --yes and without a terminal, nothing goes either.
+	_, err = run(t, e, "clean", "--module", "dupes", "--path", paths[2])
+	require.ErrorIs(t, err, cli.ErrNeedYes)
+
+	untouched(t, e, paths)
+
+	out, err = run(t, e, "clean", "--module", "dupes", "--path", paths[2], "--yes")
+	require.NoError(t, err)
+
+	assert.Equal(t, 1, strings.Count(out, "\ntrashed "))
+	assert.NoFileExists(t, paths[2])
+	assert.FileExists(t, paths[0], "the copy that stays")
+	assert.FileExists(t, paths[1], "the extra copy that was not named")
+
+	trashed, err := os.ReadDir(e.TrashDir())
+	require.NoError(t, err)
+	assert.Len(t, trashed, 1)
+
+	// The other one, in a second run: the oldest copy still stays.
+	out, err = run(t, e, "clean", "--module", "dupes", "--path", paths[1], "--yes")
+	require.NoError(t, err)
+	assert.Equal(t, 1, strings.Count(out, "\ntrashed "))
+	assert.NoFileExists(t, paths[1])
+	assert.FileExists(t, paths[0])
+
+	log, err := os.ReadFile(safedelete.LogPath(e))
+	require.NoError(t, err)
+	assert.Equal(t, 2, strings.Count(string(log), `"result":"trashed"`))
+	assert.NotContains(t, string(log), `"path":"`+paths[0]+`"`)
+
+	// With one copy left there is nothing to name.
+	_, err = run(t, e, "clean", "--module", "dupes", "--path", paths[0], "--yes")
+	require.ErrorIs(t, err, cli.ErrPathsRefused)
+	assert.FileExists(t, paths[0])
+}
+
+func TestCommandLineCleanTakesSeveralNamedCopiesAtOnce(t *testing.T) {
+	e, paths := home(t)
+
+	out, err := run(t, e, "clean", "--module", "dupes", "--path", paths[1], "--path", paths[2], "--yes")
+	require.NoError(t, err)
+
+	assert.Equal(t, 2, strings.Count(out, "\ntrashed "))
+	assert.NoFileExists(t, paths[1])
+	assert.NoFileExists(t, paths[2])
+	assert.FileExists(t, paths[0], "every extra copy was named, and the copy that stays stayed")
+}
+
+// What may be named is an extra copy of this scan. The copy that
+// stays is not one, so it cannot go, and so no naming of paths takes
+// every copy of a set. One path refused, and nothing goes at all.
+func TestCommandLineCleanRefusesWhatIsNotAnExtraCopy(t *testing.T) {
+	e, paths := home(t)
+
+	single := e.HomePath("Documents", "thesis.docx")
+
+	cases := map[string][]string{
+		"the copy that stays":                      {paths[0]},
+		"the copy that stays, with an extra copy":  {paths[0], paths[1]},
+		"an extra copy, then the copy that stays":  {paths[2], paths[0]},
+		"every copy of the set":                    {paths[0], paths[1], paths[2]},
+		"a file that has no duplicate":             {single},
+		"a file that has none, with an extra copy": {paths[1], single},
+		"a path that does not exist":               {e.HomePath("Movies", "nope.mov"), paths[1]},
+		"a folder":                                 {e.HomePath("Downloads"), paths[2]},
+		"a relative path":                          {"Downloads/trip (1).mov", paths[1]},
+	}
+
+	for name, named := range cases {
+		for _, mode := range [][]string{{"--yes"}, {"--dry-run"}, {"--rule", "dupes-files", "--yes"}} {
+			args := make([]string, 0, 3+2*len(named)+len(mode))
+			args = append(args, "clean", "--module", "dupes")
+
+			for _, p := range named {
+				args = append(args, "--path", p)
+			}
+
+			out, err := run(t, e, append(args, mode...)...)
+			require.ErrorIs(t, err, cli.ErrPathsRefused, "%s %v", name, mode)
+
+			assert.Contains(t, out, "refused", name)
+			assert.NotContains(t, out, "\ntrashed ", name)
+			assert.NotContains(t, out, "would trash", name)
+
+			untouched(t, e, paths)
+			assert.FileExists(t, single)
+		}
+	}
 }
 
 func TestRulesCommandListsTheRule(t *testing.T) {

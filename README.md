@@ -21,9 +21,9 @@ with sizes, and removes only what you confirmed.
  Selected 41 of 107 · ≈ 30 GB
 ```
 
-Work in progress: junk cleanup and the duplicate finder are here; an
-application uninstaller, a large file finder, startup items and a disk
-usage view are next.
+Work in progress: junk cleanup, the large file and duplicate finders and
+undo are here; an application uninstaller, startup items and a disk usage
+view are next.
 
 ---
 
@@ -163,17 +163,23 @@ Then:
 - **Freed space is an estimate.** APFS clones share blocks, so removing a
   cloned copy may free less than its size.
 
-The command line lists, and moves nothing: which copy of a set stays is
-your choice, and it is made in the interface. `scan` shows the extra
-copies there would be if the oldest copy of each set stayed.
+On the command line nothing is chosen for you either. `scan` lists the
+extra copies there are if the oldest copy of each set stays, and `clean`
+takes only the ones you name:
 
 ```sh
-broom scan --module dupes          # the extra copies
-broom scan --module dupes --json   # with the copy that stays in "note"
+broom scan --module dupes                                  # the extra copies
+broom scan --module dupes --json                           # with the copy that stays in "note"
+broom clean --module dupes --path ~/Downloads/a.mov --dry-run
+broom clean --module dupes --path ~/Downloads/a.mov --path "$HOME/Desktop/a copy.mov"
 ```
 
-`broom clean --module dupes` leaves every copy alone, in a dry run and in a
-real one.
+A named path must be an extra copy of that scan. The copy that stays is
+not one, so it cannot be named, and no naming of paths takes every copy of
+a set; to keep another copy, use the interface. If any named path is
+refused, nothing goes. Without `--path`, `clean` takes nothing, `--rule`
+and `--yes` included. Each named copy is compared with the one that stays
+right before it moves, as in the interface.
 
 ## Command line
 
