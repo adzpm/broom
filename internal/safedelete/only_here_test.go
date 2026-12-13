@@ -68,6 +68,13 @@ var allowed = map[string]map[string]string{
 		"codesignPath": "/usr/bin/codesign", "mdlsPath": "/usr/bin/mdls", "mdfindPath": "/usr/bin/mdfind",
 		"launchctlPath": "/bin/launchctl",
 	},
+	// launchctl, and codesign, dsmemberutil and open. Removes and moves
+	// no file; a command that changes launchd is written to the removal
+	// log before it runs.
+	"internal/launchd/system.go": {
+		"launchctlPath": "/bin/launchctl", "codesignPath": "/usr/bin/codesign",
+		"dsmemberutilPath": "/usr/bin/dsmemberutil", "openPath": "/usr/bin/open",
+	},
 }
 
 // TestOnlyTheEngineRemovesFiles reads every production source file of

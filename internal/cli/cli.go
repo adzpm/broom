@@ -153,7 +153,7 @@ func New(opts ...Option) *App {
 
 // Root builds the command tree.
 func (a *App) Root() *cli.Command {
-	return &cli.Command{
+	root := &cli.Command{
 		Name:  shell.Name,
 		Usage: "sweep junk off a Mac, after showing what would go",
 		Description: "Without a command, broom opens its terminal interface.\n" +
@@ -198,6 +198,11 @@ func (a *App) Root() *cli.Command {
 			a.undoCommand(),
 		},
 	}
+
+	// Modules that bring a command of their own (module.Commander).
+	root.Commands = append(root.Commands, a.moduleCommands()...)
+
+	return root
 }
 
 // session is everything one command run needs.

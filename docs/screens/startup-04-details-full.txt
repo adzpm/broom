@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                    sandbox  24 items · read in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+
+  com.example.updater · launch agent of yours · running (pid 4711)
+  Runs    /Applications/Example.app/Contents/MacOS/updater
+  By      Example Inc (EXAMPLE123), not verified · part of Example
+  When    at login, every 1h
+  File    ~/Library/LaunchAgents/com.example.updater.plist
+  Signed  Developer ID Application: Example Inc (EXAMPLE123), as the signature
+          says (not verified) · identifier com.example.updater
+  Says    it belongs to com.example.app
+  Shown   listed in System Settings, switch on; read from the background items
+          store of macOS (undocumented format)
+  d disables it: unloads it now and keeps it from loading again. e undoes
+  that.
+
+  Property list
+  AssociatedBundleIdentifiers: com.example.app
+  Label: com.example.updater
+  Program: /Applications/Example.app/Contents/MacOS/updater
+
+  Lines 1 to 17 of 19. Scroll with the arrow keys.
+────────────────────────────────────────────────────────────────────────────────
+ esc back  ·  ? help

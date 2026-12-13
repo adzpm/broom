@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                    sandbox  22 items · read in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+
+  Keys
+
+  d          disable                     n          select none
+  e          enable                      /          filter
+  x          remove broken/empty         o          open System Settings
+  enter      details                     r          scan again
+  ?          help                        esc        back
+
+  ↑/k        up                          q          quit
+  ↓/j        down
+  pgup       page up                     ctrl+c     quit at any time
+  pgdn       page down
+  g          top
+  G          bottom
+  →/l        open
+  ←/h        close
+
+  space      select
+  a          select all of yours
+────────────────────────────────────────────────────────────────────────────────
+ ? or esc closes help

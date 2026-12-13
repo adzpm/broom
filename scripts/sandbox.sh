@@ -184,6 +184,254 @@ ln -s "$HOME_DIR/Documents" "$L/Caches/link-to-documents"
 # Applications, and what they leave behind, for the uninstaller.
 "$(dirname "$0")/sandbox-uninstall.sh" "$ROOT"
 
+# Startup items: launch agents, daemons and login items. What launchd
+# "has loaded" here is in launchd.json; broom never asks the real
+# launchd about a sandbox.
+
+# job <file> <label> <xml of the other keys>: a launchd property list.
+job() {
+	mkdir -p "$(dirname "$1")"
+	cat > "$1" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>$2</string>
+$3
+</dict>
+</plist>
+PLIST
+}
+
+# program <path>: something a job can run.
+program() {
+	mkdir -p "$(dirname "$1")"
+	printf '#!/bin/sh\n' > "$1"
+	chmod +x "$1"
+}
+
+A="$L/LaunchAgents"
+APP="/Applications/Example.app/Contents"
+
+program "$ROOT/bin/sh"
+program "$ROOT$APP/MacOS/Example"
+program "$ROOT$APP/MacOS/updater"
+program "$ROOT$APP/MacOS/sync"
+program "$ROOT$APP/Library/LoginItems/ExampleHelper.app/Contents/MacOS/ExampleHelper"
+program "$ROOT/Applications/Notes Plus.app/Contents/MacOS/Notes Plus"
+program "$ROOT/Library/Application Support/Vendor/telemetryd"
+program "$ROOT/Library/PrivilegedHelperTools/com.example.helperd"
+program "$HOME_DIR/bin/tunnel"
+
+# Running, signed, at login and every hour.
+job "$A/com.example.updater.plist" com.example.updater "	<key>Program</key>
+	<string>$APP/MacOS/updater</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>3600</integer>
+	<key>AssociatedBundleIdentifiers</key>
+	<string>com.example.app</string>"
+# Loaded, waiting.
+job "$A/com.example.sync.plist" com.example.sync "	<key>ProgramArguments</key>
+	<array>
+		<string>$APP/MacOS/sync</string>
+		<string>--quiet</string>
+	</array>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>"
+# Broken and still loaded: its application was removed.
+job "$A/org.oldtool.helper.plist" org.oldtool.helper "	<key>Program</key>
+	<string>/Applications/OldTool.app/Contents/MacOS/helper</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>"
+# Broken, not loaded: the script it hands to the shell is gone.
+job "$A/com.acme.backup.plist" com.acme.backup "	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>/Users/sandbox/bin/backup.sh</string>
+	</array>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>3</integer>
+	</dict>"
+# Disabled earlier with launchctl disable.
+job "$A/com.vendor.telemetry.plist" com.vendor.telemetry "	<key>Program</key>
+	<string>/Library/Application Support/Vendor/telemetryd</string>
+	<key>RunAtLoad</key>
+	<true/>"
+# An unsigned script of the user's own, not loaded.
+job "$A/net.homelab.tunnel.plist" net.homelab.tunnel "	<key>Program</key>
+	<string>/Users/sandbox/bin/tunnel</string>
+	<key>WatchPaths</key>
+	<array>
+		<string>/Users/sandbox/.tunnel</string>
+	</array>"
+# Not a property list at all.
+echo "not a property list" > "$A/leftover.plist"
+# A property list with nothing in it, as some updaters leave behind:
+# launchd ignores it.
+cat > "$A/org.updatetool.agent.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict/>
+</plist>
+PLIST
+
+# An agent that lives inside its application, registered with macOS.
+job "$ROOT$APP/Library/LaunchAgents/com.example.embedded.plist" com.example.embedded "	<key>BundleProgram</key>
+	<string>Contents/MacOS/sync</string>"
+
+# A copy of an agent that is installed for all users, under the same
+# label: launchd keeps one service per label, and the one it has is
+# the other file's. broom shows the clash and leaves the copy alone.
+program "$ROOT/Library/Application Support/Example/cloud"
+job "$A/copy of cloud agent.plist" com.example.cloud "	<key>Program</key>
+	<string>/Library/Application Support/Example/cloud</string>"
+job "$ROOT/Library/LaunchAgents/com.example.cloud.plist" com.example.cloud "	<key>Program</key>
+	<string>/Library/Application Support/Example/cloud</string>
+	<key>RunAtLoad</key>
+	<true/>"
+# A property list that has a second name somewhere else (a hard
+# link): it may be another service's file, so it is not treated as
+# the user's own.
+program "$HOME_DIR/bin/mirror"
+job "$A/net.homelab.mirror.plist" net.homelab.mirror "	<key>Program</key>
+	<string>/Users/sandbox/bin/mirror</string>"
+mkdir -p "$ROOT/opt/homelab"
+ln "$A/net.homelab.mirror.plist" "$ROOT/opt/homelab/mirror.plist"
+# A named pipe where a property list should be: listed, never read.
+mkfifo "$A/zz-not-a-file.plist"
+# A program signed with a certificate somebody made, named like Apple's.
+program "$HOME_DIR/bin/lookalike"
+job "$A/net.homelab.lookalike.plist" net.homelab.lookalike "	<key>Program</key>
+	<string>/Users/sandbox/bin/lookalike</string>"
+
+# System-wide: listed, never changed.
+job "$ROOT/Library/LaunchAgents/com.example.menu.plist" com.example.menu "	<key>Program</key>
+	<string>$APP/MacOS/Example</string>
+	<key>RunAtLoad</key>
+	<true/>"
+job "$ROOT/Library/LaunchDaemons/com.example.helperd.plist" com.example.helperd "	<key>Program</key>
+	<string>/Library/PrivilegedHelperTools/com.example.helperd</string>
+	<key>MachServices</key>
+	<dict>
+		<key>com.example.helperd</key>
+		<true/>
+	</dict>"
+job "$ROOT/Library/LaunchDaemons/org.oldtool.daemon.plist" org.oldtool.daemon "	<key>Program</key>
+	<string>/Library/PrivilegedHelperTools/org.oldtool.daemon</string>
+	<key>RunAtLoad</key>
+	<true/>"
+
+# macOS itself: counted, not listed.
+for n in 1 2 3 4 5; do
+	job "$ROOT/System/Library/LaunchAgents/com.apple.agent$n.plist" "com.apple.agent$n" ""
+done
+for n in 1 2 3; do
+	job "$ROOT/System/Library/LaunchDaemons/com.apple.daemon$n.plist" "com.apple.daemon$n" ""
+done
+
+# The background items store, as System Settings reads it: a keyed
+# archive of ItemRecord objects.
+# record <type> <disposition> <identifier> <name> <developer> <team> <url> <container>
+record() {
+	cat <<RECORD
+		<dict>
+			<key>\$class</key><dict><key>CF\$UID</key><integer>1</integer></dict>
+			<key>type</key><integer>$1</integer>
+			<key>disposition</key><integer>$2</integer>
+			<key>identifier</key><string>$3</string>
+			<key>name</key><string>$4</string>
+			<key>developerName</key><string>$5</string>
+			<key>teamIdentifier</key><string>$6</string>
+			<key>url</key><string>$7</string>
+			<key>container</key><string>$8</string>
+		</dict>
+RECORD
+}
+
+USER_UUID="5A5A5A5A-0000-4000-8000-000000000501"
+BTM="$ROOT/private/var/db/com.apple.backgroundtaskmanagement"
+mkdir -p "$BTM"
+{
+	cat <<HEAD
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>\$archiver</key><string>NSKeyedArchiver</string>
+	<key>\$version</key><integer>100000</integer>
+	<key>\$objects</key>
+	<array>
+		<string>\$null</string>
+		<dict><key>\$classname</key><string>ItemRecord</string></dict>
+HEAD
+	# An application that opens at login, and one switched off in System Settings.
+	record 2 11 2.com.example.app Example "Example Inc" EXAMPLE123 "file:///Applications/Example.app/" '$null'
+	record 2 9 2.com.notesplus.app "Notes Plus" "Notes Plus GmbH" NOTES45678 "file:///Applications/Notes%20Plus.app/" '$null'
+	# One whose application is gone.
+	record 2 11 2.org.oldtool.app OldTool '$null' '$null' "file:///Applications/OldTool.app/" '$null'
+	# A helper and an agent inside an application.
+	record 4 11 4.com.example.helper ExampleHelper "Example Inc" EXAMPLE123 "Contents/Library/LoginItems/ExampleHelper.app" 2.com.example.app
+	record 8 11 8.com.example.embedded "Example Agent" "Example Inc" EXAMPLE123 "Contents/Library/LaunchAgents/com.example.embedded.plist" 2.com.example.app
+	# What System Settings knows about property lists: one is switched off there.
+	record 65544 9 8.com.example.menu Example "Example Inc" EXAMPLE123 "file:///Library/LaunchAgents/com.example.menu.plist" "Example Inc"
+	record 65544 11 8.com.example.updater Example "Example Inc" EXAMPLE123 "file:///Users/sandbox/Library/LaunchAgents/com.example.updater.plist" "Example Inc"
+	# A developer entry and an application that registered nothing: not startup items.
+	record 32 2 "Example Inc" "Example Inc" "Example Inc" '$null' '$null' '$null'
+	record 2 2 2.com.quiet.app Quiet '$null' '$null' "file:///Applications/Quiet.app/" '$null'
+	cat <<TAIL
+	</array>
+	<key>\$top</key><dict><key>store</key><dict><key>CF\$UID</key><integer>0</integer></dict></dict>
+</dict>
+</plist>
+TAIL
+} > "$BTM/BackgroundItems-v18-$USER_UUID.btm"
+
+# Where launchd says its services were loaded from, as on the Mac the
+# sandbox stands for.
+AGENTS="/Users/sandbox/Library/LaunchAgents"
+
+cat > "$ROOT/launchd.json" <<JSON
+{
+  "user_uuid": "$USER_UUID",
+  "gui": {
+    "com.example.updater": {"pid": 4711, "path": "$AGENTS/com.example.updater.plist"},
+    "com.example.sync": {"last_exit": "0", "path": "$AGENTS/com.example.sync.plist"},
+    "org.oldtool.helper": {"last_exit": "78", "path": "$AGENTS/org.oldtool.helper.plist"},
+    "com.example.embedded": {"pid": 4712, "path": "$APP/Library/LaunchAgents/com.example.embedded.plist"},
+    "com.example.cloud": {"pid": 4713, "path": "/Library/LaunchAgents/com.example.cloud.plist"}
+  },
+  "system": {
+    "com.example.helperd": {"pid": 88, "path": "/Library/LaunchDaemons/com.example.helperd.plist"}
+  },
+  "disabled": ["com.vendor.telemetry"],
+  "signatures": {
+    "$APP/MacOS/updater": {"identifier": "com.example.updater", "team_id": "EXAMPLE123",
+      "authority": "Developer ID Application: Example Inc (EXAMPLE123)"},
+    "$APP/MacOS/sync": {"identifier": "com.example.sync", "team_id": "EXAMPLE123",
+      "authority": "Developer ID Application: Example Inc (EXAMPLE123)"},
+    "$APP/MacOS/Example": {"identifier": "com.example.app", "team_id": "EXAMPLE123",
+      "authority": "Developer ID Application: Example Inc (EXAMPLE123)"},
+    "/Library/Application Support/Vendor/telemetryd": {"identifier": "telemetryd", "adhoc": true},
+    "/Library/PrivilegedHelperTools/com.example.helperd": {"identifier": "com.example.helperd",
+      "team_id": "EXAMPLE123", "authority": "Developer ID Application: Example Inc (EXAMPLE123)"},
+    "/bin/sh": {"identifier": "com.apple.sh", "authority": "Software Signing"},
+    "/Users/sandbox/bin/lookalike": {"identifier": "updater", "authority": "Software Signing",
+      "chain": ["Software Signing"]}
+  }
+}
+JSON
+
 # One application "runs": its data is marked, never selected silently.
 cat > "$ROOT/processes.json" <<JSON
 [{"pid": 4242, "path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",

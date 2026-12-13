@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                    sandbox  24 items · read in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+  [ ]     com.example.editor.updater  not loaded
+  [ ]     com.example.sync  disabled
+  [ ]     com.example.updater  loaded
+  [ ]     com.vendor.telemetry  disabled
+   ·      leftover  unreadable
+  [ ]     net.homelab.lookalike  not loaded
+   ·      net.homelab.mirror  hard link
+  [ ]     net.homelab.tunnel  not loaded
+▌ [ ]     org.oldtool.helper  broken
+────────────────────────────────────────────────────────────────────────────────
+  org.oldtool.helper · launch agent of yours · broken
+  ! The program is gone: /Applications/OldTool.app/Contents/MacOS/helper
+  ! launchd still has it loaded, and nothing to run.
+  Runs    /Applications/OldTool.app/Contents/MacOS/helper
+  By      unknown
+  When    at login, kept alive (always)
+  File    ~/Library/LaunchAgents/org.oldtool.helper.plist
+  x unloads it and moves its property list to the Trash. d only disables it.
+────────────────────────────────────────────────────────────────────────────────
+ 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
+────────────────────────────────────────────────────────────────────────────────
+ d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help

@@ -67,6 +67,12 @@ func TestModulesAreOrdered(t *testing.T) {
 	assert.Equal(t, want, ids)
 }
 
+func TestStartupIsRegistered(t *testing.T) {
+	m, ok := Find("startup")
+	require.True(t, ok)
+	assert.Equal(t, 50, m.Info().Order)
+}
+
 func TestRuleIDsAreUniqueAcrossModules(t *testing.T) {
 	e := envtest.New(t)
 	seen := make(map[string]string)

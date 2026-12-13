@@ -33,7 +33,8 @@ type Node struct {
 	// Badge is a short remark after the label: "running", "no access".
 	Badge string
 	Tone  Tone
-	// Disabled leaves cannot be checked.
+	// Disabled leaves cannot be checked. A group of nothing but
+	// disabled leaves may be marked disabled as well, to show no box.
 	Disabled bool
 	// Reserved leaves are checked only when the user points at them or
 	// at their direct parent, never by "select all" or by toggling a
@@ -118,6 +119,9 @@ func DefaultTreeKeys() TreeKeys {
 // Tree is a scrolling tree of groups and checkable leaves.
 type Tree struct {
 	Keys TreeKeys
+	// HideSizes leaves the size column out: for a tree of things
+	// that are listed, not measured. Groups still show their count.
+	HideSizes bool
 
 	roots  []*Node
 	rows   []treeRow
@@ -520,7 +524,7 @@ func (t *Tree) box(n *Node) string {
 	checked, total, _ := t.shownTotals(n)
 
 	switch {
-	case !n.IsGroup() && n.Disabled:
+	case n.Disabled && (!n.IsGroup() || checked == 0):
 		return t.theme.Muted.Render(boxBlocked)
 	case checked == 0:
 		return t.theme.Muted.Render(boxNone)
@@ -572,6 +576,13 @@ func (t *Tree) renderRow(r treeRow, current bool) string {
 
 	if n.Badge != "" {
 		label += "  " + t.tone(n.Tone).Render(n.Badge)
+	}
+
+	if t.HideSizes {
+		right = ""
+		if n.IsGroup() {
+			right = th.Muted.Render(core.Plural(total, "item"))
+		}
 	}
 
 	room := t.width - lipgloss.Width(left) - lipgloss.Width(right) - 1

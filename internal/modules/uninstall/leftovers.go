@@ -77,9 +77,31 @@ func systemLocations(e env.Env) []location {
 
 // agent is what a launch agent's property list says.
 type agent struct {
-	Label     string   `plist:"Label"`
-	Program   string   `plist:"Program"`
-	Arguments []string `plist:"ProgramArguments"`
+	Label     string
+	Program   string
+	Arguments []string // ProgramArguments, the first few
+}
+
+// readAgent reads a launch agent's property list.
+func readAgent(path string) (agent, bool) {
+	dict, ok := readPlist(path)
+	if !ok {
+		return agent{}, false
+	}
+
+	a := agent{Label: text(dict, "Label"), Program: text(dict, "Program")}
+
+	list, _ := dict["ProgramArguments"].([]any)
+	for _, v := range list {
+		arg, isText := v.(string)
+		if !isText || len(a.Arguments) == maxArguments {
+			break
+		}
+
+		a.Arguments = append(a.Arguments, arg)
+	}
+
+	return a, true
 }
 
 // program is the executable the agent starts.
@@ -150,8 +172,7 @@ func readLibrary(e env.Env, locs []location) library {
 			en.stem = stemOf(en.name, loc.byHost)
 
 			if loc.agents && !d.IsDir() {
-				var a agent
-				if readPlist(en.path, &a) {
+				if a, ok := readAgent(en.path); ok {
 					en.agent = &a
 				}
 			}

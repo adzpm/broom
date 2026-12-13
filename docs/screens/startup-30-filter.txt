@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                    sandbox  22 items · read in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+   ·      ExampleHelper  on
+   ·  ▾ Background items of applications                                  1 item
+   ·      com.example.embedded  running
+   ·  ▾ Launch agents for all users                                      2 items
+   ·      com.example.cloud  running
+   ·      com.example.menu  off in Settings
+   ·  ▾ Launch daemons                                                   2 items
+   ·      com.example.editor.daemon  broken
+▌  ·      com.example.helperd  running
+────────────────────────────────────────────────────────────────────────────────
+  com.example.helperd · launch daemon · running (pid 88)
+  Runs    /Library/PrivilegedHelperTools/com.example.helperd
+  By      Example Inc (EXAMPLE123), not verified
+  When    on demand
+  File    /Library/LaunchDaemons/com.example.helperd.plist
+  broom does not change this one. Switch it in System Settings > General > Login
+  Items & Extensions (o opens it).
+
+────────────────────────────────────────────────────────────────────────────────
+ / example
+────────────────────────────────────────────────────────────────────────────────
+ enter keep filter  ·  esc clear filter

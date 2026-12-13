@@ -2,7 +2,6 @@ package uninstall
 
 import (
 	"cmp"
-	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -11,9 +10,9 @@ import (
 	"strings"
 
 	"golang.org/x/sys/unix"
-	"howett.net/plist"
 
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/plist"
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
@@ -27,6 +26,18 @@ const maxFolderDepth = 2
 
 // maxPlist bounds how much of a property list is read.
 const maxPlist = 4 << 20
+
+// What reading one property list may cost, whatever the file says:
+// an Info.plist nests a handful of levels and holds a few thousand
+// values at most. Any application, and anything dropped among the
+// launch agents, is a file nobody vouches for.
+const (
+	maxPlistDepth  = 32
+	maxPlistValues = 200_000
+	// maxArguments is how many of a launch agent's arguments are kept:
+	// only the first, the program, is ever looked at.
+	maxArguments = 16
+)
 
 // block is why an application is not offered for removal.
 type block int
@@ -122,45 +133,63 @@ func (a *app) ids() []string {
 
 // info is what broom reads from an Info.plist.
 type info struct {
-	ID          string `plist:"CFBundleIdentifier"`
-	Name        string `plist:"CFBundleName"`
-	DisplayName string `plist:"CFBundleDisplayName"`
-	Short       string `plist:"CFBundleShortVersionString"`
-	Version     string `plist:"CFBundleVersion"`
+	ID          string // CFBundleIdentifier
+	Name        string // CFBundleName
+	DisplayName string // CFBundleDisplayName
+	Short       string // CFBundleShortVersionString
+	Version     string // CFBundleVersion
 }
 
-// readPlist decodes a property list, XML or binary, into v. It
-// reports false for a file that is missing, too large or broken.
-func readPlist(path string, v any) bool {
-	f, err := os.Open(path)
+// readPlist reads the dictionary a property list holds, XML or
+// binary. It reports false for a file that is missing, too large,
+// broken or not a file at all: only a regular file is opened (a link
+// is resolved first), so a named pipe left among the launch agents
+// is never waited on, and the decoder is the bounded one, which a
+// crafted file can neither crash nor make unfold without end.
+func readPlist(path string) (map[string]any, bool) {
+	data, err := plist.ReadFollowing(path, maxPlist)
 	if err != nil {
-		return false
+		return nil, false
 	}
 
-	defer func() { _ = f.Close() }()
+	dict, err := plist.DecodeDict(data, plist.Limits{Size: maxPlist, Depth: maxPlistDepth, Nodes: maxPlistValues})
 
-	data, err := io.ReadAll(io.LimitReader(f, maxPlist+1))
-	if err != nil || len(data) > maxPlist {
-		return false
+	return dict, err == nil
+}
+
+// text is the string under a key; anything else there reads as none.
+func text(dict map[string]any, key string) string {
+	s, _ := dict[key].(string)
+
+	return s
+}
+
+// readInfo reads what broom wants of an Info.plist.
+func readInfo(path string) (info, bool) {
+	dict, ok := readPlist(path)
+	if !ok {
+		return info{}, false
 	}
 
-	_, err = plist.Unmarshal(data, v)
-
-	return err == nil
+	return info{
+		ID:          text(dict, "CFBundleIdentifier"),
+		Name:        text(dict, "CFBundleName"),
+		DisplayName: text(dict, "CFBundleDisplayName"),
+		Short:       text(dict, "CFBundleShortVersionString"),
+		Version:     text(dict, "CFBundleVersion"),
+	}, true
 }
 
 // bundleInfo reads the Info.plist of a bundle. An iOS application
 // installed on a Mac keeps it one level down, inside a wrapper.
 func bundleInfo(bundle string) info {
-	var in info
-
-	if readPlist(filepath.Join(bundle, "Contents", "Info.plist"), &in) {
+	if in, ok := readInfo(filepath.Join(bundle, "Contents", "Info.plist")); ok {
 		return in
 	}
 
 	wrapped, _ := filepath.Glob(filepath.Join(globEscape(bundle), "Wrapper", "*"+appSuffix, "Info.plist"))
 	for _, path := range wrapped {
-		if readPlist(path, &in) {
+		if in, ok := readInfo(path); ok {
 			return in
 		}
 	}

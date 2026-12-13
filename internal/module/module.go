@@ -7,6 +7,8 @@ import (
 	"context"
 	"io"
 
+	"github.com/urfave/cli/v3"
+
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
@@ -157,4 +159,30 @@ type ReportOptions struct {
 // It changes nothing on disk.
 type Resolver interface {
 	Resolve(ctx context.Context, opts ScanOptions, path string) (core.Finding, core.Rule, error)
+}
+
+// CommandContext is what the command line hands to a module's own
+// command.
+type CommandContext struct {
+	// Deps loads the environment, the configuration and the engine of
+	// the run, the way the scan and clean commands get them.
+	Deps func() (ui.Deps, error)
+	// Out is where the command prints, In where it reads an answer.
+	Out io.Writer
+	In  io.Reader
+	// Interactive reports whether there is a terminal to ask in.
+	Interactive func() bool
+}
+
+// Commander is a module that brings a command of its own besides
+// scan and clean, for what those two cannot express: 'broom startup
+// disable <label>'. The command line mounts it next to the others. A
+// module without one simply does not implement this.
+//
+// It is not the Command() string that the undo module answers with:
+// that one names the command to use instead of scan and clean, for a
+// module those two refuse. A module with a CommandLine is still
+// scanned and cleaned like any other.
+type Commander interface {
+	CommandLine(c CommandContext) *cli.Command
 }

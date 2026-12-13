@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                                    sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Nothing to disable
+
+  ! Left alone: com.example.cloud: another property list defines the same
+    label, and a launchctl command would act on that one:
+    /Library/LaunchAgents/com.example.cloud.plist
+
+  Nothing to run. Press n to go back.
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ n/esc go back  ·  ? help

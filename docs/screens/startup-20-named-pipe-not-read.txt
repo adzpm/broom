@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                    sandbox  22 items · read in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+  [ ]     com.example.editor.updater  not loaded
+  [ ]     com.example.sync  disabled
+  [ ]     com.example.updater  loaded
+  [ ]     com.vendor.telemetry  disabled
+   ·      leftover  unreadable
+  [ ]     net.homelab.lookalike  not loaded
+   ·      net.homelab.mirror  hard link
+  [ ]     net.homelab.tunnel  not loaded
+▌  ·      zz-not-a-file  unreadable
+────────────────────────────────────────────────────────────────────────────────
+  zz-not-a-file · launch agent of yours · unreadable
+  ! A named pipe, a device or a socket, not a file: it is never read.
+  File    ~/Library/LaunchAgents/zz-not-a-file.plist
+  broom leaves this one alone.
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ 12 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
+────────────────────────────────────────────────────────────────────────────────
+ d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help
