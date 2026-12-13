@@ -6,8 +6,8 @@
 
   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╲╲╲·
 
-  35722 of 35740 folders read · found 6 files, 1.0 GB
-  ~/projects/generated/260/11
+  31,966 of 31,982 folders read · found 6 files, 1.0 GB
+  ~/projects/generated/241/78
 
   LARGEST SO FAR
     252 MB  ~/Movies/Holiday 2019.mov

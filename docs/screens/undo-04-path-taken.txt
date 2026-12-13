@@ -1,9 +1,9 @@
  ╱╱ broom   UNDO                                                SANDBOX  2 runs
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ 2026-12-13 16:23:56 · junk                                2 items     25 MB
+ ◻ ▾ 2026-12-13 18:06:32 · junk                                2 items     25 MB
  ◻     ~/Library/Appl…008030-000A51DA3C22802E                              15 MB
  ·     ~/Library/Appl…008030-001C29E82E38802E  NOT IN THE TRASH           9.2 MB
- ◻ ▾ 2026-12-13 16:23:50 · junk                                2 items    3.5 MB
+ ◻ ▾ 2026-12-13 18:06:27 · junk                                2 items    3.5 MB
  ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2.6 MB
 ▶◻     ~/.m2/repository/org  PATH IS TAKEN                                922 kB
  ◻ ▸ Removed permanently  CANNOT BE RESTORED                  21 items     83 MB
@@ -16,7 +16,7 @@
   to that under a new name.
   Was at  ~/.m2/repository/org
   Went to ~/.Trash/org
-  Moved to the Trash on 2026-12-13 16:23:51 by junk (maven-repository)
+  Moved to the Trash on 2026-12-13 18:06:27 by junk (maven-repository)
 
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 B   SELECTED 0 OF 3 THAT CAN BE RESTORED

@@ -195,7 +195,7 @@ func ShortAge(d time.Duration) string {
 	case d >= day:
 		return i18n.T("large.short_days", "n", int(d/day))
 	default:
-		return i18n.T("large.today")
+		return i18n.T("large.short_today")
 	}
 }
 
