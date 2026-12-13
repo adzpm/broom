@@ -75,7 +75,7 @@ Run `broom`.
 | `←` `→` or `h` `l` | collapse, expand |
 | `/` | filter by name or path |
 | `a` / `n` | select what broom suggests / nothing |
-| `c` | clean what is selected (asks first) |
+| `c` | clean what is selected (lists every entry and asks first) |
 | `r` | scan again |
 | `?` | help |
 | `esc` | back |
@@ -105,83 +105,93 @@ broom --version
 `broom clean` without `--rule` takes what the interface would preselect.
 With `--rule` it takes exactly those rules, caution ones included. Data of
 running applications is skipped unless `--include-running` is given.
+Entries a scan holds back on its own (caches of macOS services, folders it
+cannot attribute to an application) are never taken from the command line.
 Without `--yes` and without a terminal to answer in, `clean` removes
-nothing and exits with an error.
+nothing and exits with an error. Rules are named with `--rule` only: any
+other argument is an error, not something silently ignored.
 
 ## Rules
 
 **System junk**
 
-| Rule | Risk | What it removes |
-|---|---|---|
-| `user-caches` | safe | Per-application caches in ~/Library/Caches. Applications rebuild them when needed. |
-| `user-logs` | safe | Log files applications wrote to ~/Library/Logs. |
-| `crash-reports` | safe | Reports written when an application crashed or hung. Useful only while investigating that crash. |
-| `trash` | caution | Everything in the Trash of your home volume. |
+| Rule | Risk | Goes | What it removes |
+|---|---|---|---|
+| `user-caches` | safe | for good | Per-application caches in ~/Library/Caches. Applications rebuild them when needed. |
+| `user-logs` | safe | for good | Log files applications wrote to ~/Library/Logs. |
+| `crash-reports` | safe | for good | Reports written when an application crashed or hung. Useful only while investigating that crash. |
+| `trash` | caution | for good | Everything in the Trash of your home volume. |
 
 **Browsers**
 
-| Rule | Risk | What it removes |
-|---|---|---|
-| `safari-cache` | safe | Copies of pages, images and scripts Safari keeps to load sites faster. |
-| `chrome-cache` | safe | Copies of pages, images and scripts Chrome keeps to load sites faster. |
-| `chrome-history` | caution | The list of pages visited in every Chrome profile. |
-| `chrome-cookies` | caution | Cookies of every Chrome profile. |
-| `chrome-sessions` | caution | Open windows and tabs Chrome saved to restore them. |
-| `edge-cache` | safe | Copies of pages, images and scripts Edge keeps to load sites faster. |
-| `edge-history` | caution | The list of pages visited in every Edge profile. |
-| `edge-cookies` | caution | Cookies of every Edge profile. |
-| `edge-sessions` | caution | Open windows and tabs Edge saved to restore them. |
-| `brave-cache` | safe | Copies of pages, images and scripts Brave keeps to load sites faster. |
-| `brave-history` | caution | The list of pages visited in every Brave profile. |
-| `brave-cookies` | caution | Cookies of every Brave profile. |
-| `brave-sessions` | caution | Open windows and tabs Brave saved to restore them. |
-| `arc-cache` | safe | Copies of pages, images and scripts Arc keeps to load sites faster. |
-| `arc-history` | caution | The list of pages visited in every Arc profile. |
-| `arc-cookies` | caution | Cookies of every Arc profile. |
-| `arc-sessions` | caution | Open windows and tabs Arc saved to restore them. |
-| `vivaldi-cache` | safe | Copies of pages, images and scripts Vivaldi keeps to load sites faster. |
-| `vivaldi-history` | caution | The list of pages visited in every Vivaldi profile. |
-| `vivaldi-cookies` | caution | Cookies of every Vivaldi profile. |
-| `vivaldi-sessions` | caution | Open windows and tabs Vivaldi saved to restore them. |
-| `chromium-cache` | safe | Copies of pages, images and scripts Chromium keeps to load sites faster. |
-| `chromium-history` | caution | The list of pages visited in every Chromium profile. |
-| `chromium-cookies` | caution | Cookies of every Chromium profile. |
-| `chromium-sessions` | caution | Open windows and tabs Chromium saved to restore them. |
-| `firefox-cache` | safe | Copies of pages, images and scripts Firefox keeps to load sites faster. |
-| `firefox-cookies` | caution | Cookies of every Firefox profile. |
-| `firefox-sessions` | caution | Open windows and tabs Firefox saved to restore them. |
+| Rule | Risk | Goes | What it removes |
+|---|---|---|---|
+| `safari-cache` | safe | for good | Copies of pages, images and scripts Safari keeps to load sites faster. |
+| `chrome-cache` | safe | for good | Copies of pages, images and scripts Chrome keeps to load sites faster. |
+| `chrome-history` | caution | for good | The list of pages visited in every Chrome profile. |
+| `chrome-cookies` | caution | for good | Cookies of every Chrome profile. |
+| `chrome-sessions` | caution | for good | Open windows and tabs Chrome saved to restore them. |
+| `edge-cache` | safe | for good | Copies of pages, images and scripts Edge keeps to load sites faster. |
+| `edge-history` | caution | for good | The list of pages visited in every Edge profile. |
+| `edge-cookies` | caution | for good | Cookies of every Edge profile. |
+| `edge-sessions` | caution | for good | Open windows and tabs Edge saved to restore them. |
+| `brave-cache` | safe | for good | Copies of pages, images and scripts Brave keeps to load sites faster. |
+| `brave-history` | caution | for good | The list of pages visited in every Brave profile. |
+| `brave-cookies` | caution | for good | Cookies of every Brave profile. |
+| `brave-sessions` | caution | for good | Open windows and tabs Brave saved to restore them. |
+| `arc-cache` | safe | for good | Copies of pages, images and scripts Arc keeps to load sites faster. |
+| `arc-history` | caution | for good | The list of pages visited in every Arc profile. |
+| `arc-cookies` | caution | for good | Cookies of every Arc profile. |
+| `arc-sessions` | caution | for good | Open windows and tabs Arc saved to restore them. |
+| `vivaldi-cache` | safe | for good | Copies of pages, images and scripts Vivaldi keeps to load sites faster. |
+| `vivaldi-history` | caution | for good | The list of pages visited in every Vivaldi profile. |
+| `vivaldi-cookies` | caution | for good | Cookies of every Vivaldi profile. |
+| `vivaldi-sessions` | caution | for good | Open windows and tabs Vivaldi saved to restore them. |
+| `chromium-cache` | safe | for good | Copies of pages, images and scripts Chromium keeps to load sites faster. |
+| `chromium-history` | caution | for good | The list of pages visited in every Chromium profile. |
+| `chromium-cookies` | caution | for good | Cookies of every Chromium profile. |
+| `chromium-sessions` | caution | for good | Open windows and tabs Chromium saved to restore them. |
+| `firefox-cache` | safe | for good | Copies of pages, images and scripts Firefox keeps to load sites faster. |
+| `firefox-cookies` | caution | for good | Cookies of every Firefox profile. |
+| `firefox-sessions` | caution | for good | Open windows and tabs Firefox saved to restore them. |
 
 **Developer**
 
-| Rule | Risk | What it removes |
-|---|---|---|
-| `xcode-derived-data` | safe | Build products, indexes and logs of Xcode projects. The next build recreates them. |
-| `xcode-device-support` | safe | Debug symbols copied from connected devices. Xcode copies them again when a device connects. |
-| `xcode-archives` | caution | Archived builds of your applications, kept by the Xcode Organizer. |
-| `simulator-caches` | safe | Caches of the iOS Simulator runtimes. |
-| `homebrew-cache` | safe | Downloaded bottles and source archives. Homebrew downloads them again when needed. |
-| `npm-cache` | safe | Downloaded packages, npx installs and npm logs. npm downloads packages again when needed. |
-| `pnpm-cache` | safe | Package metadata cached by pnpm. pnpm fetches it again when needed. |
-| `pip-cache` | safe | Wheels and downloads cached by pip. pip downloads them again when needed. |
-| `go-build-cache` | safe | Compiled packages and test results. The next build recompiles what it needs. |
-| `go-module-cache` | caution | Source code of every Go module downloaded so far. |
-| `gradle-cache` | safe | Downloaded dependencies and build caches of Gradle. Gradle fetches and rebuilds them when needed. |
-| `maven-repository` | caution | Artifacts Maven downloaded or installed into ~/.m2/repository. |
-| `cocoapods-cache` | safe | Downloaded pods. CocoaPods downloads them again on the next install. |
-| `cargo-registry-cache` | safe | Downloaded crate archives and their unpacked sources. Cargo downloads and unpacks them again when needed. |
-| `jetbrains-caches` | safe | Indexes and caches of JetBrains IDEs. An IDE rebuilds them on the next start, which takes a while. |
-| `jetbrains-logs` | safe | Log files of JetBrains IDEs. |
-| `android-studio-caches` | safe | Indexes and caches of Android Studio. It rebuilds them on the next start, which takes a while. |
+| Rule | Risk | Goes | What it removes |
+|---|---|---|---|
+| `xcode-derived-data` | safe | for good | Build products, indexes and logs of Xcode projects. The next build recreates them. |
+| `xcode-device-support` | safe | for good | Debug symbols copied from connected devices. Xcode copies them again when a device connects. |
+| `xcode-archives` | caution | to Trash | Archived builds of your applications, kept by the Xcode Organizer. |
+| `simulator-caches` | safe | for good | Caches of the iOS Simulator runtimes. |
+| `homebrew-cache` | safe | for good | Downloaded bottles and source archives. Homebrew downloads them again when needed. |
+| `npm-cache` | safe | for good | Downloaded packages, npx installs and npm logs. npm downloads packages again when needed. |
+| `pnpm-cache` | safe | for good | Package metadata cached by pnpm. pnpm fetches it again when needed. |
+| `pip-cache` | safe | for good | Wheels and downloads cached by pip. pip downloads them again when needed. |
+| `go-build-cache` | safe | for good | Compiled packages and test results. The next build recompiles what it needs. |
+| `go-module-cache` | caution | for good | Source code of every Go module downloaded so far. |
+| `gradle-cache` | safe | for good | Downloaded dependencies and build caches of Gradle. Gradle fetches and rebuilds them when needed. |
+| `maven-repository` | caution | to Trash | Artifacts Maven downloaded or installed into ~/.m2/repository. |
+| `cocoapods-cache` | safe | for good | Downloaded pods. CocoaPods downloads them again on the next install. |
+| `cargo-registry-cache` | safe | for good | Downloaded crate archives and their unpacked sources. Cargo downloads and unpacks them again when needed. |
+| `jetbrains-caches` | safe | for good | Caches, indexes and temporary files of JetBrains IDEs. An IDE rebuilds them on the next start, which takes a while. Local History is left alone. |
+| `jetbrains-logs` | safe | for good | Log files of JetBrains IDEs. |
+| `android-studio-caches` | safe | for good | Caches, indexes and temporary files of Android Studio. It rebuilds them on the next start, which takes a while. Local History is left alone. |
 
 **Other**
 
-| Rule | Risk | What it removes |
-|---|---|---|
-| `ios-backups` | caution | Backups of iPhone and iPad made by Finder on this Mac. |
+| Rule | Risk | Goes | What it removes |
+|---|---|---|---|
+| `ios-backups` | caution | to Trash | Backups of iPhone and iPad made by Finder on this Mac. |
 
-Every rule removes permanently: what it covers regenerates, or you chose it
-knowing what goes.
+Rules over data that regenerates remove it permanently. The three rules
+over data that does not come back (`xcode-archives`, `maven-repository`,
+`ios-backups`) move it to the Trash.
+
+In `~/Library/Caches` broom preselects only folders named like an
+application's bundle identifier (`com.example.app`). Other folders are
+listed with `check first` and left for you to decide; a few that are known
+not to be caches (Poetry's virtual environments, Deno's storage, browsers
+installed by Playwright and Cypress) are never listed.
 
 ## Configuration
 
@@ -195,9 +205,14 @@ Optional, at `~/.config/broom/config.json` (or under `$XDG_CONFIG_HOME`):
 ```
 
 - `exclude`: paths that are never touched, with everything below them.
+  Plain paths, not patterns.
 - `rules`: switch a rule off by ID.
 
-A config file that cannot be parsed stops broom rather than being ignored.
+A configuration broom cannot honor stops it rather than being ignored: a
+file that cannot be parsed, a rule ID that does not exist, an exclusion
+written as a pattern, a file in both `~/.config/broom` and
+`$XDG_CONFIG_HOME/broom`. An exclusion that names nothing on disk is
+reported as a warning. `scan` and `clean` say which file they read.
 
 ## How removal is kept safe
 
@@ -207,17 +222,25 @@ it checks that:
 
 - the path is inside a directory its rule declares, and is not that
   directory itself;
-- no directory on the way is a symbolic link, and none is on another
-  volume;
-- the entry is the same object the scan saw; one that changed is left
-  alone;
+- the path is one of the entries its rule is about, not just anything in
+  the same folder;
+- no directory on the way from the home directory is a symbolic link, the
+  rule's own folder included, and none is on another volume;
+- the entry is the same object the scan saw, and a directory has not
+  gained or lost anything directly inside it since; one that changed is
+  left alone;
 - nothing on the hard denylist is involved: system directories, the home
   directory and its main folders, `~/Documents`, `~/Desktop`, `~/Downloads`,
   `~/Pictures`, `~/Music`, `~/Movies`, `~/.ssh`, `~/.gnupg`, keychains,
   iCloud Drive and other synced storage, mail and messages, photo
   libraries, Time Machine stores.
 
-Every removal is appended to `~/Library/Logs/broom/removals.jsonl`.
+Every removal is recorded in `~/Library/Logs/broom/removals.jsonl`, with
+the original path and, for what went to the Trash, the exact path it has
+there. A line is written before an entry is touched and another after; if
+the log cannot be written, nothing more is removed.
+
+In the interface the confirmation names every entry that is about to go.
 
 More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

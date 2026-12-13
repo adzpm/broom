@@ -12,6 +12,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
@@ -286,4 +287,20 @@ func TestThemeFollowsTheTerminalBackground(t *testing.T) {
 	app.Update(tea.BackgroundColorMsg{Color: lipgloss.Color("#101010")})
 	assert.True(t, app.theme.Dark)
 	assert.Empty(t, screen.keys)
+}
+
+func TestHomeShowsTheConfigurationInForce(t *testing.T) {
+	app, _ := newApp(t)
+	assert.Contains(t, text(app), "Configuration: none")
+
+	e := app.deps.Env
+	app.deps.Config = config.Config{
+		Path:    e.ConfigPath(),
+		Exclude: []string{e.HomePath("Library", "Cache", "typo")},
+		Rules:   map[string]bool{"trash": false, "npm-cache": true},
+	}
+
+	view := text(app)
+	assert.Contains(t, view, "Configuration: ~/.config/broom/config.json (1 exclusion, 1 rule switched off)")
+	assert.Contains(t, view, "! The exclusion ~/Library/Cache/typo does not exist; check its spelling.")
 }

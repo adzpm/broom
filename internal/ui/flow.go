@@ -2,7 +2,9 @@ package ui
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"path/filepath"
 	"sync"
 	"time"
 
@@ -12,6 +14,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
@@ -58,6 +61,7 @@ type (
 type FlowKeys struct {
 	Filter, Clean, Rescan, Back, Confirm, Decline, Cancel, Again key.Binding
 	FilterApply, FilterClear                                     key.Binding
+	ListUp, ListDown, ListPageUp, ListPageDown                   key.Binding
 }
 
 func defaultFlowKeys() FlowKeys {
@@ -73,6 +77,11 @@ func defaultFlowKeys() FlowKeys {
 
 		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "keep filter")),
 		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "clear filter")),
+
+		ListUp:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "scroll the list up")),
+		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "scroll the list down")),
+		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
+		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
 	}
 }
 
@@ -96,6 +105,7 @@ type Flow struct {
 	// Scanning.
 	progress *scanProgress
 	started  time.Time
+	scanned  time.Time // when the findings on screen were taken
 	took     time.Duration
 	scanErr  error
 
@@ -107,6 +117,8 @@ type Flow struct {
 
 	// Confirmation and cleaning.
 	plan     plan
+	listTop  int // first line of the confirmation list on screen
+	listRows int // lines of that list that fit, as last drawn
 	cleaning *cleanProgress
 
 	// Summary.
@@ -195,7 +207,10 @@ func (f *Flow) Keys() [][]key.Binding {
 			{t.All, t.None, f.keys.Rescan, f.keys.Back},
 		}
 	case stateConfirm:
-		return [][]key.Binding{{f.keys.Confirm, f.keys.Decline}}
+		return [][]key.Binding{
+			{f.keys.Confirm, f.keys.Decline},
+			{f.keys.ListUp, f.keys.ListDown, f.keys.ListPageUp, f.keys.ListPageDown},
+		}
 	case stateCleaning:
 		return [][]key.Binding{{f.keys.Cancel}}
 	case stateSummary:
@@ -359,7 +374,8 @@ func (f *Flow) scanDone(msg scanDoneMsg) (Screen, tea.Cmd) {
 		return f, nil // a scan that was canceled or replaced
 	}
 
-	f.took = f.deps.Env.Now().Sub(f.started)
+	f.scanned = f.deps.Env.Now()
+	f.took = f.scanned.Sub(f.started)
 	f.scanErr = msg.err
 	f.findings = msg.findings
 	f.tree = NewTree(f.cfg.Group(f.findings, f.rules), f.theme)
@@ -379,16 +395,7 @@ func (f *Flow) key(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 	case stateReview:
 		return f.reviewKey(msg)
 	case stateConfirm:
-		switch {
-		case key.Matches(msg, f.keys.Confirm):
-			if len(f.plan.items) == 0 {
-				return f, nil // everything was refused: nothing to say yes to
-			}
-
-			return f, f.startClean()
-		case key.Matches(msg, f.keys.Decline):
-			f.state = stateReview
-		}
+		return f.confirmKey(msg)
 	case stateCleaning:
 		if key.Matches(msg, f.keys.Cancel) {
 			f.cancel() // the engine finishes the entry in hand, then stops
@@ -401,6 +408,33 @@ func (f *Flow) key(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 			return f, Back
 		}
 	}
+
+	return f, nil
+}
+
+func (f *Flow) confirmKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
+	page := max(f.listRows, 1)
+
+	switch {
+	case key.Matches(msg, f.keys.Confirm):
+		if len(f.plan.items) == 0 {
+			return f, nil // everything was refused: nothing to say yes to
+		}
+
+		return f, f.startClean()
+	case key.Matches(msg, f.keys.Decline):
+		f.state = stateReview
+	case key.Matches(msg, f.keys.ListUp):
+		f.listTop--
+	case key.Matches(msg, f.keys.ListDown):
+		f.listTop++
+	case key.Matches(msg, f.keys.ListPageUp):
+		f.listTop -= page
+	case key.Matches(msg, f.keys.ListPageDown):
+		f.listTop += page
+	}
+
+	f.listTop = min(max(f.listTop, 0), max(len(f.plan.items)-page, 0))
 
 	return f, nil
 }
@@ -430,6 +464,8 @@ func (f *Flow) reviewKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 		return f, f.filter.Focus()
 	case key.Matches(msg, f.keys.Clean):
 		f.plan = f.makePlan()
+		f.listTop = 0
+
 		if len(f.plan.items) > 0 || len(f.plan.refused) > 0 {
 			f.state = stateConfirm
 		}
@@ -473,9 +509,22 @@ type plan struct {
 	refused []safedelete.Check
 }
 
-// makePlan asks the engine about every checked finding.
+// errStarted is why an entry is left alone when its application was
+// not running at the scan and is now.
+var errStarted = errors.New("its application was started since the scan")
+
+// makePlan asks the engine about every checked finding. Entries whose
+// application started after the scan are left alone: the user never
+// saw them marked as in use.
 func (f *Flow) makePlan() plan {
-	var items []safedelete.Item
+	var (
+		p     plan
+		items []safedelete.Item
+	)
+
+	// Without a process list there is nothing to compare with; the
+	// marks of the scan stand.
+	running, _ := f.deps.Env.Running(context.Background())
 
 	for _, n := range f.tree.Checked() {
 		finding, ok := n.Data.(*core.Finding)
@@ -483,10 +532,16 @@ func (f *Flow) makePlan() plan {
 			continue
 		}
 
-		items = append(items, safedelete.Item{Rule: f.rules[finding.RuleID], Finding: *finding})
-	}
+		item := safedelete.Item{Rule: f.rules[finding.RuleID], Finding: *finding}
 
-	var p plan
+		if finding.RunningApp == "" && startedSince(running, item) {
+			p.refused = append(p.refused, safedelete.Check{Item: item, Err: errStarted})
+
+			continue
+		}
+
+		items = append(items, item)
+	}
 
 	for _, check := range f.deps.Engine.Plan(items) {
 		if check.Err != nil {
@@ -499,6 +554,12 @@ func (f *Flow) makePlan() plan {
 	}
 
 	return p
+}
+
+// startedSince reports whether an application that owns the entry is
+// running now: one the rule names, or one the entry is named after.
+func startedSince(running env.Snapshot, it safedelete.Item) bool {
+	return running.AnyApp(it.Rule.Apps) != "" || running.Owner(filepath.Base(it.Finding.Path)) != ""
 }
 
 // GroupByRule arranges findings as category, rule, finding. Categories
@@ -533,13 +594,13 @@ func GroupByRule(findings []core.Finding, rules map[string]core.Rule) []*Node {
 			cat.Children = append(cat.Children, group)
 		}
 
-		group.Children = append(group.Children, findingNode(finding))
+		group.Children = append(group.Children, findingNode(finding, rule))
 	}
 
 	return roots
 }
 
-func findingNode(f *core.Finding) *Node {
+func findingNode(f *core.Finding, rule core.Rule) *Node {
 	n := &Node{
 		Label:    f.Label(),
 		Search:   f.Path,
@@ -547,7 +608,10 @@ func findingNode(f *core.Finding) *Node {
 		Data:     f,
 		Disabled: !f.Selectable(),
 		Reserved: !f.Preselected(),
-		Checked:  f.Preselected(),
+		// In use, or held back by the scan inside a rule that is
+		// otherwise safe: a decision about this entry alone.
+		Solo:    f.RunningApp != "" || f.Risk != rule.Risk,
+		Checked: f.Preselected(),
 	}
 
 	switch {
@@ -555,6 +619,8 @@ func findingNode(f *core.Finding) *Node {
 		n.Badge, n.Tone = "no access", ToneBad
 	case f.RunningApp != "":
 		n.Badge, n.Tone = "in use", ToneWarn
+	case f.Risk != rule.Risk:
+		n.Badge, n.Tone = "check first", ToneWarn
 	case f.Access == core.AccessPartial:
 		n.Badge, n.Tone = "partly readable", ToneWarn
 	}

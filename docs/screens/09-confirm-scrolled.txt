@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                                     sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Clean 19 items · ≈ 91 MB
+  Removed permanently    18 items    ≈ 76 MB
+  Moved to Trash         1 item      ≈ 15 MB
+  ! iOS device backups: A backup that is gone cannot restore a device. Check
+    that the device is backed up elsewhere first. Backups go to the Trash, not
+    away.
+
+    8.2 MB  ~/Library/Caches/Homebrew/downloads
+    3.4 MB  ~/.npm/_cacache
+     33 kB  ~/.npm/_logs
+    1.1 MB  ~/Library/Caches/pip/http-v2
+    5.2 MB  ~/Library/Caches/go-build
+    4.5 MB  ~/.gradle/caches/modules-2
+    6.8 MB  ~/Library/Caches/JetBrains/GoLand2026.2/index
+    3.8 MB  ~/Library/Caches/Google/AndroidStudio2026.2.1/caches
+     15 MB  to Trash  ~/Library/Application Support/MobileSync/Backup/00008030-…
+  Showing 11 to 19 of 19. Scroll with the arrow keys to see all of them.
+
+  y  clean now    n / esc  go back
+────────────────────────────────────────────────────────────────────────────────
+ y yes, clean  ·  n/esc go back  ·  ? help

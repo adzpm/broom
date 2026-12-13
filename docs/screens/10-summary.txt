@@ -1,15 +1,15 @@
- ╱╱ broom  ›  Junk cleanup                                     sandbox  confirm
+ ╱╱ broom  ›  Junk cleanup                                        sandbox  done
 ────────────────────────────────────────────────────────────────────────────────
 
-  Clean 21 items · ≈ 82 MB
+  Done · ≈ 76 MB freed
 
-  Removed permanently    21 items    ≈ 82 MB
+  Removed    18 items
+  Trashed    1 item	≈ 15 MB now in the Trash
 
-  ! Trash: Items in the Trash can no longer be put back once it is emptied.
+  Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
 
-  Sizes are estimates. Every removal is written to the log.
 
-  y  clean now    n / esc  go back
+
 
 
 
@@ -21,4 +21,4 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- y yes, clean  ·  n/esc go back  ·  ? help
+ enter scan again  ·  esc back  ·  ? help

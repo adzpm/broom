@@ -1,11 +1,11 @@
  ╱╱ broom  ›  Junk cleanup                                        sandbox  done
 ────────────────────────────────────────────────────────────────────────────────
 
-  Finished with problems · ≈ 9.6 MB freed
+  Finished with problems · ≈ 9.0 MB freed
 
-  Removed    2 items
+  Removed    1 item
   Failed     1 item
-    ~/Library/Caches/Google/Chrome/Default · no access
+    ~/Library/Caches/Google/Chrome/Profile 1 · no access
 
   No access. Grant Full Disk Access to your terminal in System Settings >
   Privacy & Security, then scan again.

@@ -3,7 +3,9 @@ package ui
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
+	"time"
 
 	"charm.land/lipgloss/v2"
 
@@ -183,7 +185,7 @@ func (f *Flow) details(width int) []string {
 			th.Muted.Render(" · "+disposalPhrase(data.Disposal)))
 		add(f.deps.Env.Tilde(data.Path))
 
-		if data.Risk == core.RiskCaution {
+		if rule.Risk == core.RiskCaution {
 			add(th.Warn.Render(rule.Caution))
 		}
 
@@ -274,67 +276,118 @@ func summarize(items []safedelete.Item) confirmation {
 	return c
 }
 
+// staleAfter is the age from which the confirmation says that the
+// scan is old: entries keep changing while the interface stays open.
+const staleAfter = 10 * time.Minute
+
 func (f *Flow) viewConfirm() []string {
 	th := f.theme
 	c := summarize(f.plan.items)
 	total := c.permanent + c.trashed
 
-	lines := []string{
+	head := []string{
 		"",
 		margin + th.Title.Render("Clean "+core.Plural(total, "item")) + th.Muted.Render(" · ") +
 			th.Accent.Render("≈ "+core.FormatBytes(c.permanentSize+c.trashSize)),
-		"",
 	}
 
 	if c.permanent > 0 {
-		lines = append(lines, margin+fmt.Sprintf("%-22s %-11s ≈ %s", "Removed permanently",
+		head = append(head, margin+fmt.Sprintf("%-22s %-11s ≈ %s", "Removed permanently",
 			core.Plural(c.permanent, "item"), core.FormatBytes(c.permanentSize)))
 	}
 
 	if c.trashed > 0 {
-		lines = append(lines, margin+fmt.Sprintf("%-22s %-11s ≈ %s", "Moved to Trash",
+		head = append(head, margin+fmt.Sprintf("%-22s %-11s ≈ %s", "Moved to Trash",
 			core.Plural(c.trashed, "item"), core.FormatBytes(c.trashSize)))
 	}
 
-	lines = append(lines, "")
-
-	warn := func(text string) {
-		for i, l := range Wrap(text, f.textWidth()-len(warnMark)) {
+	for _, warning := range f.warnings(c) {
+		for i, l := range Wrap(warning, f.textWidth()-len(warnMark)) {
 			prefix := strings.Repeat(" ", len(warnMark))
 			if i == 0 {
 				prefix = warnMark
 			}
 
-			lines = append(lines, margin+th.Warn.Render(prefix+l))
+			head = append(head, margin+th.Warn.Render(prefix+l))
 		}
 	}
 
-	for _, caution := range c.cautions {
-		warn(caution)
+	if total == 0 {
+		return append(head, "", margin+th.Muted.Render("Nothing left to clean. Press n to go back."))
 	}
 
+	tail := []string{
+		"",
+		margin + th.Key.Render("y") + "  clean now    " + th.Key.Render("n") + th.Muted.Render(" / ") +
+			th.Key.Render("esc") + "  go back",
+	}
+
+	// Everything that goes is named, between the summary and the keys.
+	const frame = 2 // the blank line above the list and the line below it
+
+	list := f.confirmList(f.height - len(head) - len(tail) - frame)
+
+	return slices.Concat(head, []string{""}, list, tail)
+}
+
+// warnings is what the user should know before saying yes.
+func (f *Flow) warnings(c confirmation) []string {
+	warnings := append([]string{}, c.cautions...)
+
 	if len(c.running) > 0 {
-		warn("In use right now: " + strings.Join(c.running, ", ") + ". Quit first for a clean result.")
+		warnings = append(warnings,
+			"In use right now: "+strings.Join(c.running, ", ")+". Quit first for a clean result.")
 	}
 
 	if n := len(f.plan.refused); n > 0 {
-		warn(fmt.Sprintf("%s will be left alone: %s", core.Plural(n, "item"), reasons(f.plan.refused)))
+		warnings = append(warnings,
+			fmt.Sprintf("%s will be left alone: %s", core.Plural(n, "item"), reasons(f.plan.refused)))
 	}
 
-	if total == 0 {
-		return append(lines, margin+th.Muted.Render("Nothing left to clean. Press n to go back."))
+	if age := f.deps.Env.Now().Sub(f.scanned); age >= staleAfter {
+		warnings = append(warnings, fmt.Sprintf(
+			"The scan is %d minutes old. Go back and press r to scan again if anything may have changed.",
+			int(age.Minutes())))
 	}
 
-	if lines[len(lines)-1] != "" {
-		lines = append(lines, "")
+	return warnings
+}
+
+// confirmList names every entry about to go, in at most rows lines
+// plus one that tells where in the list the screen is.
+func (f *Flow) confirmList(rows int) []string {
+	th := f.theme
+	items := f.plan.items
+
+	f.listRows = max(rows, 1)
+	f.listTop = min(max(f.listTop, 0), max(len(items)-f.listRows, 0))
+
+	end := min(f.listTop+f.listRows, len(items))
+	lines := make([]string, 0, f.listRows+1)
+
+	for _, it := range items[f.listTop:end] {
+		// What is special about an entry comes before its path, where a
+		// long path cannot push it off the screen.
+		line := padLeft(core.FormatBytes(it.Finding.Size), sizeColumn) + "  "
+
+		if it.Finding.Disposal == core.DisposalTrash {
+			line += th.Muted.Render("to Trash  ")
+		}
+
+		if it.Finding.RunningApp != "" {
+			line += th.Warn.Render("in use  ")
+		}
+
+		lines = append(lines, margin+line+f.deps.Env.Tilde(it.Finding.Path))
 	}
 
-	return append(lines,
-		margin+th.Muted.Render("Sizes are estimates. Every removal is written to the log."),
-		"",
-		margin+th.Key.Render("y")+"  clean now    "+th.Key.Render("n")+th.Muted.Render(" / ")+
-			th.Key.Render("esc")+"  go back",
-	)
+	where := "Sizes are estimates. Every removal is written to the log."
+	if len(items) > f.listRows {
+		where = fmt.Sprintf("Showing %d to %d of %d. Scroll with the arrow keys to see all of them.",
+			f.listTop+1, end, len(items))
+	}
+
+	return append(lines, margin+th.Muted.Render(where))
 }
 
 // warnMark starts a warning line.

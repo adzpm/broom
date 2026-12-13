@@ -1,24 +1,24 @@
  ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
 ────────────────────────────────────────────────────────────────────────────────
-  [-] ▾ System junk                                            9 items     22 MB
-  [-]   ▾ Application caches                                   4 items     16 MB
+  [-] ▾ System junk                                           10 items     23 MB
+  [-]   ▾ Application caches                                   5 items     17 MB
   [x]       com.spotify.client                                             12 MB
   [x]       com.example.editor                                            2.5 MB
-  [x]       Zed                                                           717 kB
-▌ [ ]       com.apple.helpd  in use                                       307 kB
+▌ [ ]       sometool  check first                                         1.3 MB
+  [ ]       Zed  check first                                              717 kB
+  [ ]       com.apple.helpd  in use                                       307 kB
   [x]   ▸ Application logs                                     2 items    586 kB
   [x]   ▸ Crash and diagnostic reports                          1 item     41 kB
   [ ]   ▸ Trash  caution                                       2 items    5.3 MB
   [-] ▾ Browsers                                               9 items     14 MB
-  [x]   ▸ Safari cache                                          1 item    2.2 MB
 ────────────────────────────────────────────────────────────────────────────────
-  Application caches · safe · removed permanently
-  ~/Library/Caches/com.apple.helpd
-  A macOS service keeps this cache and is always running. It is not selected for
-  you.
+  Application caches · caution · removed permanently
+  ~/Library/Caches/sometool
+  This folder is not named after an application, so broom cannot tell whether it
+  holds only a cache. Check what it is before selecting it.
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 19 of 33 · ≈ 76 MB
+ Selected 18 of 34 · ≈ 76 MB
 ────────────────────────────────────────────────────────────────────────────────
  space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

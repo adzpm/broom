@@ -7,7 +7,7 @@
 ▌ Junk cleanup
   Caches, logs, Trash, browser data and developer leftovers
 
-
+  Configuration: none
 
 
 

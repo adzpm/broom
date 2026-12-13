@@ -1,0 +1,214 @@
+package ui
+
+import (
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/env"
+)
+
+// These tests come from the independent review of the deletion path.
+// Each one pins a behavior the review asked for.
+
+func checkedLabels(x *flowFixture) []string {
+	var labels []string
+
+	for _, n := range x.flow.tree.Checked() {
+		if f, ok := n.Data.(*core.Finding); ok {
+			labels = append(labels, f.Label())
+		}
+	}
+
+	return labels
+}
+
+// With a filter active, a group stands for the leaves the filter
+// shows. What is not on screen is never checked, and the confirmation
+// names every entry that goes.
+func TestGroupToggleUnderAFilterTakesOnlyWhatIsShown(t *testing.T) {
+	x := newFlowFixture(t)
+
+	// Three more Trash items next to the fixture's old.dmg.
+	x.add("trash", ".Trash/thesis-final.docx", 100_000, "")
+	x.add("trash", ".Trash/family-photos", 100_000, "")
+	x.add("trash", ".Trash/node_modules", 900_000, "")
+	x.scanned()
+
+	x.keys("n")
+	require.Empty(t, x.flow.tree.Checked())
+
+	// The user filters for the one thing they want gone...
+	x.keys("/", "n", "o", "d", "e", "enter")
+
+	view := x.view()
+	require.Contains(t, view, "node_modules")
+	require.NotContains(t, view, "thesis-final.docx")
+	require.NotContains(t, view, "family-photos")
+	require.NotContains(t, view, "old.dmg")
+	assert.Regexp(t, `Trash  caution\s+1 item\s+900 kB`, view, "a group row counts what is on screen")
+
+	// ...moves to the "Trash" group row and presses space.
+	x.keys("down", "space")
+	require.Equal(t, "Trash", x.flow.tree.Current().Label)
+
+	assert.Equal(t, []string{"node_modules"}, checkedLabels(x))
+
+	// A second press unchecks it again, and nothing else.
+	x.keys("space")
+	assert.Empty(t, checkedLabels(x))
+
+	x.keys("space", "c")
+	require.Equal(t, stateConfirm, x.flow.state)
+
+	confirm := x.view()
+	assert.Contains(t, confirm, "Clean 1 item")
+	assert.Regexp(t, `900 kB\s+~/\.Trash/node_modules`, confirm)
+	assert.NotContains(t, confirm, "thesis-final.docx")
+}
+
+// "a" and "n" under a filter leave alone what the filter hides.
+func TestSelectSuggestedAndNoneUnderAFilterLeaveHiddenEntriesAlone(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.keys("n")
+	x.keys("/", "t", "w", "o", "enter")
+	require.NotContains(t, x.view(), "com.example.one")
+
+	x.keys("a")
+	assert.Equal(t, []string{"com.example.two"}, checkedLabels(x))
+
+	// Check everything suggested, then clear only what a filter shows.
+	x.keys("esc", "a")
+	require.Equal(t, []string{"com.example.one", "com.example.two"}, checkedLabels(x))
+
+	// (The filter also matches paths, and the test's own name is part
+	// of the fixture path, so the dot matters.)
+	x.keys("/", ".", "o", "n", "e", "enter", "n")
+	assert.Equal(t, []string{"com.example.two"}, checkedLabels(x))
+}
+
+// A rule row never takes entries in use along: with one application
+// running, the first press on a fully suggested group unchecks it.
+func TestGroupToggleDoesNotTakeEntriesInUse(t *testing.T) {
+	x := newFlowFixture(t)
+	x.add("caches", "Library/Caches/com.example.running", 100_000, "Example")
+	x.scanned()
+
+	// System junk > Application caches
+	x.keys("down")
+	require.Equal(t, "Application caches", x.flow.tree.Current().Label)
+
+	x.keys("space")
+	assert.Empty(t, checkedLabels(x), "everything a group may decide for was checked: the press unchecks")
+
+	x.keys("space")
+	assert.Equal(t, []string{"com.example.one", "com.example.two"}, checkedLabels(x))
+
+	// The entry in use is taken only on its own row.
+	x.keys("enter", "down", "down", "down")
+	require.Equal(t, "com.example.running", x.flow.tree.Current().Label)
+
+	x.keys("space")
+	assert.Contains(t, checkedLabels(x), "com.example.running")
+}
+
+// The confirmation names every entry, and scrolls when they do not fit.
+func TestConfirmationListsEveryEntry(t *testing.T) {
+	x := newFlowFixture(t)
+
+	for i := range 30 {
+		x.add("caches", "Library/Caches/com.example.n"+string(rune('a'+i%26))+string(rune('a'+i/26)), 1000, "")
+	}
+
+	x.scanned().keys("c")
+	require.Equal(t, stateConfirm, x.flow.state)
+
+	view := x.view()
+	assert.Contains(t, view, "Clean 32 items")
+	assert.Contains(t, view, "~/Library/Caches/com.example.one")
+	assert.Regexp(t, `Showing 1 to \d+ of 32\.`, view)
+	assert.NotContains(t, view, "com.example.ndb", "the last entry does not fit yet")
+
+	x.keys("pgdown", "pgdown", "pgdown", "pgdown", "pgdown", "down", "down")
+
+	view = x.view()
+	assert.Regexp(t, `Showing \d+ to 32 of 32\.`, view)
+	assert.Contains(t, view, "com.example.ndb")
+	assert.Contains(t, view, "y  clean now", "the keys stay on screen")
+
+	x.keys("pgup", "pgup", "pgup", "pgup", "pgup", "up")
+	assert.Contains(t, x.view(), "Showing 1 to")
+
+	// Scrolling is not confirming.
+	assert.Equal(t, stateConfirm, x.flow.state)
+	assert.DirExists(t, x.findings[0].Path)
+}
+
+func TestConfirmationSaysWhereTrashedEntriesGo(t *testing.T) {
+	x := newFlowFixture(t)
+
+	rule := x.flow.rules["trash"]
+	rule.Disposal = core.DisposalTrash
+	x.flow.rules["trash"] = rule
+	x.findings[2].Disposal = core.DisposalTrash
+
+	x.scanned().keys("down", "down", "space", "c")
+
+	view := x.view()
+	assert.Regexp(t, `Removed permanently\s+2 items`, view)
+	assert.Regexp(t, `Moved to Trash\s+1 item`, view)
+	assert.Regexp(t, `500 kB\s+to Trash\s+~/\.Trash/old\.dmg`, view)
+}
+
+// An application started after the scan: its entries were never shown
+// as in use, so they are left alone and the confirmation says why.
+func TestEntriesOfAnApplicationStartedSinceTheScanAreLeftAlone(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.flow.deps.Env.Procs = env.StaticProcesses{{
+		PID: 9, Path: "/Applications/One.app/Contents/MacOS/One", Name: "One", BundleID: "com.example.one",
+	}}
+
+	x.keys("c")
+	require.Equal(t, stateConfirm, x.flow.state)
+
+	view := x.view()
+	assert.Contains(t, view, "Clean 1 item")
+	assert.Contains(t, view, "1 item will be left alone: its application was started since the scan")
+	assert.NotContains(t, view, "~/Library/Caches/com.example.one")
+	assert.Contains(t, view, "~/Library/Caches/com.example.two")
+}
+
+func TestConfirmationWarnsAboutAnOldScan(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.keys("c")
+	assert.NotContains(t, x.view(), "minutes old")
+
+	now := x.flow.deps.Env.Now()
+	x.flow.deps.Env.Now = func() time.Time { return now.Add(25 * time.Minute) }
+
+	assert.Contains(t, x.view(), "The scan is 25 minutes old.")
+}
+
+func TestEntriesHeldBackByTheScanAreSolo(t *testing.T) {
+	x := newFlowFixture(t)
+	x.add("caches", "Library/Caches/sometool", 100_000, "")
+	x.findings[len(x.findings)-1].Risk = core.RiskCaution // the scan could not attribute it
+	x.findings[len(x.findings)-1].Note = "Check what it is before selecting it."
+	x.scanned()
+
+	x.keys("down", "enter")
+	assert.Contains(t, x.view(), "sometool  check first")
+
+	x.keys("space", "space") // the rule row: off, then on
+	assert.Equal(t, []string{"com.example.one", "com.example.two"}, checkedLabels(x))
+
+	x.keys("down", "down", "down")
+	require.Equal(t, "sometool", x.flow.tree.Current().Label)
+	assert.Contains(t, x.view(), "Check what it is before selecting it.")
+}

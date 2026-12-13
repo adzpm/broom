@@ -1,7 +1,7 @@
  ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
 ────────────────────────────────────────────────────────────────────────────────
-▌ [-] ▾ System junk                                            9 items     22 MB
-  [-]   ▸ Application caches                                   4 items     16 MB
+▌ [-] ▾ System junk                                           10 items     23 MB
+  [-]   ▸ Application caches                                   5 items     17 MB
   [x]   ▸ Application logs                                     2 items    586 kB
   [x]   ▸ Crash and diagnostic reports                          1 item     41 kB
   [ ]   ▸ Trash  caution                                       2 items    5.3 MB
@@ -13,12 +13,12 @@
   [ ]   ▸ Chrome sessions  caution                              1 item    205 kB
 ────────────────────────────────────────────────────────────────────────────────
   System junk
-  9 items, 22 MB in 4 rules
+  10 items, 23 MB in 4 rules
 
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 19 of 33 · ≈ 76 MB
+ Selected 18 of 34 · ≈ 76 MB
 ────────────────────────────────────────────────────────────────────────────────
  space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

@@ -1,7 +1,7 @@
  ╱╱ broom  ›  Junk cleanup                                                                                         sandbox  scanned in 0.0s
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  [-] ▾ System junk                                                         9 items	22 MB│   Trash · caution · removed permanently
-  [-]   ▸ Application caches                                                4 items	16 MB│   ~/.Trash/old-installer.dmg
+  [-] ▾ System junk                                                        10 items	23 MB│   Trash · caution · removed permanently
+  [-]   ▸ Application caches                                                5 items	17 MB│   ~/.Trash/old-installer.dmg
   [x]   ▸ Application logs                                                  2 items    586 kB│   Items in the Trash can no longer be put
   [x]   ▸ Crash and diagnostic reports                                       1 item	41 kB│   back once it is emptied.
   [ ]   ▾ Trash  caution                                                    2 items    5.3 MB│
@@ -35,6 +35,6 @@
                                                                                              │
                                                                                              │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Selected 19 of 33 · ≈ 76 MB
+ Selected 18 of 34 · ≈ 76 MB
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

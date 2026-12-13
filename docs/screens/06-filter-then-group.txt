@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+  [x] ▾ System junk                                             1 item    5.3 MB
+▌ [x]   ▾ Trash  caution                                        1 item    5.3 MB
+  [x]       old-installer.dmg                                             5.3 MB
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Trash · caution · removed permanently
+  Everything in the Trash of your home volume.
+  Items in the Trash can no longer be put back once it is emptied.
+  ~/.Trash
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Selected 1 of 34 · ≈ 5.3 MB   filter: installer (esc clears)
+────────────────────────────────────────────────────────────────────────────────
+ space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

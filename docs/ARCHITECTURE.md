@@ -32,9 +32,12 @@ its registration file.
 
 ## The one rule
 
-**Only `internal/safedelete` removes, moves or truncates files.** No
-`os.Remove`, `os.RemoveAll`, `os.Rename`, no `unlink`, no `rm` through
-`os/exec`, anywhere else in production code. Two things enforce it:
+**Only `internal/safedelete` removes, moves, overwrites or truncates
+files.** No `os.Remove`, `os.RemoveAll`, `os.Rename`, no `os.Create`,
+`os.WriteFile` or `os.OpenFile`, no `unlink`, no raw system call, no `rm`
+through `os/exec`, no dot import of `os`, and no `Remove`, `RemoveAll`,
+`Rename` or `Truncate` method on any value, anywhere else in production
+code. Two things enforce it:
 
 - `TestOnlyTheEngineRemovesFiles` (`internal/safedelete/only_here_test.go`)
   parses every production source file and fails on a forbidden call. It runs
@@ -108,6 +111,8 @@ type Module interface {
 - It honors `opts.Config`: skip rules with `!cfg.Enabled(id)` and paths with
   `cfg.Excludes(path)`. The engine enforces exclusions anyway; skipping them
   keeps them off the screen.
+- It does not follow a symbolic link, including one that stands where a
+  rule's folder should be (the engine would refuse what is found there).
 
 ## Rules and findings
 
@@ -120,6 +125,12 @@ type Rule struct {
     RequiresAdmin bool      // reserved: such rules are refused for now
     Roots         []Root    // the ONLY directories the rule may touch
     Apps          []App     // owners, to detect a running application
+}
+
+type Root struct {
+    Path      string    // absolute and clean
+    AllowSelf bool      // the root directory itself may go
+    Entries   []string  // what may go below it; empty means anything
 }
 
 type Finding struct {
@@ -137,11 +148,28 @@ type Finding struct {
 }
 ```
 
+Declare `Root.Entries` whenever a root holds more than the rule is about.
+A pattern is relative to the root and matched one path segment at a time
+(`*` is any direct child, `*/History` a file of that name one level down).
+The engine refuses everything else below the root with `ErrNotDeclared`,
+whatever a scan reports: a browser profile holds the history and the saved
+passwords, and only a pattern tells them apart.
+
 How to fill a finding:
 
 - `Stamp`: `safedelete.Stamp(path)`. The engine refuses a finding without
   one, and refuses one whose stamp no longer matches the disk: that is what
-  makes "what is removed is what the user saw" true.
+  makes "what is removed is what the user saw" true. The stamp is the type,
+  device, inode and creation time of the entry and, for a directory, its
+  modification time, so a directory that gained or lost a direct child
+  since the scan is refused too. Changes deeper inside are not seen; the
+  interface warns when a scan is more than ten minutes old.
+- `Risk`: the rule's, unless the scan has a reason to hold one entry back.
+  The junk module sets `core.RiskCaution` on caches of macOS services and
+  on folders in `~/Library/Caches` it cannot attribute to an application.
+  Such an entry inside a safe rule is listed, never preselected, never
+  taken from the command line, and in the interface checked only on its
+  own row.
 - `Size`, `Files`, `Access`: `fsscan.Measure(ctx, path, links)` with one
   `fsscan.NewLinks()` shared by the whole scan, so a hard-linked file is
   counted once. It never follows a symbolic link and never enters another
@@ -182,23 +210,33 @@ What the engine guarantees, whatever a module hands it:
 |---|---|
 | Path is absolute, clean, no `..`, no NUL | `ErrNotClean` |
 | Path lies inside a root its rule declares | `ErrOutsideRoot` |
+| Path matches the root's `Entries`, when it declares any | `ErrNotDeclared` |
+| Root lies inside the environment (home or filesystem root) | `ErrBadRoot` |
 | Path is not a root itself, unless `Root.AllowSelf` | `ErrRootItself` |
-| No directory between root and entry is a symbolic link | `ErrSymlinkInPath` |
+| No directory from the home directory down to the entry is a symbolic link, the rule root included | `ErrSymlinkInPath` |
 | Entry and every directory on the way are on the root's filesystem | `ErrCrossDevice` |
-| Entry is the object the scan stamped (type, device, inode) | `ErrChanged` |
+| Entry is the object the scan stamped | `ErrChanged` |
+| A finding is not treated harsher than its rule (permanent under a Trash rule) | `ErrBadDisposal` |
+| The volume is writable, and has a Trash when one is asked for | `ErrNoAccess`, `ErrNoTrash` |
 | Entry still exists | `ErrVanished` (outcome `skipped`, not a failure) |
 | Hard denylist and user exclusions, by name and by file identity | `ErrProtected` (`*DeniedError` says which and why) |
 | Rule does not need administrator rights | `ErrRequiresAdmin` |
 | System allows the operation | `ErrNoAccess` |
 
-How: the engine resolves symbolic links *above* the root once (a root may
-legitimately live on another volume), then opens every directory from the
-root down with `openat(O_NOFOLLOW)`, checks device and identity of what it
-actually opened, and removes with `unlinkat` relative to those descriptors.
-A symbolic link is removed as a link; its target is never visited. A
-directory swapped for a link between scan and removal fails the open or the
-identity check. Mount points inside a directory being emptied stay, with
-everything on them.
+How: the engine resolves the *base* once (the home directory for roots
+inside it, the filesystem root of the environment for the others; links
+above the home, like `/var` on macOS, are ordinary). From the base down it
+opens every directory with `openat(O_NOFOLLOW)`, the rule root included,
+checks the denylist against the identity of what it actually opened, stays
+on the filesystem of the rule root from there on, and removes with
+`unlinkat` relative to those descriptors. A symbolic link is removed as a
+link; its target is never visited. A rule folder that is a link, or is
+reached through one, is refused (and the junk scan does not list it): what
+a link leads to is not what the rule was written about. A directory
+swapped for a link between scan and removal fails the open or the identity
+check. Mount points inside a directory being emptied stay, with everything
+on them. A directory whose permissions had to be relaxed to let its entries
+go gets them back if it stays after all.
 
 `os.Root` was considered and not used: it follows symbolic links that stay
 inside the root, does not stop at filesystem boundaries, and cannot rename
@@ -232,18 +270,41 @@ propose it for the hard list.
 `core.DisposalTrash` renames the entry, by descriptor and without replacing
 anything, into `~/.Trash`, or into `<volume>/.Trashes/<uid>` for entries on
 another volume. If there is no usable Trash the item fails with
-`ErrNoTrash`; the engine never falls back to permanent removal.
+`ErrNoTrash`; the engine never falls back to permanent removal. That is
+also the answer on a volume whose filesystem cannot rename without
+replacing (ExFAT, FAT) and, as `ErrNoAccess`, on a read-only volume; a dry
+run says so up front.
 
 Known limit: Finder's "Put Back" does not work for entries broom trashed,
 because only Finder records where an entry came from. The removal log has
-the original path of each one.
+what an undo needs instead.
 
 ### The log
 
-Every result of `Execute` is appended to
-`~/Library/Logs/broom/removals.jsonl`: `time`, `module`, `rule`, `path`,
-`size`, `disposal`, `result`, `freed`, `trash_path`, `error`. If the log
-cannot be opened, nothing is removed.
+`~/Library/Logs/broom/removals.jsonl`, one JSON object per line, format
+version in `v`. Every item of a run gets a `"event":"done"` line with the
+outcome; an item the engine went on to act on has a `"event":"start"` line
+before it, so a run that was killed in the middle still shows what it was
+doing. Lines are written whole and synced. **If a line cannot be written
+the run stops**: an entry whose start cannot be recorded is not touched.
+
+| Field | Meaning |
+|---|---|
+| `v` | format version, `1` |
+| `time`, `event` | UTC time; `start` or `done` |
+| `run`, `seq` | one `Execute` call, and the item's number in it |
+| `module`, `rule` | who asked |
+| `path` | the **original absolute path** of the entry |
+| `size`, `disposal` | size from the scan; `permanent` or `trash` |
+| `dev`, `ino` | identity of the entry, to recognize it later |
+| `result` | `removed`, `trashed`, `skipped`, `refused`, `failed`, `canceled` |
+| `freed`, `entries` | bytes released, filesystem entries removed |
+| `trash_path` | for `trashed`: the **exact path in the Trash** |
+| `error` | why, for every result but `removed` and `trashed` |
+| `removed`, `left` | for a directory that went only in part: direct children that are gone, and entries that stayed with the reason (capped at 100 each; `removed_more`, `left_more` count the rest) |
+
+An undo reads the `done` lines with `result: trashed` and moves
+`trash_path` back to `path`, after checking `dev` and `ino`.
 
 ## The environment
 
@@ -268,7 +329,9 @@ type Env struct {
 - The filesystem itself is the real one, below an injectable root. There is
   no virtual filesystem: the engine's guarantees are about real descriptors,
   devices and inodes, so tests exercise those.
-- `e.Running(ctx)` returns a `Snapshot` of processes.
+- `e.Running(ctx)` returns a `Snapshot` of processes. `Snapshot.Blind()`
+  tells when applications run but none could be identified (no graphical
+  session): treat application data as possibly in use then.
 - `e.Tilde(path)` shortens a path for display.
 
 In tests:
@@ -335,6 +398,16 @@ duplicate set, by application). Put the `*core.Finding` in `Node.Data` of
 each leaf: the flow removes exactly the checked leaves whose data is a
 finding.
 
+What the flow guarantees, so a module does not have to:
+
+- The confirmation names every entry that goes, with its size and where it
+  goes; it scrolls. Nothing is removed that was not listed there.
+- Under a filter, a group row, "select suggested" and "select none" act
+  only on the entries the filter shows.
+- Before the confirmation it takes a fresh process snapshot: an entry whose
+  application started since the scan is left alone, and the screen says so.
+- It warns when the scan is more than ten minutes old.
+
 ### The pieces
 
 For a view the flow does not fit (the disk usage analyzer):
@@ -345,7 +418,8 @@ For a view the flow does not fit (the disk usage analyzer):
 - `ui.Tree` (`ui.NewTree(roots, theme)`): groups and checkable leaves,
   tri-state boxes, expand and collapse, filter, scrolling, arrow and vim
   keys. `Node.Disabled` cannot be checked; `Node.Reserved` is checked only
-  when the user points at it or its direct parent.
+  when the user points at it or its direct parent; `Node.Solo` only on its
+  own row (entries in use, entries a scan held back).
 - `ui.Fit`, `ui.Box`, `ui.Wrap`, `Theme.Line`, `Theme.Bar`: layout helpers.
 - `ui.GroupByRule`: the default tree builder.
 

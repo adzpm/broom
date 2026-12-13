@@ -40,6 +40,10 @@ type Node struct {
 	// group higher up. Caution findings and findings of running
 	// applications are reserved.
 	Reserved bool
+	// Solo leaves are checked only by pointing at the leaf itself, not
+	// even through their direct parent. Entries in use by a running
+	// application are solo: taking one is a decision about that entry.
+	Solo bool
 	// Checked is the state of a leaf.
 	Checked bool
 	// Expanded tells whether a group shows its children.
@@ -235,20 +239,12 @@ func (t *Tree) Update(msg tea.KeyPressMsg) bool {
 	case key.Matches(msg, t.Keys.All):
 		t.SelectSuggested()
 	case key.Matches(msg, t.Keys.None):
-		t.selectAll(false)
+		t.selectNone()
 	default:
 		return false
 	}
 
 	return true
-}
-
-// SelectSuggested checks every leaf that is neither disabled nor
-// reserved, and unchecks the rest.
-func (t *Tree) SelectSuggested() {
-	for _, r := range t.roots {
-		r.leaves(func(l *Node) { l.Checked = !l.Disabled && !l.Reserved })
-	}
 }
 
 // View renders the visible rows into the tree's area.
@@ -264,6 +260,19 @@ func (t *Tree) View() string {
 	}
 
 	return Box(lines, t.width, t.height)
+}
+
+// SelectSuggested checks every leaf that is neither disabled nor
+// reserved, and unchecks the rest. Under a filter it leaves alone what
+// the filter hides.
+func (t *Tree) SelectSuggested() {
+	for _, r := range t.roots {
+		r.leaves(func(l *Node) {
+			if t.visible(l) {
+				l.Checked = !l.Disabled && !l.Reserved
+			}
+		})
+	}
 }
 
 func (t *Tree) move(delta int) {
@@ -288,7 +297,9 @@ func (t *Tree) clamp() {
 
 // toggle flips a leaf, or a whole group: a group that is not fully
 // checked becomes checked, a fully checked one becomes unchecked.
-// Reserved leaves follow only their direct parent.
+// Reserved leaves follow only their direct parent, solo leaves only
+// themselves. Under a filter a group stands for the leaves the filter
+// shows: what is not on screen is never changed.
 func (t *Tree) toggle(n *Node) {
 	if n == nil {
 		return
@@ -303,30 +314,82 @@ func (t *Tree) toggle(n *Node) {
 	}
 
 	eligible := func(l *Node) bool {
-		return !l.Disabled && (!l.Reserved || l.parent == n)
+		return t.visible(l) && !l.Disabled && !l.Solo && (!l.Reserved || l.parent == n)
 	}
 
-	all := true
+	candidates, unchecked := 0, 0
 
 	n.leaves(func(l *Node) {
-		if eligible(l) && !l.Checked {
-			all = false
+		if eligible(l) {
+			candidates++
+
+			if !l.Checked {
+				unchecked++
+			}
 		}
 	})
 
+	if candidates == 0 {
+		return // nothing here that a group may decide for
+	}
+
 	n.leaves(func(l *Node) {
-		if all {
+		switch {
+		case !t.visible(l):
+		case unchecked == 0:
 			l.Checked = false
-		} else if eligible(l) {
+		case eligible(l):
 			l.Checked = true
 		}
 	})
 }
 
-func (t *Tree) selectAll(on bool) {
+// selectNone unchecks every leaf the filter shows.
+func (t *Tree) selectNone() {
 	for _, r := range t.roots {
-		r.leaves(func(l *Node) { l.Checked = on && !l.Disabled })
+		r.leaves(func(l *Node) {
+			if t.visible(l) {
+				l.Checked = false
+			}
+		})
 	}
+}
+
+// visible reports whether a leaf is on screen under the current
+// filter, expanded or not: it matches, or a group above it does.
+func (t *Tree) visible(l *Node) bool {
+	if t.filter == "" {
+		return true
+	}
+
+	for n := l; n != nil; n = n.parent {
+		if t.hit(n) {
+			return true
+		}
+	}
+
+	return false
+}
+
+// shownTotals is Totals over the leaves the filter shows: what a row
+// says about its group is about what is on screen.
+//
+//nolint:nonamedreturns // two counts and a size read better named
+func (t *Tree) shownTotals(n *Node) (checked, total int, size int64) {
+	n.leaves(func(l *Node) {
+		if !t.visible(l) {
+			return
+		}
+
+		total++
+		size += l.Size
+
+		if l.Checked {
+			checked++
+		}
+	})
+
+	return checked, total, size
 }
 
 // expand flips a group open or closed, or forces it when to is set.
@@ -454,7 +517,7 @@ const (
 )
 
 func (t *Tree) box(n *Node) string {
-	checked, total, _, _ := n.Totals()
+	checked, total, _ := t.shownTotals(n)
 
 	switch {
 	case !n.IsGroup() && n.Disabled:
@@ -487,7 +550,7 @@ func (t *Tree) renderRow(r treeRow, current bool) string {
 
 	left := cursor + t.box(n) + " " + strings.Repeat("  ", r.depth) + th.Muted.Render(marker)
 
-	_, total, _, size := n.Totals()
+	_, total, size := t.shownTotals(n)
 
 	right := core.FormatBytes(size)
 	if n.IsGroup() {

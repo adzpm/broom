@@ -4,12 +4,14 @@
 package shell
 
 import (
+	"fmt"
 	"strings"
 
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
+	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -288,6 +290,28 @@ func (a *App) homeLines() []string {
 			indent+th.Muted.Render(info.Description),
 			"",
 		)
+	}
+
+	return append(lines, a.configLines()...)
+}
+
+// configLines says which configuration is in force, so that
+// exclusions that were not read, or that name nothing, are in plain
+// sight before anything is cleaned.
+func (a *App) configLines() []string {
+	th := a.theme
+	cfg := a.deps.Config
+
+	if cfg.Path == "" {
+		return []string{indent + th.Muted.Render("Configuration: none")}
+	}
+
+	lines := []string{indent + th.Muted.Render(fmt.Sprintf("Configuration: %s (%s, %s switched off)",
+		a.deps.Env.Tilde(cfg.Path), core.Plural(len(cfg.Exclude), "exclusion"), core.Plural(cfg.Off(), "rule")))}
+
+	for _, path := range cfg.Missing() {
+		lines = append(lines, indent+th.Warn.Render(
+			"! The exclusion "+a.deps.Env.Tilde(path)+" does not exist; check its spelling."))
 	}
 
 	return lines

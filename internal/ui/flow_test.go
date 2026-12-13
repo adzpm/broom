@@ -302,8 +302,12 @@ func TestFlowFilterCanBeAbandoned(t *testing.T) {
 func TestFlowConfirmation(t *testing.T) {
 	x := newFlowFixture(t).scanned()
 
-	// Add the Trash rule (caution) and the in-use browser entry.
-	x.keys("down", "down", "space", "G", "space", "c")
+	// Add the Trash rule (caution) through its row, and the in-use
+	// browser entry through its own: a rule row does not take it.
+	x.keys("down", "down", "space", "G", "space")
+	assert.Contains(t, x.view(), "Selected 3 of 4", "an entry in use is not taken along with its rule")
+
+	x.keys("enter", "down", "space", "c")
 	require.Equal(t, stateConfirm, x.flow.state)
 
 	view := x.view()
@@ -312,6 +316,12 @@ func TestFlowConfirmation(t *testing.T) {
 	assert.Contains(t, view, "! Trash: Items in the Trash can no longer be put back.")
 	assert.Contains(t, view, "! In use right now: Browser.")
 	assert.Contains(t, view, "y  clean now")
+
+	// Every entry that goes is named, with its size.
+	assert.Regexp(t, `300 kB\s+~/Library/Caches/com\.example\.one`, view)
+	assert.Regexp(t, `200 kB\s+~/Library/Caches/com\.example\.two`, view)
+	assert.Regexp(t, `500 kB\s+~/\.Trash/old\.dmg`, view)
+	assert.Regexp(t, `100 kB\s+in use\s+~/Library/Browser/Default`, view)
 
 	// Declining changes nothing.
 	x.keys("n")
@@ -541,7 +551,8 @@ func TestFlowKeysDescribeEachState(t *testing.T) {
 	assert.Equal(t, "enter keep filter, esc clear filter", helps())
 
 	x.keys("esc", "c")
-	assert.Equal(t, "y yes, clean, n/esc go back", helps())
+	assert.Equal(t, "y yes, clean, n/esc go back, ↑/k scroll the list up, ↓/j scroll the list down, "+
+		"pgup page up, pgdn page down", helps())
 
 	x.keys("y")
 	assert.Equal(t, "esc stop", helps())
