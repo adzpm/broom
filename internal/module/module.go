@@ -5,6 +5,7 @@ package module
 
 import (
 	"context"
+	"io"
 
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
@@ -85,4 +86,36 @@ type Tunable interface {
 // so the engine refuses it.
 type Scoped interface {
 	RuleFor(e env.Env, f core.Finding) core.Rule
+}
+
+// Reporter is implemented by a module whose scan is a report to read
+// rather than a list of findings to clean: the disk usage analyzer.
+// 'broom scan' prints the report instead of findings; such a module's
+// Scan returns no findings.
+type Reporter interface {
+	Report(ctx context.Context, opts ReportOptions, out io.Writer) error
+}
+
+// ReportOptions is what a report works with.
+type ReportOptions struct {
+	ScanOptions
+
+	// Path is the folder or volume to report on; empty means the
+	// module's default.
+	Path string
+	// Depth is how many levels below Path the report lists.
+	Depth int
+	// JSON asks for machine-readable output.
+	JSON bool
+}
+
+// Resolver is implemented by an Explicit module that also takes, on
+// the command line, entries its scan does not list (the disk usage
+// analyzer lists none, and any entry of what it measures may be
+// named): 'broom clean' asks it about each path named with --path that
+// is not a finding of the scan. Resolve returns the finding the path
+// stands for, with the rule it goes under, or why it cannot be taken.
+// It changes nothing on disk.
+type Resolver interface {
+	Resolve(ctx context.Context, opts ScanOptions, path string) (core.Finding, core.Rule, error)
 }

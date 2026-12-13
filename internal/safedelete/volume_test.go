@@ -217,13 +217,16 @@ func TestVolumeTrash(t *testing.T) {
 		file := filepath.Join(mount, "data", "e.bin")
 		envtest.Write(t, file, 10)
 
+		remount(t, mount, image, "-readonly")
+		t.Cleanup(func() { remount(t, mount, image) })
+
+		// Stamped after the remount, as a scan of the read-only volume
+		// would: the device number of a volume attached again can differ
+		// (another test attaching an image meanwhile is enough).
 		trashed := f.itemFor(rule, file, core.DisposalTrash)
 
 		removal := core.Rule{ID: "on-volume-permanent", Roots: []core.Root{{Path: mount}}}
 		removed := f.itemFor(removal, file, core.DisposalPermanent)
-
-		remount(t, mount, image, "-readonly")
-		t.Cleanup(func() { remount(t, mount, image) })
 
 		for _, it := range []Item{trashed, removed} {
 			planned := f.engine.Plan([]Item{it})[0].Err

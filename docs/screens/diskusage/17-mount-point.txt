@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
+────────────────────────────────────────────────────────────────────────────────
+ /private/tmp/broom-du-sb2-59731 › Volumes
+ 0 B · 2 items · sorted by size
+────────────────────────────────────────────────────────────────────────────────
+▌          -          ────────────────  BroomTestVol/  [other volume]
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Another volume is mounted here; it is not counted. Press o to measure it.
+ Volume: 494 GB, 366 GB used, 128 GB available (apfs)
+ APFS: approximate totals. Purgeable space and snapshots are not shown.
+────────────────────────────────────────────────────────────────────────────────
+ enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help

@@ -153,9 +153,15 @@ func TestConfirmationListsEveryEntry(t *testing.T) {
 func TestConfirmationSaysWhereTrashedEntriesGo(t *testing.T) {
 	x := newFlowFixture(t)
 
+	// What goes to the Trash must not be in it already (the engine
+	// refuses that): the rule is pointed at Downloads.
 	rule := x.flow.rules["trash"]
 	rule.Disposal = core.DisposalTrash
+	rule.Roots = []core.Root{{Path: x.env.HomePath("Downloads")}}
 	x.flow.rules["trash"] = rule
+	x.add("trash", "Downloads/old.dmg", 500_000, "")
+	x.findings[2] = x.findings[len(x.findings)-1]
+	x.findings = x.findings[:len(x.findings)-1]
 	x.findings[2].Disposal = core.DisposalTrash
 
 	x.scanned().keys("down", "down", "space", "c")
@@ -163,7 +169,7 @@ func TestConfirmationSaysWhereTrashedEntriesGo(t *testing.T) {
 	view := x.view()
 	assert.Regexp(t, `Removed permanently\s+2 items`, view)
 	assert.Regexp(t, `Moved to Trash\s+1 item`, view)
-	assert.Regexp(t, `500 kB\s+to Trash\s+~/\.Trash/old\.dmg`, view)
+	assert.Regexp(t, `500 kB\s+to Trash\s+~/Downloads/old\.dmg`, view)
 }
 
 // An application started after the scan: its entries were never shown

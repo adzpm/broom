@@ -87,12 +87,23 @@ func (a *App) Scan(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
+	if r, ok := m.(module.Reporter); ok {
+		return r.Report(ctx, module.ReportOptions{
+			Env: s.env, Config: s.cfg, Values: s.values,
+			Path: cmd.String(placeFlag.Name), Depth: cmd.Int(depthFlag.Name), JSON: cmd.Bool(jsonFlag.Name),
+		}, a.out)
+	}
+
+	if cmd.IsSet(depthFlag.Name) || cmd.IsSet(placeFlag.Name) {
+		return ErrNotAReport
+	}
+
 	findings, rules, err := scan(ctx, m, s)
 	if err != nil {
 		return err
 	}
 
-	taken := wouldTake(s, findings, rules)
+	taken := wouldTake(ctx, s, findings, rules)
 
 	if cmd.Bool(jsonFlag.Name) {
 		return a.scanJSON(s, findings, rules, taken)
@@ -107,10 +118,10 @@ func (a *App) Scan(ctx context.Context, cmd *cli.Command) error {
 // wouldTake returns the paths a plain 'broom clean' would act on:
 // what it would choose, minus what the engine refuses. The scan asks
 // the engine, so that it never promises more than clean does.
-func wouldTake(s session, findings []core.Finding, rules map[string]core.Rule) map[string]bool {
+func wouldTake(ctx context.Context, s session, findings []core.Finding, rules map[string]core.Rule) map[string]bool {
 	taken := make(map[string]bool)
 
-	for _, check := range s.engine.Plan(scoped(s, choose(findings, rules, nil, false))) {
+	for _, check := range s.engine.PlanWith(ctx, scoped(s, choose(findings, rules, nil, false)), nil) {
 		if check.Err == nil {
 			taken[check.Item.Finding.Path] = true
 		}

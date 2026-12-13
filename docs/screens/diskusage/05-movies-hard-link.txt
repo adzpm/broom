@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
+────────────────────────────────────────────────────────────────────────────────
+ ~ › Movies
+ 0 B · 2 items · sorted by name
+────────────────────────────────────────────────────────────────────────────────
+▌      41 MB          ────────────────  holiday.mov  [hard link, counted once]
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ A hard link: its data is counted once, at another name.
+ Volume: 494 GB, 366 GB used, 128 GB available (apfs)
+ APFS: approximate totals. Purgeable space and snapshots are not shown.
+────────────────────────────────────────────────────────────────────────────────
+ enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help

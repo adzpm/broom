@@ -87,31 +87,24 @@ func (f *Flow) ruleFor(finding core.Finding) core.Rule {
 // InUseTimeout bounds the check for open files before a confirmation.
 const InUseTimeout = 2 * time.Second
 
-// openNow asks the module which checked findings are open right now.
+// openNow asks the module which of the findings are open right now.
 // When it cannot tell, the plan says so.
-func (f *Flow) openNow(p *plan) map[string]string {
-	if f.cfg.InUse == nil {
+func openNow(ctx context.Context, in checkInput, p *plan) map[string]string {
+	if in.inUse == nil || len(in.items) == 0 {
 		return nil
 	}
 
-	var findings []core.Finding
-
-	for _, n := range f.tree.Checked() {
-		if finding, ok := n.Data.(*core.Finding); ok {
-			findings = append(findings, *finding)
-		}
+	findings := make([]core.Finding, 0, len(in.items))
+	for _, it := range in.items {
+		findings = append(findings, it.Finding)
 	}
 
-	if len(findings) == 0 {
-		return nil
-	}
-
-	// It runs while the user waits for the confirmation: a check that
-	// hangs (lsof on a volume that went away) counts as failed.
-	ctx, cancel := context.WithTimeout(context.Background(), InUseTimeout)
+	// A check that hangs (lsof on a volume that went away) counts as
+	// failed.
+	ctx, cancel := context.WithTimeout(ctx, InUseTimeout)
 	defer cancel()
 
-	open, err := f.cfg.InUse(ctx, findings)
+	open, err := in.inUse(ctx, findings)
 	if err != nil {
 		p.notes = append(p.notes, "Could not check which files are open right now: "+err.Error())
 	}

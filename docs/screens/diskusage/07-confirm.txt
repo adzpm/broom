@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Disk usage                                       sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Clean 1 item · ≈ 41 MB
+  Moved to Trash         1 item      ≈ 41 MB
+  ! Move to Trash: It goes to the Trash, not away: 'broom undo' puts it back,
+    and the space is free once the Trash is emptied.
+
+     41 MB  to Trash  ~/Movies/holiday.mov
+  Sizes are estimates. Every removal is written to the log.
+
+  y  clean now    n / esc  go back
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ y yes, clean  ·  n/esc go back  ·  ? help

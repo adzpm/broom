@@ -317,6 +317,8 @@ What the engine guarantees, whatever a module hands it:
 | Entry is the object the scan stamped | `ErrChanged` |
 | A finding is not treated harsher than its rule (permanent under a Trash rule) | `ErrBadDisposal` |
 | The volume is writable, and has a Trash when one is asked for | `ErrNoAccess`, `ErrNoTrash` |
+| An entry going to the Trash is not in a Trash already | `ErrAlreadyTrashed` |
+| A directory going to the Trash has no volume mounted inside, holds nothing protected by name, and can be looked through in full | `ErrHoldsMount`, `ErrProtected`, `ErrUnchecked` |
 | Entry still exists | `ErrVanished` (outcome `skipped`, not a failure) |
 | Hard denylist and user exclusions, by name and by file identity | `ErrProtected` (`*DeniedError` says which and why) |
 | Rule does not need administrator rights | `ErrRequiresAdmin` |
@@ -363,6 +365,18 @@ A protected path also protects every directory above it. Library packages
 (`*.photoslibrary`, `*.musiclibrary`, ...) and backup stores
 (`Backups.backupdb`) are protected by name wherever they are.
 
+Credential files of command-line tools are `ProtectTree` too:
+`~/.config/gh`, `~/.docker/config.json`, `~/.git-credentials`, `~/.npmrc`,
+`~/.pypirc`, `~/.gradle/gradle.properties`, `~/.m2/settings.xml`,
+`~/.cargo/credentials(.toml)` and the like (see `trees` in `denylist.go`).
+
+On a volume other than the system's, the engine also refuses the parts of
+another macOS installation, by name and in any letter case: the top-level
+system folders of the volume (`Users`, `System`, `Library`,
+`Applications`, `private`, `usr`, ...), each home folder in its `Users`
+with that home's `Library`, and everything in a home's `.ssh` and
+`Library/Keychains`.
+
 Do not add entries from a module. If something of yours needs protecting,
 propose it for the hard list.
 
@@ -372,9 +386,26 @@ propose it for the hard list.
 anything, into `~/.Trash`, or into `<volume>/.Trashes/<uid>` for entries on
 another volume. If there is no usable Trash the item fails with
 `ErrNoTrash`; the engine never falls back to permanent removal. That is
-also the answer on a volume whose filesystem cannot rename without
-replacing (ExFAT, FAT) and, as `ErrNoAccess`, on a read-only volume; a dry
-run says so up front.
+also the answer on a volume whose filesystem is not known to rename without
+replacing (only APFS and HFS+ get a volume Trash: not ExFAT, FAT, UDF,
+network or FUSE volumes), asked before anything is made on the volume,
+and, as `ErrNoAccess`, on a read-only volume; a dry run says so up front.
+
+A move is one rename, so whatever is inside a directory goes with it.
+The look through it compares identities as well as names: a protected
+folder or file reached under another name (`~/.ssh` is a link to
+`~/dotfiles/ssh`) is protected there too, and a Trash is recognized by
+identity, whatever the letter case of the path. On a large directory the
+look takes a while: `engine.PlanWith(ctx, items, progress)` reports the
+entries looked at and stops when `ctx` ends, and the flow runs its check
+off the interface with that progress (esc stops it).
+Before moving a directory the engine therefore refuses it when a volume
+is mounted anywhere inside (from the mount table, and by device while it
+looks through), when it holds a library package or backup store protected
+by name (the reason names it), and when part of it cannot be read, since
+then it cannot tell. It also refuses anything that lies in a Trash folder
+already. Permanent removal walks the tree and leaves such entries where
+they are instead.
 
 Finder's "Put Back" does not work for entries broom trashed, because only
 Finder records where an entry came from. The removal log has what is
@@ -630,6 +661,17 @@ For a view the flow does not fit (the disk usage analyzer):
   own row (entries in use, entries a scan held back).
 - `ui.Fit`, `ui.Box`, `ui.Wrap`, `Theme.Line`, `Theme.Bar`: layout helpers.
 - `ui.GroupByRule`: the default tree builder.
+- `ui.NewConfirmFlow(cfg, deps, findings, scanned)`: the flow's
+  confirmation, removal and summary for findings your own view chose
+  (the disk usage analyzer's Trash action). Declining or leaving the
+  summary closes it with `ui.Back`; `Results()` says what happened.
+
+A module whose scan is a report rather than findings to clean implements
+`module.Reporter` as well: `broom scan` then prints its report (with
+`--depth` and `--path`), and its `Scan` returns no findings. If it also
+implements `module.Resolver`, `broom clean` takes exactly the entries named
+with `--path`, each resolved and measured by the module and checked by the
+engine, all or none; without `--path` it takes nothing.
 
 Design constraints: usable at 80x24 (the body you get is 80x20), correct at
 any size, readable on light and dark backgrounds, no reliance on color.

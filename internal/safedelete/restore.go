@@ -692,7 +692,7 @@ func (e *Engine) openDirs(path string) (int, error) {
 	}
 
 	for _, comp := range splitPath(strings.TrimPrefix(path, base)) {
-		next, _, err := e.descendIn(e.hard, dir, comp, core.DisposalTrash)
+		next, _, _, err := e.descendIn(e.hard, dir, comp, core.DisposalTrash)
 
 		_ = unix.Close(dir)
 
@@ -957,7 +957,7 @@ func (e *Engine) openParent(base, realBase, rel string, walk parentWalk) (*resto
 // made, or that an earlier item makes it.
 func (e *Engine) enter(d *restoreDest, comp, at string, walk parentWalk) (int, bool, error) {
 	if !d.absent {
-		next, _, err := e.descendIn(e.hard, d.dir, comp, core.DisposalTrash)
+		next, _, _, err := e.descendIn(e.hard, d.dir, comp, core.DisposalTrash)
 
 		switch {
 		case errors.Is(err, unix.ENOTDIR):
@@ -1062,7 +1062,7 @@ func (e *Engine) makeDir(dir int, name string) (int, bool, error) {
 		return -1, false, classify(err)
 	}
 
-	fd, _, err := e.descend(dir, name, core.DisposalTrash)
+	fd, _, _, err := e.descend(dir, name, core.DisposalTrash)
 	if err != nil {
 		if made {
 			_ = unix.Unlinkat(dir, name, unix.AT_REMOVEDIR)

@@ -2,6 +2,7 @@ package safedelete
 
 import (
 	"bytes"
+	"fmt"
 	"path/filepath"
 	"strconv"
 
@@ -64,10 +65,14 @@ func volumeTrashDir(dirFd, uid int) (string, error) {
 		return "", err
 	}
 
-	// These cannot rename without replacing; see Engine.trash.
+	// Only these are known to rename without replacing; others (ExFAT,
+	// FAT, UDF, network and FUSE volumes) may not, and the engine will
+	// not rename any other way. Asked before anything is made on the
+	// volume, so a refusal leaves no Trash folder behind. See Engine.trash.
 	switch cString(fs.Fstypename[:]) {
-	case "exfat", "msdos":
-		return "", ErrNoTrash
+	case "apfs", "hfs":
+	default:
+		return "", fmt.Errorf("%w: its filesystem cannot move an entry without risking another", ErrNoTrash)
 	}
 
 	mount := cString(fs.Mntonname[:])

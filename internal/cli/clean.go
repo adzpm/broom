@@ -40,14 +40,14 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 
 	a.about(s)
 
-	items, err := a.items(s, findings, rules, cmd)
+	items, err := a.items(ctx, s, findings, rules, cmd)
 	if err != nil {
 		return err
 	}
 
 	// One plan serves the listing, the question and the run: what is
 	// printed here is what gets handed to the engine below.
-	accepted, size := a.list(s, s.engine.Plan(items))
+	accepted, size := a.list(s, s.engine.PlanWith(ctx, items, nil))
 	summary := fmt.Sprintf("%s, ≈ %s", core.Plural(len(accepted), "item"), core.FormatBytes(size))
 
 	switch {
@@ -112,13 +112,13 @@ func knownRules(only []string, rules map[string]core.Rule) error {
 // --path for a module that never chooses for the user, otherwise what
 // choose takes. Each carries the rule its module narrowed to it.
 func (a *App) items(
-	s session, findings []core.Finding, rules map[string]core.Rule, cmd *cli.Command,
+	ctx context.Context, s session, findings []core.Finding, rules map[string]core.Rule, cmd *cli.Command,
 ) ([]safedelete.Item, error) {
 	var items []safedelete.Item
 
 	switch {
 	case s.module.Info().Explicit:
-		named, err := a.named(s, findings, rules, cmd)
+		named, err := a.named(ctx, s, findings, rules, cmd)
 		if err != nil {
 			return nil, err
 		}

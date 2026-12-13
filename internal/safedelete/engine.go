@@ -113,6 +113,10 @@ type Engine struct {
 	beforeMove func()
 
 	mu sync.Mutex
+
+	// look is set while Plan or Execute runs (under mu): what a look
+	// through a directory reports to and stops on.
+	look *looking
 }
 
 // Option configures an Engine.
@@ -159,14 +163,32 @@ func New(e env.Env, opts ...Option) *Engine {
 // validation Execute runs, so a dry run lists exactly what a real run
 // would act on, as long as the disk does not change in between.
 func (e *Engine) Plan(items []Item) []Check {
+	return e.PlanWith(context.Background(), items, nil)
+}
+
+// PlanWith is Plan for a caller that shows progress and may stop
+// waiting: before a directory is moved to the Trash the engine looks
+// through all of it, which takes a while on a large one. progress (may
+// be nil) gets the number of entries looked at so far; when ctx ends,
+// the items not yet checked get its error.
+func (e *Engine) PlanWith(ctx context.Context, items []Item, progress func(entries int)) []Check {
 	e.mu.Lock()
 	defer e.mu.Unlock()
+
+	e.look = &looking{ctx: ctx, progress: progress}
+	defer func() { e.look = nil }()
 
 	e.deny.refresh()
 
 	checks := make([]Check, 0, len(items))
 
 	for _, it := range items {
+		if ctx.Err() != nil {
+			checks = append(checks, Check{Item: it, Err: ctx.Err()})
+
+			continue
+		}
+
 		t, err := e.examine(it)
 		if t != nil {
 			t.close()
@@ -202,6 +224,9 @@ func (e *Engine) Execute(ctx context.Context, items []Item, progress func(Result
 	}
 
 	defer func() { _ = log.Close() }()
+
+	e.look = &looking{ctx: ctx}
+	defer func() { e.look = nil }()
 
 	return e.execute(ctx, items, progress, log), nil
 }
@@ -256,10 +281,13 @@ func (e *Engine) dispose(ctx context.Context, it Item, log *removalLog, seq int)
 		res.Err = err
 		res.Outcome = OutcomeRefused
 
-		if errors.Is(err, ErrVanished) {
+		switch {
+		case errors.Is(err, ErrVanished):
 			res.Outcome = OutcomeSkipped
-		} else if errors.Is(err, ErrNoAccess) {
+		case errors.Is(err, ErrNoAccess):
 			res.Outcome = OutcomeFailed
+		case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
+			res.Outcome = OutcomeCanceled // stopped while looking through it
 		}
 
 		return res
@@ -377,6 +405,12 @@ type target struct {
 	name    string
 	st      unix.Stat_t
 	rootDev uint64
+	// path is where the entry really is: the resolved base directory
+	// and the components below it, none of which is a link.
+	path string
+	// above are the directories opened on the way, from the base down
+	// to the entry's parent, by identity.
+	above []fileID
 }
 
 func (t *target) close() {
@@ -496,7 +530,7 @@ func (e *Engine) open(base, rel string, rootDepth int, f core.Finding) (*target,
 		return nil, classify(err)
 	}
 
-	t := &target{dir: dir, rootDev: e.device(&st)}
+	t := &target{dir: dir, rootDev: e.device(&st), path: filepath.Join(base, rel), above: []fileID{idOf(&st)}}
 
 	comps := strings.Split(rel, "/")
 
@@ -505,7 +539,7 @@ func (e *Engine) open(base, rel string, rootDepth int, f core.Finding) (*target,
 	anchor := min(rootDepth, len(comps)-1)
 
 	for depth, comp := range comps[:len(comps)-1] {
-		next, dev, err := e.descend(t.dir, comp, f.Disposal)
+		next, dev, id, err := e.descend(t.dir, comp, f.Disposal)
 		if err == nil && depth+1 > anchor && dev != t.rootDev {
 			_ = unix.Close(next)
 			err = ErrCrossDevice
@@ -523,11 +557,16 @@ func (e *Engine) open(base, rel string, rootDepth int, f core.Finding) (*target,
 
 		_ = unix.Close(t.dir)
 		t.dir = next
+		t.above = append(t.above, id)
 	}
 
 	t.name = comps[len(comps)-1]
 
 	err = e.checkEntry(t, f)
+	if err == nil {
+		err = e.otherInstallation(t.path)
+	}
+
 	if err == nil {
 		err = e.checkVolume(t, f.Disposal)
 	}
@@ -550,25 +589,35 @@ func (e *Engine) checkVolume(t *target, disposal core.Disposal) error {
 	}
 
 	if disposal == core.DisposalTrash {
-		_, err := e.trashDir(t, false)
+		dir, err := e.trashDir(t, false)
+		if err != nil {
+			return err
+		}
 
-		return err
+		err = e.inTrash(t, dir)
+		if err != nil {
+			return err
+		}
+
+		return e.checkInside(t)
 	}
 
 	return nil
 }
 
 // descend opens the directory name inside dir, checks it against the
-// denylist and reports its filesystem.
-func (e *Engine) descend(dir int, name string, disposal core.Disposal) (int, uint64, error) {
+// denylist and reports its filesystem and its identity.
+func (e *Engine) descend(dir int, name string, disposal core.Disposal) (int, uint64, fileID, error) {
 	return e.descendIn(e.deny, dir, name, disposal)
 }
 
 // descendIn is descend against a given denylist.
-func (e *Engine) descendIn(deny *denylist, dir int, name string, disposal core.Disposal) (int, uint64, error) {
+func (e *Engine) descendIn(
+	deny *denylist, dir int, name string, disposal core.Disposal,
+) (int, uint64, fileID, error) {
 	fd, err := openDir(dir, name)
 	if err != nil {
-		return -1, 0, err
+		return -1, 0, fileID{}, err
 	}
 
 	var st unix.Stat_t
@@ -581,10 +630,10 @@ func (e *Engine) descendIn(deny *denylist, dir int, name string, disposal core.D
 	if err != nil {
 		_ = unix.Close(fd)
 
-		return -1, 0, classify(err)
+		return -1, 0, fileID{}, classify(err)
 	}
 
-	return fd, e.device(&st), nil
+	return fd, e.device(&st), idOf(&st), nil
 }
 
 // checkEntry verifies that the entry is the one the scan saw.

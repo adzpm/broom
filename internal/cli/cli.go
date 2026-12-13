@@ -38,6 +38,9 @@ var (
 	ErrUnknownRule = errors.New("unknown rule")
 	// ErrSomeFailed is returned when clean could not remove everything.
 	ErrSomeFailed = errors.New("some items could not be removed")
+	// ErrNotAReport is returned for --depth or --path with a module
+	// that lists findings rather than a report.
+	ErrNotAReport = errors.New("--depth and --path apply to --module diskusage")
 	// ErrUnexpectedArgument is returned for an argument that is not a
 	// flag. A rule or a path given that way would be ignored, and the
 	// command would act on far more than was meant.
@@ -73,6 +76,17 @@ var (
 		Name:    "rule",
 		Aliases: []string{"r"},
 		Usage:   "clean only this rule; repeat for several (see 'broom rules')",
+	}
+
+	depthFlag = &cli.IntFlag{
+		Name:  "depth",
+		Value: 1,
+		Usage: "levels of folders to print (disk usage only)",
+	}
+
+	placeFlag = &cli.StringFlag{
+		Name:  "path",
+		Usage: "folder or volume to measure (disk usage only; default: the home folder)",
 	}
 
 	includeRunningFlag = &cli.BoolFlag{
@@ -151,7 +165,7 @@ func (a *App) Root() *cli.Command {
 			{
 				Name:   "scan",
 				Usage:  "list what could be cleaned; changes nothing",
-				Flags:  append([]cli.Flag{jsonFlag, moduleFlag}, a.settingFlags()...),
+				Flags:  append([]cli.Flag{jsonFlag, moduleFlag, depthFlag, placeFlag}, a.settingFlags()...),
 				Action: a.Scan,
 			},
 			{
@@ -163,9 +177,10 @@ func (a *App) Root() *cli.Command {
 					"Entries a scan holds back on its own (caches of macOS services, folders it\n" +
 					"cannot attribute to an application) are never cleaned from the command line;\n" +
 					"select them in the interface.\n\n" +
-					"Modules that never choose for you (large, dupes) clean only the files named\n" +
-					"with --path, each of which must be something the scan found; --rule and\n" +
-					"--include-running alone take nothing there.\n\n" +
+					"Modules that never choose for you (large, dupes, diskusage) clean only the\n" +
+					"entries named with --path, all of them or none: each must be something the\n" +
+					"scan found (for diskusage, an entry of the home folder or of another volume\n" +
+					"that the engine accepts); --rule and --include-running alone take nothing there.\n\n" +
 					"Removes nothing unless --yes is given or the question is answered in a terminal.",
 				Flags: append([]cli.Flag{dryRunFlag, yesFlag, ruleFlag, pathFlag, includeRunningFlag, moduleFlag},
 					a.settingFlags()...),

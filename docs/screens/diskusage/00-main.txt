@@ -1,0 +1,24 @@
+ ╱╱ broom                                                              sandbox
+────────────────────────────────────────────────────────────────────────────────
+
+  Sweeps what your Mac no longer needs.
+  Nothing is removed before you have seen it and said yes.
+
+  Junk cleanup
+  Caches, logs, Trash, browser data and developer leftovers
+
+▌ Disk usage
+  What takes the space, folder by folder; move what you choose to the Trash
+
+  Configuration: none
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ ↑/k up  ·  ↓/j down  ·  enter open  ·  ? help  ·  q quit
