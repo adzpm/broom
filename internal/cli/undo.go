@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bufio"
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -35,6 +36,12 @@ var (
 	// ErrUndoChoice is returned when the command line names what to
 	// restore in more than one way.
 	ErrUndoChoice = errors.New("name what to restore in one way: --run, --last, or original paths")
+	// ErrNamedNotRestored is returned when a path that was named on the
+	// command line is not back: left in the Trash by the plan, no longer
+	// restorable, or passed over by the run. Naming a path is asking for
+	// that entry; a request that is not met is an error, whatever else
+	// of the same command was restored.
+	ErrNamedNotRestored = errors.New("a named path was not restored")
 	// ErrNeverTrashed is returned for a path the log does not have.
 	ErrNeverTrashed = errors.New("the removal log has nothing moved to the Trash from")
 )
@@ -140,6 +147,9 @@ type choice struct {
 	removed []safedelete.Removed
 	// run is the run that was chosen, when a run was.
 	run *history.Run
+	// named is set when the entries were named one by one, by their
+	// original paths: each of them is then asked for on its own.
+	named bool
 	// overview is the history the choice was made from.
 	overview history.Overview
 }
@@ -243,7 +253,7 @@ func undoLast(s session, o history.Overview) (*choice, error) {
 
 // undoPaths finds the entries that were trashed from the named paths.
 func (a *App) undoPaths(s session, o history.Overview, paths []string) (*choice, error) {
-	var chosen choice
+	chosen := choice{named: true}
 
 	seen := make(map[string]bool)
 
@@ -423,11 +433,12 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 	case len(accepted) == 0:
 		fmt.Fprintln(a.out)
 
-		return nothingToRestore(s, plan)
+		return nothingToRestore(s, plan, rest)
 	case opts.dryRun:
 		fmt.Fprintf(a.out, "\nDry run: %s would be restored. Nothing was changed.\n", summary)
 
-		return nil
+		// A dry run ends the way the real run would.
+		return namedNotRestored(s, chosen, plan, rest, nil)
 	case !opts.yes:
 		if !a.interactive() {
 			fmt.Fprintln(a.out)
@@ -448,20 +459,96 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 		}
 	}
 
-	return a.undoRun(ctx, s, plan, accepted)
+	return a.undoAndJudge(ctx, s, chosen, plan, rest, accepted)
 }
 
-// nothingToRestore is ErrNothingToRestore with the reason, when the
-// plan has one for an entry that was asked for: a command that names
-// one entry and cannot put it back says why where a script reads it.
-func nothingToRestore(s session, plan history.Plan) error {
+// undoAndJudge restores the accepted items and says how the command
+// ends. What was restored is restored; a named path that is not among
+// it is what the command has to say first.
+func (a *App) undoAndJudge(
+	ctx context.Context, s session, chosen choice, plan history.Plan, rest []history.Entry,
+	accepted []safedelete.RestoreItem,
+) error {
+	ran, err := a.undoRun(ctx, s, plan, accepted)
+	if ran == nil {
+		return err // nothing could be attempted
+	}
+
+	if named := namedNotRestored(s, chosen, plan, rest, ran); named != nil {
+		return named
+	}
+
+	return err
+}
+
+// nothingToRestore is ErrNothingToRestore with the reason, when there
+// is one for an entry that was asked for: a command that names one
+// entry and cannot put it back says why where a script reads it.
+func nothingToRestore(s session, plan history.Plan, rest []history.Entry) error {
 	for i, c := range plan.Checks {
 		if c.Err != nil && !plan.Entries[i].Pulled {
 			return fmt.Errorf("%w: %s: %s", ErrNothingToRestore, s.shown(c.Item.Entry.Path), why(c.Err))
 		}
 	}
 
+	if len(rest) > 0 {
+		return fmt.Errorf("%w: %s: %s", ErrNothingToRestore, s.shown(rest[0].Path), core.OneLine(rest[0].Reason()))
+	}
+
 	return ErrNothingToRestore
+}
+
+// undoRan is what a restore did: which entries are back, and for the
+// others what the engine said.
+type undoRan struct {
+	back map[string]bool
+	why  map[string]string
+}
+
+// namedNotRestored is the error of a command that named its entries by
+// path when one of them is not back, with the entry and the reason:
+// the plan left it in the Trash (its place is taken, its folder would
+// have come back for it alone), it is no longer restorable (gone from
+// the Trash, restored already), or the run passed it over. With ran
+// nil it speaks for a plan, as a dry run does.
+//
+// A run that was chosen whole (--run, --last) is not held to this:
+// there, what the plan leaves in the Trash is listed and is not a
+// failure. A path that was named is a request for that entry.
+func namedNotRestored(s session, chosen choice, plan history.Plan, rest []history.Entry, ran *undoRan) error {
+	if !chosen.named {
+		return nil
+	}
+
+	var missed []string
+
+	for i, c := range plan.Checks {
+		if plan.Entries[i].Pulled {
+			continue // nobody named the folder
+		}
+
+		key := undoKey(c.Item.Entry)
+
+		switch {
+		case c.Err != nil:
+			missed = append(missed, s.shown(c.Item.Entry.Path)+": "+why(c.Err))
+		case ran != nil && !ran.back[key]:
+			missed = append(missed, s.shown(c.Item.Entry.Path)+": "+cmp.Or(ran.why[key], "not restored"))
+		}
+	}
+
+	for _, entry := range rest {
+		missed = append(missed, s.shown(entry.Path)+": "+core.OneLine(entry.Reason()))
+	}
+
+	switch len(missed) {
+	case 0:
+		return nil
+	case 1:
+		return fmt.Errorf("%w: %s", ErrNamedNotRestored, missed[0])
+	default:
+		return fmt.Errorf("%w: %s (and %d more, see above)", ErrNamedNotRestored, missed[0], len(missed)-1)
+	}
 }
 
 // restoredAlone names the folders a restore brought back for an entry
@@ -596,14 +683,17 @@ func (a *App) undoPlan(s session, plan history.Plan, keepBoth bool) {
 }
 
 // undoRun restores the accepted items of a plan and prints each
-// outcome.
-func (a *App) undoRun(ctx context.Context, s session, plan history.Plan, items []safedelete.RestoreItem) error {
+// outcome. It returns what it did, or nothing when nothing could be
+// attempted.
+func (a *App) undoRun(
+	ctx context.Context, s session, plan history.Plan, items []safedelete.RestoreItem,
+) (*undoRan, error) {
 	fmt.Fprintln(a.out)
 
 	var (
 		size             int64
 		done, bad, extra int
-		back             = make(map[string]bool, len(items))
+		ran              = &undoRan{back: make(map[string]bool, len(items)), why: make(map[string]string)}
 	)
 
 	_, err := s.engine.Restore(ctx, items, func(r safedelete.RestoreResult) {
@@ -619,7 +709,7 @@ func (a *App) undoRun(ctx context.Context, s session, plan history.Plan, items [
 		case safedelete.RestoreDone:
 			done++
 			size += entry.Size
-			back[undoKey(entry)] = true
+			ran.back[undoKey(entry)] = true
 
 			a.undoLine(string(r.Outcome), core.FormatBytes(entry.Size), s.shown(r.Dest), "")
 
@@ -629,10 +719,12 @@ func (a *App) undoRun(ctx context.Context, s session, plan history.Plan, items [
 		case safedelete.RestoreSkipped, safedelete.RestoreCanceled:
 		}
 
+		ran.why[undoKey(entry)] = why(r.Err)
+
 		a.undoLine(string(r.Outcome), core.FormatBytes(entry.Size), s.shown(entry.Path), why(r.Err))
 	})
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	fmt.Fprintf(a.out, "\nRestored %s, ≈ %s.", core.Plural(done, "item"), core.FormatBytes(size))
@@ -644,10 +736,10 @@ func (a *App) undoRun(ctx context.Context, s session, plan history.Plan, items [
 	fmt.Fprintf(a.out, " Log: %s\n", s.shown(safedelete.LogPath(s.env)))
 
 	if bad > 0 {
-		return fmt.Errorf("%w: %d", ErrSomeNotRestored, bad)
+		return ran, fmt.Errorf("%w: %d", ErrSomeNotRestored, bad)
 	}
 
-	return restoredAlone(s, plan, back)
+	return ran, restoredAlone(s, plan, ran.back)
 }
 
 // undoEntryJSON is one trashed entry in the JSON output of undo.
@@ -824,21 +916,44 @@ func (a *App) undoJSON(ctx context.Context, s session, opts undoOptions, chosen 
 	switch {
 	case err != nil:
 		return err
-	case bad > 0:
-		return fmt.Errorf("%w: %d", ErrSomeNotRestored, bad)
 	case len(items) == 0:
-		return nothingToRestore(s, plan)
+		return nothingToRestore(s, plan, rest)
 	case opts.dryRun:
-		return nil
-	default:
-		back := make(map[string]bool, len(items))
-
-		for i, it := range items {
-			back[undoKey(it.Entry)] = out.Entries[at[i]].Result == string(safedelete.RestoreDone)
-		}
-
-		return restoredAlone(s, plan, back)
+		// A dry run ends the way the real run would.
+		return namedNotRestored(s, chosen, plan, rest, nil)
 	}
+
+	return undoVerdict(s, chosen, plan, rest, ranAsPrinted(items, at, out), bad)
+}
+
+// ranAsPrinted reads what a restore did from the outcomes written
+// into the JSON output: the entries of the items, by their place.
+func ranAsPrinted(items []safedelete.RestoreItem, at []int, out undoResultJSON) *undoRan {
+	ran := &undoRan{back: make(map[string]bool, len(items)), why: make(map[string]string)}
+
+	for i, it := range items {
+		entry := out.Entries[at[i]]
+
+		ran.back[undoKey(it.Entry)] = entry.Result == string(safedelete.RestoreDone)
+		ran.why[undoKey(it.Entry)] = core.OneLine(entry.Error)
+	}
+
+	return ran
+}
+
+// undoVerdict says how a restore that printed JSON ends. A named path
+// that is not back is what the command has to say first; then what
+// failed, then a folder that came back for nothing.
+func undoVerdict(s session, chosen choice, plan history.Plan, rest []history.Entry, ran *undoRan, bad int) error {
+	if named := namedNotRestored(s, chosen, plan, rest, ran); named != nil {
+		return named
+	}
+
+	if bad > 0 {
+		return fmt.Errorf("%w: %d", ErrSomeNotRestored, bad)
+	}
+
+	return restoredAlone(s, plan, ran.back)
 }
 
 // undoFill runs the restore, unless this is a dry run, and writes the

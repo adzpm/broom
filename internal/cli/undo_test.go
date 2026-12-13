@@ -871,11 +871,12 @@ func TestUndoDoesNotRestoreAFolderForAnEntryThatCannotGoBack(t *testing.T) {
 		assert.Equal(t, "raw", u.content(filepath.Join(dir, "raw 2.mov")))
 	})
 
-	t.Run("what else was named is restored, without the folder", func(t *testing.T) {
+	t.Run("what else was named is restored, without the folder, and the command fails", func(t *testing.T) {
 		u, dir, raw := setup(t)
 
 		out, err := u.run("", false, raw, u.report, "--yes")
-		require.NoError(t, err, "what the plan leaves alone is not a failure of the run")
+		require.ErrorIs(t, err, ErrNamedNotRestored, "a path that was named and is not back is an error")
+		assert.Contains(t, err.Error(), "~/Movies/Project/raw.mov: something else is at the original path now")
 		assert.Equal(t, []string{"restored ~/Documents/report.pdf"}, undoActions(out, "restored"))
 		assert.Equal(t, []string{"leave in Trash ~/Movies/Project", "leave in Trash ~/Movies/Project/raw.mov"},
 			undoActions(out, "leave in Trash"))
@@ -916,4 +917,95 @@ func TestUndoBringsBackTheFolderTheEntryCameFrom(t *testing.T) {
 	entries, err := os.ReadDir(e.TrashDir())
 	require.NoError(t, err)
 	require.Len(t, entries, 1, "the later folder is still in the Trash")
+}
+
+// A path named on the command line is a request for that entry. When
+// it is not back at the end, the command fails and says which and
+// why, whatever else of the same command was restored; a dry run ends
+// the same way. A run chosen whole is not held to this: what its plan
+// leaves in the Trash is listed, and is not a failure.
+func TestUndoOfANamedPathThatIsNotRestoredFails(t *testing.T) {
+	t.Run("its place is taken: the other one is restored, the command fails", func(t *testing.T) {
+		u := newUndoFixture(t)
+		u.put(u.report, "a new report")
+
+		dry, err := u.run("", false, u.report, u.photo, "--dry-run")
+		require.ErrorIs(t, err, ErrNamedNotRestored)
+		assert.Contains(t, err.Error(), "~/Documents/report.pdf: something else is at the original path now")
+		assert.Contains(t, dry, "Dry run: 1 item", "the dry run lists what a real run does, and ends as it would")
+		assert.False(t, envtest.Exists(t, u.photo), "and changes nothing")
+
+		out, err := u.run("", false, u.report, u.photo, "--yes")
+		require.ErrorIs(t, err, ErrNamedNotRestored)
+		assert.Contains(t, err.Error(), "~/Documents/report.pdf: something else is at the original path now")
+		assert.NotContains(t, err.Error(), "more", "one path was not restored, and it is the one named")
+
+		assert.Equal(t, []string{"restored ~/Pictures/photo.jpg"}, undoActions(out, "restored"))
+		assert.Equal(t, "a photo", u.content(u.photo), "what could be restored was")
+		assert.Equal(t, "a new report", u.content(u.report))
+		assert.Equal(t, "the report", u.content(u.older[0].TrashPath))
+	})
+
+	t.Run("with --keep-both the request is met", func(t *testing.T) {
+		u := newUndoFixture(t)
+		u.put(u.report, "a new report")
+
+		_, err := u.run("", false, u.report, u.photo, "--yes", "--keep-both")
+		require.NoError(t, err)
+		assert.Equal(t, "the report", u.content(u.env.HomePath("Documents", "report 2.pdf")))
+	})
+
+	t.Run("restored already, or gone from the Trash", func(t *testing.T) {
+		u := newUndoFixture(t)
+
+		_, err := u.run("", false, u.photo, "--yes")
+		require.NoError(t, err)
+		require.NoError(t, os.Remove(u.older[0].TrashPath)) // the report: emptied from the Trash
+
+		out, err := u.run("", false, u.photo, u.report, u.project, "--yes")
+		require.ErrorIs(t, err, ErrNamedNotRestored)
+		assert.Contains(t, err.Error(), "~/Pictures/photo.jpg: restored already (and 1 more, see above)")
+		assert.Contains(t, out, "~/Documents/report.pdf  [no longer in the Trash]")
+		assert.Equal(t, []string{"restored ~/Documents/project"}, undoActions(out, "restored"))
+		assert.DirExists(t, u.project)
+	})
+
+	t.Run("the same in JSON, with the document still printed", func(t *testing.T) {
+		u := newUndoFixture(t)
+		u.put(u.report, "a new report")
+
+		for _, mode := range []string{"--dry-run", "--yes"} {
+			out, err := u.run("", false, u.report, u.photo, "--json", mode)
+			require.ErrorIs(t, err, ErrNamedNotRestored, mode)
+			assert.Contains(t, err.Error(), "~/Documents/report.pdf: something else is at the original path now", mode)
+
+			var res undoResultJSON
+
+			require.NoError(t, json.Unmarshal([]byte(out), &res), "%s: %s", mode, out)
+			require.Len(t, res.Entries, 2, mode)
+			assert.Equal(t, 1, res.Restored, mode)
+		}
+
+		assert.Equal(t, "a photo", u.content(u.photo))
+	})
+
+	t.Run("a run chosen whole is not held to it", func(t *testing.T) {
+		u := newUndoFixture(t)
+		u.put(u.report, "a new report")
+
+		for _, args := range [][]string{{"--run", u.runIDs()[1], "--dry-run"}, {"--run", u.runIDs()[1], "--yes"}} {
+			out, err := u.run("", false, args...)
+			require.NoError(t, err, "%v: what the plan leaves alone is not a failure of a run", args)
+			assert.Equal(t, []string{"leave in Trash ~/Documents/report.pdf"}, undoActions(out, "leave in Trash"))
+		}
+
+		assert.Equal(t, "a photo", u.content(u.photo))
+	})
+
+	t.Run("every named path restored: no error", func(t *testing.T) {
+		u := newUndoFixture(t)
+
+		_, err := u.run("", false, u.report, u.photo, u.project, "--yes")
+		require.NoError(t, err)
+	})
 }

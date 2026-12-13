@@ -285,9 +285,15 @@ again.
   log tells them apart, the most recent is not taken for it.
 - A folder comes back that way only together with the entry you asked
   for. If that entry cannot be put back after all (the folder holds
-  something else under its name now), the folder stays in the Trash too,
-  and `broom undo <path>` fails and says why. `--keep-both` restores the
-  entry under a new name, and the folder with it.
+  something else under its name now), the folder stays in the Trash too.
+  `--keep-both` restores the entry under a new name, and the folder with
+  it.
+- A path you name is a request for that entry. `broom undo <path> ...`
+  restores what it can and then exits with an error when one of the named
+  paths is not back, saying which and why (its place is taken, it is gone
+  from the Trash, it was restored already); `--dry-run` ends the same way.
+  A whole run (`--run`, `--last`) is different: what its plan leaves in
+  the Trash is listed, and is not an error.
 - `--last` is the run you just made. If that run only removed for good,
   there is nothing to undo, and an older run is not restored in its place:
   name it with `--run`.

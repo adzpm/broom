@@ -624,10 +624,17 @@ Two things about a folder that joins:
   is made again without the folder: its check is
   `history.ErrPulledForNothing`, it stays in the Trash, and each entry
   that waited for it keeps the reason it has with the folder back
-  (`ErrOccupied`, say). `broom undo <path>` then exits non-zero with that
-  reason. `Plan.Alone` answers the same question after a run: a folder
-  that went back while the entry behind it was then refused makes the
-  command exit non-zero too.
+  (`ErrOccupied`, say). `Plan.Alone` answers the same question after a
+  run: a folder that went back while the entry behind it was then refused
+  makes the command exit non-zero.
+
+On the command line the way the entries were chosen decides what counts
+as failure. A path that was named is a request for that entry: when it is
+not back at the end (left in the Trash by the plan, no longer restorable,
+passed over by the run), `broom undo` restores the rest and exits non-zero
+with `ErrNamedNotRestored`, the path and the reason, and a dry run ends
+the same way. A run chosen whole (`--run`, `--last`) is not held to that:
+what its plan leaves in the Trash is listed and is not a failure.
 
 What the engine guarantees, whatever it is handed:
 
