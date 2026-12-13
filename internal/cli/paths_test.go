@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -133,4 +134,85 @@ func TestPathIsOnlyForExplicitModules(t *testing.T) {
 	_, err := runWith(t, e, []module.Module{stub.scopedStub}, "clean", "--module", "stub", "--path", stub.files[0],
 		"--dry-run")
 	require.ErrorIs(t, err, ErrPathNotHere)
+}
+
+// One path inside another is told by what the folders are, not only
+// by how the paths are written: a folder reached under a second
+// spelling still holds what is in it.
+func TestWithinComparesFoldersNotOnlySpellings(t *testing.T) {
+	e := envtest.New(t)
+
+	folder := e.HomePath("Projects", "Caf\u00e9")        // é as one character
+	typed := e.HomePath("Projects", "Cafe\u0301")        // e, then the accent
+	file := e.HomePath("Projects", "Caf\u00e9", "a.txt") // as the disk has it
+	other := e.HomePath("Projects", "Other", "b.txt")
+
+	envtest.Write(t, file, 100)
+	envtest.Write(t, other, 100)
+
+	finding := func(path string) core.Finding { return core.Finding{Path: path} }
+
+	assert.True(t, within(finding(file), finding(folder)), "by spelling")
+	assert.False(t, within(finding(folder), finding(file)), "a file holds nothing")
+	assert.False(t, within(finding(other), finding(folder)))
+	assert.False(t, within(finding(folder), finding(folder)), "a folder is not inside itself")
+	assert.False(t, within(finding(file), finding(e.HomePath("Projects", "Gone"))), "what is not there holds nothing")
+
+	// A link to the folder is not the folder: what is named through the
+	// folder is not inside the link.
+	envtest.Symlink(t, folder, e.HomePath("shortcut"))
+	assert.False(t, within(finding(file), finding(e.HomePath("shortcut"))))
+
+	if !envtest.Exists(t, filepath.Join(typed, "a.txt")) {
+		t.Skip("this volume takes the two spellings for two names")
+	}
+
+	assert.True(t, within(finding(filepath.Join(typed, "a.txt")), finding(folder)), "the file through the other spelling")
+	assert.True(t, within(finding(file), finding(typed)), "the folder through the other spelling")
+	assert.False(t, within(finding(other), finding(typed)))
+}
+
+// scanCounter is an explicit module that counts its scans.
+type scanCounter struct {
+	explicitStub
+
+	scans *int
+}
+
+func (s scanCounter) Scan(
+	ctx context.Context, opts module.ScanOptions, emit func(ui.ScanEvent),
+) ([]core.Finding, error) {
+	*s.scans++
+
+	return s.explicitStub.Scan(ctx, opts, emit)
+}
+
+// From the integration review of main: 'clean' for a module that
+// takes only named paths ran the whole scan first and refused
+// afterwards. For the duplicate finder that is minutes of reading the
+// disk for an error message. Without --path nothing is scanned.
+func TestCleanWithoutAPathDoesNotScan(t *testing.T) {
+	e, stub := explicitFixture(t)
+
+	scans := 0
+	modules := []module.Module{scanCounter{explicitStub: stub, scans: &scans}}
+
+	for _, args := range [][]string{{"--yes"}, {"--dry-run"}, {"--rule", "stub-files", "--yes"}, {"--include-running"}} {
+		out, err := runWith(t, e, modules, append([]string{"clean", "--module", "explicit"}, args...)...)
+		require.ErrorIs(t, err, ErrNeedPaths, args)
+		assert.Contains(t, out, "never chooses for you", args)
+		assert.Contains(t, out, "Configuration:", "%v: the configuration in use is still named", args)
+	}
+
+	assert.Zero(t, scans, "nothing was scanned for a command that takes nothing")
+
+	// A rule that does not exist is still the first thing said.
+	_, err := runWith(t, e, modules, "clean", "--module", "explicit", "--rule", "no-such-rule", "--yes")
+	require.ErrorIs(t, err, ErrUnknownRule)
+	assert.Zero(t, scans)
+
+	// With a path the scan runs, once.
+	_, err = runWith(t, e, modules, "clean", "--module", "explicit", "--dry-run", "--path", stub.files[0])
+	require.NoError(t, err)
+	assert.Equal(t, 1, scans)
 }

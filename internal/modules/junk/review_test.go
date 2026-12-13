@@ -394,3 +394,21 @@ func TestJetBrainsIDEsAreRecognizedByTheirVendorPrefix(t *testing.T) {
 		assert.Equal(t, running, f.RunningApp != "", id)
 	}
 }
+
+// From the integration review of main. The flow asks, right before
+// its confirmation, whether the application that owns an entry was
+// started since the scan. Whose an entry is by its name alone is for
+// the rule to declare: the catch-all rules of ~/Library/Caches and
+// ~/Library/Logs do, because folders there are named after the
+// application that keeps them, and no other rule of the module does.
+func TestOnlyTheCatchAllRulesNameEntriesAfterTheirOwner(t *testing.T) {
+	var byName []string
+
+	for _, rule := range New().Rules(envtest.New(t)) {
+		if rule.OwnerByName {
+			byName = append(byName, rule.ID)
+		}
+	}
+
+	assert.ElementsMatch(t, []string{"user-caches", "user-logs"}, byName)
+}

@@ -3,6 +3,7 @@ package launchd
 import (
 	"bufio"
 	"bytes"
+	"cmp"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -239,12 +240,21 @@ func (s *Sim) Changes() []Command {
 	var out []Command
 
 	for _, call := range s.Calls() {
-		if len(call) > 1 && call[0] == toolLaunchctl && !strings.HasPrefix(call[1], verbPrint) {
+		if len(call) > 1 && call[0] == toolLaunchctl && !strings.HasPrefix(call[1], verbPrint) && call[1] != VerbList {
 			out = append(out, call)
 		}
 	}
 
 	return out
+}
+
+// List returns what 'launchctl list' prints here: the table of what is
+// loaded in the session of the user.
+func (s *Sim) List() string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	return s.list().Stdout
 }
 
 // Run answers one command the way the real tool would.
@@ -337,6 +347,12 @@ func (s *Sim) launchctl(args []string) Output {
 
 	usage := Output{Exit: exitUsage, Stderr: msgUsage}
 
+	// 'launchctl list', without a target: what is loaded in the session
+	// of the user, as a table. It only reads.
+	if len(args) == 1 && args[0] == VerbList {
+		return s.list()
+	}
+
 	if len(args) < oneArg {
 		return usage
 	}
@@ -377,6 +393,43 @@ func (s *Sim) launchctl(args []string) Output {
 	}
 
 	return Output{}
+}
+
+// VerbList is the launchctl command that lists what is loaded in the
+// session of the user. broom itself does not run it through this
+// package: the uninstaller asks the real launchctl on the real machine
+// (internal/modules/uninstall/tools.go). In a sandbox it asks this
+// simulation, so that it hears about an agent what the startup items
+// hear, from the same file and the same replayed log.
+const VerbList = "list"
+
+// list answers 'launchctl list' the way the tool does: a table of
+// process, last exit status and label, with a dash for a service that
+// is loaded and does not run.
+func (s *Sim) list() Output {
+	var b strings.Builder
+
+	b.WriteString("PID\tStatus\tLabel\n")
+
+	domain := "gui/" + strconv.Itoa(s.uid) + "/"
+
+	for _, target := range slices.Sorted(maps.Keys(s.loaded)) {
+		label, mine := strings.CutPrefix(target, domain)
+		if !mine {
+			continue
+		}
+
+		svc := s.loaded[target]
+
+		pid := "-"
+		if svc.PID > 0 {
+			pid = strconv.Itoa(svc.PID)
+		}
+
+		fmt.Fprintf(&b, "%s\t%s\t%s\n", pid, cmp.Or(svc.LastExit, "0"), label)
+	}
+
+	return Output{Stdout: b.String()}
 }
 
 // bootstrap loads the service a property list defines, unless it is

@@ -99,8 +99,13 @@ var (
 type App struct {
 	env     func() (env.Env, error)
 	modules []module.Module
-	out     io.Writer
-	in      io.Reader
+	// out is where the commands print what a person reads. Nothing
+	// that could move the cursor or recolour the terminal passes it
+	// (core.TextWriter). raw is the same destination as it was given:
+	// JSON goes there, exact.
+	out io.Writer
+	raw io.Writer
+	in  io.Reader
 	// interactive reports whether there is a terminal to ask in.
 	interactive func() bool
 }
@@ -147,6 +152,8 @@ func New(opts ...Option) *App {
 	for _, opt := range opts {
 		opt(a)
 	}
+
+	a.raw, a.out = a.out, core.TextWriter(a.out)
 
 	return a
 }
@@ -214,6 +221,22 @@ type session struct {
 	// settings given for it on the command line.
 	module module.Module
 	values map[string]string
+	// warnings are what the scan of the module said that is not a
+	// finding (module.ScanOptions.Warn): printed with the result.
+	warnings []string
+}
+
+// shown is a path as a line of output names it: in the ~ form, and
+// quoted with its odd characters escaped when it has any (a line
+// feed, an escape sequence), so that a name cannot pass for output of
+// broom or redraw the terminal.
+func (s session) shown(path string) string {
+	return core.Visible(s.env.Tilde(path))
+}
+
+// why is the engine's reason for a refusal as one line of output.
+func why(err error) string {
+	return core.OneLine(safedelete.Explain(err))
 }
 
 // Interface opens the terminal interface.
@@ -288,22 +311,33 @@ func noArguments(cmd *cli.Command) error {
 // that were not read are never a surprise.
 func (a *App) about(s session) {
 	if s.cfg.Path == "" {
-		fmt.Fprintf(a.out, "Configuration: none (%s does not exist)\n", s.env.Tilde(s.env.ConfigPath()))
+		fmt.Fprintf(a.out, "Configuration: none (%s does not exist)\n", s.shown(s.env.ConfigPath()))
 	} else {
-		fmt.Fprintf(a.out, "Configuration: %s (%s, %s switched off)\n", s.env.Tilde(s.cfg.Path),
+		fmt.Fprintf(a.out, "Configuration: %s (%s, %s switched off)\n", s.shown(s.cfg.Path),
 			core.Plural(len(s.cfg.Exclude), "exclusion"), core.Plural(s.cfg.Off(), "rule"))
 	}
 
 	for _, path := range s.cfg.Missing() {
-		fmt.Fprintf(a.out, "Warning: the exclusion %s does not exist; check its spelling.\n", s.env.Tilde(path))
+		fmt.Fprintf(a.out, "Warning: the exclusion %s does not exist; check its spelling.\n", s.shown(path))
 	}
 
 	for _, id := range s.cfg.Absent {
 		fmt.Fprintf(a.out, "Warning: the rule %s in the configuration names nothing that is here now; "+
-			"it has no effect.\n", id)
+			"it has no effect.\n", core.Visible(id))
 	}
 
 	fmt.Fprintln(a.out)
+}
+
+// warn prints what the scan had to say besides its findings.
+func (a *App) warn(s session) {
+	for _, text := range s.warnings {
+		fmt.Fprintf(a.out, "Warning: %s.\n", core.OneLine(text))
+	}
+
+	if len(s.warnings) > 0 {
+		fmt.Fprintln(a.out)
+	}
 }
 
 func (a *App) module(cmd *cli.Command) (module.Module, error) {

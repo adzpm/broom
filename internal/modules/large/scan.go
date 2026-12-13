@@ -20,6 +20,7 @@ import (
 	"github.com/adzpm/broom/internal/fsscan"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
+	"github.com/adzpm/broom/internal/userfiles"
 )
 
 // maxWorkers bounds how many directories are read at once.
@@ -273,6 +274,14 @@ func (s *scanner) walk(dir, rel string) {
 		s.mu.Unlock()
 	}
 
+	// What the folder holds says whose it is: an environment, the root
+	// of a sync folder, a repository. Nothing in it is listed then, and
+	// nothing below it. The home folder itself is the user's, whatever
+	// lies at its top (some keep their dot files in a repository there).
+	if rel != "" && owned(entries) {
+		entries = nil
+	}
+
 	for _, entry := range entries {
 		if s.ctx.Err() != nil {
 			return
@@ -310,6 +319,14 @@ func (s *scanner) walk(dir, rel string) {
 	s.emit(ev)
 }
 
+// owned reports whether the entries of a folder say that it is not
+// the user's to sort out file by file (userfiles.ByContent).
+func owned(entries []os.DirEntry) bool {
+	return userfiles.ByContent(func(name string) bool {
+		return slices.ContainsFunc(entries, func(entry os.DirEntry) bool { return entry.Name() == name })
+	}) != userfiles.User
+}
+
 // excluded reports whether a path is excluded in the configuration,
 // or lies below an exclusion. A folder that only holds one is entered:
 // the files next to the exclusion are not excluded.
@@ -345,7 +362,9 @@ func (s *scanner) enter(full, rel string) {
 		return
 	}
 
-	if ownedDir(full) {
+	// A folder macOS shows as one item is one, whatever its name. What
+	// a folder holds is asked when it is listed (see walk).
+	if userfiles.Packaged(full) {
 		return
 	}
 

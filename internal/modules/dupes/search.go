@@ -47,11 +47,13 @@ type Progress struct {
 func search(
 	ctx context.Context, e env.Env, cfg config.Config, opts Options, report func(Progress),
 ) (*Result, error) {
-	skip := newSkipper(e, cfg, opts.Swept)
+	skip := newSkipper(e, cfg, opts.Swept, opts.Taken)
 	folders, unsearched := resolve(e, skip, opts.Folders)
 
 	res := &Result{
-		Options:    Options{Folders: folders, MinSize: max(opts.MinSize, 1), Swept: opts.Swept},
+		Options: Options{
+			Folders: folders, MinSize: max(opts.MinSize, 1), Swept: opts.Swept, Taken: opts.Taken,
+		},
 		Unsearched: unsearched,
 	}
 

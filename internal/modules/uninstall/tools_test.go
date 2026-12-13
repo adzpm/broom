@@ -13,6 +13,7 @@ import (
 
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/launchd"
 )
 
 func TestParseSignature(t *testing.T) {
@@ -132,9 +133,13 @@ func TestSandboxReadsItsFactsFromAFile(t *testing.T) {
 		"signatures": {"Applications/Editor.app": {"team": "TEAM123456", "groups": ["TEAM123456.editor"], "platform": false}},
 		"last_used": {"Applications/Editor.app": "2026-11-30T09:15:00Z"},
 		"elsewhere": ["Net.Portable.Tool"],
-		"agents": {"com.example.editor.sync": 4711, "com.example.editor.idle": 0},
 		"commands": ["Codex", "ripgrep"]
 	}`), 0o644))
+
+	// What launchd has loaded is in the file every module reads it from.
+	require.NoError(t, os.WriteFile(e.SysPath(launchd.SimFile), []byte(`{"gui": {
+		"com.example.editor.sync": {"pid": 4711}, "com.example.editor.idle": {}},
+		"system": {"com.example.daemon": {"pid": 1}}}`), 0o644))
 
 	f := factsFor(e)
 	ctx := context.Background()

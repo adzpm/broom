@@ -243,6 +243,58 @@ func TestNamedPathsOneInsideAnotherAreRefused(t *testing.T) {
 	assertUntouched(t, e)
 }
 
+// The same name written two ways: "é" as one character and as "e"
+// with a combining accent. A volume that takes the two for one name
+// (APFS, HFS+) finds the folder under either, so a folder named one
+// way and an entry inside it named the other way are still one inside
+// the other. They are refused together, and each is listed the way
+// the disk spells it.
+func TestNamedPathsOneInsideAnotherInAnotherSpellingAreRefused(t *testing.T) {
+	const (
+		composed   = "Caf\u00e9"  // é
+		decomposed = "Cafe\u0301" // e, then the accent
+	)
+
+	for name, onDisk := range map[string]string{"composed on disk": composed, "decomposed on disk": decomposed} {
+		typed := composed
+		if onDisk == composed {
+			typed = decomposed
+		}
+
+		t.Run(name, func(t *testing.T) {
+			e := fixture(t)
+			envtest.Mkdir(t, e.TrashDir())
+			envtest.Write(t, e.HomePath("Projects", onDisk, "notes.txt"), 100)
+
+			if !envtest.Exists(t, e.HomePath("Projects", typed, "notes.txt")) {
+				t.Skip("this volume takes the two spellings for two names")
+			}
+
+			// The folder as the disk has it and the file through the other
+			// spelling, and the other way round.
+			for _, named := range [][2]string{
+				{e.HomePath("Projects", onDisk), e.HomePath("Projects", typed, "notes.txt")},
+				{e.HomePath("Projects", typed), e.HomePath("Projects", onDisk, "notes.txt")},
+			} {
+				for _, mode := range []string{"--dry-run", "--yes"} {
+					out, err := run(t, e, "clean", "--module", "diskusage", mode, "--path", named[1], "--path", named[0])
+					require.ErrorIs(t, err, cli.ErrPathsRefused, "%s %q", mode, named)
+					assert.Contains(t, out, "[inside ~/Projects/"+onDisk+", also named]", "the folder as the disk spells it")
+					assert.NotContains(t, out, "would trash")
+				}
+			}
+
+			assert.True(t, envtest.Exists(t, e.HomePath("Projects", onDisk, "notes.txt")), "nothing moved")
+
+			// One of them alone goes, under the name the disk has for it.
+			out, err := run(t, e, "clean", "--module", "diskusage", "--yes", "--path", e.HomePath("Projects", typed))
+			require.NoError(t, err, out)
+			assert.Contains(t, out, "~/Projects/"+onDisk)
+			assert.False(t, envtest.Exists(t, e.HomePath("Projects", onDisk)))
+		})
+	}
+}
+
 // From the independent review: '..' after a link is not rewritten
 // into another entry; a path that is not clean is refused as written.
 func TestAPathIsNeverRewritten(t *testing.T) {

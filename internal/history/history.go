@@ -5,8 +5,10 @@
 package history
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -345,6 +347,13 @@ func RemovedForGood(e env.Env, path string) (time.Time, bool) {
 	return time.Time{}, false
 }
 
+// ErrPulledForNothing is the verdict of a plan on a folder nobody
+// chose, which would go back only because a chosen entry was inside
+// it, when that entry cannot be restored after all: the folder is not
+// put back for its own sake.
+var ErrPulledForNothing = errors.New(
+	"nobody asked for this folder, and the entry it would be restored for cannot be restored")
+
 // Plan is what a restore of some entries does, in the order it does
 // it.
 type Plan struct {
@@ -355,8 +364,19 @@ type Plan struct {
 	// one made in its place.
 	Entries []Entry
 	// Checks are the engine's verdicts on Entries, one for one, as
-	// parts of one plan.
+	// parts of one plan. A folder that was pulled in and turned out to
+	// be of no use (none of the entries it was pulled in for can be
+	// restored) has ErrPulledForNothing here, and stays in the Trash.
 	Checks []safedelete.RestoreCheck
+
+	// needs says, for every folder that was pulled in, which entries
+	// of the plan could not go back without it.
+	needs map[string][]string
+}
+
+// entryKey names an entry of the log.
+func entryKey(entry safedelete.Trashed) string {
+	return entry.Run + "/" + strconv.Itoa(entry.Seq)
 }
 
 // Items returns what the engine would act on: the items of the plan
@@ -373,59 +393,246 @@ func (p Plan) Items() []safedelete.RestoreItem {
 	return items
 }
 
-// Plan asks the engine what a restore of the chosen entries would do.
-// It changes nothing.
-func (o Overview) Plan(engine *safedelete.Engine, chosen []Entry, keepBoth bool) Plan {
-	key := func(entry safedelete.Trashed) string { return entry.Run + "/" + strconv.Itoa(entry.Seq) }
+// Alone returns the folders of the plan that were pulled in and are
+// back, while none of the entries they were pulled in for is: a
+// folder restored for nothing. back says of an entry of the plan
+// whether it is restored, or would be.
+//
+// A plan has none: it leaves such a folder in the Trash. After a
+// restore there can be one all the same, when the folder went back
+// and the entry behind it was then refused (it changed in between).
+func (p Plan) Alone(back func(Entry) bool) []Entry {
+	byKey := make(map[string]Entry, len(p.Entries))
+	for _, entry := range p.Entries {
+		byKey[entryKey(entry.Trashed)] = entry
+	}
 
-	entries := make(map[string]Entry, len(chosen))
-	items := make([]safedelete.RestoreItem, 0, len(chosen))
+	// wanted tells whether an entry that is back was asked for, or is
+	// a folder that something asked for and back went into.
+	var wanted func(key string, seen map[string]bool) bool
 
-	add := func(entry Entry) bool {
-		if _, known := entries[key(entry.Trashed)]; known {
+	wanted = func(key string, seen map[string]bool) bool {
+		entry, ok := byKey[key]
+		if !ok || seen[key] || !back(entry) {
 			return false
 		}
 
-		entries[key(entry.Trashed)] = entry
-		items = append(items, safedelete.RestoreItem{Entry: entry.Trashed, KeepBoth: keepBoth})
-
-		return true
-	}
-
-	for _, entry := range chosen {
-		add(entry)
-	}
-
-	for {
-		items = safedelete.InRestoreOrder(items)
-		checks := engine.PlanRestore(items)
-
-		// A folder the plan lacks: it joins, and the plan is made again.
-		grown := false
-
-		for _, check := range checks {
-			var missing *safedelete.FolderInTrashError
-
-			if !errors.As(check.Err, &missing) {
-				continue
-			}
-
-			if folder, ok := o.entry(missing.Folder); ok {
-				folder.Pulled = true
-				grown = add(folder) || grown
-			}
+		if !entry.Pulled {
+			return true
 		}
 
-		if grown {
+		seen[key] = true
+
+		return slices.ContainsFunc(p.needs[key], func(inner string) bool { return wanted(inner, seen) })
+	}
+
+	var alone []Entry
+
+	for _, entry := range p.Entries {
+		if entry.Pulled && back(entry) && !wanted(entryKey(entry.Trashed), make(map[string]bool)) {
+			alone = append(alone, entry)
+		}
+	}
+
+	return alone
+}
+
+// planner builds a plan: the chosen entries, the folders that join
+// them, and the folders that are sent away again.
+type planner struct {
+	overview Overview
+	keepBoth bool
+	entries  map[string]Entry
+	items    []safedelete.RestoreItem
+	needs    map[string][]string
+	// dropped are the folders that were pulled in for nothing, with the
+	// verdict that says so. They are not pulled in a second time.
+	dropped map[string]safedelete.RestoreCheck
+	// held are the verdicts on the entries that waited for a dropped
+	// folder, from the plan that still had it: why they cannot go back
+	// even with their folder.
+	held map[string]safedelete.RestoreCheck
+}
+
+// add takes an entry into the plan, once.
+func (p *planner) add(entry Entry) bool {
+	key := entryKey(entry.Trashed)
+	if _, known := p.entries[key]; known {
+		return false
+	}
+
+	p.entries[key] = entry
+	p.items = append(p.items, safedelete.RestoreItem{Entry: entry.Trashed, KeepBoth: p.keepBoth})
+
+	return true
+}
+
+// pull takes into the plan the folders its entries wait for, and
+// reports whether there were any.
+func (p *planner) pull(checks []safedelete.RestoreCheck) bool {
+	grown := false
+
+	for _, check := range checks {
+		var missing *safedelete.FolderInTrashError
+
+		if !errors.As(check.Err, &missing) {
 			continue
 		}
 
-		plan := Plan{Checks: checks, Entries: make([]Entry, 0, len(items))}
-		for _, it := range items {
-			plan.Entries = append(plan.Entries, entries[key(it.Entry)])
+		folder, ok := p.overview.entry(missing.Folder)
+		if !ok {
+			continue
 		}
 
-		return plan
+		key := entryKey(folder.Trashed)
+		if _, sent := p.dropped[key]; sent {
+			continue
+		}
+
+		if inner := entryKey(check.Item.Entry); !slices.Contains(p.needs[key], inner) {
+			p.needs[key] = append(p.needs[key], inner)
+		}
+
+		folder.Pulled = true
+		grown = p.add(folder) || grown
+	}
+
+	return grown
+}
+
+// plan is the plan as it stands: the entries in the order of the
+// items, with the engine's verdicts.
+func (p *planner) plan(checks []safedelete.RestoreCheck) Plan {
+	plan := Plan{Checks: checks, Entries: make([]Entry, 0, len(p.items)), needs: p.needs}
+	for _, it := range p.items {
+		plan.Entries = append(plan.Entries, p.entries[entryKey(it.Entry)])
+	}
+
+	return plan
+}
+
+// drop sends away the folders that were pulled in for nothing, and
+// reports whether there were any. What the plan said about them, and
+// about the entries that waited for them, is kept: it is the reason
+// those entries stay in the Trash.
+func (p *planner) drop(plan Plan) bool {
+	accepted := make(map[string]bool, len(plan.Checks))
+	for _, check := range plan.Checks {
+		accepted[entryKey(check.Item.Entry)] = check.Err == nil
+	}
+
+	alone := plan.Alone(func(entry Entry) bool { return accepted[entryKey(entry.Trashed)] })
+	if len(alone) == 0 {
+		return false
+	}
+
+	for _, folder := range alone {
+		key := entryKey(folder.Trashed)
+
+		p.dropped[key] = safedelete.RestoreCheck{
+			Item:    safedelete.RestoreItem{Entry: folder.Trashed, KeepBoth: p.keepBoth},
+			InTrash: true, Err: ErrPulledForNothing,
+		}
+
+		for i, check := range plan.Checks {
+			if inner := entryKey(check.Item.Entry); slices.Contains(p.needs[key], inner) && check.Err != nil {
+				p.held[inner] = plan.Checks[i]
+			}
+		}
+
+		p.items = slices.DeleteFunc(p.items, func(it safedelete.RestoreItem) bool { return entryKey(it.Entry) == key })
+	}
+
+	return true
+}
+
+// settled is the plan once nothing joins it and nothing leaves it,
+// with the folders that were sent away listed where they would have
+// gone, and each entry that waited for one given the reason it has
+// even with its folder.
+func (p *planner) settled(checks []safedelete.RestoreCheck) Plan {
+	if len(p.dropped) == 0 {
+		return p.plan(checks)
+	}
+
+	verdicts := make(map[string]safedelete.RestoreCheck, len(checks)+len(p.dropped))
+
+	for _, check := range checks {
+		key := entryKey(check.Item.Entry)
+		verdicts[key] = check
+
+		var missing *safedelete.FolderInTrashError
+
+		if !errors.As(check.Err, &missing) {
+			continue
+		}
+
+		_, sent := p.dropped[entryKey(missing.Folder)]
+		if held, ok := p.held[key]; sent && ok {
+			verdicts[key] = held
+		}
+	}
+
+	items := slices.Clone(p.items)
+
+	for key, check := range p.dropped {
+		verdicts[key] = check
+		items = append(items, check.Item)
+	}
+
+	// The order of the map is not an order: by the log, then as a
+	// restore works.
+	slices.SortStableFunc(items[len(p.items):], func(a, b safedelete.RestoreItem) int {
+		return cmp.Or(cmp.Compare(a.Entry.Path, b.Entry.Path), cmp.Compare(entryKey(a.Entry), entryKey(b.Entry)))
+	})
+
+	items = safedelete.InRestoreOrder(items)
+	plan := Plan{
+		needs: p.needs, Entries: make([]Entry, 0, len(items)), Checks: make([]safedelete.RestoreCheck, 0, len(items)),
+	}
+
+	for _, it := range items {
+		plan.Entries = append(plan.Entries, p.entries[entryKey(it.Entry)])
+		plan.Checks = append(plan.Checks, verdicts[entryKey(it.Entry)])
+	}
+
+	return plan
+}
+
+// Plan asks the engine what a restore of the chosen entries would do.
+// It changes nothing.
+//
+// A chosen entry whose folder is in the Trash too brings that folder
+// into the plan (Pulled), and the folder goes back first. That is all
+// the folder is in the plan for: when none of the entries it was
+// pulled in for can be restored after all (the folder holds something
+// else under the name now), the folder stays in the Trash with
+// ErrPulledForNothing, and each of those entries keeps the reason it
+// has.
+func (o Overview) Plan(engine *safedelete.Engine, chosen []Entry, keepBoth bool) Plan {
+	p := planner{
+		overview: o, keepBoth: keepBoth,
+		entries: make(map[string]Entry, len(chosen)), items: make([]safedelete.RestoreItem, 0, len(chosen)),
+		needs:   make(map[string][]string),
+		dropped: make(map[string]safedelete.RestoreCheck), held: make(map[string]safedelete.RestoreCheck),
+	}
+
+	for _, entry := range chosen {
+		p.add(entry)
+	}
+
+	for {
+		p.items = safedelete.InRestoreOrder(p.items)
+		checks := engine.PlanRestore(p.items)
+
+		// A folder the plan lacks joins, a folder that is of no use
+		// leaves, and the plan is made again: what the engine says about
+		// one item depends on the others.
+		if p.pull(checks) || p.drop(p.plan(checks)) {
+			continue
+		}
+
+		return p.settled(checks)
 	}
 }
 

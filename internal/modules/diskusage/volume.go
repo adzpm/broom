@@ -81,16 +81,30 @@ func locations(e env.Env) []Location {
 }
 
 // volumes returns the mount points of other filesystems in the
-// Volumes folder of the system: a folder there that is on another
-// filesystem than the root. The link macOS keeps there to the system
-// volume is a link, and is left out.
+// Volumes folder of the system. The link macOS keeps there to the
+// system volume is a link, and is left out, and so is a plain folder.
+//
+// Every command of broom asks this when it starts (the rules of the
+// module name the volumes), so it must never wait for a volume: where
+// the system has a table of what is mounted, the answer is read from
+// that (see mountedIn), and no mount point is looked at.
 func volumes(e env.Env) []string {
-	var root unix.Stat_t
-	if unix.Lstat(e.Root, &root) != nil {
+	out := mountedIn(e.Root, e.SysPath("Volumes"))
+
+	slices.Sort(out)
+
+	return out
+}
+
+// statVolumes finds the mount points in dir by looking at each entry:
+// a folder there that is on another filesystem than root. It is what
+// is done where the system offers no table of mounts to read without
+// waiting, and it waits for a volume that does not answer.
+func statVolumes(root, dir string) []string {
+	var top unix.Stat_t
+	if unix.Lstat(root, &top) != nil {
 		return nil
 	}
-
-	dir := e.SysPath("Volumes")
 
 	entries, err := os.ReadDir(dir)
 	if err != nil {
@@ -103,14 +117,12 @@ func volumes(e env.Env) []string {
 		path := filepath.Join(dir, entry.Name())
 
 		var st unix.Stat_t
-		if unix.Lstat(path, &st) != nil || !isDir(&st) || devOf(&st) == devOf(&root) {
+		if unix.Lstat(path, &st) != nil || !isDir(&st) || devOf(&st) == devOf(&top) {
 			continue
 		}
 
 		out = append(out, path)
 	}
-
-	slices.Sort(out)
 
 	return out
 }

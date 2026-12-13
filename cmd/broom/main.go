@@ -10,6 +10,7 @@ import (
 	"syscall"
 
 	"github.com/adzpm/broom/internal/cli"
+	"github.com/adzpm/broom/internal/core"
 )
 
 // devVersion is the placeholder of a build nobody stamped.
@@ -32,7 +33,9 @@ func main() {
 	stop()
 
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "error:", err)
+		// The text of an error may name a file: nothing in it reaches the
+		// terminal as an escape sequence.
+		fmt.Fprintln(core.TextWriter(os.Stderr), "error:", err)
 		os.Exit(1)
 	}
 }

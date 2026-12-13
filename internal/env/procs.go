@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -13,6 +14,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/adzpm/broom/internal/core"
 )
@@ -74,9 +76,17 @@ const (
 	lsappinfoPath = "/usr/bin/lsappinfo"
 )
 
+// processTimeout is how long ps and lsappinfo each get to answer. Both
+// answer in milliseconds; a tool that hangs must not hang every
+// command of broom with it. Without an answer there is no process
+// list, and callers treat application data as possibly in use.
+const processTimeout = 10 * time.Second
+
 // Processes runs ps and lsappinfo.
 func (SystemProcesses) Processes(ctx context.Context) ([]Proc, error) {
-	out, err := exec.CommandContext(ctx, psPath, "-axo", "pid=,comm=").Output()
+	out, err := answer(ctx, func(ctx context.Context) *exec.Cmd {
+		return exec.CommandContext(ctx, psPath, "-axo", "pid=,comm=")
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -85,13 +95,32 @@ func (SystemProcesses) Processes(ctx context.Context) ([]Proc, error) {
 
 	// lsappinfo exists only on macOS and knows only applications; its
 	// absence leaves bundle identifiers empty, which path matching covers.
-	apps, err := exec.CommandContext(ctx, lsappinfoPath, "list").Output()
+	apps, err := answer(ctx, func(ctx context.Context) *exec.Cmd {
+		return exec.CommandContext(ctx, lsappinfoPath, "list")
+	})
 	if err == nil {
 		procs = mergeApps(procs, parseLSAppInfo(apps))
 	}
 
 	return procs, nil
 }
+
+// answer runs a tool and returns what it printed, or fails when the
+// tool does not answer within processTimeout.
+func answer(ctx context.Context, tool func(context.Context) *exec.Cmd) ([]byte, error) {
+	ctx, cancel := context.WithTimeout(ctx, processTimeout)
+	defer cancel()
+
+	out, err := tool(ctx).Output()
+	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+		return nil, fmt.Errorf("%w within %s", errNoAnswer, processTimeout)
+	}
+
+	return out, err
+}
+
+// errNoAnswer: a tool the process list is read with hung.
+var errNoAnswer = errors.New("the list of running processes was not answered")
 
 func parsePS(out []byte) []Proc {
 	var procs []Proc

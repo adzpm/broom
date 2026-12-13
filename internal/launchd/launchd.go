@@ -35,6 +35,11 @@ var (
 	ErrTestGuard = errors.New("test binary refused to run a system tool")
 	// ErrNotAllowed: the command is not one of the tools broom runs.
 	ErrNotAllowed = errors.New("not a command broom runs")
+	// ErrNoAnswer: a tool did not answer within the time it is given
+	// and was stopped. For a command that changes launchd it also
+	// means that nobody knows whether the change was made: look at
+	// 'broom startup list' before running it again.
+	ErrNoAnswer = errors.New("did not answer and was stopped; whether it made its change is not known")
 	// ErrNotRun: an earlier command of the same action failed, so this
 	// one was not run.
 	ErrNotRun = errors.New("not run: an earlier command failed")
@@ -462,10 +467,12 @@ func (c *Client) apply(ctx context.Context, module string, step Step, journal Jo
 
 	res.Ran = true
 
-	// Once started, the command is not interrupted: a launchctl killed
-	// half way may or may not have made its change, and nobody could
-	// say which. Canceling stops what comes after it (see Apply); the
-	// runner's own time limit still holds.
+	// Once started, the command is not interrupted by stopping the run:
+	// a launchctl killed half way may or may not have made its change,
+	// and nobody could say which. Canceling stops what comes after it
+	// (see Apply). The runner's own time limit still holds: a command
+	// that does not answer at all is stopped after it, and fails with
+	// ErrNoAnswer.
 	out, err := c.run.Run(context.WithoutCancel(ctx), step.Command)
 	if err == nil && out.Exit != 0 {
 		err = &ExitError{Command: step.Command, Output: out}

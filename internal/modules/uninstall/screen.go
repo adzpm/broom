@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"runtime"
+	"slices"
 	"sync"
 	"time"
 
@@ -475,6 +476,15 @@ func (s *screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		if !s.deps.Config.Enabled(orphansID) {
 			s.notice = "The rule " + orphansID + " is switched off in the configuration: " +
 				"leftovers of removed applications are not looked for."
+
+			return s, nil
+		}
+
+		// An application nobody could read holds the orphans back: say
+		// so here, where an empty list would say nothing.
+		if i := slices.IndexFunc(s.apps, func(a *app) bool { return a.unread }); i >= 0 {
+			s.notice = "Leftovers of removed applications are not offered while " + s.apps[i].name +
+				" is installed: broom could not read its Info.plist, and one of them may be its own."
 
 			return s, nil
 		}

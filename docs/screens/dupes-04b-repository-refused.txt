@@ -9,15 +9,15 @@
 
   Smallest file  1.0 MB and more   - and + change it
 
-  Left out unless you add them: ~/Library, hidden folders, cloud storage,
-  other volumes.
-  Never searched: the Trash, caches, logs and temporary folders; repositories
-  (any folder with .git in it) and tool caches; application bundles and
-  packages; files not downloaded from iCloud; symbolic links.
+  Left out unless you add them: ~/Library, hidden folders, sync folders
+  (Dropbox and the like), application folders in Documents, other volumes.
+  Never searched: the Trash, caches, logs and temporary folders; repositories;
+  dependencies and environments of projects; bundles and packages; program
+  code; files not downloaded from iCloud; symbolic links.
+  Comparing reads the files, so their access times change. Nothing else does.
 
   ~/Code/site/assets: inside a repository, where every file is needed in its
   place
-
 
 
 ────────────────────────────────────────────────────────────────────────────────

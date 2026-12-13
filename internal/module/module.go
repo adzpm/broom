@@ -39,6 +39,20 @@ type ScanOptions struct {
 	// Values are the settings given on the command line, by name (see
 	// Tunable). Empty means the module's defaults.
 	Values map[string]string
+	// Warn, when set, takes what a scan has to say that is neither a
+	// finding nor a reason to fail: a folder the configuration names
+	// that was not searched, and why. The command line prints each as
+	// a warning, so that "nothing found" is never the answer to a
+	// folder that was not looked at. Nobody listens when it is nil;
+	// call it through Warning.
+	Warn func(text string)
+}
+
+// Warning hands a remark about the scan as a whole to whoever listens.
+func (o ScanOptions) Warning(text string) {
+	if o.Warn != nil {
+		o.Warn(text)
+	}
 }
 
 // RuleScanner is implemented by a module that writes its rules while
@@ -132,7 +146,9 @@ type Scoped interface {
 // Reporter is implemented by a module whose scan is a report to read
 // rather than a list of findings to clean: the disk usage analyzer.
 // 'broom scan' prints the report instead of findings; such a module's
-// Scan returns no findings.
+// Scan returns no findings. out is the output as it is: JSON goes to
+// it exactly, and the text of a report through core.TextWriter(out),
+// with names from the disk through core.Visible.
 type Reporter interface {
 	Report(ctx context.Context, opts ReportOptions, out io.Writer) error
 }
@@ -168,6 +184,10 @@ type CommandContext struct {
 	// the run, the way the scan and clean commands get them.
 	Deps func() (ui.Deps, error)
 	// Out is where the command prints, In where it reads an answer.
+	// Out is the output as it is, so that JSON written to it stays
+	// exact: what the command prints for a person goes through
+	// core.TextWriter(Out), and a name from the disk through
+	// core.Visible, so that a file name cannot redraw the terminal.
 	Out io.Writer
 	In  io.Reader
 	// Interactive reports whether there is a terminal to ask in.

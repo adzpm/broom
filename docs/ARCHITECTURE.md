@@ -19,6 +19,7 @@ internal/module        the Module interface
 internal/registry      the list of modules, one file per module
 internal/launchd       THE ONLY PLACE THAT CHANGES WHAT launchd DOES (launchctl; codesign, open)
 internal/plist         reads property lists from files nobody vouches for
+internal/userfiles     what in a home folder is not the user's own file (shared by large and dupes)
 internal/modules/junk  the junk cleanup module (the reference module)
 internal/history       the removal log as an undo sees it: runs, and where each trashed entry stands
 internal/modules/large large and old files: rules narrowed per finding, own screen
@@ -56,13 +57,18 @@ code. Two things enforce it:
   with plain `go test`.
 - `forbidigo` in `.golangci.yml` reports the same calls at lint time.
 
-Running an external program is reserved the same way. Three files may,
+Running an external program is reserved the same way. Four files may,
 and only the programs named for them, by constants holding an absolute
-path: `internal/env/procs.go` (`ps`, `lsappinfo`) and
-`internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`), all
-read-only, and `internal/launchd/system.go` (`launchctl`, `codesign`,
-`dsmemberutil`, `open`), the one place that changes what launchd does (see
-[Changing system state](#changing-system-state)).
+path: `internal/env/procs.go` (`ps`, `lsappinfo`),
+`internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`) and
+`internal/modules/uninstall/tools.go` (`codesign`, `mdls`, `mdfind`,
+`launchctl list`), all read-only, and `internal/launchd/system.go`
+(`launchctl`, `codesign`, `dsmemberutil`, `open`), the one place that
+changes what launchd does (see
+[Changing system state](#changing-system-state)). The same test holds the
+uninstaller's `launchctl` to its first argument: `list`, written out at
+the call, and nothing else. Every one of these tools has a limit of time;
+one that hangs is stopped, and its answer counts as unknown.
 
 A module describes what should go; the engine decides whether it may, and
 does it. If your module seems to need its own deletion, it needs a new
@@ -103,6 +109,30 @@ A module whose work is not scanning and cleaning, and is done by a command
 of its own, implements `Command() string` (undo returns `"undo"`): `scan`,
 `clean` and `rules` then refuse it and point at that command instead of
 answering "Nothing to clean".
+
+Whatever a command prints for a person goes through three functions of
+`internal/core`, because a file name may hold a line feed, an escape
+sequence, a mark that turns the direction of the text:
+
+- `core.Visible(name)` for a name or a path: as it is when every
+  character of it draws, otherwise as a double-quoted Go string with the
+  rest written out (`"a\x1b[2J\nb"`). The quotes keep a backslash in a
+  name apart from an escape.
+- `core.OneLine(text)` for a sentence that may hold a name (the reason of
+  a refusal, the title of a rule written from an application's name):
+  the same escapes, no quotes.
+- `core.TextWriter(w)` around the writer itself: the net under both. It
+  lets line feeds and tabs pass, which the output is made of, and
+  escapes every other character that does not draw, so a text nobody
+  thought of cannot move the cursor. It cannot tell a line feed of the
+  program from one in a name: that is what `Visible` is for.
+
+`cli.App` prints text through such a writer and hands JSON, and the
+`Out` of a module's own command or report, the writer as it was given:
+JSON stays exact, and a module wraps what it prints for a person
+(`diskusage.Report`, `startup`'s `command.text`). A new command does the
+same; `TestNoCommandPrintsAFileNameAsItIs` (`internal/cli`) runs every
+command over a home full of hostile names.
 
 A module that brings a command of its own *besides* `scan` and `clean`
 implements `module.Commander`:
@@ -146,7 +176,11 @@ type Module interface {
 
 `Scan` contract:
 
-- It changes nothing on disk.
+- It changes nothing on disk. One exception cannot be had otherwise: the
+  duplicate finder reads the files it compares, and the system then
+  moves their access times. It is not worked around; the screen where
+  the folders are chosen and the README say so. No other scan opens a
+  file of the user (`TestOtherScansLeaveAccessTimesAlone`).
 - It honors `ctx`: return `ctx.Err()` promptly when it ends.
 - It calls `emit` (never nil, and safe to call from any goroutine) with
   `Done`/`Total` and each finding as it is ready.
@@ -158,7 +192,15 @@ type Module interface {
 - It returns findings in display order.
 - It honors `opts.Config`: skip rules with `!cfg.Enabled(id)` and paths with
   `cfg.Excludes(path)`. The engine enforces exclusions anyway; skipping them
-  keeps them off the screen.
+  keeps them off the screen. A rule that is off is off on every path that
+  removes under it, not only in `Scan`: a command or a key of the module
+  that takes an entry asks `cfg.Enabled` again before it plans anything
+  (the startup module's `worker.switchedOff`: `broom startup remove` used
+  to move what its switched-off rules cover).
+- What it has to say that is neither a finding nor a failure goes to
+  `opts.Warning(text)`: a folder the configuration names that was not
+  searched, and why. `broom scan` and `broom clean` print each as
+  `Warning: ...`, and `--json` lists them under `warnings`.
 - It does not follow a symbolic link, including one that stands where a
   rule's folder should be (the engine would refuse what is found there).
 
@@ -215,6 +257,7 @@ type Rule struct {
     RequiresAdmin bool      // reserved: such rules are refused for now
     Roots         []Root    // the ONLY directories the rule may touch
     Apps          []App     // owners, to detect a running application
+    OwnerByName   bool      // entries are named after their owner (caches, logs)
     Guard         func(ctx, Finding) error  // optional last check before the engine acts
 }
 
@@ -314,6 +357,17 @@ How to fill a finding:
   `RunningApp` set is never selected silently, in the interface or on the
   command line. If the process list is unavailable, treat application data
   as possibly in use (see `junk/scan.go`).
+- Who owns an entry is the rule's to say: `Rule.Apps` names the owners,
+  and `Rule.OwnerByName` says that the entries of the rule are named
+  after theirs (a folder in `~/Library/Caches` is, and so is a leftover
+  of a removed application). A rule whose entries belong to an
+  application declares one of the two; `TestEveryRuleSaysWhoOwnsItsEntries`
+  (`internal/registry`) lists the rules that have neither, and a new rule
+  has to be put on that list on purpose. The flow asks again
+  right before its confirmation whether an owner was started since the
+  scan, and goes by these two and nothing else. A name alone is not
+  ownership: `~/orca` is not Orca's because Orca runs, and a module that
+  works on the user's own files sets neither.
 
 `Finding.Preselected()` and `Finding.Selectable()` are the single source of
 truth for selection; the interface and `broom clean` both use them.
@@ -334,6 +388,41 @@ the rule with a single root, the finding's folder, and a single entry, the
 finding's name (escaped, so `*`, `?` and `[` in a name match only
 themselves). Anything else gets the rule without roots. `broom clean` and
 `FlowConfig.RuleFor` ask it for every item. See `internal/modules/large`.
+
+### What is not the user's own file
+
+A module that offers single files of the user for the Trash has to know
+what is not one: a file inside an application, among the dependencies of
+a project, in a Python environment, in the working tree of a repository
+or in the folder of a sync client is part of something, and a library is
+not a document. `internal/userfiles` says so, from names and from what a
+folder holds directly, and **both such modules ask it** (large files and
+duplicates), so that what one leaves out the other does not offer:
+
+```go
+userfiles.ByName(name)      // a folder of that name, anywhere: Package, Project, Sync, VersionControl
+userfiles.AtHome(rel)       // by its place in the home folder: Sync (Box, MEGA), Application, ToolCache
+userfiles.ByContent(has)    // by what it holds: Repository (.git), Project (pyvenv.cfg, conda-meta), Sync (.dropbox)
+userfiles.OnDisk(dir)       // ByContent by lstat, and whether macOS shows the folder as a package
+userfiles.Code(name)        // a file of program code: .dylib, .so, .dll, .exe, ...
+```
+
+A walk that has listed a folder answers `ByContent` from the listing, at
+no cost. Add a name or a mark there, never to one module: the test that
+holds the two together is `TestLargeFilesAndDuplicatesLeaveOutTheSameThings`
+(`internal/cli`).
+
+What stays with each module follows from its own work. The large-files
+module scans the home folder, so `~/Library`, `~/Applications` and
+everything hidden are its own to leave out, and it also takes the
+permission to run a file of no known user type for a sign of a program;
+the duplicate finder compares content and goes by the name alone there (a
+photo copied from a camera card is marked executable as often as not).
+The duplicate finder lets the user add a folder, which answers for a sync
+folder, a hidden one and what an application keeps in `~/Documents`, never
+for a repository, an environment or a package; and it never searches the
+Trash or a place that gets emptied, because the copy it keeps must be a
+live one.
 
 ### Modules that never choose for you
 
@@ -520,6 +609,37 @@ inside a folder that is in the Trash too, that folder joins the plan
 (marked `Pulled`) and goes back first, with everything in it. The entry
 is never put into an empty folder made in place of the real one.
 
+Two things about a folder that joins:
+
+- **Which folder.** The Trash may hold several folders that were at the
+  same path one after the other. The engine names the one the entry was
+  in (`FolderInTrashError.Folder`), by the log: the first entry moved to
+  the Trash from that path *after* the entry itself was (the log is only
+  appended to, so the order of its lines is the order of the moves),
+  recognized by inode and creation time wherever the log has that folder
+  now (put back and trashed again, it is a later line and the same
+  folder). The most recent folder of the name is not taken for it. Only
+  when the entry's own folder is not in the Trash does any other folder
+  of that path stand in the way, since an empty one is not made in its
+  place.
+- **Only for its entry.** A pulled folder is in the plan for the entries
+  that could not go back without it. When none of them can be restored
+  after all (the folder holds something else under the name), the plan
+  is made again without the folder: its check is
+  `history.ErrPulledForNothing`, it stays in the Trash, and each entry
+  that waited for it keeps the reason it has with the folder back
+  (`ErrOccupied`, say). `Plan.Alone` answers the same question after a
+  run: a folder that went back while the entry behind it was then refused
+  makes the command exit non-zero.
+
+On the command line the way the entries were chosen decides what counts
+as failure. A path that was named is a request for that entry: when it is
+not back at the end (left in the Trash by the plan, no longer restorable,
+passed over by the run), `broom undo` restores the rest and exits non-zero
+with `ErrNamedNotRestored`, the path and the reason, and a dry run ends
+the same way. A run chosen whole (`--run`, `--last`) is not held to that:
+what its plan leaves in the Trash is listed and is not a failure.
+
 What the engine guarantees, whatever it is handed:
 
 | Check | Refusal |
@@ -678,9 +798,12 @@ user's own graphical session (`gui/<uid>/<label>`): never the system
 domain, never another user, never the background session (`user/<uid>`),
 never a whole domain. The same `Command` is what the confirmation prints,
 so what is confirmed is what runs. A command that has started is not
-interrupted: stopping a run lets it finish and runs nothing after it
-(`StepResult.LogErr` says apart when a command ran and its outcome could
-not be recorded).
+interrupted by stopping the run: it is let finish, and nothing runs after
+it (`StepResult.LogErr` says apart when a command ran and its outcome
+could not be recorded). The time limit of the runner (20 seconds) holds
+all the same: a `launchctl` that does not answer at all is stopped, its
+step fails with `launchd.ErrNoAnswer`, and the log has the failure.
+Nobody knows then whether the change was made, and the error says so.
 
 ### By file, not by label
 
@@ -751,9 +874,19 @@ and takes text where it expects text and nothing otherwise):
   container that holds itself is refused, and shared containers cannot
   multiply past the cap. No memory is set aside for a count a file only
   claims: a container asks the budget first, and the offset table is read
-  where it lies. The old text form is not read. `Parse` also recovers from
-  a panic, should a decoder have a mistake after all: a hostile file costs
-  one item marked as not understood, never the program.
+  where it lies. The old text form (OpenStep) is not read, on purpose:
+  the package stays two small decoders. macOS still reads that form, so
+  a caller must not take "not read" for "says nothing". The startup
+  module lists such a file as not understood. The uninstaller treats an
+  application whose `Info.plist` is there and could not be read
+  (`app.unread`: this form, a broken file, one over the limits) as one
+  whose identifier is unknown, not absent: the application is listed and
+  left alone (`blockUnread`), nothing is offered as its own, and no
+  leftover is called an orphan while it is installed, because what is
+  named after an identifier nobody could read looks exactly like one.
+  `Parse` also recovers from a panic, should a decoder have a mistake
+  after all: a hostile file costs one item marked as not understood,
+  never the program.
 - **Read the way Apple reads.** Integers (`010` is ten; `0x` for
   hexadecimal; nothing after the digits), the XML prolog with or without
   quotes (Apple ships a launch agent with `<plist version=1.0>`), and a
@@ -826,9 +959,12 @@ fixed clock (`envtest.Epoch`) and the processes you pass. `envtest.Write`,
 By hand: `scripts/sandbox.sh <dir>` builds a fixture home, and
 `BROOM_SANDBOX=<dir> broom` runs against it (the title bar says `sandbox`).
 `<dir>/processes.json` lists what "runs" there, `<dir>/uninstall.json`
-says what `codesign`, Spotlight and `launchd` would say about its
-applications, and `<dir>/launchd.json` what launchd "has loaded" there: a
-sandbox never asks the tools of the real machine.
+says what `codesign` and Spotlight would say about its applications, and
+`<dir>/launchd.json` what launchd "has loaded" there, for every module
+that asks: the uninstaller reads the table the simulated launchd prints
+for `launchctl list`, the startup items its `launchctl print`, so the two
+cannot disagree about an agent. A sandbox never asks the tools of the real
+machine.
 Running an external command is reserved like removing is: the same test
 that guards removal lists the files that may call `os/exec`, with the
 reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind` and
@@ -960,6 +1096,14 @@ A module whose scan is a report rather than findings to clean implements
 implements `module.Resolver`, `broom clean` takes exactly the entries named
 with `--path`, each resolved and measured by the module and checked by the
 engine, all or none; without `--path` it takes nothing.
+
+A path named on the command line is one of several spellings the volume
+finds the entry under (another letter case, an accented letter as one
+character or as two). A resolver returns the spelling the disk has
+(`diskusage.listedAs` finds it by the identity of the entry, not by rules
+of spelling), and `cli.within`, which refuses a named path that lies
+inside another named one, compares the folders above the inner path with
+the outer one as objects on disk as well as text.
 
 Design constraints: usable at 80x24 (the body you get is 80x20), correct at
 any size, readable on light and dark backgrounds, no reliance on color.

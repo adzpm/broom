@@ -102,6 +102,7 @@ func (s *Screen) viewSetup() []string {
 
 	lines = append(lines, s.wrapped("Left out unless you add them: "+LeftOut+".", th.Muted.Render)...)
 	lines = append(lines, s.wrapped("Never searched: "+NeverSearched+".", th.Muted.Render)...)
+	lines = append(lines, s.wrapped(ReadsFiles, th.Muted.Render)...)
 
 	if n := len(s.deps.Config.Exclude); n > 0 {
 		lines = append(lines, margin+th.Muted.Render("Also left out: "+core.Plural(n, "exclusion")+

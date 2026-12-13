@@ -1,6 +1,7 @@
 package uninstall
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"slices"
@@ -16,6 +17,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
 	"github.com/adzpm/broom/internal/safedelete"
@@ -551,4 +553,55 @@ func TestScreenFollowsTheTerminalBackground(t *testing.T) {
 	d.s.Update(tea.BackgroundColorMsg{Color: lipgloss.Color("#000000")})
 	assert.True(t, d.s.theme.Dark)
 	assert.Same(t, sub, d.s.sub)
+}
+
+// lateProcesses is a process list that changes while a screen is open.
+type lateProcesses struct{ list []env.Proc }
+
+func (s *lateProcesses) Processes(context.Context) ([]env.Proc, error) { return s.list, nil }
+
+// From the integration review of pull request 8. Leftovers of a
+// removed application are named after its bundle identifier, and the
+// scan holds one back while a process with that identifier runs. The
+// flow asks the same right before its confirmation, so an application
+// started after the scan (from a disk image, where neither broom nor
+// Spotlight looks) keeps its data. The flow asks by name only for a
+// rule that declares core.Rule.OwnerByName: the orphan rule does.
+func TestAnOrphanStaysWhenItsApplicationStartedAfterTheScan(t *testing.T) {
+	e, f := machine(t)
+
+	procs := &lateProcesses{list: []env.Proc{
+		{PID: 9, Path: "/Applications/Browser.app/Contents/MacOS/main", Name: "Browser"},
+	}}
+	e.Procs = procs
+
+	d := drive(t, e, f)
+	d.keys("o")
+	require.Regexp(t, `\[ \] ▾ com\.gone\.painter  check first +2 items`, d.view())
+
+	// The application starts now, from a disk image.
+	procs.list = append(procs.list, env.Proc{
+		PID: 77, Path: "/Volumes/Painter/Painter.app/Contents/MacOS/Painter", Name: "Painter",
+		BundleID: "com.gone.painter",
+	})
+
+	d.keys("space", "c")
+
+	confirm := strings.Join(strings.Fields(d.view()), " ")
+	assert.Contains(t, confirm, "its application was started since the scan", "the confirmation says why they stay")
+
+	d.keys("y")
+
+	assert.True(t, envtest.Exists(t, e.HomePath("Library", "Application Support", "com.gone.painter")),
+		"the data of the application that runs now was moved to the Trash; the confirmation said:\n%s", confirm)
+	assert.True(t, envtest.Exists(t, e.HomePath("Library", "Caches", "com.gone.painter")))
+	assert.False(t, envtest.Exists(t, e.HomePath(".Trash", "com.gone.painter")))
+
+	// The rule says so wherever it is handed out: by the scan, to the
+	// interface, and narrowed to a path named on the command line.
+	for name, rule := range map[string]core.Rule{
+		"listed": orphanRule(nil, false), "declared": orphanRule(nil, true),
+	} {
+		assert.True(t, rule.OwnerByName, name)
+	}
 }

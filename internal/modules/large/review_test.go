@@ -413,3 +413,50 @@ func TestConfirmationDoesNotWaitForLsofForever(t *testing.T) {
 		t.Error("the interface is still waiting for the list of open files after 3 seconds, with no way to cancel")
 	}
 }
+
+// From the integration review of main: what is not the user's own
+// file is told by internal/userfiles, as in the duplicate finder. The
+// working tree of a repository is left out whole (every file in it is
+// needed where it is), which the duplicate finder always did and this
+// module did not; a sync folder that was renamed is known by its mark.
+func TestRepositoriesAndMarkedFoldersAreLeftOut(t *testing.T) {
+	e := envtest.New(t)
+
+	kept := file(t, e, "Movies/holiday.mov", 128*kb, time.Time{})
+
+	file(t, e, "Code/site/assets/intro.mov", 128*kb, time.Time{})
+	file(t, e, "Code/site/.git/HEAD", 0, time.Time{})
+	file(t, e, "Code/linked/video.mov", 128*kb, time.Time{})
+	file(t, e, "Code/linked/.git", 0, time.Time{}) // a linked working tree keeps a file there
+	file(t, e, "Code/bare.git/objects/pack/pack-1.pack", 128*kb, time.Time{})
+	file(t, e, "Code/bare.git/HEAD", 0, time.Time{})
+	file(t, e, "Documents/Team share/plan.mov", 128*kb, time.Time{})
+	file(t, e, "Documents/Team share/.dropbox", 0, time.Time{})
+	file(t, e, "Code/tool/env/lib/data.bin", 128*kb, time.Time{})
+	file(t, e, "Code/tool/env/pyvenv.cfg", 0, time.Time{})
+
+	assert.Equal(t, []string{kept}, paths(run(t, e, config.Config{}, small).findings()))
+
+	// Named on the command line, they are not the module's to take
+	// either: the rule it hands out for them covers nothing.
+	for _, rel := range []string{
+		"Code/site/assets/intro.mov", "Code/linked/video.mov", "Documents/Team share/plan.mov",
+		"Code/tool/env/lib/data.bin",
+	} {
+		assert.False(t, inScopeOnDisk(e.Home, rel), rel)
+	}
+
+	assert.True(t, inScopeOnDisk(e.Home, "Movies/holiday.mov"))
+}
+
+// The home folder itself is the user's, whatever lies at its top:
+// some keep their dot files in a repository there.
+func TestAHomeFolderThatIsARepositoryIsStillScanned(t *testing.T) {
+	e := envtest.New(t)
+
+	kept := file(t, e, "Movies/holiday.mov", 128*kb, time.Time{})
+	file(t, e, ".git/HEAD", 0, time.Time{})
+	file(t, e, ".dropbox", 0, time.Time{})
+
+	assert.Equal(t, []string{kept}, paths(run(t, e, config.Config{}, small).findings()))
+}

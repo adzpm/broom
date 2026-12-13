@@ -90,9 +90,11 @@ func finding(e env.Env, cfg config.Config, rule core.Rule, res *Result, parent *
 
 // spelledAsOnDisk returns path with each component written the way the
 // folder above it lists it. A component the folder lists exactly is
-// kept; one it lists only in another letter case (a volume that ignores
-// case finds it all the same) takes the listed spelling. What cannot be
-// listed stays as it is.
+// kept. One it lists under another spelling takes the listed one: a
+// volume that ignores letter case finds "library" as well as
+// "Library", and one that ignores how an accented letter is written
+// finds "é" as one character and as "e" with a combining accent. What
+// cannot be listed stays as it is.
 func spelledAsOnDisk(path string) string {
 	out := "/"
 
@@ -104,6 +106,14 @@ func spelledAsOnDisk(path string) string {
 }
 
 // listedAs returns how the folder dir lists name.
+//
+// A name the folder does not list as it is written, and finds all the
+// same, is another spelling of a name it does list. Which one is told
+// by what the name leads to, not by rules of spelling: the listed name
+// that is the same entry on disk. How a volume compares names (letter
+// case, the two ways Unicode writes an accented letter, whatever else
+// a filesystem folds) is then the volume's business, and the answer
+// is right for all of them.
 func listedAs(dir, name string) string {
 	f, err := os.Open(dir)
 	if err != nil {
@@ -117,16 +127,29 @@ func listedAs(dir, name string) string {
 		return name
 	}
 
-	var match []string
+	found, err := os.Lstat(filepath.Join(dir, name))
+	if err != nil {
+		return name // the folder has nothing of that name, however it is spelled
+	}
+
+	var same []string
 
 	for _, n := range names {
-		if strings.EqualFold(n, name) {
-			match = append(match, n)
+		listed, err := os.Lstat(filepath.Join(dir, n))
+		if err == nil && os.SameFile(found, listed) {
+			same = append(same, n)
 		}
 	}
 
-	if len(match) == 1 {
-		return match[0]
+	// A file with several names in one folder (hard links) is every one
+	// of them: the one that differs only in letter case is meant, and
+	// without such a one the name stays as it was written.
+	if len(same) > 1 {
+		same = slices.DeleteFunc(same, func(n string) bool { return !strings.EqualFold(n, name) })
+	}
+
+	if len(same) == 1 {
+		return same[0]
 	}
 
 	return name

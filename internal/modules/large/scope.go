@@ -7,112 +7,50 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/userfiles"
 )
 
 // What the scan never enters, and what it never lists. Other modules,
 // the system, applications and synced storage own what is there; a
 // file inside is not the user's to trash one at a time. Program code
 // is left out too: a program needs it, whoever downloaded it.
+//
+// What is not the user's own is told by internal/userfiles, which the
+// duplicate finder asks as well: bundles and packages, the
+// dependencies and environments of projects, the folders of sync
+// clients, what applications keep in ~/Documents, repositories, and
+// program code. What follows here is the large-files module's own:
+// it scans the home folder, so it stays out of the library and the
+// applications at its top, and out of everything hidden.
 
 // topLevel are folders directly in the home directory that are never
 // entered: the library (caches, application data, iCloud Drive, cloud
-// storage), applications, and names sync clients use that are too
-// plain to skip anywhere else.
-var topLevel = []string{"Library", "Applications", "Box", "MEGA", "Sync", "My Drive"}
-
-// syncFolders are the folders of sync clients, wherever they are (a
-// client can be told to keep its folder in ~/Documents). Trashing a
-// file there removes it on every device. Compared without a
-// ".localized" ending.
-var syncFolders = []string{
-	"Dropbox", "Google Drive", "OneDrive", "Box Sync", "Creative Cloud Files", "pCloud Drive", "Yandex.Disk",
-	"Nextcloud", "ownCloud", "SynologyDrive", "Tresorit", "Insync", "Resilio Sync", "Seafile", "iCloud Drive",
-}
-
-// syncPrefixes catch the folders sync clients name per account:
-// "Dropbox (Work)", "OneDrive - Company".
-var syncPrefixes = []string{"Dropbox (", "OneDrive - ", "OneDrive-", "Creative Cloud Files "}
-
-// nested are folders below the home directory, relative to it, that
-// the junk module covers.
-var nested = []string{"go/pkg"}
-
-// appFolders are folders applications keep their own data and code in
-// inside ~/Documents (FL Studio's Image-Line, plug-in makers): not the
-// user's files, though they are in Documents.
-var appFolders = []string{"Image-Line", "Native Instruments", "Arturia", "Steinberg", "iZotope", "Celemony"}
-
-// dependencies are folder names of the dependencies of a project or an
-// environment, never entered wherever they are: their tools put them
-// back, and the programs that use them break without them.
-var dependencies = []string{
-	"node_modules", "bower_components", "site-packages", "dist-packages", "venv", "__pycache__",
-	"vendor", "Pods", "Carthage",
-}
-
-// markers are entries whose presence makes a folder something the scan
-// stays out of: a Python virtual environment, a conda environment, the
-// root of a Dropbox folder wherever it was moved.
-var markers = []string{"pyvenv.cfg", "conda-meta", ".dropbox"}
-
-// packageSuffixes end the names of bundles and document packages.
-// Their insides are one whole: a file taken out breaks the rest.
-// Library packages and backup stores are covered by the engine's
-// denylist (safedelete.ProtectedName) as well, and a folder Finder
-// shows as one item is recognized by its Finder flag besides.
-var packageSuffixes = []string{
-	// Applications and their parts.
-	".app", ".appex", ".framework", ".bundle", ".plugin", ".kext", ".xpc", ".prefpane", ".qlgenerator",
-	".mdimporter", ".saver", ".component", ".vst", ".vst3", ".aaxplugin", ".driver", ".systemextension",
-	".dsym",
-	// Documents and libraries that are folders.
-	".key", ".pages", ".numbers", ".rtfd", ".logicx", ".band", ".imovieproject", ".fcpbundle",
-	".fcpproject", ".dvdproj", ".xcodeproj", ".xcworkspace", ".xcarchive", ".playground", ".lrdata",
-	".lrlibrary", ".cocatalog", ".cocatalogdb", ".aplibrary", ".dtbase2", ".scriv", ".sketch",
-	".fcpxbundle", ".motn", ".abbu", ".mbox", ".docset", ".photolibrary", ".migratedphotolibrary",
-	".theater", ".graffle",
-	// Downloads Safari has not finished.
-	".download",
-	// Disk images and virtual machines that are folders.
-	".sparsebundle", ".vmwarevm", ".pvm", ".utm",
-}
-
-// codeExtensions are names of program code: libraries, objects and
-// executables of other systems.
-var codeExtensions = []string{
-	".dylib", ".so", ".a", ".o", ".node", ".exe", ".dll", ".jnilib", ".pyd", ".wasm",
-}
+// storage) and applications.
+var topLevel = []string{"Library", "Applications"}
 
 // enters reports whether the scan goes into a directory, given its
 // path relative to the home directory, by names alone.
 func enters(rel string) bool {
 	comps := strings.Split(rel, "/")
 	name := comps[len(comps)-1]
-	plain := strings.TrimSuffix(name, ".localized")
 
 	switch {
-	case hidden(name), isPackage(name), slices.Contains(dependencies, name):
+	case hidden(name):
 		return false
-	case slices.Contains(syncFolders, plain), hasAnyPrefix(plain, syncPrefixes):
+	case userfiles.ByName(name) != userfiles.User, userfiles.AtHome(rel) != userfiles.User:
 		return false
-	case len(comps) == 1 && slices.Contains(topLevel, plain):
-		return false
-	case len(comps) == 2 && comps[0] == "Documents" && slices.Contains(appFolders, name):
+	case len(comps) == 1 && slices.Contains(topLevel, strings.TrimSuffix(name, ".localized")):
 		return false
 	}
 
-	return !slices.Contains(nested, rel)
+	return true
 }
 
 // lists reports whether the scan reports a regular file of this name.
 // Hidden files belong to the tools that made them; program code to the
 // programs.
 func lists(name string) bool {
-	ext := strings.ToLower(filepath.Ext(name))
-
-	return !hidden(name) && !slices.Contains(codeExtensions, ext) &&
-		!strings.Contains(strings.ToLower(name), ".so.") // libfoo.so.1
+	return !hidden(name) && !userfiles.Code(name)
 }
 
 // inScope reports whether a path, relative to the home directory, is
@@ -162,24 +100,22 @@ func inScopeOnDisk(home, rel string) bool {
 }
 
 // ownedDir reports whether a folder belongs to something that is not
-// the user's to sort out file by file: it carries a marker, or Finder
-// shows it as a package.
+// the user's to sort out file by file, by what the disk tells: it
+// holds the mark of an environment, of a sync folder or of a
+// repository, or macOS shows it as a package. The walk, which lists
+// every folder anyway, asks the listing instead (see scanner.walk).
 func ownedDir(dir string) bool {
-	for _, m := range markers {
-		var st unix.Stat_t
-		if unix.Lstat(filepath.Join(dir, m), &st) == nil {
-			return true
-		}
-	}
-
-	return bundleBit(dir)
+	return userfiles.OnDisk(dir) != userfiles.User
 }
 
 // programFile reports whether a file is program code by what can be
-// told without reading it: its name, or the permission to run it on a
-// file of no known user type (a movie copied from a disk that marks
-// every file executable stays a movie). Spotlight's content type adds
-// what it knows (see Recorded.Program).
+// told without reading it: its name (userfiles.Code, shared with the
+// duplicate finder), or the permission to run it on a file of no
+// known user type (a movie copied from a disk that marks every file
+// executable stays a movie). Spotlight's content type adds what it
+// knows (see Recorded.Program). The permission is this module's own
+// sign: the duplicate finder compares what files hold, and a photo
+// copied from a camera card is marked executable as often as not.
 func programFile(name string, st *unix.Stat_t) bool {
 	const anyExecute = 0o111
 
@@ -187,17 +123,3 @@ func programFile(name string, st *unix.Stat_t) bool {
 }
 
 func hidden(name string) bool { return strings.HasPrefix(name, ".") }
-
-func isPackage(name string) bool {
-	if safedelete.ProtectedName(name) {
-		return true
-	}
-
-	lower := strings.ToLower(name)
-
-	return slices.ContainsFunc(packageSuffixes, func(s string) bool { return strings.HasSuffix(lower, s) })
-}
-
-func hasAnyPrefix(s string, prefixes []string) bool {
-	return slices.ContainsFunc(prefixes, func(p string) bool { return strings.HasPrefix(s, p) })
-}

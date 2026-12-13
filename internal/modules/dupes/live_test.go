@@ -120,7 +120,7 @@ func TestTheCopyThatStaysIsALiveOne(t *testing.T) {
 		"a tool's folder": {
 			stale:   home("Code", "node_modules", "lib"),
 			chosen:  choose([]string{"Code", "node_modules", "lib"}),
-			refused: whyDisposable,
+			refused: whyProject,
 		},
 		"the temporary folder": {
 			stale:   func(e env.Env) string { return e.SysPath("private", "tmp", "work") },
@@ -157,7 +157,7 @@ func TestTheCopyThatStaysIsALiveOne(t *testing.T) {
 			}
 
 			if p.refused != "" {
-				_, why := resolveFolder(e, newSkipper(e, config.Config{}, opts.Swept), opts.Folders[1])
+				_, why := resolveFolder(e, newSkipper(e, config.Config{}, opts.Swept, opts.Taken), opts.Folders[1])
 				assert.Equal(t, p.refused, why)
 			}
 
@@ -279,7 +279,7 @@ func TestRepositoriesAreLeftOut(t *testing.T) {
 	assert.Equal(t, int64(2), res.Stats.Files, "nothing inside a working tree is even looked at")
 
 	// Choosing a working tree, or a folder inside one, does not help.
-	skip := newSkipper(e, config.Config{}, nil)
+	skip := newSkipper(e, config.Config{}, nil, nil)
 
 	for _, folder := range []string{
 		filepath.Dir(filepath.Dir(first)), filepath.Dir(first), filepath.Dir(second), filepath.Dir(other),
@@ -357,7 +357,7 @@ func TestBinsOfOtherSystemsAreNeverSearched(t *testing.T) {
 			assert.Positive(t, res.Stats.Skipped[SkipTrash])
 
 			// Chosen itself, or a folder in it, it is refused.
-			skip := newSkipper(e, config.Config{}, nil)
+			skip := newSkipper(e, config.Config{}, nil, nil)
 
 			for _, folder := range []string{filepath.Join(volume, bin), filepath.Join(volume, bin, "S-1-5-21")} {
 				_, why := resolveFolder(e, skip, folder)
@@ -414,7 +414,7 @@ func TestBareRepositoriesAreLeftOut(t *testing.T) {
 	assert.Equal(t, int64(3), res.Stats.Skipped[SkipRepo])
 	assert.Zero(t, res.Stats.Files, "nothing inside a repository is even looked at")
 
-	skip := newSkipper(e, config.Config{}, nil)
+	skip := newSkipper(e, config.Config{}, nil, nil)
 
 	for _, folder := range []string{
 		e.HomePath("repos", "app.git"), e.HomePath("repos", "app.git", "objects", "pack"),

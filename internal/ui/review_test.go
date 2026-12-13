@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"context"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -11,6 +13,8 @@ import (
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/safedelete"
 )
 
 // These tests come from the independent review of the deletion path.
@@ -279,4 +283,79 @@ func TestFitMiddle(t *testing.T) {
 	assert.Empty(t, FitMiddle(path, 0))
 	//nolint:gosmopolitan // the point of the case is characters two columns wide
 	assert.Equal(t, "日本…ファイル", FitMiddle("日本語のとても長いファイル", 13), "wide characters count as two columns")
+}
+
+// From the integration review of main: a folder of the user's own,
+// ~/orca, while an application called Orca runs. The engine accepts
+// it for the Trash and the command line moves it; the plan every flow
+// makes before its confirmation takes it too. A name is not
+// ownership: the folder is not the application's, and nothing was
+// started since the scan that owns it.
+func TestAFolderNamedLikeARunningApplicationIsNotItsData(t *testing.T) {
+	e := envtest.New(t, env.Proc{
+		PID: 4242, Path: "/Applications/Orca.app/Contents/MacOS/Orca", Name: "Orca", BundleID: "com.stablyai.orca",
+	})
+
+	item := func(rule core.Rule, rel string) safedelete.Item {
+		path := e.HomePath(filepath.FromSlash(rel))
+		envtest.Write(t, filepath.Join(path, "workspaces", "notes.txt"), 4096)
+
+		stamp, err := safedelete.Stamp(path)
+		require.NoError(t, err)
+
+		return safedelete.Item{Rule: rule, Finding: core.Finding{
+			Module: "test", RuleID: rule.ID, Path: path, Size: 4096, Files: 3,
+			Risk: rule.Risk, Disposal: rule.Disposal, Stamp: stamp,
+		}}
+	}
+
+	engine := safedelete.New(e)
+
+	plan := func(it safedelete.Item) plan {
+		require.NoError(t, engine.Plan([]safedelete.Item{it})[0].Err, "the engine itself accepts the entry")
+
+		return makePlan(context.Background(), e, engine, checkInput{items: []safedelete.Item{it}}, nil)
+	}
+
+	// The rule of the disk usage analyzer: the home folder, to the Trash.
+	// It names no owner and does not name its entries after one.
+	own := core.Rule{
+		ID: "diskusage-trash", Risk: core.RiskCaution, Caution: "x", Disposal: core.DisposalTrash,
+		Roots: []core.Root{{Path: e.Home}},
+	}
+
+	for _, rel := range []string{"orca", "Documents/Orca", "Documents/com.stablyai.orca"} {
+		p := plan(item(own, rel))
+		require.Empty(t, p.refused, "%s: refused", rel)
+		require.Len(t, p.items, 1, rel)
+	}
+
+	// A rule whose entries are named after their owner says so, and
+	// there the name counts: the cache of an application that runs.
+	caches := core.Rule{
+		ID: "user-caches", Risk: core.RiskSafe, Disposal: core.DisposalPermanent, OwnerByName: true,
+		Roots: []core.Root{{Path: e.HomePath("Library", "Caches")}},
+	}
+
+	for _, rel := range []string{"Library/Caches/com.stablyai.orca", "Library/Caches/Orca"} {
+		p := plan(item(caches, rel))
+		require.Len(t, p.refused, 1, rel)
+		require.ErrorIs(t, p.refused[0].Err, errStarted, rel)
+		assert.Empty(t, p.items, rel)
+	}
+
+	p := plan(item(caches, "Library/Caches/com.example.other"))
+	assert.Len(t, p.items, 1, "the cache of an application that does not run goes")
+
+	// And a rule that names its owner is held to that owner, whatever
+	// its entries are called.
+	owned := core.Rule{
+		ID: "orca-data", Risk: core.RiskSafe, Disposal: core.DisposalPermanent,
+		Roots: []core.Root{{Path: e.HomePath("Library", "Application Support")}},
+		Apps:  []core.App{{Name: "Orca", BundleIDs: []string{"com.stablyai.orca"}}},
+	}
+
+	p = plan(item(owned, "Library/Application Support/Workspaces"))
+	require.Len(t, p.refused, 1)
+	require.ErrorIs(t, p.refused[0].Err, errStarted)
 }

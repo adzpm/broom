@@ -172,7 +172,7 @@ func TestFilesInsidePackagesAreNotOffered(t *testing.T) {
 			assert.Equal(t, int64(1), res.Stats.Skipped[SkipPackage])
 
 			// Nor can its inside be added as a folder to search.
-			_, why := resolveFolder(e, newSkipper(e, config.Config{}, nil), e.HomePath("Documents", pkg, "media"))
+			_, why := resolveFolder(e, newSkipper(e, config.Config{}, nil, nil), e.HomePath("Documents", pkg, "media"))
 			assert.Equal(t, whyPackage, why)
 		})
 	}

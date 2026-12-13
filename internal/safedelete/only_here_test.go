@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -77,6 +78,18 @@ var allowed = map[string]map[string]string{
 	},
 }
 
+// onlyWith narrows what a file may ask of a program it runs: the first
+// argument of every call must be one of the words given here, written
+// out where the call stands. launchctl can change what the Mac does
+// after the next login; the uninstaller only asks it what is loaded,
+// and that is held to here, not left to a comment. The one file that
+// may run a launchctl command that changes anything is
+// internal/launchd/system.go, which takes its arguments from
+// Client.Apply.
+var onlyWith = map[string]map[string][]string{
+	"internal/modules/uninstall/tools.go": {"launchctlPath": {"list"}},
+}
+
 // TestOnlyTheEngineRemovesFiles reads every production source file of
 // the module and fails when one outside this package can remove or
 // move a file.
@@ -142,7 +155,7 @@ func violations(t *testing.T, path, rel string) []string {
 
 	var out []string
 
-	commands, bad := allowedCommands(fset, file, imports, allowed[rel])
+	commands, bad := allowedCommands(fset, file, imports, allowed[rel], onlyWith[rel])
 	out = append(out, bad...)
 
 	for _, imp := range file.Imports {
@@ -222,6 +235,7 @@ func identName(id *ast.Ident, ok bool) string {
 // as an absolute path. Programs that are not are reported.
 func allowedCommands(
 	fset *token.FileSet, file *ast.File, imports map[string]string, programs map[string]string,
+	verbs map[string][]string,
 ) (map[*ast.SelectorExpr]bool, []string) {
 	ok := make(map[*ast.SelectorExpr]bool)
 
@@ -264,12 +278,42 @@ func allowedCommands(
 		} else {
 			bad = append(bad, fset.Position(call.Pos()).String()+": runs a program that is not one of "+
 				strings.Join(slices.Sorted(maps.Values(programs)), ", "))
+
+			return true
+		}
+
+		// A program held to certain words: the first argument is one of
+		// them, as a literal at the call.
+		if words, held := verbs[program.Name]; held && !slices.Contains(words, firstWord(call.Args[arg+1:])) {
+			bad = append(bad, fset.Position(call.Pos()).String()+": "+paths[program.Name]+
+				" may only be run here with "+strings.Join(words, ", ")+" as its first argument")
 		}
 
 		return true
 	})
 
 	return ok, bad
+}
+
+// firstWord returns the first argument of a command when it is written
+// out as a string at the call, and nothing otherwise: a variable, a
+// slice spread with "..." or no argument at all cannot be vouched for.
+func firstWord(args []ast.Expr) string {
+	if len(args) == 0 {
+		return ""
+	}
+
+	lit, isLit := args[0].(*ast.BasicLit)
+	if !isLit || lit.Kind != token.STRING {
+		return ""
+	}
+
+	word, err := strconv.Unquote(lit.Value)
+	if err != nil {
+		return ""
+	}
+
+	return word
 }
 
 // moduleRoot finds the directory that holds go.mod.
@@ -387,4 +431,57 @@ func good(dir string) {
 	require.NoError(t, os.WriteFile(path, []byte(source), 0o600))
 
 	assert.Empty(t, violations(t, path, "internal/good/good.go"))
+}
+
+// From the integration review of main: the uninstaller is allowed
+// /bin/launchctl, and that it only ever lists was a convention. The
+// check holds the first argument now: anything but "list" there, or
+// an argument that is not written out at the call, is a violation.
+func TestTheCheckHoldsLaunchctlToListing(t *testing.T) {
+	const rel = "internal/modules/uninstall/tools.go"
+
+	header := `package uninstall
+
+import (
+	"context"
+	"os/exec"
+)
+
+const launchctlPath = "/bin/launchctl"
+
+`
+
+	for name, tt := range map[string]struct {
+		body string
+		bad  int
+	}{
+		"listing": {
+			`func loaded(ctx context.Context) { _ = exec.CommandContext(ctx, launchctlPath, "list") }`, 0,
+		},
+		"unloading a service": {
+			`func bad(ctx context.Context) { _ = exec.CommandContext(ctx, launchctlPath, "bootout", "gui/501/x") }`, 1,
+		},
+		"disabling one, without a context": {
+			`func bad() { _ = exec.Command(launchctlPath, "disable", "gui/501/x") }`, 1,
+		},
+		"a verb that is not written out": {
+			`func bad(ctx context.Context, verb string) { _ = exec.CommandContext(ctx, launchctlPath, verb) }`, 1,
+		},
+		"arguments from somewhere else": {
+			`func bad(ctx context.Context, args []string) { _ = exec.CommandContext(ctx, launchctlPath, args...) }`, 1,
+		},
+		"no argument at all": {
+			`func bad(ctx context.Context) { _ = exec.CommandContext(ctx, launchctlPath) }`, 1,
+		},
+	} {
+		path := filepath.Join(t.TempDir(), "tools.go")
+		require.NoError(t, os.WriteFile(path, []byte(header+tt.body+"\n"), 0o600))
+
+		found := violations(t, path, rel)
+		assert.Len(t, found, tt.bad, "%s: %v", name, found)
+	}
+
+	// The real file is held to the same.
+	require.Equal(t, []string{"list"}, onlyWith[rel]["launchctlPath"])
+	assert.Empty(t, violations(t, filepath.Join(moduleRoot(t), filepath.FromSlash(rel)), rel))
 }

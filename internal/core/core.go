@@ -144,6 +144,14 @@ type Rule struct {
 	// Apps own the data. A finding of a rule whose app is running is
 	// marked and never selected silently.
 	Apps []App
+	// OwnerByName says that the entries of the rule are named after the
+	// application that owns them, by bundle identifier or by name: the
+	// folders in ~/Library/Caches and ~/Library/Logs are, and so are the
+	// leftovers of removed applications. Only then does
+	// an entry whose name is that of a running application count as in
+	// use. For every other rule a name says nothing about who owns the
+	// entry: ~/orca is not Orca's because Orca runs.
+	OwnerByName bool
 	// Guard, when set, is asked by the engine right before it acts on
 	// a finding of the rule, after every check of its own has passed.
 	// An error leaves the entry alone and is the reason reported. It

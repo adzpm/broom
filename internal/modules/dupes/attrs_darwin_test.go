@@ -146,8 +146,15 @@ func TestAFolderTheFinderShowsAsOneFileIsAPackage(t *testing.T) {
 	// Without the flag it is a folder.
 	require.Len(t, find(t, e, config.Config{}).Groups, 1)
 
-	info := make([]byte, finderInfoSize)
-	info[flagsOffset] = hasBundle >> 8
+	// The extended attribute in which the Finder keeps its flags for a
+	// folder: 32 bytes, the flags at offset 8, "has bundle" among them.
+	const (
+		finderInfo  = "com.apple.FinderInfo"
+		flagsOffset = 8
+	)
+
+	info := make([]byte, 32)
+	info[flagsOffset] = 0x20 // kHasBundle, 0x2000 in the two bytes of the flags
 
 	require.NoError(t, unix.Setxattr(e.HomePath("Pictures", "My Library"), finderInfo, info, 0))
 
@@ -155,7 +162,7 @@ func TestAFolderTheFinderShowsAsOneFileIsAPackage(t *testing.T) {
 	assert.Empty(t, res.Groups)
 	assert.Equal(t, int64(1), res.Stats.Skipped[SkipPackage])
 
-	_, why := resolveFolder(e, newSkipper(e, config.Config{}, nil), e.HomePath("Pictures", "My Library", "originals"))
+	_, why := resolveFolder(e, newSkipper(e, config.Config{}, nil, nil), e.HomePath("Pictures", "My Library", "originals"))
 	assert.Equal(t, whyPackage, why)
 
 	// Another flag in the same field does not make it one.

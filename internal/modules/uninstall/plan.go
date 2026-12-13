@@ -115,6 +115,12 @@ func (s *survey) appItems(a *app) []item {
 		bundle.state, bundle.user, bundle.hold = stateInUse, a.running, a.reason
 	case blockFlagged:
 		bundle.state, bundle.stays, bundle.hold = stateKept, "locked in Finder", a.reason
+	case blockUnread:
+		// Listed, so that it is known why it is passed over; nothing is
+		// listed with it, because nothing can be told to be its own.
+		bundle.state, bundle.stays, bundle.hold = stateKept, "Info.plist not read", a.reason
+
+		return []item{bundle}
 	case blockSystem, blockLink, blockConfig:
 		return nil
 	}
@@ -266,6 +272,15 @@ func orphanRule(items []item, declared bool) core.Rule {
 			"none of their helpers, nothing Spotlight knows and no command line tool has. " +
 			"Taken one by one: in the interface, or by path with --path.",
 		Risk: core.RiskCaution, Caution: lossGone, Disposal: core.DisposalTrash,
+		// An orphan is named after the bundle identifier of the
+		// application that left it, and that is all that is known of its
+		// owner: there is no application here to name in Apps. The scan
+		// leaves an entry alone while a process with that identifier
+		// runs; the flow asks the same again right before its
+		// confirmation, for an application started since (from a disk
+		// image, where neither broom nor Spotlight looks), and it asks
+		// by name only for a rule that says so.
+		OwnerByName: true,
 	}
 
 	if declared {

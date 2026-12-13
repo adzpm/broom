@@ -93,7 +93,7 @@ func TestListCommand(t *testing.T) {
 	assert.Regexp(t, `(?m)^  broken\s+org\.oldtool\.helper\s`, out)
 	assert.Contains(t, out, "the program is gone: /Applications/OldTool.app/Contents/MacOS/helper")
 	assert.Contains(t, out, "Login items (System Settings > General > Login Items & Extensions)")
-	assert.Regexp(t, `(?m)^  on\s+Example\s+Example Inc \(EXAMPLE123\)$`, out)
+	assert.Regexp(t, `(?m)^  on\s+Example\s+Example Inc \(EXAMPLE123\), recorded by macOS$`, out)
 	assert.Contains(t, out, "Launch daemons (/Library/LaunchDaemons)")
 	assert.Contains(t, out, "macOS itself: 0 agents and 1 daemon under /System are not listed.")
 	assert.Contains(t, out, "5 items: 3 yours, 1 login, 1 daemons. 1 running, 1 not loaded, 1 on, 1 disabled, 1 broken.")

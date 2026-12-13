@@ -58,6 +58,9 @@ const (
 	blockFlagged
 	// blockConfig: the configuration excludes it or switches it off.
 	blockConfig
+	// blockUnread: its Info.plist is there and broom could not read it,
+	// so nothing tells what belongs to the application.
+	blockUnread
 )
 
 // app is one installed application.
@@ -90,6 +93,13 @@ type app struct {
 	copies []string
 	// store is set for an application from the Mac App Store.
 	store bool
+	// unread is set when the bundle has an Info.plist that could not be
+	// read: broken, too large, not a file, or written in the old text
+	// form, which broom does not read. The identifier is then unknown,
+	// not absent: the application is not offered, nothing is listed as
+	// its own, and no leftover is called an orphan while it is
+	// installed.
+	unread bool
 	// link is set when the entry is a symbolic link, not a bundle.
 	link bool
 	// target is where a link leads, with every link on the way
@@ -182,19 +192,30 @@ func readInfo(path string) (info, bool) {
 
 // bundleInfo reads the Info.plist of a bundle. An iOS application
 // installed on a Mac keeps it one level down, inside a wrapper.
-func bundleInfo(bundle string) info {
-	if in, ok := readInfo(filepath.Join(bundle, "Contents", "Info.plist")); ok {
-		return in
+//
+// It also reports whether the bundle has an Info.plist that could not
+// be read. That is not the same as having none: such a bundle has an
+// identifier, and broom does not know it. The reader takes the XML
+// and the binary form; the old text form (OpenStep), which macOS
+// still accepts, is one of the things it does not read.
+func bundleInfo(bundle string) (info, bool) {
+	own := filepath.Join(bundle, "Contents", "Info.plist")
+	if in, ok := readInfo(own); ok {
+		return in, false
 	}
+
+	unread := exists(own)
 
 	wrapped, _ := filepath.Glob(filepath.Join(globEscape(bundle), "Wrapper", "*"+appSuffix, "Info.plist"))
 	for _, path := range wrapped {
 		if in, ok := readInfo(path); ok {
-			return in
+			return in, false
 		}
+
+		unread = true
 	}
 
-	return info{}
+	return info{}, unread
 }
 
 // globMeta are the characters filepath.Glob and path.Match treat as
@@ -294,9 +315,9 @@ func inspect(e env.Env, path string, link bool) *app {
 	// (Nix puts every application into /Applications as a link), and
 	// what is named after it is its data, not a leftover. Reading is
 	// all that is done through a link.
-	in := bundleInfo(path)
+	in, unread := bundleInfo(path)
 
-	a.id = in.ID
+	a.id, a.unread = in.ID, unread
 	a.version = cmp.Or(in.Short, in.Version)
 
 	for _, other := range []string{in.Name, in.DisplayName} {
@@ -354,7 +375,9 @@ func innerBundles(bundle, id string) (helpers, all, paths []string) {
 
 			paths = append(paths, filepath.Join(base, entry.Name()))
 
-			inner := bundleInfo(filepath.Join(base, entry.Name())).ID
+			in, _ := bundleInfo(filepath.Join(base, entry.Name()))
+
+			inner := in.ID
 			if inner == "" || strings.EqualFold(inner, id) || containsFold(all, inner) {
 				continue
 			}

@@ -216,3 +216,39 @@ func TestSandboxWithoutAFileHasNothingLoaded(t *testing.T) {
 	writeFile(t, filepath.Join(e.Root, SimFile), "{not json")
 	assert.NotNil(t, SandboxSim(e))
 }
+
+// From the integration review of main: in a sandbox the uninstaller
+// read what launchd "has loaded" from a file of its own and the
+// startup items from launchd.json, and the two could disagree about
+// one agent. The simulation answers 'launchctl list' now, in the
+// words of the tool, and both ask it.
+func TestSimListsWhatIsLoadedInTheSessionOfTheUser(t *testing.T) {
+	sim := NewSim(501)
+
+	sim.Load("gui/501", "com.example.updater", SimService{PID: 4711})
+	sim.Load("gui/501", "com.example.sync", SimService{LastExit: "78"})
+	sim.Load("gui/501", "com.example.idle", SimService{})
+	sim.Load("system", "com.example.daemon", SimService{PID: 1})
+	sim.Load("user/501", "com.example.background", SimService{PID: 9})
+
+	assert.Equal(t, "PID\tStatus\tLabel\n"+
+		"-\t0\tcom.example.idle\n"+
+		"-\t78\tcom.example.sync\n"+
+		"4711\t0\tcom.example.updater\n", sim.List(), "the session of the user, and nothing of the others")
+
+	out, err := sim.Run(t.Context(), []string{toolLaunchctl, VerbList})
+	require.NoError(t, err)
+	assert.Equal(t, sim.List(), out.Stdout)
+	assert.Zero(t, out.Exit)
+	assert.Empty(t, sim.Changes(), "listing changes nothing")
+
+	// What was unloaded is no longer listed.
+	_, err = sim.Run(t.Context(), []string{toolLaunchctl, ActionBootout, "gui/501/com.example.sync"})
+	require.NoError(t, err)
+	assert.NotContains(t, sim.List(), "com.example.sync")
+
+	// With an argument it is not the command that lists.
+	out, err = sim.Run(t.Context(), []string{toolLaunchctl, VerbList, "extra", "words"})
+	require.NoError(t, err)
+	assert.NotZero(t, out.Exit)
+}

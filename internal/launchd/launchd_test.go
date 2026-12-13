@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -623,4 +624,34 @@ func TestLabelsMustDraw(t *testing.T) {
 	for _, label := range []string{"com.example.агент", "com.\u4f8b.agent", "com.example.café", "a", "A-b_c.1"} {
 		assert.True(t, ValidLabel(label), label)
 	}
+}
+
+// errKilled is what a tool that was stopped leaves behind.
+var errKilled = errors.New("signal: killed")
+
+// From the integration review of main. A command that changes launchd
+// is not interrupted when a run is stopped, and it still has a limit
+// of time: one that does not answer at all is stopped, and then
+// nobody knows whether it made its change. The failure says so, and
+// is told apart from a run that was canceled and from a tool that
+// could not be started.
+func TestACommandThatGaveNoAnswerSaysSo(t *testing.T) {
+	broken := errKilled
+
+	err := failure(toolLaunchctl, broken, context.DeadlineExceeded)
+	require.ErrorIs(t, err, ErrNoAnswer)
+	assert.Contains(t, err.Error(), "launchctl: did not answer and was stopped; whether it made its change is not known")
+	assert.Contains(t, err.Error(), commandTimeout.String())
+
+	err = failure(toolLaunchctl, broken, context.Canceled)
+	require.ErrorIs(t, err, context.Canceled)
+	require.NotErrorIs(t, err, ErrNoAnswer)
+
+	err = failure(toolCodesign, broken, nil)
+	require.ErrorIs(t, err, broken)
+	require.NotErrorIs(t, err, ErrNoAnswer)
+
+	// What a changing command is handed cannot be canceled by the run,
+	// and the limit is one a person would wait.
+	assert.LessOrEqual(t, commandTimeout, time.Minute)
 }

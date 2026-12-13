@@ -597,3 +597,94 @@ func TestRestoreNeedsTheCreationTimeOfTheLog(t *testing.T) {
 	assert.False(t, envtest.Exists(t, doc))
 	assert.Equal(t, "a", read(t, entry.TrashPath))
 }
+
+// The Trash holds two folders that were at the same path one after
+// the other. A file that left the first one before it was trashed
+// waits for that one, not for the most recent folder of the name: the
+// log tells them apart by where the file's own line stands.
+func TestRestoreWaitsForTheFolderTheEntryWasIn(t *testing.T) {
+	setup := func(t *testing.T) (*undoFixture, string, Trashed, Trashed, Trashed) {
+		t.Helper()
+
+		u := newUndoFixture(t)
+
+		dir := u.env.HomePath("Pictures", "album")
+		write(t, filepath.Join(dir, "first.jpg"), "first")
+		write(t, filepath.Join(dir, "kept.jpg"), "kept")
+
+		file := u.trash(filepath.Join(dir, "first.jpg"))
+		first := u.trash(dir)
+
+		// Another folder takes the name, and goes to the Trash as well.
+		write(t, filepath.Join(dir, "second.jpg"), "second")
+
+		return u, dir, file, first, u.trash(dir)
+	}
+
+	t.Run("the folder it was in, not the most recent one", func(t *testing.T) {
+		u, dir, file, first, second := setup(t)
+
+		check := u.engine.PlanRestore(items(false, file))[0]
+
+		var missing *FolderInTrashError
+
+		require.ErrorAs(t, check.Err, &missing)
+		assert.Equal(t, first.TrashPath, missing.Folder.TrashPath, "the folder the file was in")
+		assert.NotEqual(t, second.TrashPath, missing.Folder.TrashPath, "not the one trashed last")
+
+		checks, _ := u.agree(items(false, file, first))
+		require.NoError(t, checks[0].Err)
+		require.NoError(t, checks[1].Err)
+
+		assert.Equal(t, "first", read(t, filepath.Join(dir, "first.jpg")))
+		assert.Equal(t, "kept", read(t, filepath.Join(dir, "kept.jpg")), "what else was in its folder is back")
+		assert.NoFileExists(t, filepath.Join(dir, "second.jpg"), "the later folder stays where it is")
+		assert.Equal(t, "second", read(t, filepath.Join(second.TrashPath, "second.jpg")))
+	})
+
+	t.Run("put back and trashed again, it is still that folder", func(t *testing.T) {
+		u := newUndoFixture(t)
+
+		dir := u.env.HomePath("Pictures", "album")
+		write(t, filepath.Join(dir, "first.jpg"), "first")
+		write(t, filepath.Join(dir, "kept.jpg"), "kept")
+
+		file := u.trash(filepath.Join(dir, "first.jpg"))
+		first := u.trash(dir)
+
+		// The folder goes back and into the Trash once more: a new entry
+		// of the log, and the same folder.
+		require.NoError(t, u.restore(items(false, first)...)[0].Err)
+
+		again := u.trash(dir)
+		require.Equal(t, first.Ino, again.Ino)
+
+		// Then another folder takes the name and is trashed last of all.
+		write(t, filepath.Join(dir, "second.jpg"), "second")
+
+		second := u.trash(dir)
+
+		check := u.engine.PlanRestore(items(false, file))[0]
+
+		var missing *FolderInTrashError
+
+		require.ErrorAs(t, check.Err, &missing)
+		assert.Equal(t, again.Run, missing.Folder.Run, "the entry of the log that has the folder now")
+		assert.Equal(t, again.TrashPath, missing.Folder.TrashPath)
+		assert.NotEqual(t, second.TrashPath, missing.Folder.TrashPath)
+	})
+
+	t.Run("its own folder is gone from the Trash: the other one still stands in the way", func(t *testing.T) {
+		u, dir, file, first, second := setup(t)
+
+		require.NoError(t, os.RemoveAll(first.TrashPath))
+
+		check := u.engine.PlanRestore(items(false, file))[0]
+
+		var missing *FolderInTrashError
+
+		require.ErrorAs(t, check.Err, &missing, "an empty folder is not made in place of one in the Trash")
+		assert.Equal(t, second.TrashPath, missing.Folder.TrashPath)
+		assert.NoDirExists(t, dir)
+	})
+}

@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/launchd"
 )
 
 // signature is what the code signature of an application says.
@@ -61,7 +62,8 @@ func factsFor(e env.Env) facts {
 }
 
 // FactsFile is the name of the file, in the root of a sandbox, that
-// says what the tools of macOS would say there.
+// says what codesign, Spotlight and mdls would say there. What launchd
+// has loaded is in launchd.SimFile, for every module that asks.
 const FactsFile = "uninstall.json"
 
 // fixture is the content of the facts file of a sandbox.
@@ -74,14 +76,14 @@ type fixture struct {
 	// Elsewhere lists bundle identifiers of applications installed
 	// where broom does not look.
 	Elsewhere []string `json:"elsewhere"`
-	// Agents are the loaded launch agents: label to process ID, zero
-	// for one that is loaded and not running.
-	Agents map[string]int `json:"agents"`
 	// Commands are names of executables on PATH and of Homebrew
 	// formulae.
 	Commands []string `json:"commands"`
 
 	root string
+	// env is the sandbox: what launchd has loaded there is not in this
+	// file, see agents.
+	env env.Env
 }
 
 type fixtureSignature struct {
@@ -93,7 +95,7 @@ type fixtureSignature struct {
 // loadFixture reads the facts file of a sandbox. A sandbox without
 // one has no signatures and no launchd, and Spotlight knows nothing.
 func loadFixture(e env.Env) *fixture {
-	fx := &fixture{root: e.Root}
+	fx := &fixture{root: e.Root, env: e}
 
 	data, err := os.ReadFile(e.SysPath(FactsFile))
 	if err == nil {
@@ -133,8 +135,15 @@ func (f *fixture) elsewhere(context.Context) (map[string][]string, bool) {
 	return out, true
 }
 
+// agents asks the launchd of the sandbox, the simulation the startup
+// items ask as well: what is loaded there comes from launchd.json in
+// the sandbox root and from the sandbox's own log, replayed. One
+// source for both modules, as on the real machine, where both ask
+// launchd: the uninstaller cannot hold an agent back as loaded which
+// the startup items then remove as not loaded. The answer is read the
+// way the real tool's is, from the table 'launchctl list' prints.
 func (f *fixture) agents(context.Context) (map[string]int, bool) {
-	return f.Agents, true
+	return parseLaunchctl([]byte(launchd.SandboxSim(f.env).List())), true
 }
 
 func (f *fixture) commands(context.Context) (map[string]bool, bool) {
