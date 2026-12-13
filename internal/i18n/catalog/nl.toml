@@ -351,6 +351,8 @@ holds_never_moved = "bevat {path}, dat broom nooit verplaatst ({reason})"
 holds_protected = "bevat {path}, dat {protected} is ({reason})"
 
 [data.engine]
+started = "het programma ervan is gestart sinds de scan"
+opened = "sinds de scan geopend door een lopend proces, nu als in gebruik gemarkeerd"
 holds_mount = "er is een ander volume in geladen: {path}"
 unchecked = "kon niet alles doorzoeken om te controleren wat het bevat: {detail}"
 locked = "kan niet worden verplaatst: het is geblokkeerd (Finder: Info, Geblokkeerd)"
@@ -641,6 +643,7 @@ blocked = "in de Prullenmand, kan niet worden teruggezet: {reason}"
 full_disk_access = "Geen toegang. Geef je terminal 'Volledige schijftoegang' in Systeeminstellingen > Privacy en beveiliging en scan daarna opnieuw."
 
 [data.note]
+partly_read_item = "Een deel kon niet worden gelezen; de grootte is een ondergrens. {hint}"
 partly_read = "Een deel van dit onderdeel kon niet worden gelezen; de grootte is een ondergrens. {hint}"
 macos_service = "Een macOS-service houdt deze cache vast en draait altijd. Hij is niet voor je gekozen."
 maybe_running = "een programma dat misschien geopend is"
@@ -773,6 +776,15 @@ limits_heading = "Limieten van de scan"
 limits_hint = "Groottes zoals 100MB of 1.5GB. Leeftijden zoals 1y, 18m (maanden), 6w of 90d. De leeftijd van een bestand volgt het laatste moment van openen of lezen, waar de schijf dat vastlegt, anders het laatste moment van wijzigen."
 
 [data.large]
+note_open_unknown = "De lijst met geopende bestanden is niet beschikbaar, dus dit bestand is niet voor je gekozen."
+note_open_in = "Geopend in {app}."
+note_hard_links = "Dit bestand heeft {count} namen (harde links); er een naar de Prullenmand verplaatsen maakt geen ruimte vrij zolang er nog een blijft."
+note_age_unknown = "Wanneer het voor het laatst is gebruikt, is niet bekend: macOS heeft geen opening vastgelegd, en de datums zeggen het niet."
+note_age_by = "Leeftijd volgens {basis}."
+basis_opened = "de datum van het laatste openen, zoals macOS die vastlegde"
+basis_modified = "de laatste wijziging; macOS heeft geen latere opening vastgelegd"
+basis_none = "niets betrouwbaars"
+no_open_files = "de lijst met geopende bestanden is niet beschikbaar"
 unknown_holder = "een proces dat het misschien open heeft"
 not_an_age = "ongeldige instelling: {value} is geen leeftijd zoals 1y, 18m (maanden), 6w of 90d"
 
@@ -1058,6 +1070,8 @@ already_gone = "{name} was al weg."
 seconds = "{seconds}s"
 
 [data.diskusage]
+unread = "broom kon het niet lezen, dus de grootte is onbekend"
+missing = "het bestaat niet"
 apfs = "APFS: wisbare ruimte en snapshots maken deze totalen bij benadering, en de volumes van één container delen de vrije ruimte. broom kan wisbare ruimte niet lezen zonder macOS-frameworks, dus ze wordt niet getoond."
 home_folder = "Thuismap"
 whole_disk = "Hele schijf"
@@ -1174,6 +1188,14 @@ apple_signed = "Onderdeel van macOS: Apple heeft het ondertekend als een deel va
 apple_unread = "Van Apple zelf, en de handtekening kon niet worden gelezen: behandeld als onderdeel van macOS."
 
 [startup]
+raw_cut.one = "{text}… ({count} byte in totaal)"
+raw_cut.other = "{text}… ({count} bytes in totaal)"
+raw_more.one = "… en nog {count} regel, niet getoond"
+raw_more.other = "… en nog {count} regels, niet getoond"
+raw_data.one = "({count} byte aan gegevens)"
+raw_data.other = "({count} bytes aan gegevens)"
+raw_same.one = "(dezelfde {count} byte als op regel {line})"
+raw_same.other = "(dezelfde {count} bytes als op regel {line})"
 reading = "Startonderdelen lezen"
 looked_at = "{done} van {total} bekeken"
 nothing = "Hier start niets vanzelf"

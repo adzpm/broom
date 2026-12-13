@@ -351,6 +351,8 @@ holds_never_moved = "innehåller {path}, som broom aldrig flyttar ({reason})"
 holds_protected = "innehåller {path}, som är {protected} ({reason})"
 
 [data.engine]
+started = "dess program startades efter genomsökningen"
+opened = "öppnad av en process som körs efter genomsökningen, nu markerad som används"
 holds_mount = "en annan volym är monterad i den: {path}"
 unchecked = "kunde inte titta igenom allt för att kontrollera vad den innehåller: {detail}"
 locked = "kan inte flyttas: den är låst (Finder: Visa info, Låst)"
@@ -641,6 +643,7 @@ blocked = "i Papperskorgen, kan inte läggas tillbaka: {reason}"
 full_disk_access = "Ingen åtkomst. Ge din terminal Full hårddiskåtkomst i Systeminställningar > Integritet och säkerhet och sök sedan igen."
 
 [data.note]
+partly_read_item = "En del kunde inte läsas; storleken är en nedre gräns. {hint}"
 partly_read = "En del av det här objektet kunde inte läsas; dess storlek är en nedre gräns. {hint}"
 macos_service = "En macOS-tjänst håller den här cachen och körs alltid. Den är inte vald åt dig."
 maybe_running = "ett program som kanske körs"
@@ -773,6 +776,15 @@ limits_heading = "Gränser för genomsökningen"
 limits_hint = "Storlekar som 100MB eller 1.5GB. Åldrar som 1y, 18m (månader), 6w eller 90d. En fils ålder går efter när den senast öppnades eller lästes där disken registrerar det, annars efter när den senast ändrades."
 
 [data.large]
+note_open_unknown = "Listan över öppna filer är inte tillgänglig, så den här filen är inte vald åt dig."
+note_open_in = "Öppen i {app}."
+note_hard_links = "Den här filen har {count} namn (hårdlänkar); att flytta ett till Papperskorgen frigör inget utrymme så länge ett annat finns kvar."
+note_age_unknown = "När den användes senast är okänt: macOS har ingen uppgift om att den öppnats, och datumen säger det inte."
+note_age_by = "Åldern går efter {basis}."
+basis_opened = "datumet då macOS registrerade att den öppnades senast"
+basis_modified = "dess senaste ändring; macOS har ingen senare uppgift om att den öppnats"
+basis_none = "inget tillförlitligt"
+no_open_files = "listan över öppna filer är inte tillgänglig"
 unknown_holder = "en process som kan ha den öppen"
 not_an_age = "felaktig inställning: {value} är ingen ålder som 1y, 18m (månader), 6w eller 90d"
 
@@ -1058,6 +1070,8 @@ already_gone = "{name} var redan borta."
 seconds = "{seconds}s"
 
 [data.diskusage]
+unread = "broom kunde inte läsa den, så dess storlek är okänd"
+missing = "den finns inte"
 apfs = "APFS: rensningsbart utrymme och ögonblicksbilder gör de här summorna ungefärliga, och volymerna i en container delar det lediga utrymmet. broom kan inte läsa rensningsbart utrymme utan macOS-ramverk, så det visas inte."
 home_folder = "Hemmapp"
 whole_disk = "Hela disken"
@@ -1174,6 +1188,14 @@ apple_signed = "Del av macOS: Apple signerade det som en del av systemet."
 apple_unread = "Apples eget, och dess signatur kunde inte läsas: behandlas som en del av macOS."
 
 [startup]
+raw_cut.one = "{text}… ({count} byte totalt)"
+raw_cut.other = "{text}… ({count} byte totalt)"
+raw_more.one = "… och {count} rad till, visas inte"
+raw_more.other = "… och {count} rader till, visas inte"
+raw_data.one = "({count} byte data)"
+raw_data.other = "({count} byte data)"
+raw_same.one = "(samma {count} byte som på rad {line})"
+raw_same.other = "(samma {count} byte som på rad {line})"
 reading = "Läser startobjekt"
 looked_at = "{done} av {total} granskade"
 nothing = "Inget här startar av sig självt"

@@ -351,6 +351,8 @@ holds_never_moved = "enthält {path}, das broom nie verschiebt ({reason})"
 holds_protected = "enthält {path}, das {protected} ist ({reason})"
 
 [data.engine]
+started = "sein Programm wurde seit dem Scan gestartet"
+opened = "seit dem Scan von einem laufenden Prozess geöffnet, jetzt als in Benutzung markiert"
 holds_mount = "darin ist ein anderes Volume eingebunden: {path}"
 unchecked = "konnte nicht alles durchsehen, um zu prüfen, was es enthält: {detail}"
 locked = "kann nicht verschoben werden: es ist geschützt (Finder: Informationen, Geschützt)"
@@ -641,6 +643,7 @@ blocked = "im Papierkorb, kann nicht zurückgelegt werden: {reason}"
 full_disk_access = "Kein Zugriff. Erlauben Sie Ihrem Terminal „Vollständiger Festplattenzugriff“ in Systemeinstellungen > Datenschutz & Sicherheit und scannen Sie erneut."
 
 [data.note]
+partly_read_item = "Ein Teil konnte nicht gelesen werden; seine Größe ist eine Untergrenze. {hint}"
 partly_read = "Ein Teil dieses Objekts konnte nicht gelesen werden; seine Größe ist eine Untergrenze. {hint}"
 macos_service = "Ein macOS-Dienst hält diesen Cache und läuft immer. Er ist nicht vorgewählt."
 maybe_running = "ein Programm, das vielleicht läuft"
@@ -773,6 +776,15 @@ limits_heading = "Grenzen des Scans"
 limits_hint = "Größen wie 100MB oder 1.5GB. Alter wie 1y, 18m (Monate), 6w oder 90d. Das Alter einer Datei richtet sich nach dem letzten Öffnen oder Lesen, wo der Datenträger es festhält, sonst nach der letzten Änderung."
 
 [data.large]
+note_open_unknown = "Die Liste der geöffneten Dateien ist nicht verfügbar, darum ist diese Datei nicht vorgewählt."
+note_open_in = "Geöffnet in {app}."
+note_hard_links = "Diese Datei hat {count} Namen (Hardlinks); einen in den Papierkorb zu legen gibt keinen Platz frei, solange ein anderer bleibt."
+note_age_unknown = "Wann sie zuletzt benutzt wurde, ist unbekannt: macOS hat kein Öffnen festgehalten, und ihre Daten sagen es nicht."
+note_age_by = "Alter nach {basis}."
+basis_opened = "dem Datum, das macOS als letztes Öffnen festgehalten hat"
+basis_modified = "ihrer letzten Änderung; macOS hat kein späteres Öffnen festgehalten"
+basis_none = "nichts Verlässlichem"
+no_open_files = "die Liste der geöffneten Dateien ist nicht verfügbar"
 unknown_holder = "ein Prozess, der sie vielleicht geöffnet hat"
 not_an_age = "ungültige Einstellung: {value} ist kein Alter wie 1y, 18m (Monate), 6w oder 90d"
 
@@ -1058,6 +1070,8 @@ already_gone = "{name} war schon weg."
 seconds = "{seconds} s"
 
 [data.diskusage]
+unread = "broom konnte es nicht lesen, darum ist seine Größe unbekannt"
+missing = "es existiert nicht"
 apfs = "APFS: Löschbarer Speicher und Schnappschüsse machen diese Summen ungefähr, und die Volumes eines Containers teilen sich den freien Platz. broom kann löschbaren Speicher ohne macOS-Frameworks nicht lesen, darum wird er nicht gezeigt."
 home_folder = "Benutzerordner"
 whole_disk = "Ganze Festplatte"
@@ -1174,6 +1188,14 @@ apple_signed = "Teil von macOS: Apple hat es als Teil des Systems signiert."
 apple_unread = "Von Apple, und seine Signatur konnte nicht gelesen werden: als Teil von macOS behandelt."
 
 [startup]
+raw_cut.one = "{text}… ({count} Byte insgesamt)"
+raw_cut.other = "{text}… ({count} Byte insgesamt)"
+raw_more.one = "… und {count} weitere Zeile, nicht angezeigt"
+raw_more.other = "… und {count} weitere Zeilen, nicht angezeigt"
+raw_data.one = "({count} Byte Daten)"
+raw_data.other = "({count} Byte Daten)"
+raw_same.one = "(dieselben {count} Byte wie in Zeile {line})"
+raw_same.other = "(dieselben {count} Byte wie in Zeile {line})"
 reading = "Startobjekte werden gelesen"
 looked_at = "{done} von {total} angesehen"
 nothing = "Hier startet nichts von selbst"
