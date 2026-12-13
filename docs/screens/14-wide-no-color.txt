@@ -26,15 +26,15 @@
   [ ]   ▸ Go module cache  caution                                           1 item    614 kB│
   [x]   ▸ Gradle caches                                                      1 item    4.5 MB│
   [ ]   ▸ Maven local repository  caution                                    1 item    922 kB│
-  [x]   ▸ JetBrains caches                                                   1 item    6.8 MB│
-  [x]   ▸ Android Studio caches                                              1 item    3.8 MB│
-  [ ] ▾ Other                                                                1 item	15 MB│
-  [ ]   ▸ iOS device backups  caution                                        1 item	15 MB│
+  [x]   ▸ JetBrains indexes                                                  1 item    6.8 MB│
+  [x]   ▸ Android Studio indexes                                             1 item    3.8 MB│
+  [ ] ▾ Other                                                               2 items	25 MB│
+  [ ]   ▸ iOS device backups  caution                                       2 items	25 MB│
                                                                                              │
                                                                                              │
                                                                                              │
                                                                                              │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Selected 18 of 34 · ≈ 76 MB
+ Selected 18 of 35 · ≈ 76 MB
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

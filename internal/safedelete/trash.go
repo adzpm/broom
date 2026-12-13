@@ -13,7 +13,9 @@ import (
 const maxTrashNames = 1000
 
 // trash moves a validated entry into the Trash and returns where it
-// went.
+// went. Before each attempt it calls announce with the exact path the
+// entry is about to get, and does not move when that fails: the log
+// knows the destination before the entry is there.
 //
 // The move is a rename by descriptor into the Trash folder of the
 // entry's volume, refusing to replace anything. That keeps it inside
@@ -21,7 +23,7 @@ const maxTrashNames = 1000
 // is followed), needs no cgo and no permission prompt, and works
 // inside a sandbox root. The price: Finder's "Put Back" does not know
 // where the entry came from. The removal log does.
-func (e *Engine) trash(t *target) (string, error) {
+func (e *Engine) trash(t *target, announce func(dest string) error) (string, error) {
 	dir, err := e.trashDir(t, true)
 	if err != nil {
 		return "", err
@@ -33,10 +35,25 @@ func (e *Engine) trash(t *target) (string, error) {
 		return "", ErrAlreadyTrashed
 	}
 
-	for attempt := range maxTrashNames {
-		dest := filepath.Join(dir, trashName(t.name, attempt, e.env.Now().Format("15.04.05")))
+	clock := e.env.Now().Format("15.04.05")
 
-		err := renameExcl(t.dir, t.name, dest)
+	for attempt := range maxTrashNames {
+		dest := filepath.Join(dir, trashName(t.name, attempt, clock))
+
+		// A name that is taken is not worth announcing. The rename
+		// below still refuses to replace one that appears meanwhile.
+		var taken unix.Stat_t
+		if unix.Lstat(dest, &taken) == nil {
+			continue
+		}
+
+		err := announce(dest)
+		if err != nil {
+			return "", err
+		}
+
+		err = renameExcl(t.dir, t.name, dest)
+
 		switch {
 		case err == nil:
 			return dest, nil

@@ -32,11 +32,14 @@ const (
 // LogRecord is one line of the removal log. Every item of a run gets a
 // "done" record with the outcome; an item the engine went on to act on
 // has a "start" record before it, so that a run that was killed in the
-// middle still shows what it was doing.
+// middle still shows what it was doing. (A move to the Trash that found
+// its name taken at the last moment has one "start" record per name it
+// tried; the last one is where the entry went.)
 //
 // Path is always the original absolute path of the entry. For an entry
 // moved to the Trash, TrashPath is the exact path it has there, and
-// Dev and Ino identify it, so it can be put back without guessing.
+// Dev, Ino and Born identify it, so it can be put back without
+// guessing.
 type LogRecord struct {
 	Version int       `json:"v"`
 	Time    time.Time `json:"time"`
@@ -51,14 +54,23 @@ type LogRecord struct {
 	Disposal string `json:"disposal"`
 	Dev      uint64 `json:"dev"`
 	Ino      uint64 `json:"ino"`
+	// Born is the creation time of the entry in nanoseconds, where the
+	// filesystem records one. Device numbers of external volumes change
+	// between restarts and inode numbers are reused; the creation time
+	// tells the entry from another one with the same numbers.
+	Born int64 `json:"born,omitempty"`
+	// TrashPath is the exact path of the entry in the Trash. A "start"
+	// record carries the path the entry is about to be moved to, so it
+	// is known even when the outcome line was never written; the "done"
+	// record of a trashed entry repeats it.
+	TrashPath string `json:"trash_path,omitempty"`
 
 	// The rest is set on "done" records only.
 
-	Result    string `json:"result,omitempty"`
-	Freed     int64  `json:"freed,omitempty"`
-	Entries   int64  `json:"entries,omitempty"`
-	TrashPath string `json:"trash_path,omitempty"`
-	Error     string `json:"error,omitempty"`
+	Result  string `json:"result,omitempty"`
+	Freed   int64  `json:"freed,omitempty"`
+	Entries int64  `json:"entries,omitempty"`
+	Error   string `json:"error,omitempty"`
 	// For a directory removed only in part: the entries directly inside
 	// that are gone, the entries that stayed with the reason, and how
 	// many more of each the lists do not name.
@@ -128,12 +140,17 @@ func (l *removalLog) record(now time.Time, event string, seq int, it Item) LogRe
 		Disposal: string(it.Finding.Disposal),
 		Dev:      it.Finding.Stamp.Dev,
 		Ino:      it.Finding.Stamp.Ino,
+		Born:     it.Finding.Stamp.Born,
 	}
 }
 
-// start records that an item is about to be touched.
-func (l *removalLog) start(now time.Time, seq int, it Item) error {
-	return l.write(l.record(now, EventStart, seq, it))
+// start records that an item is about to be touched: removed, or
+// moved to trashPath when that is not empty.
+func (l *removalLog) start(now time.Time, seq int, it Item, trashPath string) error {
+	rec := l.record(now, EventStart, seq, it)
+	rec.TrashPath = trashPath
+
+	return l.write(rec)
 }
 
 // done records what happened to an item.

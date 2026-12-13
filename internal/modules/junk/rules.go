@@ -292,12 +292,17 @@ func (b *builder) packageManagers() {
 		b.at(".cargo/registry/src", "*"))
 }
 
-// ideCaches are the folders of a JetBrains IDE's system directory that
-// hold nothing but what the IDE rebuilds: caches, indexes and
-// temporary files. The system directory also holds Local History (the
-// IDE's record of every edit, which people recover lost work from) and
-// test history, so it is never taken as a whole.
-var ideCaches = []string{"caches", "index", "tmp"}
+// ideRebuilt are the only folders of a JetBrains IDE's system directory
+// the rules take: the search indexes and the temporary files, which
+// the IDE rebuilds without losing anything.
+//
+// Everything else there stays. In particular "caches" is not a cache
+// to throw away: it is the IDE's virtual file system (content.dat,
+// records.dat), where Local History keeps the content of every
+// revision, and an IDE that finds it rebuilt deletes Local History on
+// its next start. Local History is the IDE's record of every edit,
+// which people recover lost work from.
+var ideRebuilt = []string{"index", "tmp"}
 
 func (b *builder) ides() {
 	jetbrains := core.App{
@@ -306,25 +311,27 @@ func (b *builder) ides() {
 		Except:       []string{"com.jetbrains.toolbox"}, // the launcher, not an IDE
 	}
 
-	caches := make([]target, 0, len(ideCaches))
-	studio := make([]target, 0, len(ideCaches))
+	ides := make([]target, 0, len(ideRebuilt))
+	studio := make([]target, 0, len(ideRebuilt))
 
-	for _, dir := range ideCaches {
-		caches = append(caches, b.at("Library/Caches/JetBrains", "*/"+dir))
+	for _, dir := range ideRebuilt {
+		ides = append(ides, b.at("Library/Caches/JetBrains", "*/"+dir))
 		studio = append(studio, b.at("Library/Caches/Google", "AndroidStudio*/"+dir))
 	}
 
-	b.add(safe("jetbrains-caches", "JetBrains caches", catDev,
-		"Caches, indexes and temporary files of JetBrains IDEs. An IDE rebuilds them on the next start, "+
-			"which takes a while. Local History is left alone.",
+	const kept = " Nothing else of the IDE is touched: its file system cache and Local History stay."
+
+	b.add(safe("jetbrains-caches", "JetBrains indexes", catDev,
+		"The index and tmp folders of JetBrains IDEs: search indexes and temporary files. "+
+			"An IDE builds its indexes again on the next start, which takes a while."+kept,
 		jetbrains),
-		caches...)
+		ides...)
 	b.add(safe("jetbrains-logs", "JetBrains logs", catDev,
 		"Log files of JetBrains IDEs.", jetbrains),
 		b.at("Library/Logs/JetBrains", "*"))
-	b.add(safe("android-studio-caches", "Android Studio caches", catDev,
-		"Caches, indexes and temporary files of Android Studio. It rebuilds them on the next start, "+
-			"which takes a while. Local History is left alone.",
+	b.add(safe("android-studio-caches", "Android Studio indexes", catDev,
+		"The index and tmp folders of Android Studio: search indexes and temporary files. "+
+			"It builds its indexes again on the next start, which takes a while."+kept,
 		app("Android Studio", "com.google.android.studio", "Android Studio.app")),
 		studio...)
 }

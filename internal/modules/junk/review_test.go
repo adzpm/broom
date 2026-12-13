@@ -34,10 +34,11 @@ func ruleByID(t *testing.T, e env.Env, id string) core.Rule {
 	return core.Rule{}
 }
 
-// The IDE cache rules take only the folders an IDE rebuilds. Local
-// History, the IDE's record of every edit, is in the same directory
-// and is never theirs.
-func TestIDECachesLeaveLocalHistoryAlone(t *testing.T) {
+// The IDE rules take only the index and tmp folders of an IDE's system
+// directory. Local History, the IDE's record of every edit, is in the
+// same directory, and so is the file system cache ("caches") that it
+// keeps its revisions in: neither is ever theirs.
+func TestIDERulesLeaveLocalHistoryAndTheFileSystemCacheAlone(t *testing.T) {
 	e := envtest.New(t) // no IDE is running
 
 	studio := "Library/Caches/Google/AndroidStudio2026.2.2/"
@@ -46,44 +47,102 @@ func TestIDECachesLeaveLocalHistoryAlone(t *testing.T) {
 	tree(t, e, map[string]int{
 		studio + "LocalHistory/changes.storageData": 64 * 1024,
 		studio + "testHistory/run.xml":              64 * 1024,
+		studio + "caches/content.dat":               64 * 1024,
+		studio + "caches/records.dat":               64 * 1024,
 		studio + "vcs-log/index":                    64 * 1024,
 		studio + "projects/app.1a2b/settings":       64 * 1024,
-		studio + "caches/names.dat":                 64 * 1024,
 		studio + "index/shard":                      64 * 1024,
 		studio + "tmp/x":                            64 * 1024,
 		goland + "LocalHistory/changes.storageData": 64 * 1024,
+		goland + "caches/content.dat":               64 * 1024,
 		goland + "index/shard":                      64 * 1024,
 	})
 
 	findings := run(t, e, config.Config{})
 	got := byRule(findings)
 
-	assert.ElementsMatch(t, []string{
-		"AndroidStudio2026.2.2/caches", "AndroidStudio2026.2.2/index", "AndroidStudio2026.2.2/tmp",
-	}, got["android-studio-caches"])
+	assert.ElementsMatch(t, []string{"AndroidStudio2026.2.2/index", "AndroidStudio2026.2.2/tmp"},
+		got["android-studio-caches"])
 	assert.Equal(t, []string{"GoLand2026.2/index"}, got["jetbrains-caches"])
 
+	// Nothing else of the system directory is anybody's finding.
 	for _, f := range findings {
-		assert.NotContains(t, f.Label(), "LocalHistory")
-		assert.NotContains(t, f.Label(), "testHistory")
+		for _, kept := range []string{"LocalHistory", "testHistory", "caches", "vcs-log", "projects"} {
+			assert.NotContains(t, f.Label(), kept)
+		}
 	}
 
-	// And the engine would not take it under these rules even if a
-	// scan reported it.
-	for rule, rel := range map[string]string{
-		"android-studio-caches": studio + "LocalHistory",
-		"jetbrains-caches":      goland + "LocalHistory",
-	} {
-		path := e.HomePath(filepath.FromSlash(rel))
+	// And the engine would not take them under these rules even if a
+	// scan reported them.
+	for rule, dir := range map[string]string{"android-studio-caches": studio, "jetbrains-caches": goland} {
+		for _, name := range []string{"LocalHistory", "caches"} {
+			path := e.HomePath(filepath.FromSlash(dir + name))
 
+			stamp, err := safedelete.Stamp(path)
+			require.NoError(t, err)
+
+			item := safedelete.Item{Rule: ruleByID(t, e, rule), Finding: core.Finding{
+				Module: ModuleID, RuleID: rule, Path: path, Disposal: core.DisposalPermanent, Stamp: stamp,
+			}}
+
+			require.ErrorIs(t, safedelete.New(e).Plan([]safedelete.Item{item})[0].Err,
+				safedelete.ErrNotDeclared, dir+name)
+		}
+	}
+
+	// The rules say what they take, and what they leave.
+	for _, id := range []string{"android-studio-caches", "jetbrains-caches"} {
+		description := ruleByID(t, e, id).Description
+
+		assert.Contains(t, description, "index and tmp folders")
+		assert.Contains(t, description, "file system cache and Local History stay")
+	}
+}
+
+// End to end: scan a system directory, remove everything the scan
+// would preselect, and both the file system cache and Local History
+// are exactly as they were.
+func TestCleaningAnIDEKeepsItsFileSystemCacheAndLocalHistory(t *testing.T) {
+	e := envtest.New(t)
+
+	system := "Library/Caches/JetBrains/GoLand2026.2/"
+	content := e.HomePath(filepath.FromSlash(system + "caches/content.dat"))
+	history := e.HomePath(filepath.FromSlash(system + "LocalHistory/changes.storageData"))
+
+	tree(t, e, map[string]int{
+		system + "caches/content.dat":               64 * 1024,
+		system + "LocalHistory/changes.storageData": 64 * 1024,
+		system + "index/shard":                      64 * 1024,
+	})
+
+	before := make(map[string]core.Stamp)
+
+	for _, path := range []string{content, history} {
 		stamp, err := safedelete.Stamp(path)
 		require.NoError(t, err)
 
-		item := safedelete.Item{Rule: ruleByID(t, e, rule), Finding: core.Finding{
-			Module: ModuleID, RuleID: rule, Path: path, Disposal: core.DisposalPermanent, Stamp: stamp,
-		}}
+		before[path] = stamp
+	}
 
-		require.ErrorIs(t, safedelete.New(e).Plan([]safedelete.Item{item})[0].Err, safedelete.ErrNotDeclared, rel)
+	var items []safedelete.Item
+
+	for _, f := range run(t, e, config.Config{}) {
+		if f.Preselected() {
+			items = append(items, safedelete.Item{Rule: ruleByID(t, e, f.RuleID), Finding: f})
+		}
+	}
+
+	require.Len(t, items, 1)
+
+	results, err := safedelete.New(e).Execute(context.Background(), items, nil)
+	require.NoError(t, err)
+	require.NoError(t, results[0].Err)
+	assert.NoDirExists(t, e.HomePath(filepath.FromSlash(system+"index")))
+
+	for path, stamp := range before {
+		after, err := safedelete.Stamp(path)
+		require.NoError(t, err, path)
+		assert.Equal(t, stamp, after, "%s is not the file it was", path)
 	}
 }
 

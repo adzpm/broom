@@ -1,9 +1,11 @@
 package ui
 
 import (
+	"strings"
 	"testing"
 	"time"
 
+	"charm.land/lipgloss/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -211,4 +213,64 @@ func TestEntriesHeldBackByTheScanAreSolo(t *testing.T) {
 	x.keys("down", "down", "down")
 	require.Equal(t, "sometool", x.flow.tree.Current().Label)
 	assert.Contains(t, x.view(), "Check what it is before selecting it.")
+}
+
+// A path too long for the confirmation loses its middle, not its end:
+// two device backups in the same folder must not look alike.
+func TestConfirmationKeepsTheEndOfLongPaths(t *testing.T) {
+	x := newFlowFixture(t)
+
+	x.add("trash", ".Trash/Library/Application Support/MobileSync/Backup/00008030-001C29E82E38802E", 100_000, "")
+	x.add("trash", ".Trash/Library/Application Support/MobileSync/Backup/00008030-000A51DA3C22802E", 100_000, "")
+	x.scanned()
+
+	x.keys("n")
+	x.keys("down", "down", "space", "c") // System junk > Application caches > Trash: take the group
+	require.Equal(t, stateConfirm, x.flow.state)
+
+	view := x.view() // 80 columns
+
+	assert.Contains(t, view, "00008030-001C29E82E38802E")
+	assert.Contains(t, view, "00008030-000A51DA3C22802E")
+	assert.Regexp(t, `100 kB\s+~/\.Trash/Library/A\S*…\S*Backup/00008030-001C29E82E38802E`, view,
+		"the beginning stays too")
+
+	for line := range strings.SplitSeq(x.flow.View(80, 20), "\n") {
+		assert.Equal(t, 80, lipgloss.Width(line))
+	}
+}
+
+// Entries checked before a filter was typed stay checked while hidden,
+// and the confirmation names them.
+func TestEntriesHiddenByAFilterAreNamedBeforeRemoval(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	x.keys("/", "t", "w", "o", "enter", "c")
+	require.Equal(t, stateConfirm, x.flow.state)
+
+	view := x.view()
+	assert.Contains(t, view, "com.example.one")
+	assert.Contains(t, view, "com.example.two")
+}
+
+func TestFitMiddle(t *testing.T) {
+	const path = "~/Library/Application Support/MobileSync/Backup/00008030-001C29E82E38802E"
+
+	assert.Equal(t, path, FitMiddle(path, 200), "what fits is left alone")
+	assert.Equal(t, path, FitMiddle(path, lipgloss.Width(path)))
+
+	for _, width := range []int{60, 40, 20, 10, 3} {
+		got := FitMiddle(path, width)
+
+		assert.Equal(t, width, lipgloss.Width(got), got)
+		assert.True(t, strings.HasPrefix(got, "~"), got)
+		assert.True(t, strings.HasSuffix(got, "E"), got)
+		assert.Contains(t, got, "…")
+	}
+
+	assert.Contains(t, FitMiddle(path, 50), "001C29E82E38802E", "the end gets the larger share")
+	assert.Equal(t, "~", FitMiddle(path, 1))
+	assert.Empty(t, FitMiddle(path, 0))
+	//nolint:gosmopolitan // the point of the case is characters two columns wide
+	assert.Equal(t, "日本…ファイル", FitMiddle("日本語のとても長いファイル", 13), "wide characters count as two columns")
 }

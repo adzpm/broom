@@ -4,7 +4,7 @@
   Done · ≈ 76 MB freed
 
   Removed    18 items
-  Trashed    1 item	≈ 15 MB now in the Trash
+  Trashed    2 items    ≈ 25 MB now in the Trash
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
 

@@ -256,17 +256,12 @@ func (e *Engine) dispose(ctx context.Context, it Item, log *removalLog, seq int)
 
 	defer t.close()
 
-	// From here on the disk changes: say so first.
-	err = log.start(e.env.Now(), seq, it)
-	if err != nil {
-		res.Err = err
-		res.Outcome = OutcomeFailed
-
-		return res
-	}
-
+	// From here on the disk changes: say so first. A move to the Trash
+	// says where to, so it announces itself once the name is chosen.
 	if it.Finding.Disposal == core.DisposalTrash {
-		dest, err := e.trash(t)
+		dest, err := e.trash(t, func(dest string) error {
+			return log.start(e.env.Now(), seq, it, dest)
+		})
 		if err != nil {
 			res.Err = err
 			res.Outcome = failedOrSkipped(err)
@@ -278,6 +273,14 @@ func (e *Engine) dispose(ctx context.Context, it Item, log *removalLog, seq int)
 		res.TrashPath = dest
 		res.Freed = it.Finding.Size
 		res.Entries = 1
+
+		return res
+	}
+
+	err = log.start(e.env.Now(), seq, it, "")
+	if err != nil {
+		res.Err = err
+		res.Outcome = OutcomeFailed
 
 		return res
 	}

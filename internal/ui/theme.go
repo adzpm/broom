@@ -72,6 +72,30 @@ func Fit(s string, width int) string {
 	return s + strings.Repeat(" ", width-w)
 }
 
+// FitMiddle shortens a single line to at most width columns by
+// cutting out its middle, so that both its beginning and its end stay
+// readable. Paths are shortened this way: what tells two long paths
+// apart is usually at the end.
+func FitMiddle(s string, width int) string {
+	total := lipgloss.Width(s)
+	if total <= width {
+		return s
+	}
+
+	const ellipsis = "…"
+
+	room := width - lipgloss.Width(ellipsis)
+	if room < 2 { //nolint:mnd // not even a character on each side
+		return ansi.Truncate(s, max(width, 0), "")
+	}
+
+	// The end gets the larger share; the beginning keeps something.
+	head := max(room*2/5, 1) //nolint:mnd // two fifths for the beginning
+	tail := room - head
+
+	return ansi.Truncate(s, head, "") + ellipsis + ansi.TruncateLeft(s, total-tail, "")
+}
+
 // Box cuts or pads a block of lines to exactly width by height.
 func Box(lines []string, width, height int) string {
 	out := make([]string, 0, max(height, 0))

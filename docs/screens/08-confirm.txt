@@ -1,9 +1,9 @@
  ╱╱ broom  ›  Junk cleanup                                     sandbox  confirm
 ────────────────────────────────────────────────────────────────────────────────
 
-  Clean 19 items · ≈ 91 MB
+  Clean 20 items · ≈ 100 MB
   Removed permanently    18 items    ≈ 76 MB
-  Moved to Trash         1 item      ≈ 15 MB
+  Moved to Trash         2 items     ≈ 25 MB
   ! iOS device backups: A backup that is gone cannot restore a device. Check
     that the device is backed up elsewhere first. Backups go to the Trash, not
     away.
@@ -17,7 +17,7 @@
     1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-  Showing 1 to 9 of 19. Scroll with the arrow keys to see all of them.
+  Showing 1 to 9 of 20. Scroll with the arrow keys to see all of them.
 
   y  clean now    n / esc  go back
 ────────────────────────────────────────────────────────────────────────────────

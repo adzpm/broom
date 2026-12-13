@@ -23,42 +23,61 @@ func write(t *testing.T, e env.Env, files map[string]int) {
 	}
 }
 
-// A default clean never takes an IDE's Local History: the IDE cache
-// rules cover only the folders an IDE rebuilds. The layout is the one
-// of a real Android Studio system directory.
+// A default clean never costs an IDE its Local History. The IDE rules
+// take the index and tmp folders only. They leave the LocalHistory
+// folder, and they leave the "caches" folder next to it: that is the
+// IDE's virtual file system (content.dat, records.dat), where Local
+// History keeps the content of every revision, and an IDE that finds
+// it rebuilt deletes Local History on its next start. The layout is
+// the one of a real Android Studio system directory.
 func TestDefaultCleanKeepsIDELocalHistory(t *testing.T) {
 	e := envtest.New(t) // no IDE is running
 
-	history := []string{
-		"Library/Caches/Google/AndroidStudio2026.2.2/LocalHistory/changes.storageData",
-		"Library/Caches/Google/AndroidStudio2026.2.2/testHistory/run.xml",
-		"Library/Caches/JetBrains/GoLand2026.2/LocalHistory/changes.storageData",
+	studio := "Library/Caches/Google/AndroidStudio2026.2.2/"
+	goland := "Library/Caches/JetBrains/GoLand2026.2/"
+
+	kept := []string{
+		studio + "LocalHistory/changes.storageData",
+		studio + "testHistory/run.xml",
+		studio + "caches/content.dat",
+		studio + "caches/records.dat",
+		studio + "caches/names.dat",
+		studio + "caches/attributes.dat",
+		goland + "LocalHistory/changes.storageData",
+		goland + "caches/content.dat",
+		goland + "caches/records.dat",
 	}
 
-	write(t, e, map[string]int{
-		history[0]: 64 * 1024,
-		history[1]: 64 * 1024,
-		history[2]: 64 * 1024,
-		"Library/Caches/Google/AndroidStudio2026.2.2/caches/names.dat": 64 * 1024,
-		"Library/Caches/JetBrains/GoLand2026.2/index/shard":            64 * 1024,
-	})
+	files := map[string]int{
+		studio + "index/idindex/data": 64 * 1024,
+		studio + "tmp/x.sh":           64 * 1024,
+		goland + "index/idindex/data": 64 * 1024,
+	}
+
+	for _, rel := range kept {
+		files[rel] = 64 * 1024
+	}
+
+	write(t, e, files)
 
 	out, err := run(t, e, "", false, "clean", "--yes") // no --rule: only what is safe
 	require.NoError(t, err)
-	assert.Contains(t, out, "Cleaned 2 items")
+	assert.Contains(t, out, "Cleaned 3 items")
 
-	for _, rel := range history {
+	for _, rel := range kept {
 		assert.True(t, exists(t, e, rel), rel)
 	}
 
-	assert.False(t, exists(t, e, "Library/Caches/Google/AndroidStudio2026.2.2/caches"))
-	assert.False(t, exists(t, e, "Library/Caches/JetBrains/GoLand2026.2/index"))
+	assert.False(t, exists(t, e, studio+"index"))
+	assert.False(t, exists(t, e, studio+"tmp"))
+	assert.False(t, exists(t, e, goland+"index"))
 
-	// Naming the rule does not widen it.
-	_, err = run(t, e, "", false, "clean", "--yes", "--rule", "android-studio-caches", "--rule", "jetbrains-caches")
+	// Naming the rules does not widen them.
+	out, err = run(t, e, "", false, "clean", "--yes", "--rule", "android-studio-caches", "--rule", "jetbrains-caches")
 	require.NoError(t, err)
+	assert.Contains(t, out, "Nothing to clean.")
 
-	for _, rel := range history {
+	for _, rel := range kept {
 		assert.True(t, exists(t, e, rel), rel)
 	}
 }

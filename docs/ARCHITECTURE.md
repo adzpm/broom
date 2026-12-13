@@ -296,15 +296,18 @@ the run stops**: an entry whose start cannot be recorded is not touched.
 | `module`, `rule` | who asked |
 | `path` | the **original absolute path** of the entry |
 | `size`, `disposal` | size from the scan; `permanent` or `trash` |
-| `dev`, `ino` | identity of the entry, to recognize it later |
+| `dev`, `ino`, `born` | identity of the entry, to recognize it later: device, inode and creation time in nanoseconds (device numbers of external volumes change between restarts, so compare the inode on the volume of `trash_path`, and the creation time) |
 | `result` | `removed`, `trashed`, `skipped`, `refused`, `failed`, `canceled` |
 | `freed`, `entries` | bytes released, filesystem entries removed |
-| `trash_path` | for `trashed`: the **exact path in the Trash** |
+| `trash_path` | the **exact path in the Trash**: on a `start` line where the entry is about to be moved, on the `done` line of a `trashed` entry where it is |
 | `error` | why, for every result but `removed` and `trashed` |
 | `removed`, `left` | for a directory that went only in part: direct children that are gone, and entries that stayed with the reason (capped at 100 each; `removed_more`, `left_more` count the rest) |
 
 An undo reads the `done` lines with `result: trashed` and moves
-`trash_path` back to `path`, after checking `dev` and `ino`.
+`trash_path` back to `path`, after checking `ino` and `born`. A `start`
+line without a `done` line (the run was killed, or the disk was full)
+still says where the entry went: a name is announced only when it is free,
+so the last `start` line of an item is its destination.
 
 ## The environment
 

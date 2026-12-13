@@ -1,8 +1,8 @@
  ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
 ────────────────────────────────────────────────────────────────────────────────
-▌ [ ] ▾ System junk                                            6 items     23 MB
+▌ [ ] ▾ System junk                                            7 items     32 MB
   [ ]   ▸ Application caches                                   3 items    2.4 MB
-  [ ]   ▸ Trash  caution                                       3 items     21 MB
+  [ ]   ▸ Trash  caution                                       4 items     30 MB
   [ ] ▾ Browsers                                               7 items     11 MB
   [ ]   ▸ Chrome cache                                         2 items    9.0 MB
   [ ]   ▸ Chrome history  caution                              2 items    934 kB
@@ -13,12 +13,12 @@
   [ ]   ▸ Xcode archives  caution                               1 item    2.6 MB
 ────────────────────────────────────────────────────────────────────────────────
   System junk
-  6 items, 23 MB in 2 rules
+  7 items, 32 MB in 2 rules
 
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 0 of 16 · ≈ 0 B
+ Selected 0 of 17 · ≈ 0 B
 ────────────────────────────────────────────────────────────────────────────────
  space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

@@ -378,7 +378,11 @@ func (f *Flow) confirmList(rows int) []string {
 			line += th.Warn.Render("in use  ")
 		}
 
-		lines = append(lines, margin+line+f.deps.Env.Tilde(it.Finding.Path))
+		// A path too long for the line loses its middle, not its end:
+		// the end is what tells two entries apart.
+		room := f.textWidth() - lipgloss.Width(line)
+
+		lines = append(lines, margin+line+FitMiddle(f.deps.Env.Tilde(it.Finding.Path), room))
 	}
 
 	where := "Sizes are estimates. Every removal is written to the log."

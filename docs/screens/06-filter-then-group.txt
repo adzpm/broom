@@ -19,6 +19,6 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Selected 1 of 34 · ≈ 5.3 MB   filter: installer (esc clears)
+ Selected 1 of 35 · ≈ 5.3 MB   filter: installer (esc clears)
 ────────────────────────────────────────────────────────────────────────────────
  space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

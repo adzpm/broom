@@ -68,11 +68,14 @@ fill "$HOME_DIR/.gradle/caches/modules-2/files-2.1/lib.jar" 4400
 fill "$HOME_DIR/.m2/repository/org/example/lib/1.0/lib-1.0.jar" 900
 fill "$L/Caches/JetBrains/GoLand2026.2/index/shard" 6600
 fill "$L/Caches/JetBrains/GoLand2026.2/LocalHistory/changes.storageData" 400
-fill "$L/Caches/Google/AndroidStudio2026.2.1/caches/names.dat" 3700
+fill "$L/Caches/JetBrains/GoLand2026.2/caches/content.dat" 2100
+fill "$L/Caches/Google/AndroidStudio2026.2.1/index/shard" 3700
+fill "$L/Caches/Google/AndroidStudio2026.2.1/caches/content.dat" 1800
 fill "$L/Caches/Google/AndroidStudio2026.2.1/LocalHistory/changes.storageData" 500
 
 # Other.
-fill "$L/Application Support/MobileSync/Backup/00008030-000A/Manifest.db" 15000
+fill "$L/Application Support/MobileSync/Backup/00008030-000A51DA3C22802E/Manifest.db" 15000
+fill "$L/Application Support/MobileSync/Backup/00008030-001C29E82E38802E/Manifest.db" 9000
 
 # What a cleaner must never touch.
 fill "$HOME_DIR/Documents/thesis.docx" 300

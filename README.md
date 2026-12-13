@@ -173,9 +173,9 @@ other argument is an error, not something silently ignored.
 | `maven-repository` | caution | to Trash | Artifacts Maven downloaded or installed into ~/.m2/repository. |
 | `cocoapods-cache` | safe | for good | Downloaded pods. CocoaPods downloads them again on the next install. |
 | `cargo-registry-cache` | safe | for good | Downloaded crate archives and their unpacked sources. Cargo downloads and unpacks them again when needed. |
-| `jetbrains-caches` | safe | for good | Caches, indexes and temporary files of JetBrains IDEs. An IDE rebuilds them on the next start, which takes a while. Local History is left alone. |
+| `jetbrains-caches` | safe | for good | The index and tmp folders of JetBrains IDEs: search indexes and temporary files. An IDE builds its indexes again on the next start, which takes a while. Nothing else of the IDE is touched: its file system cache and Local History stay. |
 | `jetbrains-logs` | safe | for good | Log files of JetBrains IDEs. |
-| `android-studio-caches` | safe | for good | Caches, indexes and temporary files of Android Studio. It rebuilds them on the next start, which takes a while. Local History is left alone. |
+| `android-studio-caches` | safe | for good | The index and tmp folders of Android Studio: search indexes and temporary files. It builds its indexes again on the next start, which takes a while. Nothing else of the IDE is touched: its file system cache and Local History stay. |
 
 **Other**
 

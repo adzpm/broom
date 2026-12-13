@@ -3,6 +3,7 @@ package safedelete
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
@@ -141,6 +142,93 @@ func TestLogRecordsTheStartAndTheOutcome(t *testing.T) {
 	var st unix.Stat_t
 	require.NoError(t, unix.Lstat(done.TrashPath, &st))
 	assert.Equal(t, done.Ino, st.Ino)
+}
+
+// The line written before a move to the Trash already names the exact
+// path the entry is about to get, so the destination is known even
+// when the outcome line is never written (a full disk, a killed
+// process).
+func TestTrashDestinationIsLoggedBeforeTheMove(t *testing.T) {
+	f, rule := trashFixture(t)
+
+	trash := f.env.TrashDir()
+	envtest.Mkdir(t, trash)
+	require.NoError(t, os.WriteFile(filepath.Join(trash, "report.pdf"), []byte("older"), 0o600))
+
+	file := f.env.HomePath("work", "report.pdf")
+	envtest.Write(t, file, 4096)
+
+	log := &failingLog{failAfter: 1} // the start line is written, the outcome is not
+	results := f.engine.execute(context.Background(),
+		[]Item{f.itemFor(rule, file, core.DisposalTrash)}, nil, &removalLog{file: log, run: "test"})
+
+	require.Equal(t, OutcomeTrashed, results[0].Outcome)
+	require.NoFileExists(t, file)
+
+	moved := results[0].TrashPath
+	require.Equal(t, filepath.Join(trash, "report 15.04.05.pdf"), moved, "renamed because the name was taken")
+
+	lines := strings.Split(strings.TrimSpace(log.String()), "\n")
+	require.Len(t, lines, 1, "one start line: a name that is taken is not announced")
+
+	var start LogRecord
+
+	require.NoError(t, json.Unmarshal([]byte(lines[0]), &start))
+	assert.Equal(t, EventStart, start.Event)
+	assert.Equal(t, file, start.Path)
+	assert.Equal(t, moved, start.TrashPath, "the exact path in the Trash, before the entry is there")
+}
+
+// A move that cannot be announced does not happen.
+func TestNothingIsTrashedWithoutItsStartLine(t *testing.T) {
+	f, rule := trashFixture(t)
+
+	file := f.env.HomePath("work", "report.pdf")
+	envtest.Write(t, file, 4096)
+
+	results := f.engine.execute(context.Background(),
+		[]Item{f.itemFor(rule, file, core.DisposalTrash)}, nil, &removalLog{file: &failingLog{}, run: "test"})
+
+	require.ErrorIs(t, results[0].Err, ErrLog)
+	assert.Equal(t, OutcomeFailed, results[0].Outcome)
+	assert.FileExists(t, file)
+	assert.NoFileExists(t, filepath.Join(f.env.TrashDir(), "report.pdf"))
+}
+
+// The identity in the log includes the creation time the engine itself
+// uses to tell an entry from another one with the same inode number.
+func TestLogIdentityIncludesTheCreationTime(t *testing.T) {
+	if runtime.GOOS != "darwin" {
+		t.Skip("stat reports a creation time only on macOS")
+	}
+
+	f, rule := trashFixture(t)
+
+	file := f.env.HomePath("work", "report.pdf")
+	envtest.Write(t, file, 4096)
+
+	it := f.itemFor(rule, file, core.DisposalTrash)
+	require.NotZero(t, it.Finding.Stamp.Born)
+
+	results := f.run(it)
+	require.NoError(t, results[0].Err)
+
+	data, err := os.ReadFile(LogPath(f.env))
+	require.NoError(t, err)
+
+	for line := range strings.SplitSeq(strings.TrimSpace(string(data)), "\n") {
+		var rec LogRecord
+
+		require.NoError(t, json.Unmarshal([]byte(line), &rec))
+		assert.Equal(t, it.Finding.Stamp.Born, rec.Born, rec.Event)
+		assert.Equal(t, results[0].TrashPath, rec.TrashPath, rec.Event)
+	}
+
+	// What the log says is what is in the Trash.
+	moved, err := Stamp(results[0].TrashPath)
+	require.NoError(t, err)
+	assert.Equal(t, it.Finding.Stamp.Born, moved.Born)
+	assert.Equal(t, it.Finding.Stamp.Ino, moved.Ino)
 }
 
 func TestRefusedItemsAreLoggedWithoutAStart(t *testing.T) {
