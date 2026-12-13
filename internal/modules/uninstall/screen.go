@@ -2,7 +2,6 @@ package uninstall
 
 import (
 	"context"
-	"fmt"
 	"runtime"
 	"slices"
 	"sync"
@@ -13,7 +12,6 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/fsscan"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
@@ -39,13 +37,11 @@ const (
 func (k sortKey) String() string {
 	switch k {
 	case sortSize:
-		return "size, largest first"
+		return i18n.T("uninstall.sort_size")
 	case sortUsed:
-		return "last used, longest ago first"
-	case sortName, sortKeys:
-		return "name"
+		return i18n.T("uninstall.sort_used")
 	default:
-		return "name"
+		return i18n.T("uninstall.sort_name")
 	}
 }
 
@@ -169,7 +165,7 @@ type screen struct {
 func newScreen(deps ui.Deps, f facts) *screen {
 	filter := textinput.New()
 	filter.Prompt = "/ "
-	filter.Placeholder = "name or bundle identifier"
+	filter.Placeholder = i18n.T("uninstall.filter_placeholder")
 
 	return &screen{
 		deps:   deps,
@@ -190,10 +186,10 @@ func (s *screen) Init() tea.Cmd { return s.load() }
 // Title names the list, or the open application.
 func (s *screen) Title() string {
 	if s.sub != nil {
-		return "Uninstall › " + s.subTitle
+		return i18n.T("uninstall.title_sub", "name", i18n.Text(s.subTitle))
 	}
 
-	return "Uninstall applications"
+	return i18n.T("uninstall.title")
 }
 
 // Status describes the state for the title bar.
@@ -202,11 +198,11 @@ func (s *screen) Status() string {
 	case s.sub != nil:
 		return s.sub.Status()
 	case s.loading:
-		return "looking for applications"
+		return i18n.T("uninstall.status_looking")
 	case s.measuring:
-		return fmt.Sprintf("measuring %d of %d", s.sizes.measured(), s.measurable())
+		return i18n.T("uninstall.status_measuring", "done", s.sizes.measured(), "total", s.measurable())
 	default:
-		return core.Plural(len(s.apps), "application")
+		return i18n.N("uninstall.applications", len(s.apps))
 	}
 }
 
@@ -482,8 +478,7 @@ func (s *screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		// A rule that is switched off offers nothing, here as on the
 		// command line.
 		if !s.deps.Config.Enabled(orphansID) {
-			s.notice = "The rule " + orphansID + " is switched off in the configuration: " +
-				"leftovers of removed applications are not looked for."
+			s.notice = i18n.T("uninstall.orphans_off", "rule", orphansID)
 
 			return s, nil
 		}
@@ -491,8 +486,7 @@ func (s *screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		// An application nobody could read holds the orphans back: say
 		// so here, where an empty list would say nothing.
 		if i := slices.IndexFunc(s.apps, func(a *app) bool { return a.unread }); i >= 0 {
-			s.notice = "Leftovers of removed applications are not offered while " + s.apps[i].name +
-				" is installed: broom could not read its Info.plist, and one of them may be its own."
+			s.notice = i18n.T("uninstall.orphans_unread", "name", s.apps[i].name)
 
 			return s, nil
 		}

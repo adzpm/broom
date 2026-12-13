@@ -75,7 +75,53 @@ func translateData(s *state, english string) string {
 		return s.finish(fill(textOf(s, p.key), args, s))
 	}
 
-	return english
+	return bySentence(english)
+}
+
+// bySentence translates a text made of sentences the code put together
+// ("Named after com.example.app. It stays as long as the application
+// stays."), one sentence at a time, when it is not in the catalog as a
+// whole. A sentence that is not there either stays in English.
+func bySentence(english string) string {
+	parts := sentences(english)
+	if len(parts) < 2 { //nolint:mnd // one sentence was looked for already
+		return english
+	}
+
+	changed := false
+
+	for i, p := range parts {
+		if t := Text(p); t != p {
+			parts[i], changed = t, true
+		}
+	}
+
+	if !changed {
+		return english
+	}
+
+	return strings.Join(parts, " ")
+}
+
+// sentences splits a text after every full stop, question or
+// exclamation mark that a space follows.
+func sentences(text string) []string {
+	var out []string
+
+	start := 0
+
+	for i := 0; i+1 < len(text); i++ {
+		if (text[i] == '.' || text[i] == '!' || text[i] == '?') && text[i+1] == ' ' {
+			out = append(out, text[start:i+1])
+			start = i + 2 //nolint:mnd // the mark and the space
+		}
+	}
+
+	if start < len(text) {
+		out = append(out, text[start:])
+	}
+
+	return out
 }
 
 func textOf(s *state, key string) string {
