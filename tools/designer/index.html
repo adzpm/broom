@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>broom screen designer</title>
+<link rel="stylesheet" href="designer.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">╱╱</span> <b>broom</b> <span data-t="app.title" class="sub"></span></div>
+
+  <div class="menu" id="menu-file">
+    <button class="menu-button" data-t="menu.file"></button>
+    <div class="menu-list">
+      <div class="menu-head" data-t="file.new"></div>
+      <button data-action="new-broom" data-t="file.newBroom"></button>
+      <button data-action="new-blank" data-t="file.newBlank"></button>
+      <hr>
+      <button data-action="open" data-t="file.open" data-key="⌘O"></button>
+      <button data-action="save" data-t="file.save" data-key="⌘S"></button>
+      <button data-action="save-as" data-t="file.saveAs" data-key="⇧⌘S"></button>
+      <hr>
+      <div class="menu-head" data-t="file.import"></div>
+      <button data-action="import-file" data-t="file.importFile"></button>
+      <div class="menu-sub" id="shipped-list"></div>
+    </div>
+  </div>
+  <div class="menu" id="menu-export">
+    <button class="menu-button" data-t="menu.export"></button>
+    <div class="menu-list">
+      <button data-action="export-brief" data-t="export.brief"></button>
+      <button data-action="export-png" data-t="export.png"></button>
+      <button data-action="save-as" data-t="export.json"></button>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <button class="icon" data-action="undo" data-title="edit.undo" aria-label="undo">↶</button>
+  <button class="icon" data-action="redo" data-title="edit.redo" aria-label="redo">↷</button>
+  <div class="sep"></div>
+  <button class="tool" data-tool="select" data-title="tool.select">⬚</button>
+  <button class="tool" data-tool="comment" data-title="tool.comment">✎</button>
+  <div class="sep"></div>
+  <button class="play" data-action="preview"><span class="dot"></span><span id="preview-label" data-t="preview.play"></span></button>
+
+  <div class="spacer"></div>
+  <button class="pill" data-action="theme" id="theme-button"></button>
+  <label class="author"><span data-t="author.label"></span><input id="author" type="text" autocomplete="name" spellcheck="false"></label>
+  <button class="pill" data-action="lang" id="lang-button"></button>
+</header>
+
+<div class="tabbar"><nav class="tabs" id="tabs"></nav><div class="tab-actions" id="tab-actions"></div></div>
+
+<main class="work">
+  <aside class="left">
+    <section>
+      <h2 data-t="panel.elements"></h2>
+      <div class="palette" id="palette"></div>
+      <p class="hint" data-t="panel.addHint"></p>
+    </section>
+    <section class="grow">
+      <h2 data-t="panel.layers"></h2>
+      <ul class="layers" id="layers"></ul>
+    </section>
+  </aside>
+
+  <section class="center">
+    <div class="canvas-bar">
+      <label><span data-t="screen.size"></span>
+        <select id="size-preset">
+          <option value="80x24">80 × 24</option>
+          <option value="100x30">100 × 30</option>
+          <option value="120x40">120 × 40</option>
+          <option value="custom" data-t="screen.custom"></option>
+        </select>
+      </label>
+      <input id="size-cols" type="number" min="10" max="400" class="num" aria-label="columns">
+      <span class="times">×</span>
+      <input id="size-rows" type="number" min="5" max="200" class="num" aria-label="rows">
+      <div class="sep"></div>
+      <div class="align" id="align-bar">
+        <button data-align="left" data-title="align.left">⇤</button>
+        <button data-align="center" data-title="align.center">↔</button>
+        <button data-align="right" data-title="align.right">⇥</button>
+        <button data-align="top" data-title="align.top">⤒</button>
+        <button data-align="middle" data-title="align.middle">↕</button>
+        <button data-align="bottom" data-title="align.bottom">⤓</button>
+      </div>
+      <div class="sep"></div>
+      <button data-action="backward" data-title="arrange.backward">▽</button>
+      <button data-action="forward" data-title="arrange.forward">△</button>
+      <button data-action="group" data-title="arrange.group">⧉</button>
+      <button data-action="ungroup" data-title="arrange.ungroup">⧈</button>
+      <button data-action="duplicate" data-title="arrange.duplicate">⎘</button>
+      <button data-action="delete" data-title="arrange.delete">⌫</button>
+      <div class="spacer"></div>
+      <button data-action="zoom-out" data-title="zoom.out">−</button>
+      <span id="zoom-label" class="zoom-label">100%</span>
+      <button data-action="zoom-in" data-title="zoom.in">+</button>
+      <button data-action="zoom-fit" data-t="zoom.fit"></button>
+    </div>
+    <div class="viewport" id="viewport">
+      <div class="stage" id="stage">
+        <canvas id="screen"></canvas>
+        <div class="overlay" id="overlay"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="panel-tabs">
+      <button data-panel="props" data-t="panel.properties"></button>
+      <button data-panel="comments"><span data-t="panel.comments"></span> <span class="count" id="comment-count"></span></button>
+    </div>
+    <div class="panel" id="panel-props"></div>
+    <div class="panel" id="panel-comments"></div>
+  </aside>
+</main>
+
+<footer class="status">
+  <span id="status-cell"></span>
+  <span id="status-msg"></span>
+  <span class="spacer"></span>
+  <span data-t="hint.keys" class="hint hint-keys"></span>
+  <span id="status-save"></span>
+</footer>
+
+<input type="file" id="file-open" accept=".json,application/json" hidden>
+<input type="file" id="file-import" accept=".ans,.txt,text/plain" hidden>
+
+<script src="js/theme.js"></script>
+<script src="js/captures.js"></script>
+<script src="js/core.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
