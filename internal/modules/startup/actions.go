@@ -88,6 +88,7 @@ var (
 	errNothingToDo     = errors.New("nothing to do")
 	errNotAllRan       = errors.New("stopped after a command failed")
 	errNotTrashed      = errors.New("the property list was not moved to the Trash")
+	errRuleOff         = errors.New("switched off in the broom configuration")
 	errNoSuchAgent     = errors.New("no launch agent of yours has this label")
 	errAmbiguousAgent  = errors.New("more than one launch agent of yours has this label")
 )
@@ -307,6 +308,11 @@ func (w worker) planEmpty(ctx context.Context, p *Plan) error {
 		return errEmptyOnly
 	}
 
+	err = w.switchedOff(RuleEmpty)
+	if err != nil {
+		return err
+	}
+
 	// Still the same bytes, and still none that define anything.
 	job, err := readJob(item.Path)
 
@@ -393,6 +399,13 @@ func (w worker) planRemove(ctx context.Context, p *Plan, job Job, state launchd.
 		return
 	}
 
+	// Before anything is planned, the unloading included: a rule that
+	// is off takes nothing, and nothing is done on its behalf.
+	p.Refused = w.switchedOff(RuleBroken)
+	if p.Refused != nil {
+		return
+	}
+
 	if state.Loaded {
 		p.Steps, p.Refused = w.client.UnloadSteps(p.Item.actionable, p.Item.Path)
 		if p.Refused != nil {
@@ -401,6 +414,19 @@ func (w worker) planRemove(ctx context.Context, p *Plan, job Job, state launchd.
 	}
 
 	p.Refused = w.trash(ctx, p)
+}
+
+// switchedOff refuses, with the reason, what a rule would take while
+// that rule is switched off in the configuration. The scan honours
+// the switch by not listing what the rule finds; removing is the same
+// rule at work, whichever way it was asked for: 'broom clean', 'broom
+// startup remove', or the key on the screen.
+func (w worker) switchedOff(ruleID string) error {
+	if w.cfg.Enabled(ruleID) {
+		return nil
+	}
+
+	return fmt.Errorf("the rule %s is %w", ruleID, errRuleOff)
 }
 
 // trash adds the move of the property list to the plan, after asking
@@ -412,6 +438,13 @@ func (w worker) trash(ctx context.Context, p *Plan) error {
 	rule := brokenRule(w.env)
 	if f.RuleID == RuleEmpty {
 		rule = emptyRule(w.env)
+	}
+
+	// Asked once more where the rule is handed to the engine: nothing
+	// reaches it under a rule that is off, whatever path led here.
+	err := w.switchedOff(rule.ID)
+	if err != nil {
+		return err
 	}
 
 	trash := safedelete.Item{Rule: rule, Finding: f}
