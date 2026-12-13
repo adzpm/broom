@@ -1,0 +1,24 @@
+ ╱╱ broom   GERİ AL                                 KORUMALI ALAN  2 çalıştırma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ 2026-12-13 22:00:10 · diskusage                             1 öğe    0 bayt
+ ◻     ~/Movies/Project                                                   0 bayt
+ ◻ ▾ 2026-12-13 22:00:01 · diskusage                             1 öğe    4,1 KB
+▶◻     ~/Movies/Project/raw.mov  KLASÖRÜYLE BİRLİKTE                      4,1 KB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Çöp Sepeti'nde · içinde bulunduğu klasör de öyle. O klasör, içindekilerle
+  birlikte önce geri gelir.
+  Önceki yeri ~/Movies/Project/raw.mov
+  Gittiği yer ~/.Trash/raw.mov
+  2026-12-13 22:00:01 tarihinde diskusage (diskusage-trash) tarafından Çöp
+  Sepeti'ne taşındı
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 bayt   GERİ ALINABİLEN 2 ÖĞEDEN 0 SEÇİLDİ
+
+  space  seç   enter  genişlet   u  seçileni geri al   ?  yardım

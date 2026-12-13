@@ -1,0 +1,24 @@
+ ╱╱ broom   ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ   ΔΟΚΙΜΑΣΤΙΚΟ  24 στοιχεία · διαβάστηκαν σε 0,0δ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  com.example.updater · δικός σας πράκτορας εκκίνησης · εκτελείται (pid 4711)
+  Εκτελεί    /Applications/Example.app/Contents/MacOS/updater
+  Από        Example Inc (EXAMPLE123), δεν επαληθεύτηκε · μέρος του Example
+  Πότε       κατά τη σύνδεση, κάθε 1h
+  Αρχείο     ~/Library/LaunchAgents/com.example.updater.plist
+  Υπογραφή   Developer ID Application: Example Inc (EXAMPLE123), όπως λέει η
+             υπογραφή (δεν επαληθεύτηκε) · αναγνωριστικό com.example.updater
+  Δηλώνει    ανήκει σε com.example.app
+  Εμφάνιση   καταχωρημένο στις Ρυθμίσεις συστήματος, ενεργό· διαβάστηκε από η
+             αποθήκη στοιχείων παρασκηνίου του macOS (μη τεκμηριωμένη μορφή)
+  Το d τον απενεργοποιεί: τον ξεφορτώνει τώρα και τον εμποδίζει να φορτωθεί
+  ξανά. Το e το αναιρεί.
+
+  ΛΙΣΤΑ ΙΔΙΟΤΗΤΩΝ
+  AssociatedBundleIdentifiers: com.example.app
+  Label: com.example.updater
+  Program: /Applications/Example.app/Contents/MacOS/updater
+
+  Γραμμές 1 έως 17 από 19. Κυλίστε με τα βέλη.
+
+  esc  πίσω   ?  βοήθεια

@@ -1,0 +1,24 @@
+ ╱╱ broom   BÜYÜK VE ESKİ DOSYALAR      KORUMALI ALAN  türe göre, en büyük önce
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  TUŞLAR
+
+   space   seç                            n       seçimi kaldır
+   /       filtre                         r       yeniden tara
+   c       seçileni temizle               esc     geri
+   s       sırala
+   v       görünüm                        enter   genişlet
+   ?       yardım                         o       Finder'da göster
+                                          t       sınırları ayarla
+   ↑/k     yukarı
+   ↓/j     aşağı                          q       çık
+   pgup    sayfa yukarı
+   pgdn    sayfa aşağı                    ctrl+c  istediğiniz an çıkın
+   g       başa git
+   G       sona git
+   →/l     aç
+   ←/h     kapat
+
+   a       önerileni seç
+
+  ?  veya  esc  yardımı kapatır

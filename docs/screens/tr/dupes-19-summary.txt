@@ -1,0 +1,24 @@
+ ╱╱ broom   YİNELENEN DOSYALAR                             KORUMALI ALAN  bitti
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BİTTİ · 7 kopya Çöp Sepeti'ne taşındı, ≈ 66 MB
+
+  Çöp Sepeti'nde 7 kopya    alan, Çöp Sepeti boşaltılınca serbest kalır
+
+  Geri getirmek için: broom undo
+  Boşaltılan alan tahminidir: APFS klonları blokları paylaşır. Günlük:
+  ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  yeniden ara   esc  geri   ?  yardım

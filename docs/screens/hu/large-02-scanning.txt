@@ -1,0 +1,24 @@
+ ╱╱ broom   NAGY ÉS RÉGI FÁJLOK                            HOMOKOZÓ  ellenőrzés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  A SAJÁT MAPPA ELLENŐRZÉSE   semmi sem változik a lemezen
+  Fájlok: legalább 100 MB, vagy 1 év óta nem nyitották meg és nem módosítottá…
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╲╲╲·
+
+  17 455 mappából 17 444 beolvasva · találat: 6 fájl, 1,1 GB
+  ~/projects/generated/174/85
+
+  EDDIG A LEGNAGYOBBAK
+    253 MB  ~/Movies/Holiday 2019.mov
+    253 MB  ~/Movies/Holiday 2019 (same file).mov
+    160 MB  ~/Downloads/ubuntu-24.04-desktop.iso
+    144 MB  ~/Documents/backups/photos-2022.zip
+    127 MB  ~/Desktop/Screen Recording.mov
+    118 MB  ~/Downloads/Zoom.pkg
+
+
+
+
+
+  esc  vissza   ?  súgó

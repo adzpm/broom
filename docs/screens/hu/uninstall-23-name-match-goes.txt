@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › ZED                HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◼ ▾ Zed                                                        3 elem     11 MB
+ ◼     Zed.app                                                            8,2 MB
+ ◼     Application Support/Zed                                            2,2 MB
+ ◼     Caches/Zed                                                         717 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Zed · óvatosan · Kukába kerül
+  Zed 0.165 · dev.zed.Zed · ~/Applications/Zed.app.
+  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
+  együtt eltűnnek.
+  ~/Library/Application Support
+  ~/Library/Caches
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 11 MB   KIJELÖLVE: 3 / 3
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

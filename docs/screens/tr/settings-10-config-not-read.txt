@@ -1,0 +1,24 @@
+ ╱╱ broom   AYARLAR                                             KORUMALI ALAN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AYARLAR
+  ~/Library/Application Support/broom/config.json içine kaydedildi
+
+  ! ~/Library/Application Support/broom/config.json: yapılandırmadaki bir
+  ayarın değeri broom'un kullanamayacağı türden: rules: "trash"
+  ! ~/Library/Application Support/broom/config.json: yapılandırmada bilinmeyen
+  ayar: "exlude"
+
+▶   Dil                               ‹ Otomatik (Türkçe) ›
+    Hareket                           Otomatik
+    Büyük dosyalar: en az             100 MB
+    Eski: açılmamış/değişmemiş süre   1y
+    Eski dosyalar: en az              10 MB
+    Yinelenenler: en az               1,0 MB
+    İstisnalar                        0 yol
+    Kurallar                          68 kuraldan 68 açık
+
+  Otomatik, macOS'un dilini ve terminalin LANG değerini izler. --lang seçeneği
+  ve BROOM_LANG bu ayardan önceliklidir.
+
+  ↑/k  yukarı   ↓/j  aşağı   ←/→  değiştir   esc  geri   ?  yardım

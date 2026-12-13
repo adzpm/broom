@@ -1,0 +1,24 @@
+ ╱╱ broom   SZEMÉT ELTAKARÍTÁSA                                  HOMOKOZÓ  kész
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PROBLÉMÁKKAL FEJEZŐDÖTT BE · ≈ 0 bájt felszabadítva
+    █▀█
+  ≈ █ █
+    ▀▀▀ bájt
+
+  Sikertelen  1 elem
+    ~/Library/Caches/Google/Chrome/Profile 1 · nincs hozzáférés
+
+  Nincs hozzáférés. Adjon Teljes lemezhozzáférést a terminálnak a
+  Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen
+  újra.
+
+  A felszabadított hely becslés. Napló: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+  enter  újraellenőrzés   esc  vissza   ?  súgó

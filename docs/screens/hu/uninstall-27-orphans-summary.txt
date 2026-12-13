@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMAZÁSOK MARADÉKAI    HOMOKOZÓ  kész
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  KÉSZ · ≈ 4,9 MB a Kukába
+    █ █   █▀█
+  ≈ ▀▀█   ▀▀█
+      ▀ ▜ ▀▀▀ MB
+
+  Kukába került  1 elem  ≈ 4,9 MB most a Kukában
+
+  Meggondolta magát? A broom undo visszahozza a Kukából, amit ez a futtatás
+  oda tett, amíg még ott van.
+
+  Most a Kukában:
+    ~/Library/Application Support/com.gone.painter
+
+  A felszabadított hely becslés. Napló: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+  enter  újraellenőrzés   esc  vissza   ?  súgó

@@ -1,0 +1,24 @@
+ ╱╱ broom   DUPLIKÁLT FÁJLOK                              HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  3 FELESLEGES MÁSOLAT ÁTHELYEZÉSE A KUKÁBA · ≈ 31 MB
+  Mindegyikből egy példány a helyén marad. Közvetlenül az áthelyezés előtt a
+  másolatot még egyszer összehasonlítja a megmaradóval, bájtról bájtra.
+
+  marad             ~/Movies/trip-2024.mov
+  Kukába     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+
+  marad             ~/Pictures/2023/IMG_0412.heic
+  Kukába    3,2 MB  ~/Downloads/IMG_0412.heic
+  Kukába    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  A méretek becslések: az APFS-klónok osztoznak a blokkokon. Visszavonás:
+  broom undo
+
+  ┏━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  KUKÁBA ┃   │ n  VISSZA │
+  ┗━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  igen, Kukába   n/esc  vissza   ?  súgó

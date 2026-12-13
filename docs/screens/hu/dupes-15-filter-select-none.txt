@@ -1,0 +1,24 @@
+ ╱╱ broom   DUPLIKÁLT FÁJLOK                     HOMOKOZÓ  keresve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ IMG_0412.heic · 5 másolat, 3,2 MB                          5 elem     13 MB
+ ◻     ~/Documents/scans/IMG_0412.heic                                    3,2 MB
+▶◻     ~/Downloads/IMG_0412.heic                                          3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic  MARAD                               0 bájt
+ ◻     ~/Pictures/favorites/IMG_0412.heic  CÍMKÉK ELTÉRNEK                3,2 MB
+ ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  5 azonos másolat, 3,2 MB · a többi áthelyezése ≈ 13 MB szabadít fel (becslé…
+              létrehozva  módosítva   útvonal
+    felesleg  2026-12-13  2026-12-13  ~/Documents/scans/IMG_0412.heic
+  ▸ felesleg  2026-12-13  2026-12-13  ~/Downloads/IMG_0412.heic
+    marad     2024-01-15  2024-01-15  ~/Pictures/2023/IMG_0412.heic
+    felesleg  2026-12-13  2026-12-13  ~/Pictures/favorites/IMG_0412.heic
+    felesleg  2026-12-13  2026-12-13  ~/Pictures/unsorted/IMG_0412.heic
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 56 MB   8 FELESLEGES MÁSOLATBÓL 4 KIJELÖLVE   szűrő: img_0412 (esc törli)
+
+  space  kijelölés   enter  ezt megtartani   s  okos kijelölés   c  Kukába   ? …

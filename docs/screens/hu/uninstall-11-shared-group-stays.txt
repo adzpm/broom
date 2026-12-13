@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › EXAMPLE EDITOR     HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Example Editor                                             1 elem    717 kB
+▶·     Group Containers/EXAMPLE123.com.example.suite  MARAD               717 kB
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · óvatosan · Kukába kerül
+  ~/Library/Group Containers/EXAMPLE123.com.example.suite
+  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
+  együtt eltűnnek.
+  A fejlesztő EXAMPLE123.com.example.suite alkalmazáscsoportja. Ide is tartozik:
+  Example Viewer, amely telepítve marad: nem törlődik.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: suite (esc törli)
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

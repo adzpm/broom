@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ · ▾ Indítási démonok                                                     1 elem
+▶·     com.example.helperd  FUT
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  com.example.helperd · indítási démon · fut (pid: 88)
+  Futtatja    /Library/PrivilegedHelperTools/com.example.helperd
+  Készítő     Example Inc (EXAMPLE123), nincs ellenőrizve
+  Mikor       igény szerint
+  Fájl        /Library/LaunchDaemons/com.example.helperd.plist
+  A broom ezt nem módosítja. Kapcsolja itt: Rendszerbeállítások > Általános >
+  Bejelentkezési elemek és bővítmények (az o megnyitja).
+
+────────────────────────────────────────────────────────────────────────────────
+ 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…
+
+  d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ? …

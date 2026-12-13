@@ -1,0 +1,24 @@
+ ╱╱ broom   DİSK KULLANIMI                                  KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 ÖĞEYİ TEMİZLE · ≈ 169 MB
+    ▀█  █▀▀ █▀█
+  ≈  █  █▀█ ▀▀█
+    ▀▀▀ ▀▀▀ ▀▀▀ MB
+
+  Çöp Sepeti'ne taşınır  1 öğe  ≈ 169 MB
+  ! Çöp Sepeti'ne taşı: Çöp Sepeti'ne gider, ortadan kalkmaz: 'broom undo' onu
+    geri koyar ve alan, Çöp Sepeti boşaltılınca serbest kalır.
+
+    169 MB  Çöp Sepeti  ~/Downloads/ubuntu-24.04-desktop.iso
+  Boyutlar tahminidir. Her kaldırma günlüğe yazılır.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ŞİMDİ TEMİZLE ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+  y  evet, temizle   n/esc  geri dön   ?  yardım

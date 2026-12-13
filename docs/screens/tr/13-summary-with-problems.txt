@@ -1,0 +1,24 @@
+ ╱╱ broom   ARTIK TEMİZLİĞİ                                KORUMALI ALAN  bitti
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SORUNLARLA BİTTİ · ≈ 0 bayt boşaltıldı
+    █▀█
+  ≈ █ █
+    ▀▀▀ bayt
+
+  Başarısız  1 öğe
+    ~/Library/Caches/Google/Chrome/Profile 1 · erişim yok
+
+  Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam
+  Disk Erişimi verin, sonra yeniden tarayın.
+
+  Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+  enter  yeniden tara   esc  geri   ?  yardım

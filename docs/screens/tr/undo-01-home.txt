@@ -1,0 +1,24 @@
+ EV      ~  KORUMALI ALAN                ██ ██  ██
+ DİSK    494 GB içinde 152 GB boş       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ SON KEZ henüz yok                     ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ AYAR    yok                          ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Mac'inizin artık ihtiyaç duymadığı şeyleri süpürür.
+  Siz görüp onay vermeden hiçbir şey kaldırılmaz.
+
+  01  Artık temizliği
+  02  Uygulama kaldırma
+  03  Büyük ve eski dosyalar
+  04  Yinelenen dosyalar
+  05  Başlangıç öğeleri
+  06  Disk kullanımı
+ ▶ 07  Geri al
+      broom'un Çöp Sepeti'ne taşıdıklarını geri koyun
+
+  Yapılandırma: yok
+
+
+
+
+  ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

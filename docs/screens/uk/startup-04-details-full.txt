@@ -1,0 +1,24 @@
+ ╱╱ broom   ЕЛЕМЕНТИ АВТОЗАПУСКУ    ПІСОЧНИЦЯ  24 елементи · прочитано за 0,0 с
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  com.example.updater · ваш агент запуску · працює (pid 4711)
+  Запускає  /Applications/Example.app/Contents/MacOS/updater
+  Автор     Example Inc (EXAMPLE123), не перевірено · частина Example
+  Коли      під час входу, кожні 1h
+  Файл      ~/Library/LaunchAgents/com.example.updater.plist
+  Підпис    Developer ID Application: Example Inc (EXAMPLE123), як сказано в
+            підписі (не перевірено) · ідентифікатор com.example.updater
+  Заявляє   належить com.example.app
+  Показано  є в Системних налаштуваннях, увімкнено; прочитано зі сховища:
+            сховище фонових елементів macOS (недокументований формат)
+  d вимикає його: вивантажує зараз і не дає завантажитися знову. e скасовує
+  це.
+
+  ФАЙЛ PLIST
+  AssociatedBundleIdentifiers: com.example.app
+  Label: com.example.updater
+  Program: /Applications/Example.app/Contents/MacOS/updater
+
+  Рядки 1–17 із 19. Прокручуйте стрілками.
+
+  esc  назад   ?  довідка

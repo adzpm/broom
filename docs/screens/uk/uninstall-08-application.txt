@@ -1,0 +1,24 @@
+ ╱╱ broom   ВИДАЛЕННЯ › EXAMPLE EDITOR           ПІСОЧНИЦЯ  перевірено за 0,0 с
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◧ ▾ Example Editor                                       19 елементів     36 МБ
+ ◼     Example Editor.app                                                  22 МБ
+ ·     Application Support/Example Editor  ЛИШАЄТЬСЯ                      3,3 МБ
+ ◼     Application Support/com.example.editor.helper                       41 КБ
+ ◼     Caches/com.example.editor                                          2,5 МБ
+ ◼     Caches/com.example.editor.ShipIt                                   5,2 МБ
+ ◼     Preferences/com.example.editor.plist                               4,1 КБ
+ ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…   4,1 КБ
+ ◼     Containers/com.example.editor                                      614 КБ
+ ◼     Saved Application State/com.example.editor.savedState               12 КБ
+ ◼     HTTPStorages/com.example.editor                                     82 КБ
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · обережно · до Смітника
+  Example Editor 4.2.1 · com.example.editor · /private/tmp/broom-i18n-tr-uk-el-
+  hu/w/bs.h6zM/s/Applications/Example Editor.app.
+  Налаштування, входи й дані, що зберігаються в цих папках, зникнуть разом із
+  нею.
+  ~/Library/Preferences/ByHost
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 МБ   ВИБРАНО 15 З 21
+
+  space  вибрати   enter  розгорнути   /  фільтр   c  очистити вибране   ?  дов…

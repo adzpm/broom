@@ -1,0 +1,24 @@
+ ╱╱ broom   AYARLAR                                             KORUMALI ALAN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  KURALLAR
+
+  Kapalı bir kural hiç taranmaz ve altındaki hiçbir şey kaldırılmaz. Bir
+  kuralı kapatmak yalnızca koruma ekler.
+
+▶◼ ▾ Artık temizliği                                                      50 öğe
+ ◼     Uygulama önbellekleri
+ ◼     Uygulama günlükleri
+ ◼     Çökme ve tanılama raporları
+ ◼     Çöp Sepeti
+ ◼     Safari önbelleği
+ ◼     Chrome önbelleği
+ ◼     Chrome geçmişi
+ ◼     Chrome çerezleri
+ ◼     Chrome oturumları
+ ◼     Edge önbelleği
+ ◼     Edge geçmişi
+ ◼     Edge çerezleri
+ ◼     Edge oturumları
+
+  space  açık/kapalı   enter  genişlet   esc  geri   ?  yardım

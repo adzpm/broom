@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › EXAMPLE EDITOR     HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Example Editor                                             1 elem    3,3 MB
+ ·     Application Support/Example Editor  MARAD                          3,3 MB
+ ◻ ▾ Rendszergazdai jog kell, nem törlődik                      1 elem     16 kB
+▶·     /Library/Application Support/Example Editor  RENDSZERGAZDAI JOG…    16 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Rendszerszintű maradékok és zárolt alkalmazások · óvatosan · nem törlődik
+  /sandbox/Library/Application
+  Support/Example Editor
+  A broom nem használ rendszergazdai jogot: ebből semmi sem törlődik.
+  Az alkalmazásról kapta a nevét. It is in a system-wide folder, which needs
+  administrator rights. broom does not use them.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: support/example editor (esc törli)
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

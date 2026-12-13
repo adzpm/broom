@@ -1,0 +1,24 @@
+ ╱╱ broom   DİSK KULLANIMI                 KORUMALI ALAN  0,0 sn içinde ölçüldü
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ~
+  1,4 GB  · 341 öğe · sıralama: boyut
+────────────────────────────────────────────────────────────────────────────────
+▶     348 MB   25.8%  ━━━━────────────  Downloads/
+      301 MB   22.2%  ━━━━────────────  Movies/
+      196 MB   14.5%  ━━╸─────────────  Documents/
+      172 MB   12.7%  ━━──────────────  Library/
+      151 MB   11.2%  ━━──────────────  Desktop/
+       44 MB    3.3%  ━───────────────  Applications/
+       37 MB    2.7%  ╸───────────────  Music/
+       35 MB    2.6%  ╸───────────────  projects/
+       25 MB    1.9%  ╸───────────────  Pictures/
+       14 MB    1.1%  ╸───────────────  Code/
+       13 MB    1.0%  ╸───────────────  .cache/
+      5,3 MB    0.4%  ────────────────  .Trash/
+      4,5 MB    0.3%  ────────────────  .gradle/
+────────────────────────────────────────────────────────────────────────────────
+ 8 öğe · enter açar
+ Disk: 494 GB, 350 GB kullanılan, 145 GB kullanılabilir (apfs)
+ APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
+
+  enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

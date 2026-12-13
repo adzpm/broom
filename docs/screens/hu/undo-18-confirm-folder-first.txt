@@ -1,0 +1,24 @@
+ ╱╱ broom   VISSZAVONÁS                                   HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  2 ELEM VISSZAÁLLÍTÁSA · ≈ 4,1 kB
+  ! 1 mappa is a Kukában van, és tartalmazta a kijelöltet. Előbb az kerül
+    vissza, mindennel, ami benne van: ~/Movies/Project
+
+    0 bájt  ~/Movies/Project
+    4,1 kB  ~/Movies/Project/raw.mov
+  Semmi sem íródik felül. Minden visszaállítás bekerül a naplóba.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  VISSZAÁLLÍTÁS MOST ┃   │ n  VISSZA │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+
+
+  y  igen, vissza   n/esc  vissza   ?  súgó

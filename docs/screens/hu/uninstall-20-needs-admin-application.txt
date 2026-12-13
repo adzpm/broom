@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › LOCKED TOOL        HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ Locked Tool  RENDSZERGAZDAI JOG KELL                       1 elem    4,1 kB
+ ·     Preferences/com.vendor.lockedtool.plist  MARAD                     4,1 kB
+ ◻ ▾ Rendszergazdai jog kell, nem törlődik                      1 elem    2,1 MB
+ ·     Locked Tool.app  RENDSZERGAZDAI JOG KELL                           2,1 MB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Locked Tool · óvatosan · Kukába kerül
+  Locked Tool 3.1 · com.vendor.lockedtool · /private/tmp/broom-i18n-tr-uk-el-
+  hu/w/bs.MHQ5/s/Applications/Locked Tool.app. You have no right to move it: it
+  belongs to another user, usually root. Finder can move it to the Trash, and
+  asks for the password.
+  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 0 bájt   KIJELÖLVE: 0 / 2
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

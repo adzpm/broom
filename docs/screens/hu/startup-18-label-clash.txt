@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Saját indítóügynökök                                                 1 elem
+ ·     com.example.cloud  CÍMKEÜTKÖZÉS
+ · ▾ Indítóügynökök minden felhasználónak                                 1 elem
+▶·     com.example.cloud  FUT
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  com.example.cloud · indítóügynök minden felhasználónak · fut (pid: 4713)
+  Futtatja    /Library/Application Support/Example/cloud
+  Készítő     aláíratlan
+  Mikor       bejelentkezéskor
+  Fájl        /Library/LaunchAgents/com.example.cloud.plist
+  A broom ezt nem módosítja. Kapcsolja itt: Rendszerbeállítások > Általános >
+  Bejelentkezési elemek és bővítmények (az o megnyitja).
+
+────────────────────────────────────────────────────────────────────────────────
+ 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…
+
+  d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ? …

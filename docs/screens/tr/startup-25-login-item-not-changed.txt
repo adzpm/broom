@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DEVRE DIŞI BIRAKILACAK BİR ŞEY YOK
+
+  ! Dokunulmadı: Notes Plus: broom yalnızca kendi başlatma aracılarınızı
+    değiştirir; bunu Sistem Ayarları'nda değiştirin
+
+  Çalıştırılacak bir şey yok. Geri dönmek için n'ye basın.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  geri dön   ?  yardım

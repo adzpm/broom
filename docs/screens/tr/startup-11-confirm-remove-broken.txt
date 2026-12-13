@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 PLİST DOSYASINI ÇÖP SEPETİ'NE TAŞI
+  Bozuk bir aracı önce kaldırılır; boş bir dosyada kaldırılacak bir şey
+  yoktur. Hiçbir şey silinmez: 'broom undo' plist dosyasını geri koyar.
+  Korumalı alan: komutlar gerçek launchd'ye değil, sahte bir launchd'ye gider.
+
+  org.oldtool.helper
+      launchctl bootout gui/501/org.oldtool.helper
+      Çöp Sepeti'ne taşı: ~/Library/LaunchAgents/org.oldtool.helper.plist
+  Her komut çalışmadan önce günlüğe yazılır.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ŞİMDİ ÇALIŞTIR ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+
+  y  evet, çalıştır   n/esc  geri dön   ?  yardım

@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ          KORUMALI ALAN  24 öğe · 0,0 sn'de okundu
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Başlatma aracılarınız                                                 1 öğe
+ ·     com.example.cloud  ETİKET ÇAKIŞMASI
+ · ▾ Tüm kullanıcılar için başlatma aracıları                              1 öğe
+▶·     com.example.cloud  ÇALIŞIYOR
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  com.example.cloud · tüm kullanıcılar için başlatma aracısı · çalışıyor (pid 4…
+  Çalıştırır  /Library/Application Support/Example/cloud
+  Yapan       imzasız
+  Ne zaman    girişte
+  Dosya       /Library/LaunchAgents/com.example.cloud.plist
+  broom buna dokunmaz. Sistem Ayarları > Genel > Giriş Öğeleri ve Uzantıları
+  içinden açıp kapatın (o açar).
+
+────────────────────────────────────────────────────────────────────────────────
+ 14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon   filtre…
+
+  d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntıl…

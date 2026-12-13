@@ -1,0 +1,24 @@
+ ╱╱ broom   LEMEZHASZNÁLAT                                      HOMOKOZÓ  mérés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ╲   MÉRÉS ~
+  semmi sem változik a lemezen
+
+  19 436 elem · eddig 1,4 GB · 0,6 mp
+  ~/projects/webapp/node_modules/pkg141/lib/19
+
+   esc  leállít
+
+
+
+
+
+
+
+
+
+
+
+
+
+  esc  leállítás   ?  súgó

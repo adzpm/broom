@@ -1,0 +1,36 @@
+ OTTHON   ~  HOMOKOZÓ                       ↑/k  fel          ?  súgó            ██ ██  ██
+ KÖTET    145 GB szabad ennyiből: 494 GB    ↓/j  le                             ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ LEGUTÓBB még nem volt                      ←/→  módosítás                     ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ MOST     Beállítások ·                     esc  vissza                       ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BEÁLLÍTÁSOK
+  Elmentve ide: ~/Library/Application Support/broom/config.json
+
+    Nyelv                                 Automatikus (Magyar)
+▶   Mozgás                                ‹ Automatikus ›
+    Nagy fájlok: legalább                 100 MB
+    Régi fájlok: ennyi ideje érintetlen   1y
+    Régi fájlok: legalább                 10 MB
+    Duplikátumok: legalább                1,0 MB
+    Kivételek                             0 útvonal
+    Szabályok                             68 közül 68 be van kapcsolva
+
+  Az automatikus mozgás a terminálban van, kivéve ha a macOS Kisegítő lehetőségek beállításai között be van kapcsolva
+  a Mozgás csökkentése. A BROOM_REDUCED_MOTION=1 mindig leállít minden mozgást.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 INDÍTÓÜGYNÖK LETILTÁSA
+  Megmondja a launchd-nek, hogy ne töltse be újra az ügynököket, és kiveszi
+  őket ebből a munkamenetből. Semmi sem törlődik; az e újra engedélyezi.
+  Homokozó: a parancsok egy szimulált launchd-hez mennek, nem az igazihoz.
+
+  com.example.updater
+      launchctl disable gui/501/com.example.updater
+      launchctl bootout gui/501/com.example.updater
+  Minden parancs bekerül a naplóba, mielőtt lefut.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  FUTTATÁS MOST ┃   │ n  VISSZA │
+  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  igen, futtatás   n/esc  vissza   ?  súgó

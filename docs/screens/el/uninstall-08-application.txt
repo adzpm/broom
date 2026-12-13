@@ -1,0 +1,24 @@
+ ╱╱ broom   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR          ΔΟΚΙΜΑΣΤΙΚΟ  σάρωση σε 0,0δ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◧ ▾ Example Editor                                        19 στοιχεία     36 MB
+ ◼     Example Editor.app                                                  22 MB
+ ·     Application Support/Example Editor  ΜΕΝΕΙ                          3,3 MB
+ ◼     Application Support/com.example.editor.helper                       41 KB
+ ◼     Caches/com.example.editor                                          2,5 MB
+ ◼     Caches/com.example.editor.ShipIt                                   5,2 MB
+ ◼     Preferences/com.example.editor.plist                               4,1 KB
+ ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…   4,1 KB
+ ◼     Containers/com.example.editor                                      614 KB
+ ◼     Saved Application State/com.example.editor.savedState               12 KB
+ ◼     HTTPStorages/com.example.editor                                     82 KB
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · προσοχή · μετακινείται στον Κάδο
+  Example Editor 4.2.1 · com.example.editor · /private/tmp/broom-i18n-tr-uk-el-
+  hu/w/bs.D7YY/s/Applications/Example Editor.app.
+  Οι ρυθμίσεις, οι συνδέσεις και τα δεδομένα που αποθηκεύονται σε αυτούς τους
+  φακέλους φεύγουν μαζί της.
+  ~/Library/Preferences/ByHost
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   ΕΠΙΛΕΧΘΗΚΑΝ 15 ΑΠΟ 21
+
+  space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθεια

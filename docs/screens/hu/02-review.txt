@@ -1,0 +1,24 @@
+ ╱╱ broom   SZEMÉT ELTAKARÍTÁSA              HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◧ ▾ Rendszerszemét                                            14 elem     42 MB
+ ◧   ▸ Alkalmazások gyorsítótárai                               8 elem     36 MB
+ ◼   ▸ Alkalmazásnaplók                                         3 elem    680 kB
+ ◼   ▸ Összeomlási és diagnosztikai jelentések                  1 elem     41 kB
+ ◻   ▸ Kuka  ÓVATOSAN                                           2 elem    5,3 MB
+ ◧ ▾ Böngészők                                                  9 elem     14 MB
+ ◼   ▸ Safari gyorsítótár                                       1 elem    2,2 MB
+ ◻   ▸ Chrome gyorsítótár                                       2 elem    9,0 MB
+ ◻   ▸ Chrome előzmények  ÓVATOSAN                              2 elem    934 kB
+ ◻   ▸ Chrome sütik  ÓVATOSAN                                   1 elem    307 kB
+ ◻   ▸ Chrome munkamenetek  ÓVATOSAN                            1 elem    205 kB
+────────────────────────────────────────────────────────────────────────────────
+  Rendszerszemét
+  14 elem, 42 MB, 4 szabályban
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 83 MB   KIJELÖLVE: 21 / 39
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

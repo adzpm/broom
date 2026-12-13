@@ -1,0 +1,24 @@
+ ╱╱ broom   DUPLIKÁLT FÁJLOK                     HOMOKOZÓ  keresve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  OKOS KIJELÖLÉS
+
+  Egyszerre dönti el, melyik másolat marad minden csoportban, és kijelöli a
+  többit. Semmi sem mozdul, amíg meg nem erősíti.
+
+▶ Mindegyikből a legrégebbi marad, a többi kijelölve
+  Mindegyikből a legújabb marad, a többi kijelölve
+  Egy mappában lévő másolatok maradnak, a többi kijelölve…
+  A megjelöltek maradnak, minden más másolat kijelölve
+  Semmi sem kijelölve
+
+
+
+
+
+
+
+
+
+
+  enter  alkalmazás   esc  bezárás   ?  súgó

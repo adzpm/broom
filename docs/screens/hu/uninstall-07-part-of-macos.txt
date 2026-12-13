@@ -1,0 +1,24 @@
+ ╱╱ broom   ALKALMAZÁSOK ELTÁVOLÍTÁSA                   HOMOKOZÓ  11 alkalmazás
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  ALKALMAZÁS            VERZIÓ           MÉRET  UTOLJÁRA    ÁLLAPOT
+▶ Safari                18.0                 —  —           A MACOS RÉSZE
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /private/tmp/broom-i18n-tr-uk-…Q5/s/Applications/Safari.app · com.apple.Safari
+  A macOS része: a rendszerköteten van.
+
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 bájt   1 ALKALMAZÁS   rendezés: név   szűrő: safari (esc törli)
+
+  enter  megnyitás   /  szűrő   s  rendezés   o  maradékok   ?  súgó

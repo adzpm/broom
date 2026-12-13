@@ -1,0 +1,24 @@
+ ╱╱ broom   SZEMÉT ELTAKARÍTÁSA              HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Rendszerszemét                                             1 elem    1,3 MB
+ ◻   ▾ Alkalmazások gyorsítótárai                               1 elem    1,3 MB
+▶◻       sometool  NÉZZE MEG                                              1,3 MB
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Alkalmazások gyorsítótárai · óvatosan · véglegesen törlődik
+  ~/Library/Caches/sometool
+  Ez a mappa nem egy alkalmazásról kapta a nevét, ezért a broom nem tudja, hogy
+  csak gyorsítótárat tartalmaz-e. Kijelölés előtt nézze meg, mi ez.
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 83 MB   KIJELÖLVE: 21 / 39   szűrő: sometool (esc törli)
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

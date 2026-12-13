@@ -1,0 +1,24 @@
+ ╱╱ broom   YİNELENEN DOSYALAR                              KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  3 FAZLA KOPYAYI ÇÖP SEPETİ'NE TAŞI · ≈ 31 MB
+  Her birinin bir kopyası yerinde kalır. Bir kopya taşınmadan hemen önce,
+  kalan kopyayla bir kez daha bayt bayt karşılaştırılır.
+
+  kalır                 ~/Movies/trip-2024.mov
+  Çöp Sepeti     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+
+  kalır                 ~/Pictures/2023/IMG_0412.heic
+  Çöp Sepeti    3,2 MB  ~/Downloads/IMG_0412.heic
+  Çöp Sepeti    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Boyutlar tahminidir: APFS klonları blokları paylaşır. Geri almak için: broom
+  undo
+
+  ┏━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ÇÖPE TAŞI ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+  y  evet, çöpe taşı   n/esc  geri dön   ?  yardım

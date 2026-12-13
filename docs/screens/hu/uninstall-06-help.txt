@@ -1,0 +1,24 @@
+ ╱╱ broom   ALKALMAZÁSOK ELTÁVOLÍTÁSA                   HOMOKOZÓ  11 alkalmazás
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BILLENTYŰK
+
+   enter   megnyitás
+   /       szűrő                          ctrl+c  kilépés bármikor
+   s       rendezés
+   o       maradékok
+   ?       súgó
+
+   ↑/k     fel
+   ↓/j     le
+   pgup    lap fel
+   pgdn    lap le
+   g       a tetejére
+   G       az aljára
+
+   r       újraellenőrzés
+   esc     vissza
+
+   q       kilépés
+
+  ?  vagy  esc  bezárja a súgót

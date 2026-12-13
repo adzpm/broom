@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  net.homelab.lookalike · saját indítóügynök · nincs betöltve
+  Futtatja    /Users/sandbox/bin/lookalike
+  Készítő     ismeretlen: nem az Apple által kiadott tanúsítvánnyal aláírva
+  Mikor       csak ha valami elindítja
+  Fájl        ~/Library/LaunchAgents/net.homelab.lookalike.plist
+  Aláírás     olyan tanúsítvánnyal, amelyet nem az Apple adott ki, neve:
+              Software Signing: bárki készíthet ilyet bármilyen névvel ·
+              azonosító: updater
+  A d letiltja: most kiveszi a betöltésből, és megakadályozza az
+  újratöltődését. Az e visszavonja.
+
+  PLIST FÁJL
+  Label: net.homelab.lookalike
+  Program: /Users/sandbox/bin/lookalike
+
+
+
+
+
+
+  esc  vissza   ?  súgó

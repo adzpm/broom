@@ -1,0 +1,24 @@
+ ╱╱ broom   ELTÁVOLÍTÁS › EXAMPLE EDITOR     HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◼ ▾ Example Editor                                             1 elem    5,2 MB
+▶◼     Caches/com.example.editor.ShipIt                                   5,2 MB
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · óvatosan · Kukába kerül
+  ~/Library/Caches/com.example.editor.ShipIt
+  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
+  együtt eltűnnek.
+  A neve a(z) com.example.editor csomagazonosítóval kezdődik.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: shipit (esc törli)
+
+  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

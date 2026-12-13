@@ -1,0 +1,24 @@
+ ╱╱ broom   VISSZAVONÁS                                    HOMOKOZÓ  1 futtatás
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ 2026-12-13 21:52:48 · uninstall                            1 elem    4,1 MB
+ ◻     /private/tmp/b…ions/Example Viewer.app                             4,1 MB
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  2026-12-13 21:52:48 futtatása · uninstall
+  A Kukába került: 1 elem, 4,1 MB. Még ott van: 1 elem, 4,1 MB.
+  20261213T175248.626302000Z-40007
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 bájt   1 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE
+
+  space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó

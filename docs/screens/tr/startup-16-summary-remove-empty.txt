@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                              KORUMALI ALAN  bitti
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BİTTİ · 1 başlatma aracısı Çöp Sepeti'ne taşındı
+
+  tamam  org.updatetool.agent  moved to the Trash
+      Çöp Sepeti'nde: ~/.Trash/org.updatetool.agent.plist
+
+  Günlük: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  listeye dön   ?  yardım

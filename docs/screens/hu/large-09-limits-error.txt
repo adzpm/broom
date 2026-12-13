@@ -1,0 +1,24 @@
+ ╱╱ broom   NAGY ÉS RÉGI FÁJLOK                               HOMOKOZÓ  határok
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AZ ELLENŐRZÉS HATÁRAI
+
+  ▶ Nagy fájlok: legalább                [x            ]
+    Régi fájlok: ennyi ideje érintetlen  [1y           ]
+    Régi fájlok: legalább                [10 MB        ]
+
+  Méretek, például 100MB vagy 1.5GB. Korok, például 1y, 18m (hónap), 6w vagy
+  90d. A fájl kora az utolsó megnyitás vagy olvasás ideje szerint számít, ahol
+  a lemez ezt rögzíti, egyébként az utolsó módosítás szerint.
+
+  a(z) "x" nem méret, mint a 100MB vagy az 1.5GB
+
+   enter  újraellenőrzés     tab  következő mező     esc  mégse
+
+
+
+
+
+
+
+  tab  következő mező   enter  újraellenőrzés   esc  mégse

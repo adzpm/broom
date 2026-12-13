@@ -1,0 +1,24 @@
+ ╱╱ broom   GERİ AL                                         KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  2 ÖĞEYİ GERİ AL · ≈ 4,1 KB
+  ! 1 klasör de Çöp Sepeti'nde ve seçtiğinizi içeriyordu. İçindekilerle
+    birlikte önce o geri gelir: ~/Movies/Project
+
+    0 bayt  ~/Movies/Project
+    4,1 KB  ~/Movies/Project/raw.mov
+  Hiçbir şeyin yerine yazılmaz. Her geri alma günlüğe yazılır.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ŞİMDİ GERİ AL ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+
+
+
+  y  evet, geri al   n/esc  geri dön   ?  yardım

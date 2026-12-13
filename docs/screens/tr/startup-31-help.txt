@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ          KORUMALI ALAN  24 öğe · 0,0 sn'de okundu
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  TUŞLAR
+
+   d       devre dışı bırak               n       seçimi kaldır
+   e       etkinleştir                    /       filtre
+   x       bozuk/boşu kaldır              o       Sistem Ayarları
+   enter   ayrıntılar                     r       yeniden tara
+   ?       yardım                         esc     geri
+
+   ↑/k     yukarı                         q       çık
+   ↓/j     aşağı
+   pgup    sayfa yukarı                   ctrl+c  istediğiniz an çıkın
+   pgdn    sayfa aşağı
+   g       başa git
+   G       sona git
+   →/l     aç
+   ←/h     kapat
+
+   space   seç
+   a       kendilerimi seç
+
+  ?  veya  esc  yardımı kapatır

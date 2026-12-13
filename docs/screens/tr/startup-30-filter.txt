@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ          KORUMALI ALAN  24 öğe · 0,0 sn'de okundu
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ Başlatma aracılarınız                                                 5 öğe
+ ·     com.example.cloud  ETİKET ÇAKIŞMASI
+ ◻     com.example.editor.sync  ÇALIŞIYOR
+ ◻     com.example.editor.updater  YÜKLÜ DEĞİL
+ ◻     com.example.sync  YÜKLÜ
+ ◻     com.example.updater  ÇALIŞIYOR
+ · ▾ Giriş öğeleri                                                         2 öğe
+ ·     Example  AÇIK
+ ·     ExampleHelper  AÇIK
+────────────────────────────────────────────────────────────────────────────────
+  Başlatma aracılarınız · 14 öğe
+  launchd'nin sizin için ~/Library/LaunchAgents içinden başlattığı programlar.
+  Sizin: d birini kapatır, e yeniden açar, x bozuk veya boş olanı kaldırır.
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ / example
+
+  enter  filtreyi koru   esc  filtreyi temizle

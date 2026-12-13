@@ -1,0 +1,24 @@
+ ╱╱ broom   DİSK KULLANIMI                                      KORUMALI ALAN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NEYİN ÖLÇÜLECEĞİNİ SEÇİN
+
+▶ Ana klasör  ~  ·  494 GB içinde 148 GB kullanılabilir
+    ~ içindeki her şey.
+
+  Tüm disk  /sandbox  ·  494 GB içinde 1…
+    Sistem diski, salt okunur: ana klasörünüzün dışında broom yalnızca ölçer.
+
+  BroomTestVol  /sandbox/Volumes/BroomTe…
+    Başka bir disk, ayrıca ölçülür.
+
+
+
+
+
+
+
+
+
+
+  enter  ölç   esc  geri   ?  yardım

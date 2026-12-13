@@ -1,0 +1,24 @@
+ ╱╱ broom   LEMEZHASZNÁLAT                      HOMOKOZÓ  megmérve 0,8 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ~ › Movies
+  301 MB  · 5 elem · rendezés: név
+────────────────────────────────────────────────────────────────────────────────
+▶     252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holiday 2019 (same file).mov
+      252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holi…19.mov  [hard link, egyszer számít]
+       25 MB    8.2%  ━╸──────────────  other-trip.mov
+       25 MB    8.2%  ━╸──────────────  trip-2024.mov
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Fájl · a t a Kukába helyezi
+ Kötet: 494 GB, 342 GB használt, 152 GB elérhető (apfs)
+ APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek …
+
+  enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  …

@@ -1,0 +1,24 @@
+ ╱╱ broom   ARTIK TEMİZLİĞİ                    KORUMALI ALAN  0,0 sn'de tarandı
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Sistem artıkları                                            1 öğe    1,3 MB
+ ◻   ▾ Uygulama önbellekleri                                     1 öğe    1,3 MB
+▶◻       sometool  ÖNCE BAKIN                                             1,3 MB
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Uygulama önbellekleri · dikkat · kalıcı olarak kaldırılır
+  ~/Library/Caches/sometool
+  Bu klasör bir uygulamanın adını taşımıyor, bu yüzden broom içinde yalnızca
+  önbellek olup olmadığını bilemez. Seçmeden önce ne olduğuna bakın.
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 83 MB   SEÇİLEN 21 / 39   filtre: sometool (esc temizler)
+
+  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım

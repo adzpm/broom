@@ -1,0 +1,24 @@
+ OTTHON   ~  HOMOKOZÓ                     ██ ██  ██                            …
+ KÖTET    143 GB szabad ennyiből: …      ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
+ LEGUTÓBB még nem volt                  ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
+ BEÁLL.   nincs                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Elsöpri, amire a Macnek már nincs szüksége.
+  Semmi sem törlődik, amíg Ön meg nem nézte, és igent nem mondott.
+
+  01  Szemét eltakarítása
+  02  Alkalmazások eltávolítása
+  03  Nagy és régi fájlok
+  04  Duplikált fájlok
+ ▶ 05  Indítási elemek
+      Ami magától indul: indítóügynökök, démonok és bejelentkezési elemek
+  06  Lemezhasználat
+  07  Visszavonás
+
+  Beállítások: nincsenek
+
+
+
+
+  ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés

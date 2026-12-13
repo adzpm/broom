@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ          KORUMALI ALAN  24 öğe · 0,0 sn'de okundu
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Başlatma aracılarınız                                                 1 öğe
+▶·     net.homelab.mirror  SABİT BAĞLANTI
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  net.homelab.mirror · kendi başlatma aracınız · sabit bağlantı
+  ! Dosyanın 2 adı var (sabit bağlantılar): ikinci bir adla başka bir hizmetin
+    plist dosyası olabilir, bu yüzden broom ona dokunmaz.
+  Çalıştırır  /Users/sandbox/bin/mirror
+  Yapan       imzasız
+  Ne zaman    yalnızca bir şey başlattığında
+  Dosya       ~/Library/LaunchAgents/net.homelab.mirror.plist
+  broom buna dokunmaz.
+────────────────────────────────────────────────────────────────────────────────
+ 14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon   filtre…
+
+  d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntıl…

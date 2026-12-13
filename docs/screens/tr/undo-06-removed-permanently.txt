@@ -1,0 +1,24 @@
+ ╱╱ broom   GERİ AL                                 KORUMALI ALAN  1 çalıştırma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ 2026-12-13 21:57:20 · junk                                  2 öğe    3,5 MB
+ ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2,6 MB
+ ◻     ~/.m2/repository/org  YOL DOLU                                     922 KB
+▶◻ ▾ Kalıcı olarak kaldırıldı  GERİ ALINAMAZ                    21 öğe     83 MB
+ ◻   ▸ 2026-12-13 21:57:20 · junk                               21 öğe     83 MB
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Kalıcı olarak kaldırıldı
+  broom'un kalıcı olarak kaldırdıkları. Kimse Çöp Sepeti'nde aramasın diye
+  listelendi.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 bayt   GERİ ALINABİLEN 2 ÖĞEDEN 0 SEÇİLDİ
+
+  space  seç   enter  genişlet   u  seçileni geri al   ?  yardım

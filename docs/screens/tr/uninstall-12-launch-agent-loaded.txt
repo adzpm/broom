@@ -1,0 +1,24 @@
+ ╱╱ broom   KALDIR › EXAMPLE EDİTOR            KORUMALI ALAN  0,0 sn'de tarandı
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Example Editor                                              1 öğe    4,1 KB
+▶·     LaunchAgents/com.example.editor.sync.plist  KULLANIMDA             4,1 KB
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · dikkat · Çöp Sepeti'ne taşınır
+  ~/Library/LaunchAgents/com.example.editor.sync.plist
+  Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
+  Adı com.example.editor. launchd has the agent com.example.editor.sync running
+  (process 4714). Quit the application or switch it off in the startup items
+  first, then scan again paket kimliğiyle başlıyor.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 MB   SEÇİLEN 15 / 21   filtre: editor.sync (esc temizler)
+
+  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım

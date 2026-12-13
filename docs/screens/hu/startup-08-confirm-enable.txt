@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 INDÍTÓÜGYNÖK ENGEDÉLYEZÉSE
+  Engedi a launchd-nek az ügynökök újratöltését, és most be is tölti őket.
+  Homokozó: a parancsok egy szimulált launchd-hez mennek, nem az igazihoz.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /private/tmp/broom-i18n-tr-uk-el-hu/w/bs.M
+        HQ5/s/Users/sandbox/Library/LaunchAgents/com.example.updater.plist
+  Minden parancs bekerül a naplóba, mielőtt lefut.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  FUTTATÁS MOST ┃   │ n  VISSZA │
+  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  igen, futtatás   n/esc  vissza   ?  súgó

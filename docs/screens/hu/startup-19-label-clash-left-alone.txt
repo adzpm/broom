@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NINCS MIT LETILTANI
+
+  ! Érintetlen: com.example.cloud: egy másik plist fájl ugyanazt a címkét
+    határozza meg, és a launchctl parancs arra hatna:
+    /Library/LaunchAgents/com.example.cloud.plist
+
+  Nincs mit futtatni. A visszatéréshez nyomja meg az n billentyűt.
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  vissza   ?  súgó

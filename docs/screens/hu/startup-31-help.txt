@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BILLENTYŰK
+
+   d       kikapcsolás                    n       kijelölés vége
+   e       bekapcsolás                    /       szűrő
+   x       hibás/üres törl.               o       Rendszerbeáll.
+   enter   részletek                      r       újraellenőrzés
+   ?       súgó                           esc     vissza
+
+   ↑/k     fel                            q       kilépés
+   ↓/j     le
+   pgup    lap fel                        ctrl+c  kilépés bármikor
+   pgdn    lap le
+   g       a tetejére
+   G       az aljára
+   →/l     megnyitás
+   ←/h     bezárás
+
+   space   kijelölés
+   a       saját fájlok
+
+  ?  vagy  esc  bezárja a súgót

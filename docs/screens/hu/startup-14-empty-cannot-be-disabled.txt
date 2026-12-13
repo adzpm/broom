@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  megerősítés
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NINCS MIT LETILTANI
+
+  ! Érintetlen: org.updatetool.agent: üres plist fájl: a launchd figyelmen
+    kívül hagyja; csak a Kukába helyezhető
+
+  Nincs mit futtatni. A visszatéréshez nyomja meg az n billentyűt.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  n/esc  vissza   ?  súgó

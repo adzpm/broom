@@ -1,0 +1,24 @@
+ ╱╱ broom   VISSZAVONÁS                                    HOMOKOZÓ  1 futtatás
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ 2026-12-13 21:56:54 · junk                                 2 elem    3,5 MB
+ ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2,6 MB
+▶◻     ~/.m2/repository/org  AZ ÚTVONAL FOGLALT                           922 kB
+ ◻ ▸ Véglegesen törölve  NEM ÁLLÍTHATÓ VISSZA                  21 elem     83 MB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  A Kukában · az eredeti útvonalán most valami más van. Mellé tehető, új néven.
+  Itt volt   ~/.m2/repository/org
+  Ide került ~/.Trash/org
+  A Kukába került: 2026-12-13 21:56:54, ezzel: junk (maven-repository)
+
+
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 bájt   2 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE
+
+  space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó

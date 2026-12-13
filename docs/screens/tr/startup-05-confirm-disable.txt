@@ -1,0 +1,24 @@
+ ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN  onay
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 BAŞLATMA ARACISINI DEVRE DIŞI BIRAK
+  launchd'ye her aracıyı yeniden yüklememesini söyler ve bu oturumdan
+  kaldırır. Hiçbir şey silinmez; e yeniden etkinleştirir.
+  Korumalı alan: komutlar gerçek launchd'ye değil, sahte bir launchd'ye gider.
+
+  com.example.updater
+      launchctl disable gui/501/com.example.updater
+      launchctl bootout gui/501/com.example.updater
+  Her komut çalışmadan önce günlüğe yazılır.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ŞİMDİ ÇALIŞTIR ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+
+  y  evet, çalıştır   n/esc  geri dön   ?  yardım

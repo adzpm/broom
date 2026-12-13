@@ -1,0 +1,24 @@
+ ╱╱ broom   YİNELENEN DOSYALAR                  KORUMALI ALAN  0,0 sn'de arandı
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ trip-2024.mov · 25 MB boyutunda 2 kopya                     2 öğe     25 MB
+ ◻     ~/Downloads/trip-2024 (1).mov                                       25 MB
+ ·     ~/Movies/trip-2024.mov  KALIR                                      0 bayt
+ ◻ ▾ IMG_0412.heic · 3,2 MB boyutunda 5 kopya                    5 öğe     13 MB
+ ◻     ~/Documents/scans/IMG_0412.heic                                    3,2 MB
+ ◻     ~/Downloads/IMG_0412.heic                                          3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic  KALIR                               0 bayt
+ ◻     ~/Pictures/favorites/IMG_0412.heic  ETİKETLER FARKLI               3,2 MB
+ ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
+ ◻ ▾ 01 intro (hard link).flac · 5,3 MB boyutunda 2 kopya        2 öğe    5,3 MB
+────────────────────────────────────────────────────────────────────────────────
+  25 MB boyutunda 2 aynı kopya · diğerlerini taşımak ≈ 25 MB boşaltır (tahmin)
+           oluşturma   değiştirme  yol
+    fazla  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    kalır  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  ≈ 0 bayt   7 FAZLA KOPYADAN 0 SEÇİLDİ
+
+  space  seç   enter  aç/kapat   s  akıllı seçim   c  Çöp Sepeti'ne   ?  yardım

@@ -1,0 +1,24 @@
+ ╱╱ broom   YİNELENEN DOSYALAR                  KORUMALI ALAN  0,0 sn'de arandı
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  TUŞLAR
+
+   space   seç                            /       filtre
+   enter   aç/kapat                       r       yeniden ara
+   s       akıllı seçim                   esc     geri
+   c       Çöp Sepeti'ne
+   ?       yardım                         q       çık
+
+   ↑/k     yukarı                         ctrl+c  istediğiniz an çıkın
+   ↓/j     aşağı
+   pgup    sayfa yukarı
+   pgdn    sayfa aşağı
+   g       başa git
+   G       sona git
+   →/l     aç
+   ←/h     kapat
+
+   a       fazlaların hepsi
+   n       seçimi kaldır
+
+  ?  veya  esc  yardımı kapatır

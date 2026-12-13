@@ -1,0 +1,24 @@
+ ╱╱ broom   INDÍTÁSI ELEMEK                                      HOMOKOZÓ  kész
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  KÉSZ · 1 indítóügynök letiltva
+
+  ok  com.example.updater  letiltva és kivéve a betöltésből
+      lefutott: launchctl disable gui/501/com.example.updater
+      lefutott: launchctl bootout gui/501/com.example.updater
+
+  Napló: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  a listához   ?  súgó
