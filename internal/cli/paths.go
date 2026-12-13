@@ -27,11 +27,62 @@ var (
 	ErrPathNotHere = errors.New("--path is for modules that never choose for you (see --help); use --rule")
 )
 
+// pathRules are the rules of a module that chooses by rule which are
+// never taken by rule, only by path (module.ByPath).
+func pathRules(m module.Module) []string {
+	if bp, ok := m.(module.ByPath); ok {
+		return bp.PathRules()
+	}
+
+	return nil
+}
+
+// keep returns the findings a test holds for.
+func keep(findings []core.Finding, test func(core.Finding) bool) []core.Finding {
+	var out []core.Finding
+
+	for _, f := range findings {
+		if test(f) {
+			out = append(out, f)
+		}
+	}
+
+	return out
+}
+
+// notByPath refuses, with the reason, the named paths that are
+// findings of a rule the module takes by rule: naming the path of an
+// application is not how it is uninstalled. One such path, and
+// nothing is taken.
+func (a *App) notByPath(s session, findings []core.Finding, byPath func(core.Finding) bool, cmd *cli.Command) error {
+	refused := 0
+
+	for _, p := range cmd.StringSlice(pathFlag.Name) {
+		for _, f := range findings {
+			if f.Path == trimSlash(p) && !byPath(f) {
+				refused++
+
+				fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [taken by its rule, not by path: --rule %s]\n",
+					"refused", "", "", s.env.Tilde(f.Path), f.RuleID)
+			}
+		}
+	}
+
+	if refused > 0 {
+		fmt.Fprintln(a.out)
+
+		return ErrPathsRefused
+	}
+
+	return nil
+}
+
 var pathFlag = &cli.StringSliceFlag{
 	Name:    "path",
 	Aliases: []string{"p"},
 	Usage: "clean exactly this entry, by absolute path; repeat for several. Required by modules " +
-		"that never choose for you (large, dupes, diskusage)",
+		"that never choose for you (large, dupes, diskusage), and for the leftovers of removed " +
+		"applications the uninstaller finds",
 }
 
 // ruleIDs are the rules named with --rule. The clean command does not

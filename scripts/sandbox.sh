@@ -181,6 +181,9 @@ ln -s "$HOME_DIR/Movies" "$HOME_DIR/Desktop/link-to-movies"
 # A link out of the caches: the link may go, its target must stay.
 ln -s "$HOME_DIR/Documents" "$L/Caches/link-to-documents"
 
+# Applications, and what they leave behind, for the uninstaller.
+"$(dirname "$0")/sandbox-uninstall.sh" "$ROOT"
+
 # One application "runs": its data is marked, never selected silently.
 cat > "$ROOT/processes.json" <<JSON
 [{"pid": 4242, "path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",

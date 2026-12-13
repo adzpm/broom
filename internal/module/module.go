@@ -10,6 +10,7 @@ import (
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
 
@@ -36,6 +37,44 @@ type ScanOptions struct {
 	// Values are the settings given on the command line, by name (see
 	// Tunable). Empty means the module's defaults.
 	Values map[string]string
+}
+
+// RuleScanner is implemented by a module that writes its rules while
+// it scans, instead of knowing them beforehand: the uninstaller
+// declares, per application, exactly the entries its scan matched.
+// The command line then takes the rules from the scan, so that a rule
+// and its findings come from the same look at the disk. Rules still
+// lists what the module can tell without scanning.
+type RuleScanner interface {
+	ScanRules(ctx context.Context, opts ScanOptions, emit func(ui.ScanEvent)) ([]core.Finding, []core.Rule, error)
+	// RulePrefix starts the IDs of the rules that come and go with
+	// what is on disk. A rule switch in the configuration that names
+	// such a rule which does not exist right now is a warning, not the
+	// error an unknown rule otherwise is.
+	RulePrefix() string
+}
+
+// ByPath is implemented by a module that chooses by rule and still
+// has rules it never chooses from: their findings are taken only as
+// paths named with --path, all of them or none, exactly as with an
+// Explicit module, and never by naming the rule. The uninstaller's
+// leftovers of removed applications are such a rule: each is a
+// judgment about one entry.
+type ByPath interface {
+	// PathRules lists the IDs of those rules.
+	PathRules() []string
+}
+
+// Preparer is implemented by a module that has a say of its own about
+// what goes, after the engine accepted it: the uninstaller leaves what
+// an application keeps when the application itself is not on the
+// list, and gives the rule of the rest a core.Rule.Guard, which the
+// engine asks right before it touches each entry. Prepare returns one
+// check per item, in order: with an error for what must stay, and
+// with the item, possibly under a guarded rule, for what goes. "broom clean" asks
+// it between the engine's dry run and the listing.
+type Preparer interface {
+	Prepare(opts ScanOptions, items []safedelete.Item) []safedelete.Check
 }
 
 // Module is one area of cleanup.

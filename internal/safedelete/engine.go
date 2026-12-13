@@ -562,15 +562,7 @@ func (e *Engine) open(base, rel string, rootDepth int, f core.Finding) (*target,
 
 	t.name = comps[len(comps)-1]
 
-	err = e.checkEntry(t, f)
-	if err == nil {
-		err = e.otherInstallation(t.path)
-	}
-
-	if err == nil {
-		err = e.checkVolume(t, f.Disposal)
-	}
-
+	err = e.checkTarget(t, filepath.Join(base, filepath.Dir(rel)), f)
 	if err != nil {
 		t.close()
 
@@ -578,6 +570,28 @@ func (e *Engine) open(base, rel string, rootDepth int, f core.Finding) (*target,
 	}
 
 	return t, nil
+}
+
+// checkTarget judges the entry itself, once the way down to it is
+// open: that it is the one the scan saw, that it is not another
+// installation of broom, that it is not a link into a tree nothing
+// may enter, and what its volume allows. parent is the resolved path
+// of the directory that holds it.
+func (e *Engine) checkTarget(t *target, parent string, f core.Finding) error {
+	err := e.checkEntry(t, f)
+	if err == nil {
+		err = e.otherInstallation(t.path)
+	}
+
+	if err == nil {
+		err = e.checkLink(t, parent)
+	}
+
+	if err == nil {
+		err = e.checkVolume(t, f.Disposal)
+	}
+
+	return err
 }
 
 // checkVolume makes a dry run agree with a real one about what the
@@ -595,6 +609,13 @@ func (e *Engine) checkVolume(t *target, disposal core.Disposal) error {
 		}
 
 		err = e.inTrash(t, dir)
+		if err != nil {
+			return err
+		}
+
+		// What the user may not move is refused before the whole
+		// directory is looked through: that answer is cheap.
+		err = e.checkMove(t)
 		if err != nil {
 			return err
 		}

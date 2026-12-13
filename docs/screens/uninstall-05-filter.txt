@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Uninstall applications                    sandbox  9 applications
+────────────────────────────────────────────────────────────────────────────────
+  Application           Version           Size  Last used   Status
+▌ Example Editor        4.2.1            22 MB  2026-11-30
+  Example Viewer        1.0             4.1 MB  —
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /private/tmp/broom-uninstall-d…cations/Example Editor.app · com.example.editor
+  Press enter to see what would go to the Trash. Nothing is removed before you
+  confirm.
+────────────────────────────────────────────────────────────────────────────────
+ / exa
+────────────────────────────────────────────────────────────────────────────────
+ enter keep filter  ·  esc clear filter

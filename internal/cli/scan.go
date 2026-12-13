@@ -25,6 +25,8 @@ type findingJSON struct {
 	Access     string `json:"access"`
 	RunningApp string `json:"running_app,omitempty"`
 	Note       string `json:"note,omitempty"`
+	// Stays says why a listed entry will not go.
+	Stays string `json:"stays,omitempty"`
 	// Selected tells whether clean without --rule would take the finding.
 	Selected bool `json:"selected"`
 }
@@ -42,22 +44,39 @@ type scanJSON struct {
 	Config string `json:"config"`
 	// MissingExclusions are exclusions that name nothing on disk.
 	MissingExclusions []string `json:"missing_exclusions,omitempty"`
+	// AbsentRules are rule switches that name nothing that is here now.
+	AbsentRules []string `json:"absent_rules,omitempty"`
 }
 
 const sizeNote = "allocated size on disk, hard links counted once; freed space is an estimate"
 
 // scan runs the scan of a module without progress output.
 func scan(ctx context.Context, m module.Module, s session) ([]core.Finding, map[string]core.Rule, error) {
-	rules := make(map[string]core.Rule)
-	for _, r := range m.Rules(s.env) {
-		rules[r.ID] = r
-	}
+	var (
+		findings []core.Finding
+		declared []core.Rule
+		err      error
+	)
 
 	opts := module.ScanOptions{Env: s.env, Config: s.cfg, Values: s.values}
+	quiet := func(ui.ScanEvent) {}
 
-	findings, err := m.Scan(ctx, opts, func(ui.ScanEvent) {})
+	// A module that writes its rules while it scans hands both over
+	// together; every other module knows its rules beforehand.
+	if rs, ok := m.(module.RuleScanner); ok {
+		findings, declared, err = rs.ScanRules(ctx, opts, quiet)
+	} else {
+		declared = m.Rules(s.env)
+		findings, err = m.Scan(ctx, opts, quiet)
+	}
+
 	if err != nil {
 		return nil, nil, err
+	}
+
+	rules := make(map[string]core.Rule, len(declared))
+	for _, r := range declared {
+		rules[r.ID] = r
 	}
 
 	return findings, rules, nil
@@ -133,7 +152,7 @@ func wouldTake(ctx context.Context, s session, findings []core.Finding, rules ma
 func (a *App) scanJSON(s session, findings []core.Finding, rules map[string]core.Rule, taken map[string]bool) error {
 	out := scanJSON{
 		Findings: make([]findingJSON, 0, len(findings)), SizeNote: sizeNote,
-		Config: s.cfg.Path, MissingExclusions: s.cfg.Missing(),
+		Config: s.cfg.Path, MissingExclusions: s.cfg.Missing(), AbsentRules: s.cfg.Absent,
 	}
 
 	for _, f := range findings {
@@ -145,7 +164,7 @@ func (a *App) scanJSON(s session, findings []core.Finding, rules map[string]core
 		out.Findings = append(out.Findings, findingJSON{
 			Module: f.Module, Rule: f.RuleID, Category: rules[f.RuleID].Category, Path: f.Path,
 			Size: f.Size, Files: f.Files, Risk: string(f.Risk), Disposal: string(f.Disposal),
-			Access: access, RunningApp: f.RunningApp, Note: f.Note, Selected: taken[f.Path],
+			Access: access, RunningApp: f.RunningApp, Note: f.Note, Stays: f.Stays, Selected: taken[f.Path],
 		})
 
 		out.TotalSize += f.Size
@@ -232,7 +251,8 @@ func ruleTotals(findings []core.Finding, rule string) (int, int64) {
 	)
 
 	for _, f := range findings {
-		if f.RuleID == rule {
+		// What is only listed, and stays, is not the rule's to take.
+		if f.RuleID == rule && f.Stays == "" {
 			count++
 			size += f.Size
 		}
@@ -248,6 +268,8 @@ func remark(f core.Finding, rule core.Rule) string {
 		return "  [no access]"
 	case f.RunningApp != "":
 		return "  [in use by " + f.RunningApp + "]"
+	case f.Stays != "":
+		return "  [stays: " + f.Stays + "]"
 	case heldBack(f, rule):
 		return "  [not selected for you: check what it is]"
 	case f.Access == core.AccessPartial:

@@ -67,6 +67,11 @@ type Config struct {
 	// Path is the file the configuration was read from; empty when
 	// there is none.
 	Path string `json:"-"`
+	// Absent lists the rule switches that name nothing right now and
+	// are not a mistake for it: rules a module writes for things that
+	// come and go (the uninstaller has one per installed application).
+	// Whoever validates the configuration fills it, see AbsentRules.
+	Absent []string `json:"-"`
 }
 
 // Duplicates is what the duplicate finder searches. The zero value is
@@ -181,6 +186,30 @@ func (c Config) Validate(known []string) error {
 	sort.Strings(unknown)
 
 	return fmt.Errorf("%s: %w: %s (see 'broom rules')", c.Path, ErrUnknownRule, strings.Join(unknown, ", "))
+}
+
+// AbsentRules returns the rule switches that name no known rule and
+// start with one of the prefixes: rules of things that come and go.
+// A switch for an application that was removed since says nothing
+// wrong, so it is worth a warning; any other unknown rule stays the
+// error Validate makes of it. To validate, pass the known rules
+// together with these.
+func (c Config) AbsentRules(known, prefixes []string) []string {
+	var absent []string
+
+	for id := range c.Rules {
+		if slices.Contains(known, id) {
+			continue
+		}
+
+		if slices.ContainsFunc(prefixes, func(p string) bool { return p != "" && strings.HasPrefix(id, p) }) {
+			absent = append(absent, id)
+		}
+	}
+
+	sort.Strings(absent)
+
+	return absent
 }
 
 // Missing returns the exclusions that name nothing on disk right now.
