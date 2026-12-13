@@ -54,8 +54,6 @@ func (b Basis) Phrase() string {
 		return "the date macOS recorded it was last opened"
 	case BasisModified:
 		return "its last change; macOS has no later record of it being opened"
-	case BasisUnknown:
-		return "nothing reliable"
 	default:
 		return "nothing reliable"
 	}

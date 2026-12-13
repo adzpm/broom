@@ -565,7 +565,7 @@ func undoKey(entry safedelete.Trashed) string {
 // back, with the reason, and what the same run removed for good.
 func (a *App) undoRest(s session, rest []history.Entry, removed []safedelete.Removed) {
 	for _, entry := range rest {
-		what, reason := i18n.T("cli.undo.not_restorable"), core.OneLine(i18n.Text(entry.Reason()))
+		what, reason := i18n.T("cli.undo.not_restorable"), core.OneLine(entry.Why())
 
 		switch {
 		case entry.InTrash():

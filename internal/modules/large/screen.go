@@ -2,7 +2,6 @@ package large
 
 import (
 	"context"
-	"fmt"
 	"slices"
 	"strings"
 	"sync"
@@ -112,11 +111,12 @@ func (s *Screen) Busy() bool { return s.flow.Busy() }
 func (s *Screen) Status() string {
 	switch {
 	case s.form != nil:
-		return "limits"
+		return i18n.T("large.status_limits")
 	case s.message != "":
 		return s.message
 	case s.flow.Reviewing() && s.omitted > 0:
-		return fmt.Sprintf("%d of %d listed · %s", s.listed, s.listed+s.omitted, s.arrangement())
+		return i18n.T("large.status_listed", "listed", s.listed, "total", s.listed+s.omitted,
+			"arrangement", s.arrangement())
 	case s.flow.Reviewing():
 		return s.arrangement()
 	default:
@@ -175,7 +175,7 @@ func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 	if done, ok := msg.(revealedMsg); ok {
 		s.message = ""
 		if done.err != nil {
-			s.message = "Finder: " + done.err.Error()
+			s.message = i18n.T("large.finder_error", "error", i18n.Text(done.err.Error()))
 		}
 
 		return s, nil
@@ -295,16 +295,16 @@ func (s *Screen) inUse(ctx context.Context, findings []core.Finding) (map[string
 
 // arrangement says how the list is grouped and sorted.
 func (s *Screen) arrangement() string {
-	text := "by type"
-	if s.byFolder {
-		text = "by folder"
+	switch {
+	case s.byFolder && s.byAge:
+		return i18n.T("large.by_folder_oldest")
+	case s.byFolder:
+		return i18n.T("large.by_folder_largest")
+	case s.byAge:
+		return i18n.T("large.by_type_oldest")
+	default:
+		return i18n.T("large.by_type_largest")
 	}
-
-	if s.byAge {
-		return text + ", oldest first"
-	}
-
-	return text + ", largest first"
 }
 
 // reveal shows the file under the cursor in Finder, or the folder of
@@ -369,13 +369,13 @@ func (s *Screen) scanningView(width, height int) []string {
 
 	lines := []string{
 		"",
-		margin + th.Heading("Scanning your home folder") + th.Muted.Render("   nothing is changed on disk"),
-		margin + th.Muted.Render(ui.Fit("Files "+s.settings.Describe(), text)),
+		margin + th.Heading(i18n.T("large.scanning")) + th.Muted.Render("   "+i18n.T("flow.nothing_changed")),
+		margin + th.Muted.Render(ui.Fit(i18n.T("large.files_matching", "describe", s.settings.Describe()), text)),
 		"",
 		margin + th.Lane(min(text, laneWidth), ratio(p.done, p.total), laneClock()),
 		"",
-		margin + fmt.Sprintf("%d of %d folders read · found %s, %s", p.done, p.total,
-			core.Plural(p.found, "file"), core.FormatBytes(p.bytes)),
+		margin + i18n.N("large.folders_read", p.total, "done", p.done, "found", i18n.N("large.files", p.found),
+			"size", i18n.Bytes(p.bytes)),
 		margin + th.Muted.Render(ui.FitMiddle(p.current, text)),
 		"",
 	}
@@ -384,7 +384,7 @@ func (s *Screen) scanningView(width, height int) []string {
 		return lines
 	}
 
-	lines = append(lines, margin+th.Heading("Largest so far"))
+	lines = append(lines, margin+th.Heading(i18n.T("large.largest_so_far")))
 
 	const sizeColumn = 8
 

@@ -10,6 +10,7 @@ import (
 
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // Names of the settings, as flags of scan and clean.
@@ -110,8 +111,8 @@ func (s Settings) Apply(values map[string]string) (Settings, error) {
 
 // Describe says what the settings select, in a few words.
 func (s Settings) Describe() string {
-	return fmt.Sprintf("at least %s, or not opened or changed for %s and at least %s",
-		core.FormatBytes(s.MinSize), FormatAge(s.OlderThan), core.FormatBytes(s.OldMinSize))
+	return i18n.T("large.describe", "size", i18n.Bytes(s.MinSize), "age", FormatAge(s.OlderThan),
+		"old_size", i18n.Bytes(s.OldMinSize))
 }
 
 // ParseSize reads a size such as "100MB", "1.5 GB", "500m" or "2000000".
@@ -164,16 +165,16 @@ func FormatAge(d time.Duration) string {
 	case d >= year:
 		y := years(d)
 		if y == math.Trunc(y) {
-			return plural(int(y), "year")
+			return i18n.N("large.years", int(y))
 		}
 
-		return fmt.Sprintf("%.1f years", y)
+		return i18n.T("large.years_fraction", "years", i18n.Decimal(y, 1))
 	case d >= month:
-		return plural(int(d/month), "month")
+		return i18n.N("large.months", int(d/month))
 	case d >= week:
-		return plural(int(d/week), "week")
+		return i18n.N("large.weeks", int(d/week))
 	default:
-		return plural(int(d/day), "day")
+		return i18n.N("large.days", int(d/day))
 	}
 }
 
@@ -183,22 +184,20 @@ func ShortAge(d time.Duration) string {
 	case d >= year:
 		y := years(d)
 		if y == math.Trunc(y) {
-			return fmt.Sprintf("%dy", int(y))
+			return i18n.T("large.short_years", "n", int(y))
 		}
 
-		return fmt.Sprintf("%.1fy", y)
+		return i18n.T("large.short_years", "n", i18n.Decimal(y, 1))
 	case d >= month:
-		return fmt.Sprintf("%dmo", int(d/month))
+		return i18n.T("large.short_months", "n", int(d/month))
 	case d >= week:
-		return fmt.Sprintf("%dw", int(d/week))
+		return i18n.T("large.short_weeks", "n", int(d/week))
 	case d >= day:
-		return fmt.Sprintf("%dd", int(d/day))
+		return i18n.T("large.short_days", "n", int(d/day))
 	default:
-		return "today"
+		return i18n.T("large.today")
 	}
 }
-
-func plural(n int, unit string) string { return core.Plural(n, unit) }
 
 // tenYears is the age from which years are counted whole.
 const tenYears = 10

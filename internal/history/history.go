@@ -14,7 +14,9 @@ import (
 	"time"
 
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/why"
 )
 
 // Errors of looking something up in the history.
@@ -106,6 +108,23 @@ func (e Entry) Restorable() bool {
 
 // InTrash reports whether the entry is still in the Trash.
 func (e Entry) InTrash() bool { return e.Check.InTrash }
+
+// Why is Reason in the language in force, for what is shown to a
+// person; Reason stays in English, for JSON.
+func (e Entry) Why() string {
+	switch e.State() {
+	case StateInTrash:
+		return ""
+	case StateRestored:
+		return i18n.T("history.restored")
+	case StateWithFolder:
+		return i18n.T("history.with_folder")
+	case StateBlocked:
+		return i18n.T("history.blocked", "reason", why.Explain(e.Check.Err))
+	default:
+		return why.Explain(e.Check.Err)
+	}
+}
 
 // Reason says in a few words why the entry is not simply restorable;
 // empty when it is.

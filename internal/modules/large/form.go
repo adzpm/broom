@@ -8,6 +8,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
 
@@ -112,9 +113,9 @@ func (f *limitsForm) settings() (Settings, error) {
 
 func (f *limitsForm) view(th ui.Theme, width int) []string {
 	labels := [fieldCount]string{
-		fieldMinSize:    "Large files: at least",
-		fieldOlderThan:  "Old files: not opened or changed for",
-		fieldOldMinSize: "Old files: at least",
+		fieldMinSize:    i18n.Text(labelMinSize),
+		fieldOlderThan:  i18n.Text(labelOlderThan),
+		fieldOldMinSize: i18n.Text(labelOldMinSize),
 	}
 
 	// The labels take the width of the widest, as it is seen, and a gap:
@@ -137,7 +138,7 @@ func (f *limitsForm) view(th ui.Theme, width int) []string {
 
 	lines := []string{
 		"",
-		margin + th.Heading("Limits of the scan"),
+		margin + th.Heading(i18n.T("large.limits_heading")),
 		"",
 		field(fieldMinSize),
 		field(fieldOlderThan),
@@ -145,18 +146,16 @@ func (f *limitsForm) view(th ui.Theme, width int) []string {
 		"",
 	}
 
-	for _, l := range ui.Wrap("Sizes like 100MB or 1.5GB. Ages like 1y, 18m (months), 6w or 90d. "+
-		"The age of a file goes by the last time it was opened or read where the disk records it, "+
-		"else by when it was last changed.", width-2*len(margin)) {
+	for _, l := range ui.Wrap(i18n.T("large.limits_hint"), width-2*len(margin)) {
 		lines = append(lines, margin+th.Muted.Render(l))
 	}
 
 	if f.err != "" {
-		lines = append(lines, "", margin+th.Bad.Render(f.err))
+		lines = append(lines, "", margin+th.Bad.Render(i18n.Text(f.err)))
 	}
 
-	return append(lines, "", margin+th.Chip("enter")+" scan again    "+th.Chip("tab")+
-		" next field    "+th.Chip("esc")+" cancel")
+	return append(lines, "", margin+th.Chip("enter")+" "+i18n.T("keys.scan_again")+"    "+th.Chip("tab")+
+		" "+i18n.T("keys.next_field")+"    "+th.Chip("esc")+" "+i18n.T("keys.cancel"))
 }
 
 // shortSetting renders an age the way it is typed.

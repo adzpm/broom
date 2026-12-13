@@ -255,7 +255,7 @@ func (f *Flow) details(width int) []string {
 		case data.Note != "":
 			add(th.Warn.Render(i18n.Text(data.Note)))
 		case data.RunningApp != "":
-			add(th.Warn.Render(i18n.T("flow.running", "app", data.RunningApp)))
+			add(th.Warn.Render(i18n.T("flow.running", "app", i18n.Text(data.RunningApp))))
 		case data.Risk != core.RiskCaution:
 			add(th.Muted.Render(i18n.Text(rule.Description)))
 		}
