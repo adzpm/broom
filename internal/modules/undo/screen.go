@@ -10,7 +10,6 @@ import (
 	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/history"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
@@ -120,7 +119,7 @@ func NewScreen(deps ui.Deps) *Screen {
 func (s *Screen) Init() tea.Cmd { return s.load() }
 
 // Title is the screen title.
-func (s *Screen) Title() string { return "Undo" }
+func (s *Screen) Title() string { return i18n.T("undo.title") }
 
 // Capturing is never true: the screen takes no text.
 func (s *Screen) Capturing() bool { return false }
@@ -132,15 +131,15 @@ func (s *Screen) Busy() bool { return s.state == stateRestoring }
 func (s *Screen) Status() string {
 	switch s.state {
 	case stateLoading:
-		return "reading the log"
+		return i18n.T("undo.status_reading")
 	case stateReview:
-		return core.Plural(len(s.overview.Runs), "run")
+		return i18n.N("undo.runs", len(s.overview.Runs))
 	case stateConfirm:
-		return "confirm"
+		return i18n.T("flow.status_confirm")
 	case stateRestoring:
-		return "restoring"
+		return i18n.T("undo.status_restoring")
 	case stateSummary:
-		return "done"
+		return i18n.T("flow.status_done")
 	default:
 		return ""
 	}
@@ -449,7 +448,7 @@ func (s *Screen) restore() tea.Cmd {
 // trashed entries, and one group at the end for what went for good.
 func (s *Screen) nodes() []*ui.Node {
 	roots := make([]*ui.Node, 0, len(s.overview.Runs)+1)
-	gone := &ui.Node{Label: "Removed permanently", Badge: "cannot be restored", Tone: ui.ToneMuted}
+	gone := &ui.Node{Label: i18n.T("undo.removed_permanently"), Badge: "cannot be restored", Tone: ui.ToneMuted}
 
 	for i := range s.overview.Runs {
 		run := &s.overview.Runs[i]

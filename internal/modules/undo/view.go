@@ -2,7 +2,6 @@ package undo
 
 import (
 	"errors"
-	"fmt"
 	"slices"
 	"strings"
 
@@ -10,6 +9,7 @@ import (
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/history"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -39,8 +39,8 @@ func (s *Screen) View(width, height int) string {
 	case stateLoading:
 		lines = []string{
 			"",
-			margin + s.spin.View() + " " + s.theme.Heading("Reading the removal log") +
-				s.theme.Muted.Render("  nothing is changed on disk"),
+			margin + s.spin.View() + " " + s.theme.Heading(i18n.T("undo.reading")) +
+				s.theme.Muted.Render("  "+i18n.T("flow.nothing_changed")),
 		}
 	case stateReview:
 		return s.viewReview()
@@ -80,17 +80,16 @@ func (s *Screen) viewEmpty() string {
 
 	switch {
 	case s.loadErr != nil:
-		lines = s.wrapped(lines, "The removal log could not be read: "+s.loadErr.Error(), th.Bad)
+		lines = s.wrapped(lines, i18n.T("undo.log_unreadable", "error", i18n.Text(s.loadErr.Error())), th.Bad)
 	default:
-		lines = append(lines, margin+th.Heading("Nothing to undo"))
-		lines = s.wrapped(lines, "broom has not moved anything to the Trash.", th.Muted)
+		lines = append(lines, margin+th.Heading(i18n.T("undo.nothing_heading")))
+		lines = s.wrapped(lines, i18n.T("undo.nothing"), th.Muted)
 	}
 
 	lines = append(lines, "")
 
 	if n := s.overview.PermanentOnly; n > 0 {
-		lines = s.wrapped(lines, core.Plural(n, "run")+
-			" removed entries permanently. What is removed permanently cannot be restored.", th.Muted)
+		lines = s.wrapped(lines, i18n.N("undo.permanent_runs", n), th.Muted)
 	}
 
 	return ui.Box(lines, s.width, s.height)
@@ -167,8 +166,8 @@ func (s *Screen) totalsLine() string {
 		size += entry.Size
 	}
 
-	return " " + th.Band(" ≈ "+core.FormatBytes(size)+" ", 0) + "  " +
-		th.Label(fmt.Sprintf("Selected %d of %d that can be restored", len(chosen), offered), th.Title)
+	return " " + th.Band(" ≈ "+i18n.Bytes(size)+" ", 0) + "  " +
+		th.Label(i18n.N("undo.selected_of", offered, "checked", len(chosen)), th.Title)
 }
 
 // details describes the node under the cursor, for a pane of the
@@ -194,38 +193,39 @@ func (s *Screen) details(width int) []string {
 		add(s.standing(data))
 
 		if !data.InTrash() && errors.Is(data.Check.Err, safedelete.ErrNoAccess) {
-			add(th.Warn.Render(core.FullDiskAccessHint))
+			add(th.Warn.Render(i18n.Text(core.FullDiskAccessHint)))
 		}
 
-		add(th.Muted.Render("Was at  ") + s.deps.Env.Tilde(data.Path))
-		add(th.Muted.Render("Went to ") + s.deps.Env.Tilde(data.TrashPath))
-		add(th.Muted.Render(fmt.Sprintf("Moved to the Trash on %s by %s (%s)",
-			history.When(s.deps.Env, data.Time), data.Module, data.Rule)))
+		was, went := i18n.T("undo.was_at"), i18n.T("undo.went_to")
+		w := max(ui.StringWidth(was), ui.StringWidth(went)) + 1
+		add(th.Muted.Render(ui.PadRight(was, w)) + s.deps.Env.Tilde(data.Path))
+		add(th.Muted.Render(ui.PadRight(went, w)) + s.deps.Env.Tilde(data.TrashPath))
+		add(th.Muted.Render(i18n.T("undo.moved_on", "when", history.When(s.deps.Env, data.Time),
+			"module", data.Module, "rule", data.Rule)))
 
 		if data.Unfinished {
-			add(th.Muted.Render("That run was cut short: the log has where the entry was going, not that it arrived."))
+			add(th.Muted.Render(i18n.T("undo.cut_short")))
 		}
 	case *history.Run:
 		left, leftSize := data.InTrash()
 
-		add(th.Title.Render("Run of "+history.When(s.deps.Env, data.Time)) + th.Muted.Render(" · "+data.Module()))
-		add(fmt.Sprintf("Moved %s to the Trash, %s. Still there: %s, %s.",
-			core.Plural(len(data.Entries), "item"), core.FormatBytes(data.Size()),
-			core.Plural(left, "item"), core.FormatBytes(leftSize)))
+		add(th.Title.Render(i18n.T("undo.run_of", "when", history.When(s.deps.Env, data.Time))) +
+			th.Muted.Render(" · "+data.Module()))
+		add(i18n.T("undo.run_details", "moved", i18n.N("flow.items", len(data.Entries)), "size", i18n.Bytes(data.Size()),
+			"left", i18n.N("flow.items", left), "left_size", i18n.Bytes(leftSize)))
 
 		if len(data.Removed) > 0 {
-			add(th.Muted.Render(core.Plural(len(data.Removed), "item") +
-				" of this run went for good and cannot be restored."))
+			add(th.Muted.Render(i18n.N("undo.went_for_good", len(data.Removed))))
 		}
 
 		add(th.Muted.Render(data.ID))
 	case *safedelete.Removed:
-		add(th.Title.Render("Removed permanently") + th.Muted.Render(" · cannot be restored"))
+		add(th.Title.Render(i18n.T("undo.removed_permanently")) + th.Muted.Render(" · "+i18n.T("undo.cannot_restore")))
 		add(s.deps.Env.Tilde(data.Path))
-		add(th.Muted.Render("It did not go to the Trash: there is nothing to put back."))
+		add(th.Muted.Render(i18n.T("undo.not_trashed")))
 	default:
 		add(th.Title.Render(n.Label))
-		add(th.Muted.Render("What broom removed for good. It is listed so that nobody looks for it in the Trash."))
+		add(th.Muted.Render(i18n.T("undo.removed_hint")))
 	}
 
 	return lines
@@ -237,28 +237,26 @@ func (s *Screen) standing(entry *history.Entry) string {
 
 	switch entry.State() {
 	case history.StateInTrash:
-		return th.Good.Render("In the Trash") + th.Muted.Render(" · can be put back where it was")
+		return th.Good.Render(i18n.T("undo.in_trash")) + th.Muted.Render(" · "+i18n.T("undo.can_put_back"))
 	case history.StateOccupied:
-		return th.Warn.Render("In the Trash") + th.Muted.Render(" · ") +
-			th.Warn.Render("something else is at its original path now. It can be put next to that under a new name.")
+		return th.Warn.Render(i18n.T("undo.in_trash")) + th.Muted.Render(" · ") + th.Warn.Render(i18n.T("undo.occupied"))
 	case history.StateWithFolder:
-		return th.Warn.Render("In the Trash") + th.Muted.Render(" · ") +
-			th.Warn.Render("so is the folder it was in. That folder comes back first, with everything in it.")
+		return th.Warn.Render(i18n.T("undo.in_trash")) + th.Muted.Render(" · ") + th.Warn.Render(i18n.T("undo.with_folder"))
 	case history.StateBlocked:
-		return th.Bad.Render("In the Trash, cannot be put back") + th.Muted.Render(" · ") +
-			safedelete.Explain(entry.Check.Err)
+		return th.Bad.Render(i18n.T("undo.blocked")) + th.Muted.Render(" · ") + ui.Explain(entry.Check.Err)
 	case history.StateRestored:
-		text := th.Muted.Render("Not offered · ") + entry.Reason()
+		text := th.Muted.Render(i18n.T("undo.not_offered")+" · ") + entry.Why()
 		if as := entry.RestoredAs(); as != "" {
-			text += ", as " + s.deps.Env.Tilde(as)
+			text = th.Muted.Render(i18n.T("undo.not_offered")+" · ") +
+				i18n.T("undo.restored_as", "reason", entry.Why(), "path", s.deps.Env.Tilde(as))
 		}
 
 		return text
 	case history.StateGone, history.StateReplaced, history.StateNotMounted, history.StateSuperseded,
 		history.StateUnknown:
-		return th.Bad.Render("Cannot be restored") + th.Muted.Render(" · ") + entry.Reason()
+		return th.Bad.Render(i18n.T("undo.cannot_be_restored")) + th.Muted.Render(" · ") + entry.Why()
 	default:
-		return entry.Reason()
+		return entry.Why()
 	}
 }
 
@@ -286,8 +284,8 @@ func (s *Screen) viewConfirm() []string {
 
 	head := []string{
 		"",
-		margin + th.Heading("Restore "+core.Plural(len(going), "item")) + th.Muted.Render(" · ") +
-			th.Accent.Render("≈ "+core.FormatBytes(size)),
+		margin + th.Heading(i18n.N("undo.restore_heading", len(going))) + th.Muted.Render(" · ") +
+			th.Accent.Render("≈ "+i18n.Bytes(size)),
 	}
 
 	for _, warning := range s.warnings(going) {
@@ -302,14 +300,15 @@ func (s *Screen) viewConfirm() []string {
 	}
 
 	if len(going) == 0 {
-		return append(head, "", margin+th.Muted.Render("Nothing left to restore. Press n to go back."))
+		return append(head, "", margin+th.Muted.Render(i18n.T("undo.nothing_left")))
 	}
 
 	// Everything that comes back is named, between the summary and the
 	// answers.
 	const frame = 2 // the blank line above the list and the line below it
 
-	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, "restore now", "go back")...)
+	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, i18n.T("undo.answer_restore"),
+		i18n.T("flow.answer_back"))...)
 	list := s.confirmList(going, s.height-len(head)-len(tail)-frame)
 
 	return slices.Concat(head, []string{""}, list, tail)
@@ -322,19 +321,13 @@ func (s *Screen) warnings(going []safedelete.RestoreCheck) []string {
 	switch taken := s.conflicts(); {
 	case taken == 0:
 	case s.keepBoth:
-		warnings = append(warnings, fmt.Sprintf(
-			"%s something else at the original path now and will be put next to it under a new name. "+
-				"Press b to leave it in the Trash instead.", has(taken)))
+		warnings = append(warnings, i18n.N("undo.taken_keep_both", taken))
 	default:
-		warnings = append(warnings, fmt.Sprintf(
-			"%s something else at the original path now and will stay in the Trash: nothing is replaced. "+
-				"Press b to put it next to that under a new name instead.", has(taken)))
+		warnings = append(warnings, i18n.N("undo.taken_stay", taken))
 	}
 
 	if pulled := s.pulled(); len(pulled) > 0 {
-		warnings = append(warnings, fmt.Sprintf(
-			"%s in the Trash too and held what you selected. It comes back first, with everything in it: %s",
-			isAre(len(pulled), "folder"), s.tildes(pulled)))
+		warnings = append(warnings, i18n.N("undo.pulled", len(pulled), "paths", s.tildes(pulled)))
 	}
 
 	var (
@@ -357,32 +350,14 @@ func (s *Screen) warnings(going []safedelete.RestoreCheck) []string {
 	}
 
 	if len(folders) > 0 {
-		warnings = append(warnings, fmt.Sprintf("%s gone and will be made again: %s",
-			isAre(len(folders), "folder"), s.tildes(folders)))
+		warnings = append(warnings, i18n.N("undo.folders_made", len(folders), "paths", s.tildes(folders)))
 	}
 
 	if len(refused) > 0 {
-		warnings = append(warnings, fmt.Sprintf("%s will be left alone: %s",
-			core.Plural(len(refused), "item"), reasons(refused)))
+		warnings = append(warnings, i18n.N("flow.left_alone", len(refused), "reasons", reasons(refused)))
 	}
 
 	return warnings
-}
-
-func has(n int) string {
-	if n == 1 {
-		return "1 item has"
-	}
-
-	return fmt.Sprintf("%d items have", n)
-}
-
-func isAre(n int, noun string) string {
-	if n == 1 {
-		return "1 " + noun + " is"
-	}
-
-	return fmt.Sprintf("%d %ss are", n, noun)
 }
 
 // tildes joins paths for display.
@@ -401,7 +376,7 @@ func reasons(errs []error) string {
 	var order []string
 
 	for _, err := range errs {
-		if text := safedelete.Explain(err); !slices.Contains(order, text) {
+		if text := ui.Explain(err); !slices.Contains(order, text) {
 			order = append(order, text)
 		}
 	}
@@ -424,10 +399,10 @@ func (s *Screen) confirmList(going []safedelete.RestoreCheck, rows int) []string
 	for _, c := range going[s.listTop:end] {
 		// What is special about an entry comes before its path, where a
 		// long path cannot push it off the screen.
-		line := padLeft(core.FormatBytes(c.Item.Entry.Size), sizeColumn) + "  "
+		line := padLeft(i18n.Bytes(c.Item.Entry.Size), sizeColumn) + "  "
 
 		if c.Dest != c.Item.Entry.Path {
-			line += th.Warn.Render("new name  ")
+			line += th.Warn.Render(i18n.T("undo.new_name") + "  ")
 		}
 
 		room := s.textWidth() - lipgloss.Width(line)
@@ -435,10 +410,9 @@ func (s *Screen) confirmList(going []safedelete.RestoreCheck, rows int) []string
 		lines = append(lines, margin+line+ui.FitMiddle(s.deps.Env.Tilde(c.Dest), room))
 	}
 
-	where := "Nothing is replaced. Every restore is written to the log."
+	where := i18n.T("undo.nothing_replaced")
 	if len(going) > s.listRows {
-		where = fmt.Sprintf("Showing %d to %d of %d. Scroll with the arrow keys to see all of them.",
-			s.listTop+1, end, len(going))
+		where = i18n.T("flow.showing", "from", s.listTop+1, "to", end, "total", len(going))
 	}
 
 	return append(lines, margin+th.Muted.Render(where))
@@ -457,12 +431,12 @@ func (s *Screen) viewRestoring() []string {
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Heading("Restoring"),
+		margin + s.spin.View() + " " + th.Heading(i18n.T("undo.restoring")),
 		"",
 		margin + th.Bar(min(s.textWidth(), widest), fraction),
-		margin + th.Muted.Render(fmt.Sprintf("%d of %d items", p.done, p.total)),
+		margin + th.Muted.Render(i18n.N("undo.progress", p.total, "done", p.done)),
 		"",
-		margin + "Put back so far ≈ " + core.FormatBytes(p.restored),
+		margin + i18n.T("undo.put_back_so_far", "size", i18n.Bytes(p.restored)),
 		margin + th.Muted.Render(s.deps.Env.Tilde(p.last)),
 	}
 }
@@ -471,15 +445,16 @@ func (s *Screen) viewSummary() []string {
 	th := s.theme
 
 	if s.runErr != nil {
-		return s.wrapped([]string{"", margin + th.Label("Nothing was restored", th.Bad)}, s.runErr.Error(), th.Text)
+		return s.wrapped([]string{"", margin + th.Label(i18n.T("undo.nothing_restored"), th.Bad)},
+			i18n.Text(s.runErr.Error()), th.Text)
 	}
 
 	o := tally(s.results)
-	back := th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(o.size)+" put back")
+	back := th.Muted.Render(" · ") + th.Accent.Render(i18n.T("undo.put_back", "size", i18n.Bytes(o.size)))
 
-	head := th.Heading("Done") + back
+	head := th.Heading(i18n.T("flow.done")) + back
 	if len(o.failed) > 0 || o.canceled > 0 || o.skipped > 0 {
-		head = th.Label("Finished with problems", th.Warn) + back
+		head = th.Label(i18n.T("flow.done_with_problems"), th.Warn) + back
 	}
 
 	lines := []string{"", margin + head, ""}
@@ -487,22 +462,36 @@ func (s *Screen) viewSummary() []string {
 	// The columns are padded by width as it is seen.
 	const labelColumn = 10
 
-	row := func(label string, n int, noun, note string) {
-		if n > 0 {
-			lines = append(lines,
-				margin+ui.PadRight(label, labelColumn)+" "+ui.PadRight(core.Plural(n, noun), labelColumn)+" "+
-					th.Muted.Render(note))
-		}
+	row := func(label string, count, note string) {
+		lines = append(lines,
+			margin+ui.PadRight(label, labelColumn)+" "+ui.PadRight(count, labelColumn)+" "+th.Muted.Render(note))
 	}
 
-	row("Restored", o.restored, "item", "")
-	row("Renamed", len(o.renamed), "item", "the original path is taken; now at")
-	lines = append(lines, s.paths(o.renamed)...)
-	row("Made", len(o.created), "folder", "that had gone")
-	lines = append(lines, s.paths(o.created)...)
-	row("Skipped", o.skipped, "item", "still in the Trash, or gone from it")
-	row("Canceled", o.canceled, "item", "not touched")
-	row("Failed", len(o.failed), "item", "")
+	if o.restored > 0 {
+		row(i18n.T("undo.outcome_restored"), i18n.N("flow.items", o.restored), "")
+	}
+
+	if len(o.renamed) > 0 {
+		row(i18n.T("undo.outcome_renamed"), i18n.N("flow.items", len(o.renamed)), i18n.T("undo.renamed_note"))
+		lines = append(lines, s.paths(o.renamed)...)
+	}
+
+	if len(o.created) > 0 {
+		row(i18n.T("undo.outcome_made"), i18n.N("undo.folders", len(o.created)), i18n.T("undo.made_note"))
+		lines = append(lines, s.paths(o.created)...)
+	}
+
+	if o.skipped > 0 {
+		row(i18n.T("flow.outcome_skipped"), i18n.N("flow.items", o.skipped), i18n.T("undo.skipped_note"))
+	}
+
+	if o.canceled > 0 {
+		row(i18n.T("flow.outcome_canceled"), i18n.N("flow.items", o.canceled), i18n.T("flow.outcome_canceled_note"))
+	}
+
+	if len(o.failed) > 0 {
+		row(i18n.T("flow.outcome_failed"), i18n.N("flow.items", len(o.failed)), "")
+	}
 
 	// Leave room for the access hint and the log line below.
 	const reserved = 5
@@ -511,11 +500,11 @@ func (s *Screen) viewSummary() []string {
 	lines = append(lines, "")
 
 	if noAccess(o.failed) {
-		lines = s.wrapped(lines, core.FullDiskAccessHint, th.Warn)
+		lines = s.wrapped(lines, i18n.Text(core.FullDiskAccessHint), th.Warn)
 		lines = append(lines, "")
 	}
 
-	return append(lines, margin+th.Muted.Render("Log: "+s.deps.Env.Tilde(safedelete.LogPath(s.deps.Env))))
+	return append(lines, margin+th.Muted.Render(i18n.T("cli.undo.log", "log", s.deps.Env.Tilde(safedelete.LogPath(s.deps.Env)))))
 }
 
 // paths lists a few paths below a row of the summary; the log has
@@ -527,7 +516,7 @@ func (s *Screen) paths(paths []string) []string {
 
 	for i, path := range paths {
 		if i == most {
-			lines = append(lines, margin+margin+s.theme.Muted.Render(fmt.Sprintf("and %d more, see the log", len(paths)-i)))
+			lines = append(lines, margin+margin+s.theme.Muted.Render(i18n.N("flow.more_see_log", len(paths)-i)))
 
 			break
 		}
@@ -545,11 +534,11 @@ func (s *Screen) problems(results []safedelete.RestoreResult, room int) []string
 
 	for i, r := range results {
 		if i == room-1 && len(results) > room {
-			return append(lines, margin+th.Muted.Render(fmt.Sprintf("  and %d more, see the log", len(results)-i)))
+			return append(lines, margin+th.Muted.Render("  "+i18n.N("flow.more_see_log", len(results)-i)))
 		}
 
 		lines = append(lines, ui.Fit(margin+margin+th.Bad.Render(s.deps.Env.Tilde(r.Item.Entry.Path))+
-			th.Muted.Render(" · "+safedelete.Explain(r.Err)), s.width))
+			th.Muted.Render(" · "+ui.Explain(r.Err)), s.width))
 	}
 
 	return lines
