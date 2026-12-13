@@ -1,0 +1,24 @@
+ ╱╱ broom   LIMPIEZA DE BASURA                               PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LIMPIAR 1 ELEMENTO · ≈ 5,3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Eliminado definitivamente  1 elemento  ≈ 5,3 MB
+  ! Papelera: Cuando se vacía la Papelera, ya no se pueden recuperar sus
+    elementos.
+
+    5,3 MB  ~/.Trash/old-installer.dmg
+  Los tamaños son estimaciones. Cada eliminación se anota en el registro.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+  y  sí, limpiar   n/esc  volver   ?  ayuda

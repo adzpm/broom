@@ -1,0 +1,24 @@
+ ╱╱ broom   USO DEL DISCO                                    PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LIMPIAR 1 ELEMENTO · ≈ 3,1 MB
+    ▀▀█   ▀█
+  ≈  ▀█    █
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Movido a la Papelera  1 elemento  ≈ 3,1 MB
+  ! Mover a la Papelera: Va a la Papelera, no desaparece: 'broom undo' lo
+    recupera, y el espacio queda libre cuando se vacía la Papelera.
+
+    3,1 MB  a Papelera  /sandbox/Volumes/BroomTestVol/old.zip
+  Los tamaños son estimaciones. Cada eliminación se anota en el registro.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+  y  sí, limpiar   n/esc  volver   ?  ayuda

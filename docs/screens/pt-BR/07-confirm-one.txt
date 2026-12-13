@@ -1,0 +1,24 @@
+ ╱╱ broom   LIMPEZA DE LIXO                                 SIMULADO  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LIMPAR 1 ITEM · ≈ 5,3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Removido definitivamente  1 item  ≈ 5,3 MB
+  ! Lixeira: Depois que a Lixeira é esvaziada, os itens não podem mais ser
+    recolocados.
+
+    5,3 MB  ~/.Trash/old-installer.dmg
+  Os tamanhos são estimativas. Cada remoção é gravada no registro.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  LIMPAR AGORA ┃   │ n  VOLTAR │
+  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+  y  sim, limpar   n/esc  voltar   ?  ajuda

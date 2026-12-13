@@ -1,0 +1,24 @@
+ ╱╱ broom   ARCHIVOS GRANDES Y ANTIGUOS                      PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LIMPIAR 1 ELEMENTO · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Movido a la Papelera  1 elemento  ≈ 15 MB
+  ! Archivos antiguos: Antiguo no significa innecesario: mira cada uno. Van a
+    la Papelera, y 'broom undo' puede recuperarlos de allí mientras sigan en
+    ella.
+
+     15 MB  a Papelera  ~/Downloads/[draft] cut*.mp4
+  Los tamaños son estimaciones. Cada eliminación se anota en el registro.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  sí, limpiar   n/esc  volver   ?  ayuda

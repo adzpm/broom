@@ -1,0 +1,36 @@
+ HOME   ~  SANDBOX                                                               ██ ██  ██
+ VOLUME 153 GB liberi su 494 GB                                                 ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ ULTIMA ancora no                                                              ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ ORA    Elementi di avvio · 24 elementi · letto in 0,0s                       ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ I tuoi agenti di avvio                        1 elemento│   com.example.cloud · agente di avvio per tutti gli
+ ·     com.example.cloud  ETICHETTA DOPPIA                   │   utenti · in esecuzione (pid 4713)
+ · ▾ Agenti di avvio per tutti gli utenti          1 elemento│   Esegue    /Library/Application Support/Example/cloud
+▶·     com.example.cloud  IN ESECUZIONE                      │   Di        non firmato
+                                                             │   Quando    al login
+                                                             │   File      /Library/LaunchAgents/com.example.cloud.plis
+                                                             │             t
+                                                             │   Firma     non firmato
+                                                             │   broom non modifica questo. Attivalo o disattivalo in
+                                                             │   Impostazioni di Sistema > Generali > Elementi login ed
+                                                             │   estensioni (o lo apre).
+                                                             │
+                                                             │   LISTA DELLE PROPRIETÀ
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 14 tuoi · 4 di login · 1 nelle app · 2 agenti globali · 3 daemon   filtro: example.cloud (esc lo azzera)
+
+  d  disattiva   e  attiva   x  togli rotti/vuoti   enter  dettagli   ?  aiuto

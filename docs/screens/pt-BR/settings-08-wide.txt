@@ -1,0 +1,36 @@
+ INÍCIO     ~  SIMULADO                ↑/k  para cima     ?  ajuda               ██ ██  ██
+ VOLUME     153 GB livres de 494 GB    ↓/j  para baixo                          ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ ÚLTIMA VEZ ainda não                  ←/→  alterar                            ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ AGORA      Ajustes ·                  esc  voltar                            ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AJUSTES
+  Salvo em ~/Library/Application Support/broom/config.json
+
+    Idioma                         Automático (Português (Brasil))
+▶   Animação                       ‹ Automática ›
+    Arquivos grandes: pelo menos   100 MB
+    Arquivos antigos: sem uso há   1y
+    Arquivos antigos: pelo menos   10 MB
+    Duplicatas: pelo menos         1,0 MB
+    Exclusões                      0 caminho
+    Regras                         68 de 68 ativadas
+
+  Automática se move em um terminal, a menos que Reduzir movimento esteja ativado nos ajustes de Acessibilidade do
+  macOS. BROOM_REDUCED_MOTION=1 sempre interrompe todo movimento.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,24 @@
+ ╱╱ broom   NETTOYAGE DES FICHIERS INUTILES              BAC À SABLE  confirmer
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NETTOYER 23 ÉLÉMENTS · ≈ 88 Mo
+    █▀█ █▀█
+  ≈ █▀█ █▀█
+    ▀▀▀ ▀▀▀ Mo
+
+  Supprimé définitivement  23 éléments  ≈ 88 Mo
+  ! Corbeille: Les éléments de la Corbeille ne peuvent plus être remis à leur
+    place une fois celle-ci vidée.
+
+     12 Mo  ~/Library/Caches/com.spotify.client
+    5,2 Mo  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 Mo  ~/Library/Caches/com.example.editor
+    1,9 Mo  ~/Library/Caches/com.gone.painter
+    463 Ko  ~/Library/Logs/Example App
+  Affichage de 1 à 5 sur 23. Faites défiler avec les flèches pour tout voir.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  NETTOYER ┃   │ n  REVENIR │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+  y  oui, nettoyer   n/esc  revenir   ?  aide

@@ -1,0 +1,24 @@
+ ╱╱ broom   DESINSTALAR › RESTOS DE APPS ELIMINADAS          PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LIMPIAR 1 ELEMENTO · ≈ 4,9 MB
+    █ █   █▀█
+  ≈ ▀▀█   ▀▀█
+      ▀ ▜ ▀▀▀ MB
+
+  Movido a la Papelera  1 elemento  ≈ 4,9 MB
+  ! Restos de aplicaciones eliminadas: Si una de estas aplicaciones está
+    instalada solo donde broom no mira, pierde sus ajustes y datos.
+
+    4,9 MB  a Papelera  ~/Library/Application Support/com.gone.painter
+  Los tamaños son estimaciones. Cada eliminación se anota en el registro.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+  y  sí, limpiar   n/esc  volver   ?  ayuda

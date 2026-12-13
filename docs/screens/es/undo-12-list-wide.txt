@@ -1,0 +1,36 @@
+ INICIO     ~  PRUEBAS                 space  elegir                             ██ ██  ██
+ VOLUMEN    152 GB libres de 494 GB    enter  expandir                          ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ ÚLTIMA VEZ aún no                     u  recuperar elegidos                   ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ AHORA      Deshacer · 1 ejecución     ?  ayuda                               ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◼ ▾ 2026-12-13 19:56:28 · uninstall                 1 elemento    4,1 MB│   Ejecución del 2026-12-13 19:56:28 ·
+ ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
+                                                                         │   Se movieron 1 elemento a la Papelera, 4,1
+                                                                         │   MB. Siguen allí: 1 elemento, 4,1 MB.
+                                                                         │   20261213T155628.237406000Z-68194
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+                                                                         │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ≈ 4,1 MB   ELEGIDOS 1 DE 1 RECUPERABLE

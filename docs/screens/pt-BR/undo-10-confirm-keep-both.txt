@@ -1,0 +1,24 @@
+ ╱╱ broom   LIMPEZA DE LIXO                        SIMULADO  verificado em 0,0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Lixo do sistema                                           9 itens     38 MB
+ ◻   ▸ Caches de aplicativos                                   4 itens     14 MB
+ ◻   ▸ Lixeira  CUIDADO                                        5 itens     24 MB
+▶◻ ▾ Navegadores                                               7 itens     11 MB
+ ◻   ▸ Cache do Chrome                                         2 itens    9,0 MB
+ ◻   ▸ Histórico do Chrome  CUIDADO                            2 itens    934 KB
+ ◻   ▸ Cookies do Chrome  CUIDADO                               1 item    307 KB
+ ◻   ▸ Sessões do Chrome  CUIDADO                               1 item    205 KB
+ ◻   ▸ Cookies do Firefox  CUIDADO                              1 item    156 KB
+ ◻ ▾ Desenvolvimento                                            1 item    614 KB
+ ◻   ▸ Cache de módulos do Go  CUIDADO                          1 item    614 KB
+────────────────────────────────────────────────────────────────────────────────
+  Navegadores
+  7 itens, 11 MB em 5 regras
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 0 byte   MARCADOS 0 DE 18
+
+  space  marcar   enter  expandir   /  filtrar   c  limpar marcados   ?  ajuda

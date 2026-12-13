@@ -1,0 +1,24 @@
+ ╱╱ broom   RÉGLAGES                                              BAC À SABLE
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RÉGLAGES
+  Enregistré dans ~/Library/Application Support/broom/config.json
+
+    Langue                               Automatique (Français)
+    Animation                            Automatique
+  ▶ Fichiers volumineux : au moins       [huge                                 …
+    Fichiers anciens : inactifs depuis   1y
+    Fichiers anciens : au moins          10 Mo
+    Doublons : au moins                  1,0 Mo
+    Exclusions                           0 chemin
+    Règles                               68 sur 68 activées
+
+  les fichiers d'au moins cette taille sont volumineux. Par défaut : 100 MB.
+  Tailles comme 100MB ou 1.5GB, âges comme 1y, 18m (mois), 6w ou 90d.
+
+  réglage incorrect : "huge" n'est pas une taille comme 100MB ou 1.5GB
+
+
+
+
+  enter  enregistrer   esc  annuler

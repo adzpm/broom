@@ -1,0 +1,24 @@
+ ╱╱ broom   ÍTEMS DE INICIO                                  PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MOVER 1 LISTA DE PROPIEDADES A LA PAPELERA
+  Un agente roto se descarga primero; un archivo vacío no tiene nada que
+  descargar. No se borra nada: 'broom undo' recupera una lista de propiedades.
+  Entorno de pruebas: los comandos van a un launchd simulado, no al real.
+
+  org.oldtool.helper
+      launchctl bootout gui/501/org.oldtool.helper
+      mover a la Papelera: ~/Library/LaunchAgents/org.oldtool.helper.plist
+  Cada comando se anota en el registro antes de ejecutarse.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  EJECUTAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  sí, ejecutar   n/esc  volver   ?  ayuda

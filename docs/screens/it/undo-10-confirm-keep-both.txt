@@ -1,0 +1,24 @@
+ ╱╱ broom   ANNULLA                                       SANDBOX  0 esecuzioni
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NIENTE DA ANNULLARE
+  broom non ha spostato nulla nel Cestino.
+
+  1 esecuzione ha rimosso elementi in modo definitivo. Ciò che viene rimosso
+  in modo definitivo non si può ripristinare.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  r  rileggi il registro   esc  indietro   ?  aiuto

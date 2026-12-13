@@ -1,0 +1,24 @@
+ ╱╱ broom   PULIZIA DEI FILE INUTILI                          SANDBOX  conferma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PULISCI 1 ELEMENTO · ≈ 5,3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Rimosso definitivamente  1 elemento  ≈ 5,3 MB
+  ! Cestino: Una volta svuotato il Cestino, i suoi elementi non si possono più
+    rimettere a posto.
+
+    5,3 MB  ~/.Trash/old-installer.dmg
+  Le dimensioni sono stime. Ogni rimozione viene scritta nel registro.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  PULISCI ORA ┃   │ n  INDIETRO │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+  y  sì, pulisci   n/esc  torna indietro   ?  aiuto

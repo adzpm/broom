@@ -1,0 +1,36 @@
+ DOSSIER  ~  BAC À SABLE                                                         ██ ██  ██
+ VOLUME   151 Go libres sur 494 Go                                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ DERNIER  aucun                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ EN COURS Nettoyage des fichiers inutiles · terminé                           ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  TERMINÉ · ≈ 83 Mo libérés
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ Mo
+
+  Supprimés  21 éléments
+
+  L'espace libéré est une estimation. Journal : ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  nouvelle analyse   esc  retour   ?  aide

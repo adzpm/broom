@@ -1,0 +1,24 @@
+ ╱╱ broom   IMPOSTAZIONI                                       SANDBOX  salvato
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ESCLUSIONI
+
+  Percorsi che broom non analizza e non rimuove mai, con tutto ciò che
+  contengono. Aggiungono solo protezione: ciò che macOS e broom proteggono
+  resta protetto, qualunque cosa ci sia qui.
+
+    ~/Music
+
+  Smettere di proteggere ~/Music? broom potrà allora analizzarlo e proporre
+  ciò che contiene per la pulizia.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  NON PROTEGGERE PIÙ ┃   │ n  MANTIENI │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+  y  non proteggere   n  mantieni

@@ -1,0 +1,24 @@
+ ╱╱ broom   FILE GRANDI E VECCHI                              SANDBOX  conferma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PULISCI 1 ELEMENTO · ≈ 13 MB
+    ▀█  ▀▀█
+  ≈  █   ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Spostato nel Cestino  1 elemento  ≈ 13 MB
+  ! File vecchi: Vecchio non vuol dire inutile: guarda ognuno. Vanno nel
+    Cestino, e 'broom undo' può rimetterli a posto da lì finché ci sono
+    ancora.
+
+     13 MB  nel Cestino  ~/Documents/old/report-2021.pdf
+  Le dimensioni sono stime. Ogni rimozione viene scritta nel registro.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  PULISCI ORA ┃   │ n  INDIETRO │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+  y  sì, pulisci   n/esc  torna indietro   ?  aiuto

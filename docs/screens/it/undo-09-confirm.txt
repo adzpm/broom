@@ -1,0 +1,24 @@
+ ╱╱ broom   ANNULLA                                           SANDBOX  conferma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RIPRISTINA 1 ELEMENTO · ≈ 4,1 MB
+
+    4,1 MB  /sandbox/Applications/Example Viewer.app
+  Nulla viene sostituito. Ogni ripristino viene scritto nel registro.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  RIPRISTINA ORA ┃   │ n  INDIETRO │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+  y  sì, ripristina   n/esc  torna indietro   ?  aiuto

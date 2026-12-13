@@ -1,0 +1,24 @@
+ ╱╱ broom   UTILISATION DU DISQUE                        BAC À SABLE  confirmer
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NETTOYER 1 ÉLÉMENT · ≈ 157 Mo
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ Mo
+
+  Mis à la Corbeille  1 élément  ≈ 157 Mo
+  ! Mettre à la Corbeille: Il va à la Corbeille, il ne disparaît pas : 'broom
+    undo' le remet, et l'espace est libéré quand la Corbeille est vidée.
+
+    157 Mo  Corbeille  ~/Downloads/ubuntu-24.04-desktop.iso
+  Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  NETTOYER ┃   │ n  REVENIR │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+  y  oui, nettoyer   n/esc  revenir   ?  aide

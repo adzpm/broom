@@ -1,0 +1,24 @@
+ ╱╱ broom   ELEMENTE DE PORNIRE                               SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  MUTĂ 1 LISTĂ DE PROPRIETĂȚI ÎN COȘ
+  Un agent stricat e descărcat întâi; un fișier gol nu are ce descărca. Nu se
+  șterge nimic: 'broom undo' pune la loc o listă de proprietăți.
+  Sandbox: comenzile merg la un launchd simulat, nu la cel real.
+
+  org.updatetool.agent
+      mută în Coș: ~/Library/LaunchAgents/org.updatetool.agent.plist
+  Fiecare comandă e scrisă în jurnal înainte să ruleze.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  RULEAZĂ ACUM ┃   │ n  ÎNAPOI │
+  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+
+  y  da, rulează   n/esc  înapoi   ?  ajutor

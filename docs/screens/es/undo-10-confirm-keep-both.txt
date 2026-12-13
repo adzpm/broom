@@ -1,0 +1,24 @@
+ ╱╱ broom   DESHACER                                         PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RECUPERAR 2 ELEMENTOS · ≈ 3,5 MB
+  ! 1 elemento tiene ahora otra cosa en su ruta original y se pondrá al lado
+    con un nombre nuevo. Pulsa b para dejarlo en la Papelera.
+  ! 1 carpeta ya no existe y se volverá a crear:
+    ~/Library/Developer/Xcode/Archives
+
+    2,6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 KB  nombre nuevo  ~/.m2/repository/org 2
+  No se reemplaza nada. Cada recuperación se anota en el registro.
+
+  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  RECUPERAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  sí, recuperar   n/esc  volver   b  dejar en Papelera   ?  ayuda

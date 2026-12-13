@@ -1,0 +1,24 @@
+ ╱╱ broom   NETTOYAGE DES FICHIERS INUTILES              BAC À SABLE  confirmer
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NETTOYER 1 ÉLÉMENT · ≈ 5,3 Mo
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ Mo
+
+  Supprimé définitivement  1 élément  ≈ 5,3 Mo
+  ! Corbeille: Les éléments de la Corbeille ne peuvent plus être remis à leur
+    place une fois celle-ci vidée.
+
+    5,3 Mo  ~/.Trash/old-installer.dmg
+  Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  NETTOYER ┃   │ n  REVENIR │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+  y  oui, nettoyer   n/esc  revenir   ?  aide

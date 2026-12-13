@@ -1,0 +1,24 @@
+ ╱╱ broom   AJUSTES                                           PRUEBAS  guardado
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  EXCLUSIONES
+
+  Rutas que broom nunca analiza ni elimina, con todo lo que contienen. Solo
+  añaden protección: lo que macOS y broom protegen sigue protegido sea cual
+  sea lo que haya aquí.
+
+▶   ~/Music
+
+  Ruta que excluir (empieza por / o ~/):
+  [~/Library/Caches/pip                     ]
+
+
+
+
+
+
+
+
+
+
+  enter  guardar   esc  cancelar

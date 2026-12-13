@@ -1,0 +1,24 @@
+ ╱╱ broom   CURĂȚAREA GUNOIULUI                               SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CURĂȚĂ 1 ELEMENT · ≈ 5,3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Șters definitiv  1 element  ≈ 5,3 MB
+  ! Coș de gunoi: După ce Coșul de gunoi e golit, elementele din el nu mai pot
+    fi puse la loc.
+
+    5,3 MB  ~/.Trash/old-installer.dmg
+  Mărimile sunt estimări. Fiecare ștergere e scrisă în jurnal.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  CURĂȚĂ ACUM ┃   │ n  ÎNAPOI │
+  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+  y  da, curăță   n/esc  înapoi   ?  ajutor

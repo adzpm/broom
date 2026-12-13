@@ -1,0 +1,24 @@
+ ╱╱ broom   IMPOSTAZIONI                                              SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  IMPOSTAZIONI
+  Salvato in ~/Library/Application Support/broom/config.json
+
+    Lingua                      Automatica (Italiano)
+    Animazione                  Automatica
+  ▶ File grandi: almeno         [huge                                     ]
+    File vecchi: non usati da   1y
+    File vecchi: almeno         10 MB
+    Duplicati: almeno           1,0 MB
+    Esclusioni                  0 percorsi
+    Regole                      68 di 68 attive
+
+  i file di almeno questa dimensione sono grandi. Predefinito: 100 MB.
+  Dimensioni come 100MB o 1.5GB, età come 1y, 18m (mesi), 6w o 90d.
+
+  impostazione errata: "huge" non è una dimensione come 100MB o 1.5GB
+
+
+
+
+  enter  salva   esc  annulla

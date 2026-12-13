@@ -156,14 +156,24 @@ func TestTheLanguageChangesAtOnceAndIsSaved(t *testing.T) {
 	require.NotEmpty(t, f.last)
 	assert.Equal(t, "en", f.saved().Language)
 
-	f.press("right")
+	steps := 1
+
+	for f.saved().Language != "ru" && steps < 100 {
+		f.press("right")
+
+		steps++
+	}
+
 	assert.Equal(t, "ru", f.saved().Language)
 	assert.Equal(t, "ru", i18n.Lang(), "the interface speaks it at once")
 	assert.Equal(t, "ru", f.last[len(f.last)-1].Lang)
 	assert.Contains(t, f.view(), "НАСТРОЙКИ")
 	assert.Contains(t, f.view(), "Русский", "each language in its own name")
 
-	f.press("left", "left")
+	for range steps {
+		f.press("left")
+	}
+
 	assert.Empty(t, f.saved().Language, "back to automatic")
 	assert.Equal(t, "en", i18n.Lang())
 

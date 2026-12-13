@@ -1,0 +1,24 @@
+ ╱╱ broom   SETĂRI                                              SANDBOX  salvat
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  EXCLUDERI
+
+  Căi pe care broom nu le scanează și nu le șterge niciodată, împreună cu tot
+  ce conțin. Adaugă doar protecție: ce protejează macOS și broom rămâne
+  protejat, orice ar fi aici.
+
+    ~/Music
+
+  Nu mai protejezi ~/Music? broom îl va putea scana și va putea oferi ce
+  conține pentru curățare.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌──────────────┐
+  ┃ y  NU MAI PROTEJA ┃   │ n  PĂSTREAZĂ │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └──────────────┘
+
+
+
+
+
+
+  y  nu proteja   n  păstrează

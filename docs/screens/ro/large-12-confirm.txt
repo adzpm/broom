@@ -1,0 +1,24 @@
+ ╱╱ broom   FIȘIERE MARI ȘI VECHI                             SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CURĂȚĂ 1 ELEMENT · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Mutat în Coș  1 element  ≈ 15 MB
+  ! Fișiere vechi: Vechi nu înseamnă de prisos: uită-te la fiecare. Merg în
+    Coș, iar 'broom undo' le poate readuce de acolo cât timp încă se află în
+    el.
+
+     15 MB  în Coș  ~/Downloads/[draft] cut*.mp4
+  Mărimile sunt estimări. Fiecare ștergere e scrisă în jurnal.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  CURĂȚĂ ACUM ┃   │ n  ÎNAPOI │
+  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  da, curăță   n/esc  înapoi   ?  ajutor

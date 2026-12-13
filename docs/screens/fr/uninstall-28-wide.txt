@@ -1,0 +1,36 @@
+ DOSSIER  ~  BAC À SABLE                                                         ██ ██  ██
+ VOLUME   151 Go libres sur 494 Go                                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ DERNIER  aucun                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ EN COURS Désinstaller › Example Viewer · analysé en 0,0 s                    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◧ ▾ Example Viewer                                  2 éléments    4,8 Mo▌   Example Viewer · prudence · mis à la
+ ◼     Example Viewer.app                                          4,1 Mo▌   Corbeille
+ ·     Group Containers/EXAMPLE123.com.example.suite  RESTE        717 Ko▌   Example Viewer 1.0 · com.example.viewer ·
+                                                                         ▌   /sandbox/Applications/Exampl
+                                                                         ▌   e Viewer.app.
+                                                                         ▌   Les réglages, connexions et données
+                                                                         ▌   conservés dans ces dossiers partent avec
+                                                                         ▌   elle.
+                                                                         ▌   /sandbox/Applications
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 4,1 Mo   COCHÉS 1 SUR 2
+
+  space  cocher   enter  déplier   /  filtrer   c  nettoyer sélection   ?  aide

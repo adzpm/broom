@@ -1,0 +1,24 @@
+ ╱╱ broom   AJUSTES                                                  SIMULADO
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AJUSTES
+  Salvo em ~/Library/Application Support/broom/config.json
+
+    Idioma                         Automático (Português (Brasil))
+    Animação                       Automática
+  ▶ Arquivos grandes: pelo menos   [huge                                     ]
+    Arquivos antigos: sem uso há   1y
+    Arquivos antigos: pelo menos   10 MB
+    Duplicatas: pelo menos         1,0 MB
+    Exclusões                      0 caminho
+    Regras                         68 de 68 ativadas
+
+  arquivos com pelo menos este tamanho são grandes. Padrão: 100 MB. Tamanhos
+  como 100MB ou 1.5GB, idades como 1y, 18m (meses), 6w ou 90d.
+
+  ajuste inválido: "huge" não é um tamanho como 100MB ou 1.5GB
+
+
+
+
+  enter  salvar   esc  cancelar

@@ -1,0 +1,36 @@
+ HOME   ~  SANDBOX                                                               ██ ██  ██
+ VOLUME 145 GB liberi su 494 GB                                                 ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ ULTIMA ancora no                                                              ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ ORA    File duplicati · cercato in 0,0s                                      ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◧ ▾ trip-2024.mov · 3 copie da 25 MB                                                               3 elementi     49 MB
+ ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
+ ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
+ ·     ~/Movies/trip-2024.mov  RESTA                                                                              0 byte
+ ◧ ▾ IMG_0412.heic · 5 copie da 3,2 MB                                                              5 elementi     13 MB
+ ◼     ~/Documents/scans/IMG_0412.heic                                                                            3,2 MB
+ ◼     ~/Downloads/IMG_0412.heic                                                                                  3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic  RESTA                                                                       0 byte
+ ◻     ~/Pictures/favorites/IMG_0412.heic  TAG DIVERSI                                                            3,2 MB
+ ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3,2 MB
+ ◧ ▾ 01 intro (hard link).flac · 2 copie da 5,3 MB                                                  2 elementi    5,3 MB
+ ·     ~/Music/01 intro (hard link).flac  RESTA                                                                   0 byte
+ ◼     ~/Music/album (backup)/01 intro.flac                                                                       5,3 MB
+ ◧ ▾ 2025-return.pdf · 2 copie da 1,8 MB                                                            2 elementi    1,8 MB
+ ·     ~/Documents/taxes/2025-return.pdf  RESTA                                                                   0 byte
+ ◼     ~/Downloads/2025-return.pdf                                                                                1,8 MB
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Selezionate 7 copie extra in 4 gruppi.
+  3 copie identiche di 25 MB · spostando le altre si liberano ≈ 49 MB (una stima: i cloni APFS condividono blocchi)
+           creato      modificato  percorso
+    extra  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
+    extra  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    resta  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ≈ 66 MB   SELEZIONATE 7 DI 8 COPIE EXTRA
+
+  space  seleziona   enter  apri/chiudi   s  selezione smart   c  nel Cestino   ?  aiuto

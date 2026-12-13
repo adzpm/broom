@@ -1,0 +1,24 @@
+ ╱╱ broom   PULIZIA DEI FILE INUTILI                          SANDBOX  conferma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PULISCI 21 ELEMENTI · ≈ 84 MB
+    █▀█ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
+
+  Rimosso definitivamente  21 elementi  ≈ 84 MB
+
+    2,2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     13 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    8,2 MB  ~/Library/Caches/Homebrew/downloads
+    3,4 MB  ~/.npm/_cacache
+  Mostrati da 9 a 15 di 21. Scorri con le frecce per vederli tutti.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  PULISCI ORA ┃   │ n  INDIETRO │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+  y  sì, pulisci   n/esc  torna indietro   ?  aiuto

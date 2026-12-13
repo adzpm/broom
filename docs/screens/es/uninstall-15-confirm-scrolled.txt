@@ -1,0 +1,24 @@
+ ╱╱ broom   DESINSTALAR › EXAMPLE EDITOR                     PRUEBAS  confirmar
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LIMPIAR 15 ELEMENTOS · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  Movido a la Papelera  15 elementos  ≈ 32 MB
+  ! Example Editor: Los ajustes, las sesiones iniciadas y los datos guardados
+    en estas carpetas se van con ella.
+
+    614 KB  a Papelera  ~/Library/Containers/com.example.editor
+     12 KB  a Papelera  ~/Library/Saved Appli…te/com.example.editor.savedState
+     82 KB  a Papelera  ~/Library/HTTPStorages/com.example.editor
+    4,1 KB  a Papelera  ~/Library/HTTPStorage…com.example.editor.binarycookies
+    258 KB  a Papelera  ~/Library/WebKit/com.example.editor
+  Mostrando del 7 al 11 de 15. Usa las flechas para verlos todos.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
+  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+  y  sí, limpiar   n/esc  volver   ?  ayuda

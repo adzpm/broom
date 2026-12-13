@@ -1,0 +1,24 @@
+ ╱╱ broom   AJUSTES                                           PRUEBAS  guardado
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AJUSTES
+  Guardado en ~/Library/Application Support/broom/config.json
+
+    Idioma                             Automático (Español)
+▶   Animación                          ‹ Sí ›
+    Archivos grandes: al menos         100 MB
+    Archivos antiguos: sin uso desde   1y
+    Archivos antiguos: al menos        10 MB
+    Duplicados: al menos               1,0 MB
+    Exclusiones                        0 rutas
+    Reglas                             68 de 68 activadas
+
+  Automática se mueve en un terminal, salvo que Reducir movimiento esté
+  activado en los ajustes de Accesibilidad de macOS. BROOM_REDUCED_MOTION=1
+  detiene siempre todo movimiento.
+
+
+
+
+
+  ↑/k  arriba   ↓/j  abajo   ←/→  cambiar   esc  atrás   ?  ayuda

@@ -1,0 +1,24 @@
+ ╱╱ broom   ELEMENTE DE PORNIRE                               SANDBOX  confirmă
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ACTIVEAZĂ 1 AGENT DE LANSARE
+  Lasă launchd să încarce din nou fiecare agent și îl încarcă acum.
+  Sandbox: comenzile merg la un launchd simulat, nu la cel real.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  Fiecare comandă e scrisă în jurnal înainte să ruleze.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  RULEAZĂ ACUM ┃   │ n  ÎNAPOI │
+  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  da, rulează   n/esc  înapoi   ?  ajutor

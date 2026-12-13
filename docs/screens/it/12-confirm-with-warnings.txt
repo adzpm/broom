@@ -1,0 +1,24 @@
+ ╱╱ broom   PULIZIA DEI FILE INUTILI                          SANDBOX  conferma
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PULISCI 23 ELEMENTI · ≈ 88 MB
+    █▀█ █▀█
+  ≈ █▀█ █▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Rimosso definitivamente  23 elementi  ≈ 88 MB
+  ! Cestino: Una volta svuotato il Cestino, i suoi elementi non si possono più
+    rimettere a posto.
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 MB  ~/Library/Caches/com.example.editor
+    1,9 MB  ~/Library/Caches/com.gone.painter
+    463 KB  ~/Library/Logs/Example App
+  Mostrati da 1 a 5 di 23. Scorri con le frecce per vederli tutti.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  PULISCI ORA ┃   │ n  INDIETRO │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+  y  sì, pulisci   n/esc  torna indietro   ?  aiuto

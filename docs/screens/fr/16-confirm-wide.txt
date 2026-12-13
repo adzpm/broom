@@ -1,0 +1,36 @@
+ DOSSIER  ~  BAC À SABLE                                                         ██ ██  ██
+ VOLUME   145 Go libres sur 494 Go                                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ DERNIER  aucun                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ EN COURS Nettoyage des fichiers inutiles · confirmer                         ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NETTOYER 21 ÉLÉMENTS · ≈ 83 Mo
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ Mo
+
+  Supprimé définitivement  21 éléments  ≈ 83 Mo
+
+     12 Mo  ~/Library/Caches/com.spotify.client
+    5,2 Mo  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 Mo  ~/Library/Caches/com.example.editor
+    1,9 Mo  ~/Library/Caches/com.gone.painter
+    463 Ko  ~/Library/Logs/Example App
+    123 Ko  ~/Library/Logs/zoom.us
+     94 Ko  ~/Library/Logs/Example Editor
+     41 Ko  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+    2,2 Mo  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1,5 Mo  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 Mo  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4,1 Mo  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    7,2 Mo  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    8,2 Mo  ~/Library/Caches/Homebrew/downloads
+    3,4 Mo  ~/.npm/_cacache
+     33 Ko  ~/.npm/_logs
+  Affichage de 1 à 16 sur 21. Faites défiler avec les flèches pour tout voir.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  NETTOYER ┃   │ n  REVENIR │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+  y  oui, nettoyer   n/esc  revenir   ?  aide

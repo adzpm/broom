@@ -1,0 +1,24 @@
+ ╱╱ broom   AJUSTES                                                   PRUEBAS
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AJUSTES
+  Guardado en ~/Library/Application Support/broom/config.json
+
+  ! ~/Library/Application Support/broom/config.json: un ajuste de la
+  configuración tiene un valor que broom no puede usar: rules: "trash"
+  ! ~/Library/Application Support/broom/config.json: ajuste desconocido en la
+  configuración: "exlude"
+
+▶   Idioma                             ‹ Automático (Español) ›
+    Animación                          Automática
+    Archivos grandes: al menos         100 MB
+    Archivos antiguos: sin uso desde   1y
+    Archivos antiguos: al menos        10 MB
+    Duplicados: al menos               1,0 MB
+    Exclusiones                        0 rutas
+    Reglas                             68 de 68 activadas
+
+  Automático sigue el idioma de macOS y el LANG del terminal. La opción --lang
+  y BROOM_LANG tienen prioridad sobre este ajuste.
+
+  ↑/k  arriba   ↓/j  abajo   ←/→  cambiar   esc  atrás   ?  ayuda
