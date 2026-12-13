@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                                    sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Nothing to disable
+
+  ! Left alone: Notes Plus: broom changes only your own launch agents; change
+    this one in System Settings
+
+  Nothing to run. Press n to go back.
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ n/esc go back  ·  ? help

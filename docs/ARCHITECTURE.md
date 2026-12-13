@@ -17,12 +17,16 @@ internal/safedelete    THE ONLY PLACE THAT REMOVES OR MOVES FILES
 internal/config        user configuration: exclusions, rules on/off
 internal/module        the Module interface
 internal/registry      the list of modules, one file per module
+internal/launchd       THE ONLY PLACE THAT CHANGES WHAT launchd DOES (launchctl; codesign, open)
+internal/plist         reads property lists from files nobody vouches for
 internal/modules/junk  the junk cleanup module (the reference module)
 internal/history       the removal log as an undo sees it: runs, and where each trashed entry stands
 internal/modules/large large and old files: rules narrowed per finding, own screen
 internal/modules/undo  the undo screen (listed as a module; it has no rules and removes nothing)
 internal/modules/dupes the duplicate finder: one copy of each set stays; own screen
 internal/modules/uninstall  the application uninstaller (rules written by its scan)
+internal/modules/startup
+                       the startup items module: launch agents, login items
 internal/ui            theme, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, title bar, key hints, help overlay
 internal/cli           command tree: scan, clean, rules, the interface
@@ -30,7 +34,8 @@ scripts/sandbox.sh     builds a fixture home to try broom on
 ```
 
 Dependencies point one way: `core` and `env` know nothing of the rest;
-`safedelete` and `fsscan` build on them; `ui` builds on those; `module` on
+`safedelete` and `fsscan` build on them; `plist` on nothing; `launchd` on
+`safedelete` (for the log) and `plist`; `ui` builds on those; `module` on
 `ui`; modules on all of the above; `registry`, `shell` and `cli` tie it
 together. `ui` never imports `module`, and nothing imports a module except
 its registration file. `history` builds on `safedelete` and is shared by
@@ -51,11 +56,13 @@ code. Two things enforce it:
   with plain `go test`.
 - `forbidigo` in `.golangci.yml` reports the same calls at lint time.
 
-Running an external program is reserved the same way. Two files may,
+Running an external program is reserved the same way. Three files may,
 and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`) and
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`), all
-read-only.
+read-only, and `internal/launchd/system.go` (`launchctl`, `codesign`,
+`dsmemberutil`, `open`), the one place that changes what launchd does (see
+[Changing system state](#changing-system-state)).
 
 A module describes what should go; the engine decides whether it may, and
 does it. If your module seems to need its own deletion, it needs a new
@@ -96,6 +103,22 @@ A module whose work is not scanning and cleaning, and is done by a command
 of its own, implements `Command() string` (undo returns `"undo"`): `scan`,
 `clean` and `rules` then refuse it and point at that command instead of
 answering "Nothing to clean".
+
+A module that brings a command of its own *besides* `scan` and `clean`
+implements `module.Commander`:
+
+```go
+type Commander interface {
+    CommandLine(c CommandContext) *cli.Command   // mounted as 'broom <name> ...'
+}
+```
+
+`CommandContext` gives it what the other commands have: `Deps()` loads the
+environment, the configuration and the engine; `Out`, `In` and
+`Interactive` are where to print, where to read an answer, and whether
+there is a terminal to ask in. The startup module uses it for `broom
+startup disable <label>`, which is not a removal and so does not fit
+`clean`.
 
 Conventions that keep parallel work apart:
 
@@ -530,42 +553,60 @@ in between, what was moved is put back and the item fails.
 ### The log
 
 `~/Library/Logs/broom/removals.jsonl`, one JSON object per line, format
-version in `v`. Every item of a run gets a `"event":"done"` line with the
-outcome; an item the engine went on to act on has a `"event":"start"` line
-before it, so a run that was killed in the middle still shows what it was
-doing. A restore writes `"event":"restore_start"` and `"event":"restore"`
-lines the same way. Lines are written whole and synced. **If a line cannot
-be written the run stops**: an entry whose start cannot be recorded is not
-touched. A log whose last line was cut short (a full disk, a killed run)
-gets that line ended before anything is appended, so the next record is
-never glued to it.
+version in `v`. It is one log for everything broom changes, and every
+change is two lines, one before and one after:
 
-Versions: `1` has the `start` and `done` events. `2` adds the
-`restore_start` and `restore` events and the fields `undo_run`,
-`undo_seq`, `restored_to` and `created`; `start` and `done` lines are the
-same in both, and a reader reads every version up to its own. A line of a
-later version is skipped and counted, not guessed at. The log is shared:
-a reader ignores events it does not know (they belong to other
-operations), and never takes one for a removal or a restore, whatever
-fields it carries.
+| Family | Before | After | Written by |
+|---|---|---|---|
+| a removal or a move to the Trash | `start` | `done` | `Engine.Execute` |
+| an entry put back from the Trash | `restore_start` | `restore` | `Engine.Restore` |
+| a change of system state that is not a file (a launch agent switched off or on) | `state-start` | `state-done` | `StateLog`, for `launchd.Client.Apply` |
 
-| Field | Meaning |
-|---|---|
-| `v` | format version, `2` |
-| `time`, `event` | UTC time; `start`, `done`, `restore_start` or `restore` |
-| `run`, `seq` | one `Execute` or `Restore` call, and the item's number in it |
-| `module`, `rule` | who asked (on restore lines: who had trashed the entry) |
-| `path` | the **original absolute path** of the entry |
-| `size`, `disposal` | size from the scan; `permanent` or `trash` |
-| `dev`, `ino`, `born` | identity of the entry, to recognize it later: device, inode and creation time in nanoseconds (device numbers of external volumes change between restarts, so compare the inode on the volume of `trash_path`, and the creation time) |
-| `result` | on `done`: `removed`, `trashed`, `skipped`, `refused`, `failed`, `canceled`; on `restore`: `restored`, `skipped`, `refused`, `failed`, `canceled` |
-| `freed`, `entries` | bytes released, filesystem entries removed |
-| `trash_path` | the **exact path in the Trash**: on a `start` line where the entry is about to be moved, on the `done` line of a `trashed` entry where it is, on restore lines where it was taken from |
-| `error` | why, for every result but `removed`, `trashed` and `restored` |
-| `removed`, `left` | for a directory that went only in part: direct children that are gone, and entries that stayed with the reason (capped at 100 each; `removed_more`, `left_more` count the rest) |
-| `undo_run`, `undo_seq` | on restore lines: the `run` and `seq` of the item that moved the entry to the Trash |
-| `restored_to` | on restore lines: the exact path the entry was given, or is about to get: the original path, or a new name next to it when that was taken |
-| `created` | on a `restore` line: the directories that were missing and were made for the entry |
+Every item of a run gets its "after" line with the outcome; an item the
+engine went on to act on has its "before" line first, so a run that was
+killed in the middle still shows what it was doing. Lines are written
+whole and synced. **If a line cannot be written the run stops**: an entry
+whose start cannot be recorded is not touched, and a command whose start
+cannot be recorded does not run. A log whose last line was cut short (a
+full disk, a killed run) gets that line ended before anything is
+appended, so the next record is never glued to it.
+
+Versions: `1` has the `start` and `done` events. `2` adds the other two
+families with their fields: `restore_start` and `restore` (`undo_run`,
+`undo_seq`, `restored_to`, `created`), and `state-start` and `state-done`
+(`action`, `target`, `command`). `start` and `done` lines are the same in
+both versions, and a reader reads every version up to its own. A line of
+a later version is skipped and counted, not guessed at. The log is
+shared: a reader takes the events that are its own and ignores the rest,
+and never takes one for a removal or a restore, whatever fields it
+carries. The history that undo works from (`safedelete.ReadHistory`)
+reads `start`, `done` and `restore`, and skips `state-start` and
+`state-done`.
+
+| Field | On | Meaning |
+|---|---|---|
+| `v` | every line | format version, `2` |
+| `time`, `event` | every line | UTC time; one of the six events above |
+| `run`, `seq` | every line | one `Execute` or `Restore` call, or one opened `StateLog`; and the number of the item, or of the command, in it |
+| `module` | every line | who asked (on restore lines: who had trashed the entry) |
+| `rule` | removals, restores | the rule the entry went under |
+| `path` | every line | removals and restores: the **original absolute path** of the entry; state changes: the file that defines the target, such as the property list of the agent |
+| `size`, `disposal` | removals, restores | size from the scan; `permanent` or `trash` |
+| `dev`, `ino`, `born` | removals, restores | identity of the entry, to recognize it later: device, inode and creation time in nanoseconds (device numbers of external volumes change between restarts, so compare the inode on the volume of `trash_path`, and the creation time) |
+| `result` | the "after" lines | on `done`: `removed`, `trashed`, `skipped`, `refused`, `failed`, `canceled`; on `restore`: `restored`, `skipped`, `refused`, `failed`, `canceled`; on `state-done`: `applied` or `failed` |
+| `error` | the "after" lines | why, for every result but `removed`, `trashed`, `restored` and `applied` |
+| `freed`, `entries` | `done` | bytes released, filesystem entries removed |
+| `trash_path` | removals, restores | the **exact path in the Trash**: on a `start` line where the entry is about to be moved, on the `done` line of a `trashed` entry where it is, on restore lines where it was taken from |
+| `removed`, `left` | `done` | for a directory that went only in part: direct children that are gone, and entries that stayed with the reason (capped at 100 each; `removed_more`, `left_more` count the rest) |
+| `undo_run`, `undo_seq` | restores | the `run` and `seq` of the item that moved the entry to the Trash |
+| `restored_to` | restores | the exact path the entry was given, or is about to get: the original path, or a new name next to it when that was taken |
+| `created` | `restore` | the directories that were missing and were made for the entry |
+| `action` | state changes | what the command does: `disable`, `enable`, `bootout`, `bootstrap` |
+| `target` | state changes | what it acts on, in the tool's own words: `gui/501/com.example.agent` |
+| `command` | state changes | the exact argument vector, program first: `["launchctl","disable","gui/501/com.example.agent"]` |
+
+A state line has no `rule`, `size`, `disposal`, `dev`, `ino` or
+`trash_path`: it is about a service, not about an entry on disk.
 
 Reading it back (`safedelete.ReadHistory`): an entry is in the Trash
 according to the log when its `done` line says `trashed`, or when it has a
@@ -576,6 +617,165 @@ is really there is decided on disk, by `ino` and `born`. An item with a
 `restore` line that says `restored` is not offered again. Entries removed
 permanently are listed as such, so that nobody looks for them in the
 Trash.
+
+State changes are not undone from the log by `broom undo`: to take a
+`disable` back, run `launchctl enable <target>` and `launchctl bootstrap
+<domain> <path>`, which is what `broom startup enable` does. A broken or
+empty launch agent that was removed is an ordinary `trashed` entry
+(module `startup`), and undo puts its property list back.
+
+`safedelete.OpenStateLog(env)` gives a `*StateLog` with `Start(change)` and
+`Done(seq, change, failure)`. Inside a test binary it refuses a home
+outside the temporary directory, like the engine.
+
+## Changing system state
+
+A `launchctl` command can change what the Mac does after the next login,
+so it is fenced in the way removal is. **Only `internal/launchd` runs a
+launchctl command that changes anything** (the uninstaller runs
+`launchctl list`, which only reads, to see whether something of an
+application is running), and everything there goes through one seam:
+
+```go
+type Runner interface {
+    Run(ctx context.Context, argv []string) (Output, error)
+}
+```
+
+- `launchd.System` is the real machine. It runs four tools by full path
+  (`/bin/launchctl`, `/usr/bin/codesign`, `/usr/bin/dsmemberutil`,
+  `/usr/bin/open`) and nothing else, and **inside a test binary it runs
+  nothing at all** (`ErrTestGuard`).
+- `launchd.Sim` is a stand-in that answers the same commands in the same
+  words and keeps what is loaded and disabled in memory. `launchd.For(env)`
+  returns it for every environment that is not the real machine: a sandbox
+  or a test never reaches the real launchd, whose services would be found
+  by label and have nothing to do with the fixtures. A sandbox reads what
+  is "loaded" from `<sandbox>/launchd.json` and replays its own removal
+  log, so what was disabled in one run is still disabled in the next.
+
+Reading is free: `Client.State` (`launchctl print <target>`; loaded or not
+comes from the exit status, because launchctl does not promise the form of
+that output; the `path =` line, the file the service was loaded from, is
+taken when it is there, and its absence is never read as good news),
+`Client.Disabled` (`launchctl print-disabled`), `Client.Signature`
+(`codesign -dv`, which displays and verifies nothing: a signer is named
+only when the chain of certificates is one Apple issues, and even then as
+what the signature says).
+
+Changing is not. A command that changes launchd is a `launchd.Step`: an
+action, a target and the exact `Command`. Steps come from
+`DisableSteps`, `EnableSteps` and `UnloadSteps`, and run only through
+
+```go
+results := client.Apply(ctx, moduleID, steps, journal)   // journal: *safedelete.StateLog
+```
+
+which writes each step to the log before it runs and after, stops at the
+first that fails, and refuses anything that is not one of four verbs
+(`disable`, `enable`, `bootout`, `bootstrap`) about one service in the
+user's own graphical session (`gui/<uid>/<label>`): never the system
+domain, never another user, never the background session (`user/<uid>`),
+never a whole domain. The same `Command` is what the confirmation prints,
+so what is confirmed is what runs. A command that has started is not
+interrupted: stopping a run lets it finish and runs nothing after it
+(`StepResult.LogErr` says apart when a command ran and its outcome could
+not be recorded).
+
+### By file, not by label
+
+launchd knows a service by its label and by nothing else, and **any file
+may claim any label**: a copy of a property list from `/Library`, two
+installers that share a name, a file put there on purpose with the label
+of Apple's Dock. A launchctl command names a label. So an action of the
+startup module is only ever planned, and only ever run, when it can reach
+nothing but the service that the very file the user pointed at defines
+(`worker.owned` in `internal/modules/startup/actions.go`):
+
+- **No other file defines the label.** `takeCensus` reads the label of
+  every property list that can define a service: `~/Library/LaunchAgents`,
+  `/Library/LaunchAgents`, `/Library/LaunchDaemons`, Apple's folders under
+  `/System/Library` and `/Library/Apple/System/Library`, the
+  `Contents/Library/LaunchAgents` and `LaunchDaemons` of the applications
+  in `/Applications` and `~/Applications`, and the agents and daemons the
+  background items store knows (when the store is readable). One rival is
+  enough to refuse, and the reason names it.
+- **What is loaded under the label was loaded from this file.**
+  `launchctl print` reports the path; a service from another file, or from
+  no file launchd names, is refused. This is asked in `gui/<uid>` and in
+  `user/<uid>`; an agent loaded in the background session is shown and
+  left alone even when it is this file's.
+- **The file is still the one that was listed, byte for byte.** Its stamp
+  and the SHA-256 of its content are compared: a file rewritten in place
+  keeps its identity, and `bootstrap` loads whatever the file says when it
+  runs.
+- **A symbolic link is never acted through, and neither is a file with
+  more than one name.** "The same file" means the same path once links on
+  the way are resolved, not the same inode: a hard link in the user's
+  folder to the property list of another service is another name of that
+  file, and by the inode alone it would pass for the service's own. A file
+  of the user whose link count is above one is shown and left alone.
+
+All of this is checked when the plan is made and **again right before it
+runs**: the plan is made anew from what is there at that moment, and runs
+only if it comes out as the plan that was confirmed (`errNotAsConfirmed`
+otherwise, and nothing runs). After a `bootstrap`, launchd is asked what it
+has under the label: it must be this file.
+
+Removing a broken agent is two things in a fixed order: `bootout` through
+`Apply`, then the property list to the Trash through the engine; if the
+first fails, the second does not happen.
+
+## Reading files nobody vouches for
+
+Whatever a process of the user can put into `~/Library/LaunchAgents`,
+broom reads. `internal/plist` is how:
+
+- **Only a regular file is opened.** `ReadRegular` looks (`lstat`), opens
+  with `O_NOFOLLOW|O_NONBLOCK`, and looks again at what it opened
+  (`fstat`): a named pipe, a device or a socket is never read, so nothing
+  waits for a writer that never comes. `ReadFollowing` is for what is only
+  shown (installers put links into the system-wide folders, and launchd
+  follows them): it resolves the link first and then opens the target the
+  same way, so a link to a pipe is refused like the pipe.
+- **Never more than the limit.** The size is checked on the open file, and
+  reading stops one byte past the limit: a file that grows is not read on.
+- **Bounded decoding.** The package has its own small decoders for the two
+  forms that matter, XML (over the tokenizer of `encoding/xml`, which does
+  not recurse and does not expand entities a document defines) and binary.
+  Depth and the number of values are capped (`Limits`), every length of
+  the binary form is checked by division before anything is sliced, a
+  container that holds itself is refused, and shared containers cannot
+  multiply past the cap. No memory is set aside for a count a file only
+  claims: a container asks the budget first, and the offset table is read
+  where it lies. The old text form is not read. `Parse` also recovers from
+  a panic, should a decoder have a mistake after all: a hostile file costs
+  one item marked as not understood, never the program.
+- **Read the way Apple reads.** Integers (`010` is ten; `0x` for
+  hexadecimal; nothing after the digits), the XML prolog with or without
+  quotes (Apple ships a launch agent with `<plist version=1.0>`), and a
+  key that stands twice in a dictionary, which Apple also ships: the first
+  value counts in the binary form and the last in XML. What launchd makes
+  of such a key is not known, so `Document.Repeated` reports the repeated
+  keys of the top level with all their values. The startup module refuses
+  a job that repeats `Label`, `Program`, `ProgramArguments` or
+  `BundleProgram` (it is listed as not understood rather than shown one
+  way), and counts every label such a file gives when it looks for rivals.
+- **Bounded keeping and showing.** A file within every limit of the reader
+  can still say one thing ten thousand times: the binary form stores a
+  megabyte of text once and refers to it as often as it likes. So what the
+  startup module keeps of a job is cut when it is read (`readJob`: the
+  number and length of arguments, names, the label, a program too long to
+  be a path), and the text of the whole property list for the details view
+  is bounded as a whole (`render`: so many lines, each key and value cut
+  to a length, a text that stands again shown as a reference to the line
+  it first stood on, and what does not fit counted, not walked).
+- The first version used `howett.net/plist`, which panics on lengths that
+  wrap around and unfolds shared containers without limit (a file of 129
+  bytes became 92 MiB). It is still a dependency of the tests, which write
+  fixtures with it and compare the two readers; one test does that on real
+  folders when `BROOM_PLIST_CORPUS` names them
+  (`TestCorpusReadsLikeTheReferenceLibrary`).
 
 ## The environment
 
@@ -618,14 +818,16 @@ fixed clock (`envtest.Epoch`) and the processes you pass. `envtest.Write`,
 
 By hand: `scripts/sandbox.sh <dir>` builds a fixture home, and
 `BROOM_SANDBOX=<dir> broom` runs against it (the title bar says `sandbox`).
-`<dir>/processes.json` lists what "runs" there, and `<dir>/uninstall.json`
+`<dir>/processes.json` lists what "runs" there, `<dir>/uninstall.json`
 says what `codesign`, Spotlight and `launchd` would say about its
-applications: a sandbox never asks the tools of the real machine.
-
+applications, and `<dir>/launchd.json` what launchd "has loaded" there: a
+sandbox never asks the tools of the real machine.
 Running an external command is reserved like removing is: the same test
 that guards removal lists the files that may call `os/exec`, with the
 reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind` and
-`launchctl list` in the uninstaller, all of them only reading).
+`launchctl list` in the uninstaller, all of them only reading; and
+`internal/launchd`, the one place that runs a launchctl command that
+changes anything).
 
 ## The terminal interface
 
@@ -734,7 +936,10 @@ For a view the flow does not fit (the disk usage analyzer):
   tri-state boxes, expand and collapse, filter, scrolling, arrow and vim
   keys. `Node.Disabled` cannot be checked; `Node.Reserved` is checked only
   when the user points at it or its direct parent; `Node.Solo` only on its
-  own row (entries in use, entries a scan held back).
+  own row (entries in use, entries a scan held back). For a list of things
+  that are shown rather than measured, `Tree.HideSizes` drops the size
+  column, and a group marked `Disabled` shows no box (the startup items
+  screen uses both).
 - `ui.Fit`, `ui.Box`, `ui.Wrap`, `Theme.Line`, `Theme.Bar`: layout helpers.
 - `ui.GroupByRule`: the default tree builder.
 - `ui.NewConfirmFlow(cfg, deps, findings, scanned)`: the flow's

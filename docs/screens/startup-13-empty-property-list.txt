@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                    sandbox  23 items · read in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+  [ ]     com.example.editor.updater  not loaded
+  [ ]     com.example.sync  disabled
+  [ ]     com.example.updater  loaded
+  [ ]     com.vendor.telemetry  disabled
+   ·      leftover  unreadable
+  [ ]     net.homelab.lookalike  not loaded
+   ·      net.homelab.mirror  hard link
+  [ ]     net.homelab.tunnel  not loaded
+▌ [ ]     org.updatetool.agent  empty
+────────────────────────────────────────────────────────────────────────────────
+  org.updatetool.agent · launch agent of yours · empty
+  ! Empty: the file defines nothing, and launchd ignores it.
+  File    ~/Library/LaunchAgents/org.updatetool.agent.plist
+  x moves it to the Trash. Some applications leave an empty file on purpose, so
+  that an old agent is not installed again.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ 13 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
+────────────────────────────────────────────────────────────────────────────────
+ d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help

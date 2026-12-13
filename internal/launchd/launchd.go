@@ -1,6 +1,8 @@
-// Package launchd is the one place in broom that runs launchctl, and
-// the few read-only system tools the startup module asks about what
-// it found (codesign, dsmemberutil), plus open for System Settings.
+// Package launchd is the one place in broom that tells launchd to
+// change anything (launchctl disable, enable, bootout, bootstrap). It
+// also runs the read-only tools the startup module asks about what it
+// found (launchctl print, codesign, dsmemberutil), and open for
+// System Settings.
 //
 // Everything goes through a Runner, the seam between broom and the
 // system. On the real machine it is System, which runs a short fixed

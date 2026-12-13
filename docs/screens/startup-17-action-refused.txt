@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                                    sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Nothing to remove
+
+  ! Left alone: com.example.sync: its program is there; disable it instead
+
+  Nothing to run. Press n to go back.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ n/esc go back  ·  ? help

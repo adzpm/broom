@@ -1,0 +1,91 @@
+$ broom startup disable --dry-run com.example.updater
+Sandbox: the commands go to a simulated launchd, not to the real one.
+com.example.updater
+  would run    launchctl disable gui/501/com.example.updater
+  would run    launchctl bootout gui/501/com.example.updater
+
+Dry run: 2 steps for 1 launch agent would run. Nothing was changed.
+
+$ broom startup disable --yes com.example.updater
+Sandbox: the commands go to a simulated launchd, not to the real one.
+com.example.updater
+  would run    launchctl disable gui/501/com.example.updater
+  would run    launchctl bootout gui/501/com.example.updater
+
+com.example.updater
+  ran          launchctl disable gui/501/com.example.updater
+  ran          launchctl bootout gui/501/com.example.updater
+
+1 launch agent disabled. Log: ~/Library/Logs/broom/removals.jsonl
+
+$ broom startup enable --yes com.example.updater
+Sandbox: the commands go to a simulated launchd, not to the real one.
+com.example.updater
+  would run    launchctl enable gui/501/com.example.updater
+  would run    launchctl bootstrap gui/501 /private/tmp/broom-startup-sandbox/Users/sandbox/Library/LaunchAgents/com.example.updater.plist
+
+com.example.updater
+  ran          launchctl enable gui/501/com.example.updater
+  ran          launchctl bootstrap gui/501 /private/tmp/broom-startup-sandbox/Users/sandbox/Library/LaunchAgents/com.example.updater.plist
+
+1 launch agent enabled. Log: ~/Library/Logs/broom/removals.jsonl
+
+$ broom startup remove --yes org.oldtool.helper
+Sandbox: the commands go to a simulated launchd, not to the real one.
+org.oldtool.helper
+  would run    launchctl bootout gui/501/org.oldtool.helper
+  would trash  ~/Library/LaunchAgents/org.oldtool.helper.plist
+
+org.oldtool.helper
+  ran          launchctl bootout gui/501/org.oldtool.helper
+  trashed      ~/Library/LaunchAgents/org.oldtool.helper.plist
+
+1 launch agent moved to the Trash. Log: ~/Library/Logs/broom/removals.jsonl
+
+$ broom startup remove --yes org.updatetool.agent
+Sandbox: the commands go to a simulated launchd, not to the real one.
+org.updatetool.agent
+  would trash  ~/Library/LaunchAgents/org.updatetool.agent.plist
+
+org.updatetool.agent
+  trashed      ~/Library/LaunchAgents/org.updatetool.agent.plist
+
+1 launch agent moved to the Trash. Log: ~/Library/Logs/broom/removals.jsonl
+
+$ broom startup remove --yes com.example.sync
+Sandbox: the commands go to a simulated launchd, not to the real one.
+leave alone  com.example.sync: its program is there; disable it instead
+error: nothing was changed: none of the agents named can be changed that way
+
+$ broom startup disable --yes com.example.cloud
+Sandbox: the commands go to a simulated launchd, not to the real one.
+leave alone  com.example.cloud: another property list defines the same label, and a launchctl command would act on that one: /Library/LaunchAgents/com.example.cloud.plist
+error: nothing was changed: none of the agents named can be changed that way
+
+$ broom startup disable --yes net.homelab.mirror
+Sandbox: the commands go to a simulated launchd, not to the real one.
+leave alone  net.homelab.mirror: the file has another name somewhere (a hard link): it may be another service's property list
+error: nothing was changed: none of the agents named can be changed that way
+
+$ broom startup disable --yes com.example.menu
+error: "com.example.menu": broom changes only your own launch agents; change this one in System Settings
+
+$ broom scan --module startup
+Configuration: none (~/.config/broom/config.json does not exist)
+
+Startup items
+  Broken launch agents (startup-broken-agent) · caution · 1 item, 4.1 kB
+      4.1 kB  ~/Library/LaunchAgents/com.acme.backup.plist
+
+Found 1 item, ≈ 4.1 kB. 'broom clean' would take 0 items, ≈ 0 B.
+
+$ broom undo --last --yes
+Configuration: none (~/.config/broom/config.json does not exist)
+
+Run of 2026-12-13 09:08:48 (startup, 20261213T050848.487507000Z-20577):
+
+would restore     4.1 kB  ~/Library/LaunchAgents/org.updatetool.agent.plist
+
+restored          4.1 kB  ~/Library/LaunchAgents/org.updatetool.agent.plist
+
+Restored 1 item, ≈ 4.1 kB. Log: ~/Library/Logs/broom/removals.jsonl

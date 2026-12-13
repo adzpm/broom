@@ -1,0 +1,48 @@
+$ broom startup
+Your launch agents (~/Library/LaunchAgents)
+  broken           com.acme.backup                              a script, run by sh
+                   the script is gone: /Users/sandbox/bin/backup.sh
+  label clash      com.example.cloud                            unsigned
+                   The service loaded under its label comes from /Library/LaunchAgents/com.example.cloud.plist.
+  not loaded       com.example.editor.sync                      unsigned
+  not loaded       com.example.editor.updater                   unsigned
+  loaded           com.example.sync                             Example Inc (EXAMPLE123), not verified
+  running          com.example.updater                          Example Inc (EXAMPLE123), not verified
+  disabled         com.vendor.telemetry                         signed ad hoc, by nobody in particular
+  unreadable       leftover
+                   the property list cannot be understood: ~/Library/LaunchAgents/leftover.plist
+  not loaded       net.homelab.lookalike                        unknown: signed with a certificate Apple did not issue
+  hard link        net.homelab.mirror                           unsigned
+                   the file has 2 names (hard links): it may be another service's; left alone
+  not loaded       net.homelab.tunnel                           unsigned
+  broken           org.oldtool.helper                           unknown
+                   the program is gone: /Applications/OldTool.app/Contents/MacOS/helper
+  empty            org.updatetool.agent
+                   the file defines nothing; launchd ignores it
+  unreadable       zz-not-a-file
+                   a named pipe, a device or a socket, not a file: it is never read: ~/Library/LaunchAgents/zz-not-a-file.plist
+
+Login items (System Settings > General > Login Items & Extensions)
+  on               Example                                      Example Inc (EXAMPLE123)
+  on               ExampleHelper                                Example Inc (EXAMPLE123)
+  off in Settings  Notes Plus                                   Notes Plus GmbH (NOTES45678)
+  broken           OldTool                                      unknown
+                   the application is gone: /Applications/OldTool.app
+
+Background items of applications (System Settings > General > Login Items & Extensions)
+  running          com.example.embedded                         Example Inc (EXAMPLE123)
+
+Launch agents for all users (/Library/LaunchAgents)
+  running          com.example.cloud                            unsigned
+  off in Settings  com.example.menu                             Example Inc (EXAMPLE123), not verified
+
+Launch daemons (/Library/LaunchDaemons)
+  broken           com.example.editor.daemon                    unknown
+                   the program is gone: /usr/local/bin/editord
+  running          com.example.helperd                          Example Inc (EXAMPLE123), not verified
+  broken           org.oldtool.daemon                           unknown
+                   the program is gone: /Library/PrivilegedHelperTools/org.oldtool.daemon
+
+macOS itself: 5 agents and 3 daemons under /System are not listed.
+24 items: 14 yours, 4 login, 1 in apps, 2 agents for all, 3 daemons. 4 running, 1 loaded, 4 not loaded, 2 on, 1 disabled, 2 off in Settings, 5 broken, 1 empty, 1 label clash, 2 unreadable.
+Change yours with 'broom startup disable|enable|remove <label>'; the rest in System Settings.

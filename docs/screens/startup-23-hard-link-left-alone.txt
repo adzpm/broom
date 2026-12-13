@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                                    sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Nothing to disable
+
+  ! Left alone: net.homelab.mirror: the file has another name somewhere (a
+    hard link): it may be another service's property list
+
+  Nothing to run. Press n to go back.
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ n/esc go back  ·  ? help

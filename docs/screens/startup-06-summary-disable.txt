@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Startup items                                       sandbox  done
+────────────────────────────────────────────────────────────────────────────────
+
+  Done · 2 disabled
+
+  ok  com.example.sync  disabled and unloaded
+      ran: launchctl disable gui/501/com.example.sync
+      ran: launchctl bootout gui/501/com.example.sync
+  ok  com.example.updater  disabled and unloaded
+      ran: launchctl disable gui/501/com.example.updater
+      ran: launchctl bootout gui/501/com.example.updater
+
+  Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ enter back to the list  ·  ? help
