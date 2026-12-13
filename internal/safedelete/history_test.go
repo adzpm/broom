@@ -3,6 +3,7 @@ package safedelete
 import (
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -101,9 +102,120 @@ func TestHistorySkipsWhatItDoesNotUnderstand(t *testing.T) {
 	require.NoError(t, err)
 
 	h := u.history()
-	assert.Equal(t, 5, h.Unread)
+	assert.Equal(t, 4, h.Unread, "an event of another operation is not something that could not be read")
 	require.Len(t, h.Runs, 1, "a line written by a newer format is not guessed at")
 	assert.Equal(t, doc, h.Runs[0].Trashed[0].Path)
+}
+
+// The log is shared with other operations, which write their own
+// events and may have raised the format version for them. Such lines
+// are neither an error nor a removal, whatever fields they carry, and
+// lines of every version up to the current one are read.
+func TestHistoryReadsEveryVersionAndIgnoresOtherEvents(t *testing.T) {
+	u := newUndoFixture(t)
+
+	doc := u.env.HomePath("Documents", "a.txt")
+	write(t, doc, "a")
+
+	entry := u.trash(doc)
+
+	// The same run as the oldest format wrote it.
+	u.rewriteLog(func(string) bool { return false })
+
+	old := entry
+	old.Run = "old-run"
+
+	for _, rec := range []LogRecord{
+		{
+			Version: 1, Time: old.Time, Event: EventStart, Run: old.Run, Module: "test", Rule: "user-files",
+			Path: old.Path, Size: old.Size, Disposal: "trash", Ino: old.Ino, Born: old.Born, TrashPath: old.TrashPath,
+		},
+		{
+			Version: 1, Time: old.Time, Event: EventDone, Run: old.Run, Module: "test", Rule: "user-files",
+			Path: old.Path, Size: old.Size, Disposal: "trash", Ino: old.Ino, Born: old.Born, TrashPath: old.TrashPath,
+			Result: "trashed",
+		},
+	} {
+		u.appendLog(rec)
+	}
+
+	// Events this reader does not know, in every version it reads, made
+	// to look as much like removals as they can.
+	strangers := []string{"state-start", "state-done", "something-else", ""}
+
+	for version := 1; version <= LogVersion; version++ {
+		for i, event := range strangers {
+			u.appendLog(LogRecord{
+				Version: version, Time: old.Time, Event: event, Run: "state-run", Seq: i,
+				Module: "startup", Rule: "startup-items", Path: u.env.HomePath("Library", "LaunchAgents", "x.plist"),
+				Disposal: "trash", Result: "trashed", TrashPath: old.TrashPath, Ino: old.Ino, Born: old.Born,
+			})
+			u.appendLog(LogRecord{
+				Version: version, Time: old.Time, Event: event, Run: "state-run", Seq: i,
+				Disposal: "permanent", Result: "removed", Freed: 4096, Entries: 1,
+			})
+			// A stranger that claims to undo the entry does not mark it restored.
+			u.appendLog(LogRecord{
+				Version: version, Time: old.Time, Event: event, Run: "state-run", Seq: i, Path: old.Path,
+				Result: "restored", UndoRun: old.Run, UndoSeq: new(int), RestoredTo: old.Path,
+			})
+		}
+	}
+
+	// A raw line with fields the record does not have.
+	file, err := os.OpenFile(LogPath(u.env), os.O_APPEND|os.O_WRONLY, 0o600)
+	require.NoError(t, err)
+
+	_, err = file.WriteString(`{"v":` + strconv.Itoa(LogVersion) + `,"event":"state-done","run":"state-run",` +
+		`"seq":9,"label":"com.example.agent","was":"enabled","now":"disabled"}` + "\n")
+	require.NoError(t, err)
+	require.NoError(t, file.Close())
+
+	h := u.history()
+	assert.Zero(t, h.Unread, "nothing here is unreadable")
+	require.Len(t, h.Runs, 1, "and nothing but the one run took anything off the disk")
+
+	run := h.Runs[0]
+	assert.Equal(t, "old-run", run.ID)
+	assert.Empty(t, run.Removed)
+	require.Len(t, run.Trashed, 1)
+	assert.Nil(t, run.Trashed[0].Restored)
+	assert.False(t, run.Trashed[0].Superseded)
+
+	// What a version 1 line says is enough to put the entry back.
+	res := u.both(nil, RestoreItem{Entry: run.Trashed[0]})
+	assert.Equal(t, doc, res.Dest)
+	assert.Equal(t, "a", read(t, doc))
+
+	// A later version is not read, whatever its event: not as a
+	// removal, and not as a restore either.
+	doc2 := u.env.HomePath("Documents", "b.txt")
+	write(t, doc2, "b")
+
+	newer := u.trash(doc2)
+
+	for _, rec := range []LogRecord{
+		{
+			Version: LogVersion + 1, Time: old.Time, Event: EventDone, Run: "newer-run", Path: u.env.HomePath("x"),
+			Disposal: "trash", Result: "trashed", TrashPath: newer.TrashPath, Ino: newer.Ino, Born: newer.Born,
+		},
+		{
+			Version: LogVersion + 1, Time: old.Time, Event: EventRestore, Run: "newer-run", Path: newer.Path,
+			Result: "restored", UndoRun: newer.Run, UndoSeq: &newer.Seq, RestoredTo: newer.Path,
+		},
+		{Version: LogVersion + 1, Time: old.Time, Event: "state-done", Run: "newer-run"},
+	} {
+		u.appendLog(rec)
+	}
+
+	h = u.history()
+	assert.Equal(t, 3, h.Unread, "lines of a later version are counted, to be told about")
+	require.Len(t, h.Runs, 2)
+	assert.Equal(t, newer.Run, h.Runs[0].ID)
+	assert.Nil(t, h.Runs[0].Trashed[0].Restored)
+
+	u.both(nil, RestoreItem{Entry: h.Runs[0].Trashed[0]})
+	assert.Equal(t, "b", read(t, doc2))
 }
 
 func TestHistoryOfADirectoryRemovedInPart(t *testing.T) {

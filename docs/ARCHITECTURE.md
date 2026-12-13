@@ -354,8 +354,11 @@ touched.
 Versions: `1` has the `start` and `done` events. `2` adds the
 `restore_start` and `restore` events and the fields `undo_run`,
 `undo_seq`, `restored_to` and `created`; `start` and `done` lines are the
-same in both, and a reader of version 2 reads version 1. A line with a
-version it does not know is skipped by a reader, and counted.
+same in both, and a reader reads every version up to its own. A line of a
+later version is skipped and counted, not guessed at. The log is shared:
+a reader ignores events it does not know (they belong to other
+operations), and never takes one for a removal or a restore, whatever
+fields it carries.
 
 | Field | Meaning |
 |---|---|

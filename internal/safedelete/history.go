@@ -86,8 +86,11 @@ type History struct {
 	// Runs are the runs that trashed or removed something, most recent
 	// first.
 	Runs []LoggedRun
-	// Unread counts the lines that were skipped: not a record, or
-	// written by a newer version of the format.
+	// Unread counts the lines that were skipped because they could not
+	// be understood: not a record, a removal that does not name its
+	// item, or a line of a later version of the format. Events of
+	// other operations in the same log are not counted: they are
+	// read, and are not removals.
 	Unread int
 }
 
@@ -188,7 +191,9 @@ type historyParser struct {
 func (p *historyParser) line(line []byte) {
 	var rec LogRecord
 
-	if json.Unmarshal(line, &rec) != nil || !readable(&rec) {
+	// Every version up to the current one is read. A line of a later
+	// version is not guessed at: its fields may mean something else.
+	if json.Unmarshal(line, &rec) != nil || rec.Version < 1 || rec.Version > LogVersion {
 		p.unread++
 
 		return
@@ -196,27 +201,37 @@ func (p *historyParser) line(line []byte) {
 
 	switch rec.Event {
 	case EventStart:
-		if rec.Disposal == string(core.DisposalTrash) && rec.TrashPath != "" {
+		switch {
+		case !named(&rec):
+			p.unread++
+		case rec.Disposal == string(core.DisposalTrash) && rec.TrashPath != "":
 			p.item(&rec).start = &rec
 		}
 	case EventDone:
+		if !named(&rec) {
+			p.unread++
+
+			return
+		}
+
 		p.item(&rec).done = &rec
 	case EventRestore:
 		if rec.Result == string(RestoreDone) && rec.UndoRun != "" && rec.UndoSeq != nil {
 			p.restores[itemKey{run: rec.UndoRun, seq: *rec.UndoSeq}] = Restoration{Time: rec.Time, To: rec.RestoredTo}
 		}
-	case EventRestoreStart:
-		// For whoever reads the log by eye: where an interrupted restore
-		// was heading. What is in the Trash is decided on disk.
 	default:
-		p.unread++
+		// The log is shared: other operations write their own events
+		// to it (a restore that is under way, a change of system
+		// state). Whatever such a line says, it is not a removal and
+		// not a move to the Trash, and it is not this reader's to
+		// judge. Only the events named above make history.
 	}
 }
 
-// readable reports whether a record is of a version this code knows
-// and names the item it is about.
-func readable(rec *LogRecord) bool {
-	return rec.Version >= 1 && rec.Version <= LogVersion && rec.Run != "" && rec.Path != ""
+// named reports whether a removal record says which item of which run
+// it is about, and where that item was.
+func named(rec *LogRecord) bool {
+	return rec.Run != "" && rec.Path != ""
 }
 
 // item returns the slot of the item a record belongs to.
