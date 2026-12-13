@@ -109,6 +109,14 @@ func (s *survey) kin() kin {
 // entries named after a bundle identifier that nothing on this Mac
 // has. It errs on the side of leaving things alone.
 func (s *survey) orphanItems() []item {
+	// An installed application whose Info.plist could not be read has
+	// an identifier nobody here knows. What is named after it looks
+	// exactly like a leftover of an application that is gone, so while
+	// there is one, nothing is called an orphan.
+	if slices.ContainsFunc(s.apps, func(a *app) bool { return a.unread }) {
+		return nil
+	}
+
 	k := s.kin()
 	found := make(map[string][]*entry)
 

@@ -215,6 +215,12 @@ func (r signed) settle(apps []*app, more map[string][]string) {
 	}
 }
 
+// unreadReason is why an application whose Info.plist could not be
+// read is left alone, and what else is held back because of it.
+const unreadReason = "broom could not read its Info.plist (it is broken, too large, or in the old text format, " +
+	"which broom does not read), so it cannot tell which files are the application's. It is left alone, " +
+	"and no leftovers of removed applications are offered while it is installed: one of them may be its own."
+
 // applePrefix starts the bundle identifiers of Apple's own software.
 const applePrefix = "com.apple."
 
@@ -227,6 +233,8 @@ func (s *survey) judge(a *app) {
 	}
 
 	switch {
+	case a.unread:
+		a.block, a.reason = blockUnread, unreadReason
 	case !s.cfg.Enabled(a.ruleID):
 		a.block, a.reason = blockConfig, "Its rule "+a.ruleID+" is switched off in the configuration."
 	case !s.cfg.Enabled(a.baseID):

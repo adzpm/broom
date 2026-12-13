@@ -115,6 +115,12 @@ func (s *survey) appItems(a *app) []item {
 		bundle.state, bundle.user, bundle.hold = stateInUse, a.running, a.reason
 	case blockFlagged:
 		bundle.state, bundle.stays, bundle.hold = stateKept, "locked in Finder", a.reason
+	case blockUnread:
+		// Listed, so that it is known why it is passed over; nothing is
+		// listed with it, because nothing can be told to be its own.
+		bundle.state, bundle.stays, bundle.hold = stateKept, "Info.plist not read", a.reason
+
+		return []item{bundle}
 	case blockSystem, blockLink, blockConfig:
 		return nil
 	}

@@ -242,6 +242,8 @@ func (s *screen) status(a *app) string {
 		return th.Warn.Render("needs admin rights")
 	case blockFlagged:
 		return th.Warn.Render("locked in Finder")
+	case blockUnread:
+		return th.Warn.Render("Info.plist not read")
 	case blockNone:
 	}
 
