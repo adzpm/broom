@@ -280,3 +280,130 @@ func TestWhenUsesTheClockOfTheEnvironment(t *testing.T) {
 
 	assert.Equal(t, "2026-01-02 15:04:05", history.When(e, envtest.Epoch))
 }
+
+// A file left a folder, another file took its name there, and then the
+// folder went to the Trash. Asking for the first file pulls the folder
+// in; the file cannot go back into it (its name is taken there), so
+// the folder is not restored for it alone.
+func TestPlanDoesNotBringBackAFolderForAnEntryThatCannotFollow(t *testing.T) {
+	setup := func(t *testing.T) (*fixture, history.Overview, history.Entry, string, string) {
+		t.Helper()
+
+		f := newFixture(t)
+
+		dir := f.env.HomePath("Movies", "Project")
+		raw := f.file("Movies/Project/raw.mov")
+		f.file("Movies/Project/cut.mov")
+
+		historytest.Trash(t, f.env, f.engine, raw)
+		f.file("Movies/Project/raw.mov") // a new take under the old name
+		historytest.Trash(t, f.env, f.engine, dir)
+
+		o := f.load()
+		require.Len(t, o.Runs, 2)
+
+		return f, o, o.Runs[1].Entries[0], dir, raw
+	}
+
+	t.Run("the folder stays in the Trash, with the reason", func(t *testing.T) {
+		f, o, file, dir, raw := setup(t)
+
+		plan := o.Plan(f.engine, []history.Entry{file}, false)
+		require.Len(t, plan.Entries, 2)
+
+		assert.Equal(t, dir, plan.Entries[0].Path)
+		assert.True(t, plan.Entries[0].Pulled)
+		require.ErrorIs(t, plan.Checks[0].Err, history.ErrPulledForNothing)
+
+		assert.Equal(t, raw, plan.Entries[1].Path)
+		require.ErrorIs(t, plan.Checks[1].Err, safedelete.ErrOccupied, "the reason it has even with its folder back")
+
+		assert.Empty(t, plan.Items(), "nothing is restored")
+		assert.Empty(t, plan.Alone(func(history.Entry) bool { return true }),
+			"asked about a run in which everything came back, the plan knows the folder was needed")
+	})
+
+	t.Run("with a new name for the entry the folder is of use again", func(t *testing.T) {
+		f, o, file, dir, _ := setup(t)
+
+		plan := o.Plan(f.engine, []history.Entry{file}, true)
+		require.Len(t, plan.Entries, 2)
+		require.NoError(t, plan.Checks[0].Err)
+		require.NoError(t, plan.Checks[1].Err)
+		assert.Equal(t, filepath.Join(dir, "raw 2.mov"), plan.Checks[1].Dest)
+		assert.Len(t, plan.Items(), 2)
+	})
+
+	t.Run("another entry of the plan is restored without it", func(t *testing.T) {
+		f, _, file, dir, _ := setup(t)
+
+		other := f.file("Documents/other.txt")
+		historytest.Trash(t, f.env, f.engine, other)
+
+		o := f.load()
+
+		plan := o.Plan(f.engine, []history.Entry{file, o.Runs[0].Entries[0]}, false)
+		require.Len(t, plan.Entries, 3)
+
+		items := plan.Items()
+		require.Len(t, items, 1)
+		assert.Equal(t, other, items[0].Entry.Path)
+
+		for i, entry := range plan.Entries {
+			if entry.Path == dir {
+				require.ErrorIs(t, plan.Checks[i].Err, history.ErrPulledForNothing)
+			}
+		}
+	})
+
+	t.Run("a folder that came back while its entry did not is named after the run", func(t *testing.T) {
+		f, o, _, dir, _ := setup(t)
+
+		// The plan of a restore that has both; in the run the entry is
+		// then refused.
+		leaf := o.Runs[1].Entries[0]
+		plan := o.Plan(f.engine, []history.Entry{leaf}, true)
+		require.Len(t, plan.Items(), 2)
+
+		alone := plan.Alone(func(entry history.Entry) bool { return entry.Path == dir })
+		require.Len(t, alone, 1)
+		assert.Equal(t, dir, alone[0].Path)
+
+		assert.Empty(t, plan.Alone(func(history.Entry) bool { return false }), "nothing came back, nothing is alone")
+	})
+}
+
+// Two folders were at the same path one after the other, and both are
+// in the Trash. An entry that left the first brings the first back.
+func TestPlanBringsBackTheFolderTheEntryWasIn(t *testing.T) {
+	f := newFixture(t)
+
+	dir := f.env.HomePath("Pictures", "album")
+	first := f.file("Pictures/album/first.jpg")
+	kept := f.file("Pictures/album/kept.jpg")
+
+	historytest.Trash(t, f.env, f.engine, first)
+	historytest.Trash(t, f.env, f.engine, dir)
+
+	second := f.file("Pictures/album/second.jpg")
+	historytest.Trash(t, f.env, f.engine, dir)
+
+	o := f.load()
+	require.Len(t, o.Runs, 3)
+
+	plan := o.Plan(f.engine, []history.Entry{o.Runs[2].Entries[0]}, false)
+	require.Len(t, plan.Entries, 2)
+	assert.True(t, plan.Entries[0].Pulled)
+	assert.Equal(t, o.Runs[1].ID, plan.Entries[0].Run, "the run that trashed the folder the file was in")
+
+	results, err := f.engine.Restore(t.Context(), plan.Items(), nil)
+	require.NoError(t, err)
+
+	for _, r := range results {
+		require.NoError(t, r.Err)
+	}
+
+	assert.True(t, envtest.Exists(t, first))
+	assert.True(t, envtest.Exists(t, kept), "the folder it was in, with what else was there")
+	assert.False(t, envtest.Exists(t, second), "the later folder is still in the Trash")
+}
