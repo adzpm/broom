@@ -37,10 +37,6 @@ type spec struct {
 	// catchAll rules list a whole shared directory (~/Library/Caches)
 	// and leave out whatever another rule declares as its own.
 	catchAll bool
-	// ownerByName rules name their entries after the application that
-	// owns them (a bundle identifier or an application name), so each
-	// entry is checked against running applications on its own.
-	ownerByName bool
 	// knownOwnersOnly rules preselect an entry only when its name is a
 	// bundle identifier, the way applications name their cache folder.
 	// Anything else is listed for the user to judge.
@@ -140,7 +136,7 @@ func (b *builder) system() {
 	caches := safe("user-caches", "Application caches", catSystem,
 		"Per-application caches in ~/Library/Caches. Applications rebuild them when needed.")
 	caches.catchAll = true
-	caches.ownerByName = true
+	caches.OwnerByName = true
 	caches.knownOwnersOnly = true
 	// Folders that tools keep in ~/Library/Caches without their content
 	// being a cache: Poetry's virtual environments, Deno's local
@@ -152,7 +148,7 @@ func (b *builder) system() {
 	logs := safe("user-logs", "Application logs", catSystem,
 		"Log files applications wrote to ~/Library/Logs.")
 	logs.catchAll = true
-	logs.ownerByName = true
+	logs.OwnerByName = true
 	logs.skip = []string{"broom"} // the removal log of broom itself
 	b.add(logs, b.at("Library/Logs", "*"))
 

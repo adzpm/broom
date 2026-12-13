@@ -209,7 +209,7 @@ func (c candidate) judge(f *core.Finding, running env.Snapshot, blind bool) {
 		f.Risk = core.RiskCaution
 		f.Note = "A macOS service keeps this cache and is always running. It is not selected for you."
 	case f.RunningApp != "":
-	case blind && (len(c.spec.Apps) > 0 || c.spec.ownerByName):
+	case blind && (len(c.spec.Apps) > 0 || c.spec.OwnerByName):
 		f.RunningApp = "an application that may be running"
 		f.Note = "The list of running applications is unavailable, so this entry is not selected for you."
 	case c.spec.knownOwnersOnly && !bundleID.MatchString(base):
@@ -251,7 +251,7 @@ func (c candidate) owner(running env.Snapshot) string {
 		return name
 	}
 
-	if !c.spec.ownerByName {
+	if !c.spec.OwnerByName {
 		return ""
 	}
 

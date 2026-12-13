@@ -38,6 +38,9 @@ var testRules = []core.Rule{
 	{
 		ID: "caches", Title: "Application caches", Category: "System junk",
 		Description: "Caches that applications rebuild.", Risk: core.RiskSafe, Disposal: core.DisposalPermanent,
+		// As the junk module declares it: a folder there is named after
+		// the application that owns it.
+		OwnerByName: true,
 	},
 	{
 		ID: "trash", Title: "Trash", Category: "System junk",
