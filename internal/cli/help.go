@@ -2,6 +2,7 @@ package cli
 
 import (
 	"os"
+	"regexp"
 	"strings"
 	"sync"
 
@@ -33,6 +34,39 @@ func original(key any, now string) string {
 
 	return now
 }
+
+// translateBuiltins translates what urfave/cli adds to every tree:
+// --help, --version and the help command.
+func translateBuiltins() {
+	for _, f := range []cli.Flag{cli.HelpFlag, cli.VersionFlag} {
+		if b, ok := f.(*cli.BoolFlag); ok {
+			b.Usage = i18n.Text(original(&b.Usage, b.Usage))
+		}
+	}
+
+	cli.UsageCommandHelp = i18n.Text(original(&cli.UsageCommandHelp, cli.UsageCommandHelp))
+
+	headings := map[string]string{
+		"NAME": i18n.T("cli.help.name"), "USAGE": i18n.T("cli.help.usage"), "VERSION": i18n.T("cli.help.version"),
+		"DESCRIPTION": i18n.T("cli.help.description"), "COMMANDS": i18n.T("cli.help.commands"),
+		"GLOBAL OPTIONS": i18n.T("cli.help.global_options"), "OPTIONS": i18n.T("cli.help.options"),
+		"CATEGORY": i18n.T("cli.help.category"), "COPYRIGHT": i18n.T("cli.help.copyright"),
+	}
+
+	for _, template := range []*string{
+		&cli.RootCommandHelpTemplate, &cli.CommandHelpTemplate, &cli.SubcommandHelpTemplate,
+	} {
+		*template = heading.ReplaceAllStringFunc(original(template, *template), func(m string) string {
+			sub := heading.FindStringSubmatch(m)
+
+			return sub[1] + i18n.Upper(i18n.Lang(), headings[sub[2]]) + ":"
+		})
+	}
+}
+
+// heading is a section heading of the help templates of urfave/cli.
+var heading = regexp.MustCompile(
+	`(?m)^(\s*)(GLOBAL OPTIONS|OPTIONS|NAME|USAGE|VERSION|DESCRIPTION|COMMANDS|CATEGORY|COPYRIGHT):`)
 
 // translateHelp translates the usage and description of a command, of
 // its flags and of its subcommands.

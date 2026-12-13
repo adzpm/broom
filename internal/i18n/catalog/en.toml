@@ -138,6 +138,18 @@ disposal_permanent = "permanent"
 
 # What happened to an entry, in the first column of a run.
 # At most 13 cells.
+# The section headings of --help; broom puts them in capitals.
+[cli.help]
+name = "Name"
+usage = "Usage"
+version = "Version"
+description = "Description"
+commands = "Commands"
+global_options = "Global options"
+options = "Options"
+category = "Category"
+copyright = "Copyright"
+
 [cli.outcome]
 removed = "removed"
 trashed = "trashed"
@@ -1550,3 +1562,6 @@ with_module = "{usage} (module {module})"
 lang = "language of the interface and of what is printed: en, ru, ... (also BROOM_LANG)"
 path = "folder or volume to measure (disk usage only; default: the home folder)"
 run = "restore what this run moved to the Trash: an identifier from the list, or its beginning"
+show_help = "show help"
+print_the_version = "print the version"
+help_command = "Shows a list of commands or help for one command"

@@ -257,6 +257,7 @@ func (a *App) Root() *cli.Command {
 	root.Commands = append(root.Commands, a.moduleCommands()...)
 
 	translateHelp(root)
+	translateBuiltins()
 
 	return root
 }
