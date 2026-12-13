@@ -514,7 +514,7 @@ func TestFlowViewsFitTheirAreaExactly(t *testing.T) {
 			require.Len(t, lines, size.height, "%s at %dx%d", name, size.width, size.height)
 
 			for _, line := range lines {
-				require.Equal(t, size.width, lipgloss.Width(line), "%s at %dx%d: %q", name, size.width, size.height, line)
+				require.Equal(t, size.width, StringWidth(line), "%s at %dx%d: %q", name, size.width, size.height, line)
 			}
 		}
 	}

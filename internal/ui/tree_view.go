@@ -166,7 +166,7 @@ func (t *Tree) renderRow(r treeRow, current bool) string {
 	}
 
 	right += sizeText
-	room := t.width - lipgloss.Width(lead) - lipgloss.Width(right) - 1
+	room := t.width - StringWidth(lead) - StringWidth(right) - 1
 
 	if current {
 		return th.Selected(lead+Fit(label+badge, room)+" "+right, t.width)
@@ -183,8 +183,8 @@ func (t *Tree) renderRow(r treeRow, current bool) string {
 
 	// The badge follows the label; a long label gives way to it.
 	text := labelStyle.Render(label)
-	if lipgloss.Width(label)+lipgloss.Width(badge) > room {
-		text = labelStyle.Render(Fit(label, max(room-lipgloss.Width(badge), 0)))
+	if StringWidth(label)+StringWidth(badge) > room {
+		text = labelStyle.Render(Fit(label, max(room-StringWidth(badge), 0)))
 	}
 
 	if badge != "" {
@@ -192,8 +192,8 @@ func (t *Tree) renderRow(r treeRow, current bool) string {
 	}
 
 	return " " + boxStyle.Render(box) + " " + strings.Repeat("  ", r.depth) + th.Muted.Render(marker) +
-		Fit(text, room) + " " + th.Muted.Render(count) + strings.Repeat(" ", lipgloss.Width(right)-
-		lipgloss.Width(count)-lipgloss.Width(sizeText)) + th.Text.Render(sizeText)
+		Fit(text, room) + " " + th.Muted.Render(count) + strings.Repeat(" ", StringWidth(right)-
+		StringWidth(count)-StringWidth(sizeText)) + th.Text.Render(sizeText)
 }
 
 // sizeColumn is the width of the right-aligned size column.

@@ -6,8 +6,6 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/lipgloss/v2"
-
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -335,5 +333,5 @@ func (s *screen) totals() string {
 
 // padLeft right-aligns s in a column of the given width.
 func padLeft(s string, width int) string {
-	return strings.Repeat(" ", max(width-lipgloss.Width(s), 0)) + s
+	return strings.Repeat(" ", max(width-ui.StringWidth(s), 0)) + s
 }

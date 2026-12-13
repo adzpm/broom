@@ -628,7 +628,7 @@ func TestScreenFillsItsAreaExactly(t *testing.T) {
 			require.Len(t, lines, height, "%s at %dx%d", name, width, height)
 
 			for i, line := range lines {
-				require.Equal(t, width, lipgloss.Width(line), "%s at %dx%d, line %d: %q", name, width, height, i, line)
+				require.Equal(t, width, ui.StringWidth(line), "%s at %dx%d, line %d: %q", name, width, height, i, line)
 			}
 		}
 	}

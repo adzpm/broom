@@ -9,7 +9,6 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -352,7 +351,7 @@ func TestTheScreenKeepsItsShapeInEveryLanguage(t *testing.T) {
 				require.Len(t, lines, size.height, "%s %s at %dx%d", tag, name, size.width, size.height)
 
 				for _, line := range lines {
-					require.Equal(t, size.width, lipgloss.Width(line),
+					require.Equal(t, size.width, ui.StringWidth(line),
 						"%s %s at %dx%d: %q", tag, name, size.width, size.height, line)
 				}
 			}

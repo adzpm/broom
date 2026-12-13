@@ -254,7 +254,7 @@ func TestFrameFitsTheTerminalExactly(t *testing.T) {
 			require.Len(t, lines, size.h, "%s at %dx%d", state, size.w, size.h)
 
 			for _, line := range lines {
-				require.LessOrEqual(t, lipgloss.Width(line), size.w, "%s at %dx%d: %q", state, size.w, size.h, line)
+				require.LessOrEqual(t, ui.StringWidth(line), size.w, "%s at %dx%d: %q", state, size.w, size.h, line)
 			}
 		}
 	}

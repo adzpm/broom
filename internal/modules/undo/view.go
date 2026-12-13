@@ -71,7 +71,7 @@ func (s *Screen) wrapped(lines []string, text string, style lipgloss.Style) []st
 
 // padLeft right-aligns text in a column of the given width.
 func padLeft(text string, width int) string {
-	return strings.Repeat(" ", max(width-lipgloss.Width(text), 0)) + text
+	return strings.Repeat(" ", max(width-ui.StringWidth(text), 0)) + text
 }
 
 func (s *Screen) viewEmpty() string {
@@ -117,7 +117,7 @@ func (s *Screen) viewReview() string {
 		side := ui.Box(s.details(sideText), sideText, bodyHeight)
 		sep := strings.TrimSuffix(strings.Repeat(th.Rule.Render("│")+"\n", bodyHeight), "\n")
 
-		body := lipgloss.JoinHorizontal(lipgloss.Top, s.tree.View(), sep, " ", side)
+		body := ui.JoinHorizontal(s.tree.View(), sep, " ", side)
 		lines := append(strings.Split(body, "\n"), th.Line(s.width), bottom)
 
 		return ui.Box(lines, s.width, s.height)
@@ -405,7 +405,7 @@ func (s *Screen) confirmList(going []safedelete.RestoreCheck, rows int) []string
 			line += th.Warn.Render(i18n.T("undo.new_name") + "  ")
 		}
 
-		room := s.textWidth() - lipgloss.Width(line)
+		room := s.textWidth() - ui.StringWidth(line)
 
 		lines = append(lines, margin+line+ui.FitMiddle(s.deps.Env.Tilde(c.Dest), room))
 	}

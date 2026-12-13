@@ -4,7 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -34,7 +33,7 @@ func TestAGradientNeverSplitsACharacter(t *testing.T) {
 	for _, s := range []string{"नमस्ते दुनिया", "สวัสดีชาวโลก", "নমস্কার", "清理垃圾", "Straße"} {
 		out := th.Grad(s, 0)
 		assert.Equal(t, s, ansi.Strip(out), "the text survives")
-		assert.Equal(t, StringWidth(s), lipgloss.Width(out))
+		assert.Equal(t, StringWidth(s), StringWidth(out))
 
 		// One style per character as a reader sees it, never inside one.
 		styled := 0
@@ -53,11 +52,11 @@ func TestLinesAreMeasuredAsTheyAreSeen(t *testing.T) {
 	//nolint:gosmopolitan // the point of the case is text in other scripts
 	for _, s := range []string{"清理垃圾和缓存文件", "Überflüssige Zwischenspeicherdateien", "नमस्ते", "abc"} {
 		for _, w := range []int{1, 5, 9, 20} {
-			assert.Equal(t, w, lipgloss.Width(Fit(s, w)), "%q in %d", s, w)
+			assert.Equal(t, w, StringWidth(Fit(s, w)), "%q in %d", s, w)
 		}
 
-		assert.Equal(t, 40, lipgloss.Width(PadRight(s, 40)))
-		assert.Equal(t, 40, lipgloss.Width(PadLeft(s, 40)))
+		assert.Equal(t, 40, StringWidth(PadRight(s, 40)))
+		assert.Equal(t, 40, StringWidth(PadLeft(s, 40)))
 	}
 
 	//nolint:gosmopolitan // the point of the case is text in other scripts
@@ -85,7 +84,7 @@ func TestBigDigits(t *testing.T) {
 		require.True(t, ok)
 
 		for _, row := range g {
-			assert.Equal(t, 3, lipgloss.Width(row))
+			assert.Equal(t, 3, StringWidth(row))
 		}
 
 		assert.NotEqual(t, [3]string{"   ", "   ", "   "}, g)
@@ -104,7 +103,7 @@ func TestTheLogoIsTheSameInEveryLanguage(t *testing.T) {
 	assert.Len(t, en.Logo(0, 1), LogoRows)
 
 	for _, row := range en.Logo(0.3, 0.5) {
-		assert.Equal(t, LogoWidth(), lipgloss.Width(row))
+		assert.Equal(t, LogoWidth(), StringWidth(row))
 	}
 }
 

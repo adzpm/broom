@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
-	"charm.land/lipgloss/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -60,7 +59,7 @@ func TestTheFrameFitsWordsOfAnyLengthAndWidth(t *testing.T) {
 				require.Len(t, lines, size.h, "%s at %dx%d after %v", lang, size.w, size.h, keys)
 
 				for _, line := range lines {
-					require.Equal(t, size.w, lipgloss.Width(line), "%s at %dx%d after %v: %q", lang, size.w, size.h, keys, line)
+					require.Equal(t, size.w, ui.StringWidth(line), "%s at %dx%d after %v: %q", lang, size.w, size.h, keys, line)
 				}
 			}
 		}

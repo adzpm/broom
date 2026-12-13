@@ -297,9 +297,9 @@ func Fit(s string, width int) string {
 		return ""
 	}
 
-	w := lipgloss.Width(s)
+	w := StringWidth(s)
 	if w > width {
-		return PadRight(ansi.Truncate(s, width, "…"), width)
+		return PadRight(Truncate(s, width, "…"), width)
 	}
 
 	return s + strings.Repeat(" ", width-w)
@@ -309,12 +309,12 @@ func Fit(s string, width int) string {
 // not as they are counted in bytes or runes: a CJK character takes two,
 // a letter with its combining marks one. A longer line is left as it is.
 func PadRight(s string, width int) string {
-	return s + strings.Repeat(" ", max(width-lipgloss.Width(s), 0))
+	return s + strings.Repeat(" ", max(width-StringWidth(s), 0))
 }
 
 // PadLeft right-aligns a line in a column of width columns.
 func PadLeft(s string, width int) string {
-	return strings.Repeat(" ", max(width-lipgloss.Width(s), 0)) + s
+	return strings.Repeat(" ", max(width-StringWidth(s), 0)) + s
 }
 
 // FitMiddle shortens a single line to at most width columns by
@@ -322,23 +322,23 @@ func PadLeft(s string, width int) string {
 // readable. Paths are shortened this way: what tells two long paths
 // apart is usually at the end.
 func FitMiddle(s string, width int) string {
-	total := lipgloss.Width(s)
+	total := StringWidth(s)
 	if total <= width {
 		return s
 	}
 
 	const ellipsis = "…"
 
-	room := width - lipgloss.Width(ellipsis)
+	room := width - StringWidth(ellipsis)
 	if room < 2 { //nolint:mnd // not even a character on each side
-		return ansi.Truncate(s, max(width, 0), "")
+		return Truncate(s, max(width, 0), "")
 	}
 
 	// The end gets the larger share; the beginning keeps something.
 	head := max(room*2/5, 1) //nolint:mnd // two fifths for the beginning
 	tail := room - head
 
-	return ansi.Truncate(s, head, "") + ellipsis + ansi.TruncateLeft(s, total-tail, "")
+	return Truncate(s, head, "") + ellipsis + TruncateLeft(s, total-tail, "")
 }
 
 // Box cuts or pads a block of lines to exactly width by height.
@@ -355,15 +355,6 @@ func Box(lines []string, width, height int) string {
 	}
 
 	return strings.Join(out, "\n")
-}
-
-// Wrap breaks text into lines of at most width columns.
-func Wrap(text string, width int) []string {
-	if width <= 0 {
-		return nil
-	}
-
-	return strings.Split(lipgloss.Wrap(text, width, ""), "\n")
 }
 
 // Buttons draws the two answers of a confirmation as buttons, three

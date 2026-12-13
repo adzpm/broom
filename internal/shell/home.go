@@ -5,9 +5,6 @@ import (
 	"math"
 	"strings"
 
-	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/x/ansi"
-
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -29,7 +26,7 @@ func (a *App) homeLines(height int) []string {
 	intro = append(intro, "", indent+th.Title.Render(lead)+" "+th.Muted.Render(note), "")
 
 	// The introduction wraps rather than runs off a narrow terminal.
-	if lipgloss.Width(intro[1]) > a.width {
+	if ui.StringWidth(intro[1]) > a.width {
 		intro = intro[:1]
 
 		for _, l := range ui.Wrap(lead, a.width-len(indent)) {
@@ -87,7 +84,7 @@ func (a *App) moduleLines(rows int) []string {
 		}
 
 		if more := a.more(i, end); more != "" {
-			line = ui.Fit(line, a.width-lipgloss.Width(more)-len(indent)) + " " + th.Muted.Render(more)
+			line = ui.Fit(line, a.width-ui.StringWidth(more)-len(indent)) + " " + th.Muted.Render(more)
 		}
 
 		lines = append(lines, line)
@@ -107,7 +104,7 @@ func (a *App) moduleLines(rows int) []string {
 func (a *App) band(num, title string) string {
 	th := a.theme
 	text := ui.Fit(" "+num+"  "+title+"  ", max(a.width-4, 0)) //nolint:mnd // margins and the pointer
-	width := lipgloss.Width(text)
+	width := ui.StringWidth(text)
 
 	reach := 1.0
 	if a.look.arrived.Running() {
@@ -115,9 +112,9 @@ func (a *App) band(num, title string) string {
 	}
 
 	// The number always shows, the title follows the wipe.
-	cut := min(max(int(math.Round(reach*float64(width))), lipgloss.Width(num)+3), width) //nolint:mnd // number and gap
+	cut := min(max(int(math.Round(reach*float64(width))), ui.StringWidth(num)+3), width) //nolint:mnd // number and gap
 
-	return " " + th.Hot.Render("▶") + th.Band(ansi.Truncate(text, cut, ""), a.drift())
+	return " " + th.Hot.Render("▶") + th.Band(ui.Truncate(text, cut, ""), a.drift())
 }
 
 // more says, on the first and the last row of a list that scrolls,

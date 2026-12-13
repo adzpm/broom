@@ -406,7 +406,7 @@ func TestScreenViewsFitTheirAreaExactly(t *testing.T) {
 			require.Len(t, lines, size[1], "%s at %v", state, size)
 
 			for _, l := range lines {
-				assert.Equal(t, size[0], lipgloss.Width(l), "%s at %v: %q", state, size, ansi.Strip(l))
+				assert.Equal(t, size[0], ui.StringWidth(l), "%s at %v: %q", state, size, ansi.Strip(l))
 			}
 		}
 	}

@@ -461,7 +461,7 @@ func TestScreenFitsItsArea(t *testing.T) {
 			assert.Len(t, lines, size[1])
 
 			for _, l := range lines {
-				assert.Equal(t, size[0], lipgloss.Width(l))
+				assert.Equal(t, size[0], ui.StringWidth(l))
 			}
 		}
 	}
