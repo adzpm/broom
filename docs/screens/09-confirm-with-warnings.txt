@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                                     sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Clean 3 items · ≈ 9.6 MB
+
+  Removed permanently    3 items     ≈ 9.6 MB
+
+  ! Go module cache: Every module is downloaded again on the next build, and
+    builds fail while you are offline.
+  ! In use right now: Google Chrome. Quit first for a clean result.
+  ! 2 items will be left alone: already gone; changed since the scan
+
+  Sizes are estimates. Every removal is written to the log.
+
+  y  clean now    n / esc  go back
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ y yes, clean  ·  n/esc go back  ·  ? help

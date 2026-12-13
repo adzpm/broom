@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                                        sandbox  done
+────────────────────────────────────────────────────────────────────────────────
+
+  Finished with problems · ≈ 9.6 MB freed
+
+  Removed    2 items
+  Failed     1 item
+    ~/Library/Caches/Google/Chrome/Default · no access
+
+  No access. Grant Full Disk Access to your terminal in System Settings >
+  Privacy & Security, then scan again.
+
+  Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ enter scan again  ·  esc back  ·  ? help

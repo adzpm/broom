@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                                     sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Clean 21 items · ≈ 82 MB
+
+  Removed permanently    21 items    ≈ 82 MB
+
+  ! Trash: Items in the Trash can no longer be put back once it is emptied.
+
+  Sizes are estimates. Every removal is written to the log.
+
+  y  clean now    n / esc  go back
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ y yes, clean  ·  n/esc go back  ·  ? help

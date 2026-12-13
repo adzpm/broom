@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+▌ [ ] ▾ System junk                                             1 item    307 kB
+  [ ]   ▸ Application caches                                    1 item    307 kB
+  [ ] ▾ Browsers                                               7 items     11 MB
+  [ ]   ▸ Chrome cache                                         2 items    9.0 MB
+  [ ]   ▸ Chrome history  caution                              2 items    934 kB
+  [ ]   ▸ Chrome cookies  caution                               1 item    307 kB
+  [ ]   ▸ Chrome sessions  caution                              1 item    205 kB
+  [ ]   ▸ Firefox cookies  caution                              1 item    156 kB
+  [ ] ▾ Developer                                              3 items    4.1 MB
+  [ ]   ▸ Xcode archives  caution                               1 item    2.6 MB
+  [ ]   ▸ Go module cache  caution                              1 item    614 kB
+────────────────────────────────────────────────────────────────────────────────
+  System junk
+  1 item, 307 kB in 1 rule
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Selected 0 of 12 · ≈ 0 B
+────────────────────────────────────────────────────────────────────────────────
+ space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

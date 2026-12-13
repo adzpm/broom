@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+  [-] ▾ System junk                                            9 items     22 MB
+  [-]   ▸ Application caches                                   4 items     16 MB
+  [x]   ▸ Application logs                                     2 items    586 kB
+  [x]   ▸ Crash and diagnostic reports                          1 item     41 kB
+  [ ]   ▾ Trash  caution                                       2 items    5.3 MB
+▌ [ ]       old-installer.dmg                                             5.3 MB
+  [ ]	    notes.txt                                                     8.2 kB
+  [-] ▾ Browsers                                               9 items     14 MB
+  [x]   ▸ Safari cache                                          1 item    2.2 MB
+  [ ]   ▸ Chrome cache                                         2 items    9.0 MB
+  [ ]   ▸ Chrome history  caution                              2 items    934 kB
+────────────────────────────────────────────────────────────────────────────────
+  Trash · caution · removed permanently
+  ~/.Trash/old-installer.dmg
+  Items in the Trash can no longer be put back once it is emptied.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Selected 19 of 33 · ≈ 76 MB
+────────────────────────────────────────────────────────────────────────────────
+ space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

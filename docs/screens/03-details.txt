@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
+────────────────────────────────────────────────────────────────────────────────
+  [-] ▾ System junk                                            9 items     22 MB
+  [-]   ▾ Application caches                                   4 items     16 MB
+  [x]       com.spotify.client                                             12 MB
+  [x]       com.example.editor                                            2.5 MB
+  [x]       Zed                                                           717 kB
+▌ [ ]       com.apple.helpd  in use                                       307 kB
+  [x]   ▸ Application logs                                     2 items    586 kB
+  [x]   ▸ Crash and diagnostic reports                          1 item     41 kB
+  [ ]   ▸ Trash  caution                                       2 items    5.3 MB
+  [-] ▾ Browsers                                               9 items     14 MB
+  [x]   ▸ Safari cache                                          1 item    2.2 MB
+────────────────────────────────────────────────────────────────────────────────
+  Application caches · safe · removed permanently
+  ~/Library/Caches/com.apple.helpd
+  A macOS service keeps this cache and is always running. It is not selected for
+  you.
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Selected 19 of 33 · ≈ 76 MB
+────────────────────────────────────────────────────────────────────────────────
+ space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help

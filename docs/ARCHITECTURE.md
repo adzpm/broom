@@ -1,0 +1,368 @@
+# Architecture
+
+This document is for whoever adds the next module. It says what exists, what
+you may rely on, and how to add a module as **one new package plus one
+registration file**, without editing a file another module's author is also
+editing.
+
+## Map
+
+```
+cmd/broom              entry point, version stamping
+internal/core          domain types: Rule, Finding, Risk, Disposal, Stamp
+internal/env           the world a run lives in: roots, processes, clock
+internal/env/envtest   throwaway environments for tests
+internal/fsscan        read-only measuring: allocated size, hard links once
+internal/safedelete    THE ONLY PLACE THAT REMOVES OR MOVES FILES
+internal/config        user configuration: exclusions, rules on/off
+internal/module        the Module interface
+internal/registry      the list of modules, one file per module
+internal/modules/junk  the junk cleanup module (the reference module)
+internal/ui            theme, checkbox tree, Flow (scan/review/confirm/clean/summary)
+internal/shell         main screen, title bar, key hints, help overlay
+internal/cli           command tree: scan, clean, rules, the interface
+scripts/sandbox.sh     builds a fixture home to try broom on
+```
+
+Dependencies point one way: `core` and `env` know nothing of the rest;
+`safedelete` and `fsscan` build on them; `ui` builds on those; `module` on
+`ui`; modules on all of the above; `registry`, `shell` and `cli` tie it
+together. `ui` never imports `module`, and nothing imports a module except
+its registration file.
+
+## The one rule
+
+**Only `internal/safedelete` removes, moves or truncates files.** No
+`os.Remove`, `os.RemoveAll`, `os.Rename`, no `unlink`, no `rm` through
+`os/exec`, anywhere else in production code. Two things enforce it:
+
+- `TestOnlyTheEngineRemovesFiles` (`internal/safedelete/only_here_test.go`)
+  parses every production source file and fails on a forbidden call. It runs
+  with plain `go test`.
+- `forbidigo` in `.golangci.yml` reports the same calls at lint time.
+
+A module describes what should go; the engine decides whether it may, and
+does it. If your module seems to need its own deletion, it needs a new
+`core.Disposal` or a new engine feature instead: raise it, do not work
+around it.
+
+Tests may use the `os` package freely to build and break fixtures. They may
+not run the engine against real paths, and cannot: inside a test binary the
+engine refuses every rule root outside the temporary directory
+(`ErrTestGuard`).
+
+## Adding a module
+
+1. Create `internal/modules/<name>/` with a type that implements
+   `module.Module` and a constructor `func New() module.Module`.
+2. Create `internal/registry/<name>.go`:
+
+   ```go
+   package registry
+
+   import "github.com/adzpm/broom/internal/modules/<name>"
+
+   func init() { Register(<name>.New) }
+   ```
+
+That is all. The module appears on the main screen, and `broom scan
+--module <name>`, `broom clean --module <name>` and `broom rules --module
+<name>` work.
+
+Conventions that keep parallel work apart:
+
+- `Info().Order` sorts the main screen. Reserved: junk 10, application
+  uninstaller 20, large and old files 30, duplicates 40, startup items 50,
+  disk usage 60.
+- Rule IDs are unique across all modules (`TestRuleIDsAreUniqueAcrossModules`
+  checks). Prefix yours with the module: `uninstall-leftovers`,
+  `large-files`.
+- If you need something from a shared package (`ui`, `core`, `safedelete`),
+  make the change additive and say so in the pull request; do not reshape
+  what is there.
+
+### The interface
+
+```go
+type Module interface {
+    Info() Info                                  // ID, Title, Description, Order
+    Rules(e env.Env) []core.Rule                 // nil if the module removes nothing
+    Scan(ctx context.Context, opts ScanOptions,  // read-only; opts has Env and Config
+        emit func(ui.ScanEvent)) ([]core.Finding, error)
+    Screen(deps ui.Deps) ui.Screen               // the terminal view
+}
+```
+
+`Scan` contract:
+
+- It changes nothing on disk.
+- It honors `ctx`: return `ctx.Err()` promptly when it ends.
+- It calls `emit` (never nil, and safe to call from any goroutine) with
+  `Done`/`Total` and each finding as it is ready.
+- Trouble with one path is not an error. An unreadable location becomes a
+  finding with `Access: core.AccessNone` and `Note: core.FullDiskAccessHint`;
+  a partly unreadable one gets `core.AccessPartial`. Permission denied,
+  including macOS privacy protection (which reports `EPERM`), must never
+  abort a scan: use `fsscan.Denied(err)` to recognize it.
+- It returns findings in display order.
+- It honors `opts.Config`: skip rules with `!cfg.Enabled(id)` and paths with
+  `cfg.Excludes(path)`. The engine enforces exclusions anyway; skipping them
+  keeps them off the screen.
+
+## Rules and findings
+
+```go
+type Rule struct {
+    ID, Title, Description, Category string
+    Risk          Risk      // RiskSafe: preselected. RiskCaution: shown, never preselected
+    Caution       string    // what the user loses; required for RiskCaution
+    Disposal      Disposal  // DisposalPermanent or DisposalTrash
+    RequiresAdmin bool      // reserved: such rules are refused for now
+    Roots         []Root    // the ONLY directories the rule may touch
+    Apps          []App     // owners, to detect a running application
+}
+
+type Finding struct {
+    Module, RuleID string
+    Path       string   // absolute and clean
+    Name       string   // label; base name when empty
+    Size       int64    // allocated bytes, hard links once
+    Files      int64
+    Risk       Risk
+    Disposal   Disposal
+    Access     Access   // AccessFull, AccessPartial, AccessNone
+    RunningApp string   // set => marked "in use", never preselected
+    Note       string   // shown in the details pane
+    Stamp      Stamp    // identity at scan time: REQUIRED to remove
+}
+```
+
+How to fill a finding:
+
+- `Stamp`: `safedelete.Stamp(path)`. The engine refuses a finding without
+  one, and refuses one whose stamp no longer matches the disk: that is what
+  makes "what is removed is what the user saw" true.
+- `Size`, `Files`, `Access`: `fsscan.Measure(ctx, path, links)` with one
+  `fsscan.NewLinks()` shared by the whole scan, so a hard-linked file is
+  counted once. It never follows a symbolic link and never enters another
+  filesystem.
+- `Disposal`: **permanent only for data that regenerates** (caches, logs,
+  temporary files). **Trash for anything a user made**: documents, media,
+  applications, duplicates. The stage-2 modules that work on user files
+  must use `core.DisposalTrash`; inside `~/Documents`, `~/Desktop`,
+  `~/Downloads`, `~/Movies`, `~/Music` and `~/Pictures` the engine refuses
+  permanent removal outright.
+- `RunningApp`: take one `snapshot, err := env.Running(ctx)` per scan, then
+  `snapshot.AnyApp(rule.Apps)` or `snapshot.Owner(dirName)`. A finding with
+  `RunningApp` set is never selected silently, in the interface or on the
+  command line. If the process list is unavailable, treat application data
+  as possibly in use (see `junk/scan.go`).
+
+`Finding.Preselected()` and `Finding.Selectable()` are the single source of
+truth for selection; the interface and `broom clean` both use them.
+
+## The safe-delete engine
+
+```go
+engine := safedelete.New(env, safedelete.WithExclusions(cfg.Exclude))
+
+checks := engine.Plan(items)                 // read-only verdict per item
+results, err := engine.Execute(ctx, items,   // acts, one item at a time
+    func(r safedelete.Result) { ... })
+```
+
+`Item` is `{Rule, Finding}`. `Plan` and `Execute` run the same validation, so
+a dry run lists exactly what a real run acts on. `Execute` validates each
+item again immediately before touching it, and returns an error only when
+nothing could be attempted (the removal log cannot be opened).
+
+What the engine guarantees, whatever a module hands it:
+
+| Check | Refusal |
+|---|---|
+| Path is absolute, clean, no `..`, no NUL | `ErrNotClean` |
+| Path lies inside a root its rule declares | `ErrOutsideRoot` |
+| Path is not a root itself, unless `Root.AllowSelf` | `ErrRootItself` |
+| No directory between root and entry is a symbolic link | `ErrSymlinkInPath` |
+| Entry and every directory on the way are on the root's filesystem | `ErrCrossDevice` |
+| Entry is the object the scan stamped (type, device, inode) | `ErrChanged` |
+| Entry still exists | `ErrVanished` (outcome `skipped`, not a failure) |
+| Hard denylist and user exclusions, by name and by file identity | `ErrProtected` (`*DeniedError` says which and why) |
+| Rule does not need administrator rights | `ErrRequiresAdmin` |
+| System allows the operation | `ErrNoAccess` |
+
+How: the engine resolves symbolic links *above* the root once (a root may
+legitimately live on another volume), then opens every directory from the
+root down with `openat(O_NOFOLLOW)`, checks device and identity of what it
+actually opened, and removes with `unlinkat` relative to those descriptors.
+A symbolic link is removed as a link; its target is never visited. A
+directory swapped for a link between scan and removal fails the open or the
+identity check. Mount points inside a directory being emptied stay, with
+everything on them.
+
+`os.Root` was considered and not used: it follows symbolic links that stay
+inside the root, does not stop at filesystem boundaries, and cannot rename
+across roots, which the Trash needs.
+
+### The denylist
+
+`safedelete.HardDenylist(root, home)` wins over every rule and every user
+setting. Three levels:
+
+- `ProtectSelf`: the directory itself never goes; entries inside may, when a
+  rule root covers them. `/`, `/Applications`, `/Library`, `/Users`, the home
+  directory, `~/Library` and its main folders, `~/.Trash`, ...
+- `ProtectData`: as above, and nothing inside is ever removed permanently;
+  Trash is allowed. `~/Desktop`, `~/Documents`, `~/Downloads`, `~/Movies`,
+  `~/Music`, `~/Pictures`.
+- `ProtectTree`: nothing at or below is touched in any way. `/System`,
+  `/usr`, `/bin`, `/sbin`, `~/.ssh`, `~/.gnupg`, `~/Library/Keychains`,
+  `~/Library/Mobile Documents`, cloud storage, the mail and messages stores,
+  broom's own log, ...
+
+A protected path also protects every directory above it. Library packages
+(`*.photoslibrary`, `*.musiclibrary`, ...) and backup stores
+(`Backups.backupdb`) are protected by name wherever they are.
+
+Do not add entries from a module. If something of yours needs protecting,
+propose it for the hard list.
+
+### Trash
+
+`core.DisposalTrash` renames the entry, by descriptor and without replacing
+anything, into `~/.Trash`, or into `<volume>/.Trashes/<uid>` for entries on
+another volume. If there is no usable Trash the item fails with
+`ErrNoTrash`; the engine never falls back to permanent removal.
+
+Known limit: Finder's "Put Back" does not work for entries broom trashed,
+because only Finder records where an entry came from. The removal log has
+the original path of each one.
+
+### The log
+
+Every result of `Execute` is appended to
+`~/Library/Logs/broom/removals.jsonl`: `time`, `module`, `rule`, `path`,
+`size`, `disposal`, `result`, `freed`, `trash_path`, `error`. If the log
+cannot be opened, nothing is removed.
+
+## The environment
+
+Nothing reads `$HOME`, calls `time.Now` or lists processes directly. All of
+it comes from `env.Env`:
+
+```go
+type Env struct {
+    Root      string         // "/" on the real machine
+    Home      string
+    ConfigDir string
+    UID       int
+    Procs     ProcessLister  // running processes
+    Now       func() time.Time
+    Sandboxed bool
+}
+```
+
+- `e.HomePath("Library", "Caches")` and `e.SysPath("Applications")` build
+  paths. **Always** use them: a hard-coded `/Applications` escapes the test
+  sandbox (the engine's test guard will refuse it, and your test will fail).
+- The filesystem itself is the real one, below an injectable root. There is
+  no virtual filesystem: the engine's guarantees are about real descriptors,
+  devices and inodes, so tests exercise those.
+- `e.Running(ctx)` returns a `Snapshot` of processes.
+- `e.Tilde(path)` shortens a path for display.
+
+In tests:
+
+```go
+e := envtest.New(t, env.Proc{PID: 1, Path: "/Applications/Safari.app/Contents/MacOS/Safari"})
+envtest.Write(t, e.HomePath("Library", "Caches", "com.example", "blob"), 4096)
+```
+
+`envtest.New` gives a root in `t.TempDir()` with a home at `Users/test`, a
+fixed clock (`envtest.Epoch`) and the processes you pass. `envtest.Write`,
+`Mkdir`, `Symlink` and `Exists` build and inspect fixtures.
+
+By hand: `scripts/sandbox.sh <dir>` builds a fixture home, and
+`BROOM_SANDBOX=<dir> broom` runs against it (the title bar says `sandbox`).
+`<dir>/processes.json` lists what "runs" there.
+
+## The terminal interface
+
+A module's view is a `ui.Screen`:
+
+```go
+type Screen interface {
+    Init() tea.Cmd
+    Update(msg tea.Msg) (Screen, tea.Cmd)   // return ui.Back to close
+    View(width, height int) string          // exactly width x height
+    Title() string
+    Status() string                         // right side of the title bar
+    Keys() [][]key.Binding                  // first group: footer; all: help
+    Capturing() bool                        // typing text: letters are yours
+    Busy() bool                             // changing the disk: do not quit
+}
+```
+
+The shell owns the frame: title bar, separators, key hints, the `?` help
+overlay (built from `Keys()`), `q` and `ctrl+c`. A screen draws only the
+area it is given and must fill it exactly; `ui.Box(lines, width, height)`
+does that. Every other message (`tea.WindowSizeMsg` excepted) is forwarded
+to the open screen, including `tea.BackgroundColorMsg`, on which a screen
+rebuilds its theme.
+
+### Reuse the flow
+
+Most modules do not write a screen. `ui.Flow` is the whole sequence: scan
+with progress (cancellable), a checkbox tree with a details pane and a
+running total, a `/` filter, a confirmation with count, size and disposal,
+removal through the engine with progress, and a summary with what failed:
+
+```go
+func (m Module) Screen(deps ui.Deps) ui.Screen {
+    return ui.NewFlow(ui.FlowConfig{
+        Title: m.Info().Title,
+        Rules: m.Rules(deps.Env),
+        Scan: func(ctx context.Context, emit func(ui.ScanEvent)) ([]core.Finding, error) {
+            return m.Scan(ctx, module.ScanOptions{Env: deps.Env, Config: deps.Config}, emit)
+        },
+        // Group: optional. Default is category > rule > finding.
+    }, deps)
+}
+```
+
+`FlowConfig.Group` arranges the findings into your own tree (by folder, by
+duplicate set, by application). Put the `*core.Finding` in `Node.Data` of
+each leaf: the flow removes exactly the checked leaves whose data is a
+finding.
+
+### The pieces
+
+For a view the flow does not fit (the disk usage analyzer):
+
+- `ui.Theme` (`ui.NewTheme(dark)`): the styles. Use them; do not invent
+  colors. Meaning never rests on color alone: a mark, a word or a bracket
+  always says the same thing, so `NO_COLOR` loses nothing.
+- `ui.Tree` (`ui.NewTree(roots, theme)`): groups and checkable leaves,
+  tri-state boxes, expand and collapse, filter, scrolling, arrow and vim
+  keys. `Node.Disabled` cannot be checked; `Node.Reserved` is checked only
+  when the user points at it or its direct parent.
+- `ui.Fit`, `ui.Box`, `ui.Wrap`, `Theme.Line`, `Theme.Bar`: layout helpers.
+- `ui.GroupByRule`: the default tree builder.
+
+Design constraints: usable at 80x24 (the body you get is 80x20), correct at
+any size, readable on light and dark backgrounds, no reliance on color.
+
+## Testing a module
+
+The junk module's tests are the template (`internal/modules/junk/junk_test.go`):
+
+- rules are well formed, and the engine accepts what each rule finds
+  (`TestEveryRuleCanActOnWhatItFinds`);
+- scans against fixture trees, including running applications, unreadable
+  directories, symbolic links, exclusions and cancellation;
+- one end-to-end test: scan, execute the preselected findings, check what is
+  left and what must still be there.
+
+CI runs lint, vet and the tests on Linux, and the full suite once on macOS.
+Code that only makes sense on macOS belongs in a `_darwin.go` file with a
+Linux counterpart, as `internal/safedelete/rename_*.go` does.
