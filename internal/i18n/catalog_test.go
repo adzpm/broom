@@ -197,4 +197,5 @@ var complete = []string{
 	"en", "ru", "de", "nl", "sv", "pl", "cs", "es", "pt-BR",
 	"fr", "it", "ro", "id", "vi", "th", "hi", "bn",
 	"tr", "uk", "el", "hu",
+	"zh-Hans", "zh-Hant", "ja", "ko",
 }
