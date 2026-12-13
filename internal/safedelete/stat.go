@@ -72,7 +72,7 @@ func typeOf(st *unix.Stat_t) fs.FileMode {
 }
 
 func stampOf(st *unix.Stat_t) core.Stamp {
-	return core.Stamp{Dev: devOf(st), Ino: st.Ino, Type: typeOf(st)}
+	return core.Stamp{Dev: devOf(st), Ino: st.Ino, Type: typeOf(st), Born: bornAt(st)}
 }
 
 // Stamp takes the identity of a path without following a final

@@ -101,6 +101,10 @@ type Stamp struct {
 	Dev  uint64
 	Ino  uint64
 	Type fs.FileMode // type bits only: fs.ModeDir, fs.ModeSymlink, 0 for regular
+	// Born is the creation time in nanoseconds where the filesystem
+	// records one (macOS does), and zero elsewhere. It tells an entry
+	// from a new one that was given the same inode number.
+	Born int64
 }
 
 // IsZero reports whether the stamp was never taken.

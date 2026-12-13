@@ -367,8 +367,9 @@ func TestFlowShowsWhatTheEngineWillLeaveAlone(t *testing.T) {
 	x := newFlowFixture(t).scanned()
 
 	// Between the scan and the confirmation one entry is replaced and
-	// another disappears.
-	require.NoError(t, os.RemoveAll(x.findings[0].Path))
+	// another disappears. The old directory is kept under another name,
+	// so the new one cannot be given its inode number.
+	require.NoError(t, os.Rename(x.findings[0].Path, x.findings[0].Path+".old"))
 	envtest.Write(t, filepath.Join(x.findings[0].Path, "new"), 10)
 	require.NoError(t, os.RemoveAll(x.findings[1].Path))
 
