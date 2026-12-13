@@ -102,6 +102,13 @@ func (m Module) CommandLine(c module.CommandContext) *cli.Command {
 	}
 }
 
+// text is where the command prints what a person reads: nothing that
+// could move the cursor or recolour the terminal passes it. JSON goes
+// to c.ctx.Out as it is.
+func (c command) text() io.Writer {
+	return core.TextWriter(c.ctx.Out)
+}
+
 // inventory loads the run and takes the inventory.
 func (c command) inventory(ctx context.Context) (ui.Deps, Inventory, error) {
 	deps, err := c.ctx.Deps()
@@ -125,19 +132,22 @@ type itemJSON struct {
 	Arguments []string `json:"arguments,omitempty"`
 	Developer string   `json:"developer,omitempty"`
 	TeamID    string   `json:"team_id,omitempty"`
-	// DeveloperVerified is false when the developer and the team are
-	// only what the code signature says: broom does not verify
-	// signatures. It is true for what macOS itself recorded.
-	DeveloperVerified bool   `json:"developer_verified"`
-	Owner             string `json:"owner,omitempty"`
-	Status            string `json:"status"`
-	Loaded            bool   `json:"loaded"`
-	Running           bool   `json:"running"`
-	PID               int    `json:"pid,omitempty"`
-	Disabled          bool   `json:"disabled"`
-	SettingsOff       bool   `json:"settings_off"`
-	Broken            bool   `json:"broken"`
-	Empty             bool   `json:"empty"`
+	// DeveloperSource says where developer and team_id come from:
+	// "code_signature" (what the signature of the program says) or
+	// "macos_record" (what macOS wrote into its store of background
+	// items). It is absent when nobody is named. broom verifies
+	// neither: there is no field that says a name was verified,
+	// because none is.
+	DeveloperSource string `json:"developer_source,omitempty"`
+	Owner           string `json:"owner,omitempty"`
+	Status          string `json:"status"`
+	Loaded          bool   `json:"loaded"`
+	Running         bool   `json:"running"`
+	PID             int    `json:"pid,omitempty"`
+	Disabled        bool   `json:"disabled"`
+	SettingsOff     bool   `json:"settings_off"`
+	Broken          bool   `json:"broken"`
+	Empty           bool   `json:"empty"`
 	// Clash tells that the label names, or may name, a service this
 	// file does not define; Rivals are the other files that define it,
 	// LoadedFrom the file the loaded service comes from.
@@ -195,8 +205,8 @@ func (c command) listJSON(inv Inventory) error {
 			Kind: item.Kind.Slug(), Label: item.Label, Path: item.Path,
 			Program: item.Program, Arguments: item.Job.Arguments,
 			Developer: item.Developer, TeamID: item.TeamID, Owner: item.Owner,
-			DeveloperVerified: (item.Developer != "" || item.TeamID != "") && !item.Unverified,
-			Status:            item.Standing().Word, Loaded: item.State.Loaded, Running: item.State.Running,
+			DeveloperSource: item.MakerSource(),
+			Status:          item.Standing().Word, Loaded: item.State.Loaded, Running: item.State.Running,
 			PID: item.State.PID, Disabled: item.Disabled, SettingsOff: item.SettingsOff,
 			Broken: item.Broken(), Empty: item.Empty, Gone: item.Gone,
 			Clash: item.Clash(), Rivals: item.Rivals, LoadedFrom: item.Foreign, Session: item.Session,
@@ -212,7 +222,7 @@ func (c command) listJSON(inv Inventory) error {
 }
 
 func (c command) listText(deps ui.Deps, inv Inventory) {
-	out := c.ctx.Out
+	out := c.text()
 
 	for _, kind := range kinds {
 		if inv.Count(kind) == 0 {
@@ -236,7 +246,7 @@ func (c command) listText(deps ui.Deps, inv Inventory) {
 	}
 
 	for _, note := range inv.Notes {
-		fmt.Fprintf(out, "Not read: %s\n", note)
+		fmt.Fprintf(out, "Not read: %s\n", core.OneLine(note))
 	}
 
 	if inv.SystemAgents+inv.SystemDaemons > 0 {
@@ -369,7 +379,7 @@ func (c command) change(ctx context.Context, cmd *cli.Command, action Action) er
 	}
 
 	work := worker{env: deps.Env, cfg: deps.Config, client: c.mod.client(deps.Env), engine: deps.Engine}
-	out := c.ctx.Out
+	out := c.text()
 
 	// One plan serves the listing, the question and the run: what is
 	// printed here is what runs below.
@@ -403,12 +413,12 @@ func (c command) change(ctx context.Context, cmd *cli.Command, action Action) er
 
 // show prints the plans and returns the number of steps they take.
 func (c command) show(deps ui.Deps, plans []Plan) int {
-	out := c.ctx.Out
+	out := c.text()
 	steps := 0
 
 	for _, p := range plans {
 		if p.Refused != nil {
-			fmt.Fprintf(out, "%-12s %s: %s\n", "leave alone", p.Item.Label, p.Refused.Error())
+			fmt.Fprintf(out, "%-12s %s: %s\n", "leave alone", p.Item.Label, core.OneLine(p.Refused.Error()))
 
 			continue
 		}
@@ -416,17 +426,17 @@ func (c command) show(deps ui.Deps, plans []Plan) int {
 		fmt.Fprintln(out, p.Item.Label)
 
 		if p.Note != "" {
-			fmt.Fprintf(out, "  %s\n", p.Note)
+			fmt.Fprintf(out, "  %s\n", core.OneLine(p.Note))
 		}
 
 		for _, step := range p.Steps {
-			fmt.Fprintf(out, "  %-12s %s\n", "would run", step.Command)
+			fmt.Fprintf(out, "  %-12s %s\n", "would run", core.OneLine(step.Command.String()))
 
 			steps++
 		}
 
 		if p.Trash != nil {
-			fmt.Fprintf(out, "  %-12s %s\n", "would trash", deps.Env.Tilde(p.Trash.Finding.Path))
+			fmt.Fprintf(out, "  %-12s %s\n", "would trash", core.Visible(deps.Env.Tilde(p.Trash.Finding.Path)))
 
 			steps++
 		}
@@ -438,12 +448,12 @@ func (c command) show(deps ui.Deps, plans []Plan) int {
 // ask gets a yes from the terminal, or explains why it cannot.
 func (c command) ask(action Action, summary string) error {
 	if !c.ctx.Interactive() {
-		fmt.Fprintln(c.ctx.Out)
+		fmt.Fprintln(c.text())
 
 		return ErrNeedYes
 	}
 
-	fmt.Fprintf(c.ctx.Out, "\n%s: run %s? [y/N] ", action.Verb(), summary)
+	fmt.Fprintf(c.text(), "\n%s: run %s? [y/N] ", action.Verb(), summary)
 
 	answer, err := bufio.NewReader(c.ctx.In).ReadString('\n')
 	if err != nil && !errors.Is(err, io.EOF) {
@@ -460,7 +470,7 @@ func (c command) ask(action Action, summary string) error {
 
 // run carries the plans out and prints what happened.
 func (c command) run(ctx context.Context, deps ui.Deps, work worker, action Action, plans []Plan) error {
-	out := c.ctx.Out
+	out := c.text()
 
 	fmt.Fprintln(out)
 
@@ -470,17 +480,17 @@ func (c command) run(ctx context.Context, deps ui.Deps, work worker, action Acti
 		fmt.Fprintln(out, r.Plan.Item.Label)
 
 		for _, step := range r.Steps {
-			fmt.Fprintf(out, "  %-12s %s\n", stepWord(step), step.Step.Command)
+			fmt.Fprintf(out, "  %-12s %s\n", stepWord(step), core.OneLine(step.Step.Command.String()))
 		}
 
 		if r.Trash != nil && r.Trash.Outcome == safedelete.OutcomeTrashed {
-			fmt.Fprintf(out, "  %-12s %s\n", "trashed", deps.Env.Tilde(r.Plan.Item.Path))
+			fmt.Fprintf(out, "  %-12s %s\n", "trashed", core.Visible(deps.Env.Tilde(r.Plan.Item.Path)))
 		}
 
 		if r.Err != nil {
 			failed++
 
-			fmt.Fprintf(out, "  %-12s %s\n", wordFailed, r.Err.Error())
+			fmt.Fprintf(out, "  %-12s %s\n", wordFailed, core.OneLine(r.Err.Error()))
 
 			return
 		}
@@ -492,7 +502,7 @@ func (c command) run(ctx context.Context, deps ui.Deps, work worker, action Acti
 	}
 
 	fmt.Fprintf(out, "\n%s %s. Log: %s\n", core.Plural(done, "launch agent"), action.Past(),
-		deps.Env.Tilde(safedelete.LogPath(deps.Env)))
+		core.Visible(deps.Env.Tilde(safedelete.LogPath(deps.Env))))
 
 	if failed > 0 {
 		return fmt.Errorf("%w: %d", ErrSomeFailed, failed)

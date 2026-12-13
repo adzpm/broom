@@ -131,6 +131,11 @@ type Item struct {
 	// signature says and nothing more: codesign displays them, and
 	// nobody checked them. It is said wherever the name is shown.
 	Unverified bool
+	// Recorded tells that the name and the team are what macOS wrote
+	// into its store of background items. broom read them there and
+	// checked nothing either: that, too, is said wherever the name is
+	// shown, so that no name passes for one broom vouches for.
+	Recorded bool
 	// Owner is the application the item belongs to: "Docker".
 	Owner string
 	// Script is the script a job hands to an interpreter. Its
@@ -257,15 +262,52 @@ func (it Item) Standing() Standing {
 	}
 }
 
-// notVerified marks a name taken from a code signature.
-const notVerified = "not verified"
+// Where a name comes from, said after it. broom verifies no name
+// itself, so every name carries one of the two.
+const (
+	// notVerified marks a name taken from a code signature.
+	notVerified = "not verified"
+	// recordedByMacOS marks a name taken from the background items
+	// store of macOS.
+	recordedByMacOS = "recorded by macOS"
+)
+
+// Where the developer and the team of an item come from, as the JSON
+// output names it.
+const (
+	// SourceSignature: the code signature of the program says so.
+	SourceSignature = "code_signature"
+	// SourceStore: macOS recorded it in its background items store.
+	SourceStore = "macos_record"
+)
+
+// MakerSource says where Developer and TeamID come from, or "" when
+// nobody is named. Whatever it says, broom did not verify the name. A
+// name the signature gave counts as the signature's even when the
+// store has one too: of the two it is the one anybody can forge.
+func (it Item) MakerSource() string {
+	switch {
+	case it.Developer == "" && it.TeamID == "":
+		return ""
+	case it.Unverified:
+		return SourceSignature
+	case it.Recorded:
+		return SourceStore
+	default:
+		return ""
+	}
+}
 
 // Maker says who made the item, as far as it is known.
 func (it Item) Maker() string {
-	// What only the signature says is marked wherever it is shown.
+	// Where a name comes from is said wherever it is shown.
 	unverified := ""
-	if it.Unverified {
+
+	switch it.MakerSource() {
+	case SourceSignature:
 		unverified = ", " + notVerified
+	case SourceStore:
+		unverified = ", " + recordedByMacOS
 	}
 
 	switch {
@@ -762,7 +804,7 @@ func (s *scanner) file(ctx context.Context, f folder, path string) Item {
 
 	if rec, ok := s.settings[path]; ok {
 		item.InSettings, item.SettingsOff = true, !rec.allowed()
-		item.Developer, item.TeamID = rec.Developer, rec.TeamID
+		item.Developer, item.TeamID, item.Recorded = rec.Developer, rec.TeamID, true
 	}
 
 	return item
@@ -949,7 +991,7 @@ func (s *scanner) storeItems(store btmStore) []Item {
 
 		item := Item{
 			Kind: kind, Label: cmp.Or(rec.Name, rec.BundleID, rec.Identifier),
-			Developer: rec.Developer, TeamID: rec.TeamID,
+			Developer: rec.Developer, TeamID: rec.TeamID, Recorded: true,
 			InSettings: true, SettingsOff: !rec.allowed(),
 			Program: rec.Executable,
 		}

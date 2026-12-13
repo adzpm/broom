@@ -77,7 +77,10 @@ func TestLoginItemsComeFromTheBackgroundItemsStore(t *testing.T) {
 	app := f.item("Example")
 	assert.Equal(t, KindLoginItem, app.Kind)
 	assert.Equal(t, f.real("/Applications/Example.app"), app.Path)
-	assert.Equal(t, "Example Inc (EXAMPLE123)", app.Maker())
+	assert.Equal(t, "Example Inc (EXAMPLE123), recorded by macOS", app.Maker(),
+		"the name is the store's: broom read it there and verified nothing")
+	assert.True(t, app.Recorded)
+	assert.Equal(t, SourceStore, app.MakerSource())
 	assert.Equal(t, wordOn, app.Standing().Word)
 	assert.True(t, app.InSettings)
 	assert.False(t, changeable(app), "login items are switched in System Settings")
@@ -147,7 +150,7 @@ func TestSystemSettingsSwitchOfAPropertyList(t *testing.T) {
 	allowed := f.item("com.example.allowed")
 	assert.True(t, allowed.InSettings)
 	assert.False(t, allowed.SettingsOff)
-	assert.Equal(t, "Example Inc (EXAMPLE123)", allowed.Maker(), "who made it, as macOS recorded it")
+	assert.Equal(t, "Example Inc (EXAMPLE123), recorded by macOS", allowed.Maker(), "who made it, as macOS recorded it")
 
 	off := f.item("com.example.switchedoff")
 	assert.True(t, off.SettingsOff)

@@ -417,18 +417,34 @@ func TestANameFromASignatureIsShownAsNotVerifiedEverywhere(t *testing.T) {
 
 	require.NoError(t, json.Unmarshal([]byte(out), &parsed))
 
+	seen := 0
+
 	for _, got := range parsed.Items {
 		switch got.Label {
 		case "net.lookalike.helper":
+			seen++
+
 			assert.Equal(t, "Docker Inc", got.Developer)
-			assert.False(t, got.DeveloperVerified)
+			assert.Equal(t, SourceSignature, got.DeveloperSource)
 		case "Example":
-			assert.True(t, got.DeveloperVerified, "what macOS itself recorded about a login item")
+			seen++
+
+			assert.Equal(t, "Example Inc", got.Developer)
+			assert.Equal(t, SourceStore, got.DeveloperSource, "what macOS recorded about a login item, not what broom verified")
 		case "com.example.sync":
-			assert.False(t, got.DeveloperVerified, "nobody is named")
+			seen++
+
+			assert.Empty(t, got.DeveloperSource, "nobody is named")
 			assert.Empty(t, got.Developer)
 		}
 	}
+
+	assert.Equal(t, 3, seen, "all three kinds of item are in the list")
+
+	// No field says a name was verified: broom verifies none.
+	assert.NotContains(t, out, "verified")
+	assert.Contains(t, out, `"developer_source": "macos_record"`)
+	assert.Contains(t, out, `"developer_source": "code_signature"`)
 
 	// The short details on screen, at the narrowest: the words are
 	// never what a cut leaves out.
