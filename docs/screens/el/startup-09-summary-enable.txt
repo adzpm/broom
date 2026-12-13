@@ -1,15 +1,15 @@
  ╱╱ broom   ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ                              ΔΟΚΙΜΑΣΤΙΚΟ  έτοιμο
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  ΟΛΟΚΛΗΡΩΘΗΚΕ · 1 πράκτορας εκκίνησης ενεργοποιήθηκε
+  ΟΛΟΚΛΗΡΩΘΗΚΕ · 1 παράγοντας εκκίνησης ενεργοποιήθηκε
 
   ok  com.example.updater  enabled και φορτώθηκε
       εκτελέστηκε: launchctl enable gui/501/com.example.updater
-      εκτελέστηκε: launchctl bootstrap gui/501 /private/tmp/broom-i18n-tr-uk
-        -el-hu/w/bs.D7YY/s/Users/sandbox/Library/LaunchAgents/com.example.upda
-        ter.plist
+      εκτελέστηκε: launchctl bootstrap gui/501 /sandbox/Users/
+        sandbox/Library/LaunchAgents/com.example.updater.plist
 
   Αρχείο καταγραφής: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

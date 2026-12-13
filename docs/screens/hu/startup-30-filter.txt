@@ -6,7 +6,7 @@
  ◻     com.example.editor.updater  NINCS BETÖLTVE
  ◻     com.example.sync  BETÖLTÖTTE
  ◻     com.example.updater  FUT
- · ▾ Bejelentkezési elemek                                                2 elem
+ · ▾ Indítóelemek                                                         2 elem
  ·     Example  BE
  ·     ExampleHelper  BE
 ────────────────────────────────────────────────────────────────────────────────

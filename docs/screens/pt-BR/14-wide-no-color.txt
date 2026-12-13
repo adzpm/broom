@@ -3,11 +3,11 @@
  ÚLTIMA VEZ ainda não                                                          ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
  AGORA      Limpeza de lixo · verificado em 0,0s                              ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ Lixo do sistema                                     1 item    5,3 MB▌   Lixeira · cuidado · removido
- ◻   ▾ Lixeira  CUIDADO                                  1 item    5,3 MB▌   definitivamente
-▶◻       old-installer.dmg                                         5,3 MB▌   ~/.Trash/old-installer.dmg
-                                                                         ▌   Depois que a Lixeira é esvaziada, os itens
+ ◻ ▾ Lixo do sistema                                     1 item    5,3 MB▌   Lixo · cuidado · removido definitivamente
+ ◻   ▾ Lixo  CUIDADO                                     1 item    5,3 MB▌   ~/.Trash/old-installer.dmg
+▶◻       old-installer.dmg                                         5,3 MB▌   Depois que o Lixo é esvaziado, os itens
                                                                          ▌   não podem mais ser recolocados.
+                                                                         ▌
                                                                          ▌
                                                                          ▌
                                                                          ▌

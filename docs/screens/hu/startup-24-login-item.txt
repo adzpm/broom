@@ -1,6 +1,6 @@
  ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- · ▾ Bejelentkezési elemek                                                1 elem
+ · ▾ Indítóelemek                                                         1 elem
 ▶·     Notes Plus  KIKAPCSOLVA A BEÁLLÍTÁSOKBAN
 
 
@@ -10,14 +10,14 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Notes Plus · bejelentkezési elem · kikapcsolva a Beállításokban
-  ! Kikapcsolva itt: Rendszerbeállítások > Általános > Bejelentkezési elemek és
+  Notes Plus · indítóelem · kikapcsolva a Beállításokban
+  ! Kikapcsolva itt: Rendszerbeállítások > Általános > Indítóelemek és
     bővítmények.
   Készítő     Notes Plus GmbH (NOTES45678), a macOS rögzítette
   Fájl        /Applications/Notes Plus.app
   Forrás      a macOS háttérelem-tára (dokumentálatlan formátum)
   A broom ezt nem módosítja. Kapcsolja itt: Rendszerbeállítások > Általános >
-  Bejelentkezési elemek és bővítmények (az o megnyitja).
+  Indítóelemek és bővítmények (az o megnyitja).
 ────────────────────────────────────────────────────────────────────────────────
  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…
 

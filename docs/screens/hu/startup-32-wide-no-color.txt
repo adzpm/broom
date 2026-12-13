@@ -12,8 +12,8 @@
                                                              │               ist
                                                              │   Aláírás     nincs aláírva
                                                              │   A broom ezt nem módosítja. Kapcsolja itt:
-                                                             │   Rendszerbeállítások > Általános > Bejelentkezési
-                                                             │   elemek és bővítmények (az o megnyitja).
+                                                             │   Rendszerbeállítások > Általános > Indítóelemek és
+                                                             │   bővítmények (az o megnyitja).
                                                              │
                                                              │   PLIST FÁJL
                                                              │   Label: com.example.cloud

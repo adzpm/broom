@@ -15,8 +15,8 @@
   Yapan       Example Inc (EXAMPLE123), doğrulanmadı
   Ne zaman    istek üzerine
   Dosya       /Library/LaunchDaemons/com.example.helperd.plist
-  broom buna dokunmaz. Sistem Ayarları > Genel > Giriş Öğeleri ve Uzantıları
-  içinden açıp kapatın (o açar).
+  broom buna dokunmaz. Sistem Ayarları > Genel > Oturum Açma Öğeleri ve
+  Genişletmeler içinden açıp kapatın (o açar).
 
 ────────────────────────────────────────────────────────────────────────────────
  14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon   filtre…

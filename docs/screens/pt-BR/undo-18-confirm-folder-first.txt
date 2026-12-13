@@ -1,17 +1,17 @@
  ╱╱ broom   DESFAZER                                        SIMULADO  confirmar
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  RESTAURAR 1 ITEM · ≈ 4,1 KB
+  RESTAURAR 2 ITENS · ≈ 4,1 KB
+  ! 1 pasta também está no Lixo e continha o que você marcou. Ela volta
+    primeiro, com tudo o que há nela: ~/Movies/Project
 
+    0 byte  ~/Movies/Project
     4,1 KB  ~/Movies/Project/raw.mov
   Nada é substituído. Cada restauração é gravada no registro.
 
   ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
   ┃ y  RESTAURAR AGORA ┃   │ n  VOLTAR │
   ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
-
-
-
 
 
 

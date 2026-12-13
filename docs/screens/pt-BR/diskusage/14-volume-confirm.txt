@@ -6,11 +6,11 @@
   ≈  ▀█    █
     ▀▀▀ ▜ ▀▀▀ MB
 
-  Movido para a Lixeira  1 item  ≈ 3,1 MB
-  ! Mover para a Lixeira: Vai para a Lixeira, não some: 'broom undo' o traz de
-    volta, e o espaço fica livre quando a Lixeira é esvaziada.
+  Movido para o Lixo  1 item  ≈ 3,1 MB
+  ! Mover para o Lixo: Vai para o Lixo, não some: 'broom undo' o traz de
+    volta, e o espaço fica livre quando o Lixo é esvaziado.
 
-    3,1 MB  p/ Lixeira  /sandbox/Volumes/BroomTestVol/old.zip
+    3,1 MB  p/ Lixo  /sandbox/Volumes/BroomTestVol/old.zip
   Os tamanhos são estimativas. Cada remoção é gravada no registro.
 
   ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐

@@ -1,24 +1,24 @@
- ╱╱ broom   LIMPEZA DE LIXO                        SIMULADO  verificado em 0,0s
+ ╱╱ broom   DESFAZER                                        SIMULADO  confirmar
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ Lixo do sistema                                           9 itens     38 MB
- ◻   ▸ Caches de aplicativos                                   4 itens     14 MB
- ◻   ▸ Lixeira  CUIDADO                                        5 itens     24 MB
-▶◻ ▾ Navegadores                                               7 itens     11 MB
- ◻   ▸ Cache do Chrome                                         2 itens    9,0 MB
- ◻   ▸ Histórico do Chrome  CUIDADO                            2 itens    934 KB
- ◻   ▸ Cookies do Chrome  CUIDADO                               1 item    307 KB
- ◻   ▸ Sessões do Chrome  CUIDADO                               1 item    205 KB
- ◻   ▸ Cookies do Firefox  CUIDADO                              1 item    156 KB
- ◻ ▾ Desenvolvimento                                            1 item    614 KB
- ◻   ▸ Cache de módulos do Go  CUIDADO                          1 item    614 KB
-────────────────────────────────────────────────────────────────────────────────
-  Navegadores
-  7 itens, 11 MB em 5 regras
+
+  RESTAURAR 3 ITENS · ≈ 19 MB
+  ! 1 item tem agora outra coisa no caminho original e será colocado ao lado,
+    com um novo nome. Pressione b para deixá-lo no Lixo.
+  ! 1 pasta não existe mais e será criada de novo:
+    ~/Library/Developer/Xcode/Archives
+
+     15 MB  ~/Library/Application Supp…leSync/Backup/00008030-000A51DA3C22802E
+    2,6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 KB  novo nome  ~/.m2/repository/org 2
+  Nada é substituído. Cada restauração é gravada no registro.
+
+  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  RESTAURAR AGORA ┃   │ n  VOLTAR │
+  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
 
 
 
 
-▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 byte   MARCADOS 0 DE 18
 
-  space  marcar   enter  expandir   /  filtrar   c  limpar marcados   ?  ajuda
+
+  y  sim, restaurar   n/esc  voltar   b  deixar no Lixo   ?  ajuda

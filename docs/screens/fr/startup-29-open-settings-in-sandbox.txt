@@ -1,11 +1,11 @@
  ╱╱ broom   ÉLÉMENTS DE DÉMARRAGE        BAC À SABLE  24 éléments · lu en 0,0 s
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- · ▾ Éléments de connexion                                            4 éléments
+ · ▾ Éléments d'ouverture                                             4 éléments
  ·     Example  ACTIVÉ
  ·     ExampleHelper  ACTIVÉ
  ·     Notes Plus  DÉSACTIVÉ DANS RÉGLAGES
  ·     OldTool  CASSÉ
- · ▸ Éléments d'arrière-plan des applications                          1 élément
+ · ▸ Éléments en arrière-plan des applications                         1 élément
  · ▸ Agents de lancement pour tous les utilisateurs                   2 éléments
  · ▸ Démons de lancement                                              3 éléments
 ▶·   macOS lui-même  5 AGENTS ET 3 DÉMONS SOUS /SYSTEM, NON LISTÉS

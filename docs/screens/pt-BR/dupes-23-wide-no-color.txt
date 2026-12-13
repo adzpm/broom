@@ -33,4 +33,4 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   MARCADAS 7 DE 8 CÓPIAS EXTRAS
 
-  space  marcar   enter  abrir/fechar   s  seleção smart   c  para a Lixeira   ?  ajuda
+  space  marcar   enter  abrir/fechar   s  seleção smart   c  para o Lixo   ?  ajuda

@@ -1,16 +1,16 @@
  ╱╱ broom   ARQUIVOS DUPLICADOS                             SIMULADO  confirmar
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  MOVER 7 CÓPIAS EXTRAS PARA A LIXEIRA · ≈ 66 MB
+  MOVER 7 CÓPIAS EXTRAS PARA O LIXO · ≈ 66 MB
   Uma cópia de cada um fica onde está. Logo antes de mover uma cópia, ela é
   comparada de novo, byte a byte, com a que fica.
 
   fica                  ~/Pictures/2023/IMG_0412.heic
-  p/ Lixeira    3,2 MB  ~/Documents/scans/IMG_0412.heic
-  p/ Lixeira    3,2 MB  ~/Downloads/IMG_0412.heic
-  p/ Lixeira    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  p/ Lixo    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  p/ Lixo    3,2 MB  ~/Downloads/IMG_0412.heic
+  p/ Lixo    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
   Linhas 5 a 8 de 14. Use as setas para ver todas.
 
-   y  mover p/ a Lixeira     n  /  esc  voltar
+   y  mover p/ o Lixo     n  /  esc  voltar
 
-  y  sim, p/ Lixeira   n/esc  voltar   ?  ajuda
+  y  sim, p/ Lixo   n/esc  voltar   ?  ajuda

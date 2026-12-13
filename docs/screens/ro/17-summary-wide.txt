@@ -1,19 +1,19 @@
- ACASĂ  ~  SANDBOX                         esc  oprește                          ██ ██  ██
- VOLUM  146 GB libere din 494 GB           ?  ajutor                            ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ULTIMA încă nu                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ACUM   Curățarea gunoiului · se curăță                                       ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+ ACASĂ  ~  SANDBOX                    enter  scanează iar                        ██ ██  ██
+ VOLUM  146 GB libere din 494 GB      esc  înapoi                               ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ ULTIMA încă nu                       ?  ajutor                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ ACUM   Curățarea gunoiului · gata                                            ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  SE CURĂȚĂ   esc oprește după elementul curent
+  GATA · ≈ 83 MB eliberați
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
 
-  ━━━━━━━━━━━━━━━━━━━━━━━━╲╲╲• ·˙  ·∙ ˙   ˙∙ ··   •  ˙•  ∙•
+  Șterse  21 de elemente
 
-  ▀▀█ ▀▀█
-  █▀▀  ▀█
-  ▀▀▀ ▀▀▀ MB
+  Spațiul eliberat e o estimare. Jurnal: ~/Library/Logs/broom/removals.jsonl
 
-  8 din 21 de elemente · eliberat până acum
-  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+
 
 
 

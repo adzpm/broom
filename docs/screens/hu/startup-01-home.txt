@@ -12,7 +12,7 @@
   03  Nagy és régi fájlok
   04  Duplikált fájlok
  ▶ 05  Indítási elemek
-      Ami magától indul: indítóügynökök, démonok és bejelentkezési elemek
+      Ami magától indul: indítóügynökök, démonok és indítóelemek
   06  Lemezhasználat
   07  Visszavonás
 

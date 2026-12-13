@@ -9,7 +9,7 @@
   Sikertelen  1 elem
     ~/Library/Caches/Google/Chrome/Profile 1 · nincs hozzáférés
 
-  Nincs hozzáférés. Adjon Teljes lemezhozzáférést a terminálnak a
+  Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a
   Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen
   újra.
 

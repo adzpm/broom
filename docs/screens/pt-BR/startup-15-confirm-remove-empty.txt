@@ -1,20 +1,20 @@
  ╱╱ broom   ITENS DE INICIALIZAÇÃO                          SIMULADO  confirmar
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  MOVER 1 LISTA DE PROPRIEDADES PARA A LIXEIRA
+  MOVER 1 LISTA DE PROPRIEDADES PARA O LIXO
   Um agente quebrado é descarregado antes; um arquivo vazio não tem nada para
   descarregar. Nada é apagado: 'broom undo' recoloca uma lista de
   propriedades.
   Ambiente simulado: os comandos vão para um launchd simulado, não para o real.
 
   org.updatetool.agent
-      mover para a Lixeira: ~/Library/LaunchAgents/org.updatetool.agent.plis
-        t
+      mover para o Lixo: ~/Library/LaunchAgents/org.updatetool.agent.plist
   Cada comando é gravado no registro antes de ser executado.
 
   ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
   ┃ y  EXECUTAR AGORA ┃   │ n  VOLTAR │
   ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
 
 
 

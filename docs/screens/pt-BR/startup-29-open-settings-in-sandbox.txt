@@ -1,6 +1,6 @@
  ╱╱ broom   ITENS DE INICIALIZAÇÃO            SIMULADO  24 itens · lido em 0,0s
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- · ▾ Itens de login                                                      4 itens
+ · ▾ Itens de início                                                     4 itens
  ·     Example  LIGADO
  ·     ExampleHelper  LIGADO
  ·     Notes Plus  DESLIGADO NOS AJUSTES

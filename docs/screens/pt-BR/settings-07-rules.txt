@@ -10,7 +10,7 @@
  ◼     Caches de aplicativos
  ◼     Registros de aplicativos
  ◼     Relatórios de falhas e de diagnóstico
- ◼     Lixeira
+ ◼     Lixo
  ◼     Cache do Safari
  ◼     Cache do Chrome
  ◼     Histórico do Chrome

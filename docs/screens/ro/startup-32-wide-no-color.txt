@@ -11,7 +11,7 @@
                                                              │   Fișier   /Library/LaunchAgents/com.example.cloud.plist
                                                              │   Semnat   nesemnat
                                                              │   broom nu modifică acesta. Pornește-l sau oprește-l în
-                                                             │   Setări de sistem > General > Elemente de conectare și
+                                                             │   Configurări sistem > General > Lansare la login și
                                                              │   extensii (o îl deschide).
                                                              │
                                                              │   LISTĂ DE PROPRIETĂȚI
@@ -31,6 +31,6 @@
                                                              │
                                                              │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 ale tale · 4 de conectare · 1 în aplicații · 2 agenți globali · 3 daemoni   filtru: example.cloud (esc îl șterge)
+ 14 ale tale · 4 la login · 1 în aplicații · 2 agenți globali · 3 daemoni   filtru: example.cloud (esc îl șterge)
 
   d  dezactivează   e  activează   x  scoate stricate   enter  detalii   ?  ajutor

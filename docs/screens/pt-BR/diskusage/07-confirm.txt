@@ -6,11 +6,11 @@
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
 
-  Movido para a Lixeira  1 item  ≈ 157 MB
-  ! Mover para a Lixeira: Vai para a Lixeira, não some: 'broom undo' o traz de
-    volta, e o espaço fica livre quando a Lixeira é esvaziada.
+  Movido para o Lixo  1 item  ≈ 157 MB
+  ! Mover para o Lixo: Vai para o Lixo, não some: 'broom undo' o traz de
+    volta, e o espaço fica livre quando o Lixo é esvaziado.
 
-    157 MB  p/ Lixeira  ~/Downloads/ubuntu-24.04-desktop.iso
+    157 MB  p/ Lixo  ~/Downloads/ubuntu-24.04-desktop.iso
   Os tamanhos são estimativas. Cada remoção é gravada no registro.
 
   ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐

@@ -5,7 +5,7 @@
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
  ▶ 01  Limpeza de lixo
-      Caches, registros, Lixeira, dados de navegadores e restos de desenvolvime…
+      Caches, registros, Lixo, dados de navegadores e restos de desenvolvimento
   02  Desinstalar aplicativos
   03  Arquivos grandes e antigos
   04  Arquivos duplicados
