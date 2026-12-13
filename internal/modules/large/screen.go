@@ -36,7 +36,8 @@ func defaultScreenKeys() screenKeys {
 		Group:  key.NewBinding(key.WithKeys("v"), key.WithHelp("v", i18n.T("keys.view_by_type_or_folder"))),
 		Reveal: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", i18n.T("keys.show_in_finder"))),
 		Limits: key.NewBinding(key.WithKeys("t"), key.WithHelp("t", i18n.T("keys.change_the_limits"))),
-		Next:   key.NewBinding(key.WithKeys("tab", "down", "shift+tab", "up"), key.WithHelp("tab", i18n.T("keys.next_field"))),
+		Next: key.NewBinding(key.WithKeys("tab", "down", "shift+tab", "up"),
+			key.WithHelp("tab", i18n.T("keys.next_field"))),
 		Apply:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.scan_again"))),
 		Cancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.cancel"))),
 	}

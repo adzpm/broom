@@ -74,29 +74,6 @@ type App struct {
 	hooks Hooks
 }
 
-// SetHooks gives the settings screen what it needs.
-func (a *App) SetHooks(h Hooks) { a.hooks = h }
-
-// openSettings opens the settings screen.
-func (a *App) openSettings() tea.Cmd {
-	a.screen = settings.New(settings.Options{
-		Modules: a.modules, Deps: a.deps, Speak: a.hooks.Speak, Reload: a.hooks.Reload,
-		ReducedMotion: a.hooks.ReducedMotion,
-	})
-
-	return a.screen.Init()
-}
-
-// settingsChanged puts new settings in force: the configuration the
-// modules get, the engine with its exclusions, and the language of the
-// frame. (The settings screen set the language and motion already.)
-func (a *App) settingsChanged(msg settings.ChangedMsg) {
-	a.deps.Config = msg.Config
-	a.deps.Engine = safedelete.New(a.deps.Env, safedelete.WithExclusions(msg.Config.Exclude))
-	a.theme = ui.NewTheme(a.deps.Dark)
-	a.keys = defaultKeys()
-}
-
 // New builds the interface over the given modules.
 func New(modules []module.Module, deps ui.Deps) *App {
 	return &App{
@@ -107,6 +84,9 @@ func New(modules []module.Module, deps ui.Deps) *App {
 		look:    newLook(),
 	}
 }
+
+// SetHooks gives the settings screen what it needs.
+func (a *App) SetHooks(h Hooks) { a.hooks = h }
 
 // Init asks the terminal for its background color, so the theme can
 // follow it, reads what the masthead shows, and lets the logo greet.
@@ -148,6 +128,26 @@ func (a *App) View() tea.View {
 	view.WindowTitle = Name
 
 	return view
+}
+
+// openSettings opens the settings screen.
+func (a *App) openSettings() tea.Cmd {
+	a.screen = settings.New(settings.Options{
+		Modules: a.modules, Deps: a.deps, Speak: a.hooks.Speak, Reload: a.hooks.Reload,
+		ReducedMotion: a.hooks.ReducedMotion,
+	})
+
+	return a.screen.Init()
+}
+
+// settingsChanged puts new settings in force: the configuration the
+// modules get, the engine with its exclusions, and the language of the
+// frame. (The settings screen set the language and motion already.)
+func (a *App) settingsChanged(msg settings.ChangedMsg) {
+	a.deps.Config = msg.Config
+	a.deps.Engine = safedelete.New(a.deps.Env, safedelete.WithExclusions(msg.Config.Exclude))
+	a.theme = ui.NewTheme(a.deps.Dark)
+	a.keys = defaultKeys()
 }
 
 // key handles the shell's own shortcuts. It reports false for keys

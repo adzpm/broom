@@ -115,6 +115,8 @@ const (
 // Config is the user's configuration. The zero value is the default:
 // the language and motion of the system, nothing excluded, every rule
 // on, the modules' own limits.
+//
+//nolint:recvcheck // what reads takes a copy; what reads the file in, or changes it, a pointer
 type Config struct {
 	// Language is the tag of the language of the interface; empty for
 	// the system's.
@@ -218,10 +220,6 @@ func (c Config) Protective() error {
 // further than this package can: the settings of a module.
 func (c *Config) Report(p Problem) { c.Problems = append(c.Problems, p) }
 
-func (c *Config) problem(protective bool, format string, args ...any) {
-	c.Problems = append(c.Problems, Problem{Err: fmt.Errorf(format, args...), Protective: protective})
-}
-
 // Load reads the configuration of an environment. It never fails:
 // what cannot be used is a Problem, and the rest is the default.
 func Load(e env.Env) Config {
@@ -255,39 +253,6 @@ func Load(e env.Env) Config {
 	return cfg
 }
 
-// inherit adds what an older file excludes and switches off.
-func (c *Config) inherit(old Config, path string) {
-	c.Problems = append(c.Problems, old.Problems...)
-
-	added := false
-
-	for _, ex := range old.Exclude {
-		if !slices.Contains(c.Exclude, ex) {
-			c.Exclude = append(c.Exclude, ex)
-			c.Inherited.Exclude = append(c.Inherited.Exclude, ex)
-			added = true
-		}
-	}
-
-	for _, id := range slices.Sorted(maps.Keys(old.Rules)) {
-		if old.Rules[id] || !c.Enabled(id) {
-			continue
-		}
-
-		if c.Rules == nil {
-			c.Rules = map[string]bool{}
-		}
-
-		c.Rules[id] = false
-		c.Inherited.Off = append(c.Inherited.Off, id)
-		added = true
-	}
-
-	if added && !slices.Contains(c.Inherited.From, path) {
-		c.Inherited.From = append(c.Inherited.From, path)
-	}
-}
-
 // readFile reads one configuration file; found is false when there is
 // none.
 func readFile(e env.Env, path string) (Config, bool) {
@@ -300,7 +265,7 @@ func readFile(e env.Env, path string) (Config, bool) {
 
 	data, err := os.ReadFile(path)
 	if err != nil {
-		cfg.problem(true, "%s: %w: %w", path, ErrUnreadable, err)
+		cfg.problemf(true, "%s: %w: %w", path, ErrUnreadable, err)
 
 		return cfg, true
 	}
@@ -313,53 +278,6 @@ func readFile(e env.Env, path string) (Config, bool) {
 // fields are the top-level keys of the file.
 var fields = []string{"version", "language", "motion", "exclude", "rules", "duplicates", "modules"}
 
-// parse reads what it can of a file, field by field.
-func (c *Config) parse(e env.Env, path string, data []byte) {
-	var raw map[string]json.RawMessage
-
-	err := json.Unmarshal(data, &raw)
-	if err != nil || raw == nil {
-		c.problem(true, "%s: %w (%w)", path, ErrNotJSON, errOr(err, "not an object"))
-
-		return
-	}
-
-	newer := c.parseVersion(path, raw["version"])
-
-	// A newer file is read for what protects, and for nothing else:
-	// what its other fields mean now is not known here.
-	c.parseExclude(e, path, raw["exclude"])
-	c.parseRules(path, raw["rules"])
-
-	if newer {
-		return
-	}
-
-	for _, name := range slices.Sorted(maps.Keys(raw)) {
-		if !slices.Contains(fields, name) {
-			c.problem(true, "%s: %w: %q", path, ErrUnknownSetting, name)
-		}
-	}
-
-	c.parseText(path, raw["language"], &c.Language, "language")
-	c.parseText(path, raw["motion"], &c.Motion, "motion")
-
-	if c.Language != "" && c.Language != i18n.Auto && i18n.Match(c.Language) == "" {
-		c.problem(false, "%s: %w: %q", path, ErrBadLanguage, c.Language)
-		c.Language = ""
-	}
-
-	switch c.Motion {
-	case "", MotionAuto, MotionOn, MotionOff:
-	default:
-		c.problem(false, "%s: %w: %q", path, ErrBadMotion, c.Motion)
-		c.Motion = ""
-	}
-
-	c.parseDuplicates(e, path, raw["duplicates"])
-	c.parseModules(path, raw["modules"])
-}
-
 var errValue = errors.New("value")
 
 func errOr(err error, text string) error {
@@ -368,79 +286,6 @@ func errOr(err error, text string) error {
 	}
 
 	return fmt.Errorf("%w: %s", errValue, text)
-}
-
-// parseVersion reports whether the file is of a newer version.
-func (c *Config) parseVersion(path string, raw json.RawMessage) bool {
-	if raw == nil {
-		return false
-	}
-
-	var v int
-
-	err := json.Unmarshal(raw, &v)
-	if err != nil || v < 1 {
-		c.problem(false, "%s: %w: version", path, ErrBadValue)
-
-		return false
-	}
-
-	if v > Version {
-		c.ReadOnly = true
-		c.problem(true, "%s: %w (version %d)", path, ErrNewer, v)
-
-		return true
-	}
-
-	return false
-}
-
-func (c *Config) parseText(path string, raw json.RawMessage, to *string, name string) {
-	if raw == nil {
-		return
-	}
-
-	err := json.Unmarshal(raw, to)
-	if err != nil {
-		c.problem(false, "%s: %w: %s", path, ErrBadValue, name)
-	}
-}
-
-func (c *Config) parseExclude(e env.Env, path string, raw json.RawMessage) {
-	if raw == nil {
-		return
-	}
-
-	var list []json.RawMessage
-
-	err := json.Unmarshal(raw, &list)
-	if err != nil {
-		c.problem(true, "%s: %w: exclude", path, ErrBadValue)
-
-		return
-	}
-
-	for _, item := range list {
-		var exclusion string
-
-		err := json.Unmarshal(item, &exclusion)
-		if err != nil {
-			c.problem(true, "%s: %w: exclude", path, ErrBadValue)
-
-			continue
-		}
-
-		clean, err := CheckExclusion(e, exclusion)
-		if err != nil {
-			c.problem(true, "%s: %w: %q", path, err, exclusion)
-
-			continue
-		}
-
-		if !slices.Contains(c.Exclude, clean) {
-			c.Exclude = append(c.Exclude, clean)
-		}
-	}
 }
 
 // CheckExclusion turns an exclusion as the user writes it (~/Music/x)
@@ -457,90 +302,6 @@ func CheckExclusion(e env.Env, exclusion string) (string, error) {
 	}
 
 	return filepath.Clean(expanded), nil
-}
-
-func (c *Config) parseRules(path string, raw json.RawMessage) {
-	if raw == nil {
-		return
-	}
-
-	var rules map[string]json.RawMessage
-
-	err := json.Unmarshal(raw, &rules)
-	if err != nil {
-		c.problem(true, "%s: %w: rules", path, ErrBadValue)
-
-		return
-	}
-
-	for _, id := range slices.Sorted(maps.Keys(rules)) {
-		var on bool
-
-		err := json.Unmarshal(rules[id], &on)
-		if err != nil {
-			c.problem(true, "%s: %w: rules: %q", path, ErrBadValue, id)
-
-			continue
-		}
-
-		if c.Rules == nil {
-			c.Rules = map[string]bool{}
-		}
-
-		c.Rules[id] = on
-	}
-}
-
-func (c *Config) parseDuplicates(e env.Env, path string, raw json.RawMessage) {
-	if raw == nil {
-		return
-	}
-
-	var d Duplicates
-
-	dec := json.NewDecoder(bytes.NewReader(raw))
-	dec.DisallowUnknownFields()
-
-	err := dec.Decode(&d)
-	if err != nil {
-		c.problem(false, "%s: %w: duplicates (%w)", path, ErrBadValue, err)
-
-		return
-	}
-
-	for _, folder := range d.Folders {
-		expanded := e.Expand(folder)
-		if !filepath.IsAbs(expanded) {
-			c.problem(false, "%s: %w: %q", path, ErrDuplicatesFolder, folder)
-
-			continue
-		}
-
-		c.Duplicates.Folders = append(c.Duplicates.Folders, filepath.Clean(expanded))
-	}
-
-	if d.MinSize < 0 {
-		c.problem(false, "%s: %w: %d", path, ErrDuplicatesMinSize, d.MinSize)
-	} else {
-		c.Duplicates.MinSize = d.MinSize
-	}
-}
-
-func (c *Config) parseModules(path string, raw json.RawMessage) {
-	if raw == nil {
-		return
-	}
-
-	var m map[string]map[string]string
-
-	err := json.Unmarshal(raw, &m)
-	if err != nil {
-		c.problem(false, "%s: %w: modules", path, ErrBadValue)
-
-		return
-	}
-
-	c.Modules = m
 }
 
 // CheckRules checks the rule switches against the rules that exist: a
@@ -561,7 +322,7 @@ func (c *Config) CheckRules(known []string) {
 
 	sort.Strings(unknown)
 
-	c.problem(true, "%s: %w: %s (see 'broom rules')", c.Path, ErrUnknownRule, strings.Join(unknown, ", "))
+	c.problemf(true, "%s: %w: %s (see 'broom rules')", c.Path, ErrUnknownRule, strings.Join(unknown, ", "))
 }
 
 // AbsentRules returns the rule switches that name no known rule and
@@ -807,6 +568,250 @@ func (c Config) Clone() Config {
 	}
 
 	return out
+}
+
+func (c *Config) problemf(protective bool, format string, args ...any) {
+	c.Problems = append(c.Problems, Problem{
+		Err:        fmt.Errorf(format, args...), //nolint:err113 // every format wraps one of the errors above
+		Protective: protective,
+	})
+}
+
+// inherit adds what an older file excludes and switches off.
+func (c *Config) inherit(old Config, path string) {
+	c.Problems = append(c.Problems, old.Problems...)
+
+	added := false
+
+	for _, ex := range old.Exclude {
+		if !slices.Contains(c.Exclude, ex) {
+			c.Exclude = append(c.Exclude, ex)
+			c.Inherited.Exclude = append(c.Inherited.Exclude, ex)
+			added = true
+		}
+	}
+
+	for _, id := range slices.Sorted(maps.Keys(old.Rules)) {
+		if old.Rules[id] || !c.Enabled(id) {
+			continue
+		}
+
+		if c.Rules == nil {
+			c.Rules = map[string]bool{}
+		}
+
+		c.Rules[id] = false
+		c.Inherited.Off = append(c.Inherited.Off, id)
+		added = true
+	}
+
+	if added && !slices.Contains(c.Inherited.From, path) {
+		c.Inherited.From = append(c.Inherited.From, path)
+	}
+}
+
+// parse reads what it can of a file, field by field.
+func (c *Config) parse(e env.Env, path string, data []byte) {
+	var raw map[string]json.RawMessage
+
+	err := json.Unmarshal(data, &raw)
+	if err != nil || raw == nil {
+		c.problemf(true, "%s: %w (%w)", path, ErrNotJSON, errOr(err, "not an object"))
+
+		return
+	}
+
+	newer := c.parseVersion(path, raw["version"])
+
+	// A newer file is read for what protects, and for nothing else:
+	// what its other fields mean now is not known here.
+	c.parseExclude(e, path, raw["exclude"])
+	c.parseRules(path, raw["rules"])
+
+	if newer {
+		return
+	}
+
+	for _, name := range slices.Sorted(maps.Keys(raw)) {
+		if !slices.Contains(fields, name) {
+			c.problemf(true, "%s: %w: %q", path, ErrUnknownSetting, name)
+		}
+	}
+
+	c.parseText(path, raw["language"], &c.Language, "language")
+	c.parseText(path, raw["motion"], &c.Motion, "motion")
+
+	if c.Language != "" && c.Language != i18n.Auto && i18n.Match(c.Language) == "" {
+		c.problemf(false, "%s: %w: %q", path, ErrBadLanguage, c.Language)
+		c.Language = ""
+	}
+
+	switch c.Motion {
+	case "", MotionAuto, MotionOn, MotionOff:
+	default:
+		c.problemf(false, "%s: %w: %q", path, ErrBadMotion, c.Motion)
+		c.Motion = ""
+	}
+
+	c.parseDuplicates(e, path, raw["duplicates"])
+	c.parseModules(path, raw["modules"])
+}
+
+// parseVersion reports whether the file is of a newer version.
+func (c *Config) parseVersion(path string, raw json.RawMessage) bool {
+	if raw == nil {
+		return false
+	}
+
+	var v int
+
+	err := json.Unmarshal(raw, &v)
+	if err != nil || v < 1 {
+		c.problemf(false, "%s: %w: version", path, ErrBadValue)
+
+		return false
+	}
+
+	if v > Version {
+		c.ReadOnly = true
+		c.problemf(true, "%s: %w (version %d)", path, ErrNewer, v)
+
+		return true
+	}
+
+	return false
+}
+
+func (c *Config) parseText(path string, raw json.RawMessage, to *string, name string) {
+	if raw == nil {
+		return
+	}
+
+	err := json.Unmarshal(raw, to)
+	if err != nil {
+		c.problemf(false, "%s: %w: %s", path, ErrBadValue, name)
+	}
+}
+
+func (c *Config) parseExclude(e env.Env, path string, raw json.RawMessage) {
+	if raw == nil {
+		return
+	}
+
+	var list []json.RawMessage
+
+	err := json.Unmarshal(raw, &list)
+	if err != nil {
+		c.problemf(true, "%s: %w: exclude", path, ErrBadValue)
+
+		return
+	}
+
+	for _, item := range list {
+		var exclusion string
+
+		err := json.Unmarshal(item, &exclusion)
+		if err != nil {
+			c.problemf(true, "%s: %w: exclude", path, ErrBadValue)
+
+			continue
+		}
+
+		clean, err := CheckExclusion(e, exclusion)
+		if err != nil {
+			c.problemf(true, "%s: %w: %q", path, err, exclusion)
+
+			continue
+		}
+
+		if !slices.Contains(c.Exclude, clean) {
+			c.Exclude = append(c.Exclude, clean)
+		}
+	}
+}
+
+func (c *Config) parseRules(path string, raw json.RawMessage) {
+	if raw == nil {
+		return
+	}
+
+	var rules map[string]json.RawMessage
+
+	err := json.Unmarshal(raw, &rules)
+	if err != nil {
+		c.problemf(true, "%s: %w: rules", path, ErrBadValue)
+
+		return
+	}
+
+	for _, id := range slices.Sorted(maps.Keys(rules)) {
+		var on bool
+
+		err := json.Unmarshal(rules[id], &on)
+		if err != nil {
+			c.problemf(true, "%s: %w: rules: %q", path, ErrBadValue, id)
+
+			continue
+		}
+
+		if c.Rules == nil {
+			c.Rules = map[string]bool{}
+		}
+
+		c.Rules[id] = on
+	}
+}
+
+func (c *Config) parseDuplicates(e env.Env, path string, raw json.RawMessage) {
+	if raw == nil {
+		return
+	}
+
+	var d Duplicates
+
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+
+	err := dec.Decode(&d)
+	if err != nil {
+		c.problemf(false, "%s: %w: duplicates (%w)", path, ErrBadValue, err)
+
+		return
+	}
+
+	for _, folder := range d.Folders {
+		expanded := e.Expand(folder)
+		if !filepath.IsAbs(expanded) {
+			c.problemf(false, "%s: %w: %q", path, ErrDuplicatesFolder, folder)
+
+			continue
+		}
+
+		c.Duplicates.Folders = append(c.Duplicates.Folders, filepath.Clean(expanded))
+	}
+
+	if d.MinSize < 0 {
+		c.problemf(false, "%s: %w: %d", path, ErrDuplicatesMinSize, d.MinSize)
+	} else {
+		c.Duplicates.MinSize = d.MinSize
+	}
+}
+
+func (c *Config) parseModules(path string, raw json.RawMessage) {
+	if raw == nil {
+		return
+	}
+
+	var m map[string]map[string]string
+
+	err := json.Unmarshal(raw, &m)
+	if err != nil {
+		c.problemf(false, "%s: %w: modules", path, ErrBadValue)
+
+		return
+	}
+
+	c.Modules = m
 }
 
 // Save writes the configuration to the file of the environment

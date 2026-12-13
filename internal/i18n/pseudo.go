@@ -45,6 +45,8 @@ func (p pseudo) apply(text string) string {
 		return lengthen(text)
 	case pseudoWide:
 		return widen(text)
+	case pseudoNone:
+		return text
 	default:
 		return text
 	}

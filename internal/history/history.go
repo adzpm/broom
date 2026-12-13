@@ -121,6 +121,8 @@ func (e Entry) Why() string {
 		return i18n.T("history.with_folder")
 	case StateBlocked:
 		return i18n.T("history.blocked", "reason", why.Explain(e.Check.Err))
+	case StateOccupied, StateGone, StateReplaced, StateNotMounted, StateSuperseded, StateUnknown:
+		return why.Explain(e.Check.Err)
 	default:
 		return why.Explain(e.Check.Err)
 	}

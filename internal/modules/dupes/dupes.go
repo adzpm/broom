@@ -208,7 +208,9 @@ func scanEvent(p Progress) ui.ScanEvent {
 	case PhaseList:
 		return ui.ScanEvent{Current: i18n.T("dupes.current_list", "path", p.Current)}
 	case PhaseSample:
-		return ui.ScanEvent{Done: int(p.Done), Total: int(p.Total), Current: i18n.T("dupes.current_sample", "path", p.Current)}
+		return ui.ScanEvent{
+			Done: int(p.Done), Total: int(p.Total), Current: i18n.T("dupes.current_sample", "path", p.Current),
+		}
 	case PhaseRead:
 		return ui.ScanEvent{Done: int(p.Done), Total: int(p.Total), Current: i18n.T("dupes.current_read", "path", p.Current)}
 	default:

@@ -1,6 +1,7 @@
 package settings
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/adzpm/broom/internal/config"
@@ -18,6 +19,8 @@ func (s *Screen) View(width, height int) string {
 		lines = s.viewExclusions(width, height)
 	case viewRules:
 		lines = s.viewRules(width, height)
+	case viewMain:
+		lines = s.viewMain(width)
 	default:
 		lines = s.viewMain(width)
 	}
@@ -29,9 +32,10 @@ func (s *Screen) View(width, height int) string {
 func textWidth(width int) int { return max(width-2*len(margin), 10) } //nolint:mnd // never narrower
 
 func (s *Screen) wrapped(text string, width int, render func(...string) string) []string {
-	var out []string
+	parts := ui.Wrap(text, textWidth(width))
+	out := make([]string, 0, len(parts))
 
-	for _, l := range ui.Wrap(text, textWidth(width)) {
+	for _, l := range parts {
 		out = append(out, margin+render(l))
 	}
 
@@ -49,6 +53,8 @@ func (s *Screen) label(r row) string {
 		return i18n.T("settings.exclusions")
 	case rowRules:
 		return i18n.T("settings.rules")
+	case rowLimit:
+		return i18n.Text(r.setting.Label)
 	default:
 		return i18n.Text(r.setting.Label)
 	}
@@ -78,14 +84,22 @@ func (s *Screen) value(r row) string {
 		on, all := s.ruleCounts()
 
 		return i18n.N("settings.rules_on", on, "all", all)
+	case rowLimit:
+		return s.limitText(r)
 	default:
-		v := s.limitValue(r)
-		if n, err := core.ParseSize(v); err == nil && r.setting.Check != nil && looksLikeSize(v) {
-			return i18n.Bytes(n)
-		}
-
-		return v
+		return s.limitText(r)
 	}
+}
+
+// limitText is the value of a limit in words: a size as the language
+// writes sizes, an age as it is typed.
+func (s *Screen) limitText(r row) string {
+	v := s.limitValue(r)
+	if n, err := core.ParseSize(v); err == nil && r.setting.Check != nil && looksLikeSize(v) {
+		return i18n.Bytes(n)
+	}
+
+	return v
 }
 
 // looksLikeSize tells a size ("100 MB") from an age ("1y"), which a
@@ -138,13 +152,20 @@ func (s *Screen) hint(r row) string {
 		return i18n.T("settings.exclusions_hint")
 	case rowRules:
 		return i18n.T("settings.rules_hint")
+	case rowLimit:
+		return s.limitHint(r)
 	default:
-		if r.module == "" {
-			return i18n.T("settings.dupes_hint")
-		}
-
-		return i18n.T("settings.limit_hint", "usage", i18n.Text(r.setting.Usage), "default", r.setting.Default)
+		return s.limitHint(r)
 	}
+}
+
+// limitHint explains a limit.
+func (s *Screen) limitHint(r row) string {
+	if r.module == "" {
+		return i18n.T("settings.dupes_hint")
+	}
+
+	return i18n.T("settings.limit_hint", "usage", i18n.Text(r.setting.Usage), "default", r.setting.Default)
 }
 
 func (s *Screen) viewMain(width int) []string {
@@ -219,7 +240,7 @@ func (s *Screen) viewExclusions(width, height int) []string {
 
 	for i, path := range s.cfg.Exclude {
 		text := ui.FitMiddle(core.Visible(s.env.Tilde(path)), textWidth(width)-4) //nolint:mnd // the badge's gap
-		if contains(s.cfg.Inherited.Exclude, path) {
+		if slices.Contains(s.cfg.Inherited.Exclude, path) {
 			text += "  " + th.Label(i18n.T("settings.badge_old_file"), th.Muted)
 		}
 
@@ -245,16 +266,6 @@ func (s *Screen) viewExclusions(width, height int) []string {
 	}
 
 	return append(lines, s.feedback(width)...)
-}
-
-func contains(list []string, s string) bool {
-	for _, x := range list {
-		if x == s {
-			return true
-		}
-	}
-
-	return false
 }
 
 func (s *Screen) viewRules(width, height int) []string {

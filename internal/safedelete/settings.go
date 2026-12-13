@@ -16,9 +16,9 @@ import (
 // written here, where every change to the disk is made, and only to the
 // one place it belongs. This changes nothing of the engine.
 
-// ErrSettingsPath: the settings file, or a folder on the way to it, is
-// not what it should be (a symbolic link, a folder where the file
-// should be), so it is not written over.
+// ErrSettingsPath is returned when the settings file, or a folder on
+// the way to it, is not what it should be (a symbolic link, a folder
+// where the file should be), so it is not written over.
 var ErrSettingsPath = errors.New("the settings file is not a plain file in a plain folder")
 
 // The modes of the settings file and of the folder made for it: the
@@ -118,7 +118,7 @@ func settingsPlace(e env.Env, dir string) error {
 
 	at := e.Home
 
-	for _, part := range strings.Split(rel, string(filepath.Separator)) {
+	for part := range strings.SplitSeq(rel, string(filepath.Separator)) {
 		at = filepath.Join(at, part)
 
 		_, err := os.Lstat(at)

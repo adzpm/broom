@@ -25,6 +25,9 @@ var (
 	ErrBadConfigValue = errors.New("bad value")
 )
 
+// pathName is the name of --path, and of 'broom config path'.
+const pathName = "path"
+
 // Keys of 'broom config' that are not a rule or a module's setting.
 const (
 	keyLanguage    = "language"
@@ -48,7 +51,7 @@ func (a *App) configCommand() *cli.Command {
 			"broom away from more, never from less.",
 		Commands: []*cli.Command{
 			{
-				Name:   "path",
+				Name:   pathName,
 				Usage:  "print where the settings are saved",
 				Action: a.configPath,
 			},

@@ -29,10 +29,6 @@ const (
 	messageRows = 2
 )
 
-// shortHint is the Full Disk Access hint in a form that fits the
-// message line.
-const shortHint = "Full Disk Access for your terminal (System Settings > Privacy & Security) may help."
-
 // View renders the screen into width by height.
 func (s *Screen) View(width, height int) string {
 	s.width, s.height = width, height

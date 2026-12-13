@@ -67,9 +67,15 @@ var files embed.FS
 // the settings list them after English. A language is offered once
 // its catalog is in catalog/.
 var Languages = []string{
-	"en", "zh-Hans", "es", "hi", "pt-BR", "bn", "ru", "ja", "vi", "tr", "ko", "fr", "de",
-	"id", "it", "zh-Hant", "pl", "uk", "th", "nl", "ro", "cs", "sv", "el", "hu",
+	"en", Simplified, "es", "hi", "pt-BR", "bn", "ru", "ja", "vi", "tr", "ko", "fr", "de",
+	"id", "it", Traditional, "pl", "uk", "th", "nl", "ro", "cs", "sv", "el", "hu",
 }
+
+// The two catalogs of Chinese.
+const (
+	Simplified  = "zh-Hans"
+	Traditional = "zh-Hant"
+)
 
 // entry is one text of a catalog: a plain one, or one per plural
 // form.

@@ -156,7 +156,8 @@ func TestExclusionsThatProtectNothingAreNotSilent(t *testing.T) {
 		out, err := run(t, e, "", false, args...)
 
 		require.NoError(t, err)
-		assert.Contains(t, out, "Configuration: ~/Library/Application Support/broom/config.json (1 exclusion, 0 rules switched off)")
+		assert.Contains(t, out,
+			"Configuration: ~/Library/Application Support/broom/config.json (1 exclusion, 0 rules switched off)")
 		assert.Contains(t, out, "Warning: the exclusion ~/Library/Cache/pip does not exist; check its spelling.")
 	}
 }

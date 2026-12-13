@@ -117,24 +117,6 @@ func New(opts Options) *Screen {
 	return s
 }
 
-func (s *Screen) buildRows() []row {
-	rows := []row{{kind: rowLanguage}, {kind: rowMotion}}
-
-	for _, m := range s.opts.Modules {
-		if t, ok := m.(module.Tunable); ok {
-			for _, st := range t.Settings() {
-				rows = append(rows, row{kind: rowLimit, module: m.Info().ID, setting: st})
-			}
-		}
-	}
-
-	rows = append(rows, row{kind: rowLimit, setting: module.Setting{
-		Name: "min-size", Label: dupesLabel, Default: core.FormatBytes(dupesDefault), Check: checkSize,
-	}})
-
-	return append(rows, row{kind: rowExclusions}, row{kind: rowRules})
-}
-
 // The duplicate finder's smallest file is a setting of the
 // configuration of its own (config.Duplicates), not a flag.
 const (
@@ -241,8 +223,6 @@ func (s *Screen) Keys() [][]key.Binding {
 	return [][]key.Binding{append(first, k.Back)}
 }
 
-func (s *Screen) current() row { return s.rows[s.cursor] }
-
 // Update handles a message.
 func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 	switch msg := msg.(type) {
@@ -276,6 +256,26 @@ func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 	return s, nil
 }
 
+func (s *Screen) buildRows() []row {
+	rows := []row{{kind: rowLanguage}, {kind: rowMotion}}
+
+	for _, m := range s.opts.Modules {
+		if t, ok := m.(module.Tunable); ok {
+			for _, st := range t.Settings() {
+				rows = append(rows, row{kind: rowLimit, module: m.Info().ID, setting: st})
+			}
+		}
+	}
+
+	rows = append(rows, row{kind: rowLimit, setting: module.Setting{
+		Name: "min-size", Label: dupesLabel, Default: core.FormatBytes(dupesDefault), Check: checkSize,
+	}})
+
+	return append(rows, row{kind: rowExclusions}, row{kind: rowRules})
+}
+
+func (s *Screen) current() row { return s.rows[s.cursor] }
+
 func (s *Screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 	switch {
 	case s.removing != "":
@@ -289,6 +289,8 @@ func (s *Screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		return s.exclusionsKey(msg)
 	case viewRules:
 		return s.rulesKey(msg)
+	case viewMain:
+		return s.mainKey(msg)
 	default:
 		return s.mainKey(msg)
 	}
@@ -379,6 +381,8 @@ func (s *Screen) change(step int) tea.Cmd {
 		}
 
 		next.Motion = cycle(motions, motion, step)
+	case rowLimit, rowExclusions, rowRules:
+		return nil
 	default:
 		return nil
 	}
@@ -387,10 +391,7 @@ func (s *Screen) change(step int) tea.Cmd {
 }
 
 func cycle(choices []string, now string, step int) string {
-	i := slices.Index(choices, now)
-	if i < 0 {
-		i = 0
-	}
+	i := max(slices.Index(choices, now), 0)
 
 	return choices[(i+step+len(choices))%len(choices)]
 }
@@ -485,7 +486,9 @@ func (s *Screen) save(next config.Config) tea.Cmd {
 
 	if lang != i18n.Lang() {
 		_ = i18n.Set(lang)
+
 		ui.SetLanguage(lang)
+
 		s.theme = ui.NewTheme(s.theme.Dark)
 		s.keys = newKeys()
 

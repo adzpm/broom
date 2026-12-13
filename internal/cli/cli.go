@@ -96,7 +96,7 @@ var (
 	}
 
 	placeFlag = &cli.StringFlag{
-		Name:  "path",
+		Name:  pathName,
 		Usage: "folder or volume to measure (disk usage only; default: the home folder)",
 	}
 

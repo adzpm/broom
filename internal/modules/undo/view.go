@@ -457,7 +457,30 @@ func (s *Screen) viewSummary() []string {
 		head = th.Label(i18n.T("flow.done_with_problems"), th.Warn) + back
 	}
 
-	lines := []string{"", margin + head, ""}
+	lines := append([]string{"", margin + head, ""}, s.outcomeRows(o)...)
+
+	// Leave room for the access hint and the log line below.
+	const reserved = 5
+
+	lines = append(lines, s.problems(append(o.failed, o.left...), max(s.height-len(lines)-reserved, 1))...)
+	lines = append(lines, "")
+
+	if noAccess(o.failed) {
+		lines = s.wrapped(lines, i18n.Text(core.FullDiskAccessHint), th.Warn)
+		lines = append(lines, "")
+	}
+
+	log := s.deps.Env.Tilde(safedelete.LogPath(s.deps.Env))
+
+	return append(lines, margin+th.Muted.Render(i18n.T("cli.undo.log", "log", log)))
+}
+
+// outcomeRows count what a restore did, one row per outcome that
+// happened, with the paths that were renamed or made.
+func (s *Screen) outcomeRows(o outcome) []string {
+	th := s.theme
+
+	var lines []string
 
 	// The columns are padded by width as it is seen.
 	const labelColumn = 10
@@ -493,18 +516,7 @@ func (s *Screen) viewSummary() []string {
 		row(i18n.T("flow.outcome_failed"), i18n.N("flow.items", len(o.failed)), "")
 	}
 
-	// Leave room for the access hint and the log line below.
-	const reserved = 5
-
-	lines = append(lines, s.problems(append(o.failed, o.left...), max(s.height-len(lines)-reserved, 1))...)
-	lines = append(lines, "")
-
-	if noAccess(o.failed) {
-		lines = s.wrapped(lines, i18n.Text(core.FullDiskAccessHint), th.Warn)
-		lines = append(lines, "")
-	}
-
-	return append(lines, margin+th.Muted.Render(i18n.T("cli.undo.log", "log", s.deps.Env.Tilde(safedelete.LogPath(s.deps.Env)))))
+	return lines
 }
 
 // paths lists a few paths below a row of the summary; the log has

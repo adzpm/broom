@@ -60,7 +60,7 @@ func Yes(answer string) bool {
 		return true
 	}
 
-	for _, word := range strings.Split(i18n.T("cli.yes_answers"), ",") {
+	for word := range strings.SplitSeq(i18n.T("cli.yes_answers"), ",") {
 		if a == strings.ToLower(strings.TrimSpace(word)) {
 			return true
 		}

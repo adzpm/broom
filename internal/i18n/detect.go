@@ -142,17 +142,17 @@ func canonical(tag language.Tag) string {
 	case "zh":
 		switch {
 		case script.String() == "Hant":
-			return "zh-Hant"
+			return Traditional
 		case script.String() == "Hans":
-			return "zh-Hans"
+			return Simplified
 		}
 
 		switch region.String() {
 		case "TW", "HK", "MO":
-			return "zh-Hant"
+			return Traditional
 		}
 
-		return "zh-Hans"
+		return Simplified
 	case "pt":
 		return "pt-BR"
 	default:

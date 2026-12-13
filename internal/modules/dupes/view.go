@@ -333,9 +333,9 @@ func (s *Screen) groupDetails(g *Group, current *Copy, rows int) []string {
 		lines = append(lines, s.linkLines(g, current)...)
 	}
 
-	lines = append(lines, margin+th.Muted.Render(strings.Repeat(" ", roleWidth()+4)+
-		ui.PadRight(i18n.T("dupes.col_created"), dateWidth+2)+ui.PadRight(i18n.T("dupes.col_modified"), dateWidth+2)+
-		i18n.T("dupes.col_path")))
+	lines = append(lines, margin+th.Muted.Render(strings.Repeat(" ", roleWidth()+copyIndent)+
+		ui.PadRight(i18n.T("dupes.col_created"), dateWidth+dateGap)+
+		ui.PadRight(i18n.T("dupes.col_modified"), dateWidth+dateGap)+i18n.T("dupes.col_path")))
 
 	// When the copies do not all fit, the window follows the cursor.
 	room := max(rows-len(lines), 1)
@@ -353,7 +353,7 @@ func (s *Screen) groupDetails(g *Group, current *Copy, rows int) []string {
 	}
 
 	if hidden := len(g.Copies) - (last - first); hidden > 0 {
-		lines = append(lines, margin+th.Muted.Render(strings.Repeat(" ", roleWidth()+4)+
+		lines = append(lines, margin+th.Muted.Render(strings.Repeat(" ", roleWidth()+copyIndent)+
 			i18n.N("dupes.more_copies", hidden)))
 	}
 
@@ -588,8 +588,14 @@ func (s *Screen) confirmList(rows int) []string {
 	return append(lines, note...)
 }
 
-// dateWidth is the width of a date in dateLayout.
-const dateWidth = 10
+// The columns of the copies of a group: a date in dateLayout and the
+// gap after it, and what comes before the role (the margin's mark and
+// the gap after the role).
+const (
+	dateWidth  = 10
+	dateGap    = 2
+	copyIndent = 4
+)
 
 // roleWidth is the width of the column that says whether a copy stays,
 // as wide as the wider of the two words in the language in force.

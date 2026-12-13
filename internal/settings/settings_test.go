@@ -46,7 +46,7 @@ func (fakeModule) Screen(ui.Deps) ui.Screen { return nil }
 func (fakeModule) Settings() []module.Setting {
 	return []module.Setting{{
 		Name: "min-size", Label: "Large files: at least", Usage: "files at least this size are large",
-		Default: "100 MB", Check: func(v string) error { _, err := core.ParseSize(v); return err },
+		Default: "100 MB", Check: checkSize,
 	}}
 }
 
@@ -83,12 +83,12 @@ func (f *fixture) open(cfg config.Config) {
 
 			return i18n.Source
 		},
-		Reload: func(e env.Env) config.Config { return config.Load(e) },
+		Reload: config.Load,
 	})
 }
 
 // press sends keys: names (enter, esc, down) or text, a rune at a time.
-func (f *fixture) press(keys ...string) *fixture {
+func (f *fixture) press(keys ...string) {
 	f.t.Helper()
 
 	for _, k := range keys {
@@ -121,8 +121,6 @@ func (f *fixture) press(keys ...string) *fixture {
 
 		f.send(msg)
 	}
-
-	return f
 }
 
 func (f *fixture) send(msg tea.Msg) {

@@ -44,6 +44,20 @@ func (a Action) Verb() string {
 	}
 }
 
+// Past names the action when it is done: "disabled".
+func (a Action) Past() string {
+	switch a {
+	case ActDisable:
+		return "disabled"
+	case ActEnable:
+		return "enabled"
+	case ActRemove:
+		return "moved to the Trash"
+	default:
+		return "changed"
+	}
+}
+
 // done counts the agents the action was done to: "3 launch agents
 // disabled".
 func (a Action) done(n int) string {
@@ -56,20 +70,6 @@ func (a Action) done(n int) string {
 		return i18n.N("startup.done_remove", n)
 	default:
 		return i18n.N("startup.done_change", n)
-	}
-}
-
-// Past names the action when it is done: "disabled".
-func (a Action) Past() string {
-	switch a {
-	case ActDisable:
-		return "disabled"
-	case ActEnable:
-		return "enabled"
-	case ActRemove:
-		return "moved to the Trash"
-	default:
-		return "changed"
 	}
 }
 

@@ -40,6 +40,8 @@ func (k sortKey) String() string {
 		return i18n.T("uninstall.sort_size")
 	case sortUsed:
 		return i18n.T("uninstall.sort_used")
+	case sortName, sortKeys:
+		return i18n.T("uninstall.sort_name")
 	default:
 		return i18n.T("uninstall.sort_name")
 	}

@@ -93,7 +93,8 @@ func (a *App) moduleLines(rows int) []string {
 		lines = append(lines, line)
 
 		if i == a.cursor && len(lines) < rows {
-			lines = append(lines, "      "+th.Muted.Render(ui.Fit(i18n.Text(info.Description), a.width-6))) //nolint:mnd // under the title
+			under := ui.Fit(i18n.Text(info.Description), a.width-6) //nolint:mnd // under the title
+			lines = append(lines, "      "+th.Muted.Render(under))
 		}
 	}
 

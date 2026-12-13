@@ -33,6 +33,8 @@ func (k Kind) String() string {
 		return i18n.T("large.kind_disk_image")
 	case KindInstaller:
 		return i18n.T("large.kind_installer")
+	case KindOther:
+		return i18n.T("large.kind_other")
 	default:
 		return i18n.T("large.kind_other")
 	}
@@ -49,6 +51,8 @@ func (k Kind) Short() string {
 		return i18n.T("large.short_image")
 	case KindInstaller:
 		return i18n.T("large.short_installer")
+	case KindOther:
+		return i18n.T("large.short_other")
 	default:
 		return i18n.T("large.short_other")
 	}

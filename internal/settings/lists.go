@@ -150,6 +150,7 @@ func (s *Screen) buildRules() {
 	}
 
 	cursor := ""
+
 	if s.rules != nil {
 		if n := s.rules.Current(); n != nil {
 			cursor, _ = n.Data.(string)

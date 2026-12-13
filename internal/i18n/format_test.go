@@ -50,7 +50,7 @@ func TestCapitalsFollowTheLanguage(t *testing.T) {
 	assert.Equal(t, "ISTANBUL", Upper("en", "istanbul"))
 	assert.Equal(t, "ΩΡΑ", Upper("el", "ώρα"), "Greek drops its accents in capitals")
 	assert.Equal(t, "КОРЗИНА", Upper("ru", "Корзина"))
-	assert.Equal(t, "废纸篓", Upper("zh-Hans", "废纸篓"), "Chinese has no case")
+	assert.Equal(t, "废纸篓", Upper("zh-Hans", "废纸篓"), "Chinese has no case") //nolint:gosmopolitan // the point
 	assert.Equal(t, "STRASSE", Upper("de", "straße"))
 }
 

@@ -29,20 +29,8 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 
 	m := s.module
 
-	// Settings only add protection: while some of them could not be
-	// read, nothing is removed (a dry run removes nothing, and shows
-	// the warnings).
-	if !cmd.Bool(dryRunFlag.Name) {
-		err = s.mayRemove()
-		if err != nil {
-			a.about(s)
-
-			return err
-		}
-	}
-
-	if m.Info().Explicit && len(cmd.StringSlice(pathFlag.Name)) == 0 {
-		return a.nothingNamed(s, cmd)
+	if stop, err := a.before(s, cmd); stop {
+		return err
 	}
 
 	findings, rules, err := scan(ctx, m, &s)
@@ -82,9 +70,7 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 		fmt.Fprintln(a.out, "\n"+i18n.T("cli.clean.dry_run", "summary", summary))
 
 		return nil
-	}
-
-	if !cmd.Bool(yesFlag.Name) {
+	case !cmd.Bool(yesFlag.Name):
 		err := a.ask(ctx, summary)
 		if err != nil {
 			return err
@@ -92,6 +78,28 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	}
 
 	return a.execute(ctx, s, accepted)
+}
+
+// before says whether a clean ends before its scan, and how. It ends
+// while some settings could not be read: settings only add
+// protection, so nothing is removed until they are fixed (a dry run
+// removes nothing, and shows the warnings). And it ends for a module
+// that never chooses for the user when no path was named.
+func (a *App) before(s session, cmd *cli.Command) (bool, error) {
+	if !cmd.Bool(dryRunFlag.Name) {
+		err := s.mayRemove()
+		if err != nil {
+			a.about(s)
+
+			return true, err
+		}
+	}
+
+	if s.module.Info().Explicit && len(cmd.StringSlice(pathFlag.Name)) == 0 {
+		return true, a.nothingNamed(s, cmd)
+	}
+
+	return false, nil
 }
 
 // nothingNamed answers 'clean' for a module that never chooses for the

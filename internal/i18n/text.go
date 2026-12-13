@@ -206,6 +206,7 @@ func compile(key, text string) pattern {
 		p.literal += len(lit)
 		b.WriteString(regexp.QuoteMeta(lit))
 		b.WriteString("(.+?)")
+
 		p.names = append(p.names, text[loc[2]:loc[3]])
 		last = loc[1]
 	}

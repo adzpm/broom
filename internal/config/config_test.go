@@ -98,7 +98,10 @@ func TestABrokenFileFallsBackAndSaysSo(t *testing.T) {
 		},
 		{"exclusion of the wrong kind", `{"exclude": [1, "/opt/a"]}`, ErrBadValue, true, []string{"/opt/a"}},
 		{"exclusions of the wrong kind", `{"exclude": "/opt/a"}`, ErrBadValue, true, nil},
-		{"rule of the wrong kind", `{"rules": {"trash": "off"}, "exclude": ["/opt/a"]}`, ErrBadValue, true, []string{"/opt/a"}},
+		{
+			"rule of the wrong kind", `{"rules": {"trash": "off"}, "exclude": ["/opt/a"]}`, ErrBadValue, true,
+			[]string{"/opt/a"},
+		},
 		{"bad motion", `{"motion": "fast", "exclude": ["/opt/a"]}`, ErrBadMotion, false, []string{"/opt/a"}},
 		{"unknown language", `{"language": "xx", "exclude": ["/opt/a"]}`, ErrBadLanguage, false, []string{"/opt/a"}},
 		{"bad version", `{"version": "one", "exclude": ["/opt/a"]}`, ErrBadValue, false, []string{"/opt/a"}},

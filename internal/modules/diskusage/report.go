@@ -158,13 +158,20 @@ func text(out io.Writer, d *Dir, total int64, depth int, indent string) {
 			name += "/"
 		}
 
-		fmt.Fprintf(out, "%s%s  %s  %s%s\n", indent, padLeft(size, 10), padLeft(percent(r.Size, total), 5), name, mark) //nolint:mnd // columns
+		fmt.Fprintf(out, "%s%s  %s  %s%s\n", indent, padLeft(size, reportSizeColumn),
+			padLeft(percent(r.Size, total), reportPercentColumn), name, mark)
 
 		if r.Dir != nil && r.Dir.Flags&(flagMount|flagAlias|flagDenied) == 0 {
 			text(out, r.Dir, total, depth-1, indent+"    ")
 		}
 	}
 }
+
+// The columns of the text report: the size and the share.
+const (
+	reportSizeColumn    = 10
+	reportPercentColumn = 5
+)
 
 // Words of the size column and of remarks.
 const (

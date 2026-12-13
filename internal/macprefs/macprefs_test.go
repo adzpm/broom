@@ -25,7 +25,8 @@ func TestLanguagesAndMotionAreReadFromThePreferences(t *testing.T) {
 
 	access, err := plist.Marshal(map[string]any{"reduceMotion": true}, plist.XMLFormat)
 	require.NoError(t, err)
-	require.NoError(t, os.WriteFile(e.HomePath("Library", "Preferences", "com.apple.universalaccess.plist"), access, 0o600))
+	require.NoError(t, os.WriteFile(e.HomePath("Library", "Preferences", "com.apple.universalaccess.plist"),
+		access, 0o600))
 
 	assert.Equal(t, []string{"ru-RU", "en-US"}, Languages(e))
 	assert.True(t, ReduceMotion(e))

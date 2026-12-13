@@ -98,7 +98,7 @@ func notByPathReason(f core.Finding, rule core.Rule) string {
 }
 
 var pathFlag = &cli.StringSliceFlag{
-	Name:    "path",
+	Name:    pathName,
 	Aliases: []string{"p"},
 	Usage: "clean exactly this entry, by absolute path; repeat for several. Required by modules " +
 		"that never choose for you (large, dupes, diskusage), and for the leftovers of removed " +

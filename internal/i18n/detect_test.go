@@ -46,7 +46,10 @@ func TestDetectionOrder(t *testing.T) {
 	}{
 		{"flag first", Sources{Flag: "en", Setting: "ru", Getenv: env(map[string]string{EnvVar: "ru"})}, "en", FromFlag},
 		{"then BROOM_LANG", Sources{Setting: "en", Getenv: env(map[string]string{EnvVar: "ru"})}, "ru", FromEnv},
-		{"then the setting", Sources{Setting: "ru", Getenv: env(map[string]string{"LANG": "en_US.UTF-8"})}, "ru", FromSetting},
+		{
+			"then the setting", Sources{Setting: "ru", Getenv: env(map[string]string{"LANG": "en_US.UTF-8"})}, "ru",
+			FromSetting,
+		},
 		{"auto passes", Sources{Setting: Auto, Getenv: env(map[string]string{"LANG": "ru_RU.UTF-8"})}, "ru", FromLocale},
 		{"LC_ALL over LANG", Sources{Getenv: env(map[string]string{"LC_ALL": "ru_RU", "LANG": "en_US"})}, "ru", FromLocale},
 		{
