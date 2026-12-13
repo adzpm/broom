@@ -442,23 +442,23 @@ func noArguments(cmd *cli.Command) error {
 // that were not read are never a surprise.
 func (a *App) about(s session) {
 	if s.cfg.Path == "" {
-		fmt.Fprintf(a.out, "Configuration: none (%s does not exist)\n", s.shown(s.env.ConfigPath()))
+		fmt.Fprintln(a.out, i18n.T("cli.config_none", "path", s.shown(s.env.ConfigPath())))
 	} else {
-		fmt.Fprintf(a.out, "Configuration: %s (%s, %s switched off)\n", s.shown(s.cfg.Path),
-			core.Plural(len(s.cfg.Exclude), "exclusion"), core.Plural(s.cfg.Off(), "rule"))
+		fmt.Fprintln(a.out, i18n.T("home.config", "path", s.shown(s.cfg.Path),
+			"exclusions", i18n.N("home.config_exclusions", len(s.cfg.Exclude)),
+			"rules", i18n.N("home.config_rules_off", s.cfg.Off())))
 	}
 
 	for _, path := range s.cfg.Missing() {
-		fmt.Fprintf(a.out, "Warning: the exclusion %s does not exist; check its spelling.\n", s.shown(path))
+		fmt.Fprintln(a.out, i18n.T("cli.warning", "text", i18n.T("cli.exclusion_missing", "path", s.shown(path))))
 	}
 
 	for _, id := range s.cfg.Absent {
-		fmt.Fprintf(a.out, "Warning: the rule %s in the configuration names nothing that is here now; "+
-			"it has no effect.\n", core.Visible(id))
+		fmt.Fprintln(a.out, i18n.T("cli.warning", "text", i18n.T("cli.rule_absent", "rule", core.Visible(id))))
 	}
 
 	for _, w := range s.cfg.Warnings() {
-		fmt.Fprintf(a.out, "Warning: %s\n", core.OneLine(w))
+		fmt.Fprintln(a.out, i18n.T("cli.warning", "text", core.OneLine(i18n.Text(w))))
 	}
 
 	fmt.Fprintln(a.out)
