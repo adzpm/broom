@@ -3,7 +3,6 @@ package ui
 import (
 	"context"
 	"errors"
-	"fmt"
 	"path/filepath"
 	"sync"
 	"sync/atomic"
@@ -16,6 +15,7 @@ import (
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
@@ -105,22 +105,22 @@ type FlowKeys struct {
 
 func defaultFlowKeys() FlowKeys {
 	return FlowKeys{
-		Filter:  key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "filter")),
-		Clean:   key.NewBinding(key.WithKeys("c"), key.WithHelp("c", "clean selected")),
-		Rescan:  key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "scan again")),
-		Back:    key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
-		Confirm: key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "yes, clean")),
-		Decline: key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", "go back")),
-		Cancel:  key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", "stop")),
-		Again:   key.NewBinding(key.WithKeys("enter", "r"), key.WithHelp("enter", "scan again")),
+		Filter:  key.NewBinding(key.WithKeys("/"), key.WithHelp("/", i18n.T("keys.filter"))),
+		Clean:   key.NewBinding(key.WithKeys("c"), key.WithHelp("c", i18n.T("keys.clean_selected"))),
+		Rescan:  key.NewBinding(key.WithKeys("r"), key.WithHelp("r", i18n.T("keys.scan_again"))),
+		Back:    key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
+		Confirm: key.NewBinding(key.WithKeys("y"), key.WithHelp("y", i18n.T("keys.yes_clean"))),
+		Decline: key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", i18n.T("keys.go_back"))),
+		Cancel:  key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop"))),
+		Again:   key.NewBinding(key.WithKeys("enter", "r"), key.WithHelp("enter", i18n.T("keys.scan_again"))),
 
-		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "keep filter")),
-		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "clear filter")),
+		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.keep_filter"))),
+		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.clear_filter"))),
 
-		ListUp:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "scroll the list up")),
-		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "scroll the list down")),
-		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
-		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
+		ListUp:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.scroll_the_list_up"))),
+		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.scroll_the_list_down"))),
+		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
+		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
 	}
 }
 
@@ -189,7 +189,7 @@ func NewFlow(cfg FlowConfig, deps Deps) *Flow {
 
 	filter := textinput.New()
 	filter.Prompt = "/ "
-	filter.Placeholder = "name or path"
+	filter.Placeholder = i18n.T("flow.filter_placeholder")
 
 	return &Flow{
 		cfg:    cfg,
@@ -264,17 +264,17 @@ func (f *Flow) Busy() bool { return f.state == stateCleaning }
 func (f *Flow) Status() string {
 	switch f.state {
 	case stateScanning:
-		return "scanning"
+		return i18n.T("flow.status_scanning")
 	case stateReview:
-		return fmt.Sprintf("scanned in %.1fs", f.took.Seconds())
+		return i18n.T("flow.status_scanned", "seconds", i18n.Decimal(f.took.Seconds(), 1))
 	case stateChecking:
-		return "checking"
+		return i18n.T("flow.status_checking")
 	case stateConfirm:
-		return "confirm"
+		return i18n.T("flow.status_confirm")
 	case stateCleaning:
-		return "cleaning"
+		return i18n.T("flow.status_cleaning")
 	case stateSummary:
-		return "done"
+		return i18n.T("flow.status_done")
 	default:
 		return ""
 	}
@@ -839,14 +839,14 @@ func GroupByRule(findings []core.Finding, rules map[string]core.Rule) []*Node {
 
 		cat, ok := categories[rule.Category]
 		if !ok {
-			cat = &Node{Label: rule.Category, Expanded: true}
+			cat = &Node{Label: i18n.Text(rule.Category), Expanded: true}
 			categories[rule.Category] = cat
 			roots = append(roots, cat)
 		}
 
 		group, ok := groups[rule.ID]
 		if !ok {
-			group = &Node{Label: rule.Title, Data: &rule}
+			group = &Node{Label: i18n.Text(rule.Title), Data: &rule}
 			if rule.Risk == core.RiskCaution {
 				group.Badge, group.Tone = "caution", ToneWarn
 			}

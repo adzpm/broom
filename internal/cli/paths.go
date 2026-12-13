@@ -12,6 +12,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 )
@@ -65,8 +66,8 @@ func (a *App) notByPath(
 			if f.Path == trimSlash(p) && !byPath(f) {
 				refused++
 
-				fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [%s]\n",
-					"refused", "", "", s.shown(f.Path), core.OneLine(notByPathReason(f, rules[f.RuleID])))
+				fmt.Fprint(a.out, planLine(i18n.T("cli.refused"), "", "", s.shown(f.Path),
+					core.OneLine(notByPathReason(f, rules[f.RuleID]))))
 			}
 		}
 	}
@@ -88,16 +89,16 @@ func (a *App) notByPath(
 func notByPathReason(f core.Finding, rule core.Rule) string {
 	switch {
 	case rule.RequiresAdmin:
-		return "needs administrator rights, which broom does not use: it is listed, not removed, by path or by rule"
+		return i18n.T("cli.paths.needs_admin")
 	case f.Stays != "":
-		return "stays (" + f.Stays + "): it is listed, not removed, by path or by rule"
+		return i18n.T("cli.paths.stays", "why", i18n.Text(f.Stays))
 	default:
-		return "taken by its rule, not by path: --rule " + f.RuleID
+		return i18n.T("cli.paths.by_rule", "rule", f.RuleID)
 	}
 }
 
 var pathFlag = &cli.StringSliceFlag{
-	Name:    "path",
+	Name:    pathName,
 	Aliases: []string{"p"},
 	Usage: "clean exactly this entry, by absolute path; repeat for several. Required by modules " +
 		"that never choose for you (large, dupes, diskusage), and for the leftovers of removed " +
@@ -160,7 +161,7 @@ func (a *App) named(
 		if reason != "" {
 			refused++
 
-			fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [%s]\n", "refused", "", "", core.Visible(p), core.OneLine(reason))
+			fmt.Fprint(a.out, planLine(i18n.T("cli.refused"), "", "", core.Visible(p), core.OneLine(reason)))
 
 			continue
 		}
@@ -183,8 +184,7 @@ func (a *App) named(
 // needPaths says how a module that never chooses for the user is told
 // what to take, and returns ErrNeedPaths.
 func (a *App) needPaths(s session) error {
-	fmt.Fprintf(a.out, "This module never chooses for you. Name each file with --path <absolute path>;\n"+
-		"'broom scan --module %s' lists what can be named.\n", s.module.Info().ID)
+	fmt.Fprintln(a.out, i18n.T("cli.paths.need_paths", "module", s.module.Info().ID))
 
 	return ErrNeedPaths
 }
@@ -217,7 +217,7 @@ func (a *App) pickNamed(
 	}
 
 	if len(only) > 0 && !slices.Contains(only, f.RuleID) {
-		return safedelete.Item{}, "not in the rules named with --rule"
+		return safedelete.Item{}, i18n.T("cli.paths.not_in_rules")
 	}
 
 	return safedelete.Item{Rule: rule, Finding: f}, ""
@@ -229,9 +229,9 @@ func (a *App) pickNamed(
 func unnamed(p string) string {
 	switch {
 	case !filepath.IsAbs(p):
-		return "not an absolute path"
+		return i18n.T("cli.paths.not_absolute")
 	case filepath.Clean(trimSlash(p)) != trimSlash(p):
-		return "not a clean path: write it without '.', '..' or '//'"
+		return i18n.T("cli.paths.not_clean")
 	default:
 		return ""
 	}
@@ -258,8 +258,8 @@ func (a *App) nested(s session, items []safedelete.Item) int {
 			if i != j && within(inner.Finding, outer.Finding) {
 				n++
 
-				fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [inside %s, also named]\n", "refused", "", "",
-					s.shown(inner.Finding.Path), s.shown(outer.Finding.Path))
+				fmt.Fprint(a.out, planLine(i18n.T("cli.refused"), "", "", s.shown(inner.Finding.Path),
+					i18n.T("cli.paths.inside_also_named", "path", s.shown(outer.Finding.Path))))
 
 				break
 			}
@@ -303,20 +303,20 @@ func within(inner, outer core.Finding) bool {
 // none to take.
 func pick(p string, byPath map[string]core.Finding, only []string, includeRunning bool) (core.Finding, string) {
 	if !filepath.IsAbs(p) {
-		return core.Finding{}, "not an absolute path"
+		return core.Finding{}, i18n.T("cli.paths.not_absolute")
 	}
 
 	f, ok := byPath[filepath.Clean(p)]
 
 	switch {
 	case !ok:
-		return f, "not something this scan found"
+		return f, i18n.T("cli.paths.not_found")
 	case !f.Selectable():
-		return f, "could not be read"
+		return f, i18n.T("cli.paths.unreadable")
 	case f.RunningApp != "" && !includeRunning:
-		return f, "in use by " + core.OneLine(f.RunningApp) + "; add --include-running to take it anyway"
+		return f, i18n.T("cli.paths.in_use", "app", core.OneLine(f.RunningApp))
 	case len(only) > 0 && !slices.Contains(only, f.RuleID):
-		return f, "not in the rules named with --rule"
+		return f, i18n.T("cli.paths.not_in_rules")
 	}
 
 	return f, ""

@@ -5,10 +5,11 @@ import (
 	"math"
 	"strings"
 	"time"
-	"unicode"
 
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
+
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // Theme is the set of styles every screen draws with: the Bristle
@@ -82,25 +83,11 @@ func NewTheme(dark bool) Theme {
 	}
 }
 
-// Upper puts text in capitals the way its language does. It is the
-// one place that changes case: views never call strings.ToUpper.
+// Upper puts text in capitals the way its language does (Turkish has
+// a dotted capital İ, Greek drops its accents). It is the one place
+// that changes case: views never call strings.ToUpper.
 func (t Theme) Upper(s string) string {
-	switch primary(t.Lang) {
-	case "tr", "az":
-		return strings.ToUpperSpecial(unicode.TurkishCase, s)
-	default:
-		return strings.ToUpper(s)
-	}
-}
-
-// primary is the language part of a BCP 47 tag: "tr" of "tr-TR".
-func primary(tag string) string {
-	tag = strings.ToLower(tag)
-	if i := strings.IndexAny(tag, "-_"); i >= 0 {
-		return tag[:i]
-	}
-
-	return tag
+	return i18n.Upper(t.Lang, s)
 }
 
 // Heading draws a heading: in capitals, bold, in the brand gradient.

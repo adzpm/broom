@@ -2,7 +2,6 @@ package large
 
 import (
 	"context"
-	"fmt"
 	"slices"
 	"strings"
 	"sync"
@@ -12,6 +11,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 	"golang.org/x/sys/unix"
 )
@@ -32,13 +32,14 @@ type screenKeys struct {
 
 func defaultScreenKeys() screenKeys {
 	return screenKeys{
-		Sort:   key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "sort by size or age")),
-		Group:  key.NewBinding(key.WithKeys("v"), key.WithHelp("v", "view by type or folder")),
-		Reveal: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", "show in Finder")),
-		Limits: key.NewBinding(key.WithKeys("t"), key.WithHelp("t", "change the limits")),
-		Next:   key.NewBinding(key.WithKeys("tab", "down", "shift+tab", "up"), key.WithHelp("tab", "next field")),
-		Apply:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "scan again")),
-		Cancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "cancel")),
+		Sort:   key.NewBinding(key.WithKeys("s"), key.WithHelp("s", i18n.T("keys.sort_by_size_or_age"))),
+		Group:  key.NewBinding(key.WithKeys("v"), key.WithHelp("v", i18n.T("keys.view_by_type_or_folder"))),
+		Reveal: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", i18n.T("keys.show_in_finder"))),
+		Limits: key.NewBinding(key.WithKeys("t"), key.WithHelp("t", i18n.T("keys.change_the_limits"))),
+		Next: key.NewBinding(key.WithKeys("tab", "down", "shift+tab", "up"),
+			key.WithHelp("tab", i18n.T("keys.next_field"))),
+		Apply:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.scan_again"))),
+		Cancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.cancel"))),
 	}
 }
 
@@ -82,7 +83,7 @@ type scanExtra struct {
 
 // Screen builds the module's view.
 func (m Module) Screen(deps ui.Deps) ui.Screen {
-	return newScreen(m, deps, Defaults())
+	return newScreen(m, deps, FromConfig(deps.Config))
 }
 
 func newScreen(m Module, deps ui.Deps, settings Settings) *Screen {
@@ -111,11 +112,12 @@ func (s *Screen) Busy() bool { return s.flow.Busy() }
 func (s *Screen) Status() string {
 	switch {
 	case s.form != nil:
-		return "limits"
+		return i18n.T("large.status_limits")
 	case s.message != "":
 		return s.message
 	case s.flow.Reviewing() && s.omitted > 0:
-		return fmt.Sprintf("%d of %d listed · %s", s.listed, s.listed+s.omitted, s.arrangement())
+		return i18n.T("large.status_listed", "listed", s.listed, "total", s.listed+s.omitted,
+			"arrangement", s.arrangement())
 	case s.flow.Reviewing():
 		return s.arrangement()
 	default:
@@ -139,8 +141,8 @@ func (s *Screen) Keys() [][]key.Binding {
 	var footer, moved []key.Binding
 
 	sortKey, viewKey := s.keys.Sort, s.keys.Group
-	sortKey.SetHelp("s", "sort")
-	viewKey.SetHelp("v", "view")
+	sortKey.SetHelp("s", i18n.T("keys.sort"))
+	viewKey.SetHelp("v", i18n.T("keys.view"))
 
 	for _, b := range groups[0] {
 		if slices.Contains(b.Keys(), "enter") {
@@ -174,7 +176,7 @@ func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 	if done, ok := msg.(revealedMsg); ok {
 		s.message = ""
 		if done.err != nil {
-			s.message = "Finder: " + done.err.Error()
+			s.message = i18n.T("large.finder_error", "error", i18n.Text(done.err.Error()))
 		}
 
 		return s, nil
@@ -294,16 +296,16 @@ func (s *Screen) inUse(ctx context.Context, findings []core.Finding) (map[string
 
 // arrangement says how the list is grouped and sorted.
 func (s *Screen) arrangement() string {
-	text := "by type"
-	if s.byFolder {
-		text = "by folder"
+	switch {
+	case s.byFolder && s.byAge:
+		return i18n.T("large.by_folder_oldest")
+	case s.byFolder:
+		return i18n.T("large.by_folder_largest")
+	case s.byAge:
+		return i18n.T("large.by_type_oldest")
+	default:
+		return i18n.T("large.by_type_largest")
 	}
-
-	if s.byAge {
-		return text + ", oldest first"
-	}
-
-	return text + ", largest first"
 }
 
 // reveal shows the file under the cursor in Finder, or the folder of
@@ -368,13 +370,13 @@ func (s *Screen) scanningView(width, height int) []string {
 
 	lines := []string{
 		"",
-		margin + th.Heading("Scanning your home folder") + th.Muted.Render("   nothing is changed on disk"),
-		margin + th.Muted.Render(ui.Fit("Files "+s.settings.Describe(), text)),
+		margin + th.Heading(i18n.T("large.scanning")) + th.Muted.Render("   "+i18n.T("flow.nothing_changed")),
+		margin + th.Muted.Render(ui.Fit(i18n.T("large.files_matching", "describe", s.settings.Describe()), text)),
 		"",
 		margin + th.Lane(min(text, laneWidth), ratio(p.done, p.total), laneClock()),
 		"",
-		margin + fmt.Sprintf("%d of %d folders read · found %s, %s", p.done, p.total,
-			core.Plural(p.found, "file"), core.FormatBytes(p.bytes)),
+		margin + i18n.N("large.folders_read", p.total, "done", p.done, "found", i18n.N("large.files", p.found),
+			"size", i18n.Bytes(p.bytes)),
 		margin + th.Muted.Render(ui.FitMiddle(p.current, text)),
 		"",
 	}
@@ -383,7 +385,7 @@ func (s *Screen) scanningView(width, height int) []string {
 		return lines
 	}
 
-	lines = append(lines, margin+th.Heading("Largest so far"))
+	lines = append(lines, margin+th.Heading(i18n.T("large.largest_so_far")))
 
 	const sizeColumn = 8
 

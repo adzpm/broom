@@ -8,7 +8,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
 
@@ -23,10 +23,7 @@ const indent = "  "
 func (a *App) homeLines(height int) []string {
 	th := a.theme
 
-	const (
-		lead = "Sweeps what your Mac no longer needs."
-		note = "Nothing is removed before you have seen it and said yes."
-	)
+	lead, note := i18n.T("home.lead"), i18n.T("home.note")
 
 	intro := make([]string, 0, len(a.modules)+1)
 	intro = append(intro, "", indent+th.Title.Render(lead)+" "+th.Muted.Render(note), "")
@@ -84,9 +81,9 @@ func (a *App) moduleLines(rows int) []string {
 		var line string
 
 		if i == a.cursor {
-			line = a.band(num, info.Title)
+			line = a.band(num, i18n.Text(info.Title))
 		} else {
-			line = indent + th.Faint.Render(num) + "  " + th.Text.Render(info.Title)
+			line = indent + th.Faint.Render(num) + "  " + th.Text.Render(i18n.Text(info.Title))
 		}
 
 		if more := a.more(i, end); more != "" {
@@ -96,7 +93,8 @@ func (a *App) moduleLines(rows int) []string {
 		lines = append(lines, line)
 
 		if i == a.cursor && len(lines) < rows {
-			lines = append(lines, "      "+th.Muted.Render(ui.Fit(info.Description, a.width-6))) //nolint:mnd // under the title
+			under := ui.Fit(i18n.Text(info.Description), a.width-6) //nolint:mnd // under the title
+			lines = append(lines, "      "+th.Muted.Render(under))
 		}
 	}
 
@@ -128,11 +126,11 @@ func (a *App) more(row, end int) string {
 	var parts []string
 
 	if row == a.top && a.top > 0 {
-		parts = append(parts, fmt.Sprintf("↑ %d more", a.top))
+		parts = append(parts, i18n.N("home.more_above", a.top))
 	}
 
 	if below := len(a.modules) - end; row == end-1 && below > 0 {
-		parts = append(parts, fmt.Sprintf("↓ %d more", below))
+		parts = append(parts, i18n.N("home.more_below", below))
 	}
 
 	return strings.Join(parts, "  ")
@@ -145,21 +143,41 @@ func (a *App) configLines() []string {
 	th := a.theme
 	cfg := a.deps.Config
 
+	var lines []string
+
 	if cfg.Path == "" {
-		return []string{indent + th.Muted.Render("Configuration: none")}
+		lines = []string{indent + th.Muted.Render(i18n.T("home.config_none"))}
+	} else {
+		// The path is long: the line wraps rather than loses its end.
+		text := i18n.T("home.config", "path", a.deps.Env.Tilde(cfg.Path),
+			"exclusions", i18n.N("home.config_exclusions", len(cfg.Exclude)),
+			"rules", i18n.N("home.config_rules_off", cfg.Off()))
+
+		for _, l := range ui.Wrap(text, max(a.width-len(indent), 1)) {
+			lines = append(lines, indent+th.Muted.Render(l))
+		}
 	}
 
-	lines := []string{indent + th.Muted.Render(fmt.Sprintf("Configuration: %s (%s, %s switched off)",
-		a.deps.Env.Tilde(cfg.Path), core.Plural(len(cfg.Exclude), "exclusion"), core.Plural(cfg.Off(), "rule")))}
-
 	for _, path := range cfg.Missing() {
-		lines = append(lines, indent+th.Warn.Render(
-			"! The exclusion "+a.deps.Env.Tilde(path)+" does not exist; check its spelling."))
+		lines = append(lines, indent+th.Warn.Render("! "+i18n.T("home.exclusion_missing", "path", a.deps.Env.Tilde(path))))
 	}
 
 	for _, id := range cfg.Absent {
-		lines = append(lines, indent+th.Warn.Render(
-			"! No rule "+id+" right now; its switch has no effect."))
+		lines = append(lines, indent+th.Warn.Render("! "+i18n.T("home.rule_absent", "rule", id)))
+	}
+
+	// What could not be read of the configuration, in plain sight:
+	// each on one line, cut to the width.
+	// The file is named on the line above: each warning says only
+	// what is wrong with it.
+	for _, w := range cfg.Warnings() {
+		text := strings.TrimPrefix(i18n.Text(w), cfg.Path+": ")
+		text = strings.ReplaceAll(text, a.deps.Env.Home+"/", "~/")
+		lines = append(lines, indent+th.Warn.Render(ui.Fit("! "+text, max(a.width-len(indent), 1))))
+	}
+
+	if cfg.Degraded() {
+		lines = append(lines, indent+th.Warn.Render(ui.Fit(i18n.T("home.config_degraded"), max(a.width-len(indent), 1))))
 	}
 
 	return lines

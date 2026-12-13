@@ -271,7 +271,7 @@ func TestEmptyPropertyListOnScreen(t *testing.T) {
 	assert.NotContains(t, view, "launchctl", "no command: nothing is loaded from an empty file")
 
 	x.confirm()
-	assert.Contains(t, x.view(), "DONE · 1 moved to the Trash")
+	assert.Contains(t, x.view(), "DONE · 1 launch agent moved to the Trash")
 	assert.False(t, envtest.Exists(t, path))
 	assert.Empty(t, x.sim.Changes())
 }

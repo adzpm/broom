@@ -4,7 +4,13 @@
 # keys, and the terminal is saved as plain text. Nothing outside the
 # sandbox is read or changed.
 #
-# Usage: scripts/screens.sh [pattern]    only screens whose name matches
+# Usage: scripts/screens.sh [--lang <tag>] [pattern]
+#
+#   --lang ru     in another language, into docs/screens/<tag>/ (English
+#                 goes to docs/screens itself); en-XA and en-XW are the
+#                 pseudo-languages that check the layout for long and for
+#                 wide words (see docs/TRANSLATING.md)
+#   pattern       only screens whose name matches
 #
 # Motion is off (BROOM_REDUCED_MOTION=1), so that a capture never
 # catches a screen half way in. The build carries the "demo" tag, which
@@ -20,6 +26,14 @@ OUT="$ROOT/docs/screens"
 WORK="$(mktemp -d /tmp/bs.XXXX)"
 BIN="$WORK/broom"
 SESSION="broom-screens-$$"
+LANGUAGE="en"
+if [ "${1:-}" = "--lang" ]; then
+	LANGUAGE="${2:?--lang needs a language}"
+	shift 2
+fi
+if [ "$LANGUAGE" != "en" ]; then
+	OUT="$OUT/$LANGUAGE"
+fi
 ONLY="${1:-}"
 
 # detach lets go of a disk image a screen mounted in the sandbox.
@@ -75,9 +89,14 @@ shot() {
 
 	sh "$ROOT/scripts/sandbox.sh" "$sandbox" >/dev/null
 
+	# What a screen needs in the sandbox before broom starts.
+	if [ -n "${BEFORE:-}" ]; then
+		S="$sandbox" H="$sandbox/Users/sandbox" bash -c "$BEFORE"
+	fi
+
 	tmux kill-session -t "$SESSION" 2>/dev/null || true
 	tmux new-session -d -s "$SESSION" -x "$cols" -y "$rows" \
-		"env $extra BROOM_REDUCED_MOTION=1 BROOM_SANDBOX=$sandbox $BIN; sleep 60"
+		"env $extra BROOM_LANG=$LANGUAGE BROOM_REDUCED_MOTION=1 BROOM_SANDBOX=$sandbox $BIN; sleep 60"
 	sleep 1
 
 	local k
@@ -102,6 +121,21 @@ BIG='!python3 -c "import os,sys; d=os.path.join(sys.argv[1],\"Projects/webapp/no
 N=""                     # 80x24
 W="120 36"               # wide
 J=(Enter @)              # open junk cleanup and wait for its scan
+
+# The settings: the main view, each kind of setting, a configuration
+# that could not be read in full.
+G=(s)
+BROKEN='mkdir -p "$H/Library/Application Support/broom" && printf "{\"exlude\": [\"~/Music\"], \"rules\": {\"trash\": \"no\"}}" >"$H/Library/Application Support/broom/config.json"'
+shot settings-01-main 80 24 "$N" "${G[@]}"
+shot settings-02-motion 80 24 "$N" "${G[@]}" Down Right
+shot settings-03-limit 80 24 "$N" "${G[@]}" Down Down Enter
+shot settings-04-limit-refused 80 24 "$N" "${G[@]}" Down Down Enter BSpace BSpace BSpace BSpace BSpace BSpace =huge Enter
+shot settings-05-exclusions 80 24 "$N" "${G[@]}" Down Down Down Down Down Down Enter a =Music Enter a =Library/Caches/pip Enter
+shot settings-06-stop-protecting 80 24 "$N" "${G[@]}" Down Down Down Down Down Down Enter a =Music Enter d
+shot settings-07-rules 80 24 "$N" "${G[@]}" Down Down Down Down Down Down Down Enter
+shot settings-08-wide $W "$N" "${G[@]}" Down
+BEFORE="$BROKEN" shot settings-09-home-config-not-read 80 24 "$N"
+BEFORE="$BROKEN" shot settings-10-config-not-read 80 24 "$N" "${G[@]}"
 
 # Junk cleanup, the reference flow.
 shot 01-home 80 24 "$N"

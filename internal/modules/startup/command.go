@@ -11,7 +11,9 @@ import (
 
 	"github.com/urfave/cli/v3"
 
+	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
@@ -246,18 +248,18 @@ func (c command) listText(deps ui.Deps, inv Inventory) {
 	}
 
 	for _, note := range inv.Notes {
-		fmt.Fprintf(out, "Not read: %s\n", core.OneLine(note))
+		fmt.Fprintln(out, i18n.T("startup.cli_not_read", "note", core.OneLine(i18n.Text(note))))
 	}
 
 	if inv.SystemAgents+inv.SystemDaemons > 0 {
-		fmt.Fprintf(out, "macOS itself: %s and %s under /System are not listed.\n",
-			core.Plural(inv.SystemAgents, "agent"), core.Plural(inv.SystemDaemons, "daemon"))
+		fmt.Fprintln(out, i18n.T("startup.cli_macos_itself", "agents", i18n.N("startup.agents", inv.SystemAgents),
+			"daemons", i18n.N("startup.daemons", inv.SystemDaemons)))
 	}
 
 	fmt.Fprintln(out, totals(inv))
 
 	if inv.Count(KindUserAgent) > 0 {
-		fmt.Fprintln(out, "Change yours with 'broom startup disable|enable|remove <label>'; the rest in System Settings.")
+		fmt.Fprintln(out, i18n.T("startup.cli_change_yours"))
 	}
 }
 
@@ -269,25 +271,26 @@ func row(deps ui.Deps, item Item) []string {
 		maker = "" // a file that defines nothing, or was not read, names nobody
 	}
 
-	lines := []string{strings.TrimRight(fmt.Sprintf("  %-16s %-44s %s", item.Standing().Word, item.Label, maker), " ")}
+	lines := []string{strings.TrimRight("  "+ui.PadRight(i18n.Text(item.Standing().Word), standingColumn)+" "+
+		ui.PadRight(item.Label, labelColumn)+" "+i18n.Text(maker), " ")}
 
-	under := func(format string, args ...any) {
-		lines = append(lines, fmt.Sprintf("  %-16s ", "")+fmt.Sprintf(format, args...))
+	under := func(text string) {
+		lines = append(lines, "  "+strings.Repeat(" ", standingColumn)+" "+text)
 	}
 
 	switch {
 	case item.Empty:
-		under("the file defines nothing; launchd ignores it")
+		under(i18n.T("startup.cli_empty"))
 	case item.Clash():
 		for _, alert := range clashAlerts(item, func(path string) string { return showPath(deps.Env, path) }) {
-			under("%s", alert)
+			under(alert)
 		}
 	case item.HardLinked():
-		under("the file has %d names (hard links): it may be another service's; left alone", item.Names)
+		under(i18n.N("startup.cli_hard_links", item.Names))
 	case item.Broken():
-		under("the %s is gone: %s", item.GoneWhat, printable(item.Gone))
+		under(i18n.T("startup.cli_gone", "what", i18n.Text(item.GoneWhat), "path", printable(item.Gone)))
 	case item.Problem != "":
-		under("%s: %s", item.Problem, showPath(deps.Env, item.Path))
+		under(i18n.Text(item.Problem) + ": " + showPath(deps.Env, item.Path))
 	}
 
 	return lines
@@ -296,14 +299,14 @@ func row(deps ui.Deps, item Item) []string {
 // totals sums the inventory up in one line.
 func totals(inv Inventory) string {
 	if len(inv.Items) == 0 {
-		return "Nothing here starts by itself."
+		return i18n.T("startup.nothing") + "."
 	}
 
 	var parts []string
 
 	for _, kind := range kinds {
 		if n := inv.Count(kind); n > 0 {
-			parts = append(parts, fmt.Sprintf("%d %s", n, kind.short()))
+			parts = append(parts, kind.short(n))
 		}
 	}
 
@@ -319,12 +322,12 @@ func totals(inv Inventory) string {
 		wordEmpty, wordClash, wordUnreadable, wordUnknown,
 	} {
 		if n := counts[word]; n > 0 {
-			standings = append(standings, fmt.Sprintf("%d %s", n, word))
+			standings = append(standings, i18n.Itoa(n)+" "+i18n.Text(word))
 		}
 	}
 
-	return fmt.Sprintf("%s: %s. %s.", core.Plural(len(inv.Items), "item"),
-		strings.Join(parts, ", "), strings.Join(standings, ", "))
+	return i18n.T("startup.cli_totals", "items", i18n.N("flow.items", len(inv.Items)),
+		"kinds", strings.Join(parts, ", "), "standings", strings.Join(standings, ", "))
 }
 
 // pick finds the user's agents named on the command line.
@@ -373,6 +376,12 @@ func (c command) change(ctx context.Context, cmd *cli.Command, action Action) er
 		return err
 	}
 
+	// Settings only add protection: while some of them could not be
+	// read, nothing is changed (a dry run changes nothing anyway).
+	if deps.Config.Degraded() && !cmd.Bool(flagDryRun) {
+		return fmt.Errorf("%w\n%w", config.ErrNotInForce, deps.Config.Protective())
+	}
+
 	items, err := pick(inv, labels)
 	if err != nil {
 		return err
@@ -386,19 +395,20 @@ func (c command) change(ctx context.Context, cmd *cli.Command, action Action) er
 	plans := work.planAll(ctx, action, items)
 
 	if deps.Env.Sandboxed {
-		fmt.Fprintln(out, sandboxNotice)
+		fmt.Fprintln(out, i18n.T("startup.sandbox_notice"))
 	}
 
 	commands := c.show(deps, plans)
 	todo := accepted(plans)
 
-	summary := fmt.Sprintf("%s for %s", core.Plural(commands, "step"), core.Plural(len(todo), "launch agent"))
+	summary := i18n.T("startup.cli_summary", "steps", i18n.N("startup.steps", commands),
+		"agents", i18n.N("startup.launch_agents", len(todo)))
 
 	switch {
 	case len(todo) == 0:
 		return ErrNothingDone
 	case cmd.Bool(flagDryRun):
-		fmt.Fprintf(out, "\nDry run: %s would run. Nothing was changed.\n", summary)
+		fmt.Fprintln(out, "\n"+i18n.T("startup.cli_dry_run", "summary", summary))
 
 		return nil
 	case !cmd.Bool(flagYes):
@@ -418,7 +428,8 @@ func (c command) show(deps ui.Deps, plans []Plan) int {
 
 	for _, p := range plans {
 		if p.Refused != nil {
-			fmt.Fprintf(out, "%-12s %s: %s\n", "leave alone", p.Item.Label, core.OneLine(p.Refused.Error()))
+			fmt.Fprintf(out, "%s %s: %s\n", ui.PadRight(i18n.T("cli.clean.leave_alone"), wordColumn), p.Item.Label,
+				core.OneLine(i18n.Text(p.Refused.Error())))
 
 			continue
 		}
@@ -426,17 +437,19 @@ func (c command) show(deps ui.Deps, plans []Plan) int {
 		fmt.Fprintln(out, p.Item.Label)
 
 		if p.Note != "" {
-			fmt.Fprintf(out, "  %s\n", core.OneLine(p.Note))
+			fmt.Fprintf(out, "  %s\n", core.OneLine(i18n.Text(p.Note)))
 		}
 
 		for _, step := range p.Steps {
-			fmt.Fprintf(out, "  %-12s %s\n", "would run", core.OneLine(step.Command.String()))
+			fmt.Fprintf(out, "  %s %s\n", ui.PadRight(i18n.T("startup.would_run"), wordColumn),
+				core.OneLine(step.Command.String()))
 
 			steps++
 		}
 
 		if p.Trash != nil {
-			fmt.Fprintf(out, "  %-12s %s\n", "would trash", core.Visible(deps.Env.Tilde(p.Trash.Finding.Path)))
+			fmt.Fprintf(out, "  %s %s\n", ui.PadRight(i18n.T("cli.clean.would_trash"), wordColumn),
+				core.Visible(deps.Env.Tilde(p.Trash.Finding.Path)))
 
 			steps++
 		}
@@ -453,7 +466,7 @@ func (c command) ask(ctx context.Context, action Action, summary string) error {
 		return ErrNeedYes
 	}
 
-	fmt.Fprintf(c.text(), "\n%s: run %s? [y/N] ", action.Verb(), summary)
+	fmt.Fprint(c.text(), "\n"+i18n.T("startup.cli_question", "action", action.Verb(), "summary", summary)+" ")
 
 	// An interruption while it waits (Ctrl-C) is a no: the command ends
 	// there, and what is typed afterwards is not an answer.
@@ -468,12 +481,11 @@ func (c command) ask(ctx context.Context, action Action, summary string) error {
 		return err
 	}
 
-	switch strings.ToLower(strings.TrimSpace(answer)) {
-	case "y", "yes":
+	if module.Yes(answer) {
 		return nil
-	default:
-		return ErrDeclined
 	}
+
+	return ErrDeclined
 }
 
 // run carries the plans out and prints what happened.
@@ -488,17 +500,19 @@ func (c command) run(ctx context.Context, deps ui.Deps, work worker, action Acti
 		fmt.Fprintln(out, r.Plan.Item.Label)
 
 		for _, step := range r.Steps {
-			fmt.Fprintf(out, "  %-12s %s\n", stepWord(step), core.OneLine(step.Step.Command.String()))
+			fmt.Fprintf(out, "  %s %s\n", ui.PadRight(i18n.Text(stepWord(step)), wordColumn),
+				core.OneLine(step.Step.Command.String()))
 		}
 
 		if r.Trash != nil && r.Trash.Outcome == safedelete.OutcomeTrashed {
-			fmt.Fprintf(out, "  %-12s %s\n", "trashed", core.Visible(deps.Env.Tilde(r.Plan.Item.Path)))
+			fmt.Fprintf(out, "  %s %s\n", ui.PadRight(i18n.T("cli.outcome.trashed"), wordColumn),
+				core.Visible(deps.Env.Tilde(r.Plan.Item.Path)))
 		}
 
 		if r.Err != nil {
 			failed++
 
-			fmt.Fprintf(out, "  %-12s %s\n", wordFailed, core.OneLine(r.Err.Error()))
+			fmt.Fprintf(out, "  %s %s\n", ui.PadRight(i18n.Text(wordFailed), wordColumn), core.OneLine(i18n.Text(r.Err.Error())))
 
 			return
 		}
@@ -509,8 +523,8 @@ func (c command) run(ctx context.Context, deps ui.Deps, work worker, action Acti
 		return err
 	}
 
-	fmt.Fprintf(out, "\n%s %s. Log: %s\n", core.Plural(done, "launch agent"), action.Past(),
-		core.Visible(deps.Env.Tilde(safedelete.LogPath(deps.Env))))
+	fmt.Fprintln(out, "\n"+i18n.T("startup.cli_done", "done", action.done(done),
+		"log", core.Visible(deps.Env.Tilde(safedelete.LogPath(deps.Env)))))
 
 	if failed > 0 {
 		return fmt.Errorf("%w: %d", ErrSomeFailed, failed)
@@ -518,3 +532,11 @@ func (c command) run(ctx context.Context, deps ui.Deps, work worker, action Acti
 
 	return nil
 }
+
+// The columns of the text output: the standing and the label of an
+// item, and the word before a command.
+const (
+	standingColumn = 16
+	labelColumn    = 44
+	wordColumn     = 12
+)

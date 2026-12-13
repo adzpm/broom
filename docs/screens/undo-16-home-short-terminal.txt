@@ -9,4 +9,4 @@
 
   Configuration: none
 
-  ↑/k  up   ↓/j  down   enter  open   ?  help   q  quit
+  ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit

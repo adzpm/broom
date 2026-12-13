@@ -3,6 +3,8 @@ package large
 import (
 	"path/filepath"
 	"strings"
+
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // Kind is the type of a file, by its extension.
@@ -24,17 +26,17 @@ var Kinds = []Kind{KindVideo, KindArchive, KindDiskImage, KindInstaller, KindOth
 func (k Kind) String() string {
 	switch k {
 	case KindVideo:
-		return "Video"
+		return i18n.T("large.kind_video")
 	case KindArchive:
-		return "Archive"
+		return i18n.T("large.kind_archive")
 	case KindDiskImage:
-		return "Disk image"
+		return i18n.T("large.kind_disk_image")
 	case KindInstaller:
-		return "Installer"
+		return i18n.T("large.kind_installer")
 	case KindOther:
-		return "Other"
+		return i18n.T("large.kind_other")
 	default:
-		return "Other"
+		return i18n.T("large.kind_other")
 	}
 }
 
@@ -42,17 +44,17 @@ func (k Kind) String() string {
 func (k Kind) Short() string {
 	switch k {
 	case KindVideo:
-		return "video"
+		return i18n.T("large.short_video")
 	case KindArchive:
-		return "archive"
+		return i18n.T("large.short_archive")
 	case KindDiskImage:
-		return "image"
+		return i18n.T("large.short_image")
 	case KindInstaller:
-		return "install"
+		return i18n.T("large.short_installer")
 	case KindOther:
-		return "other"
+		return i18n.T("large.short_other")
 	default:
-		return "other"
+		return i18n.T("large.short_other")
 	}
 }
 

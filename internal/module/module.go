@@ -120,14 +120,24 @@ type Module interface {
 type Setting struct {
 	// Name is the flag name without dashes: "min-size".
 	Name string
+	// Label names the setting in a few words, for the settings screen:
+	// "Large files: at least". In English, as data (i18n.Text).
+	Label string
 	// Usage is one line for --help.
 	Usage string
 	// Default is shown in --help; the module applies it when the
 	// setting is not given.
 	Default string
+	// Check says whether a value can be used, so that the settings
+	// screen and 'broom config set' refuse one the scan would.
+	Check func(value string) error
 }
 
-// Tunable is implemented by a module whose scan takes settings.
+// Tunable is implemented by a module whose scan takes settings. The
+// same settings may be saved in the configuration (config.Config.Modules,
+// under the module's ID and the setting's name): a flag given on the
+// command line wins over a saved value, and a saved value over the
+// default.
 type Tunable interface {
 	Settings() []Setting
 }

@@ -145,3 +145,13 @@ func TestWithoutMotionProgressStillFollowsTheWork(t *testing.T) {
 	assert.InDelta(t, float64(x.findings[0].Size), x.flow.anim.bytes.Pos, 0)
 	assert.Contains(t, stripANSI(x.flow.View(80, 24)), "300 kB so far")
 }
+
+func TestTheMotionSettingIsHonoredAndTheVariableWins(t *testing.T) {
+	t.Setenv(ReducedMotionVar, "")
+	assert.False(t, MotionFromSettings("off", false))
+	assert.True(t, MotionFromSettings("on", true), "on is on, whatever macOS says")
+	assert.False(t, MotionFromSettings("auto", true), "auto follows Reduce motion of macOS")
+
+	t.Setenv(ReducedMotionVar, "1")
+	assert.False(t, MotionFromSettings("on", false), "BROOM_REDUCED_MOTION wins over the setting")
+}

@@ -2,13 +2,13 @@ package large
 
 import (
 	"cmp"
-	"fmt"
 	"path/filepath"
 	"slices"
 	"strings"
 	"time"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
 
@@ -68,7 +68,7 @@ func (s *Screen) group(findings []core.Finding, _ map[string]core.Rule) []*ui.No
 	}
 
 	if len(denied) > 0 {
-		group := &ui.Node{Label: "Could not be read", Expanded: true, Data: deniedGroup{}}
+		group := &ui.Node{Label: i18n.T("large.could_not_be_read"), Expanded: true, Data: deniedGroup{}}
 
 		for _, f := range denied {
 			group.Children = append(group.Children, &ui.Node{
@@ -217,7 +217,7 @@ func (s *Screen) details(n *ui.Node, width int) []string {
 		meta := s.file(data)
 		if meta == nil {
 			add(th.Title.Render(s.deps.Env.Tilde(data.Path)))
-			add(th.Warn.Render(data.Note))
+			add(th.Warn.Render(i18n.Text(data.Note)))
 
 			return lines
 		}
@@ -227,20 +227,19 @@ func (s *Screen) details(n *ui.Node, width int) []string {
 		_, total, _, size := n.Totals()
 
 		add(th.Title.Render(n.Label))
-		add(th.Muted.Render(fmt.Sprintf("%s, %s", core.Plural(total, "file"), core.FormatBytes(size))))
+		add(th.Muted.Render(i18n.N("large.files_size", total, "size", i18n.Bytes(size))))
 
 		if _, ok := data.(deniedGroup); ok {
-			add(th.Warn.Render(core.FullDiskAccessHint))
+			add(th.Warn.Render(i18n.Text(core.FullDiskAccessHint)))
 
 			return lines
 		}
 
-		add(th.Muted.Render("Files " + s.settings.Describe() + ". Press t to change the limits."))
+		add(th.Muted.Render(i18n.T("large.files_matching_hint", "describe", s.settings.Describe())))
 
 		if s.omitted > 0 {
-			add(th.Warn.Render(fmt.Sprintf("Only the first %d of %d files are listed; the other %d take %s. "+
-				"Raise the limits to see the rest.", s.listed, s.listed+s.omitted, s.omitted,
-				core.FormatBytes(s.omittedSize))))
+			add(th.Warn.Render(i18n.N("large.omitted", s.omitted, "listed", s.listed, "total", s.listed+s.omitted,
+				"size", i18n.Bytes(s.omittedSize))))
 		}
 
 		s.mu.Lock()
@@ -248,8 +247,7 @@ func (s *Screen) details(n *ui.Node, width int) []string {
 		s.mu.Unlock()
 
 		if placeholders > 0 {
-			add(th.Muted.Render(core.Plural(placeholders, "file") +
-				" in iCloud and not downloaded to this Mac were left out."))
+			add(th.Muted.Render(i18n.N("large.icloud_left_out", placeholders)))
 		}
 	default:
 		return nil
@@ -264,71 +262,67 @@ func (s *Screen) fileDetails(add func(string), f *core.Finding, meta *File) {
 
 	add(th.Title.Render(filepath.Base(f.Path)))
 	add(th.Muted.Render(s.deps.Env.Tilde(filepath.Dir(f.Path))))
-	add(meta.Kind.String() + th.Muted.Render(" · ") + th.Accent.Render(core.FormatBytes(f.Size)) +
-		th.Muted.Render(" · moved to Trash"))
+	add(meta.Kind.String() + th.Muted.Render(" · ") + th.Accent.Render(i18n.Bytes(f.Size)) +
+		th.Muted.Render(" · "+i18n.T("flow.fate_trash")))
 
 	switch f.RunningApp {
 	case "":
 	case unknownHolder:
-		add(th.Warn.Render("Whether this file is open could not be checked. It is not selected for you."))
+		add(th.Warn.Render(i18n.T("large.open_unknown")))
 	default:
-		add(th.Warn.Render("Open in " + f.RunningApp + ". It is not selected for you; select it on its own " +
-			"row to take it anyway."))
+		add(th.Warn.Render(i18n.T("large.open_in", "app", i18n.Text(f.RunningApp))))
 	}
 
 	if meta.Names > 1 {
-		add(th.Warn.Render(fmt.Sprintf("This file has %d names (hard links). Trashing this one frees no "+
-			"space while another remains.", meta.Names)))
+		add(th.Warn.Render(i18n.N("large.hard_links", meta.Names)))
 	}
 
 	switch meta.Basis {
 	case BasisOpened:
-		add(fmt.Sprintf("Last opened %s, %s, as macOS recorded it.", ago(meta.Age(now)), date(meta.LastUsed)))
+		add(i18n.T("large.last_opened", "ago", ago(meta.Age(now)), "date", date(meta.LastUsed)))
 	case BasisModified:
-		add(fmt.Sprintf("Last changed %s, %s. macOS has no later record of it being opened, so the age goes "+
-			"by the change.", ago(meta.Age(now)), date(meta.LastUsed)))
+		add(i18n.T("large.last_changed", "ago", ago(meta.Age(now)), "date", date(meta.LastUsed)))
 	case BasisUnknown:
-		add(th.Warn.Render("When it was last used is not known: macOS has no record of it being opened, and " +
-			"its dates do not tell (" + untrusted(meta, now, s.settings.OlderThan) + "). It is never listed as old."))
+		add(th.Warn.Render(i18n.T("large.age_unknown", "why", untrusted(meta, now, s.settings.OlderThan))))
 	}
 
 	var why []string
 	if meta.Large {
-		why = append(why, "large: at least "+core.FormatBytes(s.settings.MinSize))
+		why = append(why, i18n.T("large.why_large", "size", i18n.Bytes(s.settings.MinSize)))
 	}
 
 	if meta.Old {
 		if meta.Basis == BasisOpened {
-			why = append(why, "old: not opened for "+FormatAge(s.settings.OlderThan)+" or more")
+			why = append(why, i18n.T("large.why_old_opened", "age", FormatAge(s.settings.OlderThan)))
 		} else {
-			why = append(why, "old: last changed "+FormatAge(s.settings.OlderThan)+" or more ago")
+			why = append(why, i18n.T("large.why_old_changed", "age", FormatAge(s.settings.OlderThan)))
 		}
 	}
 
-	add(th.Muted.Render("Listed as " + strings.Join(why, ", and ") + ". Modified " + date(meta.Modified) + "."))
+	add(th.Muted.Render(i18n.T("large.listed_as", "why", strings.Join(why, i18n.T("large.and")),
+		"date", date(meta.Modified))))
 }
 
 // untrusted says why a file's own dates do not tell its age.
 func untrusted(f *File, now time.Time, window time.Duration) string {
 	switch {
 	case f.Modified.Before(plausibleSince):
-		return "it says it was changed in " + f.Modified.UTC().Format("2006") + ", as files unpacked from " +
-			"archives often do"
+		return i18n.T("large.untrusted_year", "year", f.Modified.UTC().Format("2006"))
 	case now.Sub(f.Changed) < window:
-		return "it was moved, copied or changed here on " + date(f.Changed)
+		return i18n.T("large.untrusted_moved", "date", date(f.Changed))
 	default:
-		return "its dates disagree"
+		return i18n.T("large.untrusted_disagree")
 	}
 }
 
 // ago renders an age as a time in the past.
 func ago(d time.Duration) string {
 	if d < day {
-		return "today"
+		return i18n.T("large.today")
 	}
 
-	return FormatAge(d) + " ago"
+	return i18n.T("large.ago", "age", FormatAge(d))
 }
 
-// date renders a day for the details pane.
-func date(t time.Time) string { return t.In(time.Local).Format("2 Jan 2006") } //nolint:gosmopolitan // the user's day
+// date renders a day for the details pane, in the user's time zone.
+func date(t time.Time) string { return i18n.Date(t.In(time.Local)) } //nolint:gosmopolitan // the user's day

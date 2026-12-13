@@ -1,0 +1,36 @@
+ ДОМ    ~  ПЕСОЧНИЦА                         y  да, очистить                     ██ ██  ██
+ ДИСК   свободно 163 ГБ из 494 ГБ            n/esc  назад                       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ ЗАПУСК пока не было                         ?  справка                        ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ СЕЙЧАС Очистка от мусора · подтверждение                                     ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ОЧИСТИТЬ 21 ОБЪЕКТ · ≈ 83 МБ
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ МБ
+
+  Удаляется навсегда  21 объект  ≈ 83 МБ
+
+     12 МБ  ~/Library/Caches/com.spotify.client
+    5,2 МБ  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 МБ  ~/Library/Caches/com.example.editor
+    1,9 МБ  ~/Library/Caches/com.gone.painter
+    463 КБ  ~/Library/Logs/Example App
+    123 КБ  ~/Library/Logs/zoom.us
+     94 КБ  ~/Library/Logs/Example Editor
+     41 КБ  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+    2,2 МБ  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1,5 МБ  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 МБ  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4,1 МБ  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    7,2 МБ  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    8,2 МБ  ~/Library/Caches/Homebrew/downloads
+    3,4 МБ  ~/.npm/_cacache
+     33 КБ  ~/.npm/_logs
+    1,1 МБ  ~/Library/Caches/pip/http-v2
+    5,2 МБ  ~/Library/Caches/go-build
+  Показаны 1–18 из 21. Прокручивайте стрелками, чтобы увидеть все.
+
+  ┏━━━━━━━━━━━━━┓   ┌──────────┐
+  ┃ y  ОЧИСТИТЬ ┃   │ n  НАЗАД │
+  ┗━━━━━━━━━━━━━┛   └──────────┘

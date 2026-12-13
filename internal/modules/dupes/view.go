@@ -2,7 +2,6 @@ package dupes
 
 import (
 	"errors"
-	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -10,6 +9,7 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -23,8 +23,6 @@ const (
 	sizeColumn = 8
 	// dateLayout is how creation and modification dates are shown.
 	dateLayout = "2006-01-02"
-	// undoHint tells how copies come back.
-	undoHint = "To bring them back: broom undo"
 )
 
 // View renders the screen into width by height.
@@ -77,10 +75,9 @@ func (s *Screen) wrapped(text string, render func(...string) string) []string {
 func (s *Screen) viewSetup() []string {
 	th := s.theme
 
-	lines := s.wrapped("Finds files that are byte for byte identical. One copy of each always stays "+
-		"where it is; the others can be moved to the Trash.", th.Text.Render)
+	lines := s.wrapped(i18n.T("dupes.intro"), th.Text.Render)
 	lines = append([]string{""}, lines...)
-	lines = append(lines, "", margin+th.Heading("Folders to search"))
+	lines = append(lines, "", margin+th.Heading(i18n.T("dupes.folders_to_search")))
 
 	band := s.band.Row(s.cursor)
 
@@ -94,21 +91,20 @@ func (s *Screen) viewSetup() []string {
 	}
 
 	if len(s.opts.Folders) == 0 {
-		lines = append(lines, margin+th.Muted.Render("none: press a to add one"))
+		lines = append(lines, margin+th.Muted.Render(i18n.T("dupes.no_folders")))
 	}
 
 	lines = append(lines, "",
-		margin+th.Title.Render("Smallest file ")+" "+sizeLabel(s.opts.MinSize)+
-			th.Muted.Render("   - and + change it"),
+		margin+th.Title.Render(i18n.T("dupes.smallest_file"))+"  "+sizeLabel(s.opts.MinSize)+
+			th.Muted.Render("   "+i18n.T("dupes.change_size")),
 		"")
 
-	lines = append(lines, s.wrapped("Left out unless you add them: "+LeftOut+".", th.Muted.Render)...)
-	lines = append(lines, s.wrapped("Never searched: "+NeverSearched+".", th.Muted.Render)...)
-	lines = append(lines, s.wrapped(ReadsFiles, th.Muted.Render)...)
+	lines = append(lines, s.wrapped(i18n.T("dupes.left_out", "what", i18n.Text(LeftOut)), th.Muted.Render)...)
+	lines = append(lines, s.wrapped(i18n.T("dupes.never_searched", "what", i18n.Text(NeverSearched)), th.Muted.Render)...)
+	lines = append(lines, s.wrapped(i18n.Text(ReadsFiles), th.Muted.Render)...)
 
 	if n := len(s.deps.Config.Exclude); n > 0 {
-		lines = append(lines, margin+th.Muted.Render("Also left out: "+core.Plural(n, "exclusion")+
-			" from the configuration."))
+		lines = append(lines, margin+th.Muted.Render(i18n.N("dupes.also_left_out", n)))
 	}
 
 	lines = append(lines, "")
@@ -117,9 +113,9 @@ func (s *Screen) viewSetup() []string {
 	case s.typing == typingFolder:
 		lines = append(lines, margin+s.input.View())
 	case s.problem != "":
-		lines = append(lines, s.wrapped(s.problem, th.Warn.Render)...)
+		lines = append(lines, s.wrapped(i18n.Text(s.problem), th.Warn.Render)...)
 	case !s.deps.Config.Enabled(RuleID):
-		lines = append(lines, s.wrapped(switchedOff, th.Warn.Render)...)
+		lines = append(lines, s.wrapped(i18n.T("dupes.switched_off", "rule", RuleID), th.Warn.Render)...)
 	}
 
 	return lines
@@ -128,10 +124,10 @@ func (s *Screen) viewSetup() []string {
 // sizeLabel words the smallest file compared.
 func sizeLabel(size int64) string {
 	if size <= 1 {
-		return "any size"
+		return i18n.T("dupes.any_size")
 	}
 
-	return core.FormatBytes(size) + " and more"
+	return i18n.T("dupes.and_more", "size", i18n.Bytes(size))
 }
 
 func (s *Screen) viewSearching() []string {
@@ -145,19 +141,20 @@ func (s *Screen) viewSearching() []string {
 
 	switch p.Phase {
 	case PhaseList:
-		step = fmt.Sprintf("Step 1 of 3 · listing files: %d seen", p.Files)
+		step = i18n.N("dupes.step_list", p.Files)
 	case PhaseSample:
-		step = fmt.Sprintf("Step 2 of 3 · comparing samples: %d of %d files of equal size", p.Done, p.Total)
+		step = i18n.N("dupes.step_sample", p.Total, "done", p.Done)
 		fraction = ratio(p.Done, p.Total)
 	case PhaseRead:
-		step = fmt.Sprintf("Step 3 of 3 · reading whole files: %s of %s (%d of %d files)",
-			core.FormatBytes(p.Bytes), core.FormatBytes(p.BytesTotal), p.Done, p.Total)
+		step = i18n.N("dupes.step_read", p.Total, "done", p.Done, "bytes", i18n.Bytes(p.Bytes),
+			"bytes_total", i18n.Bytes(p.BytesTotal))
 		fraction = ratio(p.Bytes, p.BytesTotal)
 	}
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Heading("Searching") + th.Muted.Render("   nothing is changed on disk"),
+		margin + s.spin.View() + " " + th.Heading(i18n.T("dupes.searching")) +
+			th.Muted.Render("   "+i18n.T("flow.nothing_changed")),
 		"",
 		margin + th.Bar(s.barWidth(), fraction),
 		margin + ui.Fit(step, s.textWidth()),
@@ -212,14 +209,17 @@ func (s *Screen) viewReview() []string {
 func (s *Screen) viewNothing() []string {
 	th := s.theme
 
-	lines := []string{"", margin + th.Heading("No duplicates found"), ""}
+	lines := []string{"", margin + th.Heading(i18n.T("dupes.none_found")), ""}
 	if s.scanErr != nil {
-		lines = []string{"", margin + th.Label("The search failed", th.Bad) + " " + th.Text.Render(s.scanErr.Error()), ""}
+		lines = []string{
+			"", margin + th.Label(i18n.T("dupes.search_failed"), th.Bad) + " " +
+				th.Text.Render(i18n.Text(s.scanErr.Error())), "",
+		}
 	}
 
 	st := s.result.Stats
-	lines = append(lines, margin+th.Muted.Render(fmt.Sprintf("%s seen, %d large enough to compare (%s).",
-		core.Plural(int(st.Files), "file"), st.Compared, sizeLabel(s.result.Options.MinSize))))
+	lines = append(lines, margin+th.Muted.Render(i18n.N("dupes.seen", st.Files, "compared", st.Compared,
+		"size", sizeLabel(s.result.Options.MinSize))))
 
 	return append(lines, s.unsearchedLines()...)
 }
@@ -231,21 +231,22 @@ func (s *Screen) unsearchedLines() []string {
 	var lines []string
 
 	for _, dir := range s.result.Denied {
-		lines = append(lines, margin+th.Bad.Render("no access  ")+
-			ui.FitMiddle(s.show(dir), s.textWidth()-len("no access  ")))
+		mark := i18n.T("dupes.no_access") + "  "
+		lines = append(lines, margin+th.Bad.Render(mark)+
+			ui.FitMiddle(s.show(dir), s.textWidth()-ui.StringWidth(mark)))
 	}
 
 	for _, u := range s.result.Unsearched {
-		lines = append(lines, margin+ui.FitMiddle(s.show(u.Path)+th.Warn.Render("  "+u.Why), s.textWidth()))
+		lines = append(lines, margin+ui.FitMiddle(s.show(u.Path)+th.Warn.Render("  "+i18n.Text(u.Why)), s.textWidth()))
 	}
 
 	if len(lines) > 0 {
-		lines = append([]string{"", margin + th.Heading("Not searched")}, lines...)
+		lines = append([]string{"", margin + th.Heading(i18n.T("dupes.not_searched"))}, lines...)
 	}
 
 	if len(s.result.Denied) > 0 {
 		lines = append(lines, "")
-		lines = append(lines, s.wrapped(core.FullDiskAccessHint, th.Warn.Render)...)
+		lines = append(lines, s.wrapped(i18n.Text(core.FullDiskAccessHint), th.Warn.Render)...)
 	}
 
 	return lines
@@ -263,15 +264,15 @@ func (s *Screen) totalsLine() string {
 	count, frees := s.selection()
 	extras, _ := s.result.Totals()
 
-	line := " " + th.Band(" ≈ "+core.FormatBytes(frees)+" ", 0) + "  " +
-		th.Label(fmt.Sprintf("Selected %d of %s", count, plural(extras, "extra copy", "extra copies")), th.Title)
+	line := " " + th.Band(" ≈ "+i18n.Bytes(frees)+" ", 0) + "  " +
+		th.Label(i18n.N("dupes.selected_of", extras, "checked", count), th.Title)
 
 	// One remark fits beside the total: the filter while there is one,
 	// otherwise the folders the search was not let into.
 	if filter := s.tree.Filter(); filter != "" {
-		line += th.Muted.Render("   filter: ") + filter + th.Muted.Render(" (esc clears)")
+		line += th.Muted.Render("   "+i18n.T("flow.filter")+" ") + filter + th.Muted.Render(" "+i18n.T("flow.esc_clears"))
 	} else if n := len(s.result.Denied); n > 0 {
-		line += th.Bad.Render("   ! " + core.Plural(n, "folder") + " not searched: no access")
+		line += th.Bad.Render("   ! " + i18n.N("dupes.folders_no_access", n))
 	}
 
 	return line
@@ -284,7 +285,7 @@ func (s *Screen) details(rows int) []string {
 	var lines []string
 
 	if s.notice != "" {
-		lines = append(lines, s.wrapped(s.notice, th.Accent.Render)...)
+		lines = append(lines, s.wrapped(i18n.Text(s.notice), th.Accent.Render)...)
 	}
 
 	n := s.tree.Current()
@@ -301,13 +302,12 @@ func (s *Screen) details(rows int) []string {
 		lines = append(lines, margin+th.Title.Render(s.show(data.path)))
 
 		if data.denied {
-			lines = append(lines, s.wrapped(core.FullDiskAccessHint, th.Warn.Render)...)
+			lines = append(lines, s.wrapped(i18n.Text(core.FullDiskAccessHint), th.Warn.Render)...)
 		} else {
-			lines = append(lines, margin+th.Warn.Render("Not searched: "+data.why+"."))
+			lines = append(lines, margin+th.Warn.Render(i18n.T("dupes.not_searched_why", "why", i18n.Text(data.why))))
 		}
 	default:
-		lines = append(lines, s.wrapped("Folders the search did not enter. Copies in them are not known, "+
-			"so a file here may have a twin that is not listed.", th.Muted.Render)...)
+		lines = append(lines, s.wrapped(i18n.T("dupes.not_searched_hint"), th.Muted.Render)...)
 	}
 
 	return lines
@@ -318,15 +318,13 @@ func (s *Screen) details(rows int) []string {
 func (s *Screen) groupDetails(g *Group, current *Copy, rows int) []string {
 	th := s.theme
 
-	head := fmt.Sprintf("%s of %s · moving the others frees ≈ %s",
-		plural(len(g.Copies), "identical copy", "identical copies"), core.FormatBytes(g.Size),
-		core.FormatBytes(g.Frees()))
+	head := i18n.N("dupes.group_head", len(g.Copies), "size", i18n.Bytes(g.Size), "frees", i18n.Bytes(g.Frees()))
 
 	// Why it is an estimate is said in full where there is room, and
 	// on the confirmation and the summary in any case.
-	estimate := " (an estimate: APFS clones share blocks)"
+	estimate := " " + i18n.T("dupes.estimate_long")
 	if lipgloss.Width(head+estimate) > s.textWidth() {
-		estimate = " (estimate)"
+		estimate = " " + i18n.T("dupes.estimate_short")
 	}
 
 	lines := []string{margin + ui.Fit(th.Title.Render(head)+th.Muted.Render(estimate), s.textWidth())}
@@ -335,7 +333,9 @@ func (s *Screen) groupDetails(g *Group, current *Copy, rows int) []string {
 		lines = append(lines, s.linkLines(g, current)...)
 	}
 
-	lines = append(lines, margin+th.Muted.Render("         created     modified    path"))
+	lines = append(lines, margin+th.Muted.Render(strings.Repeat(" ", roleWidth()+copyIndent)+
+		ui.PadRight(i18n.T("dupes.col_created"), dateWidth+dateGap)+
+		ui.PadRight(i18n.T("dupes.col_modified"), dateWidth+dateGap)+i18n.T("dupes.col_path")))
 
 	// When the copies do not all fit, the window follows the cursor.
 	room := max(rows-len(lines), 1)
@@ -353,8 +353,8 @@ func (s *Screen) groupDetails(g *Group, current *Copy, rows int) []string {
 	}
 
 	if hidden := len(g.Copies) - (last - first); hidden > 0 {
-		lines = append(lines, margin+th.Muted.Render(fmt.Sprintf("         and %d more: move the cursor to see them",
-			hidden)))
+		lines = append(lines, margin+th.Muted.Render(strings.Repeat(" ", roleWidth()+copyIndent)+
+			i18n.N("dupes.more_copies", hidden)))
 	}
 
 	return lines
@@ -367,14 +367,13 @@ func (s *Screen) linkLines(g *Group, c *Copy) []string {
 
 	if c.Links <= 1 {
 		if g.Marked(c) {
-			return s.wrapped("It has Finder tags or a comment that the copy that stays does not have, and "+
-				"they would go to the Trash with it. It is not selected for you.", th.Warn.Render)
+			return s.wrapped(i18n.T("dupes.marked"), th.Warn.Render)
 		}
 
 		return nil
 	}
 
-	text := fmt.Sprintf("This file has %d names (hard links)", c.Links)
+	text := i18n.N("dupes.links", c.Links)
 
 	if len(c.Others) > 0 {
 		names := make([]string, 0, len(c.Others))
@@ -382,15 +381,14 @@ func (s *Screen) linkLines(g *Group, c *Copy) []string {
 			names = append(names, s.show(other))
 		}
 
-		text += ", also " + strings.Join(names, ", ")
+		text = i18n.N("dupes.links_also", c.Links, "names", strings.Join(names, ", "))
 	}
 
 	if c == g.Keeper() {
-		return s.wrapped(text+".", th.Muted.Render)
+		return s.wrapped(i18n.T("dupes.sentence", "text", text), th.Muted.Render)
 	}
 
-	return s.wrapped(text+". Moving this one frees nothing while the others exist, so it is not "+
-		"selected for you.", th.Warn.Render)
+	return s.wrapped(i18n.T("dupes.links_frees_nothing", "text", text), th.Warn.Render)
 }
 
 // copyLine is one copy in the details: whether it stays, its dates
@@ -398,13 +396,13 @@ func (s *Screen) linkLines(g *Group, c *Copy) []string {
 func (s *Screen) copyLine(g *Group, c *Copy, current bool) string {
 	th := s.theme
 
-	mark, role := "  ", th.Muted.Render("extra")
+	mark, role := "  ", th.Muted.Render(ui.PadRight(i18n.T("dupes.role_extra"), roleWidth()))
 	if current {
 		mark = th.Accent.Render("▸ ")
 	}
 
 	if c == g.Keeper() {
-		role = th.Good.Render(badgeStays)
+		role = th.Good.Render(ui.PadRight(i18n.Text(badgeStays), roleWidth()))
 	}
 
 	prefix := margin + mark + role + "  " + date(c.Born) + "  " + date(c.Modified) + "  "
@@ -419,7 +417,7 @@ func (s *Screen) copyLine(g *Group, c *Copy, current bool) string {
 
 func date(t time.Time) string {
 	if t.IsZero() {
-		return "unknown   "
+		return ui.PadRight(i18n.T("dupes.date_unknown"), dateWidth)
 	}
 
 	return t.Format(dateLayout)
@@ -429,9 +427,8 @@ func date(t time.Time) string {
 func (s *Screen) viewMenu() []string {
 	th := s.theme
 
-	lines := []string{"", margin + th.Heading("Smart selection"), ""}
-	lines = append(lines, s.wrapped("Chooses which copy stays in every group at once, and checks the others. "+
-		"Nothing is moved until you confirm.", th.Muted.Render)...)
+	lines := []string{"", margin + th.Heading(i18n.T("dupes.smart_heading")), ""}
+	lines = append(lines, s.wrapped(i18n.T("dupes.smart_intro"), th.Muted.Render)...)
 	lines = append(lines, "")
 
 	for i, st := range strategies() {
@@ -445,7 +442,7 @@ func (s *Screen) viewMenu() []string {
 
 	if s.tree.Filter() != "" {
 		lines = append(lines, "")
-		lines = append(lines, s.wrapped("A filter is active: only the groups and copies it shows are changed.",
+		lines = append(lines, s.wrapped(i18n.T("dupes.smart_filter"),
 			th.Warn.Render)...)
 	}
 
@@ -504,12 +501,11 @@ func (s *Screen) viewConfirm() []string {
 
 	head := []string{
 		"",
-		margin + th.Heading("Move "+plural(total, "extra copy", "extra copies")+" to the Trash") +
-			th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(size)),
+		margin + th.Heading(i18n.N("dupes.confirm_heading", total)) +
+			th.Muted.Render(" · ") + th.Accent.Render("≈ "+i18n.Bytes(size)),
 	}
 
-	head = append(head, s.wrapped("One copy of each stays where it is. Right before a copy moves, it is "+
-		"compared with the one that stays once more, byte for byte.", th.Muted.Render)...)
+	head = append(head, s.wrapped(i18n.T("dupes.confirm_intro"), th.Muted.Render)...)
 
 	for _, warning := range s.warnings() {
 		for i, l := range ui.Wrap(warning, s.textWidth()-len(warnMark)) {
@@ -523,10 +519,11 @@ func (s *Screen) viewConfirm() []string {
 	}
 
 	if total == 0 {
-		return append(head, "", margin+th.Muted.Render("Nothing left to move. Press n to go back."))
+		return append(head, "", margin+th.Muted.Render(i18n.T("dupes.nothing_left")))
 	}
 
-	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, "move to the Trash", "go back")...)
+	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, i18n.T("dupes.answer_move"),
+		i18n.T("flow.answer_back"))...)
 
 	// Everything that goes is named, between the summary and the keys,
 	// below a blank line.
@@ -540,14 +537,11 @@ func (s *Screen) warnings() []string {
 	var warnings []string
 
 	if n := len(s.refused); n > 0 {
-		warnings = append(warnings, fmt.Sprintf("%s will be left alone: %s",
-			plural(n, "copy", "copies"), refusedReasons(s.refused)))
+		warnings = append(warnings, i18n.N("dupes.left_alone", n, "reasons", refusedReasons(s.refused)))
 	}
 
 	if age := s.deps.Env.Now().Sub(s.scanned); age >= staleAfter {
-		warnings = append(warnings, fmt.Sprintf(
-			"The search is %d minutes old. Go back and press r to search again if anything may have changed.",
-			int(age.Minutes())))
+		warnings = append(warnings, i18n.N("dupes.stale", int(age.Minutes())))
 	}
 
 	return warnings
@@ -559,7 +553,7 @@ func (s *Screen) warnings() []string {
 func (s *Screen) confirmList(rows int) []string {
 	th := s.theme
 
-	note := s.wrapped("Sizes are estimates: APFS clones share blocks. Undo with: broom undo", th.Muted.Render)
+	note := s.wrapped(i18n.T("dupes.confirm_note"), th.Muted.Render)
 
 	s.listRows = max(rows-len(note), 1)
 
@@ -567,9 +561,8 @@ func (s *Screen) confirmList(rows int) []string {
 		s.listRows = max(rows-1, 1)
 		s.listTop = min(max(s.listTop, 0), len(s.list)-s.listRows)
 
-		note = []string{margin + th.Muted.Render(ui.Fit(fmt.Sprintf(
-			"Lines %d to %d of %d. Scroll with the arrow keys to see all of them.",
-			s.listTop+1, s.listTop+s.listRows, len(s.list)), s.textWidth()))}
+		note = []string{margin + th.Muted.Render(ui.Fit(i18n.T("dupes.lines_of",
+			"from", s.listTop+1, "to", s.listTop+s.listRows, "total", len(s.list)), s.textWidth()))}
 	} else {
 		s.listTop = 0
 	}
@@ -582,15 +575,38 @@ func (s *Screen) confirmList(rows int) []string {
 		case l.blank:
 			lines = append(lines, "")
 		case l.stays:
-			prefix := margin + th.Good.Render("stays     ") + strings.Repeat(" ", sizeColumn) + "  "
+			prefix := margin + th.Good.Render(ui.PadRight(i18n.Text(badgeStays), markWidth())) +
+				strings.Repeat(" ", sizeColumn) + "  "
 			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-lipgloss.Width(prefix)-1))
 		default:
-			prefix := margin + th.Warn.Render("to Trash  ") + padLeft(core.FormatBytes(l.size), sizeColumn) + "  "
+			prefix := margin + th.Warn.Render(ui.PadRight(i18n.T("flow.to_trash"), markWidth())) +
+				padLeft(i18n.Bytes(l.size), sizeColumn) + "  "
 			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-lipgloss.Width(prefix)-1))
 		}
 	}
 
 	return append(lines, note...)
+}
+
+// The columns of the copies of a group: a date in dateLayout and the
+// gap after it, and what comes before the role (the margin's mark and
+// the gap after the role).
+const (
+	dateWidth  = 10
+	dateGap    = 2
+	copyIndent = 4
+)
+
+// roleWidth is the width of the column that says whether a copy stays,
+// as wide as the wider of the two words in the language in force.
+func roleWidth() int {
+	return max(ui.StringWidth(i18n.T("dupes.role_extra")), ui.StringWidth(i18n.Text(badgeStays)))
+}
+
+// markWidth is the width of the mark before a line of the
+// confirmation: it stays, or it goes to the Trash.
+func markWidth() int {
+	return max(ui.StringWidth(i18n.T("flow.to_trash")), ui.StringWidth(i18n.Text(badgeStays))) + 2 //nolint:mnd // a gap
 }
 
 // padLeft right-aligns s in a column of the given width.
@@ -604,13 +620,12 @@ func (s *Screen) viewMoving() []string {
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Heading("Moving to the Trash"),
+		margin + s.spin.View() + " " + th.Heading(i18n.T("dupes.moving")),
 		"",
 		margin + th.Bar(s.barWidth(), ratio(int64(done), int64(total))),
-		margin + th.Muted.Render(fmt.Sprintf("%d of %s compared with the one that stays and dealt with",
-			done, plural(total, "copy", "copies"))),
+		margin + th.Muted.Render(i18n.N("dupes.moving_progress", total, "done", done)),
 		"",
-		margin + "Moved so far ≈ " + core.FormatBytes(moved),
+		margin + i18n.T("dupes.moved_so_far", "size", i18n.Bytes(moved)),
 		margin + th.Muted.Render(ui.FitMiddle(s.show(last), s.textWidth())),
 	}
 }
@@ -649,22 +664,22 @@ func (s *Screen) viewSummary() []string {
 	if s.runErr != nil {
 		return []string{
 			"",
-			margin + th.Label("Nothing was moved", th.Bad),
-			margin + s.runErr.Error(),
+			margin + th.Label(i18n.T("dupes.nothing_moved"), th.Bad),
+			margin + i18n.Text(s.runErr.Error()),
 		}
 	}
 
 	o := tally(s.results)
 
-	head := th.Heading("Done")
+	head := th.Heading(i18n.T("flow.done"))
 	if len(o.left) > 0 || o.canceled > 0 {
-		head = th.Label("Finished with problems", th.Warn)
+		head = th.Label(i18n.T("flow.done_with_problems"), th.Warn)
 	}
 
 	lines := []string{
 		"",
 		margin + head + th.Muted.Render(" · ") +
-			th.Accent.Render(plural(o.moved, "copy", "copies")+" moved to the Trash, ≈ "+core.FormatBytes(o.movedSize)),
+			th.Accent.Render(i18n.N("dupes.moved", o.moved, "size", i18n.Bytes(o.movedSize))),
 		"",
 	}
 
@@ -674,14 +689,14 @@ func (s *Screen) viewSummary() []string {
 		if n > 0 {
 			// The columns are padded by width as it is seen.
 			lines = append(lines, margin+ui.PadRight(label, labelColumn)+" "+
-				ui.PadRight(plural(n, "copy", "copies"), countColumn)+" "+th.Muted.Render(note))
+				ui.PadRight(i18n.N("dupes.copies", n), countColumn)+" "+th.Muted.Render(note))
 		}
 	}
 
-	row("In the Trash", o.moved, "the space is free once the Trash is emptied")
-	row("Skipped", o.skipped, "already gone")
-	row("Canceled", o.canceled, "not touched")
-	row("Left alone", len(o.left), "still where they were")
+	row(i18n.T("dupes.in_the_trash"), o.moved, i18n.T("dupes.in_the_trash_note"))
+	row(i18n.T("flow.outcome_skipped"), o.skipped, i18n.T("flow.outcome_skipped_note"))
+	row(i18n.T("flow.outcome_canceled"), o.canceled, i18n.T("flow.outcome_canceled_note"))
+	row(i18n.T("dupes.left_alone_label"), len(o.left), i18n.T("dupes.left_alone_note"))
 
 	// Leave room for the hints below.
 	const reserved = 6
@@ -690,16 +705,16 @@ func (s *Screen) viewSummary() []string {
 	lines = append(lines, "")
 
 	if noAccess(o.left) {
-		lines = append(lines, s.wrapped(core.FullDiskAccessHint, th.Warn.Render)...)
+		lines = append(lines, s.wrapped(i18n.Text(core.FullDiskAccessHint), th.Warn.Render)...)
 		lines = append(lines, "")
 	}
 
 	if o.moved > 0 {
-		lines = append(lines, margin+th.Title.Render(undoHint))
+		lines = append(lines, margin+th.Title.Render(i18n.T("dupes.undo_hint")))
 	}
 
-	return append(lines, s.wrapped("Freed space is an estimate: APFS clones share blocks. Log: "+
-		s.deps.Env.Tilde(safedelete.LogPath(s.deps.Env)), th.Muted.Render)...)
+	return append(lines, s.wrapped(i18n.T("dupes.freed_estimate", "log",
+		s.deps.Env.Tilde(safedelete.LogPath(s.deps.Env))), th.Muted.Render)...)
 }
 
 // leftAlone lists the copies that stayed where they were and why, in
@@ -710,10 +725,10 @@ func (s *Screen) leftAlone(left []safedelete.Result, room int) []string {
 
 	for i, r := range left {
 		if i == room-1 && len(left) > room {
-			return append(lines, margin+th.Muted.Render(fmt.Sprintf("  and %d more, see the log", len(left)-i)))
+			return append(lines, margin+th.Muted.Render("  "+i18n.N("flow.more_see_log", len(left)-i)))
 		}
 
-		why := " · " + safedelete.Explain(r.Err)
+		why := " · " + ui.Explain(r.Err)
 		path := ui.FitMiddle(s.show(r.Item.Finding.Path), s.textWidth()-len(margin)-lipgloss.Width(why))
 
 		lines = append(lines, margin+margin+th.Bad.Render(path)+th.Muted.Render(why))

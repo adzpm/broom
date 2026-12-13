@@ -1,9 +1,9 @@
  ╱╱ broom   UNDO                                                SANDBOX  2 runs
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ 2026-12-13 16:25:42 · junk  NOTHING LEFT IN THE TRASH     2 items     25 MB
+▶◻ ▾ 2026-12-13 18:08:18 · junk  NOTHING LEFT IN THE TRASH     2 items     25 MB
  ·     ~/Library/Appl…008030-000A51DA3C22802E  RESTORED                    15 MB
  ·     ~/Library/Appl…008030-001C29E82E38802E  NOT IN THE TRASH           9.2 MB
- ◻ ▸ 2026-12-13 16:25:37 · junk  NOTHING LEFT IN THE TRASH     2 items    3.5 MB
+ ◻ ▸ 2026-12-13 18:08:12 · junk  NOTHING LEFT IN THE TRASH     2 items    3.5 MB
  ◻ ▸ Removed permanently  CANNOT BE RESTORED                  21 items     83 MB
 
 
@@ -12,9 +12,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Run of 2026-12-13 16:25:42 · junk
+  Run of 2026-12-13 18:08:18 · junk
   Moved 2 items to the Trash, 25 MB. Still there: 0 items, 0 B.
-  20261213T122542.844195000Z-23517
+  20261213T140818.327091000Z-19114
 
 
 

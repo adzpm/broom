@@ -10,6 +10,7 @@ import (
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/launchd"
 	"github.com/adzpm/broom/internal/safedelete"
 )
@@ -33,13 +34,13 @@ const (
 func (a Action) Verb() string {
 	switch a {
 	case ActDisable:
-		return "Disable"
+		return i18n.T("startup.verb_disable")
 	case ActEnable:
-		return "Enable"
+		return i18n.T("startup.verb_enable")
 	case ActRemove:
-		return "Remove"
+		return i18n.T("startup.verb_remove")
 	default:
-		return "Change"
+		return i18n.T("startup.verb_change")
 	}
 }
 
@@ -54,6 +55,21 @@ func (a Action) Past() string {
 		return "moved to the Trash"
 	default:
 		return "changed"
+	}
+}
+
+// done counts the agents the action was done to: "3 launch agents
+// disabled".
+func (a Action) done(n int) string {
+	switch a {
+	case ActDisable:
+		return i18n.N("startup.done_disable", n)
+	case ActEnable:
+		return i18n.N("startup.done_enable", n)
+	case ActRemove:
+		return i18n.N("startup.done_remove", n)
+	default:
+		return i18n.N("startup.done_change", n)
 	}
 }
 

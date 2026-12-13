@@ -3,13 +3,13 @@ package uninstall
 import (
 	"cmp"
 	"context"
-	"fmt"
 	"slices"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -276,7 +276,7 @@ func groupApp(findings []core.Finding, rules map[string]core.Rule, p plan) []*ui
 	var roots []*ui.Node
 
 	if len(own) > 0 {
-		root := &ui.Node{Label: ownRule.Title, Expanded: true, Children: own, Data: &ownRule}
+		root := &ui.Node{Label: i18n.Text(ownRule.Title), Expanded: true, Children: own, Data: &ownRule}
 		if blocked != "" {
 			root.Badge, root.Tone = blocked, ui.ToneWarn
 		}
@@ -286,7 +286,7 @@ func groupApp(findings []core.Finding, rules map[string]core.Rule, p plan) []*ui
 
 	if len(admin) > 0 {
 		rule := rules[adminID]
-		roots = append(roots, &ui.Node{Label: catAdmin, Expanded: true, Children: admin, Data: &rule})
+		roots = append(roots, &ui.Node{Label: i18n.Text(catAdmin), Expanded: true, Children: admin, Data: &rule})
 	}
 
 	return roots
@@ -339,7 +339,9 @@ func groupOrphans(findings []core.Finding, rules map[string]core.Rule, p plan) [
 	})
 
 	if len(denied) > 0 {
-		roots = append(roots, &ui.Node{Label: "Folders broom could not read", Expanded: true, Children: denied, Data: &rule})
+		roots = append(roots, &ui.Node{
+			Label: i18n.T("uninstall.unreadable_folders"), Expanded: true, Children: denied, Data: &rule,
+		})
 	}
 
 	return roots
@@ -362,11 +364,11 @@ func (s *screen) summary(results []safedelete.Result, rows int) []string {
 		return nil
 	}
 
-	lines := []string{s.theme.Title.Render("In the Trash now:")}
+	lines := []string{s.theme.Title.Render(i18n.T("uninstall.in_trash_now"))}
 
 	for i, path := range paths {
 		if len(lines) == rows-1 && len(paths)-i > 1 {
-			return append(lines, s.theme.Muted.Render(fmt.Sprintf("  and %d more, see the log", len(paths)-i)))
+			return append(lines, s.theme.Muted.Render("  "+i18n.N("flow.more_see_log", len(paths)-i)))
 		}
 
 		lines = append(lines, "  "+path)

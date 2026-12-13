@@ -96,7 +96,7 @@ func TestListCommand(t *testing.T) {
 	assert.Regexp(t, `(?m)^  on\s+Example\s+Example Inc \(EXAMPLE123\), recorded by macOS$`, out)
 	assert.Contains(t, out, "Launch daemons (/Library/LaunchDaemons)")
 	assert.Contains(t, out, "macOS itself: 0 agents and 1 daemon under /System are not listed.")
-	assert.Contains(t, out, "5 items: 3 yours, 1 login, 1 daemons. 1 running, 1 not loaded, 1 on, 1 disabled, 1 broken.")
+	assert.Contains(t, out, "5 items: 3 yours, 1 login, 1 daemon. 1 running, 1 not loaded, 1 on, 1 disabled, 1 broken.")
 	assert.Contains(t, out, "broom startup disable|enable|remove <label>")
 
 	same, err := f.cli("", false, "list")

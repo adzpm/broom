@@ -1,0 +1,24 @@
+ ╱╱ broom   SETTINGS                                                  SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RULES
+
+  A rule that is off is never scanned and nothing under it is removed.
+  Switching a rule off only adds protection.
+
+▶◼ ▾ Junk cleanup                                                       50 items
+ ◼     Application caches
+ ◼     Application logs
+ ◼     Crash and diagnostic reports
+ ◼     Trash
+ ◼     Safari cache
+ ◼     Chrome cache
+ ◼     Chrome history
+ ◼     Chrome cookies
+ ◼     Chrome sessions
+ ◼     Edge cache
+ ◼     Edge history
+ ◼     Edge cookies
+ ◼     Edge sessions
+
+  space  on/off   enter  expand   esc  back   ?  help

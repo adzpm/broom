@@ -16,6 +16,7 @@ import (
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/history"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/shell"
@@ -302,7 +303,7 @@ func (a *App) undoList(ctx context.Context, s session, o history.Overview, opts 
 		return nil, nil //nolint:nilnil // the list was all there was to do
 	}
 
-	fmt.Fprintf(a.out, "\nRestore which run? [1-%d, enter for none] ", len(runs))
+	fmt.Fprint(a.out, "\n"+i18n.T("cli.undo.which_run", "last", len(runs))+" ")
 
 	answer, _ := module.Answer(ctx, opts.in)
 	if ctx.Err() != nil {
@@ -329,63 +330,53 @@ func (a *App) undoList(ctx context.Context, s session, o history.Overview, opts 
 
 func (a *App) undoListText(s session, o history.Overview, runs []history.Run) {
 	if len(runs) == 0 {
-		fmt.Fprintln(a.out, "Nothing to undo: broom has not moved anything to the Trash.")
+		fmt.Fprintln(a.out, i18n.T("cli.undo.nothing"))
 	} else {
-		fmt.Fprintln(a.out, "Runs that moved entries to the Trash, most recent first:")
+		fmt.Fprintln(a.out, i18n.T("cli.undo.runs"))
 		fmt.Fprintln(a.out)
-		fmt.Fprintf(a.out, "%3s  %-19s  %-10s %-18s %-20s %s\n",
-			"#", "When", "Module", "Trashed", "Still in the Trash", "Run")
+		fmt.Fprintf(a.out, "%3s  %s  %s %s %s %s\n", "#", pad(i18n.T("cli.undo.col_when"), whenColumn),
+			pad(i18n.T("cli.undo.col_module"), moduleColumn), pad(i18n.T("cli.undo.col_trashed"), trashedColumn),
+			pad(i18n.T("cli.undo.col_in_trash"), inTrashColumn), i18n.T("cli.undo.col_run"))
 	}
 
 	for i, run := range runs {
 		left, leftSize := run.InTrash()
 
-		fmt.Fprintf(a.out, "%3d  %-19s  %-10s %-18s %-20s %s\n", i+1, history.When(s.env, run.Time),
-			core.OneLine(run.Module()),
-			core.Plural(len(run.Entries), "item")+", "+core.FormatBytes(run.Size()),
-			core.Plural(left, "item")+", "+core.FormatBytes(leftSize), core.OneLine(run.ID))
+		fmt.Fprintf(a.out, "%3d  %s  %s %s %s %s\n", i+1, pad(history.When(s.env, run.Time), whenColumn),
+			pad(core.OneLine(run.Module()), moduleColumn),
+			pad(i18n.N("flow.items", len(run.Entries))+", "+i18n.Bytes(run.Size()), trashedColumn),
+			pad(i18n.N("flow.items", left)+", "+i18n.Bytes(leftSize), inTrashColumn), core.OneLine(run.ID))
 	}
 
 	if more := len(o.Runs) - len(runs); more > 0 {
-		fmt.Fprintf(a.out, "\n%s not shown; list them with --all.\n", core.Plural(more, "older run"))
+		fmt.Fprintln(a.out, "\n"+i18n.N("cli.undo.older_not_shown", more))
 	}
 
 	if o.PermanentOnly > 0 {
-		fmt.Fprintf(a.out, "\n%s removed entries permanently and moved nothing to the Trash: nothing to restore there.\n",
-			core.Plural(o.PermanentOnly, "other run"))
+		fmt.Fprintln(a.out, "\n"+i18n.N("cli.undo.permanent_only", o.PermanentOnly))
 	}
 
 	if o.Unread > 0 {
-		fmt.Fprintf(a.out, "\n%s of the log could not be read and %s skipped.\n",
-			core.Plural(o.Unread, "line"), wasWere(o.Unread))
+		fmt.Fprintln(a.out, "\n"+i18n.N("cli.undo.unread_lines", o.Unread))
 	}
 
 	if o.NoAccess() {
-		fmt.Fprintln(a.out, "\nThe Trash could not be looked into. "+core.FullDiskAccessHint)
+		fmt.Fprintln(a.out, "\n"+i18n.T("cli.undo.trash_unreadable", "hint", i18n.Text(core.FullDiskAccessHint)))
 	}
 
 	if len(runs) > 0 {
-		fmt.Fprintln(a.out, "\nRestore a run with 'broom undo --run <run>', the most recent one with 'broom undo --last',")
-		fmt.Fprintln(a.out, "single entries with 'broom undo <original path>'. Add --dry-run to look first.")
+		fmt.Fprintln(a.out, "\n"+i18n.T("cli.undo.how"))
 	}
 }
 
-// counted is core.Plural for words that do not take an s.
-func counted(n int, one, many string) string {
-	if n == 1 {
-		return "1 " + one
-	}
-
-	return strconv.Itoa(n) + " " + many
-}
-
-func wasWere(n int) string {
-	if n == 1 {
-		return "was"
-	}
-
-	return "were"
-}
+// The columns of the list of runs.
+const (
+	whenColumn    = 19
+	moduleColumn  = 10
+	trashedColumn = 18
+	inTrashColumn = 20
+	undoColumn    = 15
+)
 
 // undoLine prints one line about an entry: what happens, its size,
 // the path, and a remark.
@@ -394,7 +385,7 @@ func (a *App) undoLine(what, size, path, note string) {
 		note = "  [" + note + "]"
 	}
 
-	fmt.Fprintf(a.out, "%-15s %8s  %s%s\n", what, size, path, note)
+	fmt.Fprintf(a.out, "%s %s  %s%s\n", pad(what, undoColumn), padLeft(size, sizeColumn), path, note)
 }
 
 // undoText restores a choice with the plan, the question and the
@@ -403,8 +394,8 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 	offered, rest := split(chosen.entries)
 
 	if chosen.run != nil {
-		fmt.Fprintf(a.out, "Run of %s (%s, %s):\n\n",
-			history.When(s.env, chosen.run.Time), core.OneLine(chosen.run.Module()), core.OneLine(chosen.run.ID))
+		fmt.Fprintln(a.out, i18n.T("cli.undo.run_of", "when", history.When(s.env, chosen.run.Time),
+			"module", core.OneLine(chosen.run.Module()), "run", core.OneLine(chosen.run.ID))+"\n")
 	}
 
 	plan := chosen.overview.Plan(s.engine, offered, opts.keepBoth)
@@ -413,8 +404,7 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 	// Without --keep-both, a terminal is asked about the entries whose
 	// place is taken.
 	if taken := occupied(plan.Checks); taken > 0 && !opts.keepBoth && !opts.dryRun && !opts.yes && a.interactive() {
-		fmt.Fprintf(a.out, "\n%s something else at the original path now. Restore next to it under a new name? [y/N] ",
-			counted(taken, "entry has", "entries have"))
+		fmt.Fprint(a.out, "\n"+i18n.N("cli.undo.occupied_question", taken)+" ")
 
 		if yes(ctx, opts.in) {
 			fmt.Fprintln(a.out)
@@ -427,7 +417,7 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 	a.undoRest(s, rest, chosen.removed)
 
 	accepted, size := acceptedRestores(plan.Checks)
-	summary := fmt.Sprintf("%s, ≈ %s", core.Plural(len(accepted), "item"), core.FormatBytes(size))
+	summary := i18n.T("cli.clean.summary", "items", i18n.N("flow.items", len(accepted)), "size", i18n.Bytes(size))
 
 	switch {
 	case len(accepted) == 0:
@@ -435,7 +425,7 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 
 		return nothingToRestore(s, plan, rest)
 	case opts.dryRun:
-		fmt.Fprintf(a.out, "\nDry run: %s would be restored. Nothing was changed.\n", summary)
+		fmt.Fprintln(a.out, "\n"+i18n.T("cli.undo.dry_run", "summary", summary))
 
 		// A dry run ends the way the real run would.
 		return namedNotRestored(s, chosen, plan, rest, nil)
@@ -446,7 +436,7 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 			return ErrUndoNeedYes
 		}
 
-		fmt.Fprintf(a.out, "\nRestore %s? [y/N] ", summary)
+		fmt.Fprint(a.out, "\n"+i18n.T("cli.undo.question", "summary", summary)+" ")
 
 		if !yes(ctx, opts.in) {
 			if ctx.Err() != nil {
@@ -575,20 +565,21 @@ func undoKey(entry safedelete.Trashed) string {
 // back, with the reason, and what the same run removed for good.
 func (a *App) undoRest(s session, rest []history.Entry, removed []safedelete.Removed) {
 	for _, entry := range rest {
-		what, reason := "not restorable", core.OneLine(entry.Reason())
+		what, reason := i18n.T("cli.undo.not_restorable"), core.OneLine(entry.Why())
 
 		switch {
 		case entry.InTrash():
-			what, reason = "leave in Trash", why(entry.Check.Err)
+			what, reason = i18n.T("cli.undo.leave_in_trash"), why(entry.Check.Err)
 		case entry.RestoredAs() != "":
-			reason += ", as " + s.shown(entry.RestoredAs())
+			reason = i18n.T("cli.undo.restored_as", "reason", reason, "path", s.shown(entry.RestoredAs()))
 		}
 
-		a.undoLine(what, core.FormatBytes(entry.Size), s.shown(entry.Path), reason)
+		a.undoLine(what, i18n.Bytes(entry.Size), s.shown(entry.Path), reason)
 	}
 
 	for _, gone := range removed {
-		a.undoLine("not restorable", core.FormatBytes(gone.Size), s.shown(gone.Path), "removed permanently")
+		a.undoLine(i18n.T("cli.undo.not_restorable"), i18n.Bytes(gone.Size), s.shown(gone.Path),
+			i18n.T("flow.fate_permanent"))
 	}
 }
 
@@ -655,28 +646,28 @@ func (a *App) undoPlan(s session, plan history.Plan, keepBoth bool) {
 
 	for i, c := range plan.Checks {
 		entry := c.Item.Entry
-		size := core.FormatBytes(entry.Size)
+		size := i18n.Bytes(entry.Size)
+		restore := i18n.T("cli.undo.would_restore")
 
 		switch {
 		case c.Err == nil && c.Dest != entry.Path:
-			a.undoLine("would restore", size, s.shown(c.Dest), s.shown(entry.Path)+" is taken")
+			a.undoLine(restore, size, s.shown(c.Dest), i18n.T("cli.undo.is_taken", "path", s.shown(entry.Path)))
 		case c.Err == nil && plan.Entries[i].Pulled:
-			a.undoLine("would restore", size, s.shown(entry.Path),
-				"the folder of an entry below: it is in the Trash too and comes back first, with all it holds")
+			a.undoLine(restore, size, s.shown(entry.Path), i18n.T("cli.undo.pulled"))
 		case c.Err == nil:
-			a.undoLine("would restore", size, s.shown(entry.Path), "")
+			a.undoLine(restore, size, s.shown(entry.Path), "")
 		case errors.Is(c.Err, safedelete.ErrOccupied) && !keepBoth:
-			a.undoLine("leave in Trash", size, s.shown(entry.Path),
-				why(c.Err)+"; --keep-both restores it next to that")
+			a.undoLine(i18n.T("cli.undo.leave_in_trash"), size, s.shown(entry.Path),
+				i18n.T("cli.undo.keep_both_hint", "reason", why(c.Err)))
 		default:
-			a.undoLine("leave in Trash", size, s.shown(entry.Path), why(c.Err))
+			a.undoLine(i18n.T("cli.undo.leave_in_trash"), size, s.shown(entry.Path), why(c.Err))
 		}
 
 		for _, dir := range c.Create {
 			if c.Err == nil && !made[dir] {
 				made[dir] = true
 
-				a.undoLine("would create", "", s.shown(dir), "a folder that is gone")
+				a.undoLine(i18n.T("cli.undo.would_create"), "", s.shown(dir), i18n.T("cli.undo.folder_gone"))
 			}
 		}
 	}
@@ -702,7 +693,7 @@ func (a *App) undoRun(
 		for _, dir := range r.Created {
 			extra++
 
-			a.undoLine("created", "", s.shown(dir), "")
+			a.undoLine(i18n.T("cli.undo.created"), "", s.shown(dir), "")
 		}
 
 		switch r.Outcome {
@@ -711,7 +702,7 @@ func (a *App) undoRun(
 			size += entry.Size
 			ran.back[undoKey(entry)] = true
 
-			a.undoLine(string(r.Outcome), core.FormatBytes(entry.Size), s.shown(r.Dest), "")
+			a.undoLine(restoreWord(r.Outcome), i18n.Bytes(entry.Size), s.shown(r.Dest), "")
 
 			return
 		case safedelete.RestoreFailed, safedelete.RestoreRefused:
@@ -721,19 +712,19 @@ func (a *App) undoRun(
 
 		ran.why[undoKey(entry)] = why(r.Err)
 
-		a.undoLine(string(r.Outcome), core.FormatBytes(entry.Size), s.shown(entry.Path), why(r.Err))
+		a.undoLine(restoreWord(r.Outcome), i18n.Bytes(entry.Size), s.shown(entry.Path), why(r.Err))
 	})
 	if err != nil {
 		return nil, err
 	}
 
-	fmt.Fprintf(a.out, "\nRestored %s, ≈ %s.", core.Plural(done, "item"), core.FormatBytes(size))
+	fmt.Fprint(a.out, "\n"+i18n.N("cli.undo.restored", done, "size", i18n.Bytes(size)))
 
 	if extra > 0 {
-		fmt.Fprintf(a.out, " %s made again.", counted(extra, "folder was", "folders were"))
+		fmt.Fprint(a.out, " "+i18n.N("cli.undo.folders_made", extra))
 	}
 
-	fmt.Fprintf(a.out, " Log: %s\n", s.shown(safedelete.LogPath(s.env)))
+	fmt.Fprintln(a.out, " "+i18n.T("cli.undo.log", "log", s.shown(safedelete.LogPath(s.env))))
 
 	if bad > 0 {
 		return ran, fmt.Errorf("%w: %d", ErrSomeNotRestored, bad)

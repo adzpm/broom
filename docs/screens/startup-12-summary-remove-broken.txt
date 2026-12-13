@@ -1,7 +1,7 @@
  ╱╱ broom   STARTUP ITEMS                                         SANDBOX  done
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  DONE · 1 moved to the Trash
+  DONE · 1 launch agent moved to the Trash
 
   ok  org.oldtool.helper  unloaded and moved to the Trash
       ran: launchctl bootout gui/501/org.oldtool.helper

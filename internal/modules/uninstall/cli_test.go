@@ -295,11 +295,11 @@ func TestSwitchForAnApplicationThatIsGoneIsAWarning(t *testing.T) {
 	require.NoError(t, json.Unmarshal([]byte(raw), &parsed))
 	assert.Equal(t, []string{"uninstall-com-gone-app"}, parsed.AbsentRules)
 
-	// A misspelled rule of the junk module stops everything, as before.
+	// A misspelled rule of the junk module stops cleaning, as before.
 	require.NoError(t, os.WriteFile(e.ConfigPath(),
 		[]byte(`{"rules": {"uninstall-com-gone-app": false, "user-cachez": false}}`), 0o644))
 
-	_, err = run(t, e, "scan")
+	_, err = run(t, e, "clean", "--yes")
 	require.ErrorIs(t, err, config.ErrUnknownRule)
 	assert.Contains(t, err.Error(), "user-cachez")
 	assert.NotContains(t, err.Error(), "uninstall-com-gone-app")

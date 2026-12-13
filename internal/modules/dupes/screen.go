@@ -2,7 +2,6 @@ package dupes
 
 import (
 	"context"
-	"fmt"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -14,6 +13,7 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -150,17 +150,17 @@ func (s *Screen) Busy() bool { return s.state == stateMoving }
 func (s *Screen) Status() string {
 	switch s.state {
 	case stateSetup:
-		return "choose folders"
+		return i18n.T("dupes.status_setup")
 	case stateSearching:
-		return "searching"
+		return i18n.T("dupes.status_searching")
 	case stateReview:
-		return fmt.Sprintf("searched in %.1fs", s.took.Seconds())
+		return i18n.T("dupes.status_searched", "seconds", i18n.Decimal(s.took.Seconds(), 1))
 	case stateConfirm:
-		return "confirm"
+		return i18n.T("flow.status_confirm")
 	case stateMoving:
-		return "moving to the Trash"
+		return i18n.T("dupes.status_moving")
 	case stateSummary:
-		return "done"
+		return i18n.T("flow.status_done")
 	default:
 		return ""
 	}
@@ -410,7 +410,7 @@ func (s *Screen) setupKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 
 			return s, nil
 		case len(s.opts.Folders) == 0:
-			s.problem = "Add a folder to search first."
+			s.problem = i18n.T("dupes.add_folder_first")
 
 			return s, nil
 		}
@@ -423,7 +423,7 @@ func (s *Screen) setupKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		s.cursor = min(s.cursor+1, max(len(s.opts.Folders)-1, 0))
 		s.band.To(s.cursor)
 	case key.Matches(msg, s.keys.Add):
-		return s, s.ask(typingFolder, "Folder: ", "~/")
+		return s, s.ask(typingFolder, i18n.T("dupes.prompt_folder")+" ", "~/")
 	case key.Matches(msg, s.keys.Drop):
 		if s.cursor < len(s.opts.Folders) {
 			s.opts.Folders = slices.Delete(s.opts.Folders, s.cursor, s.cursor+1)

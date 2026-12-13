@@ -1,14 +1,15 @@
 package startup
 
 import (
-	"fmt"
 	"slices"
+	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"charm.land/lipgloss/v2"
 
-	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/launchd"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
@@ -26,15 +27,6 @@ const (
 	paneRows = 8
 	// margin is the left indent of text blocks.
 	margin = "  "
-	// sandboxNotice says where the commands of a sandbox run go.
-	sandboxNotice = "Sandbox: the commands go to a simulated launchd, not to the real one."
-	// storeSource names where login items are read from, and
-	// storeCaveat says what that is worth.
-	storeSource = "the background items store of macOS (undocumented format)"
-	storeCaveat = "The list is read from the store System Settings uses; Apple does not document " +
-		"its format, so it may be incomplete."
-	// settingsPath is where login items are switched.
-	settingsPath = "System Settings > General > Login Items & Extensions"
 )
 
 // View renders the screen into width by height.
@@ -83,11 +75,11 @@ func (s *screen) viewScanning() []string {
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Heading("Reading startup items") +
-			th.Muted.Render("  nothing is changed"),
+		margin + s.spin.View() + " " + th.Heading(i18n.T("startup.reading")) +
+			th.Muted.Render("  "+i18n.T("flow.nothing_changed")),
 		"",
 		margin + th.Bar(s.barWidth(), fraction),
-		margin + th.Muted.Render(fmt.Sprintf("%d of %d looked at", done, total)),
+		margin + th.Muted.Render(i18n.T("startup.looked_at", "done", done, "total", total)),
 		"",
 		margin + th.Muted.Render(current),
 	}
@@ -97,9 +89,12 @@ func (s *screen) viewReview() string {
 	th := s.theme
 
 	if len(s.inv.Items) == 0 {
-		lines := []string{"", margin + th.Heading("Nothing here starts by itself"), ""}
+		lines := []string{"", margin + th.Heading(i18n.T("startup.nothing")), ""}
 		if s.scanErr != nil {
-			lines = []string{"", margin + th.Label("The scan failed", th.Bad) + " " + th.Text.Render(s.scanErr.Error()), ""}
+			lines = []string{
+				"", margin + th.Label(i18n.T("flow.scan_failed"), th.Bad) + " " +
+					th.Text.Render(i18n.Text(s.scanErr.Error())), "",
+			}
 		}
 
 		for _, note := range s.inv.Notes {
@@ -176,38 +171,38 @@ func (s *screen) bottomLine() string {
 
 	for _, kind := range kinds {
 		if n := s.inv.Count(kind); n > 0 {
-			parts = append(parts, fmt.Sprintf("%d %s", n, kind.short()))
+			parts = append(parts, kind.short(n))
 		}
 	}
 
 	line := " " + th.Title.Render(strings.Join(parts, th.Muted.Render(" · ")))
 
 	if checked, _, _, _ := s.tree.Totals(); checked > 0 {
-		line += th.Muted.Render("   ") + th.Accent.Render(fmt.Sprintf("%d selected", checked))
+		line += th.Muted.Render("   ") + th.Accent.Render(i18n.N("startup.selected", checked))
 	}
 
 	if filter := s.tree.Filter(); filter != "" {
-		line += th.Muted.Render("   filter: ") + filter + th.Muted.Render(" (esc clears)")
+		line += th.Muted.Render("   "+i18n.T("flow.filter")+" ") + filter + th.Muted.Render(" "+i18n.T("flow.esc_clears"))
 	}
 
 	return line
 }
 
-// short names the kind in the bottom line.
-func (k Kind) short() string {
+// short counts the items of a kind in the bottom line.
+func (k Kind) short(n int) string {
 	switch k {
 	case KindUserAgent:
-		return "yours"
+		return i18n.N("startup.short_yours", n)
 	case KindLoginItem:
-		return "login"
+		return i18n.N("startup.short_login", n)
 	case KindBackground:
-		return "in apps"
+		return i18n.N("startup.short_in_apps", n)
 	case KindGlobalAgent:
-		return "agents for all"
+		return i18n.N("startup.short_agents_for_all", n)
 	case KindGlobalDaemon:
-		return "daemons"
+		return i18n.N("startup.short_daemons", n)
 	default:
-		return "other"
+		return i18n.N("startup.short_other", n)
 	}
 }
 
@@ -215,39 +210,35 @@ func (k Kind) short() string {
 func (k Kind) one() string {
 	switch k {
 	case KindUserAgent:
-		return "launch agent of yours"
+		return i18n.T("startup.one_user_agent")
 	case KindLoginItem:
-		return "login item"
+		return i18n.T("startup.one_login_item")
 	case KindBackground:
-		return "background item of an application"
+		return i18n.T("startup.one_background")
 	case KindGlobalAgent:
-		return "launch agent for all users"
+		return i18n.T("startup.one_global_agent")
 	case KindGlobalDaemon:
-		return "launch daemon"
+		return i18n.T("startup.one_global_daemon")
 	default:
-		return "item"
+		return i18n.T("startup.one_item")
 	}
 }
 
 // about says what the items of a kind are and who may change them.
 func (k Kind) about() string {
+	settings, caveat := i18n.T("startup.settings_path"), i18n.T("startup.store_caveat")
+
 	switch k {
 	case KindUserAgent:
-		return "Programs launchd starts for you, from ~/Library/LaunchAgents. They are yours: " +
-			"d switches one off, e on again, x removes one that is broken or empty."
+		return i18n.T("startup.about_user_agents")
 	case KindLoginItem:
-		return "Applications and helpers that open when you log in. broom does not change them: " +
-			"switch them in " + settingsPath + " (o opens it). " + storeCaveat
+		return i18n.T("startup.about_login_items", "settings", settings, "caveat", caveat)
 	case KindBackground:
-		return "Agents and daemons that applications keep inside their own bundle. broom does not " +
-			"change them: switch them in " + settingsPath + " (o opens it). " + storeCaveat
+		return i18n.T("startup.about_background", "settings", settings, "caveat", caveat)
 	case KindGlobalAgent:
-		return "Agents in /Library/LaunchAgents, started for every user of this Mac. They were " +
-			"installed with administrator rights; broom does not change them. Switch them in " +
-			settingsPath + " (o opens it)."
+		return i18n.T("startup.about_global_agents", "settings", settings)
 	case KindGlobalDaemon:
-		return "Daemons in /Library/LaunchDaemons, started with the Mac, as root or a system user. " +
-			"broom does not change them. Switch them in " + settingsPath + " (o opens it)."
+		return i18n.T("startup.about_global_daemons", "settings", settings)
 	default:
 		return ""
 	}
@@ -270,16 +261,15 @@ func (s *screen) pane(width int, full bool) []string {
 	case *Item:
 		lines = s.itemLines(*data, inner, full)
 	case Kind:
-		lines = append(lines, th.Title.Render(data.Title())+
-			th.Muted.Render(" · "+core.Plural(len(n.Children), "item")))
+		lines = append(lines, th.Title.Render(i18n.Text(data.Title()))+
+			th.Muted.Render(" · "+i18n.N("flow.items", len(n.Children))))
 		lines = append(lines, ui.Wrap(th.Muted.Render(data.about()), inner)...)
 	case string:
-		lines = append(lines, th.Warn.Render("Not read"))
-		lines = append(lines, ui.Wrap(data, inner)...)
+		lines = append(lines, th.Warn.Render(i18n.T("startup.not_read")))
+		lines = append(lines, ui.Wrap(i18n.Text(data), inner)...)
 	default:
 		lines = append(lines, th.Title.Render(n.Label))
-		lines = append(lines, ui.Wrap(th.Muted.Render(
-			"Part of macOS: "+n.Badge+". They cannot be changed and broom does not show them."), inner)...)
+		lines = append(lines, ui.Wrap(th.Muted.Render(i18n.T("startup.macos_itself", "what", i18n.Text(n.Badge))), inner)...)
 	}
 
 	for i := range lines {
@@ -296,18 +286,17 @@ func standingPhrase(item Item) string {
 	switch word {
 	case wordRunning:
 		if item.State.PID > 0 {
-			return fmt.Sprintf("running (pid %d)", item.State.PID)
+			return i18n.T("startup.running_pid", "pid", strconv.Itoa(item.State.PID))
 		}
 	case wordLoaded:
-		phrase := "loaded, not running now"
 		if exit := item.State.LastExit; exit != "" && exit != "0" && !strings.HasPrefix(exit, "(") {
-			phrase += ", last exit code " + exit
+			return i18n.T("startup.loaded_exit", "code", exit)
 		}
 
-		return phrase
+		return i18n.T("startup.loaded_not_running")
 	}
 
-	return word
+	return i18n.Text(word)
 }
 
 func (s *screen) tone(tone ui.Tone) lipgloss.Style {
@@ -384,10 +373,10 @@ func (it Item) by() string {
 	}
 
 	if it.Owner != "" {
-		return it.Maker() + " · part of " + it.Owner
+		return i18n.T("startup.part_of", "maker", i18n.Text(it.Maker()), "owner", it.Owner)
 	}
 
-	return it.Maker()
+	return i18n.Text(it.Maker())
 }
 
 // when is what makes a launchd job run; empty for anything else.
@@ -396,22 +385,28 @@ func (it Item) when() string {
 	case !it.Kind.launchdJob() || it.Problem != "" || it.Empty:
 		return ""
 	case it.Kind == KindGlobalDaemon:
-		return it.Job.When("at startup")
+		return i18n.Text(it.Job.When("at startup"))
 	default:
-		return it.Job.When("at login")
+		return i18n.Text(it.Job.When("at login"))
 	}
 }
 
 // fieldNames are the names of the fields of the details, and
 // fieldWidth the column they take: the widest of them as it is seen,
 // and a gap, so that a longer name in another language still fits.
-var fieldNames = []string{"Runs", "By", "When", "File", "From", "Signed", "Says", "Shown"}
+func fieldNames() []string {
+	return []string{
+		i18n.T("startup.field_runs"), i18n.T("startup.field_by"), i18n.T("startup.field_when"),
+		i18n.T("startup.field_file"), i18n.T("startup.field_from"), i18n.T("startup.field_signed"),
+		i18n.T("startup.field_says"), i18n.T("startup.field_shown"),
+	}
+}
 
 func fieldWidth() int {
 	const gap = 2
 
 	widest := 0
-	for _, n := range fieldNames {
+	for _, n := range fieldNames() {
 		widest = max(widest, ui.StringWidth(n))
 	}
 
@@ -445,13 +440,13 @@ func (s *screen) itemLines(item Item, width int, full bool) []string {
 		file += " -> " + item.Link
 	}
 
-	sh.field("Runs", item.runs())
+	sh.field(i18n.T("startup.field_runs"), i18n.Text(item.runs()))
 
 	// Who made it is never cut: "not verified" must not be what a
 	// narrow pane leaves out.
 	if by := item.by(); by != "" {
 		for i, l := range ui.Wrap(by, width-fieldWidth()) {
-			name := "By"
+			name := i18n.T("startup.field_by")
 			if i > 0 {
 				name = ""
 			}
@@ -460,13 +455,13 @@ func (s *screen) itemLines(item Item, width int, full bool) []string {
 		}
 	}
 
-	sh.field("When", item.when())
-	sh.field("File", file)
+	sh.field(i18n.T("startup.field_when"), item.when())
+	sh.field(i18n.T("startup.field_file"), file)
 
 	// Where the item is known from, when that is not a property list
 	// anyone can read: the reader should know how far to trust it.
 	if !item.Kind.launchdJob() {
-		sh.field("From", storeSource)
+		sh.field(i18n.T("startup.field_from"), i18n.T("startup.store_source"))
 	}
 
 	if full {
@@ -479,7 +474,7 @@ func (s *screen) itemLines(item Item, width int, full bool) []string {
 	}
 
 	if full && len(item.Job.Raw) > 0 {
-		sh.lines = append(sh.lines, "", th.Heading("Property list"))
+		sh.lines = append(sh.lines, "", th.Heading(i18n.T("startup.property_list")))
 
 		for _, raw := range item.Job.Raw {
 			sh.lines = append(sh.lines, ui.Wrap(raw, width)...)
@@ -515,37 +510,38 @@ func signatureFields(item Item, field func(name, value string)) {
 	case launchd.SignSigned:
 		// The names are what the signature says. codesign displays
 		// them and checks nothing, and neither does broom.
-		signed := printable(sig.Authority) + ", as the signature says (not verified)"
+		signed := i18n.T("startup.signed_by", "authority", printable(sig.Authority))
 
 		switch {
 		case sig.Adhoc:
-			signed = "ad hoc (no certificate)"
+			signed = i18n.T("startup.signed_adhoc")
 		case !sig.Issued():
-			signed = "with a certificate Apple did not issue, named " + printable(sig.Authority) +
-				": anybody can make one of any name"
+			signed = i18n.T("startup.signed_not_apple", "authority", printable(sig.Authority))
 		}
 
 		if sig.Identifier != "" {
-			signed += " · identifier " + printable(sig.Identifier)
+			signed = i18n.T("startup.signed_identifier", "signed", signed, "identifier", printable(sig.Identifier))
 		}
 
-		field("Signed", signed)
+		field(i18n.T("startup.field_signed"), signed)
 	case launchd.SignUnsigned:
-		field("Signed", "not signed")
+		field(i18n.T("startup.field_signed"), i18n.T("startup.not_signed"))
 	case launchd.SignMissing, launchd.SignUnknown:
 	}
 
 	if len(item.Job.Associated) > 0 {
-		field("Says", "it belongs to "+printable(strings.Join(item.Job.Associated, ", ")))
+		field(i18n.T("startup.field_says"), i18n.T("startup.belongs_to",
+			"ids", printable(strings.Join(item.Job.Associated, ", "))))
 	}
 
 	if item.InSettings && item.Kind.launchdJob() {
-		state := "listed in System Settings, switch on"
+		state := i18n.T("startup.shown_on")
 		if item.SettingsOff {
-			state = "listed in System Settings, switch off"
+			state = i18n.T("startup.shown_off")
 		}
 
-		field("Shown", state+"; read from "+storeSource)
+		field(i18n.T("startup.field_shown"), i18n.T("startup.shown", "state", state,
+			"source", i18n.T("startup.store_source")))
 	}
 }
 
@@ -555,51 +551,50 @@ func alerts(item Item, show func(string) string) []string {
 	var out []string
 
 	if item.Problem != "" {
-		out = append(out, strings.ToUpper(item.Problem[:1])+item.Problem[1:]+".")
+		out = append(out, i18n.T("startup.problem", "problem", capital(i18n.Text(item.Problem))))
 	}
 
 	if item.Empty {
-		out = append(out, "Empty: the file defines nothing, and launchd ignores it.")
+		out = append(out, i18n.T("startup.empty"))
 
 		switch {
 		case item.State.Loaded:
-			out = append(out, "A job of this name is loaded all the same: the file is left alone.")
+			out = append(out, i18n.T("startup.empty_loaded"))
 		case !item.State.Known:
-			out = append(out, "launchd could not be asked whether a job of this name is loaded.")
+			out = append(out, i18n.T("startup.empty_unknown"))
 		}
 	}
 
 	out = append(out, clashAlerts(item, show)...)
 
 	if item.Broken() {
-		out = append(out, "The "+item.GoneWhat+" is gone: "+printable(item.Gone))
+		out = append(out, i18n.T("startup.gone", "what", i18n.Text(item.GoneWhat), "path", printable(item.Gone)))
 
 		if item.State.Running {
-			out = append(out, fmt.Sprintf("It still runs (pid %d): the process outlived its file.", item.State.PID))
+			out = append(out, i18n.T("startup.still_runs", "pid", strconv.Itoa(item.State.PID)))
 		} else if item.State.Loaded {
-			out = append(out, "launchd still has it loaded, and nothing to run.")
+			out = append(out, i18n.T("startup.still_loaded"))
 		}
 	}
 
 	if item.Disabled {
-		out = append(out, "Disabled: launchd will not load it (launchctl disable).")
+		out = append(out, i18n.T("startup.disabled"))
 	}
 
 	if item.SettingsOff {
-		out = append(out, "Switched off in "+settingsPath+".")
+		out = append(out, i18n.T("startup.switched_off_in", "settings", i18n.T("startup.settings_path")))
 	}
 
 	if item.Excluded {
-		out = append(out, "Excluded in the broom configuration: broom leaves it alone.")
+		out = append(out, i18n.T("startup.excluded"))
 	}
 
 	if item.HardLinked() {
-		out = append(out, fmt.Sprintf("The file has %d names (hard links): it may be another service's property "+
-			"list under a second name, so broom leaves it alone.", item.Names))
+		out = append(out, i18n.N("startup.hard_links", item.Names))
 	}
 
 	if item.Link != "" && item.Kind == KindUserAgent && item.Problem == "" {
-		out = append(out, "A symbolic link: shown as what it leads to, and not changed through it.")
+		out = append(out, i18n.T("startup.symlink"))
 	}
 
 	return out
@@ -612,9 +607,9 @@ func clashAlerts(item Item, show func(string) string) []string {
 
 	switch {
 	case item.Foreign != "":
-		out = append(out, "The service loaded under its label comes from "+show(item.Foreign)+".")
+		out = append(out, i18n.T("startup.foreign", "path", show(item.Foreign)))
 	case item.Unsourced:
-		out = append(out, "A service is loaded under its label, and launchd does not say from which file.")
+		out = append(out, i18n.T("startup.unsourced"))
 	}
 
 	// The file the loaded service comes from is named already.
@@ -629,14 +624,14 @@ func clashAlerts(item Item, show func(string) string) []string {
 	if n := len(others); n > 0 {
 		also := show(others[0])
 		if n > 1 {
-			also += fmt.Sprintf(" and %d more", n-1)
+			also = i18n.N("startup.and_more", n-1, "path", also)
 		}
 
-		out = append(out, "Its label is also defined by "+also+".")
+		out = append(out, i18n.T("startup.also_defined", "path", also))
 	}
 
 	if item.Session != "" && !item.Clash() {
-		out = append(out, "Loaded in the background session ("+item.Session+"), which broom does not change.")
+		out = append(out, i18n.T("startup.background_session", "session", item.Session))
 	}
 
 	return out
@@ -646,26 +641,25 @@ func clashAlerts(item Item, show func(string) string) []string {
 func hint(item Item) string {
 	switch {
 	case item.Kind != KindUserAgent:
-		return "broom does not change this one. Switch it in " + settingsPath + " (o opens it)."
+		return i18n.T("startup.hint_not_yours", "settings", i18n.T("startup.settings_path"))
 	case item.Clash():
-		return "broom leaves it alone: a launchctl command names a label, not a file."
+		return i18n.T("startup.hint_clash")
 	case !changeable(item):
-		return "broom leaves this one alone."
+		return i18n.T("startup.hint_alone")
 	case item.Empty && item.State.Known && !item.State.Loaded:
-		return "x moves it to the Trash. Some applications leave an empty file on purpose, " +
-			"so that an old agent is not installed again."
+		return i18n.T("startup.hint_empty")
 	case item.Empty:
-		return "broom leaves this one alone."
+		return i18n.T("startup.hint_alone")
 	case item.Disabled && item.Broken():
-		return "e enables it again. x moves its property list to the Trash."
+		return i18n.T("startup.hint_disabled_broken")
 	case item.Disabled:
-		return "e enables it again."
+		return i18n.T("startup.hint_disabled")
 	case item.Broken():
-		return "x unloads it and moves its property list to the Trash. d only disables it."
+		return i18n.T("startup.hint_broken")
 	case item.SettingsOff:
-		return "Switch it on in " + settingsPath + " (o opens it)."
+		return i18n.T("startup.hint_settings_off", "settings", i18n.T("startup.settings_path"))
 	default:
-		return "d disables it: unloads it now and keeps it from loading again. e undoes that."
+		return i18n.T("startup.hint_default")
 	}
 }
 
@@ -683,7 +677,7 @@ func (s *screen) window(lines []string, top *int, rows int) ([]string, string) {
 		return lines, ""
 	}
 
-	return lines[*top:end], fmt.Sprintf("Lines %d to %d of %d. Scroll with the arrow keys.", *top+1, end, len(lines))
+	return lines[*top:end], i18n.T("startup.lines_of", "from", *top+1, "to", end, "total", len(lines))
 }
 
 func (s *screen) viewDetails() []string {
@@ -715,12 +709,18 @@ func (s *screen) viewDetails() []string {
 // confirmTitle names what is about to happen.
 func confirmTitle(action Action, n int) string {
 	switch {
+	case n == 0 && action == ActDisable:
+		return i18n.T("startup.nothing_to_disable")
+	case n == 0 && action == ActEnable:
+		return i18n.T("startup.nothing_to_enable")
 	case n == 0:
-		return "Nothing to " + strings.ToLower(action.Verb())
+		return i18n.T("startup.nothing_to_remove")
 	case action == ActRemove:
-		return "Move " + core.Plural(n, "property list") + " to the Trash"
+		return i18n.N("startup.confirm_remove", n)
+	case action == ActEnable:
+		return i18n.N("startup.confirm_enable", n)
 	default:
-		return action.Verb() + " " + core.Plural(n, "launch agent")
+		return i18n.N("startup.confirm_disable", n)
 	}
 }
 
@@ -728,13 +728,11 @@ func confirmTitle(action Action, n int) string {
 func promise(action Action) string {
 	switch action {
 	case ActDisable:
-		return "Tells launchd not to load each agent again, and unloads it from this session. " +
-			"Nothing is deleted; e enables it again."
+		return i18n.T("startup.promise_disable")
 	case ActEnable:
-		return "Lets launchd load each agent again, and loads it now."
+		return i18n.T("startup.promise_enable")
 	case ActRemove:
-		return "A broken agent is unloaded first; an empty file has nothing to unload. " +
-			"Nothing is deleted: 'broom undo' puts a property list back."
+		return i18n.T("startup.promise_remove")
 	default:
 		return ""
 	}
@@ -747,7 +745,7 @@ func (s *screen) planLines(p Plan) []string {
 
 	head := th.Title.Render(p.Item.Label)
 	if p.Note != "" {
-		head += th.Muted.Render("  " + p.Note)
+		head += th.Muted.Render("  " + i18n.Text(p.Note))
 	}
 
 	lines := []string{ui.Fit(head, s.textWidth())}
@@ -757,7 +755,7 @@ func (s *screen) planLines(p Plan) []string {
 	}
 
 	if p.Trash != nil {
-		lines = append(lines, whole("move to the Trash: "+s.show(p.Trash.Finding.Path), room)...)
+		lines = append(lines, whole(i18n.T("startup.move_to_trash", "path", s.show(p.Trash.Finding.Path)), room)...)
 	}
 
 	return lines
@@ -822,7 +820,8 @@ func (s *screen) refusedLines() []string {
 			continue
 		}
 
-		for i, l := range ui.Wrap("Left alone: "+p.Item.Label+": "+p.Refused.Error(), s.textWidth()-len(margin)) {
+		for i, l := range ui.Wrap(i18n.T("startup.left_alone", "label", p.Item.Label, "reason", i18n.Text(p.Refused.Error())),
+			s.textWidth()-len(margin)) {
 			mark := margin
 			if i == 0 {
 				mark = "! "
@@ -847,7 +846,7 @@ func (s *screen) viewConfirm() []string {
 		}
 
 		if s.deps.Env.Sandboxed {
-			head = append(head, margin+th.Warn.Render(sandboxNotice))
+			head = append(head, margin+th.Warn.Render(i18n.T("startup.sandbox_notice")))
 		}
 	}
 
@@ -859,9 +858,10 @@ func (s *screen) viewConfirm() []string {
 
 	list = append(list, s.refusedLines()...)
 
-	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, "run now", "go back")...)
+	tail := append([]string{""}, th.Answers(s.height, ui.Seconds(), margin, i18n.T("startup.answer_run"),
+		i18n.T("flow.answer_back"))...)
 	if len(plans) == 0 {
-		tail = []string{"", margin + th.Muted.Render("Nothing to run. Press n to go back.")}
+		tail = []string{"", margin + th.Muted.Render(i18n.T("startup.nothing_to_run"))}
 	}
 
 	// The blank line above the list and the line below it.
@@ -869,7 +869,7 @@ func (s *screen) viewConfirm() []string {
 
 	visible, where := s.window(list, &s.listTop, s.height-len(head)-len(tail)-frame)
 	if where == "" && len(plans) > 0 {
-		where = "Every command is written to the log before it runs."
+		where = i18n.T("startup.logged_first")
 	}
 
 	lines := slices.Concat(head, []string{""})
@@ -895,10 +895,10 @@ func (s *screen) viewWorking() []string {
 
 	return []string{
 		"",
-		margin + s.spin.View() + " " + th.Heading("Working"),
+		margin + s.spin.View() + " " + th.Heading(i18n.T("startup.working")),
 		"",
 		margin + th.Bar(s.barWidth(), fraction),
-		margin + th.Muted.Render(fmt.Sprintf("%d of %d agents", done, total)),
+		margin + th.Muted.Render(i18n.N("startup.agents_progress", total, "done", done)),
 		"",
 		margin + th.Muted.Render(current),
 	}
@@ -909,9 +909,9 @@ func (s *screen) resultLines(r Result) []string {
 	th := s.theme
 	room := s.textWidth() - len(margin) - len(margin)
 
-	mark, style := "ok", th.Good
+	mark, style := i18n.T("startup.ok"), th.Good
 	if r.Err != nil {
-		mark, style = wordFailed, th.Bad
+		mark, style = i18n.Text(wordFailed), th.Bad
 	}
 
 	head := style.Render(mark) + "  " + th.Title.Render(r.Plan.Item.Label)
@@ -919,22 +919,22 @@ func (s *screen) resultLines(r Result) []string {
 	var lines []string
 
 	if r.Err == nil {
-		lines = append(lines, ui.Fit(head+th.Muted.Render("  "+r.Outcome()), s.textWidth()))
+		lines = append(lines, ui.Fit(head+th.Muted.Render("  "+i18n.Text(r.Outcome())), s.textWidth()))
 	} else {
 		lines = append(lines, ui.Fit(head, s.textWidth()))
 
 		// Why it failed is said in full, on as many lines as it takes.
-		for _, l := range ui.Wrap(r.Err.Error(), room) {
+		for _, l := range ui.Wrap(i18n.Text(r.Err.Error()), room) {
 			lines = append(lines, margin+margin+th.Warn.Render(l))
 		}
 	}
 
 	for _, step := range r.Steps {
-		lines = append(lines, whole(stepWord(step)+": "+step.Step.Command.String(), room)...)
+		lines = append(lines, whole(i18n.Text(stepWord(step))+": "+step.Step.Command.String(), room)...)
 	}
 
 	if r.Trash != nil && r.Trash.Outcome == safedelete.OutcomeTrashed {
-		lines = append(lines, whole("in the Trash: "+s.show(r.Trash.TrashPath), room)...)
+		lines = append(lines, whole(i18n.T("startup.in_the_trash", "path", s.show(r.Trash.TrashPath)), room)...)
 	}
 
 	return lines
@@ -946,8 +946,8 @@ func (s *screen) viewSummary() []string {
 	if s.runErr != nil {
 		return []string{
 			"",
-			margin + th.Label("Nothing was changed", th.Bad),
-			margin + s.runErr.Error(),
+			margin + th.Label(i18n.T("startup.nothing_changed"), th.Bad),
+			margin + i18n.Text(s.runErr.Error()),
 		}
 	}
 
@@ -965,16 +965,15 @@ func (s *screen) viewSummary() []string {
 		list = append(list, s.resultLines(r)...)
 	}
 
-	head := th.Heading("Done") + th.Muted.Render(" · ") +
-		th.Accent.Render(fmt.Sprintf("%d %s", done, s.action.Past()))
+	head := th.Heading(i18n.T("flow.done")) + th.Muted.Render(" · ") + th.Accent.Render(s.action.done(done))
 	if failed > 0 {
-		head = th.Label("Finished with problems", th.Warn) + th.Muted.Render(" · ") +
-			th.Accent.Render(fmt.Sprintf("%d %s, %d failed", done, s.action.Past(), failed))
+		head = th.Label(i18n.T("flow.done_with_problems"), th.Warn) + th.Muted.Render(" · ") +
+			th.Accent.Render(i18n.N("startup.done_failed", failed, "done", s.action.done(done)))
 	}
 
 	tail := []string{
 		"",
-		margin + th.Muted.Render("Log: "+s.deps.Env.Tilde(safedelete.LogPath(s.deps.Env))),
+		margin + th.Muted.Render(i18n.T("cli.undo.log", "log", s.deps.Env.Tilde(safedelete.LogPath(s.deps.Env)))),
 	}
 
 	// The blank lines around the heading and the position line.
@@ -992,4 +991,18 @@ func (s *screen) viewSummary() []string {
 	}
 
 	return append(lines, tail...)
+}
+
+// capital puts the first letter of a text in capitals, the way the
+// language in force does.
+func capital(text string) string {
+	for i, r := range text {
+		if i == 0 {
+			size := utf8.RuneLen(r)
+
+			return i18n.Upper(i18n.Lang(), text[:size]) + text[size:]
+		}
+	}
+
+	return text
 }

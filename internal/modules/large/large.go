@@ -101,21 +101,25 @@ func (Module) Settings() []module.Setting {
 	d := Defaults()
 
 	return []module.Setting{
-		{Name: settingMinSize, Usage: "files at least this size are large", Default: core.FormatBytes(d.MinSize)},
 		{
-			Name: settingOlderThan, Usage: "files not opened or changed this long are old: 1y, 18m (months), 6w, 90d",
-			Default: "1y",
+			Name: settingMinSize, Label: labelMinSize, Usage: "files at least this size are large",
+			Default: core.FormatBytes(d.MinSize), Check: checkSize,
 		},
 		{
-			Name: settingOldMinSize, Usage: "old files smaller than this are left out",
-			Default: core.FormatBytes(d.OldMinSize),
+			Name: settingOlderThan, Label: labelOlderThan,
+			Usage:   "files not opened or changed this long are old: 1y, 18m (months), 6w, 90d",
+			Default: "1y", Check: checkAge,
+		},
+		{
+			Name: settingOldMinSize, Label: labelOldMinSize, Usage: "old files smaller than this are left out",
+			Default: core.FormatBytes(d.OldMinSize), Check: checkSize,
 		},
 	}
 }
 
 // Scan looks for large and old files.
 func (m Module) Scan(ctx context.Context, opts module.ScanOptions, emit func(ui.ScanEvent)) ([]core.Finding, error) {
-	settings, err := Defaults().Apply(opts.Values)
+	settings, err := FromConfig(opts.Config).Apply(opts.Values)
 	if err != nil {
 		return nil, err
 	}

@@ -11,6 +11,7 @@ import (
 
 	"github.com/adzpm/broom/internal/cli"
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // devVersion is the placeholder of a build nobody stamped.
@@ -35,7 +36,7 @@ func main() {
 	if err != nil {
 		// The text of an error may name a file: nothing in it reaches the
 		// terminal as an escape sequence.
-		fmt.Fprintln(core.TextWriter(os.Stderr), "error:", err)
+		fmt.Fprintln(core.TextWriter(os.Stderr), i18n.T("cli.error", "text", i18n.Text(err.Error())))
 		os.Exit(1)
 	}
 }

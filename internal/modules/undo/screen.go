@@ -10,8 +10,8 @@ import (
 	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/history"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -50,19 +50,19 @@ type keys struct {
 
 func defaultKeys() keys {
 	return keys{
-		Restore:  key.NewBinding(key.WithKeys("u"), key.WithHelp("u", "restore selected")),
-		Reload:   key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "read the log again")),
-		Back:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
-		Confirm:  key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "yes, restore")),
-		Decline:  key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", "go back")),
-		KeepBoth: key.NewBinding(key.WithKeys("b"), key.WithHelp("b", "keep both / leave in Trash")),
-		Cancel:   key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", "stop")),
-		Again:    key.NewBinding(key.WithKeys("enter", "r"), key.WithHelp("enter", "back to the list")),
+		Restore:  key.NewBinding(key.WithKeys("u"), key.WithHelp("u", i18n.T("keys.restore_selected"))),
+		Reload:   key.NewBinding(key.WithKeys("r"), key.WithHelp("r", i18n.T("keys.read_the_log_again"))),
+		Back:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
+		Confirm:  key.NewBinding(key.WithKeys("y"), key.WithHelp("y", i18n.T("keys.yes_restore"))),
+		Decline:  key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", i18n.T("keys.go_back"))),
+		KeepBoth: key.NewBinding(key.WithKeys("b"), key.WithHelp("b", i18n.T("keys.keep_both_leave_in_trash"))),
+		Cancel:   key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop"))),
+		Again:    key.NewBinding(key.WithKeys("enter", "r"), key.WithHelp("enter", i18n.T("keys.back_to_the_list"))),
 
-		ListUp:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "scroll the list up")),
-		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "scroll the list down")),
-		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
-		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
+		ListUp:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.scroll_the_list_up"))),
+		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.scroll_the_list_down"))),
+		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
+		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
 	}
 }
 
@@ -119,7 +119,7 @@ func NewScreen(deps ui.Deps) *Screen {
 func (s *Screen) Init() tea.Cmd { return s.load() }
 
 // Title is the screen title.
-func (s *Screen) Title() string { return "Undo" }
+func (s *Screen) Title() string { return i18n.T("undo.title") }
 
 // Capturing is never true: the screen takes no text.
 func (s *Screen) Capturing() bool { return false }
@@ -131,15 +131,15 @@ func (s *Screen) Busy() bool { return s.state == stateRestoring }
 func (s *Screen) Status() string {
 	switch s.state {
 	case stateLoading:
-		return "reading the log"
+		return i18n.T("undo.status_reading")
 	case stateReview:
-		return core.Plural(len(s.overview.Runs), "run")
+		return i18n.N("undo.runs", len(s.overview.Runs))
 	case stateConfirm:
-		return "confirm"
+		return i18n.T("flow.status_confirm")
 	case stateRestoring:
-		return "restoring"
+		return i18n.T("undo.status_restoring")
 	case stateSummary:
-		return "done"
+		return i18n.T("flow.status_done")
 	default:
 		return ""
 	}
@@ -448,7 +448,7 @@ func (s *Screen) restore() tea.Cmd {
 // trashed entries, and one group at the end for what went for good.
 func (s *Screen) nodes() []*ui.Node {
 	roots := make([]*ui.Node, 0, len(s.overview.Runs)+1)
-	gone := &ui.Node{Label: "Removed permanently", Badge: "cannot be restored", Tone: ui.ToneMuted}
+	gone := &ui.Node{Label: i18n.T("undo.removed_permanently"), Badge: "cannot be restored", Tone: ui.ToneMuted}
 
 	for i := range s.overview.Runs {
 		run := &s.overview.Runs[i]

@@ -8,7 +8,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // Names of the settings, as flags of scan and clean.
@@ -45,6 +47,40 @@ func Defaults() Settings {
 	return Settings{MinSize: largeMB * megabyte, OlderThan: year, OldMinSize: oldMB * megabyte}
 }
 
+// Labels of the settings, as the settings screen names them.
+const (
+	labelMinSize    = "Large files: at least"
+	labelOlderThan  = "Old files: not opened or changed for"
+	labelOldMinSize = "Old files: at least"
+)
+
+// FromConfig are the defaults with the values the configuration saves
+// in their place. A saved value that cannot be used was reported when
+// the configuration was read; the default stands for it.
+func FromConfig(cfg config.Config) Settings {
+	s := Defaults()
+
+	for name, value := range cfg.Module(ModuleID) {
+		if next, err := s.Apply(map[string]string{name: value}); err == nil {
+			s = next
+		}
+	}
+
+	return s
+}
+
+func checkSize(value string) error {
+	_, err := ParseSize(value)
+
+	return err
+}
+
+func checkAge(value string) error {
+	_, err := ParseAge(value)
+
+	return err
+}
+
 // ErrBadSetting is returned for a setting that cannot be understood.
 var ErrBadSetting = errors.New("bad setting")
 
@@ -75,42 +111,19 @@ func (s Settings) Apply(values map[string]string) (Settings, error) {
 
 // Describe says what the settings select, in a few words.
 func (s Settings) Describe() string {
-	return fmt.Sprintf("at least %s, or not opened or changed for %s and at least %s",
-		core.FormatBytes(s.MinSize), FormatAge(s.OlderThan), core.FormatBytes(s.OldMinSize))
-}
-
-// sizeUnits are decimal, as Finder and the rest of broom show sizes.
-var sizeUnits = []struct {
-	suffix string
-	factor float64
-}{
-	{"tb", 1e12}, {"t", 1e12},
-	{"gb", 1e9}, {"g", 1e9},
-	{"mb", 1e6}, {"m", 1e6},
-	{"kb", 1e3}, {"k", 1e3},
-	{"b", 1},
+	return i18n.T("large.describe", "size", i18n.Bytes(s.MinSize), "age", FormatAge(s.OlderThan),
+		"old_size", i18n.Bytes(s.OldMinSize))
 }
 
 // ParseSize reads a size such as "100MB", "1.5 GB", "500m" or "2000000".
 // Units are decimal.
 func ParseSize(text string) (int64, error) {
-	t := strings.ToLower(strings.ReplaceAll(strings.TrimSpace(text), " ", ""))
-	factor := 1.0
-
-	for _, u := range sizeUnits {
-		if rest, ok := strings.CutSuffix(t, u.suffix); ok {
-			t, factor = rest, u.factor
-
-			break
-		}
+	n, err := core.ParseSize(text)
+	if err != nil {
+		return 0, fmt.Errorf("%w: %w", ErrBadSetting, err)
 	}
 
-	n, err := strconv.ParseFloat(t, 64)
-	if err != nil || n < 0 || n*factor > 1e18 {
-		return 0, fmt.Errorf("%w: %q is not a size like 100MB or 1.5GB", ErrBadSetting, text)
-	}
-
-	return int64(n * factor), nil
+	return n, nil
 }
 
 // ageUnits are the units an age is typed in; m is months, as nobody
@@ -152,16 +165,16 @@ func FormatAge(d time.Duration) string {
 	case d >= year:
 		y := years(d)
 		if y == math.Trunc(y) {
-			return plural(int(y), "year")
+			return i18n.N("large.years", int(y))
 		}
 
-		return fmt.Sprintf("%.1f years", y)
+		return i18n.T("large.years_fraction", "years", i18n.Decimal(y, 1))
 	case d >= month:
-		return plural(int(d/month), "month")
+		return i18n.N("large.months", int(d/month))
 	case d >= week:
-		return plural(int(d/week), "week")
+		return i18n.N("large.weeks", int(d/week))
 	default:
-		return plural(int(d/day), "day")
+		return i18n.N("large.days", int(d/day))
 	}
 }
 
@@ -171,22 +184,20 @@ func ShortAge(d time.Duration) string {
 	case d >= year:
 		y := years(d)
 		if y == math.Trunc(y) {
-			return fmt.Sprintf("%dy", int(y))
+			return i18n.T("large.short_years", "n", int(y))
 		}
 
-		return fmt.Sprintf("%.1fy", y)
+		return i18n.T("large.short_years", "n", i18n.Decimal(y, 1))
 	case d >= month:
-		return fmt.Sprintf("%dmo", int(d/month))
+		return i18n.T("large.short_months", "n", int(d/month))
 	case d >= week:
-		return fmt.Sprintf("%dw", int(d/week))
+		return i18n.T("large.short_weeks", "n", int(d/week))
 	case d >= day:
-		return fmt.Sprintf("%dd", int(d/day))
+		return i18n.T("large.short_days", "n", int(d/day))
 	default:
-		return "today"
+		return i18n.T("large.short_today")
 	}
 }
-
-func plural(n int, unit string) string { return core.Plural(n, unit) }
 
 // tenYears is the age from which years are counted whole.
 const tenYears = 10

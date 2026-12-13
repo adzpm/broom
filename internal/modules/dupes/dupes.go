@@ -22,6 +22,7 @@ import (
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -205,11 +206,13 @@ func deniedFinding(dir string) core.Finding {
 func scanEvent(p Progress) ui.ScanEvent {
 	switch p.Phase {
 	case PhaseList:
-		return ui.ScanEvent{Current: "Listing files: " + p.Current}
+		return ui.ScanEvent{Current: i18n.T("dupes.current_list", "path", p.Current)}
 	case PhaseSample:
-		return ui.ScanEvent{Done: int(p.Done), Total: int(p.Total), Current: "Comparing samples: " + p.Current}
+		return ui.ScanEvent{
+			Done: int(p.Done), Total: int(p.Total), Current: i18n.T("dupes.current_sample", "path", p.Current),
+		}
 	case PhaseRead:
-		return ui.ScanEvent{Done: int(p.Done), Total: int(p.Total), Current: "Reading whole files: " + p.Current}
+		return ui.ScanEvent{Done: int(p.Done), Total: int(p.Total), Current: i18n.T("dupes.current_read", "path", p.Current)}
 	default:
 		return ui.ScanEvent{}
 	}

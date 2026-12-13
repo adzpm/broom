@@ -1,0 +1,24 @@
+ ╱╱ broom   УДАЛЕНИЕ › EXAMPLE EDITOR                         ПЕСОЧНИЦА  готово
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ГОТОВО · в Корзину ≈ 32 МБ
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ МБ
+
+  В Корзине  15 объектов  ≈ 32 МБ теперь в Корзине
+
+  Передумали? broom undo вернёт из Корзины то, что туда положил этот запуск,
+  пока оно ещё там.
+
+  Теперь в Корзине:
+    /sandbox/Applications/Example Editor.app
+    ~/Library/Application Support/com.example.editor.helper
+    ~/Library/Caches/com.example.editor
+    ~/Library/Caches/com.example.editor.ShipIt
+    ~/Library/Preferences/com.example.editor.plist
+    и ещё 10, см. журнал
+
+  Освобождённое место — приблизительно. Журнал: ~/Library/Logs/broom/removals.j…
+
+  enter  проверить заново   esc  назад   ?  справка

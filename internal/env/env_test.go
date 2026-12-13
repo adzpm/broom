@@ -94,7 +94,8 @@ func TestSystemEnvironment(t *testing.T) {
 	assert.Equal(t, "/", e.Root)
 	assert.Equal(t, home, e.Home)
 	assert.False(t, e.Sandboxed)
-	assert.Equal(t, filepath.Join(home, ".config", "broom", "config.json"), e.ConfigPath())
+	assert.Equal(t, filepath.Join(home, "Library", "Application Support", "broom", "config.json"), e.ConfigPath())
+	assert.Equal(t, []string{filepath.Join(home, ".config", "broom")}, e.LegacyConfigDirs)
 	assert.Equal(t, filepath.Join(home, "Library", "Logs", "broom"), e.LogDir())
 	assert.Equal(t, filepath.Join(home, ".Trash"), e.TrashDir())
 	assert.Equal(t, "/Applications", e.SysPath("Applications"))
@@ -104,13 +105,16 @@ func TestSystemEnvironment(t *testing.T) {
 
 	e, err = System()
 	require.NoError(t, err)
-	assert.Equal(t, "/somewhere/config/broom/config.json", e.ConfigPath())
+	assert.Equal(t, filepath.Join(home, "Library", "Application Support", "broom", "config.json"), e.ConfigPath(),
+		"the settings are saved in one place, whatever XDG_CONFIG_HOME says")
+	assert.Equal(t, []string{filepath.Join(home, ".config", "broom"), "/somewhere/config/broom"}, e.LegacyConfigDirs,
+		"and the files of earlier versions are read from both")
 
 	t.Setenv("XDG_CONFIG_HOME", "relative/is/ignored")
 
 	e, err = System()
 	require.NoError(t, err)
-	assert.Equal(t, filepath.Join(home, ".config", "broom", "config.json"), e.ConfigPath())
+	assert.Equal(t, []string{filepath.Join(home, ".config", "broom")}, e.LegacyConfigDirs)
 }
 
 func TestSandboxEnvironment(t *testing.T) {
@@ -127,7 +131,9 @@ func TestSandboxEnvironment(t *testing.T) {
 	assert.True(t, e.Sandboxed)
 	assert.Equal(t, resolved, e.Root)
 	assert.Equal(t, filepath.Join(resolved, "Users", "sandbox"), e.Home)
-	assert.Equal(t, filepath.Join(e.Home, ".config", "broom"), e.ConfigDir, "a sandbox ignores the real configuration")
+	assert.Equal(t, filepath.Join(e.Home, "Library", "Application Support", "broom"), e.ConfigDir,
+		"a sandbox ignores the real configuration")
+	assert.Equal(t, []string{filepath.Join(e.Home, ".config", "broom")}, e.LegacyConfigDirs)
 
 	snapshot, err := e.Running(context.Background())
 	require.NoError(t, err)

@@ -42,6 +42,7 @@ linters:
     errcheck:
       exclude-functions:
         # Terminal output: nowhere to report a stdout write error anyway.
+        - fmt.Fprint
         - fmt.Fprintln
         - fmt.Fprintf
     forbidigo:

@@ -3,10 +3,10 @@
 
   CHOOSE WHAT TO MEASURE
 
-▶ Home folder  ~  ·  167 GB available of 494 GB
+▶ Home folder  ~  ·  163 GB available of 494 GB
     Everything in ~.
 
-  Whole disk  /sandbox  ·  167 GB available of 494 GB
+  Whole disk  /sandbox  ·  163 GB available of 494 GB
     The system volume, read-only: outside your home folder broom only measures.
 
   BroomTestVol  /sandbox/Volumes/BroomTestVol  ·  55 MB available…

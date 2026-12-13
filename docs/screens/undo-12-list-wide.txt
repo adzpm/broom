@@ -1,12 +1,12 @@
  HOME     ~  SANDBOX               space  select                                 ██ ██  ██
- VOLUME   166 GB free of 494 GB    enter  expand                                ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ VOLUME   163 GB free of 494 GB    enter  expand                                ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
  LAST RUN none yet                 u  restore selected                         ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
  NOW      Undo · 1 run             ?  help                                    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◼ ▾ 2026-12-13 16:23:14 · uninstall                     1 item    4.1 MB│   Run of 2026-12-13 16:23:14 · uninstall
+▶◼ ▾ 2026-12-13 18:05:51 · uninstall                     1 item    4.1 MB│   Run of 2026-12-13 18:05:51 · uninstall
  ◼     /private/tmp/b…ions/Example Viewer.app                      4.1 MB│   Moved 1 item to the Trash, 4.1 MB. Still
                                                                          │   there: 1 item, 4.1 MB.
-                                                                         │   20261213T122314.435461000Z-16587
+                                                                         │   20261213T140551.249436000Z-12072
                                                                          │
                                                                          │
                                                                          │

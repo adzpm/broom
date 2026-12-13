@@ -1,0 +1,36 @@
+ HOME     ~  SANDBOX               ↑/k  up        ?  help                        ██ ██  ██
+ VOLUME   163 GB free of 494 GB    ↓/j  down                                    ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ LAST RUN none yet                 ←/→  change                                 ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ NOW      Settings ·               esc  back                                  ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  SETTINGS
+  Saved in ~/Library/Application Support/broom/config.json
+
+    Language                               Automatic (English)
+▶   Motion                                 ‹ Automatic ›
+    Large files: at least                  100 MB
+    Old files: not opened or changed for   1y
+    Old files: at least                    10 MB
+    Duplicates: at least                   1.0 MB
+    Exclusions                             0 paths
+    Rules                                  68 of 68 on
+
+  Automatic moves on a terminal unless Reduce motion is on in the Accessibility settings of macOS.
+  BROOM_REDUCED_MOTION=1 always stops all motion.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

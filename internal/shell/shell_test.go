@@ -303,6 +303,7 @@ func TestHomeShowsTheConfigurationInForce(t *testing.T) {
 	}
 
 	view := text(app)
-	assert.Contains(t, view, "Configuration: ~/.config/broom/config.json (1 exclusion, 1 rule switched off)")
+	assert.Contains(t, view, "Configuration: ~/Library/Application Support/broom/config.json (1 exclusion, 1")
+	assert.Contains(t, view, "  rule switched off)", "the line wraps rather than loses its end")
 	assert.Contains(t, view, "! The exclusion ~/Library/Cache/typo does not exist; check its spelling.")
 }

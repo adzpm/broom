@@ -146,7 +146,8 @@ func TestScanOfAnEmptyHome(t *testing.T) {
 	out, err := run(t, envtest.New(t), "", false, "scan")
 
 	require.NoError(t, err)
-	assert.Equal(t, "Configuration: none (~/.config/broom/config.json does not exist)\n\nNothing to clean.\n", out)
+	assert.Equal(t, "Configuration: none (~/Library/Application Support/broom/config.json does not exist)\n\n"+
+		"Nothing to clean.\n", out)
 }
 
 func TestRules(t *testing.T) {

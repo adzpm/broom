@@ -1,0 +1,24 @@
+ ╱╱ broom   ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ÉĐÍŢÖŔ… ŠÁÑĐɃÖẊ~~~  šçáññéđ~~~ íñ~ 0.0š~
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◧ ▾ Example Editor                                         19 íţéɱš~~    36 ṀƁ~
+ ◼     Example Editor.app                                                 22 ṀƁ~
+ ·     Application Support/Example Editor  ŠŢÁÝŠ~~                       3.3 ṀƁ~
+ ◼     Application Support/com.example.editor.helper                      41 ķƁ~
+ ◼     Caches/com.example.editor                                         2.5 ṀƁ~
+ ◼     Caches/com.example.editor.ShipIt                                  5.2 ṀƁ~
+ ◼     Preferences/com.example.editor.plist                              4.1 ķƁ~
+ ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…  4.1 ķƁ~
+ ◼     Containers/com.example.editor                                     614 ķƁ~
+ ◼     Saved Application State/com.example.editor.savedState              12 ķƁ~
+ ◼     HTTPStorages/com.example.editor                                    82 ķƁ~
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · çáüţíöñ~~~ · ɱöṽéđ~~ ţö~ Ţŕášĥ~~
+  Example Editor 4.2.1 · com.example.editor ·
+  /sandbox/Applications/Example Editor.app.
+  Šéţţíñĝš~~~~, šíĝñ~~-íñš~~ áñđ~~ đáţá~~ šţöŕéđ~~~ íñ~ ţĥéšé~~ ƒöĺđéŕš~~~ ĝö~
+  ŵíţĥ~~ íţ~.
+  ~/Library/Preferences/ByHost
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 ṀƁ~   ŠÉĹÉÇŢÉĐ~~~~ 15 ÖƑ~ 21
+
+  space  šéĺéçţ~~~   enter  éẋþáñđ~~~   /  ƒíĺţéŕ~~~   c  çĺéáñ~~ šéĺéçţéđ~~~~ …

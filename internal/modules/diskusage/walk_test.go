@@ -176,8 +176,8 @@ func TestScanMarksUnreadableFoldersAsUnknown(t *testing.T) {
 
 	assert.NotZero(t, d.Flags&flagDenied)
 	assert.True(t, d.Unknown())
-	assert.Equal(t, unknownSize, rowSize(Row{Dir: d, Size: d.Size}), "unknown, not zero")
-	assert.Equal(t, noAccess, rowMark(Row{Dir: d}))
+	assert.Equal(t, "unknown", rowSize(Row{Dir: d, Size: d.Size}), "unknown, not zero")
+	assert.Equal(t, "no access", rowMark(Row{Dir: d}))
 	assert.Equal(t, int64(1), library.Unread, "the folders above know their size is a lower bound")
 	assert.Equal(t, int64(1), res.Root.Unread)
 	assert.Equal(t, "≥ "+sizeOf(library), rowSize(Row{Dir: library, Size: library.Size}))

@@ -3,10 +3,12 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 
 	"github.com/urfave/cli/v3"
 
+	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 )
@@ -14,6 +16,43 @@ import (
 // ErrNotASetting is returned for a module setting given to a module
 // that does not take it.
 var ErrNotASetting = errors.New("not a setting of this module")
+
+// checkModuleSettings checks the settings the configuration saves for
+// the modules' scans (config.Config.Modules): one no module takes, or
+// whose value the module cannot use, is a warning, and the default
+// stands for it.
+func checkModuleSettings(cfg *config.Config, modules []module.Module) {
+	for _, id := range slices.Sorted(maps.Keys(cfg.Modules)) {
+		settings := map[string]module.Setting{}
+
+		for _, m := range modules {
+			if t, ok := m.(module.Tunable); ok && m.Info().ID == id {
+				for _, s := range t.Settings() {
+					settings[s.Name] = s
+				}
+			}
+		}
+
+		for _, name := range slices.Sorted(maps.Keys(cfg.Modules[id])) {
+			value := cfg.Modules[id][name]
+			setting, ok := settings[name]
+
+			var err error
+
+			switch {
+			case !ok:
+				err = fmt.Errorf("%s: %w: modules: %s: %q", cfg.Path, config.ErrUnknownSetting, id, name)
+			case setting.Check != nil && setting.Check(value) != nil:
+				err = fmt.Errorf("%s: %w: modules: %s: %s: %w", cfg.Path, config.ErrBadValue, id, name, setting.Check(value))
+			default:
+				continue
+			}
+
+			cfg.Report(config.Problem{Err: err})
+			cfg.SetModule(id, name, "")
+		}
+	}
+}
 
 // settingFlags are the flags of every module setting (see
 // module.Tunable). Modules that use the same name share one flag.

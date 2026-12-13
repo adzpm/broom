@@ -2,7 +2,6 @@ package uninstall
 
 import (
 	"context"
-	"fmt"
 	"runtime"
 	"slices"
 	"sync"
@@ -13,8 +12,8 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/fsscan"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
 
@@ -38,13 +37,13 @@ const (
 func (k sortKey) String() string {
 	switch k {
 	case sortSize:
-		return "size, largest first"
+		return i18n.T("uninstall.sort_size")
 	case sortUsed:
-		return "last used, longest ago first"
+		return i18n.T("uninstall.sort_used")
 	case sortName, sortKeys:
-		return "name"
+		return i18n.T("uninstall.sort_name")
 	default:
-		return "name"
+		return i18n.T("uninstall.sort_name")
 	}
 }
 
@@ -56,21 +55,21 @@ type listKeys struct {
 
 func defaultListKeys() listKeys {
 	return listKeys{
-		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "up")),
-		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "down")),
-		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
-		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
-		Top:      key.NewBinding(key.WithKeys("home", "g"), key.WithHelp("g", "top")),
-		Bottom:   key.NewBinding(key.WithKeys("end", "G"), key.WithHelp("G", "bottom")),
-		Open:     key.NewBinding(key.WithKeys("enter", "right", "l"), key.WithHelp("enter", "open")),
-		Filter:   key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "filter")),
-		Sort:     key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "sort")),
-		Orphans:  key.NewBinding(key.WithKeys("o"), key.WithHelp("o", "orphaned leftovers")),
-		Rescan:   key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "scan again")),
-		Back:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
+		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.up"))),
+		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.down"))),
+		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
+		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
+		Top:      key.NewBinding(key.WithKeys("home", "g"), key.WithHelp("g", i18n.T("keys.top"))),
+		Bottom:   key.NewBinding(key.WithKeys("end", "G"), key.WithHelp("G", i18n.T("keys.bottom"))),
+		Open:     key.NewBinding(key.WithKeys("enter", "right", "l"), key.WithHelp("enter", i18n.T("keys.open"))),
+		Filter:   key.NewBinding(key.WithKeys("/"), key.WithHelp("/", i18n.T("keys.filter"))),
+		Sort:     key.NewBinding(key.WithKeys("s"), key.WithHelp("s", i18n.T("keys.sort"))),
+		Orphans:  key.NewBinding(key.WithKeys("o"), key.WithHelp("o", i18n.T("keys.orphaned_leftovers"))),
+		Rescan:   key.NewBinding(key.WithKeys("r"), key.WithHelp("r", i18n.T("keys.scan_again"))),
+		Back:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
 
-		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "keep filter")),
-		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "clear filter")),
+		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.keep_filter"))),
+		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.clear_filter"))),
 	}
 }
 
@@ -168,7 +167,7 @@ type screen struct {
 func newScreen(deps ui.Deps, f facts) *screen {
 	filter := textinput.New()
 	filter.Prompt = "/ "
-	filter.Placeholder = "name or bundle identifier"
+	filter.Placeholder = i18n.T("uninstall.filter_placeholder")
 
 	return &screen{
 		deps:   deps,
@@ -189,10 +188,10 @@ func (s *screen) Init() tea.Cmd { return s.load() }
 // Title names the list, or the open application.
 func (s *screen) Title() string {
 	if s.sub != nil {
-		return "Uninstall › " + s.subTitle
+		return i18n.T("uninstall.title_sub", "name", i18n.Text(s.subTitle))
 	}
 
-	return "Uninstall applications"
+	return i18n.T("uninstall.title")
 }
 
 // Status describes the state for the title bar.
@@ -201,11 +200,11 @@ func (s *screen) Status() string {
 	case s.sub != nil:
 		return s.sub.Status()
 	case s.loading:
-		return "looking for applications"
+		return i18n.T("uninstall.status_looking")
 	case s.measuring:
-		return fmt.Sprintf("measuring %d of %d", s.sizes.measured(), s.measurable())
+		return i18n.T("uninstall.status_measuring", "done", s.sizes.measured(), "total", s.measurable())
 	default:
-		return core.Plural(len(s.apps), "application")
+		return i18n.N("uninstall.applications", len(s.apps))
 	}
 }
 
@@ -481,8 +480,7 @@ func (s *screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		// A rule that is switched off offers nothing, here as on the
 		// command line.
 		if !s.deps.Config.Enabled(orphansID) {
-			s.notice = "The rule " + orphansID + " is switched off in the configuration: " +
-				"leftovers of removed applications are not looked for."
+			s.notice = i18n.T("uninstall.orphans_off", "rule", orphansID)
 
 			return s, nil
 		}
@@ -490,8 +488,7 @@ func (s *screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		// An application nobody could read holds the orphans back: say
 		// so here, where an empty list would say nothing.
 		if i := slices.IndexFunc(s.apps, func(a *app) bool { return a.unread }); i >= 0 {
-			s.notice = "Leftovers of removed applications are not offered while " + s.apps[i].name +
-				" is installed: broom could not read its Info.plist, and one of them may be its own."
+			s.notice = i18n.T("uninstall.orphans_unread", "name", s.apps[i].name)
 
 			return s, nil
 		}

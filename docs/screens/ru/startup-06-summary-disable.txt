@@ -1,0 +1,24 @@
+ ╱╱ broom   ОБЪЕКТЫ АВТОЗАПУСКА                               ПЕСОЧНИЦА  готово
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ГОТОВО · Отключён 1 агент запуска
+
+  готово  com.example.updater  отключён и выгружен
+      выполнено: launchctl disable gui/501/com.example.updater
+      выполнено: launchctl bootout gui/501/com.example.updater
+
+  Журнал: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+  enter  к списку   ?  справка

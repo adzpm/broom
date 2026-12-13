@@ -2,7 +2,6 @@ package startup
 
 import (
 	"context"
-	"fmt"
 	"sync"
 	"time"
 
@@ -11,7 +10,7 @@ import (
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -54,27 +53,27 @@ type keymap struct {
 
 func defaultKeymap() keymap {
 	return keymap{
-		Disable:  key.NewBinding(key.WithKeys("d"), key.WithHelp("d", "disable")),
-		Enable:   key.NewBinding(key.WithKeys("e"), key.WithHelp("e", "enable")),
-		Discard:  key.NewBinding(key.WithKeys("x"), key.WithHelp("x", "remove broken/empty")),
-		Settings: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", "open System Settings")),
-		Details:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "details")),
+		Disable:  key.NewBinding(key.WithKeys("d"), key.WithHelp("d", i18n.T("keys.disable"))),
+		Enable:   key.NewBinding(key.WithKeys("e"), key.WithHelp("e", i18n.T("keys.enable"))),
+		Discard:  key.NewBinding(key.WithKeys("x"), key.WithHelp("x", i18n.T("keys.remove_broken_empty"))),
+		Settings: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", i18n.T("keys.open_system_settings"))),
+		Details:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.details"))),
 
-		Filter:      key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "filter")),
-		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "keep filter")),
-		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "clear filter")),
+		Filter:      key.NewBinding(key.WithKeys("/"), key.WithHelp("/", i18n.T("keys.filter"))),
+		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.keep_filter"))),
+		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.clear_filter"))),
 
-		Rescan:  key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "scan again")),
-		Back:    key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
-		Confirm: key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "yes, run")),
-		Decline: key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", "go back")),
-		Stop:    key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", "stop")),
-		Done:    key.NewBinding(key.WithKeys("enter", "esc", "r"), key.WithHelp("enter", "back to the list")),
+		Rescan:  key.NewBinding(key.WithKeys("r"), key.WithHelp("r", i18n.T("keys.scan_again"))),
+		Back:    key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
+		Confirm: key.NewBinding(key.WithKeys("y"), key.WithHelp("y", i18n.T("keys.yes_run"))),
+		Decline: key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", i18n.T("keys.go_back"))),
+		Stop:    key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop"))),
+		Done:    key.NewBinding(key.WithKeys("enter", "esc", "r"), key.WithHelp("enter", i18n.T("keys.back_to_the_list"))),
 
-		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "scroll up")),
-		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "scroll down")),
-		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
-		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
+		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.scroll_up"))),
+		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.scroll_down"))),
+		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
+		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
 	}
 }
 
@@ -152,7 +151,7 @@ func newScreen(m Module, deps ui.Deps) *screen {
 
 	filter := textinput.New()
 	filter.Prompt = "/ "
-	filter.Placeholder = "label, program or developer"
+	filter.Placeholder = i18n.T("startup.filter_placeholder")
 
 	return &screen{
 		mod:  m,
@@ -185,15 +184,16 @@ func (s *screen) Busy() bool { return s.state == stateWorking }
 func (s *screen) Status() string {
 	switch s.state {
 	case stateScanning:
-		return "scanning"
+		return i18n.T("flow.status_scanning")
 	case stateReview, stateDetails:
-		return fmt.Sprintf("%s · read in %.1fs", core.Plural(len(s.inv.Items), "item"), s.took.Seconds())
+		return i18n.T("startup.status_read", "items", i18n.N("flow.items", len(s.inv.Items)),
+			"seconds", i18n.Decimal(s.took.Seconds(), 1))
 	case stateConfirm:
-		return "confirm"
+		return i18n.T("flow.status_confirm")
 	case stateWorking:
-		return "working"
+		return i18n.T("startup.status_working")
 	case stateSummary:
-		return "done"
+		return i18n.T("flow.status_done")
 	default:
 		return ""
 	}
@@ -283,9 +283,9 @@ func (s *screen) update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 
 		return s, nil
 	case settingsMsg:
-		s.remark = "System Settings is open at Login Items & Extensions."
+		s.remark = i18n.T("startup.settings_opened")
 		if msg.err != nil {
-			s.remark = "System Settings could not be opened: " + msg.err.Error()
+			s.remark = i18n.T("startup.settings_not_opened", "error", i18n.Text(msg.err.Error()))
 		}
 
 		return s, nil
@@ -563,7 +563,7 @@ func (s *screen) chosen() []Item {
 func (s *screen) ask(action Action) {
 	items := s.chosen()
 	if len(items) == 0 {
-		s.remark = "Point at an item, or select some with space, then press the key again."
+		s.remark = i18n.T("startup.point_at")
 
 		return
 	}
@@ -579,7 +579,7 @@ func (s *screen) ask(action Action) {
 // nothing and says so.
 func (s *screen) openSettings() tea.Cmd {
 	if s.deps.Env.Sandboxed {
-		s.remark = "Sandbox: System Settings is not opened from here."
+		s.remark = i18n.T("startup.sandbox_settings")
 
 		return nil
 	}
@@ -599,7 +599,7 @@ func newTree(inv Inventory, theme ui.Theme) *ui.Tree {
 
 	for _, kind := range kinds {
 		group := &ui.Node{
-			Label:    kind.Title(),
+			Label:    i18n.Text(kind.Title()),
 			Expanded: kind == KindUserAgent || kind == KindLoginItem,
 			Disabled: kind != KindUserAgent,
 			Data:     kind,
@@ -629,10 +629,10 @@ func newTree(inv Inventory, theme ui.Theme) *ui.Tree {
 	}
 
 	if len(inv.Notes) > 0 {
-		group := &ui.Node{Label: "Not read", Tone: ui.ToneWarn, Expanded: true, Disabled: true}
+		group := &ui.Node{Label: i18n.T("startup.not_read"), Tone: ui.ToneWarn, Expanded: true, Disabled: true}
 
 		for _, note := range inv.Notes {
-			group.Children = append(group.Children, &ui.Node{Label: note, Disabled: true, Data: note})
+			group.Children = append(group.Children, &ui.Node{Label: i18n.Text(note), Disabled: true, Data: note})
 		}
 
 		roots = append(roots, group)
@@ -640,16 +640,16 @@ func newTree(inv Inventory, theme ui.Theme) *ui.Tree {
 
 	if inv.SystemAgents+inv.SystemDaemons > 0 {
 		roots = append(roots, &ui.Node{
-			Label: "macOS itself",
-			Badge: fmt.Sprintf("%s and %s under /System, not listed",
-				core.Plural(inv.SystemAgents, "agent"), core.Plural(inv.SystemDaemons, "daemon")),
+			Label: i18n.T("startup.macos_itself_label"),
+			Badge: i18n.T("startup.macos_itself_badge", "agents", i18n.N("startup.agents", inv.SystemAgents),
+				"daemons", i18n.N("startup.daemons", inv.SystemDaemons)),
 			Disabled: true,
 		})
 	}
 
 	tree := ui.NewTree(roots, theme)
 	tree.HideSizes = true
-	tree.Keys.All.SetHelp("a", "select all of yours")
+	tree.Keys.All.SetHelp("a", i18n.T("keys.select_all_of_yours"))
 
 	return tree
 }

@@ -6,11 +6,11 @@ import (
 	"errors"
 	"fmt"
 	"slices"
-	"strings"
 
 	"github.com/urfave/cli/v3"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 )
@@ -29,8 +29,8 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 
 	m := s.module
 
-	if m.Info().Explicit && len(cmd.StringSlice(pathFlag.Name)) == 0 {
-		return a.nothingNamed(s, cmd)
+	if stop, err := a.before(s, cmd); stop {
+		return err
 	}
 
 	findings, rules, err := scan(ctx, m, &s)
@@ -54,7 +54,7 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	// One plan serves the listing, the question and the run: what is
 	// printed here is what gets handed to the engine below.
 	accepted, size := a.list(s, prepare(m, s, s.engine.PlanWith(ctx, items, nil)))
-	summary := fmt.Sprintf("%s, ≈ %s", core.Plural(len(accepted), "item"), core.FormatBytes(size))
+	summary := i18n.T("cli.clean.summary", "items", i18n.N("flow.items", len(accepted)), "size", i18n.Bytes(size))
 
 	switch {
 	case (m.Info().Explicit || len(cmd.StringSlice(pathFlag.Name)) > 0) && len(accepted) < len(items):
@@ -63,11 +63,11 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 
 		return ErrPathsRefused
 	case len(accepted) == 0:
-		fmt.Fprintln(a.out, "Nothing to clean.")
+		fmt.Fprintln(a.out, i18n.T("cli.nothing_to_clean"))
 
 		return nil
 	case cmd.Bool(dryRunFlag.Name):
-		fmt.Fprintf(a.out, "\nDry run: %s would be cleaned. Nothing was changed.\n", summary)
+		fmt.Fprintln(a.out, "\n"+i18n.T("cli.clean.dry_run", "summary", summary))
 
 		return nil
 	case !cmd.Bool(yesFlag.Name):
@@ -78,6 +78,28 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	}
 
 	return a.execute(ctx, s, accepted)
+}
+
+// before says whether a clean ends before its scan, and how. It ends
+// while some settings could not be read: settings only add
+// protection, so nothing is removed until they are fixed (a dry run
+// removes nothing, and shows the warnings). And it ends for a module
+// that never chooses for the user when no path was named.
+func (a *App) before(s session, cmd *cli.Command) (bool, error) {
+	if !cmd.Bool(dryRunFlag.Name) {
+		err := s.mayRemove()
+		if err != nil {
+			a.about(s)
+
+			return true, err
+		}
+	}
+
+	if s.module.Info().Explicit && len(cmd.StringSlice(pathFlag.Name)) == 0 {
+		return true, a.nothingNamed(s, cmd)
+	}
+
+	return false, nil
 }
 
 // nothingNamed answers 'clean' for a module that never chooses for the
@@ -220,14 +242,14 @@ func (a *App) list(s session, checks []safedelete.Check) ([]safedelete.Item, int
 
 	for _, c := range checks {
 		if c.Err != nil {
-			fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [%s]\n", "leave alone", core.FormatBytes(c.Item.Finding.Size),
-				c.Item.Rule.ID, s.shown(c.Item.Finding.Path), why(c.Err))
+			fmt.Fprint(a.out, planLine(i18n.T("cli.clean.leave_alone"), i18n.Bytes(c.Item.Finding.Size),
+				c.Item.Rule.ID, s.shown(c.Item.Finding.Path), why(c.Err)))
 
 			continue
 		}
 
-		fmt.Fprintf(a.out, "%-13s %8s  %-22s %s\n", "would "+verb(c.Item.Finding.Disposal),
-			core.FormatBytes(c.Item.Finding.Size), c.Item.Rule.ID, s.shown(c.Item.Finding.Path))
+		fmt.Fprint(a.out, planLine(verb(c.Item.Finding.Disposal), i18n.Bytes(c.Item.Finding.Size), c.Item.Rule.ID,
+			s.shown(c.Item.Finding.Path), ""))
 
 		accepted = append(accepted, c.Item)
 		size += c.Item.Finding.Size
@@ -270,10 +292,10 @@ func choose(findings []core.Finding, rules map[string]core.Rule, only []string, 
 
 func verb(d core.Disposal) string {
 	if d == core.DisposalTrash {
-		return "trash"
+		return i18n.T("cli.clean.would_trash")
 	}
 
-	return "remove"
+	return i18n.T("cli.clean.would_remove")
 }
 
 // ask gets a yes from the terminal, or explains why it cannot. An
@@ -286,7 +308,7 @@ func (a *App) ask(ctx context.Context, summary string) error {
 		return ErrNeedYes
 	}
 
-	fmt.Fprintf(a.out, "\nClean %s? Sizes are estimates. [y/N] ", summary)
+	fmt.Fprint(a.out, "\n"+i18n.T("cli.clean.question", "summary", summary)+" ")
 
 	answer, _ := module.Answer(ctx, bufio.NewReader(a.in))
 	if ctx.Err() != nil {
@@ -295,12 +317,11 @@ func (a *App) ask(ctx context.Context, summary string) error {
 		return fmt.Errorf("%w: interrupted", ErrDeclined)
 	}
 
-	switch strings.ToLower(strings.TrimSpace(answer)) {
-	case "y", "yes":
+	if module.Yes(answer) {
 		return nil
-	default:
-		return ErrDeclined
 	}
+
+	return ErrDeclined
 }
 
 func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) error {
@@ -314,17 +335,17 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 	)
 
 	_, err := s.engine.Execute(ctx, items, func(r safedelete.Result) {
-		label := string(r.Outcome)
+		label := outcomeWord(r.Outcome)
 		note := ""
 
 		switch r.Outcome {
 		case safedelete.OutcomeRemoved, safedelete.OutcomeTrashed:
 			done++
 		case safedelete.OutcomeSkipped, safedelete.OutcomeCanceled:
-			note = "  [" + why(r.Err) + "]"
+			note = why(r.Err)
 		case safedelete.OutcomeFailed, safedelete.OutcomeRefused:
 			failed++
-			note = "  [" + why(r.Err) + "]"
+			note = why(r.Err)
 			noAccess = noAccess || errors.Is(r.Err, safedelete.ErrNoAccess)
 		}
 
@@ -332,18 +353,17 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 			freed += r.Freed
 		}
 
-		fmt.Fprintf(a.out, "%-13s %8s  %-22s %s%s\n", label, core.FormatBytes(r.Freed), r.Item.Rule.ID,
-			s.shown(r.Item.Finding.Path), note)
+		fmt.Fprint(a.out, planLine(label, i18n.Bytes(r.Freed), r.Item.Rule.ID, s.shown(r.Item.Finding.Path), note))
 	})
 	if err != nil {
 		return err
 	}
 
-	fmt.Fprintf(a.out, "\nCleaned %s, ≈ %s freed. Log: %s\n", core.Plural(done, "item"),
-		core.FormatBytes(freed), s.shown(safedelete.LogPath(s.env)))
+	fmt.Fprintln(a.out, "\n"+i18n.N("cli.clean.cleaned", done, "size", i18n.Bytes(freed),
+		"log", s.shown(safedelete.LogPath(s.env))))
 
 	if noAccess {
-		fmt.Fprintln(a.out, core.FullDiskAccessHint)
+		fmt.Fprintln(a.out, i18n.Text(core.FullDiskAccessHint))
 	}
 
 	if failed > 0 {
