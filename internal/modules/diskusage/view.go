@@ -1,15 +1,13 @@
 package diskusage
 
 import (
-	"fmt"
 	"path/filepath"
 	"slices"
-	"strconv"
 	"strings"
 
 	"charm.land/lipgloss/v2"
 
-	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
 
@@ -61,10 +59,11 @@ func (s *Screen) textWidth() int { return max(s.width-len(margin)-len(margin), 1
 
 func (s *Screen) viewPick() []string {
 	th := s.theme
-	lines := []string{"", margin + th.Heading("Choose what to measure"), ""}
+	lines := []string{"", margin + th.Heading(i18n.T("diskusage.choose")), ""}
 
 	if s.scanErr != nil {
-		for _, l := range ui.Wrap("Could not measure it: "+s.scanErr.Error(), s.textWidth()) {
+		for _, l := range ui.Wrap(i18n.T("diskusage.could_not_measure", "error", i18n.Text(s.scanErr.Error())),
+			s.textWidth()) {
 			lines = append(lines, margin+th.Bad.Render(l))
 		}
 
@@ -76,17 +75,18 @@ func (s *Screen) viewPick() []string {
 	for i, p := range s.places {
 		where := s.deps.Env.Tilde(p.Path)
 		if vol, err := VolumeOf(p.Path); err == nil {
-			where += "  ·  " + core.FormatBytes(vol.Available) + " available of " + core.FormatBytes(vol.Capacity)
+			where += "  ·  " + i18n.T("diskusage.available_of", "available", i18n.Bytes(vol.Available),
+				"capacity", i18n.Bytes(vol.Capacity))
 		}
 
-		title := margin + th.Title.Render(p.Title) + th.Muted.Render("  "+where)
+		title := margin + th.Title.Render(i18n.Text(p.Title)) + th.Muted.Render("  "+where)
 		if i == band {
 			title = th.Selected(title, s.width)
 		}
 
 		lines = append(lines,
 			title,
-			margin+margin+th.Muted.Render(p.Note),
+			margin+margin+th.Muted.Render(i18n.Text(p.Note)),
 			"",
 		)
 	}
@@ -107,15 +107,14 @@ func (s *Screen) viewScanning() []string {
 
 	lines := []string{
 		"",
-		margin + s.spin.View() + " " + th.Heading("Measuring") + " " +
-			ui.FitMiddle(what, s.textWidth()-lipgloss.Width(s.spin.View()+" "+th.Upper("Measuring")+" ")),
-		margin + th.Muted.Render("nothing is changed on disk"),
+		margin + s.spin.View() + " " + th.Heading(i18n.T("diskusage.measuring")) + " " +
+			ui.FitMiddle(what, s.textWidth()-lipgloss.Width(s.spin.View()+" "+th.Upper(i18n.T("diskusage.measuring"))+" ")),
+		margin + th.Muted.Render(i18n.T("flow.nothing_changed")),
 		"",
-		margin + fmt.Sprintf("%s entries · %s so far · %s", grouped(p.Entries()), core.FormatBytes(p.Bytes()),
-			seconds(elapsed)),
+		margin + i18n.N("diskusage.entries_so_far", p.Entries(), "size", i18n.Bytes(p.Bytes()), "time", seconds(elapsed)),
 		margin + th.Muted.Render(ui.FitMiddle(s.deps.Env.Tilde(p.Current()), s.textWidth())),
 		"",
-		margin + th.Chip("esc") + th.Muted.Render(" stops"),
+		margin + th.Chip("esc") + th.Muted.Render(" "+i18n.T("flow.stops")),
 	}
 
 	return lines
@@ -128,7 +127,7 @@ func (s *Screen) viewBrowse() []string {
 	lines := []string{
 		" " + s.breadcrumb(s.width-len(margin)),
 		" " + th.Band(" "+sizeText(d.Size, d.Unread > 0)+" ", 0) +
-			th.Muted.Render(fmt.Sprintf(" · %s · sorted by %s", items(d.Items), s.order)),
+			th.Muted.Render(" · "+i18n.T("diskusage.sorted_by", "items", items(d.Items), "order", s.order.String())),
 		th.Line(s.width),
 	}
 
@@ -138,7 +137,7 @@ func (s *Screen) viewBrowse() []string {
 	band := s.top + s.band.Row(s.cursor-s.top)
 
 	if len(s.list) == 0 {
-		lines = append(lines, margin+th.Muted.Render("This folder is empty."))
+		lines = append(lines, margin+th.Muted.Render(i18n.T("diskusage.empty")))
 	}
 
 	for i := s.top; i < min(s.top+s.rows, len(s.list)); i++ {
@@ -206,7 +205,7 @@ func (s *Screen) renderRow(r Row, current bool, total int64) string {
 	}
 
 	pct := ""
-	if size != notCounted && size != unknownSize {
+	if size != notCounted && size != i18n.T("diskusage.unknown_size") {
 		pct = percent(r.Size, total)
 	}
 
@@ -217,7 +216,7 @@ func (s *Screen) renderRow(r Row, current bool, total int64) string {
 
 	mark := rowMark(r)
 	if mark == "" && s.excluded(r) {
-		mark = "excluded"
+		mark = i18n.T("diskusage.excluded")
 	}
 
 	left := cursor + padLeft(size, sizeColumn) + "  " + padLeft(pct, percentColumn) + "  " + bar + "  "
@@ -304,33 +303,32 @@ func (s *Screen) rowDetail(r Row) string {
 	case r.Dir == nil:
 		return fileDetail(r.File)
 	case r.Dir.Flags&flagDenied != 0 && r.Dir.Note != "":
-		return "Could not be read: " + r.Dir.Note
+		return i18n.T("diskusage.detail_unreadable", "why", i18n.Text(r.Dir.Note))
 	case r.Dir.Flags&flagDenied != 0:
-		return "Size unknown: no access. " + shortHint
+		return i18n.T("diskusage.detail_no_access")
 	case r.Dir.Flags&flagMount != 0:
-		return "Another volume is mounted here; it is not counted. Press o to measure it."
+		return i18n.T("diskusage.detail_mount")
 	case r.Dir.Flags&flagAlias != 0:
-		return "The same folder as " + r.Dir.Note + ", counted there."
+		return i18n.T("diskusage.detail_alias", "path", r.Dir.Note)
 	case r.Dir.Flags&flagHoldsMount != 0:
-		return "Another volume is mounted inside; it is not counted, and the folder cannot go to the Trash."
+		return i18n.T("diskusage.detail_holds_mount")
 	case r.Dir.Unread > 0:
-		return fmt.Sprintf("%s inside could not be read: the size is a lower bound. %s",
-			core.Plural(int(r.Dir.Unread), "location"), shortHint)
+		return i18n.N("diskusage.detail_partly", r.Dir.Unread)
 	default:
-		return items(r.Items) + " · enter opens it"
+		return i18n.T("diskusage.detail_folder", "items", items(r.Items))
 	}
 }
 
 func fileDetail(f *File) string {
 	switch {
 	case f.Flags&fileUnread != 0:
-		return "Could not be examined. " + shortHint
+		return i18n.T("diskusage.detail_file_unread")
 	case f.Flags&fileShared != 0:
-		return "A hard link: its data is counted once, at another name."
+		return i18n.T("diskusage.detail_hard_link")
 	case f.Kind == kindLink:
-		return "A symbolic link: its own size counts; what it points to is not followed."
+		return i18n.T("diskusage.detail_symlink")
 	default:
-		return "A file · t moves it to the Trash"
+		return i18n.T("diskusage.detail_file")
 	}
 }
 
@@ -349,35 +347,13 @@ func (s *Screen) noteLine() string {
 	}
 
 	return " " + s.theme.Muted.Render(ui.Fit(
-		"APFS: approximate totals. Purgeable space and snapshots are not shown.", s.width-1))
+		i18n.T("diskusage.apfs_short"), s.width-1))
 }
 
 func padLeft(text string, width int) string {
 	return strings.Repeat(" ", max(width-lipgloss.Width(text), 0)) + text
 }
 
-// grouped writes a count with thousands separators.
-func grouped(n int64) string {
-	digits := strconv.FormatInt(n, 10)
-
-	var b strings.Builder
-
-	for i, c := range digits {
-		if i > 0 && (len(digits)-i)%3 == 0 {
-			b.WriteByte(',')
-		}
-
-		b.WriteRune(c)
-	}
-
-	return b.String()
-}
-
-// items counts entries for display: "1 item", "12,345 items".
-func items(n int64) string {
-	if n == 1 {
-		return "1 item"
-	}
-
-	return grouped(n) + " items"
-}
+// items counts entries for display: "1 item", "12,345 items", as the
+// language in force writes numbers.
+func items(n int64) string { return i18n.N("flow.items", n) }

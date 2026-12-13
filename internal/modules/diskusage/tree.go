@@ -7,6 +7,8 @@ import (
 	"slices"
 	"strings"
 	"time"
+
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // Dir is a folder of the measured tree. Sizes are allocated bytes,
@@ -177,14 +179,14 @@ const (
 func (o order) String() string {
 	switch o {
 	case byName:
-		return "name"
+		return i18n.T("diskusage.order_name")
 	case byCount:
-		return "items"
+		return i18n.T("diskusage.order_items")
 	case bySize, orders:
-		return "size"
+		return i18n.T("diskusage.order_size")
 	}
 
-	return "size"
+	return i18n.T("diskusage.order_size")
 }
 
 // Row is one line of a folder listing: a subfolder or a file.

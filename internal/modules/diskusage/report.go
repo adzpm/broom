@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 )
 
@@ -78,14 +79,14 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 	// in it is printed quoted, and nothing else gets through either.
 	out = core.TextWriter(out)
 
-	fmt.Fprintf(out, "%s  ·  %s in %s items  ·  measured in %s\n", core.Visible(e.Tilde(res.Path)),
-		sizeText(res.Root.Size, res.Root.Unread > 0), grouped(res.Root.Items), seconds(res.Took))
+	fmt.Fprintln(out, i18n.T("diskusage.report_head", "path", core.Visible(e.Tilde(res.Path)),
+		"size", sizeText(res.Root.Size, res.Root.Unread > 0), "items", items(res.Root.Items), "time", seconds(res.Took)))
 
 	if volErr == nil {
 		fmt.Fprintln(out, volumeLine(vol))
 
 		if vol.APFS() {
-			fmt.Fprintln(out, apfsNote)
+			fmt.Fprintln(out, i18n.Text(apfsNote))
 		}
 	}
 
@@ -93,8 +94,7 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 	text(out, res.Root, res.Root.Size, depth, "")
 
 	if res.Root.Unread > 0 {
-		fmt.Fprintf(out, "\n%s could not be read; sizes marked ≥ are lower bounds. %s\n",
-			core.Plural(int(res.Root.Unread), "location"), core.FullDiskAccessHint)
+		fmt.Fprintln(out, "\n"+i18n.N("diskusage.report_unread", res.Root.Unread, "hint", i18n.Text(core.FullDiskAccessHint)))
 	}
 
 	return nil
@@ -124,8 +124,8 @@ func reportJSONTo(out io.Writer, res *Result, depth int, vol Volume, volErr erro
 
 // volumeLine sums up a volume in one line.
 func volumeLine(v Volume) string {
-	line := fmt.Sprintf("Volume: %s, %s used, %s available", core.FormatBytes(v.Capacity),
-		core.FormatBytes(v.Used()), core.FormatBytes(v.Available))
+	line := i18n.T("diskusage.volume", "capacity", i18n.Bytes(v.Capacity), "used", i18n.Bytes(v.Used()),
+		"available", i18n.Bytes(v.Available))
 	if v.Type != "" {
 		line += " (" + v.Type + ")"
 	}
@@ -136,10 +136,10 @@ func volumeLine(v Volume) string {
 // sizeText shows a size, as a lower bound when parts were unreadable.
 func sizeText(size int64, partial bool) string {
 	if partial {
-		return "≥ " + core.FormatBytes(size)
+		return "≥ " + i18n.Bytes(size)
 	}
 
-	return core.FormatBytes(size)
+	return i18n.Bytes(size)
 }
 
 func text(out io.Writer, d *Dir, total int64, depth int, indent string) {
@@ -158,7 +158,7 @@ func text(out io.Writer, d *Dir, total int64, depth int, indent string) {
 			name += "/"
 		}
 
-		fmt.Fprintf(out, "%s%10s  %5s  %s%s\n", indent, size, percent(r.Size, total), name, mark)
+		fmt.Fprintf(out, "%s%s  %s  %s%s\n", indent, padLeft(size, 10), padLeft(percent(r.Size, total), 5), name, mark) //nolint:mnd // columns
 
 		if r.Dir != nil && r.Dir.Flags&(flagMount|flagAlias|flagDenied) == 0 {
 			text(out, r.Dir, total, depth-1, indent+"    ")
@@ -168,24 +168,22 @@ func text(out io.Writer, d *Dir, total int64, depth int, indent string) {
 
 // Words of the size column and of remarks.
 const (
-	unknownSize = "unknown"
-	notCounted  = "-"
-	noAccess    = "no access"
+	notCounted = "-"
 )
 
 // rowSize is the size column of a row.
 func rowSize(r Row) string {
 	switch {
 	case r.Dir != nil && r.Dir.Flags&flagDenied != 0 && len(r.Dir.Dirs)+len(r.Dir.Files) == 0:
-		return unknownSize
+		return i18n.T("diskusage.unknown_size")
 	case r.Dir != nil && r.Dir.Flags&(flagMount|flagAlias) != 0:
 		return notCounted
 	case r.File != nil && r.File.Flags&fileUnread != 0:
-		return unknownSize
+		return i18n.T("diskusage.unknown_size")
 	case r.Dir != nil:
 		return sizeText(r.Size, r.Dir.Unread > 0)
 	default:
-		return core.FormatBytes(r.Size)
+		return i18n.Bytes(r.Size)
 	}
 }
 
@@ -197,11 +195,11 @@ func rowMark(r Row) string {
 
 	switch {
 	case r.File.Flags&fileUnread != 0:
-		return noAccess
+		return i18n.T("diskusage.mark_no_access")
 	case r.File.Flags&fileShared != 0:
-		return "hard link, counted once"
+		return i18n.T("diskusage.mark_hard_link")
 	case r.File.Kind == kindLink:
-		return "link, not followed"
+		return i18n.T("diskusage.mark_link")
 	default:
 		return ""
 	}
@@ -210,15 +208,15 @@ func rowMark(r Row) string {
 func dirMark(d *Dir) string {
 	switch {
 	case d.Flags&flagDenied != 0:
-		return noAccess
+		return i18n.T("diskusage.mark_no_access")
 	case d.Flags&flagMount != 0:
-		return "other volume"
+		return i18n.T("diskusage.mark_other_volume")
 	case d.Flags&flagAlias != 0:
-		return "counted at " + d.Note
+		return i18n.T("diskusage.mark_counted_at", "path", d.Note)
 	case d.Flags&flagHoldsMount != 0:
-		return "volume inside"
+		return i18n.T("diskusage.mark_volume_inside")
 	case d.Unread > 0:
-		return "partly readable"
+		return i18n.T("diskusage.mark_partly")
 	default:
 		return ""
 	}

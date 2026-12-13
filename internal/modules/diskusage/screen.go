@@ -2,7 +2,6 @@ package diskusage
 
 import (
 	"context"
-	"fmt"
 	"path/filepath"
 	"time"
 
@@ -151,9 +150,9 @@ func (s *Screen) Status() string {
 	case s.child != nil:
 		return s.child.Status()
 	case s.state == stateScanning:
-		return "measuring"
+		return i18n.T("diskusage.status_measuring")
 	case s.state == stateBrowse && s.res != nil:
-		return "measured in " + seconds(s.res.Took)
+		return i18n.T("diskusage.status_measured", "time", seconds(s.res.Took))
 	default:
 		return ""
 	}
@@ -333,7 +332,7 @@ func (s *Screen) measureDone(msg measureDoneMsg) (ui.Screen, tea.Cmd) {
 	s.state = stateBrowse
 
 	if msg.err != nil {
-		s.say(toneBad, "Could not measure it again: "+msg.err.Error())
+		s.say(toneBad, i18n.T("diskusage.remeasure_failed", "error", i18n.Text(msg.err.Error())))
 
 		return s, nil
 	}
@@ -345,7 +344,7 @@ func (s *Screen) measureDone(msg measureDoneMsg) (ui.Screen, tea.Cmd) {
 	}
 
 	s.refresh(s.cursor)
-	s.say(toneMuted, "Measured again in "+seconds(msg.fresh.took)+".")
+	s.say(toneMuted, i18n.T("diskusage.measured_again", "time", seconds(msg.fresh.took)))
 
 	return s, nil
 }
@@ -362,7 +361,7 @@ func (s *Screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 			switch {
 			case s.again != nil:
 				s.state = stateBrowse
-				s.say(toneMuted, "Stopped. The earlier measure stays.")
+				s.say(toneMuted, i18n.T("diskusage.stopped"))
 			case s.res != nil:
 				s.state = stateBrowse
 			default:
@@ -423,7 +422,7 @@ func (s *Screen) browseKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 	case key.Matches(msg, k.Sort):
 		s.order = (s.order + 1) % orders
 		s.refresh(0)
-		s.say(toneMuted, "Sorted by "+s.order.String()+".")
+		s.say(toneMuted, i18n.T("diskusage.sorted", "order", s.order.String()))
 	case key.Matches(msg, k.Rescan):
 		return s, s.measure()
 	case key.Matches(msg, k.Trash):
@@ -505,13 +504,13 @@ func (s *Screen) open() {
 	case !ok:
 		return
 	case row.Dir == nil:
-		s.say(toneMuted, "A file: nothing to open. Press t to move it to the Trash.")
+		s.say(toneMuted, i18n.T("diskusage.a_file"))
 	case row.Dir.Flags&flagMount != 0:
-		s.say(toneWarn, "Another volume is mounted here. Press o to measure it on its own.")
+		s.say(toneWarn, i18n.T("diskusage.mounted_here"))
 	case row.Dir.Flags&flagAlias != 0:
-		s.say(toneMuted, "The same folder as "+row.Dir.Note+": it is counted there.")
+		s.say(toneMuted, i18n.T("diskusage.same_folder", "path", row.Dir.Note))
 	case row.Dir.Flags&flagDenied != 0 && len(row.Dir.Dirs)+len(row.Dir.Files) == 0:
-		s.say(toneBad, "broom could not read this folder. "+core.FullDiskAccessHint)
+		s.say(toneBad, i18n.T("diskusage.unreadable_folder", "hint", i18n.Text(core.FullDiskAccessHint)))
 	default:
 		s.message = ""
 		s.enter(row.Dir, 0)
@@ -521,7 +520,7 @@ func (s *Screen) open() {
 // up goes to the parent folder, with the cursor on the folder it left.
 func (s *Screen) up() {
 	if s.dir.Parent == nil {
-		s.say(toneMuted, "This is the top of what was measured. Press o to measure another location.")
+		s.say(toneMuted, i18n.T("diskusage.top"))
 
 		return
 	}
@@ -550,7 +549,7 @@ func (s *Screen) trash() tea.Cmd {
 
 	f, err := finding(s.deps.Env, s.deps.Config, rule, s.res, s.dir, row)
 	if err != nil {
-		s.say(toneWarn, "Not moved: "+err.Error()+".")
+		s.say(toneWarn, i18n.T("diskusage.not_moved", "reason", i18n.Text(err.Error())))
 
 		return nil
 	}
@@ -572,11 +571,11 @@ func (s *Screen) closeChild() {
 
 	switch {
 	case len(results) == 0 && len(refused) > 0:
-		s.say(toneWarn, "Not moved: "+safedelete.Explain(refused[0].Err)+".")
+		s.say(toneWarn, i18n.T("diskusage.not_moved", "reason", ui.Explain(refused[0].Err)))
 
 		return
 	case len(results) == 0:
-		s.say(toneMuted, "Nothing was moved.")
+		s.say(toneMuted, i18n.T("diskusage.nothing_moved"))
 
 		return
 	}
@@ -587,15 +586,14 @@ func (s *Screen) closeChild() {
 	switch r.Outcome {
 	case safedelete.OutcomeTrashed:
 		s.res.Moved(s.parent, s.pending, r.TrashPath)
-		s.say(toneGood, "Moved "+name+" to the Trash (≈ "+core.FormatBytes(r.Freed)+
-			"). To put it back: broom undo. The space is free once the Trash is emptied.")
+		s.say(toneGood, i18n.T("diskusage.moved", "name", name, "size", i18n.Bytes(r.Freed)))
 	case safedelete.OutcomeSkipped:
 		s.res.Forget(s.parent, s.pending)
-		s.say(toneMuted, name+" was already gone.")
+		s.say(toneMuted, i18n.T("diskusage.already_gone", "name", name))
 	case safedelete.OutcomeRemoved, safedelete.OutcomeRefused, safedelete.OutcomeFailed, safedelete.OutcomeCanceled:
-		s.say(toneBad, "Not moved: "+safedelete.Explain(r.Err)+".")
+		s.say(toneBad, i18n.T("diskusage.not_moved", "reason", ui.Explain(r.Err)))
 	default:
-		s.say(toneBad, "Not moved: "+safedelete.Explain(r.Err)+".")
+		s.say(toneBad, i18n.T("diskusage.not_moved", "reason", ui.Explain(r.Err)))
 	}
 
 	if s.dir == s.parent {
@@ -604,5 +602,5 @@ func (s *Screen) closeChild() {
 }
 
 func seconds(d time.Duration) string {
-	return fmt.Sprintf("%.1fs", d.Seconds())
+	return i18n.T("diskusage.seconds", "seconds", i18n.Decimal(d.Seconds(), 1))
 }
