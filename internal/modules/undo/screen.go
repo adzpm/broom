@@ -12,6 +12,7 @@ import (
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/history"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -50,19 +51,19 @@ type keys struct {
 
 func defaultKeys() keys {
 	return keys{
-		Restore:  key.NewBinding(key.WithKeys("u"), key.WithHelp("u", "restore selected")),
-		Reload:   key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "read the log again")),
-		Back:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
-		Confirm:  key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "yes, restore")),
-		Decline:  key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", "go back")),
-		KeepBoth: key.NewBinding(key.WithKeys("b"), key.WithHelp("b", "keep both / leave in Trash")),
-		Cancel:   key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", "stop")),
-		Again:    key.NewBinding(key.WithKeys("enter", "r"), key.WithHelp("enter", "back to the list")),
+		Restore:  key.NewBinding(key.WithKeys("u"), key.WithHelp("u", i18n.T("keys.restore_selected"))),
+		Reload:   key.NewBinding(key.WithKeys("r"), key.WithHelp("r", i18n.T("keys.read_the_log_again"))),
+		Back:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
+		Confirm:  key.NewBinding(key.WithKeys("y"), key.WithHelp("y", i18n.T("keys.yes_restore"))),
+		Decline:  key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", i18n.T("keys.go_back"))),
+		KeepBoth: key.NewBinding(key.WithKeys("b"), key.WithHelp("b", i18n.T("keys.keep_both_leave_in_trash"))),
+		Cancel:   key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop"))),
+		Again:    key.NewBinding(key.WithKeys("enter", "r"), key.WithHelp("enter", i18n.T("keys.back_to_the_list"))),
 
-		ListUp:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "scroll the list up")),
-		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "scroll the list down")),
-		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
-		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
+		ListUp:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.scroll_the_list_up"))),
+		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.scroll_the_list_down"))),
+		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
+		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
 	}
 }
 

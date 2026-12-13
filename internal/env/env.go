@@ -110,9 +110,9 @@ func Sandbox(dir string) (Env, error) {
 		ConfigDir:        SettingsDir(home),
 		LegacyConfigDirs: []string{filepath.Join(home, ".config", "broom")},
 		UID:              os.Getuid(),
-		Procs:     fileProcesses{path: filepath.Join(resolved, "processes.json")},
-		Now:       time.Now,
-		Sandboxed: true,
+		Procs:            fileProcesses{path: filepath.Join(resolved, "processes.json")},
+		Now:              time.Now,
+		Sandboxed:        true,
 	}, nil
 }
 

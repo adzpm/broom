@@ -12,6 +12,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -54,27 +55,27 @@ type keymap struct {
 
 func defaultKeymap() keymap {
 	return keymap{
-		Disable:  key.NewBinding(key.WithKeys("d"), key.WithHelp("d", "disable")),
-		Enable:   key.NewBinding(key.WithKeys("e"), key.WithHelp("e", "enable")),
-		Discard:  key.NewBinding(key.WithKeys("x"), key.WithHelp("x", "remove broken/empty")),
-		Settings: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", "open System Settings")),
-		Details:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "details")),
+		Disable:  key.NewBinding(key.WithKeys("d"), key.WithHelp("d", i18n.T("keys.disable"))),
+		Enable:   key.NewBinding(key.WithKeys("e"), key.WithHelp("e", i18n.T("keys.enable"))),
+		Discard:  key.NewBinding(key.WithKeys("x"), key.WithHelp("x", i18n.T("keys.remove_broken_empty"))),
+		Settings: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", i18n.T("keys.open_system_settings"))),
+		Details:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.details"))),
 
-		Filter:      key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "filter")),
-		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "keep filter")),
-		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "clear filter")),
+		Filter:      key.NewBinding(key.WithKeys("/"), key.WithHelp("/", i18n.T("keys.filter"))),
+		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.keep_filter"))),
+		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.clear_filter"))),
 
-		Rescan:  key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "scan again")),
-		Back:    key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
-		Confirm: key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "yes, run")),
-		Decline: key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", "go back")),
-		Stop:    key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", "stop")),
-		Done:    key.NewBinding(key.WithKeys("enter", "esc", "r"), key.WithHelp("enter", "back to the list")),
+		Rescan:  key.NewBinding(key.WithKeys("r"), key.WithHelp("r", i18n.T("keys.scan_again"))),
+		Back:    key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
+		Confirm: key.NewBinding(key.WithKeys("y"), key.WithHelp("y", i18n.T("keys.yes_run"))),
+		Decline: key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", i18n.T("keys.go_back"))),
+		Stop:    key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop"))),
+		Done:    key.NewBinding(key.WithKeys("enter", "esc", "r"), key.WithHelp("enter", i18n.T("keys.back_to_the_list"))),
 
-		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "scroll up")),
-		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "scroll down")),
-		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
-		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
+		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.scroll_up"))),
+		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.scroll_down"))),
+		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
+		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
 	}
 }
 
@@ -649,7 +650,7 @@ func newTree(inv Inventory, theme ui.Theme) *ui.Tree {
 
 	tree := ui.NewTree(roots, theme)
 	tree.HideSizes = true
-	tree.Keys.All.SetHelp("a", "select all of yours")
+	tree.Keys.All.SetHelp("a", i18n.T("keys.select_all_of_yours"))
 
 	return tree
 }

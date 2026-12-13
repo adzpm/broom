@@ -37,8 +37,8 @@ func New(t *testing.T, procs ...env.Proc) env.Env {
 	Mkdir(t, home)
 
 	return env.Env{
-		Root:      root,
-		Home:      home,
+		Root:             root,
+		Home:             home,
 		ConfigDir:        env.SettingsDir(home),
 		LegacyConfigDirs: []string{filepath.Join(home, ".config", "broom")},
 		UID:              os.Getuid(),

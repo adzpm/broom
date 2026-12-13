@@ -16,8 +16,8 @@ import (
 // Motion: what moves on screen, and the one switch that stops it.
 //
 // Everything that animates asks Motion(). Nothing else decides: the
-// environment variable today, a setting tomorrow (it calls SetMotion
-// once, at start). With motion off springs jump to their targets,
+// setting and the environment variable, through MotionFromSettings,
+// at start and when the settings change. With motion off springs jump to their targets,
 // pulses never run, and the clock sends no frames at all.
 
 // ReducedMotionVar turns every animation off when set to anything but
@@ -35,6 +35,25 @@ func MotionFromEnvironment() bool {
 	}
 
 	return term.IsTerminal(int(os.Stdout.Fd()))
+}
+
+// MotionFromSettings decides from the setting (auto, on or off) and
+// from macOS: BROOM_REDUCED_MOTION wins over everything, "off" and "on"
+// over the rest, and "auto" is the environment, with motion off when
+// "Reduce motion" is on in the accessibility settings of macOS.
+func MotionFromSettings(setting string, systemReduced bool) bool {
+	if v := strings.TrimSpace(os.Getenv(ReducedMotionVar)); v != "" && v != "0" {
+		return false
+	}
+
+	switch setting {
+	case "off":
+		return false
+	case "on":
+		return true
+	default:
+		return MotionFromEnvironment() && !systemReduced
+	}
 }
 
 // Motion reports whether animations run.

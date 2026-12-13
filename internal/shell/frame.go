@@ -8,7 +8,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
 
@@ -36,7 +36,7 @@ func (a *App) render() string {
 	}
 
 	if a.width < minWidth || a.height < minHeight {
-		return ui.Box(ui.Wrap("The terminal is too small for "+Name+".", a.width), a.width, a.height)
+		return ui.Box(ui.Wrap(i18n.T("shell.too_small", "name", Name), a.width), a.width, a.height)
 	}
 
 	var top, bottom []string
@@ -126,12 +126,12 @@ func (a *App) titleBar() []string {
 	right := ""
 
 	if a.screen != nil {
-		left += " " + th.Heading(a.screen.Title())
+		left += " " + th.Heading(i18n.Text(a.screen.Title()))
 		right = th.Muted.Render(a.screen.Status()) + " "
 	}
 
 	if a.deps.Env.Sandboxed {
-		right = th.Label("sandbox", th.Warn) + "  " + right
+		right = th.Label(i18n.T("shell.sandbox"), th.Warn) + "  " + right
 	}
 
 	return []string{spread(left, right, a.width), th.BrandRule(a.width, a.shimmer())}
@@ -176,25 +176,31 @@ func (a *App) factLines() []string {
 
 	home := th.Text.Render("~")
 	if a.deps.Env.Sandboxed {
-		home += "  " + th.Label("sandbox", th.Warn)
+		home += "  " + th.Label(i18n.T("shell.sandbox"), th.Warn)
 	}
 
 	volume := th.Muted.Render("…")
 	if f.loaded && f.size > 0 {
-		volume = th.Text.Render(core.FormatBytes(int64(a.look.disk.Pos)) + " free of " + core.FormatBytes(f.size))
+		volume = th.Text.Render(i18n.T("shell.free_of", "free", i18n.Bytes(int64(a.look.disk.Pos)),
+			"size", i18n.Bytes(f.size)))
 	}
 
-	last := th.Text.Render("none yet")
+	last := th.Text.Render(i18n.T("shell.last_run_none"))
 	if !f.lastRun.IsZero() {
 		last = th.Text.Render(ago(a.deps.Env.Now().Sub(f.lastRun)) + " · " + f.lastModules)
 	}
 
-	pairs := [][2]string{{"home", home}, {"volume", volume}, {"last run", last}}
+	pairs := [][2]string{
+		{i18n.T("shell.fact_home"), home}, {i18n.T("shell.fact_volume"), volume}, {i18n.T("shell.fact_last_run"), last},
+	}
 
 	if a.screen != nil {
-		pairs = append(pairs, [2]string{"now", th.Text.Render(a.screen.Title()) + th.Muted.Render(" · "+a.screen.Status())})
+		pairs = append(pairs, [2]string{
+			i18n.T("shell.fact_now"),
+			th.Text.Render(i18n.Text(a.screen.Title())) + th.Muted.Render(" · "+a.screen.Status()),
+		})
 	} else {
-		pairs = append(pairs, [2]string{"config", th.Text.Render(a.configName())})
+		pairs = append(pairs, [2]string{i18n.T("shell.fact_config"), th.Text.Render(a.configName())})
 	}
 
 	labels := make([]string, len(pairs))
@@ -216,7 +222,7 @@ func (a *App) factLines() []string {
 // configName names the configuration in force, briefly.
 func (a *App) configName() string {
 	if a.deps.Config.Path == "" {
-		return "none"
+		return i18n.T("shell.config_none")
 	}
 
 	return a.deps.Env.Tilde(a.deps.Config.Path)
@@ -303,7 +309,7 @@ func keyColumns(keys []string, rows, gap int) ([]int, int) {
 // shell's own included.
 func (a *App) bindings() [][]key.Binding {
 	if a.screen == nil {
-		return [][]key.Binding{{a.keys.Up, a.keys.Down, a.keys.Open, a.keys.Help, a.keys.Quit}}
+		return [][]key.Binding{{a.keys.Up, a.keys.Down, a.keys.Open, a.keys.Settings, a.keys.Help, a.keys.Quit}}
 	}
 
 	groups := a.screen.Keys()
@@ -327,7 +333,8 @@ func (a *App) footer() string {
 	th := a.theme
 
 	if a.help {
-		return " " + th.Chip("?") + th.Muted.Render(" or ") + th.Chip("esc") + th.Muted.Render(" closes help")
+		return " " + th.Chip("?") + th.Muted.Render(" "+i18n.T("shell.or")+" ") + th.Chip("esc") +
+			th.Muted.Render(" "+i18n.T("shell.closes_help"))
 	}
 
 	groups := a.bindings()
@@ -365,7 +372,7 @@ func (a *App) helpLines(height int) []string {
 		entries = append(entries, entry{})
 	}
 
-	entries = append(entries, entry{"ctrl+c", "quit at any time"})
+	entries = append(entries, entry{"ctrl+c", i18n.T("shell.quit_any_time")})
 
 	// The key column is as wide as the widest key, as the eye sees it.
 	keyColumn := 0
@@ -379,7 +386,7 @@ func (a *App) helpLines(height int) []string {
 	width := (a.width - len(indent)) / max(columns, 1)
 
 	lines := make([]string, 0, headingRows+rows)
-	lines = append(lines, "", indent+th.Heading("Keys"), "")
+	lines = append(lines, "", indent+th.Heading(i18n.T("shell.keys")), "")
 
 	for r := range rows {
 		var line strings.Builder

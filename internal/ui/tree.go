@@ -5,6 +5,8 @@ import (
 
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
+
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // Tone colors a node's badge.
@@ -98,18 +100,18 @@ type TreeKeys struct {
 // DefaultTreeKeys returns the arrow and vim bindings.
 func DefaultTreeKeys() TreeKeys {
 	return TreeKeys{
-		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "up")),
-		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "down")),
-		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
-		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
-		Top:      key.NewBinding(key.WithKeys("home", "g"), key.WithHelp("g", "top")),
-		Bottom:   key.NewBinding(key.WithKeys("end", "G"), key.WithHelp("G", "bottom")),
-		Toggle:   key.NewBinding(key.WithKeys("space"), key.WithHelp("space", "select")),
-		Expand:   key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "expand")),
-		Open:     key.NewBinding(key.WithKeys("right", "l"), key.WithHelp("→/l", "open")),
-		Close:    key.NewBinding(key.WithKeys("left", "h"), key.WithHelp("←/h", "close")),
-		All:      key.NewBinding(key.WithKeys("a"), key.WithHelp("a", "select suggested")),
-		None:     key.NewBinding(key.WithKeys("n"), key.WithHelp("n", "select none")),
+		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.up"))),
+		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.down"))),
+		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
+		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
+		Top:      key.NewBinding(key.WithKeys("home", "g"), key.WithHelp("g", i18n.T("keys.top"))),
+		Bottom:   key.NewBinding(key.WithKeys("end", "G"), key.WithHelp("G", i18n.T("keys.bottom"))),
+		Toggle:   key.NewBinding(key.WithKeys("space"), key.WithHelp("space", i18n.T("keys.select"))),
+		Expand:   key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.expand"))),
+		Open:     key.NewBinding(key.WithKeys("right", "l"), key.WithHelp("→/l", i18n.T("keys.open"))),
+		Close:    key.NewBinding(key.WithKeys("left", "h"), key.WithHelp("←/h", i18n.T("keys.close"))),
+		All:      key.NewBinding(key.WithKeys("a"), key.WithHelp("a", i18n.T("keys.select_suggested"))),
+		None:     key.NewBinding(key.WithKeys("n"), key.WithHelp("n", i18n.T("keys.select_none"))),
 	}
 }
 

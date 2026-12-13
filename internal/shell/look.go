@@ -9,6 +9,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"golang.org/x/sys/unix"
 
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -197,12 +198,12 @@ func ago(d time.Duration) string {
 
 	switch {
 	case d < time.Minute:
-		return "just now"
+		return i18n.T("shell.ago_now")
 	case d < time.Hour:
-		return fmt.Sprintf("%d min ago", int(d.Minutes()))
+		return i18n.N("shell.ago_minutes", int(d.Minutes()))
 	case d < 2*day:
-		return fmt.Sprintf("%d h ago", int(d.Hours()))
+		return i18n.N("shell.ago_hours", int(d.Hours()))
 	default:
-		return fmt.Sprintf("%d days ago", int(d/day))
+		return i18n.N("shell.ago_days", int(d/day))
 	}
 }

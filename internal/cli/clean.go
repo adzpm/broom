@@ -29,6 +29,18 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 
 	m := s.module
 
+	// Settings only add protection: while some of them could not be
+	// read, nothing is removed (a dry run removes nothing, and shows
+	// the warnings).
+	if !cmd.Bool(dryRunFlag.Name) {
+		err = s.mayRemove()
+		if err != nil {
+			a.about(s)
+
+			return err
+		}
+	}
+
 	if m.Info().Explicit && len(cmd.StringSlice(pathFlag.Name)) == 0 {
 		return a.nothingNamed(s, cmd)
 	}
@@ -70,7 +82,9 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 		fmt.Fprintf(a.out, "\nDry run: %s would be cleaned. Nothing was changed.\n", summary)
 
 		return nil
-	case !cmd.Bool(yesFlag.Name):
+	}
+
+	if !cmd.Bool(yesFlag.Name) {
 		err := a.ask(ctx, summary)
 		if err != nil {
 			return err

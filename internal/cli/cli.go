@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/urfave/cli/v3"
@@ -16,6 +17,8 @@ import (
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/i18n"
+	"github.com/adzpm/broom/internal/macprefs"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/registry"
 	"github.com/adzpm/broom/internal/safedelete"
@@ -45,6 +48,15 @@ var (
 	// flag. A rule or a path given that way would be ignored, and the
 	// command would act on far more than was meant.
 	ErrUnexpectedArgument = errors.New("unexpected argument")
+	// ErrConfigNotInForce is returned by a command that would remove
+	// something while part of the configuration could not be read: an
+	// exclusion or a switched-off rule may be missing from what is in
+	// force. The problems are wrapped.
+	ErrConfigNotInForce = errors.New("nothing was removed: the configuration could not be read in full, " +
+		"so an exclusion or a switched-off rule may not be in force; fix it (see 'broom config path') and run again")
+	// ErrUnknownLanguage is returned for a --lang broom has no
+	// translation for.
+	ErrUnknownLanguage = errors.New("no translation for this language")
 )
 
 var (
@@ -93,6 +105,11 @@ var (
 		Name:  "include-running",
 		Usage: "also clean data of applications that are running (never of macOS services)",
 	}
+
+	langFlag = &cli.StringFlag{
+		Name:  "lang",
+		Usage: "language of the interface and of what is printed: en, ru, ... (also BROOM_LANG)",
+	}
 )
 
 // App holds what the commands work with.
@@ -108,14 +125,37 @@ type App struct {
 	in  io.Reader
 	// interactive reports whether there is a terminal to ask in.
 	interactive func() bool
+	// getenv reads the environment variables that choose the language;
+	// languages are those of macOS.
+	getenv    func(string) string
+	languages func(env.Env) []string
+	// lang is the value of --lang: it wins over the setting, also when
+	// the settings screen changes that.
+	lang string
 }
 
 // Option customizes an App.
 type Option func(*App)
 
-// WithEnv fixes the environment instead of detecting the machine's.
+// WithEnv fixes the environment instead of detecting the machine's:
+// the variables of the process and the languages of macOS do not
+// choose the language either (see WithLocale).
 func WithEnv(e env.Env) Option {
-	return func(a *App) { a.env = func() (env.Env, error) { return e, nil } }
+	return func(a *App) {
+		a.env = func() (env.Env, error) { return e, nil }
+		a.getenv = func(string) string { return "" }
+		a.languages = func(env.Env) []string { return nil }
+	}
+}
+
+// WithLocale sets the environment variables (BROOM_LANG, LC_ALL,
+// LC_MESSAGES, LANG) and the languages of macOS the language is chosen
+// from.
+func WithLocale(getenv func(string) string, languages []string) Option {
+	return func(a *App) {
+		a.getenv = getenv
+		a.languages = func(env.Env) []string { return languages }
+	}
 }
 
 // WithOutput redirects what the commands print.
@@ -147,6 +187,8 @@ func New(opts ...Option) *App {
 		interactive: func() bool {
 			return term.IsTerminal(int(os.Stdin.Fd())) && term.IsTerminal(int(os.Stdout.Fd()))
 		},
+		getenv:    os.Getenv,
+		languages: macprefs.Languages,
 	}
 
 	for _, opt := range opts {
@@ -167,6 +209,8 @@ func (a *App) Root() *cli.Command {
 			"Nothing is ever removed before it was listed and confirmed:\n" +
 			"interactively, or with --yes on the command line.",
 		Writer: a.out,
+		Flags:  []cli.Flag{langFlag},
+		Before: a.speak,
 		Action: a.Interface,
 		Commands: []*cli.Command{
 			{
@@ -203,6 +247,7 @@ func (a *App) Root() *cli.Command {
 				Action: a.Rules,
 			},
 			a.undoCommand(),
+			a.configCommand(),
 		},
 	}
 
@@ -256,9 +301,58 @@ func (a *App) Interface(ctx context.Context, cmd *cli.Command) error {
 
 	deps := ui.Deps{Env: s.env, Config: s.cfg, Engine: s.engine, Dark: true}
 
-	_, err = tea.NewProgram(shell.New(a.modules, deps), tea.WithContext(ctx)).Run()
+	reduced := macprefs.ReduceMotion(s.env)
+	ui.SetMotion(ui.MotionFromSettings(s.cfg.Motion, reduced))
+
+	app := shell.New(a.modules, deps)
+	app.SetHooks(shell.Hooks{
+		Speak:         func(setting string) string { return a.languageOf(a.lang, setting) },
+		Reload:        func(env.Env) config.Config { return a.reload() },
+		ReducedMotion: reduced,
+	})
+
+	_, err = tea.NewProgram(app, tea.WithContext(ctx)).Run()
 
 	return err
+}
+
+// speak chooses the language before any command runs: --lang or
+// BROOM_LANG, the setting, the locale, the languages of macOS,
+// English.
+func (a *App) speak(ctx context.Context, cmd *cli.Command) (context.Context, error) {
+	flag := cmd.String(langFlag.Name)
+	if flag != "" && i18n.Match(flag) == "" {
+		return ctx, fmt.Errorf("%w: %q (%s)", ErrUnknownLanguage, flag, strings.Join(i18n.Available(), ", "))
+	}
+
+	a.lang = flag
+
+	var setting string
+
+	e, err := a.env()
+	if err == nil {
+		setting = config.Load(e).Language
+	}
+
+	tag := a.languageOf(flag, setting)
+	_ = i18n.Set(tag) // Detect only returns languages that have a catalog
+	ui.SetLanguage(tag)
+
+	return ctx, nil
+}
+
+// languageOf decides the language from --lang and the setting, and
+// from the rest of the places the language may come from.
+func (a *App) languageOf(flag, setting string) string {
+	src := i18n.Sources{Flag: flag, Setting: setting, Getenv: a.getenv}
+
+	if e, err := a.env(); err == nil {
+		src.AppleLanguages = func() []string { return a.languages(e) }
+	}
+
+	tag, _ := i18n.Detect(src)
+
+	return tag
 }
 
 func (a *App) session() (session, error) {
@@ -267,10 +361,7 @@ func (a *App) session() (session, error) {
 		return session{}, err
 	}
 
-	cfg, err := config.Load(e)
-	if err != nil {
-		return session{}, err
-	}
+	cfg := config.Load(e)
 
 	var known, comeAndGo []string
 
@@ -288,13 +379,30 @@ func (a *App) session() (session, error) {
 	// not installed right now) is not a mistake; every other unknown
 	// rule is.
 	cfg.Absent = cfg.AbsentRules(known, comeAndGo)
-
-	err = cfg.Validate(append(known, cfg.Absent...))
-	if err != nil {
-		return session{}, err
-	}
+	cfg.CheckRules(append(known, cfg.Absent...))
+	checkModuleSettings(&cfg, a.modules)
 
 	return session{env: e, cfg: cfg, engine: safedelete.New(e, safedelete.WithExclusions(cfg.Exclude))}, nil
+}
+
+// reload reads the configuration again, as a session does.
+func (a *App) reload() config.Config {
+	s, err := a.session()
+	if err != nil {
+		return config.Config{}
+	}
+
+	return s.cfg
+}
+
+// mayRemove refuses a command that would remove something while part
+// of the configuration could not be read.
+func (s session) mayRemove() error {
+	if !s.cfg.Degraded() {
+		return nil
+	}
+
+	return fmt.Errorf("%w\n%w", ErrConfigNotInForce, s.cfg.Protective())
 }
 
 // noArguments refuses anything on the command line that is not a flag.
@@ -324,6 +432,10 @@ func (a *App) about(s session) {
 	for _, id := range s.cfg.Absent {
 		fmt.Fprintf(a.out, "Warning: the rule %s in the configuration names nothing that is here now; "+
 			"it has no effect.\n", core.Visible(id))
+	}
+
+	for _, w := range s.cfg.Warnings() {
+		fmt.Fprintf(a.out, "Warning: %s\n", core.OneLine(w))
 	}
 
 	fmt.Fprintln(a.out)

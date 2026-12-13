@@ -11,6 +11,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -51,21 +52,21 @@ type keyMap struct {
 
 func defaultKeys() keyMap {
 	return keyMap{
-		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "up")),
-		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "down")),
-		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
-		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
-		Top:      key.NewBinding(key.WithKeys("home", "g"), key.WithHelp("g/home", "first")),
-		Bottom:   key.NewBinding(key.WithKeys("end", "G"), key.WithHelp("G/end", "last")),
-		Open:     key.NewBinding(key.WithKeys("enter", "right", "l"), key.WithHelp("enter", "open folder")),
-		Parent:   key.NewBinding(key.WithKeys("backspace", "left", "h"), key.WithHelp("⌫", "up a folder")),
-		Sort:     key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "sort")),
-		Rescan:   key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "measure again")),
-		Trash:    key.NewBinding(key.WithKeys("t", "delete"), key.WithHelp("t", "move to Trash")),
-		Other:    key.NewBinding(key.WithKeys("o"), key.WithHelp("o", "other location")),
-		Back:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
-		Stop:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "stop")),
-		Scan:     key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "measure")),
+		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.up"))),
+		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.down"))),
+		PageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
+		PageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
+		Top:      key.NewBinding(key.WithKeys("home", "g"), key.WithHelp("g/home", i18n.T("keys.first"))),
+		Bottom:   key.NewBinding(key.WithKeys("end", "G"), key.WithHelp("G/end", i18n.T("keys.last"))),
+		Open:     key.NewBinding(key.WithKeys("enter", "right", "l"), key.WithHelp("enter", i18n.T("keys.open_folder"))),
+		Parent:   key.NewBinding(key.WithKeys("backspace", "left", "h"), key.WithHelp("⌫", i18n.T("keys.up_a_folder"))),
+		Sort:     key.NewBinding(key.WithKeys("s"), key.WithHelp("s", i18n.T("keys.sort"))),
+		Rescan:   key.NewBinding(key.WithKeys("r"), key.WithHelp("r", i18n.T("keys.measure_again"))),
+		Trash:    key.NewBinding(key.WithKeys("t", "delete"), key.WithHelp("t", i18n.T("keys.move_to_trash"))),
+		Other:    key.NewBinding(key.WithKeys("o"), key.WithHelp("o", i18n.T("keys.other_location"))),
+		Back:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
+		Stop:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.stop"))),
+		Scan:     key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.measure"))),
 	}
 }
 

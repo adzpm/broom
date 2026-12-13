@@ -208,6 +208,10 @@ func (c Config) Protective() error {
 	return errors.Join(errs...)
 }
 
+// Report adds a problem found by whoever checks the configuration
+// further than this package can: the settings of a module.
+func (c *Config) Report(p Problem) { c.Problems = append(c.Problems, p) }
+
 func (c *Config) problem(protective bool, format string, args ...any) {
 	c.Problems = append(c.Problems, Problem{Err: fmt.Errorf(format, args...), Protective: protective})
 }

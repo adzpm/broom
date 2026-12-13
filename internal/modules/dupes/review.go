@@ -10,6 +10,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -67,8 +68,8 @@ func (s *Screen) buildTree() {
 	}
 
 	s.tree = ui.NewTree(roots, s.theme)
-	s.tree.Keys.All = key.NewBinding(key.WithKeys("a"), key.WithHelp("a", "select every extra copy"))
-	s.tree.Keys.Expand = key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "open/close"))
+	s.tree.Keys.All = key.NewBinding(key.WithKeys("a"), key.WithHelp("a", i18n.T("keys.select_every_extra_copy")))
+	s.tree.Keys.Expand = key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.open_close")))
 }
 
 // unsearchedNode lists the folders the search did not enter.

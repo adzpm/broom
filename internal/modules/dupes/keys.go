@@ -1,6 +1,10 @@
 package dupes
 
-import "charm.land/bubbles/v2/key"
+import (
+	"charm.land/bubbles/v2/key"
+
+	"github.com/adzpm/broom/internal/i18n"
+)
 
 // keys are the bindings of the screen, besides those of its tree.
 type keys struct {
@@ -25,39 +29,39 @@ type keys struct {
 
 func defaultKeys() keys {
 	return keys{
-		Search:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "search")),
-		Add:     key.NewBinding(key.WithKeys("a"), key.WithHelp("a", "add folder")),
-		Drop:    key.NewBinding(key.WithKeys("d", "x", "backspace", "delete"), key.WithHelp("d", "drop folder")),
-		Smaller: key.NewBinding(key.WithKeys("-", "["), key.WithHelp("-", "compare smaller files too")),
-		Larger:  key.NewBinding(key.WithKeys("+", "=", "]"), key.WithHelp("+", "compare larger files only")),
-		Size:    key.NewBinding(key.WithKeys("-", "+"), key.WithHelp("-/+", "size")),
-		Up:      key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "up")),
-		Down:    key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "down")),
+		Search:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.search"))),
+		Add:     key.NewBinding(key.WithKeys("a"), key.WithHelp("a", i18n.T("keys.add_folder"))),
+		Drop:    key.NewBinding(key.WithKeys("d", "x", "backspace", "delete"), key.WithHelp("d", i18n.T("keys.drop_folder"))),
+		Smaller: key.NewBinding(key.WithKeys("-", "["), key.WithHelp("-", i18n.T("keys.compare_smaller_files_too"))),
+		Larger:  key.NewBinding(key.WithKeys("+", "=", "]"), key.WithHelp("+", i18n.T("keys.compare_larger_files_only"))),
+		Size:    key.NewBinding(key.WithKeys("-", "+"), key.WithHelp("-/+", i18n.T("keys.size"))),
+		Up:      key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.up"))),
+		Down:    key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.down"))),
 
-		Stop:   key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "stop")),
-		Cancel: key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", "stop")),
+		Stop:   key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.stop"))),
+		Cancel: key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop"))),
 
-		Keep:   key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "keep this")),
-		Smart:  key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "smart select")),
-		Filter: key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "filter")),
-		Move:   key.NewBinding(key.WithKeys("c"), key.WithHelp("c", "to Trash")),
-		Rescan: key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "search again")),
-		Back:   key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
+		Keep:   key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.keep_this"))),
+		Smart:  key.NewBinding(key.WithKeys("s"), key.WithHelp("s", i18n.T("keys.smart_select"))),
+		Filter: key.NewBinding(key.WithKeys("/"), key.WithHelp("/", i18n.T("keys.filter"))),
+		Move:   key.NewBinding(key.WithKeys("c"), key.WithHelp("c", i18n.T("keys.to_trash"))),
+		Rescan: key.NewBinding(key.WithKeys("r"), key.WithHelp("r", i18n.T("keys.search_again"))),
+		Back:   key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
 
-		MenuApply: key.NewBinding(key.WithKeys("enter", "space"), key.WithHelp("enter", "apply")),
-		MenuClose: key.NewBinding(key.WithKeys("esc", "s"), key.WithHelp("esc", "close")),
+		MenuApply: key.NewBinding(key.WithKeys("enter", "space"), key.WithHelp("enter", i18n.T("keys.apply"))),
+		MenuClose: key.NewBinding(key.WithKeys("esc", "s"), key.WithHelp("esc", i18n.T("keys.close"))),
 
-		Confirm:      key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "yes, move to Trash")),
-		Decline:      key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", "go back")),
-		ListUp:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", "scroll the list up")),
-		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", "scroll the list down")),
-		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", "page up")),
-		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", "page down")),
+		Confirm:      key.NewBinding(key.WithKeys("y"), key.WithHelp("y", i18n.T("keys.yes_move_to_trash"))),
+		Decline:      key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", i18n.T("keys.go_back"))),
+		ListUp:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.scroll_the_list_up"))),
+		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.scroll_the_list_down"))),
+		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
+		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
 
-		Again: key.NewBinding(key.WithKeys("enter", "r"), key.WithHelp("enter", "search again")),
+		Again: key.NewBinding(key.WithKeys("enter", "r"), key.WithHelp("enter", i18n.T("keys.search_again"))),
 
-		InputApply:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "accept")),
-		InputCancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "cancel")),
+		InputApply:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.accept"))),
+		InputCancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.cancel"))),
 	}
 }
 

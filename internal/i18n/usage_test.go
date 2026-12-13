@@ -166,8 +166,14 @@ func TestEveryKeyTheCodeAsksForIsInEnglish(t *testing.T) {
 		}
 
 		if c.names != nil {
-			assert.Equal(t, append([]string{}, unionOfPlaceholders(en.Forms(c.key))...), c.names,
-				"%s: the values given for %s are not its placeholders", c.at, c.key)
+			// A plural text may leave the number out ("items · freed
+			// so far" after a number of its own).
+			want, got := append([]string{}, unionOfPlaceholders(en.Forms(c.key))...), c.names
+			if c.plural {
+				want, got = without(want, "count"), without(got, "count")
+			}
+
+			assert.Equal(t, want, got, "%s: the values given for %s are not its placeholders", c.at, c.key)
 		}
 	}
 }

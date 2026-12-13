@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // What a module's own screen may ask of a flow it wraps.
@@ -106,7 +107,7 @@ func openNow(ctx context.Context, in checkInput, p *plan) map[string]string {
 
 	open, err := in.inUse(ctx, findings)
 	if err != nil {
-		p.notes = append(p.notes, "Could not check which files are open right now: "+err.Error())
+		p.notes = append(p.notes, i18n.T("flow.open_check_failed", "error", i18n.Text(err.Error())))
 	}
 
 	return open

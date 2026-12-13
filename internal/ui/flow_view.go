@@ -11,6 +11,7 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
@@ -88,21 +89,21 @@ func (f *Flow) viewScanning() []string {
 		pct = fmt.Sprintf("  ·  %d%%", int(math.Round(f.anim.scan.Pos*100))) //nolint:mnd // percent
 	}
 
-	found := fmt.Sprintf("Found %s, %s so far", core.Plural(p.found, "item"), core.FormatBytes(p.bytes))
+	found := i18n.N("flow.found_so_far", p.found, "size", i18n.Bytes(p.bytes))
 
 	lines := []string{
 		"",
-		f.headline("Scanning", "nothing is changed on disk"),
+		f.headline(i18n.T("flow.scanning"), i18n.T("flow.nothing_changed")),
 		"",
 		margin + th.Lane(f.barWidth(), f.anim.scan.Pos, f.anim.seconds()),
 		"",
 	}
-	lines = append(lines, f.big(core.FormatBytes(int64(f.anim.bytes.Pos)))...)
+	lines = append(lines, f.big(i18n.Bytes(int64(f.anim.bytes.Pos)))...)
 
 	return append(lines,
 		"",
 		margin+th.Title.Render(found)+th.Muted.Render(pct),
-		margin+th.Muted.Render(fmt.Sprintf("%d of %d entries measured", p.done, p.total)),
+		margin+th.Muted.Render(i18n.N("flow.measured", p.total, "done", p.done)),
 		margin+th.Muted.Render(FitMiddle(p.current, f.textWidth())),
 	)
 }
@@ -111,10 +112,12 @@ func (f *Flow) viewReview() string {
 	th := f.theme
 
 	if len(f.findings) == 0 {
-		lines := []string{"", margin + th.Heading("Nothing to clean"), margin + th.Muted.Render("All clean here.")}
+		lines := []string{
+			"", margin + th.Heading(i18n.T("flow.nothing_to_clean")), margin + th.Muted.Render(i18n.T("flow.all_clean")),
+		}
 		if f.scanErr != nil {
-			lines = append(lines[:1], margin+th.Label("The scan failed", th.Bad))
-			lines = append(lines, wrapped(f.scanErr.Error(), f.textWidth(), th.Text)...)
+			lines = append(lines[:1], margin+th.Label(i18n.T("flow.scan_failed"), th.Bad))
+			lines = append(lines, wrapped(i18n.Text(f.scanErr.Error()), f.textWidth(), th.Text)...)
 		}
 
 		return Box(lines, f.width, f.height)
@@ -197,15 +200,15 @@ func (f *Flow) totalsLines() []string {
 		bump = 1 - f.anim.bump.Progress()
 	}
 
-	chip := th.Band(" ≈ "+core.FormatBytes(int64(math.Round(f.anim.size.Pos)))+" ", bump*bumpShift)
+	chip := th.Band(" ≈ "+i18n.Bytes(int64(math.Round(f.anim.size.Pos)))+" ", bump*bumpShift)
 	if bump > 0 {
 		chip += th.Hot.Render(strings.Repeat("◂", int(math.Ceil(bump*bumpKicks))))
 	}
 
-	line := " " + chip + "  " + th.Label(fmt.Sprintf("Selected %d of %d", checked, total), th.Title)
+	line := " " + chip + "  " + th.Label(i18n.T("flow.selected_of", "checked", checked, "total", total), th.Title)
 
 	if filter := f.tree.Filter(); filter != "" {
-		line += th.Muted.Render("   filter: ") + filter + th.Muted.Render(" (esc clears)")
+		line += th.Muted.Render("   "+i18n.T("flow.filter")+" ") + filter + th.Muted.Render(" "+i18n.T("flow.esc_clears"))
 	}
 
 	return []string{rule, line}
@@ -240,29 +243,29 @@ func (f *Flow) details(width int) []string {
 	case *core.Finding:
 		rule := f.rules[data.RuleID]
 
-		add(th.Title.Render(rule.Title) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
+		add(th.Title.Render(i18n.Text(rule.Title)) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
 			th.Muted.Render(" · "+fate(rule, data.Disposal)))
 		add(f.deps.Env.Tilde(data.Path))
 
 		if rule.Risk == core.RiskCaution {
-			add(th.Warn.Render(rule.Caution))
+			add(th.Warn.Render(i18n.Text(rule.Caution)))
 		}
 
 		switch {
 		case data.Note != "":
-			add(th.Warn.Render(data.Note))
+			add(th.Warn.Render(i18n.Text(data.Note)))
 		case data.RunningApp != "":
-			add(th.Warn.Render(data.RunningApp + " is running and may be using this. It is not selected for you."))
+			add(th.Warn.Render(i18n.T("flow.running", "app", data.RunningApp)))
 		case data.Risk != core.RiskCaution:
-			add(th.Muted.Render(rule.Description))
+			add(th.Muted.Render(i18n.Text(rule.Description)))
 		}
 	case *core.Rule:
-		add(th.Title.Render(data.Title) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
+		add(th.Title.Render(i18n.Text(data.Title)) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
 			th.Muted.Render(" · "+fate(*data, data.Disposal)))
-		add(data.Description)
+		add(i18n.Text(data.Description))
 
 		if data.Risk == core.RiskCaution {
-			add(th.Warn.Render(data.Caution))
+			add(th.Warn.Render(i18n.Text(data.Caution)))
 		}
 
 		for _, root := range data.Roots {
@@ -272,8 +275,8 @@ func (f *Flow) details(width int) []string {
 		_, total, _, size := n.Totals()
 
 		add(th.Title.Render(n.Label))
-		add(th.Muted.Render(fmt.Sprintf("%s, %s in %s", core.Plural(total, "item"), core.FormatBytes(size),
-			core.Plural(len(n.Children), "rule"))))
+		add(th.Muted.Render(i18n.T("flow.group_details", "items", i18n.N("flow.items", total),
+			"size", i18n.Bytes(size), "rules", i18n.N("flow.rules", len(n.Children)))))
 	}
 
 	return lines
@@ -281,17 +284,17 @@ func (f *Flow) details(width int) []string {
 
 func (f *Flow) riskLabel(risk core.Risk) string {
 	if risk == core.RiskCaution {
-		return f.theme.Warn.Render("caution")
+		return f.theme.Warn.Render(i18n.T("flow.risk_caution"))
 	}
 
-	return f.theme.Good.Render("safe")
+	return f.theme.Good.Render(i18n.T("flow.risk_safe"))
 }
 
 // fate says what happens to the findings of a rule: where they go,
 // or that they stay, for a rule the engine never executes.
 func fate(rule core.Rule, d core.Disposal) string {
 	if rule.RequiresAdmin {
-		return "not removed"
+		return i18n.T("flow.fate_not_removed")
 	}
 
 	return disposalPhrase(d)
@@ -299,10 +302,10 @@ func fate(rule core.Rule, d core.Disposal) string {
 
 func disposalPhrase(d core.Disposal) string {
 	if d == core.DisposalTrash {
-		return "moved to Trash"
+		return i18n.T("flow.fate_trash")
 	}
 
-	return "removed permanently"
+	return i18n.T("flow.fate_permanent")
 }
 
 // confirmation is what the confirmation screen says about a plan.
@@ -332,7 +335,7 @@ func summarize(items []safedelete.Item) confirmation {
 		if it.Finding.Risk == core.RiskCaution && !seen["rule:"+it.Rule.ID] {
 			seen["rule:"+it.Rule.ID] = true
 
-			c.cautions = append(c.cautions, it.Rule.Title+": "+it.Rule.Caution)
+			c.cautions = append(c.cautions, i18n.Text(it.Rule.Title)+": "+i18n.Text(it.Rule.Caution))
 		}
 
 		if app := it.Finding.RunningApp; app != "" && !seen["app:"+app] {
@@ -353,11 +356,11 @@ func (f *Flow) viewConfirm() []string {
 	th := f.theme
 	c := summarize(f.plan.items)
 	total := c.permanent + c.trashed
-	size := core.FormatBytes(c.permanentSize + c.trashSize)
+	size := i18n.Bytes(c.permanentSize + c.trashSize)
 
 	// The size is said in words too, for whoever reads the screen
 	// aloud or copies it; the big digits are for the eye.
-	head := []string{"", margin + th.Heading("Clean "+core.Plural(total, "item")) + th.Muted.Render(" · ") +
+	head := []string{"", margin + th.Heading(i18n.N("flow.clean_heading", total)) + th.Muted.Render(" · ") +
 		th.Title.Render("≈ "+size)}
 	head = append(head, f.big("≈ "+size)...)
 	head = append(head, "")
@@ -368,11 +371,13 @@ func (f *Flow) viewConfirm() []string {
 	var rows []row
 
 	if c.permanent > 0 {
-		rows = append(rows, row{"Removed permanently", core.Plural(c.permanent, "item"), core.FormatBytes(c.permanentSize)})
+		rows = append(rows, row{
+			i18n.T("flow.confirm_permanent"), i18n.N("flow.items", c.permanent), i18n.Bytes(c.permanentSize),
+		})
 	}
 
 	if c.trashed > 0 {
-		rows = append(rows, row{"Moved to Trash", core.Plural(c.trashed, "item"), core.FormatBytes(c.trashSize)})
+		rows = append(rows, row{i18n.T("flow.confirm_trash"), i18n.N("flow.items", c.trashed), i18n.Bytes(c.trashSize)})
 	}
 
 	labels, counts := 0, 0
@@ -397,7 +402,7 @@ func (f *Flow) viewConfirm() []string {
 	}
 
 	if total == 0 {
-		return append(head, "", margin+th.Muted.Render("Nothing left to clean. Press n to go back."))
+		return append(head, "", margin+th.Muted.Render(i18n.T("flow.nothing_left")))
 	}
 
 	tail := append([]string{""}, f.buttons()...)
@@ -412,7 +417,7 @@ func (f *Flow) viewConfirm() []string {
 
 // buttons are the answers of the confirmation.
 func (f *Flow) buttons() []string {
-	return f.theme.Answers(f.height, f.anim.seconds(), margin, "clean now", "go back")
+	return f.theme.Answers(f.height, f.anim.seconds(), margin, i18n.T("flow.answer_clean"), i18n.T("flow.answer_back"))
 }
 
 // warnings is what the user should know before saying yes.
@@ -420,24 +425,19 @@ func (f *Flow) warnings(c confirmation) []string {
 	warnings := append(append([]string{}, c.cautions...), f.plan.notes...)
 
 	if len(c.running) > 0 {
-		warnings = append(warnings,
-			"In use right now: "+strings.Join(c.running, ", ")+". Quit first for a clean result.")
+		warnings = append(warnings, i18n.T("flow.in_use_now", "apps", strings.Join(c.running, ", ")))
 	}
 
 	if n := partlyRead(f.plan.items); n > 0 {
-		warnings = append(warnings,
-			core.Plural(n, "item")+" could not be read in full: they hold more than the size says (marked ≥).")
+		warnings = append(warnings, i18n.N("flow.partly_read", n))
 	}
 
 	if n := len(f.plan.refused); n > 0 {
-		warnings = append(warnings,
-			fmt.Sprintf("%s will be left alone: %s", core.Plural(n, "item"), reasons(f.plan.refused)))
+		warnings = append(warnings, i18n.N("flow.left_alone", n, "reasons", reasons(f.plan.refused)))
 	}
 
 	if age := f.deps.Env.Now().Sub(f.scanned); age >= staleAfter {
-		warnings = append(warnings, fmt.Sprintf(
-			"The scan is %d minutes old. Go back and press r to scan again if anything may have changed.",
-			int(age.Minutes())))
+		warnings = append(warnings, i18n.N("flow.stale", int(age.Minutes())))
 	}
 
 	return warnings
@@ -458,7 +458,7 @@ func (f *Flow) confirmList(rows int) []string {
 	for _, it := range items[f.listTop:end] {
 		// What is special about an entry comes before its path, where a
 		// long path cannot push it off the screen.
-		size := core.FormatBytes(it.Finding.Size)
+		size := i18n.Bytes(it.Finding.Size)
 		if it.Finding.Access == core.AccessPartial {
 			size = "≥ " + size // parts could not be read
 		}
@@ -466,11 +466,11 @@ func (f *Flow) confirmList(rows int) []string {
 		line := padLeft(size, sizeColumn) + "  "
 
 		if it.Finding.Disposal == core.DisposalTrash {
-			line += th.Muted.Render("to Trash  ")
+			line += th.Muted.Render(i18n.T("flow.to_trash") + "  ")
 		}
 
 		if it.Finding.RunningApp != "" {
-			line += th.Warn.Render("in use  ")
+			line += th.Warn.Render(i18n.T("flow.in_use") + "  ")
 		}
 
 		// A path too long for the line loses its middle, not its end:
@@ -480,10 +480,9 @@ func (f *Flow) confirmList(rows int) []string {
 		lines = append(lines, margin+line+FitMiddle(f.deps.Env.Tilde(it.Finding.Path), room))
 	}
 
-	where := "Sizes are estimates. Every removal is written to the log."
+	where := i18n.T("flow.sizes_are_estimates")
 	if len(items) > f.listRows {
-		where = fmt.Sprintf("Showing %d to %d of %d. Scroll with the arrow keys to see all of them.",
-			f.listTop+1, end, len(items))
+		where = i18n.T("flow.showing", "from", f.listTop+1, "to", end, "total", len(items))
 	}
 
 	return append(lines, margin+th.Muted.Render(where))
@@ -512,7 +511,7 @@ func reasons(checks []safedelete.Check) string {
 	var order []string
 
 	for _, c := range checks {
-		text := safedelete.Explain(c.Err)
+		text := Explain(c.Err)
 		if counts[text] == 0 {
 			order = append(order, text)
 		}
@@ -531,14 +530,13 @@ func (f *Flow) viewChecking() []string {
 
 	return []string{
 		"",
-		f.headline("Checking "+core.Plural(f.checking.items, "item"), "nothing is changed on disk"),
+		f.headline(i18n.N("flow.checking", f.checking.items), i18n.T("flow.nothing_changed")),
 		"",
 		margin + th.Lane(f.barWidth(), at, f.anim.seconds()),
 		"",
-		margin + th.Muted.Render(fmt.Sprintf("%d entries looked at inside, for what must not go with them",
-			f.checking.entries.Load())),
+		margin + th.Muted.Render(i18n.N("flow.looked_inside", f.checking.entries.Load())),
 		"",
-		margin + th.Chip("esc") + th.Muted.Render(" stops"),
+		margin + th.Chip("esc") + th.Muted.Render(" "+i18n.T("flow.stops")),
 	}
 }
 
@@ -548,16 +546,17 @@ func (f *Flow) viewCleaning() []string {
 
 	lines := []string{
 		"",
-		f.headline("Cleaning", "esc stops after the entry in hand"),
+		f.headline(i18n.T("flow.cleaning"), i18n.T("flow.cleaning_stop")),
 		"",
 		margin + th.Lane(f.barWidth(), f.anim.clean.Pos, f.anim.seconds()),
 		"",
 	}
-	lines = append(lines, f.big(core.FormatBytes(int64(f.anim.freed.Pos)))...)
+	lines = append(lines, f.big(i18n.Bytes(int64(f.anim.freed.Pos)))...)
 
 	return append(lines,
 		"",
-		margin+th.Title.Render(fmt.Sprintf("%d of %d", p.done, p.total))+th.Muted.Render(" items · freed so far"),
+		margin+th.Title.Render(i18n.T("flow.done_of", "done", p.done, "total", p.total))+
+			th.Muted.Render(" "+i18n.N("flow.items_freed_so_far", p.total)),
 		margin+th.Muted.Render(FitMiddle(f.deps.Env.Tilde(p.last), f.textWidth())),
 	)
 }
@@ -597,22 +596,22 @@ func (f *Flow) viewSummary() []string {
 	th := f.theme
 
 	if f.runErr != nil {
-		return append([]string{"", margin + th.Label("Nothing was removed", th.Bad)},
-			wrapped(f.runErr.Error(), f.textWidth(), th.Text)...)
+		return append([]string{"", margin + th.Label(i18n.T("flow.nothing_removed"), th.Bad)},
+			wrapped(i18n.Text(f.runErr.Error()), f.textWidth(), th.Text)...)
 	}
 
 	o := tally(f.results)
 
-	head := th.Heading("Done")
+	head := th.Heading(i18n.T("flow.done"))
 	if len(o.failed) > 0 || o.canceled > 0 {
-		head = th.Label("Finished with problems", th.Warn)
+		head = th.Label(i18n.T("flow.done_with_problems"), th.Warn)
 	}
 
 	// The freed space is said in words, and counts up in big digits
 	// for the eye; dust bursts out of them.
 	freed := th.Title.Render(freedWords(o))
 	lines := []string{"", margin + head + th.Muted.Render(" · ") + freed}
-	digits := f.big("≈ " + core.FormatBytes(int64(math.Round(f.anim.freed.Pos))))
+	digits := f.big("≈ " + i18n.Bytes(int64(math.Round(f.anim.freed.Pos))))
 	origin := len(lines) + len(digits)/2 //nolint:mnd // the middle of the digits
 	lines = append(append(lines, digits...), "")
 
@@ -625,16 +624,15 @@ func (f *Flow) viewSummary() []string {
 	lines = append(lines, "")
 
 	if noAccess(o.failed) {
-		lines = append(append(lines, wrapped(core.FullDiskAccessHint, f.textWidth(), th.Warn)...), "")
+		lines = append(append(lines, wrapped(i18n.Text(core.FullDiskAccessHint), f.textWidth(), th.Warn)...), "")
 	}
 
 	if o.trashed > 0 {
-		lines = append(append(lines, wrapped("Changed your mind? broom undo moves back from the Trash what this run put "+
-			"there, while it is still in it.", f.textWidth(), th.Text)...), "")
+		lines = append(append(lines, wrapped(i18n.T("flow.undo_hint"), f.textWidth(), th.Text)...), "")
 	}
 
 	lines = append(f.moduleSummary(lines),
-		margin+th.Muted.Render("Freed space is an estimate. Log: "+f.deps.Env.Tilde(safedelete.LogPath(f.deps.Env))),
+		margin+th.Muted.Render(i18n.T("flow.freed_estimate", "log", f.deps.Env.Tilde(safedelete.LogPath(f.deps.Env)))),
 	)
 
 	return f.dust(lines, origin, len(margin)+lipgloss.Width(digits[len(digits)/2])/2)
@@ -652,11 +650,11 @@ func (f *Flow) outcomeRows(o outcome) []string {
 	}
 
 	rows := []row{
-		{"Removed", o.removed, ""},
-		{"Trashed", o.trashed, "≈ " + core.FormatBytes(o.trashedSize) + " now in the Trash"},
-		{"Skipped", o.skipped, "already gone"},
-		{"Canceled", o.canceled, "not touched"},
-		{"Failed", len(o.failed), ""},
+		{i18n.T("flow.outcome_removed"), o.removed, ""},
+		{i18n.T("flow.outcome_trashed"), o.trashed, i18n.T("flow.now_in_trash", "size", i18n.Bytes(o.trashedSize))},
+		{i18n.T("flow.outcome_skipped"), o.skipped, i18n.T("flow.outcome_skipped_note")},
+		{i18n.T("flow.outcome_canceled"), o.canceled, i18n.T("flow.outcome_canceled_note")},
+		{i18n.T("flow.outcome_failed"), len(o.failed), ""},
 	}
 
 	labels, counts := 0, 0
@@ -664,7 +662,7 @@ func (f *Flow) outcomeRows(o outcome) []string {
 	for _, r := range rows {
 		if r.n > 0 {
 			labels = max(labels, StringWidth(r.label))
-			counts = max(counts, StringWidth(core.Plural(r.n, "item")))
+			counts = max(counts, StringWidth(i18n.N("flow.items", r.n)))
 		}
 	}
 
@@ -673,7 +671,7 @@ func (f *Flow) outcomeRows(o outcome) []string {
 	for _, r := range rows {
 		if r.n > 0 {
 			lines = append(lines, margin+th.Muted.Render(PadRight(r.label, labels+2))+ //nolint:mnd // a gap
-				th.Title.Render(PadRight(core.Plural(r.n, "item"), counts+2))+th.Muted.Render(r.note)) //nolint:mnd // a gap
+				th.Title.Render(PadRight(i18n.N("flow.items", r.n), counts+2))+th.Muted.Render(r.note)) //nolint:mnd // a gap
 		}
 	}
 
@@ -686,11 +684,11 @@ func freedWords(o outcome) string {
 	var parts []string
 
 	if o.freed > 0 || o.trashedSize == 0 {
-		parts = append(parts, "≈ "+core.FormatBytes(o.freed)+" freed")
+		parts = append(parts, i18n.T("flow.freed", "size", i18n.Bytes(o.freed)))
 	}
 
 	if o.trashedSize > 0 {
-		parts = append(parts, "≈ "+core.FormatBytes(o.trashedSize)+" to the Trash")
+		parts = append(parts, i18n.T("flow.to_the_trash", "size", i18n.Bytes(o.trashedSize)))
 	}
 
 	return strings.Join(parts, ", ")
@@ -761,11 +759,11 @@ func (f *Flow) failures(failed []safedelete.Result, room int) []string {
 
 	for i, r := range failed {
 		if i == room-1 && len(failed) > room {
-			return append(lines, margin+th.Muted.Render(fmt.Sprintf("  and %d more, see the log", len(failed)-i)))
+			return append(lines, margin+th.Muted.Render("  "+i18n.N("flow.more_see_log", len(failed)-i)))
 		}
 
 		lines = append(lines, margin+margin+th.Bad.Render(f.deps.Env.Tilde(r.Item.Finding.Path))+
-			th.Muted.Render(" · "+safedelete.Explain(r.Err)))
+			th.Muted.Render(" · "+Explain(r.Err)))
 	}
 
 	return lines

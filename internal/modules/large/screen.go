@@ -12,6 +12,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 	"golang.org/x/sys/unix"
 )
@@ -32,13 +33,13 @@ type screenKeys struct {
 
 func defaultScreenKeys() screenKeys {
 	return screenKeys{
-		Sort:   key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "sort by size or age")),
-		Group:  key.NewBinding(key.WithKeys("v"), key.WithHelp("v", "view by type or folder")),
-		Reveal: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", "show in Finder")),
-		Limits: key.NewBinding(key.WithKeys("t"), key.WithHelp("t", "change the limits")),
-		Next:   key.NewBinding(key.WithKeys("tab", "down", "shift+tab", "up"), key.WithHelp("tab", "next field")),
-		Apply:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "scan again")),
-		Cancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "cancel")),
+		Sort:   key.NewBinding(key.WithKeys("s"), key.WithHelp("s", i18n.T("keys.sort_by_size_or_age"))),
+		Group:  key.NewBinding(key.WithKeys("v"), key.WithHelp("v", i18n.T("keys.view_by_type_or_folder"))),
+		Reveal: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", i18n.T("keys.show_in_finder"))),
+		Limits: key.NewBinding(key.WithKeys("t"), key.WithHelp("t", i18n.T("keys.change_the_limits"))),
+		Next:   key.NewBinding(key.WithKeys("tab", "down", "shift+tab", "up"), key.WithHelp("tab", i18n.T("keys.next_field"))),
+		Apply:  key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.scan_again"))),
+		Cancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.cancel"))),
 	}
 }
 
@@ -82,7 +83,7 @@ type scanExtra struct {
 
 // Screen builds the module's view.
 func (m Module) Screen(deps ui.Deps) ui.Screen {
-	return newScreen(m, deps, Defaults())
+	return newScreen(m, deps, FromConfig(deps.Config))
 }
 
 func newScreen(m Module, deps ui.Deps, settings Settings) *Screen {
@@ -139,8 +140,8 @@ func (s *Screen) Keys() [][]key.Binding {
 	var footer, moved []key.Binding
 
 	sortKey, viewKey := s.keys.Sort, s.keys.Group
-	sortKey.SetHelp("s", "sort")
-	viewKey.SetHelp("v", "view")
+	sortKey.SetHelp("s", i18n.T("keys.sort"))
+	viewKey.SetHelp("v", i18n.T("keys.view"))
 
 	for _, b := range groups[0] {
 		if slices.Contains(b.Keys(), "enter") {

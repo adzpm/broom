@@ -7,7 +7,7 @@ import (
 
 	"charm.land/lipgloss/v2"
 
-	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // How a tree moves: the cursor's band glides with a hint of overshoot,
@@ -66,7 +66,7 @@ func (t *Tree) View() string {
 	}
 
 	if len(t.rows) == 0 {
-		lines = append(lines, t.theme.Muted.Render("  Nothing matches."))
+		lines = append(lines, t.theme.Muted.Render("  "+i18n.T("tree.nothing_matches")))
 	}
 
 	return Box(lines, t.width, t.height)
@@ -132,14 +132,14 @@ func (t *Tree) measures(n *Node) (string, string) {
 
 	count := ""
 	if n.IsGroup() {
-		count = core.Plural(total, "item")
+		count = i18n.N("flow.items", total)
 	}
 
 	if t.HideSizes {
 		return count, ""
 	}
 
-	return count, PadLeft(core.FormatBytes(size), sizeColumn)
+	return count, PadLeft(i18n.Bytes(size), sizeColumn)
 }
 
 func (t *Tree) renderRow(r treeRow, current bool) string {
@@ -155,7 +155,7 @@ func (t *Tree) renderRow(r treeRow, current bool) string {
 	label, badge := n.Label, ""
 
 	if n.Badge != "" {
-		badge = "  " + th.Upper(n.Badge)
+		badge = "  " + th.Upper(i18n.Text(n.Badge))
 	}
 
 	lead := " " + box + " " + strings.Repeat("  ", r.depth) + marker
