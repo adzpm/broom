@@ -15,19 +15,24 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// forbidden lists the calls that remove, move or truncate files, by
-// package. Outside this package no production code may make them:
-// whatever leaves the disk leaves through the engine.
+// forbidden lists the calls that remove, move, overwrite or truncate
+// files, by package. Outside this package no production code may make
+// them: whatever leaves the disk leaves through the engine.
 var forbidden = map[string][]string{
 	"os": {
 		"Remove", "RemoveAll", "Rename", "Truncate", "OpenRoot", "OpenInRoot",
+		// Writing over an existing file destroys what it held.
+		"Create", "WriteFile", "OpenFile", "CopyFS",
 	},
 	"syscall": {
 		"Unlink", "Unlinkat", "Rmdir", "Rename", "Renameat", "Truncate", "Ftruncate",
+		// A raw system call can be any of the above.
+		"Syscall", "Syscall6", "Syscall9", "RawSyscall", "RawSyscall6",
 	},
 	"unix": {
 		"Unlink", "Unlinkat", "Rmdir", "Rename", "Renameat", "Renameat2", "RenameatxNp",
-		"RenamexNp", "Truncate", "Ftruncate", "Removexattr",
+		"RenamexNp", "Truncate", "Ftruncate", "Removexattr", "Exchangedata",
+		"Syscall", "Syscall6", "Syscall9", "RawSyscall", "RawSyscall6",
 	},
 	"exec": {
 		"Command", "CommandContext",
@@ -35,8 +40,14 @@ var forbidden = map[string][]string{
 }
 
 // forbiddenMethods are method names that give the same powers through
-// a value: (*os.Root).RemoveAll, (*os.File).Truncate and the like.
-var forbiddenMethods = []string{"RemoveAll", "Truncate"}
+// a value, whatever its type: (*os.Root).RemoveAll, (*os.File).Truncate,
+// the Remove of a third-party filesystem library.
+var forbiddenMethods = []string{"Remove", "RemoveAll", "Rename", "Truncate"}
+
+// dotImportBanned are the packages that may not be imported with a
+// dot: their functions would be called without the package name this
+// check looks for.
+var dotImportBanned = []string{"os", "syscall", "unix", "exec"}
 
 // allowed lists the few places outside this package that may run an
 // external command, with the reason.
@@ -59,7 +70,10 @@ func TestOnlyTheEngineRemovesFiles(t *testing.T) {
 		rel, _ := filepath.Rel(root, path)
 
 		if d.IsDir() {
-			if rel == "internal/safedelete" || strings.HasPrefix(d.Name(), ".") && rel != "." || d.Name() == "dist" {
+			// The engine itself, and the helpers that build test
+			// fixtures (they only ever run inside tests).
+			if rel == "internal/safedelete" || rel == "internal/env/envtest" ||
+				strings.HasPrefix(d.Name(), ".") && rel != "." || d.Name() == "dist" {
 				return filepath.SkipDir
 			}
 
@@ -106,6 +120,14 @@ func violations(t *testing.T, path, rel string) []string {
 	}
 
 	var out []string
+
+	for _, imp := range file.Imports {
+		pkg := filepath.Base(strings.Trim(imp.Path.Value, `"`))
+
+		if imp.Name != nil && imp.Name.Name == "." && slices.Contains(dotImportBanned, pkg) {
+			out = append(out, fset.Position(imp.Pos()).String()+": dot import of "+pkg+" hides calls from this check")
+		}
+	}
 
 	ast.Inspect(file, func(n ast.Node) bool {
 		sel, ok := n.(*ast.SelectorExpr)
@@ -181,4 +203,73 @@ func bad(root *os.Root) {
 
 	found := violations(t, path, "internal/bad/bad.go")
 	assert.Len(t, found, 6, "%v", found)
+}
+
+// TestTheCheckCatchesOtherWaysToDestroyData covers what the
+// independent review found the check let through.
+func TestTheCheckCatchesOtherWaysToDestroyData(t *testing.T) {
+	cases := map[string]string{
+		"truncate an existing file with os.Create": `package bad
+import "os"
+func bad() { _, _ = os.Create("/Users/x/Documents/thesis.docx") }`,
+
+		"overwrite an existing file with os.WriteFile": `package bad
+import "os"
+func bad() { _ = os.WriteFile("/Users/x/Documents/thesis.docx", nil, 0o600) }`,
+
+		"truncate with os.OpenFile and O_TRUNC": `package bad
+import "os"
+func bad() { _, _ = os.OpenFile("/Users/x/Documents/thesis.docx", os.O_WRONLY|os.O_TRUNC, 0) }`,
+
+		"remove through a dot import": `package bad
+import . "os"
+func bad() { _ = Remove("/Users/x/Documents/thesis.docx"); _ = RemoveAll("/Users/x") }`,
+
+		"remove through a raw system call": `package bad
+import "syscall"
+func bad(p *byte) { _, _, _ = syscall.Syscall(syscall.SYS_UNLINK, 0, 0, 0) }`,
+
+		"remove through a third-party filesystem library": `package bad
+import "github.com/spf13/afero"
+func bad(fs afero.Fs) { _ = fs.Remove("/Users/x/Documents/thesis.docx") }`,
+
+		"swap the content of two files": `package bad
+import "golang.org/x/sys/unix"
+func bad() { _ = unix.Exchangedata("/a", "/b", 0) }`,
+	}
+
+	for name, source := range cases {
+		t.Run(name, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "bad.go")
+			require.NoError(t, os.WriteFile(path, []byte(source), 0o600))
+
+			assert.NotEmpty(t, violations(t, path, "internal/bad/bad.go"))
+		})
+	}
+}
+
+// TestTheCheckLeavesReadingAlone makes sure the check does not cry
+// wolf over the calls production code does make.
+func TestTheCheckLeavesReadingAlone(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "good.go")
+
+	source := `package good
+
+import (
+	"os"
+	"path/filepath"
+)
+
+func good(dir string) {
+	_, _ = os.ReadFile(filepath.Join(dir, "x"))
+	_, _ = os.ReadDir(dir)
+	_, _ = os.Lstat(dir)
+	f, _ := os.Open(dir)
+	_ = f.Close()
+	_ = os.MkdirAll(dir, 0o700)
+}
+`
+	require.NoError(t, os.WriteFile(path, []byte(source), 0o600))
+
+	assert.Empty(t, violations(t, path, "internal/good/good.go"))
 }

@@ -44,6 +44,10 @@ func (e *Engine) trash(t *target) (string, error) {
 			continue
 		case errors.Is(err, unix.EXDEV):
 			return "", ErrNoTrash
+		case errors.Is(err, unix.ENOTSUP):
+			// The filesystem cannot rename without replacing (ExFAT and
+			// FAT cannot), and the engine will not rename any other way.
+			return "", fmt.Errorf("%w: its filesystem cannot move an entry without risking another", ErrNoTrash)
 		default:
 			return "", classify(err)
 		}
@@ -55,14 +59,14 @@ func (e *Engine) trash(t *target) (string, error) {
 // trashDir picks the Trash folder on the volume of the entry: the
 // user's Trash when the entry is on the home volume, the volume's own
 // per-user Trash (<mount point>/.Trashes/<uid>) otherwise. With create
-// unset it only reports whether such a folder exists or could be made,
-// and changes nothing.
+// unset it only reports whether such a folder exists or could be made
+// and written to, and changes nothing.
 func (e *Engine) trashDir(t *target, create bool) (string, error) {
 	home := e.env.TrashDir()
 
 	st, err := ensureDir(home, ownerOnly, create)
 	if err == nil && e.device(st) == e.device(&t.st) {
-		return home, nil
+		return home, writable(home, create)
 	}
 
 	vol, verr := volumeTrashDir(t.dir, e.env.UID)
@@ -84,7 +88,25 @@ func (e *Engine) trashDir(t *target, create bool) (string, error) {
 		return "", ErrNoTrash
 	}
 
-	return vol, nil
+	return vol, writable(vol, create)
+}
+
+// writable reports, for a dry run, whether the Trash folder (or the
+// nearest directory above it that exists, where it would be made) can
+// be written to. A real run finds out by doing.
+func writable(path string, create bool) error {
+	if create {
+		return nil
+	}
+
+	for {
+		err := unix.Access(path, unix.W_OK)
+		if !errors.Is(err, unix.ENOENT) || path == filepath.Dir(path) {
+			return classify(err)
+		}
+
+		path = filepath.Dir(path)
+	}
 }
 
 const (

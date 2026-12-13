@@ -14,6 +14,7 @@ package safedelete
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -76,6 +77,21 @@ type Result struct {
 	TrashPath string
 	// Err explains every outcome other than removed and trashed.
 	Err error
+	// Removed and Left describe a directory that went only in part:
+	// the entries directly inside it that are gone, and the entries
+	// anywhere inside that stayed, with the reason. Both lists are
+	// capped; RemovedMore and LeftMore count what did not fit.
+	Removed     []string
+	RemovedMore int
+	Left        []Left
+	LeftMore    int
+}
+
+// Left is an entry inside a directory that could not be removed.
+type Left struct {
+	// Path is relative to the directory being removed.
+	Path   string `json:"path"`
+	Reason string `json:"reason"`
 }
 
 // Engine validates and executes removals.
@@ -153,9 +169,13 @@ func (e *Engine) Plan(items []Item) []Check {
 
 // Execute removes or trashes every item, one after another, and
 // reports each result to progress (which may be nil) as it happens.
-// Each item is validated again immediately before it is touched. The
-// returned error is non-nil only when nothing could be attempted at
-// all, for example when the removal log cannot be written.
+// Each item is validated again immediately before it is touched.
+//
+// Nothing is touched that the removal log cannot record: a line is
+// written before an item is acted on and another after, and a write
+// that fails stops the run. The returned error is non-nil only when
+// nothing could be attempted at all, for example when the log cannot
+// be opened.
 func (e *Engine) Execute(ctx context.Context, items []Item, progress func(Result)) ([]Result, error) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -172,20 +192,39 @@ func (e *Engine) Execute(ctx context.Context, items []Item, progress func(Result
 
 	defer func() { _ = log.Close() }()
 
+	return e.execute(ctx, items, progress, log), nil
+}
+
+// execute is Execute with the log already open.
+func (e *Engine) execute(ctx context.Context, items []Item, progress func(Result), log *removalLog) []Result {
 	e.deny.refresh()
 
 	results := make([]Result, 0, len(items))
 
-	for _, it := range items {
-		var res Result
+	var stopped error // why the run stopped early, if it did
 
-		if ctx.Err() != nil {
-			res = Result{Item: it, Outcome: OutcomeCanceled, Err: ctx.Err()}
-		} else {
-			res = e.dispose(ctx, it)
+	for seq, it := range items {
+		if stopped == nil && ctx.Err() != nil {
+			stopped = ctx.Err()
 		}
 
-		log.write(e.env.Now(), res)
+		var res Result
+
+		if stopped != nil {
+			res = Result{Item: it, Outcome: OutcomeCanceled, Err: stopped}
+		} else {
+			res = e.dispose(ctx, it, log, seq)
+		}
+
+		// The outcome is recorded even for an item that was not touched;
+		// when the log itself is what failed, there is nowhere to say so.
+		if !errors.Is(res.Err, ErrLog) && log.done(e.env.Now(), seq, res) != nil && stopped == nil {
+			stopped = ErrLog
+		}
+
+		if errors.Is(res.Err, ErrLog) {
+			stopped = ErrLog
+		}
 
 		results = append(results, res)
 
@@ -194,11 +233,11 @@ func (e *Engine) Execute(ctx context.Context, items []Item, progress func(Result
 		}
 	}
 
-	return results, nil
+	return results
 }
 
 // dispose validates one item and acts on it.
-func (e *Engine) dispose(ctx context.Context, it Item) Result {
+func (e *Engine) dispose(ctx context.Context, it Item, log *removalLog, seq int) Result {
 	res := Result{Item: it}
 
 	t, err := e.examine(it)
@@ -217,6 +256,15 @@ func (e *Engine) dispose(ctx context.Context, it Item) Result {
 
 	defer t.close()
 
+	// From here on the disk changes: say so first.
+	err = log.start(e.env.Now(), seq, it)
+	if err != nil {
+		res.Err = err
+		res.Outcome = OutcomeFailed
+
+		return res
+	}
+
 	if it.Finding.Disposal == core.DisposalTrash {
 		dest, err := e.trash(t)
 		if err != nil {
@@ -234,15 +282,23 @@ func (e *Engine) dispose(ctx context.Context, it Item) Result {
 		return res
 	}
 
-	var tally tally
+	return e.removeTarget(ctx, t, res)
+}
 
-	err = e.remove(ctx, t.dir, t.name, &t.st, t.rootDev, false, &tally)
+// removeTarget removes a validated entry for good and fills in what
+// went and, for a directory that went only in part, what stayed.
+func (e *Engine) removeTarget(ctx context.Context, t *target, res Result) Result {
+	tally := newTally()
+
+	err := e.remove(ctx, t.dir, t.name, &t.st, t.rootDev, "", tally)
 	res.Freed = tally.bytes
 	res.Entries = tally.entries
 
 	if err != nil {
 		res.Err = err
 		res.Outcome = failedOrSkipped(err)
+		res.Removed, res.RemovedMore = tally.removed, tally.removedMore
+		res.Left, res.LeftMore = tally.left, tally.leftMore
 
 		return res
 	}
@@ -293,36 +349,81 @@ func (e *Engine) examine(it Item) (*target, error) {
 		return nil, err
 	}
 
-	// Symbolic links above the root are legitimate (the root may live
-	// on another volume); resolve them once and work below the result.
-	realRoot, err := filepath.EvalSymlinks(root.Path)
+	// Below the base directory (the home directory, or the filesystem
+	// root for rules outside it) nothing is followed: neither a link
+	// on the way to the rule root, nor the root itself, nor anything
+	// between the root and the entry. Only the base is resolved, once.
+	base, ok := e.base(root.Path)
+	if !ok {
+		return nil, ErrBadRoot
+	}
+
+	realBase, err := filepath.EvalSymlinks(base)
 	if err != nil {
 		return nil, classify(underlying(err))
 	}
 
-	anchor, rel := realRoot, strings.TrimPrefix(strings.TrimPrefix(f.Path, root.Path), "/")
-	if f.Path == root.Path {
-		anchor, rel = filepath.Dir(realRoot), filepath.Base(realRoot)
+	rel := strings.Trim(strings.TrimPrefix(f.Path, base), "/")
+	if rel == "" {
+		return nil, ErrRootItself
 	}
 
-	err = e.deny.byName(filepath.Join(anchor, rel), f.Disposal)
+	err = e.denyResolved(f, filepath.Join(realBase, rel))
 	if err != nil {
 		return nil, err
 	}
 
-	err = e.deny.abovePath(anchor, f.Disposal)
+	err = e.deny.abovePath(realBase, f.Disposal)
 	if err != nil {
 		return nil, err
 	}
 
-	return e.open(anchor, rel, f)
+	rootDepth := len(splitPath(root.Path)) - len(splitPath(base))
+
+	return e.open(realBase, rel, rootDepth, f)
 }
 
-// open walks from the anchor directory down to the parent of the
-// entry, one component at a time, never following a symbolic link and
-// never leaving the filesystem of the anchor.
-func (e *Engine) open(anchor, rel string, f core.Finding) (*target, error) {
-	dir, err := unix.Open(anchor, dirFlags, 0)
+// base returns the directory a rule root is reached from without
+// following links: the home directory for roots inside it, the
+// filesystem root of the environment for the others.
+func (e *Engine) base(root string) (string, bool) {
+	for _, b := range []string{e.env.Home, e.env.Root} {
+		if root == b || inside(root, b) {
+			return b, true
+		}
+	}
+
+	return "", false
+}
+
+// denyResolved checks the denylist against where the path really
+// leads, links resolved. The walk below refuses links anyway; this is
+// a second, independent answer, and it names the protection.
+func (e *Engine) denyResolved(f core.Finding, plain string) error {
+	err := e.deny.byName(plain, f.Disposal)
+	if err != nil {
+		return err
+	}
+
+	parent, err := filepath.EvalSymlinks(filepath.Dir(f.Path))
+	if err != nil {
+		return nil //nolint:nilerr // a missing parent is reported by the walk as vanished
+	}
+
+	err = e.deny.byName(filepath.Join(parent, filepath.Base(f.Path)), f.Disposal)
+	if err != nil {
+		return err
+	}
+
+	return e.deny.abovePath(parent, f.Disposal)
+}
+
+// open walks from the base directory down to the parent of the entry,
+// one component at a time, never following a symbolic link. From the
+// rule root on (rootDepth components down) it also never leaves the
+// filesystem of the root.
+func (e *Engine) open(base, rel string, rootDepth int, f core.Finding) (*target, error) {
+	dir, err := unix.Open(base, dirFlags, 0)
 	if err != nil {
 		return nil, classify(err)
 	}
@@ -339,12 +440,26 @@ func (e *Engine) open(anchor, rel string, f core.Finding) (*target, error) {
 	t := &target{dir: dir, rootDev: e.device(&st)}
 
 	comps := strings.Split(rel, "/")
-	for _, comp := range comps[:len(comps)-1] {
-		next, err := e.descend(t.dir, comp, t.rootDev, f.Disposal)
+
+	// The filesystem to stay on is the rule root's; for an entry that
+	// is the root itself, its parent's.
+	anchor := min(rootDepth, len(comps)-1)
+
+	for depth, comp := range comps[:len(comps)-1] {
+		next, dev, err := e.descend(t.dir, comp, f.Disposal)
+		if err == nil && depth+1 > anchor && dev != t.rootDev {
+			_ = unix.Close(next)
+			err = ErrCrossDevice
+		}
+
 		if err != nil {
 			t.close()
 
 			return nil, err
+		}
+
+		if depth+1 == anchor {
+			t.rootDev = dev
 		}
 
 		_ = unix.Close(t.dir)
@@ -354,10 +469,8 @@ func (e *Engine) open(anchor, rel string, f core.Finding) (*target, error) {
 	t.name = comps[len(comps)-1]
 
 	err = e.checkEntry(t, f)
-
-	// A dry run must not promise a Trash that is not there.
-	if err == nil && f.Disposal == core.DisposalTrash {
-		_, err = e.trashDir(t, false)
+	if err == nil {
+		err = e.checkVolume(t, f.Disposal)
 	}
 
 	if err != nil {
@@ -369,20 +482,34 @@ func (e *Engine) open(anchor, rel string, f core.Finding) (*target, error) {
 	return t, nil
 }
 
-// descend opens the directory name inside dir and verifies it.
-func (e *Engine) descend(dir int, name string, rootDev uint64, disposal core.Disposal) (int, error) {
+// checkVolume makes a dry run agree with a real one about what the
+// volume allows: nothing leaves a read-only volume, and nothing is
+// promised a Trash that is not there.
+func (e *Engine) checkVolume(t *target, disposal core.Disposal) error {
+	if readOnlyVolume(t.dir) {
+		return fmt.Errorf("%w: the volume is read-only", ErrNoAccess)
+	}
+
+	if disposal == core.DisposalTrash {
+		_, err := e.trashDir(t, false)
+
+		return err
+	}
+
+	return nil
+}
+
+// descend opens the directory name inside dir, checks it against the
+// denylist and reports its filesystem.
+func (e *Engine) descend(dir int, name string, disposal core.Disposal) (int, uint64, error) {
 	fd, err := openDir(dir, name)
 	if err != nil {
-		return -1, err
+		return -1, 0, err
 	}
 
 	var st unix.Stat_t
 
 	err = unix.Fstat(fd, &st)
-	if err == nil && e.device(&st) != rootDev {
-		err = ErrCrossDevice
-	}
-
 	if err == nil {
 		err = e.deny.above(idOf(&st), disposal)
 	}
@@ -390,10 +517,10 @@ func (e *Engine) descend(dir int, name string, rootDev uint64, disposal core.Dis
 	if err != nil {
 		_ = unix.Close(fd)
 
-		return -1, classify(err)
+		return -1, 0, classify(err)
 	}
 
-	return fd, nil
+	return fd, e.device(&st), nil
 }
 
 // checkEntry verifies that the entry is the one the scan saw.
@@ -471,6 +598,10 @@ func checkItem(it Item) (core.Root, error) {
 		}
 
 		if inside(f.Path, root.Path) {
+			if !root.Declares(strings.TrimPrefix(strings.TrimPrefix(f.Path, root.Path), "/")) {
+				return core.Root{}, ErrNotDeclared
+			}
+
 			return root, nil
 		}
 	}

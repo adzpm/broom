@@ -15,6 +15,11 @@ var (
 	ErrBadRoot = errors.New("rule declares a root that is not absolute and clean")
 	// ErrOutsideRoot: the path is not below any root its rule declares.
 	ErrOutsideRoot = errors.New("path is outside the roots declared by its rule")
+	// ErrNotDeclared: the path is below a root, but is not one of the
+	// entries the rule declares there.
+	ErrNotDeclared = errors.New("path is not among the entries its rule declares")
+	// ErrLog: the removal log could not be written, so the run stopped.
+	ErrLog = errors.New("cannot write the removal log")
 	// ErrRootItself: the path is a root and the rule does not allow removing it.
 	ErrRootItself = errors.New("path is a rule root and the rule does not allow removing the root itself")
 	// ErrSymlinkInPath: a directory between the root and the entry is a symbolic link.
@@ -69,7 +74,7 @@ func classify(err error) error {
 		return nil
 	case errors.Is(err, unix.ENOENT):
 		return ErrVanished
-	case errors.Is(err, unix.EACCES), errors.Is(err, unix.EPERM):
+	case errors.Is(err, unix.EACCES), errors.Is(err, unix.EPERM), errors.Is(err, unix.EROFS):
 		return fmt.Errorf("%w: %w", ErrNoAccess, err)
 	default:
 		return err
@@ -101,6 +106,10 @@ func Explain(err error) string {
 		return "already in the Trash"
 	case errors.Is(err, ErrIncomplete):
 		return "partly removed"
+	case errors.Is(err, ErrNotDeclared):
+		return "not something its rule covers"
+	case errors.Is(err, ErrLog):
+		return "the removal log could not be written"
 	default:
 		return err.Error()
 	}

@@ -52,10 +52,10 @@ linters:
         # The safe-delete rule: whatever leaves the disk leaves through
         # internal/safedelete. A test there enforces the same without
         # the linter (TestOnlyTheEngineRemovesFiles).
-        - pattern: ^os\.(Remove|RemoveAll|Rename|Truncate|OpenRoot|OpenInRoot)$
-          msg: only internal/safedelete may remove or move files
-        - pattern: ^(syscall|unix)\.(Unlink|Unlinkat|Rmdir|Rename|Renameat|Renameat2|RenameatxNp|RenamexNp|Truncate|Ftruncate)$
-          msg: only internal/safedelete may remove or move files
+        - pattern: ^os\.(Remove|RemoveAll|Rename|Truncate|OpenRoot|OpenInRoot|Create|WriteFile|OpenFile|CopyFS)$
+          msg: only internal/safedelete may remove, move or overwrite files
+        - pattern: ^(syscall|unix)\.(Unlink|Unlinkat|Rmdir|Rename|Renameat|Renameat2|RenameatxNp|RenamexNp|Truncate|Ftruncate|Exchangedata|Syscall|Syscall6|Syscall9|RawSyscall|RawSyscall6)$
+          msg: only internal/safedelete may remove, move or overwrite files
         - pattern: ^os\.Root\.(Remove|RemoveAll|Rename)$
           pkg: ^os$
           msg: only internal/safedelete may remove or move files
@@ -104,3 +104,4 @@ linters:
       - path: internal/env/envtest/
         linters:
           - gosec
+          - forbidigo

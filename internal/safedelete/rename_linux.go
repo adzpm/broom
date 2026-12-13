@@ -13,3 +13,11 @@ func renameExcl(dirFd int, name, dest string) error {
 func volumeTrashDir(int, int) (string, error) {
 	return "", ErrNoTrash
 }
+
+// readOnlyVolume reports whether the directory dirFd is on a volume
+// mounted read-only.
+func readOnlyVolume(dirFd int) bool {
+	var fs unix.Statfs_t
+
+	return unix.Fstatfs(dirFd, &fs) == nil && fs.Flags&unix.ST_RDONLY != 0
+}

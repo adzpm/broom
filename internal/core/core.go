@@ -3,7 +3,11 @@
 // levels and disposal modes.
 package core
 
-import "io/fs"
+import (
+	"io/fs"
+	"path"
+	"strings"
+)
 
 // Risk tells how careful the user has to be with a rule.
 type Risk string
@@ -53,6 +57,47 @@ type Root struct {
 	// AllowSelf lets the rule remove the root directory itself. Without it
 	// only entries below the root may go.
 	AllowSelf bool
+	// Entries narrows what may go below the root to the paths that
+	// match one of these patterns. A pattern is relative to the root
+	// and matched one path segment at a time with path.Match: "*" is
+	// any direct child, "*/History" a file of that name one level down.
+	// Empty means anything below the root. Declare patterns whenever
+	// the root holds more than the rule is about: the engine then
+	// refuses everything else, whatever a scan reports.
+	Entries []string
+}
+
+// Declares reports whether the rule covers the path rel, given
+// relative to the root.
+func (r Root) Declares(rel string) bool {
+	if len(r.Entries) == 0 {
+		return true
+	}
+
+	segments := strings.Split(rel, "/")
+
+	for _, pattern := range r.Entries {
+		if matchSegments(strings.Split(pattern, "/"), segments) {
+			return true
+		}
+	}
+
+	return false
+}
+
+func matchSegments(pattern, segments []string) bool {
+	if len(pattern) != len(segments) {
+		return false
+	}
+
+	for i, p := range pattern {
+		ok, err := path.Match(p, segments[i])
+		if err != nil || !ok {
+			return false
+		}
+	}
+
+	return true
 }
 
 // App identifies an application that owns the data of a rule, so the
@@ -62,6 +107,12 @@ type App struct {
 	Name string
 	// BundleIDs are matched exactly, ignoring case: "com.google.Chrome".
 	BundleIDs []string
+	// BundlePrefix matches every bundle identifier that starts with it:
+	// "com.jetbrains." covers a vendor's whole family.
+	BundlePrefix string
+	// Except lists bundle identifiers the prefix must not match, such
+	// as a vendor's launcher that runs all the time.
+	Except []string
 	// Bundles are application bundle names found in the executable path:
 	// "Google Chrome.app".
 	Bundles []string
@@ -105,6 +156,11 @@ type Stamp struct {
 	// records one (macOS does), and zero elsewhere. It tells an entry
 	// from a new one that was given the same inode number.
 	Born int64
+	// Modified is the modification time of a directory in nanoseconds,
+	// and zero for anything else. It changes when an entry directly
+	// inside the directory is added, removed or renamed, so a directory
+	// that gained or lost something since the scan is recognized.
+	Modified int64
 }
 
 // IsZero reports whether the stamp was never taken.

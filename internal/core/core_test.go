@@ -69,3 +69,33 @@ func TestStamp(t *testing.T) {
 	assert.False(t, Stamp{Ino: 1}.IsZero())
 	assert.False(t, Stamp{Type: fs.ModeDir}.IsZero())
 }
+
+func TestRootDeclares(t *testing.T) {
+	anything := Root{Path: "/r"}
+	assert.True(t, anything.Declares("a"))
+	assert.True(t, anything.Declares("a/b/c"))
+
+	narrow := Root{Path: "/r", Entries: []string{"*", "*/History", "AndroidStudio*/caches", "* DeviceSupport/*"}}
+
+	for rel, want := range map[string]bool{
+		"anything":                     true,
+		"Default/History":              true,
+		"Default/Login Data":           false,
+		"Default/History/deeper":       false,
+		"AndroidStudio2026.2/caches":   true,
+		"AndroidStudio2026.2/caches/x": false,
+		"Chrome/caches":                false,
+		"iOS DeviceSupport/17.0":       true,
+		"UserData/keep":                false,
+	} {
+		assert.Equal(t, want, narrow.Declares(rel), rel)
+	}
+
+	exact := Root{Path: "/r", Entries: []string{"_cacache"}}
+	assert.True(t, exact.Declares("_cacache"))
+	assert.False(t, exact.Declares("anything-else"))
+	assert.False(t, exact.Declares("_cacache/content"))
+
+	broken := Root{Path: "/r", Entries: []string{"[unclosed"}}
+	assert.False(t, broken.Declares("[unclosed"), "a pattern that cannot be parsed matches nothing")
+}

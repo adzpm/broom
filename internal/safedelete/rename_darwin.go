@@ -24,10 +24,31 @@ func volumeTrashDir(dirFd, uid int) (string, error) {
 		return "", err
 	}
 
-	mount := string(fs.Mntonname[:bytes.IndexByte(fs.Mntonname[:], 0)])
+	// These cannot rename without replacing; see Engine.trash.
+	switch cString(fs.Fstypename[:]) {
+	case "exfat", "msdos":
+		return "", ErrNoTrash
+	}
+
+	mount := cString(fs.Mntonname[:])
 	if !filepath.IsAbs(mount) {
 		return "", ErrNoTrash
 	}
 
 	return filepath.Join(mount, ".Trashes", strconv.Itoa(uid)), nil
+}
+
+// readOnlyVolume reports whether the directory dirFd is on a volume
+// mounted read-only.
+func readOnlyVolume(dirFd int) bool {
+	var fs unix.Statfs_t
+
+	return unix.Fstatfs(dirFd, &fs) == nil && fs.Flags&unix.MNT_RDONLY != 0
+}
+
+// cString cuts a NUL-terminated field.
+func cString(b []byte) string {
+	before, _, _ := bytes.Cut(b, []byte{0})
+
+	return string(before)
 }

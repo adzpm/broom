@@ -95,6 +95,8 @@ func (f *fixture) preciousIntact() {
 	assert.FileExists(f.t, filepath.Join(f.outside, "precious.txt"), "data outside the root was touched")
 }
 
+// logRecords returns the outcome records of the removal log, one per
+// item the engine was handed.
 func (f *fixture) logRecords() []LogRecord {
 	f.t.Helper()
 
@@ -111,7 +113,9 @@ func (f *fixture) logRecords() []LogRecord {
 
 		require.NoError(f.t, json.Unmarshal(sc.Bytes(), &rec))
 
-		records = append(records, rec)
+		if rec.Event == EventDone {
+			records = append(records, rec)
+		}
 	}
 
 	return records
@@ -198,22 +202,36 @@ func TestSymlinkEscapeThroughParentIsRefused(t *testing.T) {
 	f.preciousIntact()
 }
 
-func TestSymlinkedRootIsResolvedAndStillChecked(t *testing.T) {
+func TestRuleRootThatIsALinkIsNotFollowed(t *testing.T) {
 	f := newFixture(t)
 
-	// A root that is a symbolic link to a harmless directory works...
-	elsewhere := filepath.Join(f.env.Root, "elsewhere")
-	envtest.Write(t, filepath.Join(elsewhere, "junk"), 10)
+	// The folder a rule is rooted at was replaced by a link to
+	// somewhere harmless-looking: a project. Nothing there may go.
+	project := f.env.HomePath("projects", "important")
+	envtest.Write(t, filepath.Join(project, "src", "main.go"), 10)
 
-	linked := f.env.HomePath("linked-cache")
-	envtest.Symlink(t, elsewhere, linked)
+	linked := f.env.HomePath("Library", "Caches", "pip")
+	envtest.Symlink(t, project, linked)
 
 	rule := core.Rule{ID: "linked", Roots: []core.Root{{Path: linked}}}
-	results := f.run(f.itemFor(rule, filepath.Join(linked, "junk"), core.DisposalPermanent))
-	require.NoError(t, results[0].Err)
-	assert.NoFileExists(t, filepath.Join(elsewhere, "junk"))
+	it := f.itemFor(rule, filepath.Join(linked, "src"), core.DisposalPermanent)
 
-	// ...and a root that is a symbolic link into a protected directory does not.
+	require.ErrorIs(t, f.engine.Plan([]Item{it})[0].Err, ErrSymlinkInPath)
+
+	results := f.run(it)
+	require.ErrorIs(t, results[0].Err, ErrSymlinkInPath)
+	assert.Equal(t, OutcomeRefused, results[0].Outcome)
+	assert.FileExists(t, filepath.Join(project, "src", "main.go"))
+
+	// A link higher up, on the way to the root, is not followed either.
+	envtest.Symlink(t, f.env.HomePath("projects"), f.env.HomePath("Library", "Tools"))
+
+	rule = core.Rule{ID: "above", Roots: []core.Root{{Path: f.env.HomePath("Library", "Tools", "important")}}}
+	results = f.run(f.itemFor(rule, f.env.HomePath("Library", "Tools", "important", "src"), core.DisposalPermanent))
+	require.ErrorIs(t, results[0].Err, ErrSymlinkInPath)
+	assert.FileExists(t, filepath.Join(project, "src", "main.go"))
+
+	// A link into a protected folder is refused for what it leads to.
 	docs := f.env.HomePath("Documents")
 	envtest.Write(t, filepath.Join(docs, "thesis.txt"), 10)
 
@@ -224,6 +242,28 @@ func TestSymlinkedRootIsResolvedAndStillChecked(t *testing.T) {
 	results = f.run(f.itemFor(rule, filepath.Join(alias, "thesis.txt"), core.DisposalPermanent))
 	require.ErrorIs(t, results[0].Err, ErrProtected)
 	assert.FileExists(t, filepath.Join(docs, "thesis.txt"))
+}
+
+func TestHomeReachedThroughALinkWorks(t *testing.T) {
+	// Above the home directory links are ordinary (/var and /tmp on
+	// macOS are links): the home itself is resolved once.
+	f := newFixture(t)
+
+	alias := filepath.Join(f.env.Root, "home-alias")
+	envtest.Symlink(t, f.env.Home, alias)
+
+	e := f.env
+	e.Home = alias
+
+	dir := filepath.Join(alias, "Library", "Caches", "com.example.app")
+	envtest.Write(t, filepath.Join(dir, "blob"), 10)
+
+	rule := core.Rule{ID: "caches", Roots: []core.Root{{Path: filepath.Join(alias, "Library", "Caches")}}}
+
+	results, err := New(e).Execute(context.Background(), []Item{f.itemFor(rule, dir, core.DisposalPermanent)}, nil)
+	require.NoError(t, err)
+	require.NoError(t, results[0].Err)
+	assert.NoDirExists(t, f.env.HomePath("Library", "Caches", "com.example.app"))
 }
 
 func TestTraversalIsRefused(t *testing.T) {
@@ -346,9 +386,7 @@ func TestSwappedForSymlinkAfterScan(t *testing.T) {
 
 		defer unix.Close(rootFd)
 
-		var tl tally
-
-		err = f.engine.remove(context.Background(), rootFd, "racy", &st, devOf(&st), false, &tl)
+		err = f.engine.remove(context.Background(), rootFd, "racy", &st, devOf(&st), "", newTally())
 		require.ErrorIs(t, err, ErrSymlinkInPath)
 		f.preciousIntact()
 	})
