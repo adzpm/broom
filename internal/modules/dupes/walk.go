@@ -14,6 +14,7 @@ import (
 	"golang.org/x/sys/unix"
 
 	"github.com/adzpm/broom/internal/fsscan"
+	"github.com/adzpm/broom/internal/userfiles"
 )
 
 // maxWorkers bounds how many folders are listed and how many files
@@ -122,12 +123,22 @@ func (w *walker) dir(ctx context.Context, path string, st *unix.Stat_t) {
 		return
 	}
 
-	// A repository is left out whole, with its working tree: every
-	// file in it is needed where it is.
-	if repository(func(name string) bool {
+	// What the folder holds says whose it is. A repository is left out
+	// whole, with its working tree, and so is an environment: every
+	// file there is needed where it is. The root of a sync folder is
+	// left out of a folder that holds it; one that was added is
+	// searched.
+	owner := userfiles.ByContent(func(name string) bool {
 		return slices.ContainsFunc(entries, func(entry fs.DirEntry) bool { return entry.Name() == name })
-	}) {
-		w.count(func(s *Stats) { s.Skipped[SkipRepo]++ })
+	})
+
+	reason := byContent(owner).skip
+	if owner == userfiles.Sync && !w.roots[path] {
+		reason = SkipCloud
+	}
+
+	if reason != "" {
+		w.count(func(s *Stats) { s.Skipped[reason]++ })
 
 		return
 	}
@@ -209,7 +220,7 @@ func (w *walker) enter(ctx context.Context, path, name string, dev uint64) {
 		reason = SkipVolume
 	case dataless(&st):
 		reason = SkipOffline // listing it would make macOS download it
-	case packaged(path):
+	case userfiles.Packaged(path):
 		reason = SkipPackage
 	}
 
@@ -236,6 +247,14 @@ func (w *walker) enter(ctx context.Context, path, name string, dev uint64) {
 // file looks at one regular file.
 func (w *walker) file(path, name string) {
 	if sidecar(name) {
+		return
+	}
+
+	// Program code is not a copy to remove, however many there are: a
+	// program needs each where it is.
+	if userfiles.Code(name) {
+		w.count(func(s *Stats) { s.Code++ })
+
 		return
 	}
 

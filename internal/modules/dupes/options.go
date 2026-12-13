@@ -13,6 +13,7 @@ import (
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/fsscan"
 	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/userfiles"
 )
 
 // DefaultMinSize is the smallest file compared unless the user says
@@ -34,6 +35,12 @@ type Options struct {
 	// stays. The Trash, caches, logs and temporary folders are left
 	// out without being named here.
 	Swept []string
+	// Taken are those of Swept from which another part of broom takes
+	// single entries to the Trash, as the uninstaller does with what an
+	// application left in the Library. They are not places that get
+	// emptied, and a folder chosen there is refused with a reason of
+	// its own.
+	Taken []string
 }
 
 // DefaultOptions are the folders and the size the configuration asks
@@ -62,8 +69,11 @@ const (
 	whyPackage    = "inside an application bundle or a package"
 	whyTrash      = "the Trash: a copy there is not one to keep"
 	whyDisposable = "a place that gets emptied (caches, logs, temporary files): a copy there is not one to keep"
-	whyRepo       = "inside a repository, where every file is needed in its place"
-	whyOffline    = "not downloaded to this Mac"
+	whyTaken      = "a folder another part of broom takes things from to the Trash (the uninstaller, with what " +
+		"an application kept there; the junk cleanup, with archives and backups): a copy there is not one to keep"
+	whyRepo    = "inside a repository, where every file is needed in its place"
+	whyProject = "inside the dependencies or the environment of a project: programs need them where they are"
+	whyOffline = "not downloaded to this Mac"
 )
 
 // resolve turns the chosen folders into the ones to walk: real
@@ -151,6 +161,8 @@ const (
 	SkipCloud      = "cloud storage"
 	SkipRepo       = "repositories"
 	SkipVCS        = "version control internals"
+	SkipProject    = "dependencies and environments of projects"
+	SkipAppFolder  = "folders applications keep in Documents"
 	SkipTools      = "tool caches"
 	SkipHidden     = "hidden folders"
 	SkipExcluded   = "excluded in the configuration"
@@ -163,61 +175,29 @@ const (
 const (
 	// LeftOut is left out of a folder that holds it, and searched
 	// when the user adds it as a folder of its own.
-	LeftOut = "~/Library, hidden folders, cloud storage, other volumes"
+	LeftOut = "~/Library, hidden folders, sync folders (Dropbox and the like), " +
+		"application folders in Documents, other volumes"
 	// NeverSearched is left out even when the user adds it.
-	NeverSearched = "the Trash, caches, logs and temporary folders; repositories (any folder with .git in " +
-		"it) and tool caches; application bundles and packages; files not downloaded from iCloud; " +
+	NeverSearched = "the Trash, caches, logs and temporary folders; repositories; dependencies and " +
+		"environments of projects; bundles and packages; program code; files not downloaded from iCloud; " +
 		"symbolic links"
+	// ReadsFiles says the one thing a search changes. To tell whether
+	// two files are identical they are read, and macOS notes on a file
+	// that it was read: its access time moves to now. That comes with
+	// comparing content and is not worked around; it is said where the
+	// search is started, before it runs.
+	ReadsFiles = "Comparing reads the files, so their access times change. Nothing else does."
 )
 
-// packageSuffixes end the names of folders that macOS shows as one
-// file: applications, libraries, projects, documents. A file inside
-// one is part of the whole and is never a duplicate to remove. A
-// folder is also a package when the Finder says so, see packaged.
-var packageSuffixes = []string{
-	".app", ".appex", ".bundle", ".framework", ".xcframework", ".plugin", ".kext", ".xpc",
-	".prefpane", ".qlgenerator", ".mdimporter", ".saver", ".component", ".vst", ".vst3",
-	".clap", ".aaxplugin", ".driver", ".dext", ".systemextension", ".service", ".osax",
-	".colorpicker", ".wdgt", ".action", ".workflow", ".scptd", ".docset", ".docc",
-	".doccarchive", ".dsym", ".lproj", ".nib", ".storyboardc", ".swiftmodule",
-	".xcodeproj", ".xcworkspace", ".xcassets", ".xcdatamodel", ".xcdatamodeld", ".xcarchive",
-	".xcresult", ".xcappdata", ".xctest", ".xcuserdatad", ".playground", ".playgroundbook",
-	".swiftpm", ".mlpackage", ".mlmodelc",
-	".photoslibrary", ".photolibrary", ".migratedphotolibrary", ".aplibrary", ".musiclibrary",
-	".tvlibrary", ".imovielibrary", ".fcpbundle", ".theater", ".logicx", ".band",
-	".lrlibrary", ".lrdata", ".cocatalog", ".cosessiondb", ".screenflow", ".pxd", ".pxm",
-	".sparsebundle", ".backupbundle", ".backupdb", ".dmgpart", ".abbu", ".mbox",
-	".rtfd", ".pages", ".numbers", ".key", ".scriv", ".ofocus", ".oo3", ".graffle",
-	".textbundle", ".tmbundle", ".download", ".savedstate",
-	".vmwarevm", ".pvm", ".utm", ".parallels", ".dtbase2", ".pkg", ".mpkg",
-}
-
-// packageNames are packages that carry no suffix.
-var packageNames = []string{"Photo Booth Library"}
-
-// repoMarks are what a folder holds when it is the working tree of a
-// repository: a folder of that name, or, in a linked working tree or
-// a submodule, a file. Every file of a working tree is needed where
-// it is, so the tree is left out whole.
-var repoMarks = []string{".git", ".hg", ".svn", ".jj", ".bzr"}
-
-// vcsNames are the folders in which version control keeps its own
-// objects. Identical files there are how it works.
-var vcsNames = []string{".git", ".hg", ".svn", ".bzr", ".jj", ".repo", "CVS"}
-
-// toolNames are folders that tools fill and rebuild: dependencies,
-// build output, caches. Hidden ones are covered by the hidden rule.
-var toolNames = []string{
-	"node_modules", "bower_components", "Pods", "Carthage", "DerivedData", "__pycache__",
-	"site-packages", "venv",
-}
-
-// cloudNames are the folders synced storage keeps directly in the
-// home directory. Removing a file there removes it everywhere.
-var cloudNames = []string{
-	"Dropbox", "Google Drive", "GoogleDrive", "OneDrive", "Box", "Box Sync", "pCloud Drive",
-	"MEGA", "Yandex.Disk", "Nextcloud", "Creative Cloud Files", "iCloud Drive (Archive)",
-}
+// What is not the user's own file is told by internal/userfiles, which
+// the large-files module asks as well: bundles and packages, the
+// dependencies and environments of projects, the folders of sync
+// clients, what applications keep in ~/Documents, repositories, and
+// program code. What follows here is the duplicate finder's own: a
+// copy that stays must be a live one, so the Trash and every place
+// that gets emptied are never searched, and a folder the user adds
+// answers for a hidden folder, for ~/Library, for a sync folder and
+// for another volume.
 
 // trashNames are the folders in which deleted files wait to be
 // emptied: the Trash of a home directory and of a volume on macOS,
@@ -245,16 +225,6 @@ func named(names []string, name string) bool {
 	return slices.ContainsFunc(names, func(n string) bool { return strings.EqualFold(n, name) })
 }
 
-// isPackage reports whether a folder of that name is a bundle or a
-// package.
-func isPackage(name string) bool {
-	lower := strings.ToLower(name)
-
-	return named(packageNames, name) || slices.ContainsFunc(packageSuffixes, func(suffix string) bool {
-		return strings.HasSuffix(lower, suffix) && len(lower) > len(suffix)
-	})
-}
-
 // place is the identity of a directory. A directory is recognized by
 // it under every spelling of its path: other letter case, a link.
 type place struct{ dev, ino uint64 }
@@ -275,20 +245,15 @@ type skipper struct {
 	never map[place]verdict
 }
 
-func newSkipper(e env.Env, cfg config.Config, swept []string) *skipper {
+func newSkipper(e env.Env, cfg config.Config, swept, taken []string) *skipper {
 	s := &skipper{
 		root:     e.Root,
 		home:     e.Home,
 		excluded: cfg.Exclude,
 		atHome: map[string]string{
-			e.HomePath("Library"):   SkipLibrary,
-			e.HomePath("go", "pkg"): SkipTools,
+			e.HomePath("Library"): SkipLibrary,
 		},
 		never: make(map[place]verdict),
-	}
-
-	for _, name := range cloudNames {
-		s.atHome[e.HomePath(name)] = SkipCloud
 	}
 
 	for _, p := range safedelete.HardDenylist(e.Root, e.Home) {
@@ -299,11 +264,18 @@ func newSkipper(e env.Env, cfg config.Config, swept []string) *skipper {
 
 	s.forbid(e.TrashDir(), verdict{SkipTrash, whyTrash})
 
+	// What gets emptied first: its verdict stands for a folder that is
+	// on both lists.
 	for _, path := range slices.Concat(emptied(e), swept) {
+		why := whyDisposable
+		if slices.Contains(taken, path) {
+			why = whyTaken
+		}
+
 		// A folder that holds the home directory is not one that gets
 		// emptied, whatever declared it.
 		if !within(e.Home, path) {
-			s.forbid(path, verdict{SkipDisposable, whyDisposable})
+			s.forbid(path, verdict{SkipDisposable, why})
 		}
 	}
 
@@ -352,18 +324,41 @@ func (s *skipper) excludes(path string) bool {
 // byName says why a folder of that name is never searched, chosen or
 // not, or nothing.
 func byName(name string) verdict {
-	switch {
-	case trashName(name):
+	if trashName(name) {
 		return verdict{SkipTrash, whyTrash}
-	case named(vcsNames, name):
-		return verdict{SkipVCS, whyRepo}
-	case named(toolNames, name):
-		return verdict{SkipTools, whyDisposable}
-	case isPackage(name):
-		return verdict{SkipPackage, whyPackage}
-	default:
-		return verdict{}
 	}
+
+	switch userfiles.ByName(name) {
+	case userfiles.VersionControl:
+		return verdict{SkipVCS, whyRepo}
+	case userfiles.Project:
+		return verdict{SkipProject, whyProject}
+	case userfiles.Package:
+		return verdict{SkipPackage, whyPackage}
+	case userfiles.User, userfiles.Sync, userfiles.Application, userfiles.Repository, userfiles.ToolCache:
+		// A sync folder is left out of a folder that holds it and
+		// searched when it is added: see skipper.dir.
+	}
+
+	return verdict{}
+}
+
+// byContent says why a folder is never searched, chosen or not, for
+// what it holds directly: the working tree of a repository, an
+// environment. A sync folder is not among them: adding it answers
+// for it.
+func byContent(owner userfiles.Owner) verdict {
+	switch owner {
+	case userfiles.Repository:
+		return verdict{SkipRepo, whyRepo}
+	case userfiles.Project:
+		return verdict{SkipProject, whyProject}
+	case userfiles.Package:
+		return verdict{SkipPackage, whyPackage}
+	case userfiles.User, userfiles.Sync, userfiles.Application, userfiles.VersionControl, userfiles.ToolCache:
+	}
+
+	return verdict{}
 }
 
 // chosen says why a folder the user chose is not searched, or
@@ -384,14 +379,10 @@ func (s *skipper) chosen(path string) string {
 			if v, ok := s.never[place{devOf(&st), st.Ino}]; ok {
 				return v.why
 			}
-
-			if packaged(dir) {
-				return whyPackage
-			}
 		}
 
-		if repositoryAt(dir) {
-			return whyRepo
+		if v := byContent(userfiles.OnDisk(dir)); v.why != "" {
+			return v.why
 		}
 
 		if dir == filepath.Dir(dir) {
@@ -400,29 +391,6 @@ func (s *skipper) chosen(path string) string {
 	}
 
 	return ""
-}
-
-// bareMarks are what a repository without a working tree holds
-// directly: where its head points, and its objects. Its pack files
-// are how it stores things, not copies of anything.
-var bareMarks = []string{"HEAD", "objects"}
-
-// repository reports whether a folder is the working tree of a
-// repository, or a repository without one. has tells whether the
-// folder holds an entry of a name.
-func repository(has func(name string) bool) bool {
-	return slices.ContainsFunc(repoMarks, has) || !slices.ContainsFunc(bareMarks, func(name string) bool {
-		return !has(name)
-	})
-}
-
-// repositoryAt is repository for a folder that was not listed.
-func repositoryAt(dir string) bool {
-	return repository(func(name string) bool {
-		var st unix.Stat_t
-
-		return unix.Lstat(filepath.Join(dir, name), &st) == nil
-	})
 }
 
 // dir says why a folder met below a chosen one is not entered, or
@@ -437,11 +405,20 @@ func (s *skipper) dir(path, name string) string {
 		return v.skip
 	}
 
+	owner := userfiles.ByName(name)
+	if rel, ok := strings.CutPrefix(path, s.home+string(filepath.Separator)); ok && owner == userfiles.User {
+		owner = userfiles.AtHome(filepath.ToSlash(rel))
+	}
+
 	switch {
+	case owner == userfiles.Sync:
+		return SkipCloud
+	case owner == userfiles.Application:
+		return SkipAppFolder
+	case owner == userfiles.ToolCache:
+		return SkipTools
 	case s.excludes(path):
 		return SkipExcluded
-	case filepath.Dir(path) == s.home && strings.HasPrefix(name, "OneDrive"):
-		return SkipCloud
 	case strings.HasPrefix(name, "."):
 		return SkipHidden
 	default:
@@ -453,33 +430,6 @@ func (s *skipper) dir(path, name string) string {
 // nothing when it is.
 func (s *skipper) place(st *unix.Stat_t) string {
 	return s.never[place{devOf(st), st.Ino}].skip
-}
-
-// finderInfo is the extended attribute in which the Finder keeps its
-// flags for a folder; the flags are two bytes at flagsOffset, and
-// hasBundle among them marks a folder shown as one file.
-const (
-	finderInfo     = "com.apple.FinderInfo"
-	finderInfoSize = 32
-	flagsOffset    = 8
-	hasBundle      = 0x2000
-)
-
-// packaged reports whether macOS treats a folder as a package for a
-// reason other than its name: the Finder's bundle flag is set on it,
-// or it is laid out as a bundle.
-func packaged(dir string) bool {
-	var info [finderInfoSize]byte
-
-	n, err := unix.Lgetxattr(dir, finderInfo, info[:])
-	if err == nil && n == finderInfoSize &&
-		(uint16(info[flagsOffset])<<8|uint16(info[flagsOffset+1]))&hasBundle != 0 {
-		return true
-	}
-
-	var st unix.Stat_t
-
-	return unix.Lstat(filepath.Join(dir, "Contents", "Info.plist"), &st) == nil && regular(&st)
 }
 
 // sidecar reports whether a file of that name holds no content of its

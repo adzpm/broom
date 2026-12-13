@@ -10,6 +10,7 @@ import (
 
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/userfiles"
 )
 
 // A folder Finder shows as a single item, whatever its name, is not
@@ -24,7 +25,7 @@ func TestFolderWithTheBundleFlagIsNotEntered(t *testing.T) {
 	info[8] = 0x20 // kHasBundle, in the Finder flags of a folder
 	require.NoError(t, unix.Setxattr(e.HomePath("Documents", "Project.someapp"), finderInfoAttr, info, 0))
 
-	assert.True(t, bundleBit(e.HomePath("Documents", "Project.someapp")))
-	assert.False(t, bundleBit(e.HomePath("Documents", "Plain")))
+	assert.True(t, userfiles.Packaged(e.HomePath("Documents", "Project.someapp")))
+	assert.False(t, userfiles.Packaged(e.HomePath("Documents", "Plain")))
 	assert.Equal(t, []string{kept}, paths(run(t, e, config.Config{}, small).findings()))
 }

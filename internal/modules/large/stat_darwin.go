@@ -46,22 +46,3 @@ func lastOpened(path string) (time.Time, bool) {
 
 	return time.Unix(sec, nsec), true
 }
-
-// bundleBit reports whether Finder shows a folder as a single item (a
-// package), by the "has bundle" Finder flag.
-func bundleBit(path string) bool {
-	const (
-		size      = 32     // FinderInfo
-		flags     = 8      // offset of the Finder flags of a folder
-		hasBundle = 0x2000 // kHasBundle
-	)
-
-	buf := make([]byte, size)
-
-	n, err := unix.Lgetxattr(path, finderInfoAttr, buf)
-	if err != nil || n < flags+2 {
-		return false
-	}
-
-	return binary.BigEndian.Uint16(buf[flags:flags+2])&hasBundle != 0
-}

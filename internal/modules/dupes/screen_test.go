@@ -259,9 +259,19 @@ func TestScreenOpensOnTheChoiceOfFolders(t *testing.T) {
 	assert.Contains(t, view, "1.0 MB and more")
 
 	wide := ansi.Strip(x.screen.View(240, 20))
-	assert.Contains(t, wide, "Left out unless you add them: ~/Library, hidden folders, cloud storage, other volumes.")
-	assert.Contains(t, wide, "Never searched: the Trash, caches, logs and temporary folders; repositories (any folder "+
-		"with .git in it) and tool caches; application bundles and packages;")
+	assert.Contains(t, wide, "Left out unless you add them: ~/Library, hidden folders, sync folders (Dropbox and "+
+		"the like), application folders in Documents, other volumes.")
+	assert.Contains(t, wide, "Never searched: the Trash, caches, logs and temporary folders; repositories; "+
+		"dependencies and environments of projects; bundles and packages; program code;")
+
+	// The one thing a search changes is said before it is started.
+	assert.Contains(t, wide, "Comparing reads the files, so their access times change. Nothing else does.")
+
+	// At 80x20 all of it is on screen, with room for the line a folder
+	// is typed on.
+	narrow := strings.Split(strings.TrimRight(x.view(), " \n"), "\n")
+	assert.Contains(t, x.view(), "access times change")
+	assert.LessOrEqual(t, len(narrow), 17, "the texts leave rows for more folders and for the input line")
 
 	// The size steps down and up, and stops at the ends.
 	x.keys("-")

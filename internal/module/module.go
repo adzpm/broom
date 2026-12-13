@@ -39,6 +39,20 @@ type ScanOptions struct {
 	// Values are the settings given on the command line, by name (see
 	// Tunable). Empty means the module's defaults.
 	Values map[string]string
+	// Warn, when set, takes what a scan has to say that is neither a
+	// finding nor a reason to fail: a folder the configuration names
+	// that was not searched, and why. The command line prints each as
+	// a warning, so that "nothing found" is never the answer to a
+	// folder that was not looked at. Nobody listens when it is nil;
+	// call it through Warning.
+	Warn func(text string)
+}
+
+// Warning hands a remark about the scan as a whole to whoever listens.
+func (o ScanOptions) Warning(text string) {
+	if o.Warn != nil {
+		o.Warn(text)
+	}
 }
 
 // RuleScanner is implemented by a module that writes its rules while

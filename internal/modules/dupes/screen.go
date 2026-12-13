@@ -445,7 +445,7 @@ func (s *Screen) folderKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 
 		folder := s.deps.Env.Expand(typed)
 
-		path, why := resolveFolder(s.deps.Env, newSkipper(s.deps.Env, s.deps.Config, s.opts.Swept), folder)
+		path, why := resolveFolder(s.deps.Env, newSkipper(s.deps.Env, s.deps.Config, s.opts.Swept, s.opts.Taken), folder)
 		if why != "" {
 			s.problem = s.show(folder) + ": " + why
 

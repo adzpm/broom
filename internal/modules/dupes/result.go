@@ -52,6 +52,9 @@ type Stats struct {
 	Placeholders int64
 	// Symlinks is the number of symbolic links seen. None is followed.
 	Symlinks int64
+	// Code is the number of files of program code seen (libraries,
+	// executables of other systems). None is compared.
+	Code int64
 	// HardLinks is the number of extra names of files that were seen
 	// under more than one name. They are not duplicates.
 	HardLinks int64

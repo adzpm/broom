@@ -28,8 +28,9 @@ import (
 
 // Module is the duplicate finder.
 type Module struct {
-	// swept lists the folders other parts of broom empty, see Swept.
-	swept func(env.Env) []string
+	// swept lists the folders other parts of broom empty, see Swept;
+	// taken those of them things are taken from to the Trash, see Taken.
+	swept, taken func(env.Env) []string
 
 	// last is what the last Scan offered, for RuleFor.
 	mu   sync.Mutex
@@ -52,6 +53,14 @@ type Option func(*Module)
 // it keeps is never one that another module would remove.
 func Swept(folders func(env.Env) []string) Option {
 	return func(m *Module) { m.swept = folders }
+}
+
+// Taken tells the module which of the swept folders are not emptied:
+// another module takes single entries from them to the Trash. They
+// are left out like the rest, and a folder the user chose there is
+// told so in words of its own.
+func Taken(folders func(env.Env) []string) Option {
+	return func(m *Module) { m.taken = folders }
 }
 
 // New returns the duplicate finder.
@@ -168,6 +177,13 @@ func (m *Module) Scan(
 		findings = append(findings, deniedFinding(dir))
 	}
 
+	// A folder the configuration names and the search did not enter is
+	// said, with the reason: a mistyped path must not read as "nothing
+	// to clean".
+	for _, u := range res.Unsearched {
+		opts.Warning("the folder " + opts.Env.Tilde(u.Path) + " was not searched: " + u.Why)
+	}
+
 	return findings, nil
 }
 
@@ -210,6 +226,10 @@ func (m *Module) options(e env.Env, cfg config.Config) Options {
 
 	if m.swept != nil {
 		opts.Swept = m.swept(e)
+	}
+
+	if m.taken != nil {
+		opts.Taken = m.taken(e)
 	}
 
 	return opts

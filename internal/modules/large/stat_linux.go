@@ -21,6 +21,3 @@ func dataless(*unix.Stat_t) bool { return false }
 
 // lastOpened is a macOS notion.
 func lastOpened(string) (time.Time, bool) { return time.Time{}, false }
-
-// bundleBit is a macOS notion.
-func bundleBit(string) bool { return false }

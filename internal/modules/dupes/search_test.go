@@ -294,8 +294,8 @@ func TestWhatASearchLeavesOut(t *testing.T) {
 		"Documents/Notes.rtfd/TXT.rtf":                    SkipPackage,
 		"Code/App/.git/objects/pack/pack-1.pack":          SkipRepo,
 		"Code/old/CVS/Root":                               SkipVCS,
-		"Code/App/node_modules/lib/index.js":              SkipTools,
-		"Code/py/venv/lib/libpython.dylib":                SkipTools,
+		"Code/App/node_modules/lib/index.js":              SkipProject,
+		"Code/py/venv/lib/libpython.dylib":                SkipProject,
 		"go/pkg/mod/example.com/lib@v1/lib.a":             SkipTools,
 		".cache/tool/blob":                                SkipHidden,
 		"Documents/.hidden/report.pdf":                    SkipHidden,
@@ -569,4 +569,85 @@ func TestAGroupIsNamedAfterWhatMostCopiesAreCalled(t *testing.T) {
 
 	g.Copies = append(g.Copies, &Copy{Path: "/d/x (1).mov"})
 	assert.Equal(t, "x (1).mov", g.Label())
+}
+
+// From the integration review of main: what is not the user's own
+// file is told by internal/userfiles, as in the large-files module.
+// A sync folder is left out wherever it is, by its name, by the name
+// a client gives it per account, and by its mark when it was renamed;
+// so is what an application keeps in ~/Documents. Adding such a folder
+// answers for it. An environment and the dependencies of a project
+// are never searched, and program code is never compared.
+func TestWhatIsNotTheUsersIsLeftOut(t *testing.T) {
+	e := envtest.New(t)
+
+	next := uint64(0)
+
+	// pair puts the same content at two places; every pair has its own.
+	pair := func(a, b []string) {
+		next++
+
+		content := blob(next, size)
+
+		put(t, e.HomePath(a...), content)
+		put(t, e.HomePath(b...), content)
+	}
+
+	mark := func(rel ...string) { put(t, e.HomePath(rel...), nil) }
+
+	pair([]string{"Movies", "holiday.mov"}, []string{"Documents", "Dropbox", "holiday.mov"})
+	pair([]string{"Pictures", "scan.tiff"}, []string{"Dropbox (Work)", "scan.tiff"})
+	pair([]string{"Movies", "plan.mov"}, []string{"Documents", "Team share", "plan.mov"})
+	mark("Documents", "Team share", ".dropbox")
+	pair([]string{"Music", "loop.wav"}, []string{"Documents", "Image-Line", "Samples", "loop.wav"})
+
+	pair([]string{"miniconda3", "envs", "a", "lib", "blob.bin"}, []string{"miniconda3", "envs", "b", "lib", "blob.bin"})
+	mark("miniconda3", "envs", "a", "conda-meta", "history")
+	mark("miniconda3", "envs", "b", "conda-meta", "history")
+	pair([]string{"Code", "one", "env", "lib", "x.bin"}, []string{"Code", "two", "env", "lib", "x.bin"})
+	mark("Code", "one", "env", "pyvenv.cfg")
+	mark("Code", "two", "env", "pyvenv.cfg")
+	pair([]string{"Code", "api", "vendor", "lib.bin"}, []string{"Code", "web", "vendor", "lib.bin"})
+
+	pair([]string{"Downloads", "libtorch_cpu.dylib"}, []string{"Desktop", "libtorch_cpu.dylib"})
+	pair([]string{"Downloads", "engine.dll"}, []string{"Desktop", "engine.dll"})
+	pair([]string{"Downloads", "libz.so.1"}, []string{"Desktop", "libz.so.1"})
+
+	res := find(t, e, config.Config{})
+	assert.Empty(t, res.Groups, "nothing of it is a duplicate to remove")
+
+	assert.Equal(t, int64(3), res.Stats.Skipped[SkipCloud], "two by name, one by its mark")
+	assert.Equal(t, int64(1), res.Stats.Skipped[SkipAppFolder])
+	assert.Equal(t, int64(6), res.Stats.Skipped[SkipProject], "two conda environments, two of Python, two vendor folders")
+	assert.Equal(t, int64(6), res.Stats.Code, "program code is seen and not compared")
+
+	// A sync folder, and what an application keeps in Documents, are
+	// searched when they are added: the user answers for them.
+	res = findIn(t, e, config.Config{}, Options{MinSize: 1, Folders: []string{
+		e.HomePath("Movies"), e.HomePath("Music"),
+		e.HomePath("Documents", "Dropbox"), e.HomePath("Documents", "Team share"),
+		e.HomePath("Documents", "Image-Line"),
+	}})
+	assert.Empty(t, res.Unsearched)
+	assert.Len(t, res.Groups, 3, "the film, the plan and the loop")
+
+	// An environment and dependencies are not, added or not; neither is
+	// a folder inside one.
+	res = findIn(t, e, config.Config{}, Options{MinSize: 1, Folders: []string{
+		e.HomePath("miniconda3", "envs", "a"), e.HomePath("miniconda3", "envs", "b", "lib"),
+		e.HomePath("Code", "one", "env"), e.HomePath("Code", "api", "vendor"),
+	}})
+	assert.Empty(t, res.Groups)
+
+	why := make(map[string]string)
+	for _, u := range res.Unsearched {
+		why[u.Path] = u.Why
+	}
+
+	assert.Equal(t, map[string]string{
+		e.HomePath("miniconda3", "envs", "a"):        whyProject,
+		e.HomePath("miniconda3", "envs", "b", "lib"): whyProject,
+		e.HomePath("Code", "one", "env"):             whyProject,
+		e.HomePath("Code", "api", "vendor"):          whyProject,
+	}, why)
 }
