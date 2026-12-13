@@ -134,6 +134,50 @@ for f in "Pictures/Photos Library.photoslibrary/originals/IMG_0001.heic" \
 	old 201901011200 "$HOME_DIR/$f"
 done
 
+# Duplicates: identical files in several places, for the duplicate finder.
+# copy <from> <to>: a byte-for-byte copy, with its directories.
+copy() {
+	mkdir -p "$(dirname "$2")"
+	cp "$1" "$2"
+}
+
+fill "$HOME_DIR/Movies/trip-2024.mov" 24000
+copy "$HOME_DIR/Movies/trip-2024.mov" "$HOME_DIR/Downloads/trip-2024 (1).mov"
+copy "$HOME_DIR/Movies/trip-2024.mov" "$HOME_DIR/Desktop/old stuff/trip-2024 copy.mov"
+fill "$HOME_DIR/Pictures/2023/IMG_0412.heic" 3100
+copy "$HOME_DIR/Pictures/2023/IMG_0412.heic" "$HOME_DIR/Pictures/unsorted/IMG_0412.heic"
+copy "$HOME_DIR/Pictures/2023/IMG_0412.heic" "$HOME_DIR/Documents/scans/IMG_0412.heic"
+copy "$HOME_DIR/Pictures/2023/IMG_0412.heic" "$HOME_DIR/Downloads/IMG_0412.heic"
+fill "$HOME_DIR/Documents/taxes/2025-return.pdf" 1800
+copy "$HOME_DIR/Documents/taxes/2025-return.pdf" "$HOME_DIR/Downloads/2025-return.pdf"
+fill "$HOME_DIR/Music/album/01 intro.flac" 5200
+copy "$HOME_DIR/Music/album/01 intro.flac" "$HOME_DIR/Music/album (backup)/01 intro.flac"
+# The original is the oldest: it is the copy that stays by default.
+touch -t 202401151200 "$HOME_DIR/Movies/trip-2024.mov" "$HOME_DIR/Pictures/2023/IMG_0412.heic" \
+	"$HOME_DIR/Documents/taxes/2025-return.pdf" "$HOME_DIR/Music/album/01 intro.flac"
+# A copy with a Finder comment of its own: marked, never selected for the user.
+copy "$HOME_DIR/Pictures/2023/IMG_0412.heic" "$HOME_DIR/Pictures/favorites/IMG_0412.heic"
+if command -v xattr >/dev/null 2>&1; then
+	xattr -w com.apple.metadata:kMDItemFinderComment "the one I printed" "$HOME_DIR/Pictures/favorites/IMG_0412.heic"
+fi
+# Two names of one file are not duplicates of each other.
+ln "$HOME_DIR/Music/album/01 intro.flac" "$HOME_DIR/Music/01 intro (hard link).flac"
+# Same size, other content: not a duplicate.
+fill "$HOME_DIR/Movies/other-trip.mov" 24000
+# Identical files a duplicate finder must not offer: inside a bundle, a
+# library package, the working tree of a repository (two checkouts of
+# one), a tool cache, a hidden folder, the Library, or behind a link.
+copy "$HOME_DIR/Movies/trip-2024.mov" "$HOME_DIR/Applications/Player.app/Contents/Resources/demo.mov"
+copy "$HOME_DIR/Pictures/2023/IMG_0412.heic" "$HOME_DIR/Pictures/Photos Library.photoslibrary/originals/A/IMG_0412.heic"
+copy "$HOME_DIR/Documents/taxes/2025-return.pdf" "$HOME_DIR/Code/site/.git/objects/pack/pack-1.pack"
+copy "$HOME_DIR/Documents/taxes/2025-return.pdf" "$HOME_DIR/Code/site/node_modules/lib/blob.bin"
+copy "$HOME_DIR/Music/album/01 intro.flac" "$HOME_DIR/Code/site/assets/intro.flac"
+copy "$HOME_DIR/Music/album/01 intro.flac" "$HOME_DIR/Code/site-feature/assets/intro.flac"
+echo "gitdir: ../site/.git/worktrees/site-feature" > "$HOME_DIR/Code/site-feature/.git"
+copy "$HOME_DIR/Documents/taxes/2025-return.pdf" "$HOME_DIR/.cache/tool/blob.bin"
+copy "$HOME_DIR/Movies/trip-2024.mov" "$L/Application Support/Player/demo.mov"
+ln -s "$HOME_DIR/Movies" "$HOME_DIR/Desktop/link-to-movies"
+
 # A link out of the caches: the link may go, its target must stay.
 ln -s "$HOME_DIR/Documents" "$L/Caches/link-to-documents"
 

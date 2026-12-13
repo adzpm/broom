@@ -21,6 +21,7 @@ internal/modules/junk  the junk cleanup module (the reference module)
 internal/history       the removal log as an undo sees it: runs, and where each trashed entry stands
 internal/modules/large large and old files: rules narrowed per finding, own screen
 internal/modules/undo  the undo screen (listed as a module; it has no rules and removes nothing)
+internal/modules/dupes the duplicate finder: one copy of each set stays; own screen
 internal/ui            theme, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, title bar, key hints, help overlay
 internal/cli           command tree: scan, clean, rules, the interface
@@ -148,6 +149,7 @@ type Rule struct {
     RequiresAdmin bool      // reserved: such rules are refused for now
     Roots         []Root    // the ONLY directories the rule may touch
     Apps          []App     // owners, to detect a running application
+    Guard         func(ctx, Finding) error  // optional last check before the engine acts
 }
 
 type Root struct {
@@ -177,6 +179,39 @@ A pattern is relative to the root and matched one path segment at a time
 The engine refuses everything else below the root with `ErrNotDeclared`,
 whatever a scan reports: a browser profile holds the history and the saved
 passwords, and only a pattern tells them apart.
+
+A module that works on the user's own files cannot name its roots in
+advance: a duplicate may be anywhere. The duplicate finder's `Rules`
+returns its rule **without roots**, which covers nothing: the engine
+refuses whatever it is handed under it. The rule that lets a copy go is
+made for the copies that go and nothing else. In the interface it is
+built from what the user chose (`dupes/plan.go`): one root per folder,
+with the exact names chosen there as `Entries` (escape `*`, `?`, `[` and
+`\`: a name is a pattern), deeper folders first, because the engine asks
+the first root that holds a path. On the command line the module is
+`Explicit` and `Scoped` (see "Rules narrowed at scan time" below):
+`RuleFor` gives an extra copy the last scan reported the rule for that
+copy alone, and everything else, the copy that stays included, the rule
+without roots.
+
+`Rule.Guard` is for what only the module knows about the moment of
+removal. The engine calls it in `Execute`, after all of its own checks
+have passed and right before the disk changes; an error leaves the entry
+alone (`ErrGuard`, outcome `refused`, the reason in the log). A guard may
+read whole files, so after it has agreed the engine checks once more that
+the entry is still the one it validated (`ErrChanged` otherwise): what a
+guard looked at is what goes. `Plan` does not call a guard, so for a rule
+with one a dry run promises less than usual: it lists what the engine
+accepts, and the guard may still hold an entry back. A guard never changes
+the disk and cannot lift a refusal. The duplicate finder uses it to
+compare each extra copy with the copy that stays, byte for byte, at the
+last moment.
+
+A module that keeps something in place of what it removes (the duplicate
+finder keeps one copy) must make sure that what it keeps is not something
+another module removes. The registry hands the duplicate finder the roots
+of every other module's rules (`registry/dupes.go`), and it never searches
+them, nor the Trash, caches, logs and temporary folders.
 
 How to fill a finding:
 
@@ -263,7 +298,8 @@ results, err := engine.Execute(ctx, items,   // acts, one item at a time
 ```
 
 `Item` is `{Rule, Finding}`. `Plan` and `Execute` run the same validation, so
-a dry run lists exactly what a real run acts on. `Execute` validates each
+a dry run lists exactly what a real run acts on (a rule's `Guard`, asked by
+`Execute` alone, may still hold an entry back). `Execute` validates each
 item again immediately before touching it, and returns an error only when
 nothing could be attempted (the removal log cannot be opened).
 
@@ -284,6 +320,8 @@ What the engine guarantees, whatever a module hands it:
 | Entry still exists | `ErrVanished` (outcome `skipped`, not a failure) |
 | Hard denylist and user exclusions, by name and by file identity | `ErrProtected` (`*DeniedError` says which and why) |
 | Rule does not need administrator rights | `ErrRequiresAdmin` |
+| The rule's `Guard`, if any, agrees (`Execute` only) | `ErrGuard` |
+| Entry is still the object the scan stamped once the guard has run | `ErrChanged` |
 | System allows the operation | `ErrNoAccess` |
 
 How: the engine resolves the *base* once (the home directory for roots
@@ -562,6 +600,21 @@ What the flow guarantees, so a module does not have to:
 - Before the confirmation it takes a fresh process snapshot: an entry whose
   application started since the scan is left alone, and the screen says so.
 - It warns when the scan is more than ten minutes old.
+
+### A screen of your own
+
+The duplicate finder does not fit the flow: the user chooses which copy of
+each set stays, and that choice decides what is handed to the engine. Its
+`dupes.Screen` is built from the pieces below and keeps the flow's
+promises itself (the confirmation names everything that goes and what
+stays; nothing is handed to the engine that was not listed; a stale scan
+is called out). If you write a screen, hold on to these:
+
+- one function turns the selection into engine items (`dupes.plan`), and
+  it checks its input rather than trusting the screen;
+- the rule handed to the engine declares exactly the entries on the
+  confirmation, so a bug in the screen meets `ErrOutsideRoot`;
+- what must never be selected is a `Node.Disabled` row, not a convention.
 
 ### The pieces
 

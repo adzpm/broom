@@ -21,8 +21,9 @@ with sizes, and removes only what you confirmed.
  Selected 41 of 107 · ≈ 30 GB
 ```
 
-Work in progress: junk cleanup is here; an application uninstaller, large
-file and duplicate finders, startup items and a disk usage view are next.
+Work in progress: junk cleanup, the large file and duplicate finders and
+undo are here; an application uninstaller, startup items and a disk usage
+view are next.
 
 ---
 
@@ -31,6 +32,7 @@ file and duplicate finders, startup items and a disk usage view are next.
 - [What it will not do](#what-it-will-not-do)
 - [Installation](#installation)
 - [The interface](#the-interface)
+- [Duplicate files](#duplicate-files)
 - [Command line](#command-line)
 - [Undo](#undo)
 - [Rules](#rules)
@@ -90,6 +92,94 @@ and is not selected for you either.
 
 Sizes are what the files occupy on disk, hard links counted once. Freed
 space is an estimate: APFS can share blocks between files.
+
+## Duplicate files
+
+`Duplicate files` on the main screen finds files that are byte for byte
+identical and moves the copies you choose to the Trash. One copy of each
+set always stays.
+
+```
+ ╱╱ broom  ›  Duplicate files                                  searched in 1.8s
+────────────────────────────────────────────────────────────────────────────────
+  [-] ▾ trip-2024.mov · 3 copies of 25 MB                      3 items     49 MB
+  [x]     ~/Desktop/old stuff/trip-2024 copy.mov                           25 MB
+▌ [x]     ~/Downloads/trip-2024 (1).mov                                    25 MB
+   ·      ~/Movies/trip-2024.mov  stays                                      0 B
+────────────────────────────────────────────────────────────────────────────────
+  3 identical copies of 25 MB · moving the others frees ≈ 49 MB (estimate)
+           created     modified    path
+    extra  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
+  ▸ extra  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    stays  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
+────────────────────────────────────────────────────────────────────────────────
+ Selected 2 of 7 extra copies · ≈ 49 MB
+```
+
+It opens on the folders to search (the home directory unless you add or
+drop some) and the smallest file to compare (1 MB; `-` and `+` change it).
+Then:
+
+| Key | Action |
+|---|---|
+| `space` | select or deselect a copy, or every extra copy of a group |
+| `enter` | on a copy: make it the one that stays; on a group: open or close |
+| `s` | smart selection: keep the oldest, the newest, or the copies in a folder, and select the others |
+| `a` / `n` | select every extra copy / nothing |
+| `/` | filter by name or path |
+| `c` | move the selected copies to the Trash (names each one, and what stays, and asks first) |
+| `r` | search again |
+
+- **Nothing is selected for you.** The copy marked `stays` (the oldest by
+  creation time to begin with) cannot be selected, so a group can never be
+  emptied.
+- **Identical means identical.** Files are compared by size, then by a
+  sample, then by the SHA-256 of their whole content; a resource fork
+  counts as content. Right before a copy moves it is compared with the one
+  that stays once more, byte for byte; if that copy is gone or changed, the
+  group is left alone and the summary says why.
+- **The copy that stays is a live one.** The Trash (also the bins other
+  systems keep on a shared disk: `$RECYCLE.BIN`, `#recycle`,
+  `.Trash-1000`, ...), caches, logs, temporary folders and every folder
+  another part of broom cleans are never searched, even if you add them:
+  a copy there could be gone tomorrow.
+- **The Trash, always.** `broom undo` brings copies back (Finder's
+  "Put Back" does not know where they came from).
+- **Left out unless you add them:** `~/Library`, hidden folders, cloud
+  storage, other volumes.
+- **Never searched:** repositories (any folder with `.git` in it, and
+  bare ones: every file there is needed in its place), tool caches
+  (`node_modules`, ...), application bundles and packages (`.app`,
+  `.photoslibrary`, `.xcodeproj`, ..., and any folder the Finder shows as
+  one file), files not downloaded from iCloud (their content is never
+  read), symbolic links, `.DS_Store` and `._*` files. Folders macOS did not
+  let broom into are listed as `no access`.
+- **Hard links are not duplicates.** Two names of one file are shown as
+  one; a copy that has other names is marked `hard link` and selected only
+  if you point at it, because moving one name frees nothing.
+- **Finder tags and comments go with the copy.** A copy that has tags or a
+  comment the one that stays does not have is marked `tags differ` and is
+  selected only if you point at it.
+- **Freed space is an estimate.** APFS clones share blocks, so removing a
+  cloned copy may free less than its size.
+
+On the command line nothing is chosen for you either. `scan` lists the
+extra copies there are if the oldest copy of each set stays, and `clean`
+takes only the ones you name:
+
+```sh
+broom scan --module dupes                                  # the extra copies
+broom scan --module dupes --json                           # with the copy that stays in "note"
+broom clean --module dupes --path ~/Downloads/a.mov --dry-run
+broom clean --module dupes --path ~/Downloads/a.mov --path "$HOME/Desktop/a copy.mov"
+```
+
+A named path must be an extra copy of that scan. The copy that stays is
+not one, so it cannot be named, and no naming of paths takes every copy of
+a set; to keep another copy, use the interface. If any named path is
+refused, nothing goes. Without `--path`, `clean` takes nothing, `--rule`
+and `--yes` included. Each named copy is compared with the one that stays
+right before it moves, as in the interface.
 
 ## Command line
 
@@ -236,6 +326,12 @@ again.
 |---|---|---|---|
 | `ios-backups` | caution | to Trash | Backups of iPhone and iPad made by Finder on this Mac. |
 
+**Duplicates** (`--module dupes`)
+
+| Rule | Risk | Goes | What it removes |
+|---|---|---|---|
+| `dupes-files` | caution | to Trash | Files with exactly the same content as another file, which stays where it is. |
+
 Rules over data that regenerates remove it permanently. The three rules
 over data that does not come back (`xcode-archives`, `maven-repository`,
 `ios-backups`) move it to the Trash.
@@ -313,13 +409,17 @@ Optional, at `~/.config/broom/config.json` (or under `$XDG_CONFIG_HOME`):
 ```json
 {
   "exclude": ["~/Library/Caches/com.example.keep"],
-  "rules": {"trash": false}
+  "rules": {"trash": false},
+  "duplicates": {"folders": ["~/Pictures", "/Volumes/Archive"], "min_size": 1000000}
 }
 ```
 
 - `exclude`: paths that are never touched, with everything below them.
-  Plain paths, not patterns.
+  Plain paths, not patterns. The duplicate finder does not search them.
 - `rules`: switch a rule off by ID.
+- `duplicates.folders`: the folders the duplicate finder searches instead
+  of the home directory. `duplicates.min_size`: the smallest file it
+  compares, in bytes (default 1000000).
 
 A configuration broom cannot honor stops it rather than being ignored: a
 file that cannot be parsed, a rule ID that does not exist, an exclusion

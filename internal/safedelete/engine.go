@@ -267,6 +267,13 @@ func (e *Engine) dispose(ctx context.Context, it Item, log *removalLog, seq int)
 
 	defer t.close()
 
+	if outcome, err := e.lastChecks(ctx, t, it); err != nil {
+		res.Err = err
+		res.Outcome = outcome
+
+		return res
+	}
+
 	// From here on the disk changes: say so first. A move to the Trash
 	// says where to, so it announces itself once the name is chosen.
 	if it.Finding.Disposal == core.DisposalTrash {
@@ -297,6 +304,39 @@ func (e *Engine) dispose(ctx context.Context, it Item, log *removalLog, seq int)
 	}
 
 	return e.removeTarget(ctx, t, res)
+}
+
+// lastChecks asks the guard of the item's rule, if it has one,
+// whether the entry may still go, and then makes sure the entry is
+// still the one that was validated. It is the last thing before the
+// disk changes. An error comes with the outcome it means.
+func (e *Engine) lastChecks(ctx context.Context, t *target, it Item) (Outcome, error) {
+	if it.Rule.Guard == nil {
+		return "", nil
+	}
+
+	err := it.Rule.Guard(ctx, it.Finding)
+	if err != nil {
+		if ctx.Err() != nil {
+			return OutcomeCanceled, fmt.Errorf("%w: %w", ErrGuard, err)
+		}
+
+		return OutcomeRefused, fmt.Errorf("%w: %w", ErrGuard, err)
+	}
+
+	// A guard may read whole files, which takes time: the name may
+	// hold another entry by now. What goes is still the entry that was
+	// validated and that the guard looked at, or nothing goes.
+	err = e.checkEntry(t, it.Finding)
+
+	switch {
+	case err == nil:
+		return "", nil
+	case errors.Is(err, ErrVanished):
+		return OutcomeSkipped, err
+	default:
+		return OutcomeRefused, err
+	}
 }
 
 // removeTarget removes a validated entry for good and fills in what

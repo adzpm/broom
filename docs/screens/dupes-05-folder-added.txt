@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Duplicate files                           sandbox  choose folders
+────────────────────────────────────────────────────────────────────────────────
+
+  Finds files that are byte for byte identical. One copy of each always stays
+  where it is; the others can be moved to the Trash.
+
+  Folders to search
+  ~
+▌ ~/Library/Application Support
+
+  Smallest file  1.0 MB and more   - and + change it
+
+  Left out unless you add them: ~/Library, hidden folders, cloud storage,
+  other volumes.
+  Never searched: the Trash, caches, logs and temporary folders; repositories
+  (any folder with .git in it) and tool caches; application bundles and
+  packages; files not downloaded from iCloud; symbolic links.
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ enter search  ·  a add folder  ·  d drop folder  ·  -/+ size  ·  ? help

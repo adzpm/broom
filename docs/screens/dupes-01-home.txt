@@ -1,0 +1,24 @@
+ ╱╱ broom                                                              sandbox
+────────────────────────────────────────────────────────────────────────────────
+
+  Sweeps what your Mac no longer needs.
+  Nothing is removed before you have seen it and said yes.
+
+  Junk cleanup
+  Caches, logs, Trash, browser data and developer leftovers
+
+  Large and old files
+  Biggest files in your home folder, and ones not opened or changed for long
+
+▌ Duplicate files
+  Identical files; one copy of each stays, the others go to the Trash
+
+  Undo
+  Put back what broom moved to the Trash
+
+  Configuration: none
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ ↑/k up  ·  ↓/j down  ·  enter open  ·  ? help  ·  q quit

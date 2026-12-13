@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Duplicate files                                     sandbox  done
+────────────────────────────────────────────────────────────────────────────────
+
+  Finished with problems · 1 copy moved to the Trash, ≈ 25 MB
+
+  In the Trash  1 copy     the space is free once the Trash is emptied
+  Left alone    2 copies   still where they were
+    ~/Downlo…/IMG_0412.heic · the copy that was to stay changed since the scan
+    ~/Pictur…/IMG_0412.heic · the copy that was to stay changed since the scan
+
+  To bring them back: broom undo
+  Freed space is an estimate: APFS clones share blocks. Log:
+  ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ enter search again  ·  esc back  ·  ? help
