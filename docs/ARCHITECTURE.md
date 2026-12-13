@@ -729,7 +729,10 @@ first fails, the second does not happen.
 ## Reading files nobody vouches for
 
 Whatever a process of the user can put into `~/Library/LaunchAgents`,
-broom reads. `internal/plist` is how:
+broom reads, and the `Info.plist` of every application, which is whatever
+its author wrote. `internal/plist` is how, for the startup module and for
+the uninstaller alike (`readPlist` there follows a link, as it always did,
+and takes text where it expects text and nothing otherwise):
 
 - **Only a regular file is opened.** `ReadRegular` looks (`lstat`), opens
   with `O_NOFOLLOW|O_NONBLOCK`, and looks again at what it opened
@@ -772,7 +775,11 @@ broom reads. `internal/plist` is how:
   it first stood on, and what does not fit counted, not walked).
 - The first version used `howett.net/plist`, which panics on lengths that
   wrap around and unfolds shared containers without limit (a file of 129
-  bytes became 92 MiB). It is still a dependency of the tests, which write
+  bytes became 92 MiB). The uninstaller read its files with it too, by
+  plain `os.Open`: a named pipe among the launch agents then stopped every
+  command of broom, each of which asks every module for its rules. No file
+  is read with it any more. What is left for it is the entitlements that
+  `codesign` prints (`uninstall/tools.go`), and the tests, which write
   fixtures with it and compare the two readers; one test does that on real
   folders when `BROOM_PLIST_CORPUS` names them
   (`TestCorpusReadsLikeTheReferenceLibrary`).

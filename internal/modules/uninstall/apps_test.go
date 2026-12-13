@@ -262,14 +262,49 @@ func TestMovable(t *testing.T) {
 func TestPropertyListsThatAreTooLargeOrBrokenAreNotRead(t *testing.T) {
 	dir := t.TempDir()
 
-	var in info
+	read := func(name string) bool {
+		_, ok := readPlist(filepath.Join(dir, name))
+
+		return ok
+	}
 
 	envtest.Write(t, filepath.Join(dir, "huge.plist"), maxPlist+1)
-	assert.False(t, readPlist(filepath.Join(dir, "huge.plist"), &in))
-	assert.False(t, readPlist(filepath.Join(dir, "missing.plist"), &in))
+	assert.False(t, read("huge.plist"))
+	assert.False(t, read("missing.plist"))
 
 	require.NoError(t, os.WriteFile(filepath.Join(dir, "bad.plist"), []byte("<plist><dict><key>"), 0o644))
-	assert.False(t, readPlist(filepath.Join(dir, "bad.plist"), &in))
+	assert.False(t, read("bad.plist"))
+
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "list.plist"), []byte("<plist><array/></plist>"), 0o644))
+	assert.False(t, read("list.plist"), "a property list that is not a dictionary says nothing here")
+
+	require.NoError(t, os.Mkdir(filepath.Join(dir, "folder.plist"), 0o755))
+	assert.False(t, read("folder.plist"))
+}
+
+func TestAnInfoPlistIsReadThroughALinkAndOnlyAsText(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "Info.plist")
+
+	require.NoError(t, os.WriteFile(path, []byte(`<plist version="1.0"><dict>`+
+		`<key>CFBundleIdentifier</key><string>com.example.editor</string>`+
+		`<key>CFBundleShortVersionString</key><string>2.1</string>`+
+		`<key>CFBundleVersion</key><integer>210</integer>`+
+		`<key>CFBundleName</key><array><string>Editor</string></array>`+
+		`</dict></plist>`), 0o644))
+
+	want := info{ID: "com.example.editor", Short: "2.1"}
+
+	in, ok := readInfo(path)
+	require.True(t, ok)
+	assert.Equal(t, want, in, "a number or a list where text belongs reads as nothing, the rest as ever")
+
+	link := filepath.Join(dir, "Link.plist")
+	require.NoError(t, os.Symlink(path, link))
+
+	in, ok = readInfo(link)
+	require.True(t, ok, "an Info.plist behind a link is read, as it always was")
+	assert.Equal(t, want, in)
 }
 
 func TestApplicationOfAnotherPlatformKeepsItsInfoInAWrapper(t *testing.T) {
