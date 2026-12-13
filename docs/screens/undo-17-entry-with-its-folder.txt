@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Undo                                              sandbox  2 runs
+────────────────────────────────────────────────────────────────────────────────
+  [ ] ▾ 2026-12-13 07:29:08 · large                             1 item    4.1 kB
+  [ ]     ~/Movies/Project                                                4.1 kB
+  [ ] ▾ 2026-12-13 07:29:07 · large                             1 item    4.1 kB
+▌ [ ]     ~/Movies/Project/raw.mov  with its folder                       4.1 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  In the Trash · so is the folder it was in. That folder comes back first, with
+  everything in it.
+  Was at  ~/Movies/Project/raw.mov
+  Went to ~/.Trash/raw.mov
+  Moved to the Trash on 2026-12-13 07:29:07 by large (large-files)
+
+────────────────────────────────────────────────────────────────────────────────
+ Selected 0 of 2 that can be restored · ≈ 0 B
+────────────────────────────────────────────────────────────────────────────────
+ space select  ·  enter expand  ·  u restore selected  ·  ? help

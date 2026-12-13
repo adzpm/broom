@@ -1,0 +1,20 @@
+$ broom undo '~/Movies/Project/raw.mov' --dry-run
+Configuration: none (~/.config/broom/config.json does not exist)
+
+would restore     4.1 kB  ~/Movies/Project  [the folder of an entry below: it is in the Trash too and comes back first, with all it holds]
+would restore     4.1 kB  ~/Movies/Project/raw.mov
+
+Dry run: 2 items, ≈ 8.2 kB would be restored. Nothing was changed.
+
+$ broom undo --last --yes
+Configuration: none (~/.config/broom/config.json does not exist)
+
+Run of 2026-12-13 07:28:30 (large, 20261213T032830.144682000Z-36897):
+
+would restore     4.1 kB  ~/Documents/proj
+would restore     4.1 kB  ~/Documents/proj/sub/big.bin
+
+restored          4.1 kB  ~/Documents/proj
+restored          4.1 kB  ~/Documents/proj/sub/big.bin
+
+Restored 2 items, ≈ 8.2 kB. Log: ~/Library/Logs/broom/removals.jsonl

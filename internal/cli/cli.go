@@ -173,6 +173,7 @@ func (a *App) Root() *cli.Command {
 				Flags:  []cli.Flag{jsonFlag, moduleFlag},
 				Action: a.Rules,
 			},
+			a.undoCommand(),
 		},
 	}
 }
@@ -265,7 +266,7 @@ func (a *App) module(cmd *cli.Command) (module.Module, error) {
 
 	for _, m := range a.modules {
 		if m.Info().ID == id {
-			return m, nil
+			return m, ownCommand(m)
 		}
 	}
 

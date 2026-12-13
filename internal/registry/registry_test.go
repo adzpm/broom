@@ -2,6 +2,7 @@ package registry
 
 import (
 	"context"
+	"slices"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -47,14 +48,18 @@ func TestModulesAreOrdered(t *testing.T) {
 		Register(func() module.Module { return stub{info: info} })
 	}
 
-	modules := Modules()
-	ids := make([]string, 0, len(modules))
+	// Whatever else is registered, these come in this order.
+	want := []string{"early", "junk", "a-tie", "b-tie", "late"}
 
-	for _, m := range modules {
-		ids = append(ids, m.Info().ID)
+	var ids []string
+
+	for _, m := range Modules() {
+		if id := m.Info().ID; slices.Contains(want, id) {
+			ids = append(ids, id)
+		}
 	}
 
-	assert.Equal(t, []string{"early", "junk", "a-tie", "b-tie", "late"}, ids)
+	assert.Equal(t, want, ids)
 }
 
 func TestRuleIDsAreUniqueAcrossModules(t *testing.T) {

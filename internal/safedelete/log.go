@@ -10,15 +10,17 @@ import (
 
 	"golang.org/x/sys/unix"
 
+	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 )
 
 // LogName is the file inside Env.LogDir that records every removal.
 const LogName = "removals.jsonl"
 
-// LogVersion is the format of the records, for whatever reads the log
-// later (an undo command, for one).
-const LogVersion = 1
+// LogVersion is the format of the records. Version 2 added the
+// "restore_start" and "restore" events and their fields; the records
+// of version 1 are unchanged in it, and are still read.
+const LogVersion = 2
 
 // Events of a log record.
 const (
@@ -27,6 +29,12 @@ const (
 	// EventDone is written when the engine is finished with an entry,
 	// touched or not.
 	EventDone = "done"
+	// EventRestoreStart is written before an entry is moved out of the
+	// Trash, with the path it is about to get.
+	EventRestoreStart = "restore_start"
+	// EventRestore is written when the engine is finished with an
+	// entry it was asked to put back, moved or not.
+	EventRestore = "restore"
 )
 
 // LogRecord is one line of the removal log. Every item of a run gets a
@@ -78,6 +86,21 @@ type LogRecord struct {
 	RemovedMore int      `json:"removed_more,omitempty"`
 	Left        []Left   `json:"left,omitempty"`
 	LeftMore    int      `json:"left_more,omitempty"`
+
+	// The rest is set on "restore_start" and "restore" records only.
+	// There Run and Seq number the restore itself, Path is still the
+	// original path and TrashPath is where the entry was taken from.
+
+	// UndoRun and UndoSeq name the item that moved the entry to the
+	// Trash: the Run and Seq of its "start" and "done" records.
+	UndoRun string `json:"undo_run,omitempty"`
+	UndoSeq *int   `json:"undo_seq,omitempty"`
+	// RestoredTo is the exact path the entry was given: the original
+	// path, or a new name next to it when that was taken.
+	RestoredTo string `json:"restored_to,omitempty"`
+	// Created lists the directories that were missing and were made
+	// for the entry.
+	Created []string `json:"created,omitempty"`
 }
 
 // LogPath returns the removal log of an environment.
@@ -110,16 +133,47 @@ func openLog(e env.Env) (*removalLog, error) {
 		return nil, fmt.Errorf("cannot create the removal log directory: %w", err)
 	}
 
-	flags := os.O_APPEND | os.O_CREATE | os.O_WRONLY | unix.O_NOFOLLOW
+	flags := os.O_APPEND | os.O_CREATE | os.O_RDWR | unix.O_NOFOLLOW
 
 	file, err := os.OpenFile(LogPath(e), flags, fileMode)
 	if err != nil {
 		return nil, fmt.Errorf("cannot open the removal log: %w", err)
 	}
 
+	err = endLastLine(file)
+	if err != nil {
+		_ = file.Close()
+
+		return nil, fmt.Errorf("cannot open the removal log: %w", err)
+	}
+
 	run := fmt.Sprintf("%s-%d", e.Now().UTC().Format("20060102T150405.000000000Z"), os.Getpid())
 
 	return &removalLog{file: file, run: run}, nil
+}
+
+// endLastLine makes sure the log ends with a whole line. A write that
+// was cut short (a full disk, a killed run) leaves a line without its
+// end; the next record would be glued to it and lost to every reader.
+func endLastLine(file *os.File) error {
+	info, err := file.Stat()
+	if err != nil || info.Size() == 0 {
+		return err
+	}
+
+	last := make([]byte, 1)
+
+	_, err = file.ReadAt(last, info.Size()-1)
+	if err != nil || last[0] == '\n' {
+		return err
+	}
+
+	_, err = file.WriteString("\n")
+	if err == nil {
+		err = file.Sync()
+	}
+
+	return err
 }
 
 func (l *removalLog) Close() error {
@@ -189,4 +243,52 @@ func (l *removalLog) write(rec LogRecord) error {
 	}
 
 	return nil
+}
+
+// restoreRecord fills in what both records of a restore share.
+func (l *removalLog) restoreRecord(now time.Time, event string, seq int, entry Trashed) LogRecord {
+	undoSeq := entry.Seq
+
+	return LogRecord{
+		Version:   LogVersion,
+		Time:      now.UTC(),
+		Event:     event,
+		Run:       l.run,
+		Seq:       seq,
+		Module:    entry.Module,
+		Rule:      entry.Rule,
+		Path:      entry.Path,
+		Size:      entry.Size,
+		Disposal:  string(core.DisposalTrash),
+		Dev:       entry.Dev,
+		Ino:       entry.Ino,
+		Born:      entry.Born,
+		TrashPath: entry.TrashPath,
+		UndoRun:   entry.Run,
+		UndoSeq:   &undoSeq,
+	}
+}
+
+// restoreStart records that an entry is about to be moved out of the
+// Trash to dest.
+func (l *removalLog) restoreStart(now time.Time, seq int, entry Trashed, dest string) error {
+	rec := l.restoreRecord(now, EventRestoreStart, seq, entry)
+	rec.RestoredTo = dest
+
+	return l.write(rec)
+}
+
+// restored records what happened to an entry that was to be put back.
+func (l *removalLog) restored(now time.Time, seq int, res RestoreResult) error {
+	rec := l.restoreRecord(now, EventRestore, seq, res.Item.Entry)
+
+	rec.Result = string(res.Outcome)
+	rec.RestoredTo = res.Dest
+	rec.Created = res.Created
+
+	if res.Err != nil {
+		rec.Error = res.Err.Error()
+	}
+
+	return l.write(rec)
 }

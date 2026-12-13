@@ -52,6 +52,7 @@ type App struct {
 
 	width, height int
 	cursor        int
+	top           int       // first module on screen when the list scrolls
 	screen        ui.Screen // nil on the main screen
 	help          bool
 }
@@ -184,7 +185,7 @@ func (a *App) render() string {
 	case a.screen != nil:
 		body = a.screen.View(a.width, bodyHeight)
 	default:
-		body = ui.Box(a.homeLines(), a.width, bodyHeight)
+		body = ui.Box(a.homeLines(bodyHeight), a.width, bodyHeight)
 	}
 
 	return strings.Join([]string{
@@ -261,21 +262,31 @@ func (a *App) footer() string {
 	return ui.Fit(" "+strings.Join(parts, th.Muted.Render("  ·  ")), a.width)
 }
 
-func (a *App) homeLines() []string {
+// homeLines draws the main screen into height rows: the introduction,
+// the modules, and the configuration in force. The modules take three
+// rows each while that fits; when it does not, each takes one row, and
+// when even that does not fit the list scrolls with the cursor.
+func (a *App) homeLines(height int) []string {
 	th := a.theme
 
-	const (
-		introRows  = 4
-		moduleRows = 3
-	)
+	const moduleRows = 3
 
-	lines := make([]string, 0, introRows+moduleRows*len(a.modules))
-	lines = append(lines,
+	lines := []string{
 		"",
-		indent+th.Text.Render("Sweeps what your Mac no longer needs."),
-		indent+th.Muted.Render("Nothing is removed before you have seen it and said yes."),
+		indent + th.Text.Render("Sweeps what your Mac no longer needs."),
+		indent + th.Muted.Render("Nothing is removed before you have seen it and said yes."),
 		"",
-	)
+	}
+
+	config := a.configLines()
+	room := height - len(lines) - len(config)
+
+	if moduleRows*len(a.modules) > room {
+		// One row of the room is the empty line above the configuration.
+		lines = append(lines, a.compactLines(room-1)...)
+
+		return append(append(lines, ""), config...)
+	}
 
 	for i, m := range a.modules {
 		info := m.Info()
@@ -292,7 +303,66 @@ func (a *App) homeLines() []string {
 		)
 	}
 
-	return append(lines, a.configLines()...)
+	return append(lines, config...)
+}
+
+// compactLines lists the modules one per row, title and description
+// side by side, in at most rows rows. When there are more modules
+// than rows it shows the part of the list around the cursor, and the
+// first and the last row on screen say how many more there are.
+func (a *App) compactLines(rows int) []string {
+	th := a.theme
+	rows = max(rows, 1)
+	count := len(a.modules)
+
+	// Keep the cursor on screen, and the screen full.
+	a.top = min(a.top, a.cursor)
+	a.top = max(a.top, a.cursor-rows+1)
+	a.top = max(min(a.top, count-rows), 0)
+
+	end := min(a.top+rows, count)
+
+	titles := 0
+	for _, m := range a.modules {
+		titles = max(titles, lipgloss.Width(m.Info().Title))
+	}
+
+	lines := make([]string, 0, rows)
+
+	for i := a.top; i < end; i++ {
+		info := a.modules[i].Info()
+
+		cursor, title := indent, th.Title.Render(ui.Fit(info.Title, titles))
+		if i == a.cursor {
+			cursor, title = th.Accent.Render("▌ "), th.Current.Render(ui.Fit(info.Title, titles))
+		}
+
+		line := cursor + title + indent + th.Muted.Render(info.Description)
+
+		if more := a.more(i, end); more != "" {
+			line = ui.Fit(line, a.width-lipgloss.Width(more)-len(indent)) + " " + th.Muted.Render(more)
+		}
+
+		lines = append(lines, line)
+	}
+
+	return lines
+}
+
+// more says, on the first and the last row of a list that scrolls,
+// how many modules are above and below.
+func (a *App) more(row, end int) string {
+	var parts []string
+
+	if row == a.top && a.top > 0 {
+		parts = append(parts, fmt.Sprintf("↑ %d more", a.top))
+	}
+
+	if below := len(a.modules) - end; row == end-1 && below > 0 {
+		parts = append(parts, fmt.Sprintf("↓ %d more", below))
+	}
+
+	return strings.Join(parts, "  ")
 }
 
 // configLines says which configuration is in force, so that

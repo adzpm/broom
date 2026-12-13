@@ -1,0 +1,13 @@
+$ broom undo
+Configuration: none (~/.config/broom/config.json does not exist)
+
+Runs that moved entries to the Trash, most recent first:
+
+  #  When                 Module     Trashed            Still in the Trash   Run
+  1  2026-12-13 07:27:47  junk       2 items, 3.5 MB    2 items, 3.5 MB      20261213T032747.548566000Z-36146
+  2  2026-12-13 07:27:46  junk       2 items, 25 MB     1 item, 15 MB        20261213T032746.270571000Z-36133
+
+1 line of the log could not be read and was skipped.
+
+Restore a run with 'broom undo --run <run>', the most recent one with 'broom undo --last',
+single entries with 'broom undo <original path>'. Add --dry-run to look first.
