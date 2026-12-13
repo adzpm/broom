@@ -61,13 +61,33 @@ are here.
 
 ## Installation
 
-With a Go toolchain:
+broom is built from source, with Go 1.27 or newer. From a checkout:
 
 ```sh
-go install github.com/adzpm/broom/cmd/broom@latest
+git clone https://github.com/adzpm/broom.git
+cd broom
+go install ./cmd/broom      # the binary goes to "$(go env GOPATH)/bin"
+broom --version
 ```
 
-Or build from a checkout with [Task](https://taskfile.dev): `task build`.
+`$(go env GOPATH)/bin` (usually `~/go/bin`) has to be on your `PATH`. With
+[Task](https://taskfile.dev), `task install` does the same and stamps the
+binary with the commit it was built from; `task build` only builds
+`./broom` inside the checkout and installs nothing.
+
+Without a checkout:
+
+```sh
+GOPRIVATE='github.com/adzpm/*' go install github.com/adzpm/broom/cmd/broom@latest
+```
+
+`GOPRIVATE` is needed while the repository is private: without it Go asks
+the public module proxy, which does not have broom, and the install fails.
+With it Go fetches from GitHub directly, with your git credentials.
+
+To update, pull and install again. To remove broom, delete the binary; what
+it leaves is its log in `~/Library/Logs/broom` and, if you wrote one, the
+configuration in `~/.config/broom`.
 
 ## The interface
 
