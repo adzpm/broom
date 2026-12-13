@@ -11,6 +11,7 @@ import (
 
 	"github.com/urfave/cli/v3"
 
+	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
@@ -373,6 +374,12 @@ func (c command) change(ctx context.Context, cmd *cli.Command, action Action) er
 	deps, inv, err := c.inventory(ctx)
 	if err != nil {
 		return err
+	}
+
+	// Settings only add protection: while some of them could not be
+	// read, nothing is changed (a dry run changes nothing anyway).
+	if deps.Config.Degraded() && !cmd.Bool(flagDryRun) {
+		return fmt.Errorf("%w\n%w", config.ErrNotInForce, deps.Config.Protective())
 	}
 
 	items, err := pick(inv, labels)

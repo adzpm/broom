@@ -52,8 +52,7 @@ var (
 	// something while part of the configuration could not be read: an
 	// exclusion or a switched-off rule may be missing from what is in
 	// force. The problems are wrapped.
-	ErrConfigNotInForce = errors.New("nothing was removed: the configuration could not be read in full, " +
-		"so an exclusion or a switched-off rule may not be in force; fix it (see 'broom config path') and run again")
+	ErrConfigNotInForce = config.ErrNotInForce
 	// ErrUnknownLanguage is returned for a --lang broom has no
 	// translation for.
 	ErrUnknownLanguage = errors.New("no translation for this language")

@@ -91,6 +91,12 @@ var (
 	// ErrInherited: an exclusion or a switched-off rule comes from the
 	// file of an earlier version and can only be changed there.
 	ErrInherited = errors.New("it is set in the configuration file of an earlier version; change it there")
+	// ErrNotInForce is returned by a command that would remove or
+	// change something while part of the configuration could not be
+	// read: an exclusion or a switched-off rule may be missing from
+	// what is in force.
+	ErrNotInForce = errors.New("nothing was changed: the configuration could not be read in full, " +
+		"so an exclusion or a switched-off rule may not be in force; fix it (see 'broom config path') and run again")
 	// ErrReadOnly: the configuration cannot be saved over (it was
 	// written by a newer broom).
 	ErrReadOnly = errors.New("the configuration was written by a newer broom and is not saved over")
