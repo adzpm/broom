@@ -146,7 +146,8 @@ type Rule struct {
 	Apps []App
 	// OwnerByName says that the entries of the rule are named after the
 	// application that owns them, by bundle identifier or by name: the
-	// folders in ~/Library/Caches and ~/Library/Logs are. Only then does
+	// folders in ~/Library/Caches and ~/Library/Logs are, and so are the
+	// leftovers of removed applications. Only then does
 	// an entry whose name is that of a running application count as in
 	// use. For every other rule a name says nothing about who owns the
 	// entry: ~/orca is not Orca's because Orca runs.

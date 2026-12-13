@@ -359,7 +359,11 @@ How to fill a finding:
   as possibly in use (see `junk/scan.go`).
 - Who owns an entry is the rule's to say: `Rule.Apps` names the owners,
   and `Rule.OwnerByName` says that the entries of the rule are named
-  after theirs (a folder in `~/Library/Caches` is). The flow asks again
+  after theirs (a folder in `~/Library/Caches` is, and so is a leftover
+  of a removed application). A rule whose entries belong to an
+  application declares one of the two; `TestEveryRuleSaysWhoOwnsItsEntries`
+  (`internal/registry`) lists the rules that have neither, and a new rule
+  has to be put on that list on purpose. The flow asks again
   right before its confirmation whether an owner was started since the
   scan, and goes by these two and nothing else. A name alone is not
   ownership: `~/orca` is not Orca's because Orca runs, and a module that
