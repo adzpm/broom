@@ -4,12 +4,16 @@
 # keys, and the terminal is saved as plain text. Nothing outside the
 # sandbox is read or changed.
 #
-# Usage: scripts/screens.sh [--lang <tag>] [pattern]
+# Usage: scripts/screens.sh [--lang <tag>] [--ansi <dir>] [pattern]
 #
 #   --lang ru     in another language, into docs/screens/<tag>/ (English
 #                 goes to docs/screens itself); en-XA and en-XW are the
 #                 pseudo-languages that check the layout for long and for
 #                 wide words (see docs/TRANSLATING.md)
+#   --ansi dir    also write each screen with its colors and styles, as
+#                 the terminal holds them (ANSI escape sequences), to
+#                 <dir>/<name>.ans; the screen designer
+#                 (tools/designer) imports these
 #   pattern       only screens whose name matches
 #
 # Motion is off (BROOM_REDUCED_MOTION=1), so that a capture never
@@ -34,7 +38,23 @@ fi
 if [ "$LANGUAGE" != "en" ]; then
 	OUT="$OUT/$LANGUAGE"
 fi
+ANSI=""
+if [ "${1:-}" = "--ansi" ]; then
+	ANSI="$(mkdir -p "${2:?--ansi needs a directory}" && cd "$2" && pwd)"
+	shift 2
+fi
 ONLY="${1:-}"
+# The colors as broom draws them, not as tmux narrows them: broom asks
+# tmux whether it takes 24-bit color unless it does not know it runs in
+# one. Only for the colored copy; the plain text is the same either way.
+# It also takes longer to start under that name: it waits for answers
+# about the terminal that tmux does not give.
+COLORS=""
+START=1
+if [ -n "$ANSI" ]; then
+	COLORS="-u TMUX TERM=xterm-256color COLORTERM=truecolor"
+	START=2.5
+fi
 
 # detach lets go of a disk image a screen mounted in the sandbox.
 detach() {
@@ -96,8 +116,8 @@ shot() {
 
 	tmux kill-session -t "$SESSION" 2>/dev/null || true
 	tmux new-session -d -s "$SESSION" -x "$cols" -y "$rows" \
-		"env $extra BROOM_LANG=$LANGUAGE BROOM_REDUCED_MOTION=1 BROOM_SANDBOX=$sandbox $BIN; sleep 60"
-	sleep 1
+		"env $COLORS $extra BROOM_LANG=$LANGUAGE BROOM_REDUCED_MOTION=1 BROOM_SANDBOX=$sandbox $BIN; sleep 60"
+	sleep "$START"
 
 	local k
 	for k in "$@"; do
@@ -114,6 +134,11 @@ shot() {
 	# every capture; tmux writes runs of blanks as tabs.
 	tmux capture-pane -p -t "$SESSION" | expand -t 8 |
 		sed -e "s|/private$sandbox|/sandbox|g" -e "s|$sandbox|/sandbox|g" >"$OUT/$name.txt"
+	if [ -n "$ANSI" ]; then
+		mkdir -p "$(dirname "$ANSI/$name.ans")"
+		tmux capture-pane -e -p -t "$SESSION" |
+			sed -e "s|/private$sandbox|/sandbox|g" -e "s|$sandbox|/sandbox|g" >"$ANSI/$name.ans"
+	fi
 	echo "$name"
 }
 

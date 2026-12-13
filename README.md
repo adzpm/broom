@@ -890,7 +890,10 @@ records the GIF above with [VHS](https://github.com/charmbracelet/vhs)
 refuses any path outside the temporary directory.
 
 To add a module, read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). To
-add a language, read [docs/TRANSLATING.md](docs/TRANSLATING.md).
+add a language, read [docs/TRANSLATING.md](docs/TRANSLATING.md). To lay out
+a screen before it is built, open the screen designer,
+`tools/designer/index.html`, in a browser: see
+[docs/DESIGNER.md](docs/DESIGNER.md).
 
 ## License
 

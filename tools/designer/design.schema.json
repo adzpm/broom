@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/adzpm/broom/tools/designer/design.schema.json",
+  "title": "broom design file",
+  "description": "A design made with the broom screen designer (tools/designer). See docs/DESIGNER.md.",
+  "type": "object",
+  "required": ["format", "version", "screens"],
+  "properties": {
+    "format": { "const": "broom-design" },
+    "version": { "type": "integer", "minimum": 1, "maximum": 1, "description": "1 is the only version so far. A newer file is refused by an older designer." },
+    "title": { "type": "string" },
+    "theme": { "enum": ["dark", "light"], "description": "Which of the two Bristle themes the screens are drawn in." },
+    "created": { "type": "string", "format": "date-time" },
+    "modified": { "type": "string", "format": "date-time" },
+    "screens": { "type": "array", "items": { "$ref": "#/$defs/screen" } },
+    "assets": {
+      "type": "object",
+      "description": "Captured screens, by id, for the capture elements that show them.",
+      "additionalProperties": { "$ref": "#/$defs/asset" }
+    }
+  },
+  "$defs": {
+    "screen": {
+      "type": "object",
+      "required": ["id", "cols", "rows", "elements"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "cols": { "type": "integer", "minimum": 10, "maximum": 400 },
+        "rows": { "type": "integer", "minimum": 5, "maximum": 200 },
+        "source": { "type": "string", "description": "The capture the screen started from, when it did." },
+        "elements": { "type": "array", "description": "Bottom first: later elements draw over earlier ones.", "items": { "$ref": "#/$defs/element" } },
+        "comments": { "type": "array", "items": { "$ref": "#/$defs/comment" } }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": ["id", "type", "x", "y", "w", "h"],
+      "properties": {
+        "id": { "type": "string", "description": "Unique in the file." },
+        "type": { "enum": ["header", "logo", "text", "list", "progress", "buttons", "bignum", "box", "separator", "keyhints", "checkbox", "capture"] },
+        "name": { "type": "string" },
+        "x": { "type": "integer", "description": "Column of the left edge, from 0." },
+        "y": { "type": "integer", "description": "Row of the top edge, from 0." },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 },
+        "locked": { "type": "boolean" },
+        "hidden": { "type": "boolean" },
+        "group": { "type": ["string", "null"], "description": "Elements with the same group move and select together." },
+        "props": { "type": "object", "description": "What the type draws; see docs/DESIGNER.md. Left out, a property takes its default." }
+      }
+    },
+    "comment": {
+      "type": "object",
+      "required": ["id", "anchor", "thread"],
+      "properties": {
+        "id": { "type": "string" },
+        "anchor": {
+          "oneOf": [
+            { "type": "object", "required": ["element"], "properties": { "element": { "type": "string" } } },
+            { "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "integer" }, "y": { "type": "integer" }, "was": { "type": "string", "description": "The element it was pinned to, if that was deleted." } } }
+          ]
+        },
+        "resolved": { "type": "boolean" },
+        "thread": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["author", "text", "at"],
+            "properties": {
+              "id": { "type": "string" },
+              "author": { "type": "string" },
+              "text": { "type": "string" },
+              "at": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["cols", "rows", "lines", "runs", "styles"],
+      "properties": {
+        "cols": { "type": "integer" },
+        "rows": { "type": "integer" },
+        "source": { "type": "string" },
+        "lines": { "type": "array", "items": { "type": "string" }, "description": "The text of each row." },
+        "runs": {
+          "type": "array",
+          "description": "For each row, [column, width, style index] for every run of styled cells.",
+          "items": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "integer" }, { "type": "integer" }, { "type": "integer" }] } }
+        },
+        "styles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fg": { "type": ["string", "null"] },
+              "bg": { "type": ["string", "null"] },
+              "bold": { "type": "boolean" },
+              "reverse": { "type": "boolean" },
+              "underline": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
