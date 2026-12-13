@@ -17,9 +17,13 @@ import (
 // LogName is the file inside Env.LogDir that records every removal.
 const LogName = "removals.jsonl"
 
-// LogVersion is the format of the records. Version 2 added the
-// "restore_start" and "restore" events and their fields; the records
-// of version 1 are unchanged in it, and are still read.
+// LogVersion is the format of the records. Version 2 added two
+// families of events to the removals of version 1, with their fields:
+// "restore_start" and "restore", for an entry put back from the Trash
+// (see Engine.Restore), and "state-start" and "state-done", for a
+// change of system state that is not a file operation (see StateLog).
+// The records of version 1 are unchanged in it, and are still read; a
+// reader skips the events that are not its own.
 const LogVersion = 2
 
 // Events of a log record.
@@ -101,6 +105,14 @@ type LogRecord struct {
 	// Created lists the directories that were missing and were made
 	// for the entry.
 	Created []string `json:"created,omitempty"`
+
+	// The rest is set on state-change records only ("state-start" and
+	// "state-done", see StateChange); such a record has no size,
+	// disposal or identity, and its result is "applied" or "failed".
+
+	Action  string   `json:"action,omitempty"`
+	Target  string   `json:"target,omitempty"`
+	Command []string `json:"command,omitempty"`
 }
 
 // LogPath returns the removal log of an environment.
@@ -228,6 +240,11 @@ func (l *removalLog) done(now time.Time, seq int, res Result) error {
 // write appends one whole line and makes sure it reached the disk. A
 // line that cannot be written whole is an error: the caller stops.
 func (l *removalLog) write(rec LogRecord) error {
+	return l.writeLine(rec)
+}
+
+// writeLine appends any record as one whole, synced line.
+func (l *removalLog) writeLine(rec any) error {
 	line, err := json.Marshal(rec)
 	if err != nil {
 		return fmt.Errorf("%w: %w", ErrLog, err)
