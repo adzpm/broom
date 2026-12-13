@@ -122,7 +122,7 @@ func newScreen(deps ui.Deps, opts Options) *Screen {
 		deps:  deps,
 		theme: theme,
 		keys:  defaultKeys(),
-		spin:  spinner.New(spinner.WithSpinner(spinner.MiniDot)),
+		spin:  ui.NewSpinner(ui.NewTheme(deps.Dark)),
 		input: textinput.New(),
 		opts:  opts,
 		tree:  ui.NewTree(nil, theme),
@@ -224,6 +224,10 @@ func (p *moveProgress) snapshot() (int, int, int64, string) {
 // Update handles a message.
 func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 	switch msg := msg.(type) {
+	case ui.FrameMsg:
+		s.frame(msg)
+
+		return s, nil
 	case tea.BackgroundColorMsg:
 		s.theme = ui.NewTheme(msg.IsDark())
 		s.tree.SetTheme(s.theme)
@@ -294,7 +298,7 @@ func (s *Screen) startSearch() tea.Cmd {
 	run, progress, opts, deps := s.run, s.progress, s.opts, s.deps
 	opts.Folders = slices.Clone(opts.Folders)
 
-	return tea.Batch(s.spin.Tick, s.tick(), func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		result, err := search(ctx, deps.Env, deps.Config, opts, progress.record)
 
 		return searchDoneMsg{run: run, result: result, err: err}
@@ -332,7 +336,7 @@ func (s *Screen) startMove() tea.Cmd {
 
 	items, progress, engine := s.removal.items, s.moving, s.deps.Engine
 
-	return tea.Batch(s.spin.Tick, s.tick(), func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		results, err := engine.Execute(ctx, items, progress.record)
 
 		return moveDoneMsg{results: results, err: err}

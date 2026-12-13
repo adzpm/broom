@@ -61,7 +61,7 @@ func (s *Screen) textWidth() int { return max(s.width-len(margin)-len(margin), 1
 
 func (s *Screen) viewPick() []string {
 	th := s.theme
-	lines := []string{"", margin + th.Title.Render("Choose what to measure"), ""}
+	lines := []string{"", margin + th.Heading("Choose what to measure"), ""}
 
 	if s.scanErr != nil {
 		for _, l := range ui.Wrap("Could not measure it: "+s.scanErr.Error(), s.textWidth()) {
@@ -72,18 +72,18 @@ func (s *Screen) viewPick() []string {
 	}
 
 	for i, p := range s.places {
-		cursor, title := margin, th.Title.Render(p.Title)
-		if i == s.pick {
-			cursor, title = th.Accent.Render("▌ "), th.Current.Render(p.Title)
-		}
-
 		where := s.deps.Env.Tilde(p.Path)
 		if vol, err := VolumeOf(p.Path); err == nil {
 			where += "  ·  " + core.FormatBytes(vol.Available) + " available of " + core.FormatBytes(vol.Capacity)
 		}
 
+		title := margin + th.Title.Render(p.Title) + th.Muted.Render("  "+where)
+		if i == s.pick {
+			title = th.Selected(title, s.width)
+		}
+
 		lines = append(lines,
-			cursor+title+th.Muted.Render("  "+where),
+			title,
 			margin+margin+th.Muted.Render(p.Note),
 			"",
 		)
@@ -105,14 +105,15 @@ func (s *Screen) viewScanning() []string {
 
 	lines := []string{
 		"",
-		margin + s.spin.View() + " " + th.Title.Render("Measuring ") + ui.FitMiddle(what, s.textWidth()-len("⠋ Measuring ")),
+		margin + s.spin.View() + " " + th.Heading("Measuring") + " " +
+			ui.FitMiddle(what, s.textWidth()-lipgloss.Width(s.spin.View()+" "+th.Upper("Measuring")+" ")),
 		margin + th.Muted.Render("nothing is changed on disk"),
 		"",
 		margin + fmt.Sprintf("%s entries · %s so far · %s", grouped(p.Entries()), core.FormatBytes(p.Bytes()),
 			seconds(elapsed)),
 		margin + th.Muted.Render(ui.FitMiddle(s.deps.Env.Tilde(p.Current()), s.textWidth())),
 		"",
-		margin + th.Muted.Render("esc stops"),
+		margin + th.Chip("esc") + th.Muted.Render(" stops"),
 	}
 
 	return lines
@@ -124,7 +125,7 @@ func (s *Screen) viewBrowse() []string {
 
 	lines := []string{
 		" " + s.breadcrumb(s.width-len(margin)),
-		" " + th.Title.Render(sizeText(d.Size, d.Unread > 0)) +
+		" " + th.Band(" "+sizeText(d.Size, d.Unread > 0)+" ", 0) +
 			th.Muted.Render(fmt.Sprintf(" · %s · sorted by %s", items(d.Items), s.order)),
 		th.Line(s.width),
 	}
@@ -200,9 +201,6 @@ func (s *Screen) renderRow(r Row, current bool, total int64) string {
 	th := s.theme
 
 	cursor := "  "
-	if current {
-		cursor = th.Accent.Render("▌ ")
-	}
 
 	size := rowSize(r)
 	bar := th.Bar(s.barWidth(), 0)
@@ -238,8 +236,9 @@ func (s *Screen) renderRow(r Row, current bool, total int64) string {
 	}
 
 	label := ui.FitMiddle(name, max(room, 1))
+
 	if current {
-		label = th.Current.Render(label)
+		return th.Selected(left+label+mark, s.width)
 	}
 
 	if mark != "" {

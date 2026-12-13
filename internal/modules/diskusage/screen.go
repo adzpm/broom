@@ -117,7 +117,7 @@ func newScreen(deps ui.Deps) *Screen {
 		deps:  deps,
 		theme: ui.NewTheme(deps.Dark),
 		keys:  defaultKeys(),
-		spin:  spinner.New(spinner.WithSpinner(spinner.MiniDot)),
+		spin:  ui.NewSpinner(ui.NewTheme(deps.Dark)),
 	}
 }
 
@@ -173,6 +173,10 @@ func (s *Screen) Keys() [][]key.Binding {
 
 // Update handles a message.
 func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
+	if f, ok := msg.(ui.FrameMsg); ok {
+		return s, s.frame(f)
+	}
+
 	if bg, ok := msg.(tea.BackgroundColorMsg); ok {
 		s.theme = ui.NewTheme(bg.IsDark())
 	}
@@ -251,7 +255,7 @@ func (s *Screen) start(place Location) tea.Cmd {
 
 	run, progress, now := s.run, s.progress, s.deps.Env.Now
 
-	return tea.Batch(s.spin.Tick, s.tick(), func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		res, err := Scan(ctx, place.Path, progress, now)
 
 		var vol Volume
@@ -270,7 +274,7 @@ func (s *Screen) measure() tea.Cmd {
 
 	run, progress, now, res, dir := s.run, s.progress, s.deps.Env.Now, s.res, s.dir
 
-	return tea.Batch(s.spin.Tick, s.tick(), func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		fresh, err := res.Measure(ctx, dir, progress, now)
 
 		return measureDoneMsg{run: run, old: dir, fresh: fresh, err: err}

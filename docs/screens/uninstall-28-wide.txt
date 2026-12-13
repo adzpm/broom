@@ -1,36 +1,36 @@
- ╱╱ broom  ›  Uninstall › Example Viewer                                                                           sandbox  scanned in 0.0s
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-▌ [x] ▾ Example Viewer                                                      2 items    4.8 MB│   Example Viewer · caution · moved to Trash
-  [x]     Example Viewer.app                                                           4.1 MB│   Example Viewer 1.0 · com.example.viewer ·
-  [x]     Group Containers/EXAMPLE123.com.example.suite                                717 kB│   /private/tmp/broom-uninstall-
-                                                                                             │   d51d9fb2/sb/Applications/Example
-                                                                                             │   Viewer.app.
-                                                                                             │   Settings, sign-ins and data stored in
-                                                                                             │   these folders go with it.
-                                                                                             │   ~/Library/Group Containers
-                                                                                             │   /private/tmp/broom-uninstall-
-                                                                                             │   d51d9fb2/sb/Applications
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Selected 2 of 2 · ≈ 4.8 MB
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help
+ HOME     ~  SANDBOX                                                             ██ ██  ██
+ VOLUME   172 GB free of 494 GB                                                 ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ LAST RUN none yet                                                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ NOW      Uninstall › Example Viewer · scanned in 0.0s                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◧ ▾ Example Viewer                                     2 items    4.8 MB▌   Example Viewer · caution · moved to Trash
+ ◼     Example Viewer.app                                          4.1 MB▌   Example Viewer 1.0 · com.example.viewer ·
+ ·     Group Containers/EXAMPLE123.com.example.suite  STAYS        717 kB▌   /sandbox/Applications/Exampl
+                                                                         ▌   e Viewer.app.
+                                                                         ▌   Settings, sign-ins and data stored in
+                                                                         ▌   these folders go with it.
+                                                                         ▌   /sandbox/Applications
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 4.1 MB   SELECTED 1 OF 2
+
+  space  select   enter  expand   /  filter   c  clean selected   ?  help

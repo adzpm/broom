@@ -92,7 +92,7 @@ func echo(length, refs int) []byte {
 		args,
 		append(counted(0x5, length), bytes.Repeat([]byte("A"), length)...),
 		append([]byte{0x57}, "Program"...),
-		append(counted(0x5, len("WorkingDirectory")), "WorkingDirectory"...),
+		append(counted(0x5, len("WORKINGDirectory")), "WORKINGDirectory"...),
 	)
 }
 

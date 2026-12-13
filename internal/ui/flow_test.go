@@ -187,7 +187,7 @@ func TestFlowScansWhenOpened(t *testing.T) {
 	cmd := x.flow.Init()
 	assert.Equal(t, stateScanning, x.flow.state)
 	assert.Equal(t, "scanning", x.flow.Status())
-	assert.Contains(t, x.view(), "Scanning")
+	assert.Contains(t, x.view(), "SCANNING")
 	assert.Contains(t, x.view(), "nothing is changed on disk")
 
 	done, ok := find[scanDoneMsg](settle(cmd))
@@ -250,11 +250,11 @@ func TestFlowReviewTree(t *testing.T) {
 	x := newFlowFixture(t).scanned()
 
 	view := x.view()
-	assert.Contains(t, view, "[-] ▾ System junk")
-	assert.Contains(t, view, "[x]   ▸ Application caches")
-	assert.Contains(t, view, "[ ]   ▸ Trash  caution")
-	assert.Contains(t, view, "[ ]   ▸ Browser cache")
-	assert.Contains(t, view, "Selected 2 of 4 · ≈ 500 kB",
+	assert.Contains(t, view, "◧ ▾ System junk")
+	assert.Contains(t, view, "◼   ▸ Application caches")
+	assert.Contains(t, view, "◻   ▸ Trash  CAUTION")
+	assert.Contains(t, view, "◻   ▸ Browser cache")
+	assert.Contains(t, view, "≈ 500 kB   SELECTED 2 OF 4",
 		"safe findings are preselected, caution and in-use ones are not")
 
 	// Open the caches rule and look at an entry.
@@ -267,7 +267,7 @@ func TestFlowReviewTree(t *testing.T) {
 	assert.Contains(t, view, "Caches that applications rebuild.")
 
 	x.keys("space")
-	assert.Contains(t, x.view(), "Selected 1 of 4 · ≈ 200 kB", "the running total follows the selection")
+	assert.Contains(t, x.view(), "≈ 200 kB   SELECTED 1 OF 4", "the running total follows the selection")
 }
 
 func TestFlowDetailsExplainWhatIsNotPreselected(t *testing.T) {
@@ -275,7 +275,7 @@ func TestFlowDetailsExplainWhatIsNotPreselected(t *testing.T) {
 
 	x.keys("G", "enter", "down") // Browser cache > Default
 	view := x.view()
-	assert.Contains(t, view, "Default  in use")
+	assert.Contains(t, view, "Default  IN USE")
 	assert.Contains(t, view, "Browser is running and may be using this.")
 
 	x.keys("g", "down", "down") // the Trash rule
@@ -326,17 +326,17 @@ func TestFlowConfirmation(t *testing.T) {
 	// Add the Trash rule (caution) through its row, and the in-use
 	// browser entry through its own: a rule row does not take it.
 	x.keys("down", "down", "space", "G", "space")
-	assert.Contains(t, x.view(), "Selected 3 of 4", "an entry in use is not taken along with its rule")
+	assert.Contains(t, x.view(), "SELECTED 3 OF 4", "an entry in use is not taken along with its rule")
 
 	x.keys("enter", "down", "space", "c")
 	require.Equal(t, stateConfirm, x.flow.state)
 
 	view := x.view()
-	assert.Contains(t, view, "Clean 4 items · ≈ 1.1 MB")
+	assert.Contains(t, view, "CLEAN 4 ITEMS · ≈ 1.1 MB")
 	assert.Regexp(t, `Removed permanently\s+4 items\s+≈ 1\.1 MB`, view)
 	assert.Contains(t, view, "! Trash: Items in the Trash can no longer be put back.")
 	assert.Contains(t, view, "! In use right now: Browser.")
-	assert.Contains(t, view, "y  clean now")
+	assert.Contains(t, view, "y  CLEAN NOW")
 
 	// Every entry that goes is named, with its size.
 	assert.Regexp(t, `300 kB\s+~/Library/Caches/com\.example\.one`, view)
@@ -369,7 +369,7 @@ func TestFlowCleansWhatWasConfirmed(t *testing.T) {
 	cmd := x.keys("c", "y")
 	require.Equal(t, stateCleaning, x.flow.state)
 	assert.True(t, x.flow.Busy())
-	assert.Contains(t, x.view(), "Cleaning")
+	assert.Contains(t, x.view(), "CLEANING")
 
 	done, ok := find[cleanDoneMsg](settle(cmd))
 	require.True(t, ok)
@@ -379,7 +379,7 @@ func TestFlowCleansWhatWasConfirmed(t *testing.T) {
 	assert.False(t, x.flow.Busy())
 
 	view := x.view()
-	assert.Contains(t, view, "Done · ≈")
+	assert.Contains(t, view, "DONE · ≈")
 	assert.Regexp(t, `Removed\s+2 items`, view)
 	assert.Contains(t, view, "Log: ~/Library/Logs/broom/removals.jsonl")
 
@@ -432,7 +432,7 @@ func TestFlowSummaryListsFailures(t *testing.T) {
 	}})
 
 	view := x.view()
-	assert.Contains(t, view, "Finished with problems · ≈ 300 kB freed")
+	assert.Contains(t, view, "FINISHED WITH PROBLEMS · ≈ 300 kB freed")
 	assert.Regexp(t, `Removed\s+1 item`, view)
 	assert.Regexp(t, `Trashed\s+1 item\s+≈ 50 kB now in the Trash`, view)
 	assert.Regexp(t, `Skipped\s+1 item\s+already gone`, view)
@@ -449,7 +449,7 @@ func TestFlowSummaryWhenNothingCouldRun(t *testing.T) {
 	x.flow.Update(cleanDoneMsg{err: errNoLog})
 
 	view := x.view()
-	assert.Contains(t, view, "Nothing was removed.")
+	assert.Contains(t, view, "NOTHING WAS REMOVED")
 	assert.Contains(t, view, "cannot open the removal log")
 }
 
@@ -474,7 +474,7 @@ func TestFlowWithNothingFound(t *testing.T) {
 	x.findings = nil
 	x.scanned()
 
-	assert.Contains(t, x.view(), "Nothing to clean.")
+	assert.Contains(t, x.view(), "NOTHING TO CLEAN")
 	assert.Nil(t, x.keys("c", "space", "/"))
 	assert.False(t, x.flow.Capturing())
 
@@ -487,7 +487,7 @@ func TestFlowShowsAScanError(t *testing.T) {
 	x.flow.Init()
 	x.flow.Update(scanDoneMsg{run: x.flow.run, err: errScanFailed})
 
-	assert.Contains(t, x.view(), "The scan failed: disk on fire")
+	assert.Contains(t, x.view(), "THE SCAN FAILED")
 }
 
 func TestFlowViewsFitTheirAreaExactly(t *testing.T) {
@@ -528,7 +528,7 @@ func TestFlowWideLayoutPutsDetailsBesideTheTree(t *testing.T) {
 	first, _, _ := strings.Cut(view, "\n")
 
 	assert.Contains(t, first, "System junk")
-	assert.Contains(t, first, "│")
+	assert.Contains(t, first, "▌")
 	assert.Contains(t, first, "Application caches · safe", "details share the first row with the tree")
 }
 

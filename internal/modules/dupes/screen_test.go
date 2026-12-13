@@ -254,8 +254,8 @@ func TestScreenOpensOnTheChoiceOfFolders(t *testing.T) {
 	assert.Equal(t, "choose folders", x.screen.Status())
 
 	view := x.view()
-	assert.Contains(t, view, "Folders to search")
-	assert.Contains(t, view, "▌ ~")
+	assert.Contains(t, view, "FOLDERS TO SEARCH")
+	assert.Contains(t, view, "▶ ~")
 	assert.Contains(t, view, "1.0 MB and more")
 
 	wide := ansi.Strip(x.screen.View(240, 20))
@@ -323,7 +323,7 @@ func TestScreenAddsAndDropsFolders(t *testing.T) {
 	}
 
 	assert.Equal(t, []string{x.env.Home, x.env.HomePath("Pictures")}, x.screen.opts.Folders)
-	assert.Contains(t, x.view(), "▌ ~/Pictures")
+	assert.Contains(t, x.view(), "▶ ~/Pictures")
 
 	// Escape leaves the list as it was.
 	x.keys("a")
@@ -413,9 +413,9 @@ func TestReviewShowsGroupsWithTheCopyThatStays(t *testing.T) {
 	view := x.view()
 
 	assert.Contains(t, view, "report.pdf · 3 copies of 300 kB")
-	assert.Contains(t, view, " ·      ~/Documents/report.pdf  stays")
-	assert.Contains(t, view, "[ ]     ~/Downloads/report (1).pdf")
-	assert.Contains(t, view, "Selected 0 of 5 extra copies · ≈ 0 B")
+	assert.Contains(t, view, " ·     ~/Documents/report.pdf  STAYS")
+	assert.Contains(t, view, "◻     ~/Downloads/report (1).pdf")
+	assert.Contains(t, view, "≈ 0 B   SELECTED 0 OF 5 EXTRA COPIES")
 
 	// Nothing is selected for the user, and the copy that stays is
 	// the oldest of each group.
@@ -455,13 +455,13 @@ func TestTheCopyThatStaysCannotBeSelected(t *testing.T) {
 	// Selecting a whole group takes the others.
 	x.keys("g", "space")
 	assert.ElementsMatch(t, []string{x.report[1], x.report[2]}, x.checked())
-	assert.Contains(t, x.view(), "[-] ▾ report.pdf", "a group is never checked whole")
+	assert.Contains(t, x.view(), "◧ ▾ report.pdf", "a group is never checked whole")
 
 	// Selecting everything takes every extra copy, never one that
 	// stays, and not the name of a file that has another name.
 	x.keys("a")
 	assert.ElementsMatch(t, []string{x.report[1], x.report[2], x.photo[1], x.photo[2]}, x.checked())
-	assert.Contains(t, x.view(), "Selected 4 of 5 extra copies")
+	assert.Contains(t, x.view(), "SELECTED 4 OF 5 EXTRA COPIES")
 
 	x.keys("n")
 	assert.Empty(t, x.checked())
@@ -473,7 +473,7 @@ func TestACopyWithAnotherNameIsSelectedOnlyOnItsOwnRow(t *testing.T) {
 	x.on(x.song[1])
 
 	view := ansi.Strip(x.screen.View(140, 24))
-	assert.Contains(t, view, "~/Music/album/song.flac  hard link")
+	assert.Contains(t, view, "~/Music/album/song.flac  HARD LINK")
 	assert.Contains(t, view, "This file has 2 names (hard links), also ~/Music/song (link).flac.")
 	assert.Contains(t, view, "Moving this one frees nothing while the others exist")
 
@@ -485,7 +485,7 @@ func TestACopyWithAnotherNameIsSelectedOnlyOnItsOwnRow(t *testing.T) {
 	// for nothing in what is freed.
 	x.on(x.song[1]).keys("space")
 	assert.Equal(t, []string{x.song[1]}, x.checked())
-	assert.Contains(t, x.view(), "Selected 1 of 5 extra copies · ≈ 0 B")
+	assert.Contains(t, x.view(), "≈ 0 B   SELECTED 1 OF 5 EXTRA COPIES")
 }
 
 func TestEnterMakesACopyTheOneThatStays(t *testing.T) {
@@ -502,11 +502,11 @@ func TestEnterMakesACopyTheOneThatStays(t *testing.T) {
 	assert.NotContains(t, x.checked(), x.report[2])
 	assert.NotContains(t, x.checked(), x.report[0])
 	assert.Contains(t, x.checked(), x.report[1])
-	assert.Contains(t, x.view(), "~/Downloads/report (1).pdf  stays")
+	assert.Contains(t, x.view(), "~/Downloads/report (1).pdf  STAYS")
 
 	// Enter on a group opens and closes it, as everywhere.
 	x.keys("g", "enter")
-	assert.NotContains(t, x.view(), "[x]     ~/Desktop/report copy.pdf")
+	assert.NotContains(t, x.view(), "◼     ~/Desktop/report copy.pdf")
 	assert.Contains(t, x.keepers(), x.report[2])
 }
 
@@ -515,8 +515,8 @@ func TestSmartSelection(t *testing.T) {
 
 	x.keys("s")
 	view := x.view()
-	assert.Contains(t, view, "Smart selection")
-	assert.Contains(t, view, "▌ Keep the oldest copy of each, select the others")
+	assert.Contains(t, view, "SMART SELECTION")
+	assert.Contains(t, view, "▶ Keep the oldest copy of each, select the others")
 	assert.Contains(t, view, "Keep the newest copy of each, select the others")
 	assert.Contains(t, view, "Keep the copies in a folder, select the others…")
 
@@ -718,7 +718,7 @@ func TestConfirmationNamesWhatGoesAndWhatStays(t *testing.T) {
 	assert.Equal(t, "confirm", x.screen.Status())
 
 	view := ansi.Strip(x.screen.View(100, 30))
-	assert.Contains(t, view, "Move 4 extra copies to the Trash · ≈ ")
+	assert.Contains(t, view, "MOVE 4 EXTRA COPIES TO THE TRASH · ≈ ")
 	assert.Contains(t, view, "One copy of each stays where it is.")
 	assert.Contains(t, view, "Right before a copy moves, it is compared with the one that")
 	assert.Contains(t, view, "byte for byte")
@@ -771,7 +771,7 @@ func TestConfirmedCopiesGoToTheTrash(t *testing.T) {
 
 	assert.Equal(t, "done", x.screen.Status())
 	assert.False(t, x.screen.Busy())
-	assert.Contains(t, summary, "Done · 4 copies moved to the Trash")
+	assert.Contains(t, summary, "DONE · 4 copies moved to the Trash")
 	assert.Contains(t, summary, "To bring them back: broom undo")
 	assert.Contains(t, summary, "Freed space is an estimate: APFS clones share blocks.")
 	assert.Contains(t, summary, "~/Library/Logs/broom/removals.jsonl")
@@ -815,7 +815,7 @@ func TestAGroupWhoseKeeperChangedIsLeftAlone(t *testing.T) {
 
 	summary := ansi.Strip(x.screen.View(110, 30))
 
-	assert.Contains(t, summary, "Finished with problems · 0 copies moved to the Trash")
+	assert.Contains(t, summary, "FINISHED WITH PROBLEMS · 0 copies moved to the Trash")
 	assert.Contains(t, summary, "Left alone    4 copies")
 	assert.Contains(t, summary, "~/Desktop/report copy.pdf · the copy that was to stay is gone")
 	assert.Contains(t, summary, "~/Downloads/cat.jpg · no longer identical to the copy that stays")
@@ -839,7 +839,7 @@ func TestWhatTheEngineRefusesIsNamedAndNotHandedOver(t *testing.T) {
 	require.Equal(t, stateConfirm, x.screen.state)
 
 	view := ansi.Strip(x.screen.View(100, 30))
-	assert.Contains(t, view, "Move 2 extra copies to the Trash")
+	assert.Contains(t, view, "MOVE 2 EXTRA COPIES TO THE TRASH")
 	assert.Contains(t, view, "! 2 copies will be left alone: protected: excluded in the broom configuration")
 	assert.NotContains(t, view, "to Trash    300 kB  ~/Downloads/report (1).pdf")
 
@@ -860,14 +860,14 @@ func TestStoppingAMoveLeavesTheRestUntouched(t *testing.T) {
 
 	cmd := x.keys("y")
 	require.True(t, x.screen.Busy())
-	assert.Contains(t, x.view(), "Moving to the Trash")
+	assert.Contains(t, x.view(), "MOVING TO THE TRASH")
 
 	x.keys("esc") // before the engine got to the first copy
 
 	x.screen.Update(message[moveDoneMsg](t, cmd))
 
 	summary := x.view()
-	assert.Contains(t, summary, "Finished with problems")
+	assert.Contains(t, summary, "FINISHED WITH PROBLEMS")
 	assert.Contains(t, summary, "Canceled      4 copies")
 
 	for _, path := range []string{x.report[1], x.report[2], x.photo[1], x.photo[2]} {
@@ -893,7 +893,7 @@ func TestFoldersWithoutAccessAreShownWithTheHint(t *testing.T) {
 
 	view := x.view()
 	assert.Contains(t, view, "Not searched")
-	assert.Contains(t, view, "~/Documents/private  no access")
+	assert.Contains(t, view, "~/Documents/private  NO ACCESS")
 	assert.Contains(t, view, "! 1 folder not searched: no access")
 	assert.Contains(t, view, "Grant Full Disk Access to your terminal")
 
@@ -922,7 +922,7 @@ func TestNothingFound(t *testing.T) {
 	s.Update(message[searchDoneMsg](t, cmd))
 
 	view := ansi.Strip(s.View(80, 20))
-	assert.Contains(t, view, "No duplicates found.")
+	assert.Contains(t, view, "NO DUPLICATES FOUND")
 	assert.Contains(t, view, "1 file seen, 1 large enough to compare (any size).")
 	assert.Contains(t, view, "no access  ~/Pictures")
 	assert.Contains(t, view, core.FullDiskAccessHint[:40])

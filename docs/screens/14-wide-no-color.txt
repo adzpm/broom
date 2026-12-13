@@ -1,40 +1,36 @@
- ╱╱ broom  ›  Junk cleanup                                                                                         sandbox  scanned in 0.0s
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  [-] ▾ System junk                                                        10 items	23 MB│   Trash · caution · removed permanently
-  [-]   ▸ Application caches                                                5 items	17 MB│   ~/.Trash/old-installer.dmg
-  [x]   ▸ Application logs                                                  2 items    586 kB│   Items in the Trash can no longer be put
-  [x]   ▸ Crash and diagnostic reports                                       1 item	41 kB│   back once it is emptied.
-  [ ]   ▾ Trash  caution                                                    2 items    5.3 MB│
-▌ [ ]       old-installer.dmg                                                          5.3 MB│
-  [ ]       notes.txt                                                                  8.2 kB│
-  [-] ▾ Browsers                                                            9 items	14 MB│
-  [x]   ▸ Safari cache                                                       1 item    2.2 MB│
-  [ ]   ▸ Chrome cache                                                      2 items    9.0 MB│
-  [ ]   ▸ Chrome history  caution                                           2 items    934 kB│
-  [ ]   ▸ Chrome cookies  caution                                            1 item    307 kB│
-  [ ]   ▸ Chrome sessions  caution                                           1 item    205 kB│
-  [x]   ▸ Firefox cache                                                      1 item    1.5 MB│
-  [ ]   ▸ Firefox cookies  caution                                           1 item    156 kB│
-  [-] ▾ Developer                                                          14 items	61 MB│
-  [x]   ▸ Xcode DerivedData                                                 2 items	16 MB│
-  [x]   ▸ Xcode device support                                               1 item    7.2 MB│
-  [ ]   ▸ Xcode archives  caution                                            1 item    2.6 MB│
-  [x]   ▸ Homebrew cache                                                     1 item    8.2 MB│
-  [x]   ▸ npm cache                                                         2 items    3.4 MB│
-  [x]   ▸ pip cache                                                          1 item    1.1 MB│
-  [x]   ▸ Go build cache                                                     1 item    5.2 MB│
-  [ ]   ▸ Go module cache  caution                                           1 item    614 kB│
-  [x]   ▸ Gradle caches                                                      1 item    4.5 MB│
-  [ ]   ▸ Maven local repository  caution                                    1 item    922 kB│
-  [x]   ▸ JetBrains indexes                                                  1 item    6.8 MB│
-  [x]   ▸ Android Studio indexes                                             1 item    3.8 MB│
-  [ ] ▾ Other                                                               2 items	25 MB│
-  [ ]   ▸ iOS device backups  caution                                       2 items	25 MB│
-                                                                                             │
-                                                                                             │
-                                                                                             │
-                                                                                             │
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Selected 18 of 35 · ≈ 76 MB
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- space select  ·  enter expand  ·  / filter  ·  c clean selected  ·  ? help
+ HOME     ~  SANDBOX                        space  select        ?  help         ██ ██  ██
+ VOLUME   105 GB free of 494 GB             enter  expand                       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ LAST RUN none yet                          /  filter                          ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ NOW      Junk cleanup · scanned in 0.0s    c  clean selected                 ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ System junk                                         1 item    5.3 MB▌   Trash · caution · removed permanently
+ ◻   ▾ Trash  CAUTION                                    1 item    5.3 MB▌   ~/.Trash/old-installer.dmg
+▶◻       old-installer.dmg                                         5.3 MB▌   Items in the Trash can no longer be put
+                                                                         ▌   back once it is emptied.
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+                                                                         ▌
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 83 MB   SELECTED 21 OF 39   filter: old-installer (esc clears)

@@ -55,7 +55,7 @@ func TestGroupToggleUnderAFilterTakesOnlyWhatIsShown(t *testing.T) {
 	require.NotContains(t, view, "thesis-final.docx")
 	require.NotContains(t, view, "family-photos")
 	require.NotContains(t, view, "old.dmg")
-	assert.Regexp(t, `Trash  caution\s+1 item\s+900 kB`, view, "a group row counts what is on screen")
+	assert.Regexp(t, `Trash  CAUTION\s+1 item\s+900 kB`, view, "a group row counts what is on screen")
 
 	// ...moves to the "Trash" group row and presses space.
 	x.keys("down", "space")
@@ -71,7 +71,7 @@ func TestGroupToggleUnderAFilterTakesOnlyWhatIsShown(t *testing.T) {
 	require.Equal(t, stateConfirm, x.flow.state)
 
 	confirm := x.view()
-	assert.Contains(t, confirm, "Clean 1 item")
+	assert.Contains(t, confirm, "CLEAN 1 ITEM")
 	assert.Regexp(t, `900 kB\s+~/\.Trash/node_modules`, confirm)
 	assert.NotContains(t, confirm, "thesis-final.docx")
 }
@@ -134,7 +134,7 @@ func TestConfirmationListsEveryEntry(t *testing.T) {
 	require.Equal(t, stateConfirm, x.flow.state)
 
 	view := x.view()
-	assert.Contains(t, view, "Clean 32 items")
+	assert.Contains(t, view, "CLEAN 32 ITEMS")
 	assert.Contains(t, view, "~/Library/Caches/com.example.one")
 	assert.Regexp(t, `Showing 1 to \d+ of 32\.`, view)
 	assert.NotContains(t, view, "com.example.ndb", "the last entry does not fit yet")
@@ -144,7 +144,7 @@ func TestConfirmationListsEveryEntry(t *testing.T) {
 	view = x.view()
 	assert.Regexp(t, `Showing \d+ to 32 of 32\.`, view)
 	assert.Contains(t, view, "com.example.ndb")
-	assert.Contains(t, view, "y  clean now", "the keys stay on screen")
+	assert.Contains(t, view, "y  CLEAN NOW", "the keys stay on screen")
 
 	x.keys("pgup", "pgup", "pgup", "pgup", "pgup", "up")
 	assert.Contains(t, x.view(), "Showing 1 to")
@@ -189,7 +189,7 @@ func TestEntriesOfAnApplicationStartedSinceTheScanAreLeftAlone(t *testing.T) {
 	require.Equal(t, stateConfirm, x.flow.state)
 
 	view := x.view()
-	assert.Contains(t, view, "Clean 1 item")
+	assert.Contains(t, view, "CLEAN 1 ITEM")
 	assert.Contains(t, view, "1 item will be left alone: its application was started since the scan")
 	assert.NotContains(t, view, "~/Library/Caches/com.example.one")
 	assert.Contains(t, view, "~/Library/Caches/com.example.two")
@@ -215,7 +215,7 @@ func TestEntriesHeldBackByTheScanAreSolo(t *testing.T) {
 	x.scanned()
 
 	x.keys("down", "enter")
-	assert.Contains(t, x.view(), "sometool  check first")
+	assert.Contains(t, x.view(), "sometool  CHECK FIRST")
 
 	x.keys("space", "space") // the rule row: off, then on
 	assert.Equal(t, []string{"com.example.one", "com.example.two"}, checkedLabels(x))

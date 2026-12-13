@@ -5,9 +5,6 @@ import (
 
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
-	"charm.land/lipgloss/v2"
-
-	"github.com/adzpm/broom/internal/core"
 )
 
 // Tone colors a node's badge.
@@ -131,6 +128,12 @@ type Tree struct {
 	height int
 	filter string
 	theme  Theme
+
+	// What moves: the cursor's band glides between rows, and what a
+	// key checked or unchecked flashes.
+	glide   Spring
+	driven  bool
+	flashes map[*Node]Pulse
 }
 
 type treeRow struct {
@@ -140,7 +143,10 @@ type treeRow struct {
 
 // NewTree builds a tree over the given top-level nodes.
 func NewTree(roots []*Node, theme Theme) *Tree {
-	t := &Tree{Keys: DefaultTreeKeys(), roots: roots, theme: theme}
+	t := &Tree{
+		Keys: DefaultTreeKeys(), roots: roots, theme: theme,
+		glide: NewSpring(glideFreq, glideDamp, 0), flashes: make(map[*Node]Pulse),
+	}
 
 	var link func(parent *Node, nodes []*Node)
 
@@ -216,54 +222,34 @@ func (t *Tree) Totals() (checked, total int, checkedSize, totalSize int64) {
 func (t *Tree) Len() int { return len(t.rows) }
 
 // Update handles a key. It reports whether the key was the tree's.
+// What the key checked or unchecked flashes.
 func (t *Tree) Update(msg tea.KeyPressMsg) bool {
-	page := max(t.height-1, 1)
-
-	switch {
-	case key.Matches(msg, t.Keys.Up):
-		t.move(-1)
-	case key.Matches(msg, t.Keys.Down):
-		t.move(1)
-	case key.Matches(msg, t.Keys.PageUp):
-		t.move(-page)
-	case key.Matches(msg, t.Keys.PageDown):
-		t.move(page)
-	case key.Matches(msg, t.Keys.Top):
-		t.move(-len(t.rows))
-	case key.Matches(msg, t.Keys.Bottom):
-		t.move(len(t.rows))
-	case key.Matches(msg, t.Keys.Toggle):
-		t.toggle(t.Current())
-	case key.Matches(msg, t.Keys.Expand):
-		t.expand(t.Current(), nil)
-	case key.Matches(msg, t.Keys.Open):
-		t.open()
-	case key.Matches(msg, t.Keys.Close):
-		t.close()
-	case key.Matches(msg, t.Keys.All):
-		t.SelectSuggested()
-	case key.Matches(msg, t.Keys.None):
-		t.selectNone()
-	default:
-		return false
+	toggles := key.Matches(msg, t.Keys.Toggle) || key.Matches(msg, t.Keys.All) || key.Matches(msg, t.Keys.None)
+	if !toggles || !Motion() {
+		return t.update(msg)
 	}
 
-	return true
-}
+	before := make(map[*Node]bool)
 
-// View renders the visible rows into the tree's area.
-func (t *Tree) View() string {
-	lines := make([]string, 0, t.height)
-
-	for i := t.offset; i < len(t.rows) && len(lines) < t.height; i++ {
-		lines = append(lines, t.renderRow(t.rows[i], i == t.cursor))
+	for _, r := range t.roots {
+		r.leaves(func(l *Node) { before[l] = l.Checked })
 	}
 
-	if len(t.rows) == 0 {
-		lines = append(lines, t.theme.Muted.Render("  Nothing matches."))
+	handled := t.update(msg)
+
+	for l, was := range before {
+		if l.Checked == was {
+			continue
+		}
+
+		for n := l; n != nil; n = n.parent {
+			p := Pulse{}
+			p.Start(flashTime)
+			t.flashes[n] = p
+		}
 	}
 
-	return Box(lines, t.width, t.height)
+	return handled
 }
 
 // SelectSuggested checks every leaf that is neither disabled nor
@@ -297,6 +283,9 @@ func (t *Tree) clamp() {
 
 	t.offset = min(t.offset, max(len(t.rows)-t.height, 0))
 	t.offset = max(t.offset, 0)
+
+	// The band glides to the cursor's row on screen.
+	t.glide.Set(float64(t.cursor - t.offset))
 }
 
 // toggle flips a leaf, or a whole group: a group that is not fully
@@ -513,100 +502,38 @@ func (t *Tree) shown(n *Node, forced bool) bool {
 	return false
 }
 
-const (
-	boxAll     = "[x]"
-	boxNone    = "[ ]"
-	boxSome    = "[-]"
-	boxBlocked = " · "
-)
-
-func (t *Tree) box(n *Node) string {
-	checked, total, _ := t.shownTotals(n)
+// update applies a key to the tree.
+func (t *Tree) update(msg tea.KeyPressMsg) bool {
+	page := max(t.height-1, 1)
 
 	switch {
-	case n.Disabled && (!n.IsGroup() || checked == 0):
-		return t.theme.Muted.Render(boxBlocked)
-	case checked == 0:
-		return t.theme.Muted.Render(boxNone)
-	case checked == total:
-		return t.theme.Good.Render(boxAll)
+	case key.Matches(msg, t.Keys.Up):
+		t.move(-1)
+	case key.Matches(msg, t.Keys.Down):
+		t.move(1)
+	case key.Matches(msg, t.Keys.PageUp):
+		t.move(-page)
+	case key.Matches(msg, t.Keys.PageDown):
+		t.move(page)
+	case key.Matches(msg, t.Keys.Top):
+		t.move(-len(t.rows))
+	case key.Matches(msg, t.Keys.Bottom):
+		t.move(len(t.rows))
+	case key.Matches(msg, t.Keys.Toggle):
+		t.toggle(t.Current())
+	case key.Matches(msg, t.Keys.Expand):
+		t.expand(t.Current(), nil)
+	case key.Matches(msg, t.Keys.Open):
+		t.open()
+	case key.Matches(msg, t.Keys.Close):
+		t.close()
+	case key.Matches(msg, t.Keys.All):
+		t.SelectSuggested()
+	case key.Matches(msg, t.Keys.None):
+		t.selectNone()
 	default:
-		return t.theme.Accent.Render(boxSome)
-	}
-}
-
-func (t *Tree) renderRow(r treeRow, current bool) string {
-	n := r.node
-	th := t.theme
-
-	cursor := "  "
-	if current {
-		cursor = th.Accent.Render("▌ ")
+		return false
 	}
 
-	marker := "  "
-	if n.IsGroup() {
-		marker = "▸ "
-		if n.Expanded || t.filter != "" {
-			marker = "▾ "
-		}
-	}
-
-	left := cursor + t.box(n) + " " + strings.Repeat("  ", r.depth) + th.Muted.Render(marker)
-
-	_, total, size := t.shownTotals(n)
-
-	right := core.FormatBytes(size)
-	if n.IsGroup() {
-		right = th.Muted.Render(core.Plural(total, "item")) + "  " + padLeft(right, sizeColumn)
-	} else {
-		right = padLeft(right, sizeColumn)
-	}
-
-	label := n.Label
-
-	switch {
-	case current:
-		label = th.Current.Render(label)
-	case r.depth == 0:
-		label = th.Title.Render(label)
-	case !n.IsGroup() && n.Disabled:
-		label = th.Muted.Render(label)
-	}
-
-	if n.Badge != "" {
-		label += "  " + t.tone(n.Tone).Render(n.Badge)
-	}
-
-	if t.HideSizes {
-		right = ""
-		if n.IsGroup() {
-			right = th.Muted.Render(core.Plural(total, "item"))
-		}
-	}
-
-	room := t.width - lipgloss.Width(left) - lipgloss.Width(right) - 1
-
-	return left + Fit(label, room) + " " + right
-}
-
-// sizeColumn is the width of the right-aligned size column.
-const sizeColumn = 8
-
-// padLeft right-aligns s in a column of the given width.
-func padLeft(s string, width int) string {
-	return strings.Repeat(" ", max(width-lipgloss.Width(s), 0)) + s
-}
-
-func (t *Tree) tone(tone Tone) lipgloss.Style {
-	switch tone {
-	case ToneWarn:
-		return t.theme.Warn
-	case ToneBad:
-		return t.theme.Bad
-	case ToneMuted:
-		return t.theme.Muted
-	default:
-		return t.theme.Muted
-	}
+	return true
 }

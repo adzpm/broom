@@ -1,5 +1,5 @@
- ╱╱ broom  ›  Startup items                    sandbox  24 items · read in 0.0s
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   com.example.updater · launch agent of yours · running (pid 4711)
   Runs    /Applications/Example.app/Contents/MacOS/updater
@@ -14,11 +14,11 @@
   d disables it: unloads it now and keeps it from loading again. e undoes
   that.
 
-  Property list
+  PROPERTY LIST
   AssociatedBundleIdentifiers: com.example.app
   Label: com.example.updater
   Program: /Applications/Example.app/Contents/MacOS/updater
 
   Lines 1 to 17 of 19. Scroll with the arrow keys.
-────────────────────────────────────────────────────────────────────────────────
- esc back  ·  ? help
+
+  esc  back   ?  help

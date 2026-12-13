@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Disk usage                                       sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DISK USAGE                                         SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Clean 1 item · ≈ 41 MB
-  Moved to Trash         1 item      ≈ 41 MB
+  CLEAN 1 ITEM · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
+
+  Moved to Trash  1 item  ≈ 157 MB
   ! Move to Trash: It goes to the Trash, not away: 'broom undo' puts it back,
     and the space is free once the Trash is emptied.
 
-     41 MB  to Trash  ~/Movies/holiday.mov
+    157 MB  to Trash  ~/Downloads/ubuntu-24.04-desktop.iso
   Sizes are estimates. Every removal is written to the log.
 
-  y  clean now    n / esc  go back
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
 
 
 
 
 
-
-
-
-
-
-────────────────────────────────────────────────────────────────────────────────
- y yes, clean  ·  n/esc go back  ·  ? help
+  y  yes, clean   n/esc  go back   ?  help

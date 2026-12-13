@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Startup items                    sandbox  22 items · read in 0.0s
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Your launch agents                                                   1 item
+ ·     com.example.cloud  LABEL CLASH
+ · ▾ Launch agents for all users                                          1 item
+▶·     com.example.cloud  RUNNING
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ Your launch agents                                              12 items
-  [ ]     com.acme.backup  broken
-▌  ·      com.example.cloud  label clash
-  [ ]     com.example.editor.sync  not loaded
-  [ ]     com.example.editor.updater  not loaded
-  [ ]     com.example.sync  disabled
-  [ ]     com.example.updater  loaded
-  [ ]     com.vendor.telemetry  disabled
-   ·      leftover  unreadable
-────────────────────────────────────────────────────────────────────────────────
-  com.example.cloud · launch agent of yours · label clash
-  ! The service loaded under its label comes from
-    /Library/LaunchAgents/com.example.cloud.plist.
+  com.example.cloud · launch agent for all users · running (pid 4713)
   Runs    /Library/Application Support/Example/cloud
   By      unsigned
-  When    only when something starts it
-  File    ~/Library/LaunchAgents/copy of cloud agent.plist
-  broom leaves it alone: a launchctl command names a label, not a file.
+  When    at login
+  File    /Library/LaunchAgents/com.example.cloud.plist
+  broom does not change this one. Switch it in System Settings > General > Login
+  Items & Extensions (o opens it).
+
 ────────────────────────────────────────────────────────────────────────────────
- 12 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
-────────────────────────────────────────────────────────────────────────────────
- d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help
+ 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: exampl…
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

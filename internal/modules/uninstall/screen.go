@@ -174,7 +174,7 @@ func newScreen(deps ui.Deps, f facts) *screen {
 		facts:  newMemo(f),
 		theme:  ui.NewTheme(deps.Dark),
 		keys:   defaultListKeys(),
-		spin:   spinner.New(spinner.WithSpinner(spinner.MiniDot)),
+		spin:   ui.NewSpinner(ui.NewTheme(deps.Dark)),
 		filter: filter,
 		sizes:  newSizes(),
 	}
@@ -240,6 +240,10 @@ func (s *screen) Keys() [][]key.Binding {
 
 // Update handles a message.
 func (s *screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
+	if f, ok := msg.(ui.FrameMsg); ok {
+		return s, s.frame(f)
+	}
+
 	switch msg := msg.(type) {
 	case tea.BackgroundColorMsg:
 		s.theme = ui.NewTheme(msg.IsDark())
@@ -295,7 +299,7 @@ func (s *screen) load() tea.Cmd {
 
 	run, deps, f := s.run, s.deps, s.facts
 
-	return tea.Batch(s.spin.Tick, func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), func() tea.Msg {
 		sv, err := newSurvey(ctx, deps.Env, deps.Config, f, withTools)
 		if err != nil {
 			return appsMsg{run: run, err: err}
@@ -426,7 +430,7 @@ func (s *screen) loaded(msg appsMsg) tea.Cmd {
 	ctx, cancel := context.WithCancel(context.Background())
 	s.cancel = cancel
 
-	return tea.Batch(s.spin.Tick, s.tick(), s.measure(ctx))
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), s.measure(ctx))
 }
 
 // closing turns the flow's wish to close into a return to the list:

@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Junk cleanup                             sandbox  scanned in 0.0s
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   JUNK CLEANUP                               SANDBOX  scanned in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Keys
+  KEYS
 
-  space      select                      r          scan again
-  enter      expand                      esc        back
-  /          filter
-  c          clean selected              q          quit
-  ?          help
-                                         ctrl+c     quit at any time
-  ↑/k        up
-  ↓/j        down
-  pgup       page up
-  pgdn       page down
-  g          top
-  G          bottom
-  →/l        open
-  ←/h        close
+   space   select                         r       scan again
+   enter   expand                         esc     back
+   /       filter
+   c       clean selected                 q       quit
+   ?       help
+                                          ctrl+c  quit at any time
+   ↑/k     up
+   ↓/j     down
+   pgup    page up
+   pgdn    page down
+   g       top
+   G       bottom
+   →/l     open
+   ←/h     close
 
-  a          select suggested
-  n          select none
-────────────────────────────────────────────────────────────────────────────────
- ? or esc closes help
+   a       select suggested
+   n       select none
+
+  ?  or  esc  closes help

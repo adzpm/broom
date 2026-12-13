@@ -155,16 +155,16 @@ func TestScreenListsByTypeWithNothingSelected(t *testing.T) {
 	assert.Contains(t, view, "▾ Disk image")
 	assert.Contains(t, view, "▾ Other")
 	assert.NotContains(t, view, "Archive", "empty types are not shown")
-	assert.Regexp(t, `\[ \]\s+today  ~/Movies/trip\.mov\s+\d+ kB`, view, "size, age and path")
-	assert.Regexp(t, `\[ \]\s+4y  ~/Movies/old\.mov`, view)
-	assert.Contains(t, view, "Selected 0 of 4 · ≈ 0 B", "nothing is preselected")
+	assert.Regexp(t, `◻\s+today  ~/Movies/trip\.mov\s+\d+ kB`, view, "size, age and path")
+	assert.Regexp(t, `◻\s+4y  ~/Movies/old\.mov`, view)
+	assert.Contains(t, view, "≈ 0 B   SELECTED 0 OF 4", "nothing is preselected")
 	assert.Equal(t, "by type, largest first", x.screen.Status())
 
 	// Videos come largest first; select suggested takes nothing.
 	assert.Less(t, strings.Index(view, "trip.mov"), strings.Index(view, "old.mov"))
 
 	x.keys("a")
-	assert.Contains(t, x.view(), "Selected 0 of 4")
+	assert.Contains(t, x.view(), "SELECTED 0 OF 4")
 }
 
 func TestScreenSortsAndGroupsByFolder(t *testing.T) {
@@ -195,7 +195,7 @@ func TestScreenSortsAndGroupsByFolder(t *testing.T) {
 	// The selection survives a change of view.
 	x.keys("down", "space")
 	x.keys("v")
-	assert.Contains(t, x.view(), "Selected 1 of 4")
+	assert.Contains(t, x.view(), "SELECTED 1 OF 4")
 }
 
 func TestScreenDetails(t *testing.T) {
@@ -230,10 +230,10 @@ func TestScreenStreamsWhatItFindsWhileScanning(t *testing.T) {
 	x.screen.live.record(ui.ScanEvent{Done: 4, Total: 9, Finding: &big})
 
 	view := x.view()
-	assert.Contains(t, view, "Scanning your home folder")
+	assert.Contains(t, view, "SCANNING YOUR HOME FOLDER")
 	assert.Contains(t, view, "nothing is changed on disk")
 	assert.Contains(t, view, "4 of 9 folders read · found 2 files, 5.1 MB")
-	assert.Contains(t, view, "Largest so far")
+	assert.Contains(t, view, "LARGEST SO FAR")
 	assert.Less(t, strings.Index(view, "~/Movies/big.mov"), strings.Index(view, "~/Movies/small.mov"))
 
 	// The list keeps the largest only.
@@ -254,7 +254,7 @@ func TestScreenCapsTheList(t *testing.T) {
 	x.scanned()
 
 	assert.Equal(t, "2 of 4 listed · by type, largest first", x.screen.Status())
-	assert.Contains(t, x.view(), "Selected 0 of 2")
+	assert.Contains(t, x.view(), "SELECTED 0 OF 2")
 	assert.Contains(t, x.view(), "Only the first 2 of 4 files are listed; the other 2 take 131 kB.")
 }
 
@@ -266,7 +266,7 @@ func TestScreenChangesTheLimits(t *testing.T) {
 	x.keys("t")
 	assert.True(t, x.screen.Capturing())
 	assert.Equal(t, "limits", x.screen.Status())
-	assert.Contains(t, x.view(), "Limits of the scan")
+	assert.Contains(t, x.view(), "LIMITS OF THE SCAN")
 	assert.Contains(t, x.view(), "[64 kB")
 
 	// A bad value is explained and keeps the form open.
@@ -308,7 +308,7 @@ func TestScreenChangesTheLimits(t *testing.T) {
 	assert.Contains(t, view, "trip.mov")
 	assert.Contains(t, view, "old.mov", "still old")
 	assert.Contains(t, view, "tool.dmg", "still old")
-	assert.Contains(t, view, "Selected 0 of 4")
+	assert.Contains(t, view, "SELECTED 0 OF 4")
 }
 
 func TestScreenRevealsInFinder(t *testing.T) {
@@ -336,7 +336,7 @@ func TestScreenTrashesWhatWasConfirmed(t *testing.T) {
 	x.keys("down", "space", "down", "space", "c")
 
 	view := x.view()
-	assert.Contains(t, view, "Clean 2 items")
+	assert.Contains(t, view, "CLEAN 2 ITEMS")
 	assert.Contains(t, view, "Moved to Trash")
 	assert.Contains(t, view, "~/Movies/trip.mov")
 	assert.Contains(t, view, "~/Movies/old.mov")
@@ -345,7 +345,7 @@ func TestScreenTrashesWhatWasConfirmed(t *testing.T) {
 	x.run(x.keys("y"))
 
 	view = x.view()
-	assert.Contains(t, view, "Done")
+	assert.Contains(t, view, "DONE")
 	assert.Regexp(t, `Trashed\s+2 items`, view)
 	assert.Contains(t, view, "broom undo moves back from the Trash")
 
@@ -373,8 +373,8 @@ func TestScreenLeavesAloneWhatWasOpenedSinceTheScan(t *testing.T) {
 
 	x.keys("esc")
 	view := x.view()
-	assert.Contains(t, view, "trip.mov  in use")
-	assert.Contains(t, view, "Selected 0 of 4")
+	assert.Contains(t, view, "trip.mov  IN USE")
+	assert.Contains(t, view, "SELECTED 0 OF 4")
 	assert.Contains(t, view, "Open in QuickTime Player")
 	assert.FileExists(t, trip)
 }
@@ -393,8 +393,8 @@ func TestScreenMarksFilesOpenAtTheScan(t *testing.T) {
 
 	// Toggling the type group leaves the file in use alone.
 	x.keys("space")
-	assert.Contains(t, x.view(), "Selected 1 of 4")
-	assert.Contains(t, x.view(), "trip.mov  in use")
+	assert.Contains(t, x.view(), "SELECTED 1 OF 4")
+	assert.Contains(t, x.view(), "trip.mov  IN USE")
 
 	// Pointed at on its own row, it is taken.
 	x.keys("down", "space", "c")
@@ -419,7 +419,7 @@ func TestScreenShowsWhatItCouldNotRead(t *testing.T) {
 	x.keys("G")
 	view := x.view()
 	assert.Contains(t, view, "Could not be read")
-	assert.Contains(t, view, "~/Documents/private  no access")
+	assert.Contains(t, view, "~/Documents/private  NO ACCESS")
 
 	x.keys("up") // the group
 	assert.Contains(t, x.view(), "Full Disk Access")

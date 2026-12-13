@@ -1,10 +1,12 @@
- ╱╱ broom  ›  Junk cleanup                                        sandbox  done
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   JUNK CLEANUP                                          SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Done · ≈ 76 MB freed
+  DONE · ≈ 83 MB freed
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
 
-  Removed    18 items
-  Trashed    2 items    ≈ 25 MB now in the Trash
+  Removed  21 items
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
 
@@ -19,6 +21,4 @@
 
 
 
-
-────────────────────────────────────────────────────────────────────────────────
- enter scan again  ·  esc back  ·  ? help
+  enter  scan again   esc  back   ?  help

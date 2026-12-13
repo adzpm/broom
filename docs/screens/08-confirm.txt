@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Junk cleanup                                     sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   JUNK CLEANUP                                       SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Clean 20 items · ≈ 100 MB
-  Removed permanently    18 items    ≈ 76 MB
-  Moved to Trash         2 items     ≈ 25 MB
-  ! iOS device backups: A backup that is gone cannot restore a device. Check
-    that the device is backed up elsewhere first. Backups go to the Trash, not
-    away.
+  CLEAN 21 ITEMS · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Removed permanently  21 items  ≈ 83 MB
 
      12 MB  ~/Library/Caches/com.spotify.client
+    5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2.5 MB  ~/Library/Caches/com.example.editor
+    1.9 MB  ~/Library/Caches/com.gone.painter
     463 kB  ~/Library/Logs/Example App
     123 kB  ~/Library/Logs/zoom.us
-     41 kB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
-    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
-    1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
-     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
-    4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-  Showing 1 to 9 of 20. Scroll with the arrow keys to see all of them.
+     94 kB  ~/Library/Logs/Example Editor
+  Showing 1 to 7 of 21. Scroll with the arrow keys to see all of them.
 
-  y  clean now    n / esc  go back
-────────────────────────────────────────────────────────────────────────────────
- y yes, clean  ·  n/esc go back  ·  ? help
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
+
+  y  yes, clean   n/esc  go back   ?  help

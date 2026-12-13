@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Duplicate files                                  sandbox  confirm
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   DUPLICATE FILES                                    SANDBOX  confirm
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Move 5 extra copies to the Trash · ≈ 68 MB
+  MOVE 7 EXTRA COPIES TO THE TRASH · ≈ 66 MB
   One copy of each stays where it is. Right before a copy moves, it is
   compared with the one that stays once more, byte for byte.
 
-  stays               ~/Downloads/trip-2024 (1).mov
+  stays               ~/Movies/trip-2024.mov
   to Trash     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
-  to Trash     25 MB  ~/Library/Application Support/Player/demo.mov
+  to Trash     25 MB  ~/Downloads/trip-2024 (1).mov
 
-  stays               ~/Documents/Dropbox/shared.mov
-  to Trash     12 MB  ~/Documents/Image-Line…nloads/LibTorch/libtorch_cpu.dylib
+  stays               ~/Pictures/2023/IMG_0412.heic
+  to Trash    3.2 MB  ~/Documents/scans/IMG_0412.heic
+  to Trash    3.2 MB  ~/Downloads/IMG_0412.heic
+  to Trash    3.2 MB  ~/Pictures/unsorted/IMG_0412.heic
 
   stays               ~/Music/01 intro (hard link).flac
   to Trash    5.3 MB  ~/Music/album (backup)/01 intro.flac
 
-  stays               ~/Documents/taxes/2025-return.pdf
-  to Trash    1.8 MB  ~/Downloads/2025-return.pdf
-  Sizes are estimates: APFS clones share blocks. Undo with: broom undo
+  Lines 1 to 12 of 14. Scroll with the arrow keys to see all of them.
 
-  y  move to the Trash    n / esc  go back
-────────────────────────────────────────────────────────────────────────────────
- y yes, move to Trash  ·  n/esc go back  ·  ? help
+   y  move to the Trash     n  /  esc  go back
+
+  y  yes, move to Trash   n/esc  go back   ?  help

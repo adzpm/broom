@@ -162,7 +162,7 @@ func newScreen(m Module, deps ui.Deps) *screen {
 		},
 		theme:    theme,
 		keys:     defaultKeymap(),
-		spin:     spinner.New(spinner.WithSpinner(spinner.MiniDot)),
+		spin:     ui.NewSpinner(ui.NewTheme(deps.Dark)),
 		filter:   filter,
 		tree:     newTree(Inventory{}, theme),
 		progress: &progress{},
@@ -241,6 +241,17 @@ func (s *screen) Keys() [][]key.Binding {
 
 // Update handles a message.
 func (s *screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
+	if f, ok := msg.(ui.FrameMsg); ok {
+		s.frame(f)
+
+		return s, nil
+	}
+
+	return s.update(msg)
+}
+
+// update handles a message other than a frame.
+func (s *screen) update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.BackgroundColorMsg:
 		s.theme = ui.NewTheme(msg.IsDark())
@@ -319,7 +330,7 @@ func (s *screen) startScan() tea.Cmd {
 	run, prog, mod := s.run, s.progress, s.mod
 	opts := module.ScanOptions{Env: s.deps.Env, Config: s.deps.Config}
 
-	return tea.Batch(s.spin.Tick, s.tick(), func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		inv, err := mod.Inventory(ctx, opts, func(ev ui.ScanEvent) {
 			prog.set(ev.Done, ev.Total, ev.Current)
 		})
@@ -355,7 +366,7 @@ func (s *screen) startWork() tea.Cmd {
 
 	prog.set(0, len(plans), "")
 
-	return tea.Batch(s.spin.Tick, s.tick(), func() tea.Msg {
+	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		done := 0
 
 		results, err := work.execute(ctx, plans, func(r Result) {

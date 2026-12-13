@@ -194,7 +194,7 @@ func TestScreenReadsWhenOpened(t *testing.T) {
 	cmd := x.scr.Init()
 	assert.Equal(t, stateScanning, x.scr.state)
 	assert.Equal(t, "scanning", x.scr.Status())
-	assert.Contains(t, x.view(), "Reading startup items")
+	assert.Contains(t, x.view(), "READING STARTUP ITEMS")
 	assert.Contains(t, x.view(), "nothing is changed")
 	assert.Equal(t, "Startup items", x.scr.Title())
 
@@ -234,8 +234,8 @@ func TestScreenListsEverythingByKind(t *testing.T) {
 	x.keys("g")
 
 	view := x.view()
-	assert.Contains(t, view, "[ ] ▾ Your launch agents")
-	assert.Contains(t, view, " ·  ▾ Login items", "a group that cannot be changed has no box")
+	assert.Contains(t, view, "◻ ▾ Your launch agents")
+	assert.Contains(t, view, " · ▾ Login items", "a group that cannot be changed has no box")
 	assert.Contains(t, view, "4 yours · 1 login · 1 agents for all · 1 daemons")
 	assert.NotContains(t, view, " B ", "nothing here is measured in bytes")
 }
@@ -316,7 +316,7 @@ func TestFullDetailsShowThePropertyList(t *testing.T) {
 	view := x.view()
 	assert.Contains(t, flat(view), "Signed Developer ID Application: Example Inc (EXAMPLE123), as the signature "+
 		"says (not verified) · identifier com.example.updater")
-	assert.Contains(t, view, "Property list")
+	assert.Contains(t, view, "PROPERTY LIST")
 	assert.Contains(t, view, "Label: com.example.updater")
 	assert.Contains(t, view, "Program: /Applications/Example.app/Contents/MacOS/updater")
 	assert.Contains(t, view, "RunAtLoad: true")
@@ -351,7 +351,7 @@ func TestDisableShowsTheExactCommandsAndRunsThem(t *testing.T) {
 	assert.Equal(t, "confirm", x.scr.Status())
 
 	view := x.view()
-	assert.Contains(t, view, "Disable 1 launch agent")
+	assert.Contains(t, view, "DISABLE 1 LAUNCH AGENT")
 	assert.Contains(t, view, "Nothing is deleted; e enables it again.")
 	assert.Contains(t, view, "launchctl disable "+target)
 	assert.Contains(t, view, "launchctl bootout "+target)
@@ -365,7 +365,7 @@ func TestDisableShowsTheExactCommandsAndRunsThem(t *testing.T) {
 		"exactly the commands that were shown")
 
 	view = x.view()
-	assert.Contains(t, view, "Done · 1 disabled")
+	assert.Contains(t, view, "DONE · 1 disabled")
 	assert.Contains(t, view, "ok  com.example.updater  disabled and unloaded")
 	assert.Contains(t, view, "ran: launchctl disable "+target)
 	assert.Contains(t, view, "ran: launchctl bootout "+target)
@@ -381,7 +381,7 @@ func TestDisableShowsTheExactCommandsAndRunsThem(t *testing.T) {
 	require.Equal(t, stateConfirm, x.scr.state)
 
 	view = x.view()
-	assert.Contains(t, view, "Enable 1 launch agent")
+	assert.Contains(t, view, "ENABLE 1 LAUNCH AGENT")
 	assert.Contains(t, view, "launchctl enable "+target)
 	assert.Contains(t, view, "launchctl bootstrap "+x.gui)
 
@@ -394,7 +394,7 @@ func TestDisableShowsTheExactCommandsAndRunsThem(t *testing.T) {
 	assert.Contains(t, whole, "launchctlbootstrap"+x.gui+path)
 
 	x.confirm()
-	assert.Contains(t, x.view(), "Done · 1 enabled")
+	assert.Contains(t, x.view(), "DONE · 1 enabled")
 
 	x.finishScan(x.keys("enter"))
 	x.seek("com.example.updater")
@@ -439,7 +439,7 @@ func TestRemoveOfABrokenAgentOnScreen(t *testing.T) {
 	require.Equal(t, stateConfirm, x.scr.state)
 
 	view := x.view()
-	assert.Contains(t, view, "Move 1 property list to the Trash")
+	assert.Contains(t, view, "MOVE 1 PROPERTY LIST TO THE TRASH")
 	assert.Contains(t, view, "A broken agent is unloaded first")
 	assert.Contains(t, view, "launchctl bootout "+target)
 	assert.Contains(t, view, "move to the Trash: ~/Library/LaunchAgents/org.oldtool.helper.plist")
@@ -448,7 +448,7 @@ func TestRemoveOfABrokenAgentOnScreen(t *testing.T) {
 	x.confirm()
 
 	view = x.view()
-	assert.Contains(t, view, "Done · 1 moved to the Trash")
+	assert.Contains(t, view, "DONE · 1 moved to the Trash")
 	assert.Contains(t, view, "in the Trash: ~/.Trash/org.oldtool.helper.plist")
 	assert.False(t, envtest.Exists(t, path))
 	assert.True(t, envtest.Exists(t, x.env.HomePath(".Trash", "org.oldtool.helper.plist")))
@@ -466,7 +466,7 @@ func TestAnActionThatDoesNotApplySaysWhy(t *testing.T) {
 	require.Equal(t, stateConfirm, x.scr.state)
 
 	view := x.view()
-	assert.Contains(t, view, "Nothing to remove")
+	assert.Contains(t, view, "NOTHING TO REMOVE")
 	assert.Contains(t, view, "! Left alone: com.example.updater: its program is there; disable it instead")
 	assert.Contains(t, view, "Nothing to run. Press n to go back.")
 
@@ -514,7 +514,7 @@ func TestSelectedAgentsAreChangedTogether(t *testing.T) {
 	x.keys("d")
 
 	view := x.view()
-	assert.Contains(t, view, "Disable 2 launch agents")
+	assert.Contains(t, view, "DISABLE 2 LAUNCH AGENTS")
 	assert.Contains(t, view, "launchctl disable "+x.target("com.example.sync"))
 	assert.Contains(t, view, "launchctl disable "+x.target("com.example.updater"))
 	assert.Contains(t, view, "! Left alone: com.vendor.telemetry: already disabled")
@@ -522,7 +522,7 @@ func TestSelectedAgentsAreChangedTogether(t *testing.T) {
 
 	x.confirm()
 
-	assert.Contains(t, x.view(), "Done · 2 disabled")
+	assert.Contains(t, x.view(), "DONE · 2 disabled")
 	assert.Len(t, x.sim.Changes(), 4)
 	assert.True(t, x.sim.IsDisabled(x.target("com.example.sync")))
 	assert.True(t, x.sim.IsDisabled(x.target("com.example.updater")))
@@ -539,7 +539,7 @@ func TestAFailureIsShownWithTheCommandThatFailed(t *testing.T) {
 	x.confirm()
 
 	view := x.view()
-	assert.Contains(t, view, "Finished with problems · 0 disabled, 1 failed")
+	assert.Contains(t, view, "FINISHED WITH PROBLEMS · 0 disabled, 1 failed")
 	assert.Contains(t, view, "failed  com.example.updater")
 	assert.Contains(t, view, "ran: launchctl disable "+target)
 	assert.Contains(t, view, "failed: launchctl bootout "+target)
@@ -554,7 +554,7 @@ func TestNothingChangesWhenTheLogCannotBeOpened(t *testing.T) {
 	x.keys("d")
 	x.confirm()
 
-	assert.Contains(t, x.view(), "Nothing was changed.")
+	assert.Contains(t, x.view(), "NOTHING WAS CHANGED")
 	assert.Empty(t, x.sim.Changes())
 }
 
@@ -573,7 +573,7 @@ func TestStoppingARunLeavesTheRestAlone(t *testing.T) {
 	require.True(t, ok)
 	x.scr.Update(done)
 
-	assert.Contains(t, x.view(), "Finished with problems")
+	assert.Contains(t, x.view(), "FINISHED WITH PROBLEMS")
 	assert.Empty(t, x.sim.Changes())
 }
 
@@ -637,7 +637,7 @@ func TestAnEmptyHome(t *testing.T) {
 
 	x := (&screenFixture{fixture: f}).reopen().scanned()
 
-	assert.Contains(t, x.view(), "Nothing here starts by itself.")
+	assert.Contains(t, x.view(), "NOTHING HERE STARTS BY ITSELF")
 
 	x.keys("d", "x", "enter")
 	assert.Equal(t, stateReview, x.scr.state, "nothing to act on")
@@ -735,7 +735,7 @@ func TestWideLayoutPutsTheDetailsBesideTheList(t *testing.T) {
 
 	wide := strings.Join(lines, "\n")
 	assert.Contains(t, wide, "Runs    /Applications/Example.app/Contents/MacOS/updater")
-	assert.Contains(t, wide, "Property list", "a tall pane has room for all of it")
+	assert.Contains(t, wide, "PROPERTY LIST", "a tall pane has room for all of it")
 	assert.Contains(t, wide, "RunAtLoad: true")
 }
 

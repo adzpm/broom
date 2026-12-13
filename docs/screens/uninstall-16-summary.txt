@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Uninstall › Example Editor                          sandbox  done
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   UNINSTALL › EXAMPLE EDITOR                            SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Done · ≈ 0 B freed
+  DONE · ≈ 32 MB to the Trash
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
 
-  Trashed    15 items   ≈ 32 MB now in the Trash
+  Trashed  15 items  ≈ 32 MB now in the Trash
 
   Changed your mind? broom undo moves back from the Trash what this run put
   there, while it is still in it.
 
   In the Trash now:
-    /private/tmp/broom-uninstall-d51d9fb2/sb/Applications/Example Editor.app
+    /sandbox/Applications/Example Editor.app
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt
     ~/Library/Preferences/com.example.editor.plist
-    ~/Library/Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-000…
-    ~/Library/Containers/com.example.editor
-    ~/Library/Saved Application State/com.example.editor.savedState
-    and 7 more, see the log
+    and 10 more, see the log
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
-────────────────────────────────────────────────────────────────────────────────
- enter scan again  ·  esc back  ·  ? help
+
+  enter  scan again   esc  back   ?  help

@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Disk usage                              sandbox  measured in 0.2s
+ ╱╱ broom   DISK USAGE                                SANDBOX  measured in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ~ › Downloads
+  348 MB  · 8 items · sorted by size
 ────────────────────────────────────────────────────────────────────────────────
- ~
- ≥ 194 MB · 180,767 items · sorted by size
-────────────────────────────────────────────────────────────────────────────────
-▌   ≥ 114 MB   59.0%  ━━━━━━━━━───────  Library/  [partly readable]
-       63 MB   32.8%  ━━━━━───────────  Downloads/
-      5.3 MB    2.8%  ────────────────  .Trash/
-      4.5 MB    2.3%  ────────────────  .gradle/
-      3.4 MB    1.8%  ────────────────  .npm/
-      922 kB    0.5%  ────────────────  .m2/
-      819 kB    0.4%  ────────────────  Pictures/
-      614 kB    0.3%  ────────────────  go/
-      307 kB    0.2%  ────────────────  Documents/
-      4.1 kB    0.0%  ────────────────  .ssh/
-         0 B    0.0%  ────────────────  Movies/
-         0 B    0.0%  ────────────────  Projects/
+▶     157 MB   45.2%  ━━━━━━━╸────────  ubuntu-24.04-desktop.iso
+      115 MB   33.1%  ━━━━━╸──────────  Zoom.pkg
+       31 MB    9.0%  ━╸──────────────  recent-notes.zip
+       25 MB    7.1%  ━╸──────────────  trip-2024 (1).mov
+       15 MB    4.2%  ━───────────────  [draft] cut*.mp4
+      3.2 MB    0.9%  ╸───────────────  IMG_0412.heic
+      1.8 MB    0.5%  ────────────────  2025-return.pdf
+
+
+
+
+
 
 ────────────────────────────────────────────────────────────────────────────────
- 1 location inside could not be read: the size is a lower bound. Full Disk
- Access for your terminal (System Settings > Privacy & Security) may help.
- Volume: 494 GB, 366 GB used, 128 GB available (apfs)
-────────────────────────────────────────────────────────────────────────────────
- enter open folder  ·  ⌫ up a folder  ·  t move to Trash  ·  s sort  ·  ? help
+ A file · t moves it to the Trash
+ Volume: 494 GB, 416 GB used, 78 GB available (apfs)
+ APFS: approximate totals. Purgeable space and snapshots are not shown.
+
+  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help

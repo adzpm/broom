@@ -1,13 +1,9 @@
- ╱╱ broom  ›  Undo                                                sandbox  done
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   UNDO                                                  SANDBOX  done
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Done · ≈ 19 MB put back
+  DONE · ≈ 4.1 MB put back
 
-  Restored   3 items
-  Renamed    1 item     the original path is taken; now at
-    ~/.m2/repository/org 2
-  Made       1 folder   that had gone
-    ~/Library/Developer/Xcode/Archives
+  Restored   1 item
 
   Log: ~/Library/Logs/broom/removals.jsonl
 
@@ -20,5 +16,9 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- enter back to the list  ·  esc back  ·  ? help
+
+
+
+
+
+  enter  back to the list   esc  back   ?  help

@@ -1,40 +1,36 @@
- ╱╱ broom  ›  Startup items                                                                                          sandbox  22 items · read in 0.0s
-──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ Your launch agents                                                12 items│   com.example.cloud · launch agent of yours · label clash
-  [ ]     com.acme.backup  broken                                                 │   ! The service loaded under its label comes from
-▌  ·      com.example.cloud  label clash                                          │     /Library/LaunchAgents/com.example.cloud.plist.
-  [ ]     com.example.editor.sync  not loaded                                     │   Runs    /Library/Application Support/Example/cloud
-  [ ]     com.example.editor.updater  not loaded                                  │   By      unsigned
-  [ ]     com.example.sync  disabled                                              │   When    only when something starts it
-  [ ]     com.example.updater  loaded                                             │   File    ~/Library/LaunchAgents/copy of cloud agent.plist
-  [ ]     com.vendor.telemetry  disabled                                          │   Signed  not signed
-   ·      leftover  unreadable                                                    │   broom leaves it alone: a launchctl command names a label, not a
-  [ ]     net.homelab.lookalike  not loaded                                       │   file.
-   ·      net.homelab.mirror  hard link                                           │
-  [ ]     net.homelab.tunnel  not loaded                                          │   Property list
-   ·      zz-not-a-file  unreadable                                               │   Label: com.example.cloud
-   ·  ▾ Login items                                                        4 items│   Program: /Library/Application Support/Example/cloud
-   ·      Example  on                                                             │
-   ·      ExampleHelper  on                                                       │
-   ·      Notes Plus  off in Settings                                             │
-   ·      OldTool  broken                                                         │
-   ·  ▸ Background items of applications                                    1 item│
-   ·  ▸ Launch agents for all users                                        2 items│
-   ·  ▸ Launch daemons                                                     3 items│
-   ·    macOS itself  5 agents and 3 daemons under /System, not listed            │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-                                                                                  │
-──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 12 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
-──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help
+ HOME     ~  SANDBOX                                                             ██ ██  ██
+ VOLUME   82 GB free of 494 GB                                                  ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
+ LAST RUN none yet                                                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
+ NOW      Startup items · 24 items · read in 0.0s                             ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Your launch agents                                1 item│   com.example.cloud · launch agent for all users ·
+ ·     com.example.cloud  LABEL CLASH                        │   running (pid 4713)
+ · ▾ Launch agents for all users                       1 item│   Runs    /Library/Application Support/Example/cloud
+▶·     com.example.cloud  RUNNING                            │   By      unsigned
+                                                             │   When    at login
+                                                             │   File    /Library/LaunchAgents/com.example.cloud.plist
+                                                             │   Signed  not signed
+                                                             │   broom does not change this one. Switch it in System
+                                                             │   Settings > General > Login Items & Extensions (o opens
+                                                             │   it).
+                                                             │
+                                                             │   PROPERTY LIST
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: example.cloud (esc clears)
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

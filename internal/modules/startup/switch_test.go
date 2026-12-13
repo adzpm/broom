@@ -128,7 +128,7 @@ func TestRemoveHonoursARuleSwitchedOffOnScreen(t *testing.T) {
 	require.Equal(t, stateConfirm, x.scr.state)
 
 	view := flat(x.view())
-	assert.Contains(t, view, "Nothing to remove")
+	assert.Contains(t, view, "NOTHING TO REMOVE")
 	assert.Contains(t, view,
 		"Left alone: org.oldtool.helper: the rule startup-broken-agent is switched off in the broom configuration")
 	assert.NotContains(t, view, "launchctl bootout")

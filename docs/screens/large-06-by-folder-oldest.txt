@@ -1,16 +1,16 @@
- ╱╱ broom  ›  Large and old files              sandbox  by folder, oldest first
-────────────────────────────────────────────────────────────────────────────────
-▌ [ ] ▾ ~/Movies                                                1 item    252 MB
-  [ ]      6.9y  video    Holiday 2019 (same file).mov                    252 MB
-  [ ] ▾ ~/Documents/old                                         1 item     13 MB
-  [ ]      5.8y  other    report-2021.pdf                                  13 MB
-  [ ] ▾ ~/Music                                                 1 item     26 MB
-  [ ]      4.3y  other    demo take 3.wav                                  26 MB
-  [ ] ▾ ~/Documents/backups                                     1 item    136 MB
-  [ ]        4y  archive  photos-2022.zip                                 136 MB
-  [ ] ▾ ~/Downloads                                            3 items    287 MB
-  [ ]      3.7y  video    [draft] cut*.mp4                                 15 MB
-  [ ]      2.5y  image    ubuntu-24.04-desktop.iso                        157 MB
+ ╱╱ broom   LARGE AND OLD FILES                SANDBOX  by folder, oldest first
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ ~/Movies                                                   1 item    252 MB
+ ◻      6.9y  video    Holiday 2019 (same file).mov                       252 MB
+ ◻ ▾ ~/Documents/old                                            1 item     13 MB
+ ◻      5.8y  other    report-2021.pdf                                     13 MB
+ ◻ ▾ ~/Music                                                    1 item     26 MB
+ ◻      4.3y  other    demo take 3.wav                                     26 MB
+ ◻ ▾ ~/Documents/backups                                        1 item    136 MB
+ ◻        4y  archive  photos-2022.zip                                    136 MB
+ ◻ ▾ ~/Downloads                                               3 items    287 MB
+ ◻      3.7y  video    [draft] cut*.mp4                                    15 MB
+ ◻      2.5y  image    ubuntu-24.04-desktop.iso                           157 MB
 ────────────────────────────────────────────────────────────────────────────────
   ~/Movies
   1 file, 252 MB
@@ -18,7 +18,7 @@
   Press t to change the limits.
 
 
-────────────────────────────────────────────────────────────────────────────────
- Selected 0 of 8 · ≈ 0 B
-────────────────────────────────────────────────────────────────────────────────
- space select  ·  / filter  ·  c clean selected  ·  s sort  ·  v view  ·  ? help
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 0 B   SELECTED 0 OF 8
+
+  space  select   /  filter   c  clean selected   s  sort   v  view   ?  help

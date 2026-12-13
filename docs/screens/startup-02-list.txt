@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Startup items                    sandbox  24 items · read in 0.0s
+ ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▶◻ ▾ Your launch agents                                                 14 items
+ ◻     com.acme.backup  BROKEN
+ ·     com.example.cloud  LABEL CLASH
+ ◻     com.example.editor.sync  RUNNING
+ ◻     com.example.editor.updater  NOT LOADED
+ ◻     com.example.sync  LOADED
+ ◻     com.example.updater  RUNNING
+ ◻     com.vendor.telemetry  DISABLED
+ ·     leftover  UNREADABLE
 ────────────────────────────────────────────────────────────────────────────────
-  [ ] ▾ Your launch agents                                              14 items
-▌ [ ]     com.acme.backup  broken
-   ·      com.example.cloud  label clash
-  [ ]     com.example.editor.sync  not loaded
-  [ ]     com.example.editor.updater  not loaded
-  [ ]     com.example.sync  loaded
-  [ ]     com.example.updater  running
-  [ ]     com.vendor.telemetry  disabled
-   ·      leftover  unreadable
-────────────────────────────────────────────────────────────────────────────────
-  com.acme.backup · launch agent of yours · broken
-  ! The script is gone: /Users/sandbox/bin/backup.sh
-  Runs    /bin/sh /Users/sandbox/bin/backup.sh
-  By      a script, run by sh
-  When    on a schedule
-  File    ~/Library/LaunchAgents/com.acme.backup.plist
-  x unloads it and moves its property list to the Trash. d only disables it.
+  Your launch agents · 14 items
+  Programs launchd starts for you, from ~/Library/LaunchAgents. They are yours:
+  d switches one off, e on again, x removes one that is broken or empty.
+
+
+
+
 
 ────────────────────────────────────────────────────────────────────────────────
  14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
-────────────────────────────────────────────────────────────────────────────────
- d disable  ·  e enable  ·  x remove broken/empty  ·  enter details  ·  ? help
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

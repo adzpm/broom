@@ -1,24 +1,24 @@
- ╱╱ broom  ›  Large and old files              sandbox  by folder, oldest first
-────────────────────────────────────────────────────────────────────────────────
+ ╱╱ broom   LARGE AND OLD FILES                 SANDBOX  by type, largest first
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  Keys
+  KEYS
 
-  space      select                      n          select none
-  /          filter                      r          scan again
-  c          clean selected              esc        back
-  s          sort
-  v          view                        enter      expand
-  ?          help                        o          show in Finder
-                                         t          change the limits
-  ↑/k        up
-  ↓/j        down                        q          quit
-  pgup       page up
-  pgdn       page down                   ctrl+c     quit at any time
-  g          top
-  G          bottom
-  →/l        open
-  ←/h        close
+   space   select                         n       select none
+   /       filter                         r       scan again
+   c       clean selected                 esc     back
+   s       sort
+   v       view                           enter   expand
+   ?       help                           o       show in Finder
+                                          t       change the limits
+   ↑/k     up
+   ↓/j     down                           q       quit
+   pgup    page up
+   pgdn    page down                      ctrl+c  quit at any time
+   g       top
+   G       bottom
+   →/l     open
+   ←/h     close
 
-  a          select suggested
-────────────────────────────────────────────────────────────────────────────────
- ? or esc closes help
+   a       select suggested
+
+  ?  or  esc  closes help

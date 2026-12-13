@@ -26,11 +26,8 @@ const (
 	fieldCount
 )
 
-// Widths of the form's columns.
-const (
-	labelWidth = 38
-	inputWidth = 12
-)
+// inputWidth is the width of a field of the form.
+const inputWidth = 12
 
 func newLimitsForm(s Settings) *limitsForm {
 	values := [fieldCount]string{
@@ -114,10 +111,25 @@ func (f *limitsForm) settings() (Settings, error) {
 }
 
 func (f *limitsForm) view(th ui.Theme, width int) []string {
-	field := func(i int, label string) string {
+	labels := [fieldCount]string{
+		fieldMinSize:    "Large files: at least",
+		fieldOlderThan:  "Old files: not opened or changed for",
+		fieldOldMinSize: "Old files: at least",
+	}
+
+	// The labels take the width of the widest, as it is seen, and a gap:
+	// a longer label in another language moves the fields, not cut.
+	labelWidth := 0
+	for _, l := range labels {
+		labelWidth = max(labelWidth, ui.StringWidth(l)+2) //nolint:mnd // a gap
+	}
+
+	field := func(i int) string {
+		label := labels[i]
+
 		mark := "  "
 		if i == f.current {
-			mark = th.Accent.Render("▌ ")
+			mark = th.Hot.Render("▶ ")
 		}
 
 		return margin + mark + ui.Fit(label, labelWidth) + "[" + f.inputs[i].View() + "]"
@@ -125,11 +137,11 @@ func (f *limitsForm) view(th ui.Theme, width int) []string {
 
 	lines := []string{
 		"",
-		margin + th.Title.Render("Limits of the scan"),
+		margin + th.Heading("Limits of the scan"),
 		"",
-		field(fieldMinSize, "Large files: at least"),
-		field(fieldOlderThan, "Old files: not opened or changed for"),
-		field(fieldOldMinSize, "Old files: at least"),
+		field(fieldMinSize),
+		field(fieldOlderThan),
+		field(fieldOldMinSize),
 		"",
 	}
 
@@ -143,8 +155,8 @@ func (f *limitsForm) view(th ui.Theme, width int) []string {
 		lines = append(lines, "", margin+th.Bad.Render(f.err))
 	}
 
-	return append(lines, "", margin+th.Key.Render("enter")+" scan again    "+th.Key.Render("tab")+
-		" next field    "+th.Key.Render("esc")+" cancel")
+	return append(lines, "", margin+th.Chip("enter")+" scan again    "+th.Chip("tab")+
+		" next field    "+th.Chip("esc")+" cancel")
 }
 
 // shortSetting renders an age the way it is typed.

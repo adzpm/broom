@@ -48,13 +48,13 @@ func TestAnApplicationLockedInFinderSaysSo(t *testing.T) {
 
 	d := drive(t, e, &fake{})
 	d.goTo("Editor")
-	assert.Regexp(t, `Editor +4\.2 .* locked in Finder`, d.view())
+	assert.Regexp(t, `Editor +4\.2 .* LOCKED IN FINDER`, d.view())
 
 	d.keys("enter")
 	view := d.view()
-	assert.Contains(t, view, "Editor  locked in Finder")
-	assert.Regexp(t, ` · +Editor\.app +stays`, view)
-	assert.Contains(t, view, "Selected 0 of 2")
+	assert.Contains(t, view, "Editor  LOCKED IN FINDER")
+	assert.Regexp(t, ` · +Editor\.app +STAYS`, view)
+	assert.Contains(t, view, "SELECTED 0 OF 2")
 
 	// Unlocked, it is an application like any other.
 	require.NoError(t, unix.Chflags(path, 0))

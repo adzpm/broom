@@ -286,12 +286,12 @@ func TestScreenHandsTheEngineWhatItShows(t *testing.T) {
 	// Video > trip.mov, old.mov: check old.mov, then sort by age and
 	// group by folder, and back again.
 	x.keys("down", "down", "space", "s", "v", "s", "v", "s")
-	require.Contains(t, x.view(), "Selected 1 of 4")
+	require.Contains(t, x.view(), "SELECTED 1 OF 4")
 
 	x.keys("c")
 
 	view := x.view()
-	assert.Contains(t, view, "Clean 1 item")
+	assert.Contains(t, view, "CLEAN 1 ITEM")
 	assert.Contains(t, view, "~/Movies/old.mov")
 	assert.NotContains(t, view, "trip.mov")
 
@@ -314,7 +314,7 @@ func TestCheckedFileDroppedByTheCapIsNotTaken(t *testing.T) {
 
 	// By size the two largest are listed: trip.mov (256 kB) and tool.dmg.
 	x.keys("down", "space")
-	require.Contains(t, x.view(), "Selected 1 of 2")
+	require.Contains(t, x.view(), "SELECTED 1 OF 2")
 
 	// By age the two oldest are listed: trip.mov is new and drops out.
 	x.keys("s")

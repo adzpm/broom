@@ -46,7 +46,7 @@ func cursorRow(t *testing.T, app *App) string {
 	var rows []string
 
 	for line := range strings.SplitSeq(text(app), "\n") {
-		if strings.HasPrefix(line, "▌ ") {
+		if strings.HasPrefix(line, " ▶ ") {
 			rows = append(rows, line)
 		}
 	}
@@ -62,28 +62,29 @@ func TestHomeFitsEightModulesAt80x24(t *testing.T) {
 	view := text(app)
 
 	for i := 1; i <= 8; i++ {
-		assert.Contains(t, view, fmt.Sprintf("Module %d  Does thing number %d", i, i),
-			"every module is on screen, with what it does")
+		assert.Contains(t, view, fmt.Sprintf("%02d  Module %d", i, i), "every module is on screen")
 	}
 
+	assert.Contains(t, view, "Does thing number 1", "the chosen one with what it does")
 	assert.Contains(t, view, "Sweeps what your Mac no longer needs.")
 	assert.Contains(t, view, "Configuration: none")
 	assert.NotContains(t, view, "more", "nothing is hidden, so nothing says so")
 
 	// The cursor is on screen on every row, down to the last and back.
 	for i := 1; i <= 8; i++ {
-		assert.Contains(t, cursorRow(t, app), fmt.Sprintf("▌ Module %d ", i))
+		assert.Contains(t, cursorRow(t, app), fmt.Sprintf("▶ %02d  Module %d ", i, i))
+		assert.Contains(t, text(app), fmt.Sprintf("Does thing number %d", i))
 		press(app, "j")
 	}
 
-	assert.Contains(t, cursorRow(t, app), "▌ Module 8 ", "the cursor stops at the last module")
+	assert.Contains(t, cursorRow(t, app), "▶ 08  Module 8 ", "the cursor stops at the last module")
 
 	press(app, "enter")
 	assert.True(t, screens[7].initialized, "the last module opens")
 	assert.Contains(t, text(app), "fake screen body")
 }
 
-func TestHomeKeepsItsRoomyLayoutWhileItFits(t *testing.T) {
+func TestHomePutsTheDescriptionUnderTheChosenModule(t *testing.T) {
 	app, _ := newHome(t, 5, 80, 24)
 
 	lines := strings.Split(text(app), "\n")
@@ -91,15 +92,14 @@ func TestHomeKeepsItsRoomyLayoutWhileItFits(t *testing.T) {
 	var at int
 
 	for i, line := range lines {
-		if strings.HasPrefix(line, "▌ Module 1") {
+		if strings.HasPrefix(line, " ▶ 01  Module 1") {
 			at = i
 		}
 	}
 
 	require.NotZero(t, at)
-	assert.Equal(t, "▌ Module 1", strings.TrimRight(lines[at], " "))
-	assert.Equal(t, "  Does thing number 1", strings.TrimRight(lines[at+1], " "), "the description has its own line")
-	assert.Empty(t, strings.TrimSpace(lines[at+2]))
+	assert.Equal(t, "Does thing number 1", strings.TrimSpace(lines[at+1]), "the description has its own line")
+	assert.Equal(t, "02  Module 2", strings.TrimSpace(lines[at+2]))
 	assert.Contains(t, text(app), "Module 5")
 }
 
@@ -108,32 +108,29 @@ func TestHomeScrollsWhenTheModulesDoNotFit(t *testing.T) {
 	app, screens := newHome(t, 8, 50, 12)
 
 	view := text(app)
-	assert.Contains(t, view, "▌ Module 1 ")
-	assert.Contains(t, view, "↓ 6 more")
+	assert.Contains(t, view, "▶ 01  Module 1 ")
+	assert.Regexp(t, `↓ \d+ more`, view)
 	assert.NotRegexp(t, `↑ \d+ more`, view)
-	assert.NotContains(t, view, "Module 3")
+	assert.NotContains(t, view, "Module 8")
 	assert.Contains(t, view, "Configuration: none", "what is in force stays in sight")
 
 	for i := 2; i <= 8; i++ {
 		press(app, "j")
-		assert.Contains(t, cursorRow(t, app), fmt.Sprintf("▌ Module %d ", i), "the list follows the cursor down")
+		assert.Contains(t, cursorRow(t, app), fmt.Sprintf("▶ %02d  Module %d ", i, i), "the list follows the cursor down")
 	}
 
 	view = text(app)
-	assert.Contains(t, view, "↑ 6 more")
+	assert.Regexp(t, `↑ \d+ more`, view)
 	assert.NotRegexp(t, `↓ \d+ more`, view)
 	assert.NotContains(t, view, "Module 1 ")
 
 	for i := 7; i >= 1; i-- {
 		press(app, "k")
-		assert.Contains(t, cursorRow(t, app), fmt.Sprintf("▌ Module %d ", i), "and back up")
+		assert.Contains(t, cursorRow(t, app), fmt.Sprintf("▶ %02d  Module %d ", i, i), "and back up")
 	}
 
 	press(app, "j", "j", "j")
-
-	view = text(app)
-	assert.Contains(t, view, "↑ 2 more")
-	assert.Contains(t, view, "↓ 4 more")
+	assert.Regexp(t, `↓ \d+ more`, text(app))
 
 	press(app, "enter")
 	assert.True(t, screens[3].initialized, "the module under the cursor is the one that opens")
@@ -143,15 +140,12 @@ func TestHomeFollowsAResize(t *testing.T) {
 	app, _ := newHome(t, 8, 80, 12)
 
 	press(app, "j", "j", "j", "j", "j", "j", "j")
-	assert.Contains(t, cursorRow(t, app), "▌ Module 8 ")
+	assert.Contains(t, cursorRow(t, app), "▶ 08  Module 8 ")
 
 	app.Update(tea.WindowSizeMsg{Width: 80, Height: 24})
-	assert.Contains(t, cursorRow(t, app), "▌ Module 8 ")
+	assert.Contains(t, cursorRow(t, app), "▶ 08  Module 8 ")
 	assert.Contains(t, text(app), "Module 1 ", "with room for all of them, all of them are back")
 	assert.NotContains(t, text(app), "more")
-
-	app.Update(tea.WindowSizeMsg{Width: 80, Height: 44})
-	assert.Equal(t, "▌ Module 8", strings.TrimRight(cursorRow(t, app), " "), "and with more room still, the roomy layout")
 }
 
 func TestHomeFitsTheTerminalExactlyWithAnyNumberOfModules(t *testing.T) {

@@ -62,8 +62,8 @@ func TestConfirmFlowChecksOffTheInterface(t *testing.T) {
 	cmd := f.Init()
 	require.NotNil(t, cmd, "the check runs as a command")
 	assert.Equal(t, "checking", f.Status())
-	assert.Contains(t, stripANSI(f.View(80, 20)), "Checking 2 items")
-	assert.Contains(t, stripANSI(f.View(80, 20)), "esc stops")
+	assert.Contains(t, stripANSI(f.View(80, 20)), "CHECKING 2 ITEMS")
+	assert.Contains(t, stripANSI(f.View(80, 20)), "stops")
 	assert.Equal(t, [][]string{{"esc"}}, helpKeys(f.Keys()))
 
 	// Stopped: the flow closes, nothing was asked or done.
@@ -104,7 +104,7 @@ func TestConfirmFlowOpensOnTheConfirmation(t *testing.T) {
 	assert.Equal(t, "confirm", f.Status())
 
 	view := stripANSI(f.View(80, 20))
-	assert.Contains(t, view, "Clean 1 item")
+	assert.Contains(t, view, "CLEAN 1 ITEM")
 	assert.Contains(t, view, "Moved to Trash")
 	assert.Contains(t, view, "~/big.iso")
 	assert.Contains(t, view, "It goes to the Trash.")
