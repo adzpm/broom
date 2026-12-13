@@ -1,4 +1,4 @@
- ╱╱ broom   SETTINGS   SANDBOX  ~/Library/Application Support/broom/config.json
+ ╱╱ broom   SETTINGS                                                  SANDBOX
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   RULES

@@ -1,0 +1,24 @@
+ ╱╱ broom   УДАЛЕНИЕ › EXAMPLE EDITOR             ПЕСОЧНИЦА  проверено за 0,0 с
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ◻ ▾ Example Editor                                           1 объект    4,1 КБ
+▶·     LaunchAgents/com.example.editor.sync.plist  ЗАНЯТО                 4,1 КБ
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Example Editor · осторожно · в Корзину
+  ~/Library/LaunchAgents/com.example.editor.sync.plist
+  Вместе с ней уйдут настройки, входы в учётные записи и данные из этих папок.
+  Имя начинается с идентификатора пакета com.example.editor. launchd has the
+  agent com.example.editor.sync running (process 4714). Quit the application or
+  switch it off in the startup items first, then scan again.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  ≈ 32 МБ   ВЫБРАНО 15 ИЗ 21   фильтр: editor.sync (esc — сбросить)
+
+  space  выбрать   enter  развернуть   /  фильтр   c  очистить выбранное   ?  с…

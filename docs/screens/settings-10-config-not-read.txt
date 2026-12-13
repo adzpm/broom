@@ -1,7 +1,8 @@
- ╱╱ broom   SETTINGS   SANDBOX  ~/Library/Application Support/broom/config.json
+ ╱╱ broom   SETTINGS                                                  SANDBOX
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   SETTINGS
+  Saved in ~/Library/Application Support/broom/config.json
 
   ! ~/Library/Application Support/broom/config.json: a setting in the
   configuration has a value broom cannot use: rules: "trash"
@@ -19,6 +20,5 @@
 
   Automatic follows the language of macOS and the LANG of the terminal. The --
   lang option and BROOM_LANG win over this setting.
-
 
   ↑/k  up   ↓/j  down   ←/→  change   esc  back   ?  help
