@@ -337,6 +337,8 @@ folder_locked = "tidak dapat dipindahkan: foldernya terkunci (Finder: Dapatkan I
 folder_not_writable = "tidak dapat dipindahkan: foldernya tidak dapat ditulisi"
 other_user = "tidak dapat dipindahkan: milik pengguna lain, atau hanya-baca"
 sticky = "tidak dapat dipindahkan: foldernya hanya mengizinkan pemilik item memindahkannya"
+started = "aplikasinya dijalankan sejak pemindaian"
+opened = "dibuka oleh proses yang berjalan sejak pemindaian, kini ditandai dipakai"
 
 [flow]
 scanning = "Memindai"
@@ -613,6 +615,7 @@ macos_service = "Layanan macOS menyimpan cache ini dan selalu berjalan. Tidak di
 maybe_running = "aplikasi yang mungkin sedang berjalan"
 no_process_list = "Daftar aplikasi yang berjalan tidak tersedia, jadi item ini tidak dipilihkan untuk Anda."
 unattributed = "Folder ini tidak dinamai menurut aplikasi, jadi broom tidak dapat memastikan isinya hanya cache. Periksa dulu apa itu sebelum memilihnya."
+partly_read_item = "Sebagian tidak dapat dibaca; ukurannya adalah batas bawah. {hint}"
 
 [data.userfiles]
 packages = "bundel dan paket aplikasi"
@@ -732,6 +735,15 @@ limits_hint = "Ukuran seperti 100MB atau 1.5GB. Usia seperti 1y, 18m (bulan), 6w
 [data.large]
 unknown_holder = "proses yang mungkin membukanya"
 not_an_age = "pengaturan salah: {value} bukan usia seperti 1y, 18m (bulan), 6w atau 90d"
+note_open_unknown = "Daftar file yang terbuka tidak tersedia, jadi file ini tidak dipilihkan untuk Anda."
+note_open_in = "Terbuka di {app}."
+note_hard_links = "File ini punya {count} nama (hard link); memindahkan salah satunya ke Sampah tidak membebaskan ruang selama yang lain masih ada."
+note_age_unknown = "Kapan terakhir dipakai tidak diketahui: macOS tidak punya catatan pembukaannya, dan tanggalnya tidak bisa dipercaya."
+note_age_by = "Usia menurut {basis}."
+basis_opened = "tanggal terakhir dibuka yang dicatat macOS"
+basis_modified = "perubahan terakhirnya; macOS tidak punya catatan pembukaan yang lebih baru"
+basis_none = "tidak ada yang bisa diandalkan"
+no_open_files = "daftar file yang terbuka tidak tersedia"
 
 [dupes]
 intro = "Mencari file yang identik byte demi byte. Satu salinan dari tiap file selalu tetap di tempatnya; sisanya dapat dipindah ke Sampah."
@@ -997,6 +1009,8 @@ library = "broom tidak memindahkan isi ~/Library: itu konfigurasi dan data aplik
 hidden = "broom tidak memindahkan item tersembunyi di bagian atas folder rumah Anda: itu konfigurasi; pembersihan sampah menangani cache-nya"
 holds_mount = "volume lain terpasang di dalamnya; file-nya akan ikut ke Sampah bersama folder"
 partly = "Sebagian tidak dapat dibaca: isinya lebih banyak daripada ukurannya. {hint}"
+unread = "broom tidak dapat membacanya, jadi ukurannya tidak diketahui"
+missing = "tidak ada"
 
 [uninstall]
 looking = "Mencari aplikasi"
@@ -1099,6 +1113,10 @@ reading = "Membaca item startup"
 looked_at = "{done} dari {total} diperiksa"
 nothing = "Tidak ada yang berjalan sendiri di sini"
 selected.other = "{count} dipilih"
+raw_cut.other = "{text}… ({count} byte seluruhnya)"
+raw_more.other = "… dan {count} baris lagi, tidak ditampilkan"
+raw_data.other = "({count} byte data)"
+raw_same.other = "({count} byte yang sama dengan baris {line})"
 short_yours.other = "{count} milik Anda"
 short_login.other = "{count} login"
 short_in_apps.other = "{count} di aplikasi"

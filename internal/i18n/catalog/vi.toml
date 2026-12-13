@@ -337,6 +337,8 @@ folder_locked = "không di chuyển được: thư mục của nó đã khóa (F
 folder_not_writable = "không di chuyển được: không ghi được vào thư mục của nó"
 other_user = "không di chuyển được: thuộc về người dùng khác, hoặc chỉ đọc"
 sticky = "không di chuyển được: thư mục của nó chỉ cho chủ sở hữu mục di chuyển nó"
+started = "ứng dụng của nó đã được khởi chạy từ lần quét"
+opened = "đã được một tiến trình đang chạy mở từ lần quét, nay được đánh dấu đang dùng"
 
 [flow]
 scanning = "Đang quét"
@@ -613,6 +615,7 @@ macos_service = "Một dịch vụ macOS giữ bộ nhớ đệm này và luôn 
 maybe_running = "một ứng dụng có thể đang chạy"
 no_process_list = "Không có danh sách ứng dụng đang chạy, nên mục này không được chọn sẵn."
 unattributed = "Thư mục này không mang tên một ứng dụng, nên broom không biết nó chỉ chứa bộ nhớ đệm hay không. Hãy xem nó là gì trước khi chọn."
+partly_read_item = "Không đọc được một phần; dung lượng là cận dưới. {hint}"
 
 [data.userfiles]
 packages = "gói và bundle ứng dụng"
@@ -732,6 +735,15 @@ limits_hint = "Dung lượng như 100MB hoặc 1.5GB. Tuổi như 1y, 18m (thán
 [data.large]
 unknown_holder = "một tiến trình có thể đang mở nó"
 not_an_age = "cài đặt sai: {value} không phải tuổi như 1y, 18m (tháng), 6w hoặc 90d"
+note_open_unknown = "Không có danh sách tệp đang mở, nên tệp này không được chọn sẵn."
+note_open_in = "Đang mở trong {app}."
+note_hard_links = "Tệp này có {count} tên (liên kết cứng); chuyển một tên vào Thùng rác không giải phóng dung lượng khi vẫn còn tên khác."
+note_age_unknown = "Không biết lần dùng cuối: macOS không ghi nhận lần mở, và các ngày của nó không đáng tin."
+note_age_by = "Tuổi tính theo {basis}."
+basis_opened = "ngày macOS ghi nhận lần mở cuối"
+basis_modified = "lần sửa cuối; macOS không có ghi nhận mở nào gần hơn"
+basis_none = "không có gì đáng tin"
+no_open_files = "không có danh sách tệp đang mở"
 
 [dupes]
 intro = "Tìm các tệp giống nhau từng byte. Một bản của mỗi tệp luôn được giữ nguyên chỗ; các bản còn lại có thể chuyển vào Thùng rác."
@@ -997,6 +1009,8 @@ library = "broom không di chuyển những gì trong ~/Library: đó là cấu 
 hidden = "broom không di chuyển các mục ẩn ở đầu thư mục chính của bạn: đó là cấu hình; dọn rác xử lý bộ nhớ đệm của chúng"
 holds_mount = "một ổ đĩa khác được gắn bên trong; các tệp của nó sẽ vào Thùng rác cùng thư mục"
 partly = "Không đọc được một phần: nó chứa nhiều hơn dung lượng nêu. {hint}"
+unread = "broom không đọc được nó, nên không biết dung lượng"
+missing = "nó không tồn tại"
 
 [uninstall]
 looking = "Đang tìm ứng dụng"
@@ -1099,6 +1113,10 @@ reading = "Đang đọc mục khởi động"
 looked_at = "Đã xem {done}/{total}"
 nothing = "Ở đây không có gì tự khởi chạy"
 selected.other = "đã chọn {count}"
+raw_cut.other = "{text}… (tổng {count} byte)"
+raw_more.other = "… và còn {count} dòng nữa, không hiển thị"
+raw_data.other = "({count} byte dữ liệu)"
+raw_same.other = "(giống {count} byte ở dòng {line})"
 short_yours.other = "{count} của bạn"
 short_login.other = "{count} đăng nhập"
 short_in_apps.other = "{count} trong ứng dụng"
