@@ -882,12 +882,15 @@ task sandbox    # build a fixture home full of junk to try broom on
 `BROOM_SANDBOX=<dir> broom` runs against a fixture built by
 `scripts/sandbox.sh` instead of your home directory; the title bar says
 `sandbox`. `scripts/screens.sh` captures the text screens in
-[docs/screens](docs/screens) from a sandbox, and `scripts/demo.tape`
+[docs/screens](docs/screens) from a sandbox (`--lang ru` in Russian, into
+[docs/screens/ru](docs/screens/ru); `--lang en-XA` in a pseudo-language
+whose words are longer than any real one's), and `scripts/demo.tape`
 records the GIF above with [VHS](https://github.com/charmbracelet/vhs)
 (see the comment at its top). Tests never touch real data: inside a test binary the engine
 refuses any path outside the temporary directory.
 
-To add a module, read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+To add a module, read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). To
+add a language, read [docs/TRANSLATING.md](docs/TRANSLATING.md).
 
 ## License
 

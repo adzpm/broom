@@ -14,7 +14,10 @@ internal/env           the world a run lives in: roots, processes, clock
 internal/env/envtest   throwaway environments for tests
 internal/fsscan        read-only measuring: allocated size, hard links once
 internal/safedelete    THE ONLY PLACE THAT REMOVES OR MOVES FILES
-internal/config        user configuration: exclusions, rules on/off
+internal/config        user settings: language, motion, limits, exclusions, rules on/off
+internal/i18n          the language: catalogs, plural forms, numbers, sizes, dates, capitals
+internal/why           why the engine left an entry alone, in the language in force
+internal/macprefs      what the user chose in macOS: languages, Reduce motion (read only)
 internal/module        the Module interface
 internal/registry      the list of modules, one file per module
 internal/launchd       THE ONLY PLACE THAT CHANGES WHAT launchd DOES (launchctl; codesign, open)
@@ -30,12 +33,14 @@ internal/modules/startup
                        the startup items module: launch agents, login items
 internal/ui            theme, motion, logo, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, title bar, key hints, help overlay
+internal/settings      the settings screen
 internal/cli           command tree: scan, clean, rules, the interface
 scripts/sandbox.sh     builds a fixture home to try broom on
 scripts/screens.sh     captures docs/screens from a sandbox
 ```
 
-Dependencies point one way: `core` and `env` know nothing of the rest;
+Dependencies point one way: `i18n` knows nothing of the rest, and
+everything that speaks to a person uses it; `core` and `env` know nothing of the rest;
 `safedelete` and `fsscan` build on them; `plist` on nothing; `launchd` on
 `safedelete` (for the log) and `plist`; `ui` builds on those; `module` on
 `ui`; modules on all of the above; `registry`, `shell` and `cli` tie it
@@ -57,6 +62,12 @@ code. Two things enforce it:
   parses every production source file and fails on a forbidden call. It runs
   with plain `go test`.
 - `forbidigo` in `.golangci.yml` reports the same calls at lint time.
+
+The settings file is the one other file broom writes, and writing over a
+file destroys what it held: `safedelete.WriteSettings` writes it, to
+`~/Library/Application Support/broom/config.json` and nowhere else,
+atomically and for the user alone (see [Settings](#settings)). It
+changes nothing of the engine.
 
 Running an external program is reserved the same way. Four files may,
 and only the programs named for them, by constants holding an absolute
@@ -446,13 +457,18 @@ all or none as above, and only findings of such a rule can be named. The
 uninstaller hands out that rule without roots and narrows it to the named
 entry through `module.Scoped`.
 
-### Settings from the command line
+### Settings of a scan
 
 A module whose scan takes values implements `module.Tunable`:
-`Settings() []module.Setting` (name, usage, default). Each becomes a flag
-of `scan` and `clean` (modules that use the same name share one flag); the
-values given reach `Scan` in `ScanOptions.Values`, and the module parses
-them. A setting given to a module that does not take it is an error.
+`Settings() []module.Setting` (name, label, usage, default, check). Each
+becomes a flag of `scan` and `clean` (modules that use the same name share
+one flag) and a row of the settings screen (its `Label`, checked with its
+`Check` before it is saved), and may be saved in the configuration under
+`modules.<id>.<name>`. A flag wins over a saved value, a saved value over
+the default; the large-files module reads both with `FromConfig(cfg)
+.Apply(values)`. The values given reach `Scan` in `ScanOptions.Values`,
+and the module parses them. A setting given to a module that does not
+take it is an error, and a saved one is a warning.
 
 ## The safe-delete engine
 
@@ -1145,9 +1161,10 @@ Every screen draws with `ui.Theme` (`ui.NewTheme(deps.Dark)`, rebuilt on
   and a label in another language is longer than the English one: let
   columns take the width of their widest label, and let text wrap or cut.
 
-Motion has one switch, `ui.Motion()`; `BROOM_REDUCED_MOTION` and a
-terminal decide it at start (`ui.MotionFromEnvironment`), and a setting
-will call `ui.SetMotion`. The shell runs one clock for the whole
+Motion has one switch, `ui.Motion()`; the setting (Automatic, On, Off),
+`BROOM_REDUCED_MOTION` (which wins), the terminal and *Reduce motion* of
+macOS decide it, at start and when the setting changes
+(`ui.MotionFromSettings`, then `ui.SetMotion`). The shell runs one clock for the whole
 interface and sends `ui.FrameMsg` to the open screen only while
 something moves. A screen that moves implements `ui.Animator`
 (`Activity`), hands frames to what it holds (`Tree.Frame`, a `Flow`),
@@ -1156,3 +1173,87 @@ works) and `ui.Phased` (`Phase`, so that a new view slides in). Use
 `ui.Spring` and `ui.Pulse`: with motion off they jump and never run.
 Spinners come from `ui.NewSpinner` and start with `ui.SpinnerTick`, which
 does nothing with motion off.
+
+## Languages
+
+broom speaks the language of a catalog, `internal/i18n/catalog/<tag>.toml`;
+English is the source, and [TRANSLATING.md](TRANSLATING.md) is for the
+translators. For whoever writes code, there are two kinds of text.
+
+**What a screen or a command says** goes through a key of `en.toml`,
+never a literal:
+
+```go
+i18n.T("flow.nothing_to_clean")                       // a text
+i18n.T("settings.not_saved", "reason", why)           // with a placeholder: {reason}
+i18n.N("flow.items", n)                               // a count: one, few, many, other
+i18n.N("dupes.step_read", total, "done", done, ...)   // a count and other placeholders
+```
+
+Write the key out: `TestEveryKeyTheCodeAsksForIsInEnglish` parses the
+source and checks that every key exists, that `T` asks for a plain text
+and `N` for plural forms, and that the values given are exactly the
+placeholders; `TestEveryKeyOfEnglishIsUsed` finds keys nobody asks for
+any more. A key added to `en.toml` must be added to every catalog the
+tests hold complete (`complete` in `catalog_test.go`, Russian today), in
+the same pull request.
+
+**What the code holds in English because it is data as well** (the
+`Title`, `Description`, `Caution` and `Category` of a rule, `Info` of a
+module, `Finding.Note`, `Finding.Stays`, a `Node.Badge`, the reason of an
+error, the help of a command) stays English in the struct: JSON output,
+the removal log and the configuration keep it so. It is translated where
+it is shown, with `i18n.Text(english)`, which finds the English text among
+the keys under `data.` (as it is, as a pattern with placeholders, or
+sentence by sentence). Add each such text under `data.` in `en.toml`;
+`TestEveryTextOfTheModulesCanBeTranslated` (`internal/registry`) checks
+every rule and setting of every module, `TestEveryHelpTextCanBeTranslated`
+(`internal/cli`) the help. A badge is translated where the tree draws it;
+a `Node.Label` is not (it is often a file name), so translate a label
+that is a text when the node is made.
+
+Numbers and the rest:
+
+- `i18n.Bytes(n)` for a size a person reads (`1,5 ГБ`), not
+  `core.FormatBytes`, which stays for JSON and flags; `i18n.Itoa(n)` and
+  `i18n.Decimal(v, digits)` for numbers; `i18n.Date(t)` for a day.
+- `Theme.Upper` for capitals (never `strings.ToUpper`): it follows the
+  language (Turkish İ, Greek without accents).
+- `why.Explain(err)` (or `ui.Explain`) for the reason the engine gives:
+  `safedelete.Explain` is the English one, for the log.
+- Pad and cut by cells, never by bytes: a translation is longer, or wider.
+  The tests render the flow and the settings in Russian and in the
+  pseudo-languages `en-XA` (longer words) and `en-XW` (letters two cells
+  wide) and check every line.
+
+The language is chosen once, at start, by `cli.App` (`--lang` or
+`BROOM_LANG`, the setting, `LC_ALL`, `LC_MESSAGES`, `LANG`, the languages
+of macOS, English), and again when the settings change it; `i18n.Lang()`
+is it, and `Theme.Lang` follows. Key bindings are made with their help in
+the language when a screen is made; a screen made before the language
+changed keeps its own until it is opened again.
+
+## Settings
+
+`config.Load(env)` reads `~/Library/Application Support/broom/config.json`
+(`env.ConfigPath()`), and, from earlier versions, `~/.config/broom` and
+`$XDG_CONFIG_HOME/broom` (`env.LegacyConfigDirs`), which are never
+written. It never fails: what cannot be read is a `config.Problem`, shown
+as a warning, and the rest is the default. Settings only add protection,
+and the reading follows from that:
+
+- what may protect a path and could not be read (the file is not JSON,
+  an unknown key, an exclusion written as a pattern, a misspelled rule)
+  makes the configuration `Degraded()`: `clean` and `startup` refuse to
+  change anything (`config.ErrNotInForce`) until it is fixed; the
+  interface shows the warnings on the main screen;
+- a file read in part is `Lossy` and a file of a newer version
+  `ReadOnly`: `config.Save` refuses both, so that nothing a user wrote
+  is lost by saving over it;
+- an old file still adds its exclusions and switched-off rules once the
+  new one exists (`Config.Inherited`); they cannot be taken away here.
+
+`config.Save` writes through `safedelete.WriteSettings`. The settings
+screen (`internal/settings`) saves every change at once and sends
+`settings.ChangedMsg`; the shell then rebuilds the engine with the new
+exclusions and the frame in the new language.
