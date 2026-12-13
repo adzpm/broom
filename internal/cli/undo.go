@@ -255,14 +255,14 @@ func (a *App) undoPaths(s session, o history.Overview, paths []string) (*choice,
 		if !ok {
 			when, gone := history.RemovedForGood(s.env, path)
 			if !gone {
-				return nil, fmt.Errorf("%w %s, see 'broom undo'", ErrNeverTrashed, s.env.Tilde(path))
+				return nil, fmt.Errorf("%w %s, see 'broom undo'", ErrNeverTrashed, s.shown(path))
 			}
 
 			return nil, fmt.Errorf("%w: %s was removed permanently on %s, not moved to the Trash",
-				ErrNothingToRestore, s.env.Tilde(path), history.When(s.env, when))
+				ErrNothingToRestore, s.shown(path), history.When(s.env, when))
 		}
 
-		key := entry.Run + "/" + strconv.Itoa(entry.Seq)
+		key := undoKey(entry.Trashed)
 		if !seen[key] {
 			seen[key] = true
 
@@ -322,9 +322,10 @@ func (a *App) undoListText(s session, o history.Overview, runs []history.Run) {
 	for i, run := range runs {
 		left, leftSize := run.InTrash()
 
-		fmt.Fprintf(a.out, "%3d  %-19s  %-10s %-18s %-20s %s\n", i+1, history.When(s.env, run.Time), run.Module(),
+		fmt.Fprintf(a.out, "%3d  %-19s  %-10s %-18s %-20s %s\n", i+1, history.When(s.env, run.Time),
+			core.OneLine(run.Module()),
 			core.Plural(len(run.Entries), "item")+", "+core.FormatBytes(run.Size()),
-			core.Plural(left, "item")+", "+core.FormatBytes(leftSize), run.ID)
+			core.Plural(left, "item")+", "+core.FormatBytes(leftSize), core.OneLine(run.ID))
 	}
 
 	if more := len(o.Runs) - len(runs); more > 0 {
@@ -385,7 +386,7 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 
 	if chosen.run != nil {
 		fmt.Fprintf(a.out, "Run of %s (%s, %s):\n\n",
-			history.When(s.env, chosen.run.Time), chosen.run.Module(), chosen.run.ID)
+			history.When(s.env, chosen.run.Time), core.OneLine(chosen.run.Module()), core.OneLine(chosen.run.ID))
 	}
 
 	plan := chosen.overview.Plan(s.engine, offered, opts.keepBoth)
@@ -414,7 +415,7 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 	case len(accepted) == 0:
 		fmt.Fprintln(a.out)
 
-		return ErrNothingToRestore
+		return nothingToRestore(s, plan)
 	case opts.dryRun:
 		fmt.Fprintf(a.out, "\nDry run: %s would be restored. Nothing was changed.\n", summary)
 
@@ -433,27 +434,60 @@ func (a *App) undoText(ctx context.Context, s session, opts undoOptions, chosen 
 		}
 	}
 
-	return a.undoRun(ctx, s, accepted)
+	return a.undoRun(ctx, s, plan, accepted)
+}
+
+// nothingToRestore is ErrNothingToRestore with the reason, when the
+// plan has one for an entry that was asked for: a command that names
+// one entry and cannot put it back says why where a script reads it.
+func nothingToRestore(s session, plan history.Plan) error {
+	for i, c := range plan.Checks {
+		if c.Err != nil && !plan.Entries[i].Pulled {
+			return fmt.Errorf("%w: %s: %s", ErrNothingToRestore, s.shown(c.Item.Entry.Path), why(c.Err))
+		}
+	}
+
+	return ErrNothingToRestore
+}
+
+// restoredAlone names the folders a restore brought back for an entry
+// that then did not follow: the plan had both, the folder went first,
+// and the entry was refused or was gone by the time its turn came.
+// The plan never restores a folder for nothing; a run can end that
+// way, and then it has not done what was asked.
+func restoredAlone(s session, plan history.Plan, back map[string]bool) error {
+	alone := plan.Alone(func(entry history.Entry) bool { return back[undoKey(entry.Trashed)] })
+	if len(alone) == 0 {
+		return nil
+	}
+
+	return fmt.Errorf("%w: %s was put back for an entry inside it, which then was not",
+		ErrSomeNotRestored, s.shown(alone[0].Path))
+}
+
+// undoKey names an entry of the log.
+func undoKey(entry safedelete.Trashed) string {
+	return entry.Run + "/" + strconv.Itoa(entry.Seq)
 }
 
 // undoRest prints what is not offered: entries that cannot be put
 // back, with the reason, and what the same run removed for good.
 func (a *App) undoRest(s session, rest []history.Entry, removed []safedelete.Removed) {
 	for _, entry := range rest {
-		what, reason := "not restorable", entry.Reason()
+		what, reason := "not restorable", core.OneLine(entry.Reason())
 
 		switch {
 		case entry.InTrash():
-			what, reason = "leave in Trash", safedelete.Explain(entry.Check.Err)
+			what, reason = "leave in Trash", why(entry.Check.Err)
 		case entry.RestoredAs() != "":
-			reason += ", as " + s.env.Tilde(entry.RestoredAs())
+			reason += ", as " + s.shown(entry.RestoredAs())
 		}
 
-		a.undoLine(what, core.FormatBytes(entry.Size), s.env.Tilde(entry.Path), reason)
+		a.undoLine(what, core.FormatBytes(entry.Size), s.shown(entry.Path), reason)
 	}
 
 	for _, gone := range removed {
-		a.undoLine("not restorable", core.FormatBytes(gone.Size), s.env.Tilde(gone.Path), "removed permanently")
+		a.undoLine("not restorable", core.FormatBytes(gone.Size), s.shown(gone.Path), "removed permanently")
 	}
 }
 
@@ -520,36 +554,38 @@ func (a *App) undoPlan(s session, plan history.Plan, keepBoth bool) {
 
 		switch {
 		case c.Err == nil && c.Dest != entry.Path:
-			a.undoLine("would restore", size, s.env.Tilde(c.Dest), s.env.Tilde(entry.Path)+" is taken")
+			a.undoLine("would restore", size, s.shown(c.Dest), s.shown(entry.Path)+" is taken")
 		case c.Err == nil && plan.Entries[i].Pulled:
-			a.undoLine("would restore", size, s.env.Tilde(entry.Path),
+			a.undoLine("would restore", size, s.shown(entry.Path),
 				"the folder of an entry below: it is in the Trash too and comes back first, with all it holds")
 		case c.Err == nil:
-			a.undoLine("would restore", size, s.env.Tilde(entry.Path), "")
+			a.undoLine("would restore", size, s.shown(entry.Path), "")
 		case errors.Is(c.Err, safedelete.ErrOccupied) && !keepBoth:
-			a.undoLine("leave in Trash", size, s.env.Tilde(entry.Path),
-				safedelete.Explain(c.Err)+"; --keep-both restores it next to that")
+			a.undoLine("leave in Trash", size, s.shown(entry.Path),
+				why(c.Err)+"; --keep-both restores it next to that")
 		default:
-			a.undoLine("leave in Trash", size, s.env.Tilde(entry.Path), safedelete.Explain(c.Err))
+			a.undoLine("leave in Trash", size, s.shown(entry.Path), why(c.Err))
 		}
 
 		for _, dir := range c.Create {
 			if c.Err == nil && !made[dir] {
 				made[dir] = true
 
-				a.undoLine("would create", "", s.env.Tilde(dir), "a folder that is gone")
+				a.undoLine("would create", "", s.shown(dir), "a folder that is gone")
 			}
 		}
 	}
 }
 
-// undoRun restores the accepted items and prints each outcome.
-func (a *App) undoRun(ctx context.Context, s session, items []safedelete.RestoreItem) error {
+// undoRun restores the accepted items of a plan and prints each
+// outcome.
+func (a *App) undoRun(ctx context.Context, s session, plan history.Plan, items []safedelete.RestoreItem) error {
 	fmt.Fprintln(a.out)
 
 	var (
 		size             int64
 		done, bad, extra int
+		back             = make(map[string]bool, len(items))
 	)
 
 	_, err := s.engine.Restore(ctx, items, func(r safedelete.RestoreResult) {
@@ -558,15 +594,16 @@ func (a *App) undoRun(ctx context.Context, s session, items []safedelete.Restore
 		for _, dir := range r.Created {
 			extra++
 
-			a.undoLine("created", "", s.env.Tilde(dir), "")
+			a.undoLine("created", "", s.shown(dir), "")
 		}
 
 		switch r.Outcome {
 		case safedelete.RestoreDone:
 			done++
 			size += entry.Size
+			back[undoKey(entry)] = true
 
-			a.undoLine(string(r.Outcome), core.FormatBytes(entry.Size), s.env.Tilde(r.Dest), "")
+			a.undoLine(string(r.Outcome), core.FormatBytes(entry.Size), s.shown(r.Dest), "")
 
 			return
 		case safedelete.RestoreFailed, safedelete.RestoreRefused:
@@ -574,7 +611,7 @@ func (a *App) undoRun(ctx context.Context, s session, items []safedelete.Restore
 		case safedelete.RestoreSkipped, safedelete.RestoreCanceled:
 		}
 
-		a.undoLine(string(r.Outcome), core.FormatBytes(entry.Size), s.env.Tilde(entry.Path), safedelete.Explain(r.Err))
+		a.undoLine(string(r.Outcome), core.FormatBytes(entry.Size), s.shown(entry.Path), why(r.Err))
 	})
 	if err != nil {
 		return err
@@ -586,13 +623,13 @@ func (a *App) undoRun(ctx context.Context, s session, items []safedelete.Restore
 		fmt.Fprintf(a.out, " %s made again.", counted(extra, "folder was", "folders were"))
 	}
 
-	fmt.Fprintf(a.out, " Log: %s\n", s.env.Tilde(safedelete.LogPath(s.env)))
+	fmt.Fprintf(a.out, " Log: %s\n", s.shown(safedelete.LogPath(s.env)))
 
 	if bad > 0 {
 		return fmt.Errorf("%w: %d", ErrSomeNotRestored, bad)
 	}
 
-	return nil
+	return restoredAlone(s, plan, back)
 }
 
 // undoEntryJSON is one trashed entry in the JSON output of undo.
@@ -713,7 +750,7 @@ func (a *App) undoListJSON(s session, o history.Overview, runs []history.Run) er
 }
 
 func (a *App) encode(v any) error {
-	enc := json.NewEncoder(a.out)
+	enc := json.NewEncoder(a.raw)
 	enc.SetIndent("", "  ")
 
 	return enc.Encode(v)
@@ -772,9 +809,17 @@ func (a *App) undoJSON(ctx context.Context, s session, opts undoOptions, chosen 
 	case bad > 0:
 		return fmt.Errorf("%w: %d", ErrSomeNotRestored, bad)
 	case len(items) == 0:
-		return ErrNothingToRestore
-	default:
+		return nothingToRestore(s, plan)
+	case opts.dryRun:
 		return nil
+	default:
+		back := make(map[string]bool, len(items))
+
+		for i, it := range items {
+			back[undoKey(it.Entry)] = out.Entries[at[i]].Result == string(safedelete.RestoreDone)
+		}
+
+		return restoredAlone(s, plan, back)
 	}
 }
 

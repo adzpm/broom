@@ -110,7 +110,7 @@ func (a *App) Scan(ctx context.Context, cmd *cli.Command) error {
 		return r.Report(ctx, module.ReportOptions{
 			Env: s.env, Config: s.cfg, Values: s.values,
 			Path: cmd.String(placeFlag.Name), Depth: cmd.Int(depthFlag.Name), JSON: cmd.Bool(jsonFlag.Name),
-		}, a.out)
+		}, a.raw) // the report is text or JSON: the module wraps the text
 	}
 
 	if cmd.IsSet(depthFlag.Name) || cmd.IsSet(placeFlag.Name) {
@@ -175,7 +175,7 @@ func (a *App) scanJSON(s session, findings []core.Finding, rules map[string]core
 		}
 	}
 
-	enc := json.NewEncoder(a.out)
+	enc := json.NewEncoder(a.raw)
 	enc.SetIndent("", "  ")
 
 	return enc.Encode(out)
@@ -204,18 +204,18 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 				fmt.Fprintln(a.out)
 			}
 
-			fmt.Fprintln(a.out, category)
+			fmt.Fprintln(a.out, core.OneLine(category))
 		}
 
 		if f.RuleID != rule {
 			rule = f.RuleID
 
 			count, size := ruleTotals(findings, rule)
-			fmt.Fprintf(a.out, "  %s (%s) · %s · %s, %s\n", r.Title, r.ID, r.Risk,
+			fmt.Fprintf(a.out, "  %s (%s) · %s · %s, %s\n", core.OneLine(r.Title), r.ID, r.Risk,
 				core.Plural(count, "item"), core.FormatBytes(size))
 		}
 
-		fmt.Fprintf(a.out, "    %8s  %s%s\n", core.FormatBytes(f.Size), s.env.Tilde(f.Path), remark(f, r))
+		fmt.Fprintf(a.out, "    %8s  %s%s\n", core.FormatBytes(f.Size), s.shown(f.Path), remark(f, r))
 
 		total += f.Size
 
@@ -267,9 +267,9 @@ func remark(f core.Finding, rule core.Rule) string {
 	case f.Access == core.AccessNone:
 		return "  [no access]"
 	case f.RunningApp != "":
-		return "  [in use by " + f.RunningApp + "]"
+		return "  [in use by " + core.OneLine(f.RunningApp) + "]"
 	case f.Stays != "":
-		return "  [stays: " + f.Stays + "]"
+		return "  [stays: " + core.OneLine(f.Stays) + "]"
 	case heldBack(f, rule):
 		return "  [not selected for you: check what it is]"
 	case f.Access == core.AccessPartial:
@@ -339,10 +339,10 @@ func (a *App) Rules(_ context.Context, cmd *cli.Command) error {
 			state = "  [off in config]"
 		}
 
-		fmt.Fprintf(a.out, "  %-24s %-8s %-10s %s%s\n", r.ID, r.Risk, r.Disposal, r.Title, state)
+		fmt.Fprintf(a.out, "  %-24s %-8s %-10s %s%s\n", r.ID, r.Risk, r.Disposal, core.OneLine(r.Title), state)
 
 		if r.Risk == core.RiskCaution {
-			fmt.Fprintf(a.out, "  %-24s %-8s %-10s %s\n", "", "", "", r.Caution)
+			fmt.Fprintf(a.out, "  %-24s %-8s %-10s %s\n", "", "", "", core.OneLine(r.Caution))
 		}
 	}
 
@@ -365,7 +365,7 @@ func (a *App) rulesJSON(s session, rules []core.Rule) error {
 		})
 	}
 
-	enc := json.NewEncoder(a.out)
+	enc := json.NewEncoder(a.raw)
 	enc.SetIndent("", "  ")
 
 	return enc.Encode(out)

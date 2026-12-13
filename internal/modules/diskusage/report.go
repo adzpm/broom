@@ -74,7 +74,11 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 		return reportJSONTo(out, res, depth, vol, volErr)
 	}
 
-	fmt.Fprintf(out, "%s  ·  %s in %s items  ·  measured in %s\n", e.Tilde(res.Path),
+	// What a person reads: a name with a line feed or an escape sequence
+	// in it is printed quoted, and nothing else gets through either.
+	out = core.TextWriter(out)
+
+	fmt.Fprintf(out, "%s  ·  %s in %s items  ·  measured in %s\n", core.Visible(e.Tilde(res.Path)),
 		sizeText(res.Root.Size, res.Root.Unread > 0), grouped(res.Root.Items), seconds(res.Took))
 
 	if volErr == nil {
@@ -146,10 +150,10 @@ func text(out io.Writer, d *Dir, total int64, depth int, indent string) {
 	for _, r := range rows(d, bySize) {
 		size, mark := rowSize(r), rowMark(r)
 		if mark != "" {
-			mark = "  [" + mark + "]"
+			mark = "  [" + core.OneLine(mark) + "]"
 		}
 
-		name := r.Name
+		name := core.Visible(r.Name)
 		if r.Dir != nil {
 			name += "/"
 		}

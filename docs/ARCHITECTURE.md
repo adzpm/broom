@@ -104,6 +104,30 @@ of its own, implements `Command() string` (undo returns `"undo"`): `scan`,
 `clean` and `rules` then refuse it and point at that command instead of
 answering "Nothing to clean".
 
+Whatever a command prints for a person goes through three functions of
+`internal/core`, because a file name may hold a line feed, an escape
+sequence, a mark that turns the direction of the text:
+
+- `core.Visible(name)` for a name or a path: as it is when every
+  character of it draws, otherwise as a double-quoted Go string with the
+  rest written out (`"a\x1b[2J\nb"`). The quotes keep a backslash in a
+  name apart from an escape.
+- `core.OneLine(text)` for a sentence that may hold a name (the reason of
+  a refusal, the title of a rule written from an application's name):
+  the same escapes, no quotes.
+- `core.TextWriter(w)` around the writer itself: the net under both. It
+  lets line feeds and tabs pass, which the output is made of, and
+  escapes every other character that does not draw, so a text nobody
+  thought of cannot move the cursor. It cannot tell a line feed of the
+  program from one in a name: that is what `Visible` is for.
+
+`cli.App` prints text through such a writer and hands JSON, and the
+`Out` of a module's own command or report, the writer as it was given:
+JSON stays exact, and a module wraps what it prints for a person
+(`diskusage.Report`, `startup`'s `command.text`). A new command does the
+same; `TestNoCommandPrintsAFileNameAsItIs` (`internal/cli`) runs every
+command over a home full of hostile names.
+
 A module that brings a command of its own *besides* `scan` and `clean`
 implements `module.Commander`:
 
@@ -520,6 +544,30 @@ inside a folder that is in the Trash too, that folder joins the plan
 (marked `Pulled`) and goes back first, with everything in it. The entry
 is never put into an empty folder made in place of the real one.
 
+Two things about a folder that joins:
+
+- **Which folder.** The Trash may hold several folders that were at the
+  same path one after the other. The engine names the one the entry was
+  in (`FolderInTrashError.Folder`), by the log: the first entry moved to
+  the Trash from that path *after* the entry itself was (the log is only
+  appended to, so the order of its lines is the order of the moves),
+  recognized by inode and creation time wherever the log has that folder
+  now (put back and trashed again, it is a later line and the same
+  folder). The most recent folder of the name is not taken for it. Only
+  when the entry's own folder is not in the Trash does any other folder
+  of that path stand in the way, since an empty one is not made in its
+  place.
+- **Only for its entry.** A pulled folder is in the plan for the entries
+  that could not go back without it. When none of them can be restored
+  after all (the folder holds something else under the name), the plan
+  is made again without the folder: its check is
+  `history.ErrPulledForNothing`, it stays in the Trash, and each entry
+  that waited for it keeps the reason it has with the folder back
+  (`ErrOccupied`, say). `broom undo <path>` then exits non-zero with that
+  reason. `Plan.Alone` answers the same question after a run: a folder
+  that went back while the entry behind it was then refused makes the
+  command exit non-zero too.
+
 What the engine guarantees, whatever it is handed:
 
 | Check | Refusal |
@@ -751,9 +799,19 @@ and takes text where it expects text and nothing otherwise):
   container that holds itself is refused, and shared containers cannot
   multiply past the cap. No memory is set aside for a count a file only
   claims: a container asks the budget first, and the offset table is read
-  where it lies. The old text form is not read. `Parse` also recovers from
-  a panic, should a decoder have a mistake after all: a hostile file costs
-  one item marked as not understood, never the program.
+  where it lies. The old text form (OpenStep) is not read, on purpose:
+  the package stays two small decoders. macOS still reads that form, so
+  a caller must not take "not read" for "says nothing". The startup
+  module lists such a file as not understood. The uninstaller treats an
+  application whose `Info.plist` is there and could not be read
+  (`app.unread`: this form, a broken file, one over the limits) as one
+  whose identifier is unknown, not absent: the application is listed and
+  left alone (`blockUnread`), nothing is offered as its own, and no
+  leftover is called an orphan while it is installed, because what is
+  named after an identifier nobody could read looks exactly like one.
+  `Parse` also recovers from a panic, should a decoder have a mistake
+  after all: a hostile file costs one item marked as not understood,
+  never the program.
 - **Read the way Apple reads.** Integers (`010` is ten; `0x` for
   hexadecimal; nothing after the digits), the XML prolog with or without
   quotes (Apple ships a launch agent with `<plist version=1.0>`), and a
@@ -960,6 +1018,14 @@ A module whose scan is a report rather than findings to clean implements
 implements `module.Resolver`, `broom clean` takes exactly the entries named
 with `--path`, each resolved and measured by the module and checked by the
 engine, all or none; without `--path` it takes nothing.
+
+A path named on the command line is one of several spellings the volume
+finds the entry under (another letter case, an accented letter as one
+character or as two). A resolver returns the spelling the disk has
+(`diskusage.listedAs` finds it by the identity of the entry, not by rules
+of spelling), and `cli.within`, which refuses a named path that lies
+inside another named one, compares the folders above the inner path with
+the outer one as objects on disk as well as text.
 
 Design constraints: usable at 80x24 (the body you get is 80x20), correct at
 any size, readable on light and dark backgrounds, no reliance on color.

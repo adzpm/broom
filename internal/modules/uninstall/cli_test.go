@@ -381,6 +381,24 @@ func TestOrphansAreTakenByNamedPath(t *testing.T) {
 		assert.True(t, envtest.Exists(t, e.SysPath("Applications", "Editor.app")))
 	})
 
+	t.Run("what needs administrator rights is not sent to a rule that takes nothing", func(t *testing.T) {
+		system := e.SysPath("Library", "Application Support", "com.example.editor")
+
+		for _, mode := range []string{"--dry-run", "--yes"} {
+			out, err := clean("--path", system, mode)
+			require.ErrorIs(t, err, cli.ErrPathsRefused, mode)
+
+			refused := lines(out, "refused")
+			require.Len(t, refused, 1, out)
+			assert.Contains(t, refused[0], "[needs administrator rights, which broom does not use: "+
+				"it is listed, not removed, by path or by rule]")
+			assert.NotContains(t, out, "--rule", "naming that rule takes nothing either")
+			assert.NotContains(t, out, "uninstall-needs-admin")
+		}
+
+		assert.True(t, envtest.Exists(t, filepath.Join(system, "license")))
+	})
+
 	t.Run("a rule named along must be the orphans'", func(t *testing.T) {
 		_, err := clean("--rule", editorRule, "--path", cache, "--yes")
 		require.ErrorIs(t, err, cli.ErrPathsRefused)

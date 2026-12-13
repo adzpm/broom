@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -133,4 +134,40 @@ func TestPathIsOnlyForExplicitModules(t *testing.T) {
 	_, err := runWith(t, e, []module.Module{stub.scopedStub}, "clean", "--module", "stub", "--path", stub.files[0],
 		"--dry-run")
 	require.ErrorIs(t, err, ErrPathNotHere)
+}
+
+// One path inside another is told by what the folders are, not only
+// by how the paths are written: a folder reached under a second
+// spelling still holds what is in it.
+func TestWithinComparesFoldersNotOnlySpellings(t *testing.T) {
+	e := envtest.New(t)
+
+	folder := e.HomePath("Projects", "Caf\u00e9")        // é as one character
+	typed := e.HomePath("Projects", "Cafe\u0301")        // e, then the accent
+	file := e.HomePath("Projects", "Caf\u00e9", "a.txt") // as the disk has it
+	other := e.HomePath("Projects", "Other", "b.txt")
+
+	envtest.Write(t, file, 100)
+	envtest.Write(t, other, 100)
+
+	finding := func(path string) core.Finding { return core.Finding{Path: path} }
+
+	assert.True(t, within(finding(file), finding(folder)), "by spelling")
+	assert.False(t, within(finding(folder), finding(file)), "a file holds nothing")
+	assert.False(t, within(finding(other), finding(folder)))
+	assert.False(t, within(finding(folder), finding(folder)), "a folder is not inside itself")
+	assert.False(t, within(finding(file), finding(e.HomePath("Projects", "Gone"))), "what is not there holds nothing")
+
+	// A link to the folder is not the folder: what is named through the
+	// folder is not inside the link.
+	envtest.Symlink(t, folder, e.HomePath("shortcut"))
+	assert.False(t, within(finding(file), finding(e.HomePath("shortcut"))))
+
+	if !envtest.Exists(t, filepath.Join(typed, "a.txt")) {
+		t.Skip("this volume takes the two spellings for two names")
+	}
+
+	assert.True(t, within(finding(filepath.Join(typed, "a.txt")), finding(folder)), "the file through the other spelling")
+	assert.True(t, within(finding(file), finding(typed)), "the folder through the other spelling")
+	assert.False(t, within(finding(other), finding(typed)))
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -54,7 +55,9 @@ func keep(findings []core.Finding, test func(core.Finding) bool) []core.Finding 
 // findings of a rule the module takes by rule: naming the path of an
 // application is not how it is uninstalled. One such path, and
 // nothing is taken.
-func (a *App) notByPath(s session, findings []core.Finding, byPath func(core.Finding) bool, cmd *cli.Command) error {
+func (a *App) notByPath(
+	s session, findings []core.Finding, rules map[string]core.Rule, byPath func(core.Finding) bool, cmd *cli.Command,
+) error {
 	refused := 0
 
 	for _, p := range cmd.StringSlice(pathFlag.Name) {
@@ -62,8 +65,8 @@ func (a *App) notByPath(s session, findings []core.Finding, byPath func(core.Fin
 			if f.Path == trimSlash(p) && !byPath(f) {
 				refused++
 
-				fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [taken by its rule, not by path: --rule %s]\n",
-					"refused", "", "", s.env.Tilde(f.Path), f.RuleID)
+				fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [%s]\n",
+					"refused", "", "", s.shown(f.Path), core.OneLine(notByPathReason(f, rules[f.RuleID])))
 			}
 		}
 	}
@@ -75,6 +78,22 @@ func (a *App) notByPath(s session, findings []core.Finding, byPath func(core.Fin
 	}
 
 	return nil
+}
+
+// notByPathReason says why a finding of a rule that goes by rule is not
+// taken by path. Pointing at the rule is only right when the rule
+// takes the entry: what needs administrator rights, and what a scan
+// lists as staying, goes neither way, and saying "--rule" there would
+// send the user to a command that takes nothing.
+func notByPathReason(f core.Finding, rule core.Rule) string {
+	switch {
+	case rule.RequiresAdmin:
+		return "needs administrator rights, which broom does not use: it is listed, not removed, by path or by rule"
+	case f.Stays != "":
+		return "stays (" + f.Stays + "): it is listed, not removed, by path or by rule"
+	default:
+		return "taken by its rule, not by path: --rule " + f.RuleID
+	}
 }
 
 var pathFlag = &cli.StringSliceFlag{
@@ -144,7 +163,7 @@ func (a *App) named(
 		if reason != "" {
 			refused++
 
-			fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [%s]\n", "refused", "", "", p, reason)
+			fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [%s]\n", "refused", "", "", core.Visible(p), core.OneLine(reason))
 
 			continue
 		}
@@ -188,7 +207,7 @@ func (a *App) pickNamed(
 
 	f, rule, err := r.Resolve(ctx, module.ScanOptions{Env: s.env, Config: s.cfg, Values: s.values}, p)
 	if err != nil {
-		return safedelete.Item{}, safedelete.Explain(err)
+		return safedelete.Item{}, why(err)
 	}
 
 	if len(only) > 0 && !slices.Contains(only, f.RuleID) {
@@ -228,13 +247,13 @@ func trimSlash(p string) string {
 func (a *App) nested(s session, items []safedelete.Item) int {
 	n := 0
 
-	for _, inner := range items {
-		for _, outer := range items {
-			if strings.HasPrefix(inner.Finding.Path, outer.Finding.Path+"/") {
+	for i, inner := range items {
+		for j, outer := range items {
+			if i != j && within(inner.Finding, outer.Finding) {
 				n++
 
 				fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [inside %s, also named]\n", "refused", "", "",
-					s.env.Tilde(inner.Finding.Path), s.env.Tilde(outer.Finding.Path))
+					s.shown(inner.Finding.Path), s.shown(outer.Finding.Path))
 
 				break
 			}
@@ -242,6 +261,36 @@ func (a *App) nested(s session, items []safedelete.Item) int {
 	}
 
 	return n
+}
+
+// within reports whether the entry inner lies inside the folder outer.
+//
+// The spellings are compared first. They do not settle it: a volume
+// finds a folder under more than one spelling (in another letter
+// case, with an accented letter written as one character or as two),
+// and "Café/notes" is inside "Café" whichever way each was typed. So
+// the folders above inner are also compared with outer by what they
+// are, the same object on disk, which no spelling can hide.
+func within(inner, outer core.Finding) bool {
+	if strings.HasPrefix(inner.Path, outer.Path+"/") {
+		return true
+	}
+
+	folder, err := os.Lstat(outer.Path)
+	if err != nil || !folder.IsDir() {
+		return false
+	}
+
+	for dir := filepath.Dir(inner.Path); ; dir = filepath.Dir(dir) {
+		above, err := os.Stat(dir)
+		if err == nil && os.SameFile(above, folder) {
+			return true
+		}
+
+		if dir == filepath.Dir(dir) {
+			return false
+		}
+	}
 }
 
 // pick finds the finding a named path stands for, or says why there is
@@ -259,7 +308,7 @@ func pick(p string, byPath map[string]core.Finding, only []string, includeRunnin
 	case !f.Selectable():
 		return f, "could not be read"
 	case f.RunningApp != "" && !includeRunning:
-		return f, "in use by " + f.RunningApp + "; add --include-running to take it anyway"
+		return f, "in use by " + core.OneLine(f.RunningApp) + "; add --include-running to take it anyway"
 	case len(only) > 0 && !slices.Contains(only, f.RuleID):
 		return f, "not in the rules named with --rule"
 	}

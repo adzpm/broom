@@ -19,7 +19,9 @@ func (a *App) moduleCommands() []*cli.Command {
 
 			return ui.Deps{Env: s.env, Config: s.cfg, Engine: s.engine}, nil
 		},
-		Out:         a.out,
+		// A command of a module prints text or JSON: it gets the output
+		// as it is, and wraps what a person reads (core.TextWriter).
+		Out:         a.raw,
 		In:          a.in,
 		Interactive: a.interactive,
 	}

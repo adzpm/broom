@@ -787,3 +787,133 @@ func TestUndoIsInTheHelp(t *testing.T) {
 		assert.Contains(t, out, flag)
 	}
 }
+
+// A file went to the Trash, another took its name, and then the folder
+// went. Asking for the first file would bring the folder back and
+// then find the name taken: the folder is not restored for it alone,
+// and the command fails with the reason.
+func TestUndoDoesNotRestoreAFolderForAnEntryThatCannotGoBack(t *testing.T) {
+	setup := func(t *testing.T) (*undoFixture, string, string) {
+		t.Helper()
+
+		e := historytest.Ticking(envtest.New(t))
+		engine := safedelete.New(e)
+
+		dir := e.HomePath("Movies", "Project")
+		raw := filepath.Join(dir, "raw.mov")
+
+		u := &undoFixture{t: t, env: e, report: e.HomePath("Documents", "report.pdf")}
+		u.put(raw, "raw")
+		u.put(filepath.Join(dir, "cut.mov"), "cut")
+		u.put(u.report, "the report")
+
+		historytest.Trash(t, e, engine, raw)
+		u.put(raw, "a new take")
+		historytest.Trash(t, e, engine, dir, u.report)
+
+		return u, dir, raw
+	}
+
+	inTrash := func(t *testing.T, u *undoFixture) int {
+		t.Helper()
+
+		entries, err := os.ReadDir(u.env.TrashDir())
+		require.NoError(t, err)
+
+		return len(entries)
+	}
+
+	t.Run("nothing is restored, and the command fails with the reason", func(t *testing.T) {
+		u, dir, raw := setup(t)
+
+		for _, args := range [][]string{{raw, "--dry-run"}, {raw, "--yes"}} {
+			out, err := u.run("", false, args...)
+			require.ErrorIs(t, err, ErrNothingToRestore, args)
+			assert.Contains(t, err.Error(), "~/Movies/Project/raw.mov: something else is at the original path now", args)
+
+			assert.Equal(t, []string{"leave in Trash ~/Movies/Project", "leave in Trash ~/Movies/Project/raw.mov"},
+				undoActions(out, "leave in Trash"), args)
+			assert.Contains(t, out, "nobody asked for this folder, and the entry it would be restored for cannot be restored")
+			assert.Empty(t, undoActions(out, "would restore|restored"), args)
+		}
+
+		assert.NoDirExists(t, dir)
+		assert.Equal(t, 3, inTrash(t, u), "the file, the folder and the report are where they were")
+	})
+
+	t.Run("the same in JSON", func(t *testing.T) {
+		u, dir, raw := setup(t)
+
+		out, err := u.run("", false, raw, "--yes", "--json")
+		require.ErrorIs(t, err, ErrNothingToRestore)
+
+		var res undoResultJSON
+
+		require.NoError(t, json.Unmarshal([]byte(out), &res), out)
+		require.Len(t, res.Entries, 2)
+		assert.Equal(t, dir, res.Entries[0].Path)
+		assert.True(t, res.Entries[0].PulledIn)
+		assert.Contains(t, res.Entries[0].Reason, "nobody asked for this folder")
+		assert.Empty(t, res.Entries[0].Result)
+		assert.Equal(t, "something else is at the original path now", res.Entries[1].Reason)
+		assert.Zero(t, res.Restored)
+		assert.NoDirExists(t, dir)
+	})
+
+	t.Run("with --keep-both the entry can follow, and the folder comes back", func(t *testing.T) {
+		u, dir, raw := setup(t)
+
+		out, err := u.run("", false, raw, "--yes", "--keep-both")
+		require.NoError(t, err)
+		assert.Equal(t, []string{"restored ~/Movies/Project", "restored ~/Movies/Project/raw 2.mov"},
+			undoActions(out, "restored"))
+		assert.Equal(t, "a new take", u.content(raw))
+		assert.Equal(t, "raw", u.content(filepath.Join(dir, "raw 2.mov")))
+	})
+
+	t.Run("what else was named is restored, without the folder", func(t *testing.T) {
+		u, dir, raw := setup(t)
+
+		out, err := u.run("", false, raw, u.report, "--yes")
+		require.NoError(t, err, "what the plan leaves alone is not a failure of the run")
+		assert.Equal(t, []string{"restored ~/Documents/report.pdf"}, undoActions(out, "restored"))
+		assert.Equal(t, []string{"leave in Trash ~/Movies/Project", "leave in Trash ~/Movies/Project/raw.mov"},
+			undoActions(out, "leave in Trash"))
+		assert.NoDirExists(t, dir)
+		assert.Equal(t, 2, inTrash(t, u))
+	})
+}
+
+// Two folders had the same path one after the other and both are in
+// the Trash. Undoing a file that left the first one brings back the
+// first one, with what else was in it.
+func TestUndoBringsBackTheFolderTheEntryCameFrom(t *testing.T) {
+	e := historytest.Ticking(envtest.New(t))
+	engine := safedelete.New(e)
+
+	dir := e.HomePath("Pictures", "album")
+	first := filepath.Join(dir, "first.jpg")
+
+	u := &undoFixture{t: t, env: e}
+	u.put(first, "first")
+	u.put(filepath.Join(dir, "kept.jpg"), "kept")
+
+	historytest.Trash(t, e, engine, first)
+	historytest.Trash(t, e, engine, dir)
+
+	u.put(filepath.Join(dir, "second.jpg"), "second")
+	historytest.Trash(t, e, engine, dir)
+
+	out, err := u.run("", false, first, "--yes")
+	require.NoError(t, err)
+	assert.Equal(t, []string{"restored ~/Pictures/album", "restored ~/Pictures/album/first.jpg"},
+		undoActions(out, "restored"))
+
+	assert.Equal(t, "first", u.content(first))
+	assert.Equal(t, "kept", u.content(filepath.Join(dir, "kept.jpg")), "the folder the file was in")
+	assert.NoFileExists(t, filepath.Join(dir, "second.jpg"), "not the folder that had the name later")
+
+	entries, err := os.ReadDir(e.TrashDir())
+	require.NoError(t, err)
+	require.Len(t, entries, 1, "the later folder is still in the Trash")
+}

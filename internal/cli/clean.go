@@ -135,7 +135,7 @@ func (a *App) items(
 	case len(cmd.StringSlice(pathFlag.Name)) > 0:
 		// Only what the module keeps for --path can be named: the rest
 		// of what it finds goes by rule.
-		err := a.notByPath(s, findings, byPath, cmd)
+		err := a.notByPath(s, findings, rules, byPath, cmd)
 		if err != nil {
 			return nil, err
 		}
@@ -200,13 +200,13 @@ func (a *App) list(s session, checks []safedelete.Check) ([]safedelete.Item, int
 	for _, c := range checks {
 		if c.Err != nil {
 			fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [%s]\n", "leave alone", core.FormatBytes(c.Item.Finding.Size),
-				c.Item.Rule.ID, s.env.Tilde(c.Item.Finding.Path), safedelete.Explain(c.Err))
+				c.Item.Rule.ID, s.shown(c.Item.Finding.Path), why(c.Err))
 
 			continue
 		}
 
 		fmt.Fprintf(a.out, "%-13s %8s  %-22s %s\n", "would "+verb(c.Item.Finding.Disposal),
-			core.FormatBytes(c.Item.Finding.Size), c.Item.Rule.ID, s.env.Tilde(c.Item.Finding.Path))
+			core.FormatBytes(c.Item.Finding.Size), c.Item.Rule.ID, s.shown(c.Item.Finding.Path))
 
 		accepted = append(accepted, c.Item)
 		size += c.Item.Finding.Size
@@ -293,10 +293,10 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 		case safedelete.OutcomeRemoved, safedelete.OutcomeTrashed:
 			done++
 		case safedelete.OutcomeSkipped, safedelete.OutcomeCanceled:
-			note = "  [" + safedelete.Explain(r.Err) + "]"
+			note = "  [" + why(r.Err) + "]"
 		case safedelete.OutcomeFailed, safedelete.OutcomeRefused:
 			failed++
-			note = "  [" + safedelete.Explain(r.Err) + "]"
+			note = "  [" + why(r.Err) + "]"
 			noAccess = noAccess || errors.Is(r.Err, safedelete.ErrNoAccess)
 		}
 
@@ -305,14 +305,14 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 		}
 
 		fmt.Fprintf(a.out, "%-13s %8s  %-22s %s%s\n", label, core.FormatBytes(r.Freed), r.Item.Rule.ID,
-			s.env.Tilde(r.Item.Finding.Path), note)
+			s.shown(r.Item.Finding.Path), note)
 	})
 	if err != nil {
 		return err
 	}
 
 	fmt.Fprintf(a.out, "\nCleaned %s, ≈ %s freed. Log: %s\n", core.Plural(done, "item"),
-		core.FormatBytes(freed), s.env.Tilde(safedelete.LogPath(s.env)))
+		core.FormatBytes(freed), s.shown(safedelete.LogPath(s.env)))
 
 	if noAccess {
 		fmt.Fprintln(a.out, core.FullDiskAccessHint)

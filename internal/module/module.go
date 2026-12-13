@@ -132,7 +132,9 @@ type Scoped interface {
 // Reporter is implemented by a module whose scan is a report to read
 // rather than a list of findings to clean: the disk usage analyzer.
 // 'broom scan' prints the report instead of findings; such a module's
-// Scan returns no findings.
+// Scan returns no findings. out is the output as it is: JSON goes to
+// it exactly, and the text of a report through core.TextWriter(out),
+// with names from the disk through core.Visible.
 type Reporter interface {
 	Report(ctx context.Context, opts ReportOptions, out io.Writer) error
 }
@@ -168,6 +170,10 @@ type CommandContext struct {
 	// the run, the way the scan and clean commands get them.
 	Deps func() (ui.Deps, error)
 	// Out is where the command prints, In where it reads an answer.
+	// Out is the output as it is, so that JSON written to it stays
+	// exact: what the command prints for a person goes through
+	// core.TextWriter(Out), and a name from the disk through
+	// core.Visible, so that a file name cannot redraw the terminal.
 	Out io.Writer
 	In  io.Reader
 	// Interactive reports whether there is a terminal to ask in.

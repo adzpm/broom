@@ -207,6 +207,14 @@ Without `--yes` and without a terminal to answer in, `clean` removes
 nothing and exits with an error. Rules are named with `--rule` only: any
 other argument is an error, not something silently ignored.
 
+A file name may hold a line feed, an escape sequence that clears the
+screen, a mark that turns the direction of the text. What the commands
+print for a person never passes such a character on: a name that has one
+is printed in double quotes with it written out
+(`"~/Downloads/a\x1b[2J\nb"`), on one line, and nothing else that reaches
+the terminal can move the cursor either. `--json` output is for programs
+and holds every name exactly, in the escapes of JSON.
+
 ## Undo
 
 What broom moved to the Trash can be put back. Finder's "Put Back" does
@@ -242,6 +250,14 @@ again.
   back first, with everything in it, and the entry goes into it. The plan
   lists the folder before anything moves. An empty folder is never made
   in place of one that is in the Trash.
+- When the Trash holds several folders that had the same path one after
+  the other, the one that comes back is the one the entry was in: the
+  log tells them apart, the most recent is not taken for it.
+- A folder comes back that way only together with the entry you asked
+  for. If that entry cannot be put back after all (the folder holds
+  something else under its name now), the folder stays in the Trash too,
+  and `broom undo <path>` fails and says why. `--keep-both` restores the
+  entry under a new name, and the folder with it.
 - `--last` is the run you just made. If that run only removed for good,
   there is nothing to undo, and an older run is not restored in its place:
   name it with `--run`.
@@ -304,6 +320,13 @@ same list.
 broom clean --module diskusage --dry-run --path ~/Projects/old-build
 ```
 
+A path may be typed the way the volume finds it and not the way the disk
+spells it: in another letter case, or with an accented letter written as
+one character where the disk has two (`é` and `e` plus accent). broom
+lists and moves the entry under the name the disk has, and two named
+paths of which one lies inside the other are refused together however
+each was typed: they are compared as the entries they are, not as text.
+
 ## Uninstalling applications
 
 Open **Uninstall applications** on the main screen. It lists what is in
@@ -348,6 +371,7 @@ What it refuses, with the reason on screen:
 | Running applications | Quit it, then scan again. The same goes when the process list is unavailable. |
 | Applications you have no right to move | Usually owned by root. Finder can move them to the Trash and asks for the password; what they left then shows up as leftovers of a removed application. |
 | Applications locked in Finder | Untick Locked in Get Info, then scan again. |
+| Applications whose `Info.plist` broom cannot read | The file is broken, too large, or in the old text format (OpenStep), which macOS still reads and broom does not. Without it nothing tells what belongs to the application: it is listed as `Info.plist not read` and left alone, nothing is offered with it, and no leftovers of removed applications are offered while it is installed, because one of them may be its own. |
 | What an application keeps, without the application | Settings and data go only together with the bundle: unticking the application, or a bundle that did not move after all, keeps all of it. |
 | Anything in `/Library` and other system-wide folders | Listed as "needs administrator rights", never removed. |
 | A launch agent that launchd has loaded | broom does not unload agents. Its property list stays, running or not, until you quit the application or switch the agent off in the startup items. |
@@ -384,7 +408,10 @@ named paths go all together or not at all and only orphans can be named.
 `scan` marks what is listed with an application and stays
 (`[stays: shared]`) and does not count it into what the rule takes. A rule
 switched off in the configuration holds for every copy of its
-application.
+application. What is in `/Library` is listed under
+`uninstall-needs-admin` and goes neither by rule nor by path: naming it
+with `--path` is refused with "needs administrator rights, which broom
+does not use".
 
 ## Rules
 
@@ -604,9 +631,13 @@ is bounded too, however often it repeats itself.
 Who made an agent is what its code signature says. broom does not verify
 signatures (`codesign -dv` only displays them), so a name is shown only
 when the chain of certificates is one Apple issues, and wherever it is
-shown (the list, the details, `developer_verified` in the JSON output) it
-is marked `not verified`: a chain of certificates named like Apple's can
-be made by anybody.
+shown (the list, the details) it is marked `not verified`: a chain of
+certificates named like Apple's can be made by anybody. Who made a login
+item is what macOS wrote into its background items store; broom reads
+the name there, verifies nothing either, and marks it `recorded by
+macOS`. In the JSON output `developer_source` says which of the two a
+name is (`code_signature` or `macos_record`); no field says a name was
+verified, because broom verifies none.
 
 Login items and system-wide items are shown, never changed: broom says
 where to switch them (System Settings > General > Login Items &
