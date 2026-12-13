@@ -114,7 +114,9 @@ fill "$L/Preferences/net.portable.tool.plist" 4
 fill "$L/Preferences/com.example.retired.plist" 4
 fill "$L/HTTPStorages/dev.clitools.fetcher/httpstorages.sqlite" 40
 
-# What codesign, Spotlight, mdls and launchd would say here.
+# What codesign, Spotlight and mdls would say here. What launchd has
+# loaded is in launchd.json (scripts/sandbox.sh writes it), for the
+# uninstaller as for the startup items: com.example.editor.sync runs.
 cat > "$ROOT/uninstall.json" <<JSON
 {
   "signatures": {
@@ -130,7 +132,6 @@ cat > "$ROOT/uninstall.json" <<JSON
     "Users/sandbox/Applications/Zed.app": "2026-12-01T08:00:00Z"
   },
   "elsewhere": ["net.portable.tool"],
-  "agents": {"com.example.editor.sync": 4711},
   "commands": ["fetcher"]
 }
 JSON

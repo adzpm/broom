@@ -17,6 +17,7 @@ import (
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/launchd"
 	"github.com/adzpm/broom/internal/modules/uninstall"
 )
 
@@ -533,9 +534,8 @@ func TestCleanLeavesTheListOfALoadedAgent(t *testing.T) {
 	assert.Len(t, lines(dry, "would trash"), 6)
 
 	// Loaded since: the scan marks it, and clean does not take it.
-	require.NoError(t, os.WriteFile(e.SysPath(uninstall.FactsFile), []byte(`{
-		"signatures": {"Applications/Editor.app": {"team": "TEAM123456", "groups": ["TEAM123456.editor"]}},
-		"agents": {"com.example.editor.updater": 0}}`), 0o644))
+	require.NoError(t, os.WriteFile(e.SysPath(launchd.SimFile), []byte(
+		`{"gui": {"com.example.editor.updater": {}}}`), 0o644))
 
 	out, err := run(t, e, "scan", "--module", "uninstall")
 	require.NoError(t, err)

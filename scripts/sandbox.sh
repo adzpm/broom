@@ -406,6 +406,7 @@ cat > "$ROOT/launchd.json" <<JSON
   "user_uuid": "$USER_UUID",
   "gui": {
     "com.example.updater": {"pid": 4711, "path": "$AGENTS/com.example.updater.plist"},
+    "com.example.editor.sync": {"pid": 4714, "path": "$AGENTS/com.example.editor.sync.plist"},
     "com.example.sync": {"last_exit": "0", "path": "$AGENTS/com.example.sync.plist"},
     "org.oldtool.helper": {"last_exit": "78", "path": "$AGENTS/org.oldtool.helper.plist"},
     "com.example.embedded": {"pid": 4712, "path": "$APP/Library/LaunchAgents/com.example.embedded.plist"},
