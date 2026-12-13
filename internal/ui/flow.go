@@ -1,0 +1,563 @@
+package ui
+
+import (
+	"context"
+	"fmt"
+	"sync"
+	"time"
+
+	"charm.land/bubbles/v2/key"
+	"charm.land/bubbles/v2/spinner"
+	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
+
+	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/safedelete"
+)
+
+// FlowConfig describes a cleanup flow to a module's liking.
+type FlowConfig struct {
+	// Title is the screen title.
+	Title string
+	// Rules are the rules the findings refer to.
+	Rules []core.Rule
+	// Scan produces the findings. It runs off the interface goroutine.
+	Scan func(ctx context.Context, emit func(ScanEvent)) ([]core.Finding, error)
+	// Group arranges findings into a tree. Nil groups them by category
+	// and rule, see GroupByRule.
+	Group func(findings []core.Finding, rules map[string]core.Rule) []*Node
+}
+
+type flowState int
+
+const (
+	stateScanning flowState = iota
+	stateReview
+	stateConfirm
+	stateCleaning
+	stateSummary
+)
+
+// refresh is how often progress on screen is updated.
+const refresh = 100 * time.Millisecond
+
+type (
+	tickMsg     struct{ run int }
+	scanDoneMsg struct {
+		run      int
+		findings []core.Finding
+		err      error
+	}
+	cleanDoneMsg struct {
+		results []safedelete.Result
+		err     error
+	}
+)
+
+// FlowKeys are the bindings of a flow, besides those of its tree.
+type FlowKeys struct {
+	Filter, Clean, Rescan, Back, Confirm, Decline, Cancel, Again key.Binding
+	FilterApply, FilterClear                                     key.Binding
+}
+
+func defaultFlowKeys() FlowKeys {
+	return FlowKeys{
+		Filter:  key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "filter")),
+		Clean:   key.NewBinding(key.WithKeys("c"), key.WithHelp("c", "clean selected")),
+		Rescan:  key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "scan again")),
+		Back:    key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
+		Confirm: key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "yes, clean")),
+		Decline: key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n/esc", "go back")),
+		Cancel:  key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", "stop")),
+		Again:   key.NewBinding(key.WithKeys("enter", "r"), key.WithHelp("enter", "scan again")),
+
+		FilterApply: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "keep filter")),
+		FilterClear: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "clear filter")),
+	}
+}
+
+// Flow is the standard screen of a cleaning module: it scans with
+// progress, shows the findings as a checkbox tree with a details pane
+// and a running total, asks for confirmation, removes through the
+// engine with progress, and ends on a summary.
+type Flow struct {
+	cfg   FlowConfig
+	deps  Deps
+	theme Theme
+	keys  FlowKeys
+	rules map[string]core.Rule
+
+	state         flowState
+	width, height int
+	spin          spinner.Model
+	run           int
+	cancel        context.CancelFunc
+
+	// Scanning.
+	progress *scanProgress
+	started  time.Time
+	took     time.Duration
+	scanErr  error
+
+	// Review.
+	findings  []core.Finding
+	tree      *Tree
+	filter    textinput.Model
+	filtering bool
+
+	// Confirmation and cleaning.
+	plan     plan
+	cleaning *cleanProgress
+
+	// Summary.
+	results []safedelete.Result
+	runErr  error
+}
+
+// NewFlow builds a flow. It starts scanning as soon as it is opened.
+func NewFlow(cfg FlowConfig, deps Deps) *Flow {
+	rules := make(map[string]core.Rule, len(cfg.Rules))
+	for _, r := range cfg.Rules {
+		rules[r.ID] = r
+	}
+
+	if cfg.Group == nil {
+		cfg.Group = GroupByRule
+	}
+
+	theme := NewTheme(deps.Dark)
+
+	filter := textinput.New()
+	filter.Prompt = "/ "
+	filter.Placeholder = "name or path"
+
+	return &Flow{
+		cfg:    cfg,
+		deps:   deps,
+		theme:  theme,
+		keys:   defaultFlowKeys(),
+		rules:  rules,
+		spin:   spinner.New(spinner.WithSpinner(spinner.MiniDot)),
+		filter: filter,
+		tree:   NewTree(nil, theme),
+	}
+}
+
+// Init starts the first scan.
+func (f *Flow) Init() tea.Cmd { return f.startScan() }
+
+// Title is the screen title.
+func (f *Flow) Title() string { return f.cfg.Title }
+
+// Capturing reports whether the filter is being typed.
+func (f *Flow) Capturing() bool { return f.filtering }
+
+// Busy reports whether a removal is running.
+func (f *Flow) Busy() bool { return f.state == stateCleaning }
+
+// Status describes the state for the title bar.
+func (f *Flow) Status() string {
+	switch f.state {
+	case stateScanning:
+		return "scanning"
+	case stateReview:
+		return fmt.Sprintf("scanned in %.1fs", f.took.Seconds())
+	case stateConfirm:
+		return "confirm"
+	case stateCleaning:
+		return "cleaning"
+	case stateSummary:
+		return "done"
+	default:
+		return ""
+	}
+}
+
+// Keys lists the bindings of the current state.
+func (f *Flow) Keys() [][]key.Binding {
+	t := f.tree.Keys
+
+	switch f.state {
+	case stateScanning:
+		return [][]key.Binding{{f.keys.Back}}
+	case stateReview:
+		if len(f.findings) == 0 {
+			return [][]key.Binding{{f.keys.Rescan, f.keys.Back}}
+		}
+
+		if f.filtering {
+			return [][]key.Binding{{f.keys.FilterApply, f.keys.FilterClear}}
+		}
+
+		return [][]key.Binding{
+			{t.Toggle, t.Expand, f.keys.Filter, f.keys.Clean},
+			{t.Up, t.Down, t.PageUp, t.PageDown, t.Top, t.Bottom, t.Open, t.Close},
+			{t.All, t.None, f.keys.Rescan, f.keys.Back},
+		}
+	case stateConfirm:
+		return [][]key.Binding{{f.keys.Confirm, f.keys.Decline}}
+	case stateCleaning:
+		return [][]key.Binding{{f.keys.Cancel}}
+	case stateSummary:
+		return [][]key.Binding{{f.keys.Again, f.keys.Back}}
+	default:
+		return nil
+	}
+}
+
+// scanProgress is written by the scan goroutine and read by the view.
+type scanProgress struct {
+	mu          sync.Mutex
+	done, total int
+	current     string
+	found       int
+	bytes       int64
+}
+
+func (p *scanProgress) record(ev ScanEvent) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
+	p.done, p.total = ev.Done, max(ev.Total, p.total)
+	if ev.Current != "" {
+		p.current = ev.Current
+	}
+
+	if ev.Finding != nil {
+		p.found++
+		p.bytes += ev.Finding.Size
+	}
+}
+
+func (p *scanProgress) snapshot() scanProgress {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
+	return scanProgress{done: p.done, total: p.total, current: p.current, found: p.found, bytes: p.bytes}
+}
+
+// cleanProgress is written by the engine goroutine and read by the view.
+type cleanProgress struct {
+	mu          sync.Mutex
+	done, total int
+	freed       int64
+	last        string
+}
+
+func (p *cleanProgress) record(res safedelete.Result) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
+	p.done++
+	p.freed += res.Freed
+	p.last = res.Item.Finding.Path
+}
+
+func (p *cleanProgress) snapshot() cleanProgress {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
+	return cleanProgress{done: p.done, total: p.total, freed: p.freed, last: p.last}
+}
+
+// Update handles a message.
+func (f *Flow) Update(msg tea.Msg) (Screen, tea.Cmd) {
+	switch msg := msg.(type) {
+	case tea.BackgroundColorMsg:
+		f.theme = NewTheme(msg.IsDark())
+		f.tree.SetTheme(f.theme)
+
+		return f, nil
+	case spinner.TickMsg:
+		if f.state != stateScanning && f.state != stateCleaning {
+			return f, nil
+		}
+
+		var cmd tea.Cmd
+
+		f.spin, cmd = f.spin.Update(msg)
+
+		return f, cmd
+	case tickMsg:
+		if msg.run != f.run || (f.state != stateScanning && f.state != stateCleaning) {
+			return f, nil
+		}
+
+		return f, f.tick()
+	case scanDoneMsg:
+		return f.scanDone(msg)
+	case cleanDoneMsg:
+		f.results, f.runErr = msg.results, msg.err
+		f.state = stateSummary
+
+		return f, nil
+	case tea.KeyPressMsg:
+		return f.key(msg)
+	}
+
+	if f.filtering {
+		var cmd tea.Cmd
+
+		f.filter, cmd = f.filter.Update(msg)
+
+		return f, cmd
+	}
+
+	return f, nil
+}
+
+func (f *Flow) tick() tea.Cmd {
+	run := f.run
+
+	return tea.Tick(refresh, func(time.Time) tea.Msg { return tickMsg{run: run} })
+}
+
+func (f *Flow) startScan() tea.Cmd {
+	if f.cancel != nil {
+		f.cancel()
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+
+	f.cancel = cancel
+	f.run++
+	f.state = stateScanning
+	f.progress = &scanProgress{}
+	f.started = f.deps.Env.Now()
+	f.scanErr = nil
+	f.filtering = false
+	f.filter.SetValue("")
+
+	run, progress, scan := f.run, f.progress, f.cfg.Scan
+
+	return tea.Batch(f.spin.Tick, f.tick(), func() tea.Msg {
+		findings, err := scan(ctx, progress.record)
+
+		return scanDoneMsg{run: run, findings: findings, err: err}
+	})
+}
+
+func (f *Flow) startClean() tea.Cmd {
+	ctx, cancel := context.WithCancel(context.Background())
+
+	f.cancel = cancel
+	f.run++
+	f.state = stateCleaning
+	f.cleaning = &cleanProgress{total: len(f.plan.items)}
+
+	items, progress, engine := f.plan.items, f.cleaning, f.deps.Engine
+
+	return tea.Batch(f.spin.Tick, f.tick(), func() tea.Msg {
+		results, err := engine.Execute(ctx, items, progress.record)
+
+		return cleanDoneMsg{results: results, err: err}
+	})
+}
+
+func (f *Flow) scanDone(msg scanDoneMsg) (Screen, tea.Cmd) {
+	if msg.run != f.run || f.state != stateScanning {
+		return f, nil // a scan that was canceled or replaced
+	}
+
+	f.took = f.deps.Env.Now().Sub(f.started)
+	f.scanErr = msg.err
+	f.findings = msg.findings
+	f.tree = NewTree(f.cfg.Group(f.findings, f.rules), f.theme)
+	f.state = stateReview
+
+	return f, nil
+}
+
+func (f *Flow) key(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
+	switch f.state {
+	case stateScanning:
+		if key.Matches(msg, f.keys.Back) {
+			f.cancel()
+
+			return f, Back
+		}
+	case stateReview:
+		return f.reviewKey(msg)
+	case stateConfirm:
+		switch {
+		case key.Matches(msg, f.keys.Confirm):
+			if len(f.plan.items) == 0 {
+				return f, nil // everything was refused: nothing to say yes to
+			}
+
+			return f, f.startClean()
+		case key.Matches(msg, f.keys.Decline):
+			f.state = stateReview
+		}
+	case stateCleaning:
+		if key.Matches(msg, f.keys.Cancel) {
+			f.cancel() // the engine finishes the entry in hand, then stops
+		}
+	case stateSummary:
+		switch {
+		case key.Matches(msg, f.keys.Again):
+			return f, f.startScan()
+		case key.Matches(msg, f.keys.Back):
+			return f, Back
+		}
+	}
+
+	return f, nil
+}
+
+func (f *Flow) reviewKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
+	if f.filtering {
+		return f.filterKey(msg)
+	}
+
+	switch {
+	case key.Matches(msg, f.keys.Back):
+		if f.tree.Filter() != "" {
+			f.filter.SetValue("")
+			f.tree.SetFilter("")
+
+			return f, nil
+		}
+
+		return f, Back
+	case key.Matches(msg, f.keys.Rescan):
+		return f, f.startScan()
+	case len(f.findings) == 0:
+		return f, nil
+	case key.Matches(msg, f.keys.Filter):
+		f.filtering = true
+
+		return f, f.filter.Focus()
+	case key.Matches(msg, f.keys.Clean):
+		f.plan = f.makePlan()
+		if len(f.plan.items) > 0 || len(f.plan.refused) > 0 {
+			f.state = stateConfirm
+		}
+
+		return f, nil
+	}
+
+	f.tree.Update(msg)
+
+	return f, nil
+}
+
+func (f *Flow) filterKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
+	switch {
+	case key.Matches(msg, f.keys.FilterApply):
+		f.filtering = false
+		f.filter.Blur()
+
+		return f, nil
+	case key.Matches(msg, f.keys.FilterClear):
+		f.filtering = false
+		f.filter.Blur()
+		f.filter.SetValue("")
+		f.tree.SetFilter("")
+
+		return f, nil
+	}
+
+	var cmd tea.Cmd
+
+	f.filter, cmd = f.filter.Update(msg)
+	f.tree.SetFilter(f.filter.Value())
+
+	return f, cmd
+}
+
+// plan is what the user is asked to confirm: exactly the items the
+// engine will be handed, and the ones it already refuses.
+type plan struct {
+	items   []safedelete.Item
+	refused []safedelete.Check
+}
+
+// makePlan asks the engine about every checked finding.
+func (f *Flow) makePlan() plan {
+	var items []safedelete.Item
+
+	for _, n := range f.tree.Checked() {
+		finding, ok := n.Data.(*core.Finding)
+		if !ok {
+			continue
+		}
+
+		items = append(items, safedelete.Item{Rule: f.rules[finding.RuleID], Finding: *finding})
+	}
+
+	var p plan
+
+	for _, check := range f.deps.Engine.Plan(items) {
+		if check.Err != nil {
+			p.refused = append(p.refused, check)
+
+			continue
+		}
+
+		p.items = append(p.items, check.Item)
+	}
+
+	return p
+}
+
+// GroupByRule arranges findings as category, rule, finding. Categories
+// and rules keep the order in which the findings arrive. Caution
+// findings and findings of running applications are reserved: nothing
+// checks them unless the user points at them.
+func GroupByRule(findings []core.Finding, rules map[string]core.Rule) []*Node {
+	var roots []*Node
+
+	categories := make(map[string]*Node)
+	groups := make(map[string]*Node)
+
+	for i := range findings {
+		finding := &findings[i]
+		rule := rules[finding.RuleID]
+
+		cat, ok := categories[rule.Category]
+		if !ok {
+			cat = &Node{Label: rule.Category, Expanded: true}
+			categories[rule.Category] = cat
+			roots = append(roots, cat)
+		}
+
+		group, ok := groups[rule.ID]
+		if !ok {
+			group = &Node{Label: rule.Title, Data: &rule}
+			if rule.Risk == core.RiskCaution {
+				group.Badge, group.Tone = "caution", ToneWarn
+			}
+
+			groups[rule.ID] = group
+			cat.Children = append(cat.Children, group)
+		}
+
+		group.Children = append(group.Children, findingNode(finding))
+	}
+
+	return roots
+}
+
+func findingNode(f *core.Finding) *Node {
+	n := &Node{
+		Label:    f.Label(),
+		Search:   f.Path,
+		Size:     f.Size,
+		Data:     f,
+		Disabled: !f.Selectable(),
+		Reserved: !f.Preselected(),
+		Checked:  f.Preselected(),
+	}
+
+	switch {
+	case f.Access == core.AccessNone:
+		n.Badge, n.Tone = "no access", ToneBad
+	case f.RunningApp != "":
+		n.Badge, n.Tone = "in use", ToneWarn
+	case f.Access == core.AccessPartial:
+		n.Badge, n.Tone = "partly readable", ToneWarn
+	}
+
+	return n
+}

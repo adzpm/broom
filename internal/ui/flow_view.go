@@ -1,0 +1,492 @@
+package ui
+
+import (
+	"errors"
+	"fmt"
+	"strings"
+
+	"charm.land/lipgloss/v2"
+
+	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/safedelete"
+)
+
+const (
+	// wideLayout is the width from which details sit beside the tree.
+	wideLayout = 118
+	// sideWidth is the width of the details pane in the wide layout.
+	sideWidth = 46
+	// detailRows is the height of the details pane below the tree.
+	detailRows = 6
+	// margin is the left indent of text blocks.
+	margin = "  "
+)
+
+// View renders the flow into width by height.
+func (f *Flow) View(width, height int) string {
+	f.width, f.height = width, height
+
+	var lines []string
+
+	switch f.state {
+	case stateScanning:
+		lines = f.viewScanning()
+	case stateReview:
+		return f.viewReview()
+	case stateConfirm:
+		lines = f.viewConfirm()
+	case stateCleaning:
+		lines = f.viewCleaning()
+	case stateSummary:
+		lines = f.viewSummary()
+	}
+
+	return Box(lines, width, height)
+}
+
+// textWidth is the width left for text between the margins.
+func (f *Flow) textWidth() int {
+	return f.width - len(margin) - len(margin)
+}
+
+func (f *Flow) barWidth() int {
+	const widest = 60
+
+	return min(f.textWidth(), widest)
+}
+
+func (f *Flow) viewScanning() []string {
+	p := f.progress.snapshot()
+	th := f.theme
+
+	fraction := 0.0
+	if p.total > 0 {
+		fraction = float64(p.done) / float64(p.total)
+	}
+
+	return []string{
+		"",
+		margin + f.spin.View() + " " + th.Title.Render("Scanning") + th.Muted.Render("  nothing is changed on disk"),
+		"",
+		margin + th.Bar(f.barWidth(), fraction),
+		margin + th.Muted.Render(fmt.Sprintf("%d of %d entries measured", p.done, p.total)),
+		"",
+		margin + fmt.Sprintf("Found %s, %s so far", core.Plural(p.found, "item"), core.FormatBytes(p.bytes)),
+		margin + th.Muted.Render(p.current),
+	}
+}
+
+func (f *Flow) viewReview() string {
+	th := f.theme
+
+	if len(f.findings) == 0 {
+		lines := []string{"", margin + th.Title.Render("Nothing to clean."), ""}
+		if f.scanErr != nil {
+			lines = []string{
+				"", margin + th.Bad.Render("The scan failed: "+f.scanErr.Error()), "",
+			}
+		}
+
+		return Box(lines, f.width, f.height)
+	}
+
+	bottom := f.totalsLine()
+
+	if f.width >= wideLayout {
+		// One column for the separator, one for the gap after it; one
+		// row each for the line and the totals below.
+		const sideText = sideWidth - 2
+
+		treeWidth := f.width - sideWidth - 1
+		bodyHeight := f.height - 1 - 1
+
+		f.tree.SetSize(treeWidth, bodyHeight)
+
+		side := Box(f.details(sideText), sideText, bodyHeight)
+		sep := strings.TrimSuffix(strings.Repeat(th.Rule.Render("│")+"\n", bodyHeight), "\n")
+
+		body := lipgloss.JoinHorizontal(lipgloss.Top, f.tree.View(), sep, " ", side)
+		lines := append(strings.Split(body, "\n"), th.Line(f.width), bottom)
+
+		return Box(lines, f.width, f.height)
+	}
+
+	// Two separators and the totals line are fixed; the tree and the
+	// details share the rest, the tree first.
+	const (
+		fixedRows = 3
+		minTree   = 3
+	)
+
+	avail := max(f.height-fixedRows, 1)
+	treeHeight := max(avail-detailRows, min(avail, minTree))
+	detailHeight := avail - treeHeight
+
+	f.tree.SetSize(f.width, treeHeight)
+
+	lines := strings.Split(f.tree.View(), "\n")
+	lines = append(lines, th.Line(f.width))
+
+	if detailHeight > 0 {
+		lines = append(lines, strings.Split(Box(f.details(f.width), f.width, detailHeight), "\n")...)
+	}
+
+	lines = append(lines, th.Line(f.width), bottom)
+
+	return Box(lines, f.width, f.height)
+}
+
+// totalsLine is the running total of the selection, or the filter
+// while it is being typed.
+func (f *Flow) totalsLine() string {
+	th := f.theme
+
+	if f.filtering {
+		return " " + f.filter.View()
+	}
+
+	checked, total, size, _ := f.tree.Totals()
+
+	line := " " + th.Title.Render(fmt.Sprintf("Selected %d of %d", checked, total)) +
+		th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(size))
+
+	if filter := f.tree.Filter(); filter != "" {
+		line += th.Muted.Render("   filter: ") + filter + th.Muted.Render(" (esc clears)")
+	}
+
+	return line
+}
+
+// details describes the node under the cursor, for a pane of the
+// given width.
+func (f *Flow) details(width int) []string {
+	th := f.theme
+
+	n := f.tree.Current()
+	if n == nil {
+		return nil
+	}
+
+	var lines []string
+
+	add := func(text string) {
+		for _, l := range Wrap(text, width-len(margin)) {
+			lines = append(lines, margin+l)
+		}
+	}
+
+	switch data := n.Data.(type) {
+	case *core.Finding:
+		rule := f.rules[data.RuleID]
+
+		add(th.Title.Render(rule.Title) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
+			th.Muted.Render(" · "+disposalPhrase(data.Disposal)))
+		add(f.deps.Env.Tilde(data.Path))
+
+		if data.Risk == core.RiskCaution {
+			add(th.Warn.Render(rule.Caution))
+		}
+
+		switch {
+		case data.Note != "":
+			add(th.Warn.Render(data.Note))
+		case data.RunningApp != "":
+			add(th.Warn.Render(data.RunningApp + " is running and may be using this. It is not selected for you."))
+		case data.Risk != core.RiskCaution:
+			add(th.Muted.Render(rule.Description))
+		}
+	case *core.Rule:
+		add(th.Title.Render(data.Title) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
+			th.Muted.Render(" · "+disposalPhrase(data.Disposal)))
+		add(data.Description)
+
+		if data.Risk == core.RiskCaution {
+			add(th.Warn.Render(data.Caution))
+		}
+
+		for _, root := range data.Roots {
+			add(th.Muted.Render(f.deps.Env.Tilde(root.Path)))
+		}
+	default:
+		_, total, _, size := n.Totals()
+
+		add(th.Title.Render(n.Label))
+		add(th.Muted.Render(fmt.Sprintf("%s, %s in %s", core.Plural(total, "item"), core.FormatBytes(size),
+			core.Plural(len(n.Children), "rule"))))
+	}
+
+	return lines
+}
+
+func (f *Flow) riskLabel(risk core.Risk) string {
+	if risk == core.RiskCaution {
+		return f.theme.Warn.Render("caution")
+	}
+
+	return f.theme.Good.Render("safe")
+}
+
+func disposalPhrase(d core.Disposal) string {
+	if d == core.DisposalTrash {
+		return "moved to Trash"
+	}
+
+	return "removed permanently"
+}
+
+// confirmation is what the confirmation screen says about a plan.
+type confirmation struct {
+	permanent, trashed       int
+	permanentSize, trashSize int64
+	// cautions are the loss sentences of the caution rules involved.
+	cautions []string
+	// running are the applications in use whose data is involved.
+	running []string
+}
+
+func summarize(items []safedelete.Item) confirmation {
+	var c confirmation
+
+	seen := make(map[string]bool)
+
+	for _, it := range items {
+		if it.Finding.Disposal == core.DisposalTrash {
+			c.trashed++
+			c.trashSize += it.Finding.Size
+		} else {
+			c.permanent++
+			c.permanentSize += it.Finding.Size
+		}
+
+		if it.Finding.Risk == core.RiskCaution && !seen["rule:"+it.Rule.ID] {
+			seen["rule:"+it.Rule.ID] = true
+
+			c.cautions = append(c.cautions, it.Rule.Title+": "+it.Rule.Caution)
+		}
+
+		if app := it.Finding.RunningApp; app != "" && !seen["app:"+app] {
+			seen["app:"+app] = true
+
+			c.running = append(c.running, app)
+		}
+	}
+
+	return c
+}
+
+func (f *Flow) viewConfirm() []string {
+	th := f.theme
+	c := summarize(f.plan.items)
+	total := c.permanent + c.trashed
+
+	lines := []string{
+		"",
+		margin + th.Title.Render("Clean "+core.Plural(total, "item")) + th.Muted.Render(" · ") +
+			th.Accent.Render("≈ "+core.FormatBytes(c.permanentSize+c.trashSize)),
+		"",
+	}
+
+	if c.permanent > 0 {
+		lines = append(lines, margin+fmt.Sprintf("%-22s %-11s ≈ %s", "Removed permanently",
+			core.Plural(c.permanent, "item"), core.FormatBytes(c.permanentSize)))
+	}
+
+	if c.trashed > 0 {
+		lines = append(lines, margin+fmt.Sprintf("%-22s %-11s ≈ %s", "Moved to Trash",
+			core.Plural(c.trashed, "item"), core.FormatBytes(c.trashSize)))
+	}
+
+	lines = append(lines, "")
+
+	warn := func(text string) {
+		for i, l := range Wrap(text, f.textWidth()-len(warnMark)) {
+			prefix := strings.Repeat(" ", len(warnMark))
+			if i == 0 {
+				prefix = warnMark
+			}
+
+			lines = append(lines, margin+th.Warn.Render(prefix+l))
+		}
+	}
+
+	for _, caution := range c.cautions {
+		warn(caution)
+	}
+
+	if len(c.running) > 0 {
+		warn("In use right now: " + strings.Join(c.running, ", ") + ". Quit first for a clean result.")
+	}
+
+	if n := len(f.plan.refused); n > 0 {
+		warn(fmt.Sprintf("%s will be left alone: %s", core.Plural(n, "item"), reasons(f.plan.refused)))
+	}
+
+	if total == 0 {
+		return append(lines, margin+th.Muted.Render("Nothing left to clean. Press n to go back."))
+	}
+
+	if lines[len(lines)-1] != "" {
+		lines = append(lines, "")
+	}
+
+	return append(lines,
+		margin+th.Muted.Render("Sizes are estimates. Every removal is written to the log."),
+		"",
+		margin+th.Key.Render("y")+"  clean now    "+th.Key.Render("n")+th.Muted.Render(" / ")+
+			th.Key.Render("esc")+"  go back",
+	)
+}
+
+// warnMark starts a warning line.
+const warnMark = "! "
+
+// reasons summarizes why checks failed, most common first.
+func reasons(checks []safedelete.Check) string {
+	counts := make(map[string]int)
+
+	var order []string
+
+	for _, c := range checks {
+		text := safedelete.Explain(c.Err)
+		if counts[text] == 0 {
+			order = append(order, text)
+		}
+
+		counts[text]++
+	}
+
+	return strings.Join(order, "; ")
+}
+
+func (f *Flow) viewCleaning() []string {
+	p := f.cleaning.snapshot()
+	th := f.theme
+
+	fraction := 0.0
+	if p.total > 0 {
+		fraction = float64(p.done) / float64(p.total)
+	}
+
+	return []string{
+		"",
+		margin + f.spin.View() + " " + th.Title.Render("Cleaning"),
+		"",
+		margin + th.Bar(f.barWidth(), fraction),
+		margin + th.Muted.Render(fmt.Sprintf("%d of %d items", p.done, p.total)),
+		"",
+		margin + "Freed so far ≈ " + core.FormatBytes(p.freed),
+		margin + th.Muted.Render(f.deps.Env.Tilde(p.last)),
+	}
+}
+
+// outcome counts the results of a run.
+type outcome struct {
+	freed, trashedSize                  int64
+	removed, trashed, skipped, canceled int
+	failed                              []safedelete.Result
+}
+
+func tally(results []safedelete.Result) outcome {
+	var o outcome
+
+	for _, r := range results {
+		switch r.Outcome {
+		case safedelete.OutcomeRemoved:
+			o.removed++
+			o.freed += r.Freed
+		case safedelete.OutcomeTrashed:
+			o.trashed++
+			o.trashedSize += r.Freed
+		case safedelete.OutcomeSkipped:
+			o.skipped++
+		case safedelete.OutcomeCanceled:
+			o.canceled++
+		case safedelete.OutcomeFailed, safedelete.OutcomeRefused:
+			o.failed = append(o.failed, r)
+			o.freed += r.Freed // a directory that went only in part
+		}
+	}
+
+	return o
+}
+
+func (f *Flow) viewSummary() []string {
+	th := f.theme
+
+	if f.runErr != nil {
+		return []string{
+			"",
+			margin + th.Bad.Render("Nothing was removed."),
+			margin + f.runErr.Error(),
+		}
+	}
+
+	o := tally(f.results)
+	freed := th.Muted.Render(" · ") + th.Accent.Render("≈ "+core.FormatBytes(o.freed)+" freed")
+
+	head := th.Good.Render("Done") + freed
+	if len(o.failed) > 0 || o.canceled > 0 {
+		head = th.Warn.Render("Finished with problems") + freed
+	}
+
+	lines := []string{"", margin + head, ""}
+
+	row := func(label string, n int, note string) {
+		if n > 0 {
+			lines = append(lines,
+				margin+fmt.Sprintf("%-10s %-10s %s", label, core.Plural(n, "item"), th.Muted.Render(note)))
+		}
+	}
+
+	row("Removed", o.removed, "")
+	row("Trashed", o.trashed, "≈ "+core.FormatBytes(o.trashedSize)+" now in the Trash")
+	row("Skipped", o.skipped, "already gone")
+	row("Canceled", o.canceled, "not touched")
+	row("Failed", len(o.failed), "")
+
+	// Leave room for the access hint and the log line below.
+	const reserved = 5
+
+	lines = append(lines, f.failures(o.failed, max(f.height-len(lines)-reserved, 1))...)
+	lines = append(lines, "")
+
+	if noAccess(o.failed) {
+		for _, l := range Wrap(core.FullDiskAccessHint, f.textWidth()) {
+			lines = append(lines, margin+th.Warn.Render(l))
+		}
+
+		lines = append(lines, "")
+	}
+
+	return append(lines,
+		margin+th.Muted.Render("Freed space is an estimate. Log: "+f.deps.Env.Tilde(safedelete.LogPath(f.deps.Env))),
+	)
+}
+
+// failures lists what failed and why, in at most room lines.
+func (f *Flow) failures(failed []safedelete.Result, room int) []string {
+	th := f.theme
+	lines := make([]string, 0, min(len(failed), room))
+
+	for i, r := range failed {
+		if i == room-1 && len(failed) > room {
+			return append(lines, margin+th.Muted.Render(fmt.Sprintf("  and %d more, see the log", len(failed)-i)))
+		}
+
+		lines = append(lines, margin+margin+th.Bad.Render(f.deps.Env.Tilde(r.Item.Finding.Path))+
+			th.Muted.Render(" · "+safedelete.Explain(r.Err)))
+	}
+
+	return lines
+}
+
+// noAccess reports whether any result failed for lack of access.
+func noAccess(results []safedelete.Result) bool {
+	for _, r := range results {
+		if errors.Is(r.Err, safedelete.ErrNoAccess) {
+			return true
+		}
+	}
+
+	return false
+}

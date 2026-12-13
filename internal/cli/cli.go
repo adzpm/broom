@@ -1,0 +1,225 @@
+// Package cli wires the modules, the engine and the terminal
+// interface into the command tree.
+package cli
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+
+	tea "charm.land/bubbletea/v2"
+	"github.com/urfave/cli/v3"
+	"golang.org/x/term"
+
+	"github.com/adzpm/broom/internal/config"
+	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/module"
+	"github.com/adzpm/broom/internal/registry"
+	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/shell"
+	"github.com/adzpm/broom/internal/ui"
+)
+
+// Errors of the command line.
+var (
+	// ErrNotATerminal is returned when the interface is asked for
+	// without a terminal to draw it in.
+	ErrNotATerminal = errors.New("not a terminal: use the scan, clean and rules commands, see --help")
+	// ErrNeedYes is returned when clean would have to ask and cannot.
+	ErrNeedYes = errors.New("nothing was removed: pass --yes to clean without a terminal to confirm in")
+	// ErrDeclined is returned when the user answers no.
+	ErrDeclined = errors.New("nothing was removed")
+	// ErrUnknownModule is returned for a --module that does not exist.
+	ErrUnknownModule = errors.New("unknown module")
+	// ErrUnknownRule is returned for a --rule that does not exist.
+	ErrUnknownRule = errors.New("unknown rule")
+	// ErrSomeFailed is returned when clean could not remove everything.
+	ErrSomeFailed = errors.New("some items could not be removed")
+)
+
+var (
+	jsonFlag = &cli.BoolFlag{
+		Name:  "json",
+		Usage: "print machine-readable JSON",
+	}
+
+	moduleFlag = &cli.StringFlag{
+		Name:    "module",
+		Aliases: []string{"m"},
+		Value:   "junk",
+		Usage:   "module to work with",
+	}
+
+	dryRunFlag = &cli.BoolFlag{
+		Name:    "dry-run",
+		Aliases: []string{"n"},
+		Usage:   "list what would be removed and remove nothing",
+	}
+
+	yesFlag = &cli.BoolFlag{
+		Name:    "yes",
+		Aliases: []string{"y"},
+		Usage:   "remove without asking",
+	}
+
+	ruleFlag = &cli.StringSliceFlag{
+		Name:    "rule",
+		Aliases: []string{"r"},
+		Usage:   "clean only this rule; repeat for several (see 'broom rules')",
+	}
+
+	includeRunningFlag = &cli.BoolFlag{
+		Name:  "include-running",
+		Usage: "also clean data of applications that are running",
+	}
+)
+
+// App holds what the commands work with.
+type App struct {
+	env     func() (env.Env, error)
+	modules []module.Module
+	out     io.Writer
+	in      io.Reader
+	// interactive reports whether there is a terminal to ask in.
+	interactive func() bool
+}
+
+// Option customizes an App.
+type Option func(*App)
+
+// WithEnv fixes the environment instead of detecting the machine's.
+func WithEnv(e env.Env) Option {
+	return func(a *App) { a.env = func() (env.Env, error) { return e, nil } }
+}
+
+// WithOutput redirects what the commands print.
+func WithOutput(w io.Writer) Option {
+	return func(a *App) { a.out = w }
+}
+
+// WithInput replaces standard input and tells whether it is a
+// terminal someone can answer in.
+func WithInput(r io.Reader, interactive bool) Option {
+	return func(a *App) {
+		a.in = r
+		a.interactive = func() bool { return interactive }
+	}
+}
+
+// WithModules replaces the registered modules.
+func WithModules(modules ...module.Module) Option {
+	return func(a *App) { a.modules = modules }
+}
+
+// New creates the application.
+func New(opts ...Option) *App {
+	a := &App{
+		env:     env.System,
+		modules: registry.Modules(),
+		out:     os.Stdout,
+		in:      os.Stdin,
+		interactive: func() bool {
+			return term.IsTerminal(int(os.Stdin.Fd())) && term.IsTerminal(int(os.Stdout.Fd()))
+		},
+	}
+
+	for _, opt := range opts {
+		opt(a)
+	}
+
+	return a
+}
+
+// Root builds the command tree.
+func (a *App) Root() *cli.Command {
+	return &cli.Command{
+		Name:  shell.Name,
+		Usage: "sweep junk off a Mac, after showing what would go",
+		Description: "Without a command, broom opens its terminal interface.\n" +
+			"Nothing is ever removed before it was listed and confirmed:\n" +
+			"interactively, or with --yes on the command line.",
+		Writer: a.out,
+		Action: a.Interface,
+		Commands: []*cli.Command{
+			{
+				Name:   "scan",
+				Usage:  "list what could be cleaned; changes nothing",
+				Flags:  []cli.Flag{jsonFlag, moduleFlag},
+				Action: a.Scan,
+			},
+			{
+				Name:  "clean",
+				Usage: "remove what a scan finds",
+				Description: "Without --rule, cleans what the interface would preselect: safe rules,\n" +
+					"nothing that belongs to a running application. With --rule, cleans exactly\n" +
+					"those rules, caution ones included.\n\n" +
+					"Removes nothing unless --yes is given or the question is answered in a terminal.",
+				Flags:  []cli.Flag{dryRunFlag, yesFlag, ruleFlag, includeRunningFlag, moduleFlag},
+				Action: a.Clean,
+			},
+			{
+				Name:   "rules",
+				Usage:  "list the rules",
+				Flags:  []cli.Flag{jsonFlag, moduleFlag},
+				Action: a.Rules,
+			},
+		},
+	}
+}
+
+// session is everything one command run needs.
+type session struct {
+	env    env.Env
+	cfg    config.Config
+	engine *safedelete.Engine
+}
+
+// Interface opens the terminal interface.
+func (a *App) Interface(ctx context.Context, cmd *cli.Command) error {
+	if cmd.Args().Present() {
+		return fmt.Errorf("unknown command %q, see --help", cmd.Args().First()) //nolint:err113 // carries the argument
+	}
+
+	if !a.interactive() {
+		return ErrNotATerminal
+	}
+
+	s, err := a.session()
+	if err != nil {
+		return err
+	}
+
+	deps := ui.Deps{Env: s.env, Config: s.cfg, Engine: s.engine, Dark: true}
+
+	_, err = tea.NewProgram(shell.New(a.modules, deps), tea.WithContext(ctx)).Run()
+
+	return err
+}
+
+func (a *App) session() (session, error) {
+	e, err := a.env()
+	if err != nil {
+		return session{}, err
+	}
+
+	cfg, err := config.Load(e)
+	if err != nil {
+		return session{}, err
+	}
+
+	return session{env: e, cfg: cfg, engine: safedelete.New(e, safedelete.WithExclusions(cfg.Exclude))}, nil
+}
+
+func (a *App) module(cmd *cli.Command) (module.Module, error) {
+	id := cmd.String(moduleFlag.Name)
+
+	for _, m := range a.modules {
+		if m.Info().ID == id {
+			return m, nil
+		}
+	}
+
+	return nil, fmt.Errorf("%w %q", ErrUnknownModule, id)
+}

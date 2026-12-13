@@ -1,0 +1,54 @@
+// Command broom is a terminal cleaner for macOS.
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"os/signal"
+	"runtime/debug"
+	"syscall"
+
+	"github.com/adzpm/broom/internal/cli"
+)
+
+// devVersion is the placeholder of a build nobody stamped.
+const devVersion = "dev"
+
+// version is stamped by the release build via
+// -ldflags "-X main.version=v1.2.3".
+var version = devVersion
+
+func main() {
+	root := cli.New().Root()
+	root.Version = resolveVersion(version, debug.ReadBuildInfo)
+
+	// An interrupt cancels the context: a running clean finishes the
+	// entry in hand, logs the rest as canceled, and stops.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+
+	err := root.Run(ctx, os.Args)
+
+	stop()
+
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
+	}
+}
+
+// resolveVersion prefers the stamped version and falls back to the
+// module version recorded by the Go toolchain, so that binaries from
+// "go install ...@v1.2.3" report their real version instead of "dev".
+func resolveVersion(stamped string, readBuildInfo func() (*debug.BuildInfo, bool)) string {
+	if stamped != devVersion {
+		return stamped
+	}
+
+	info, ok := readBuildInfo()
+	if !ok || info.Main.Version == "" || info.Main.Version == "(devel)" {
+		return stamped
+	}
+
+	return info.Main.Version
+}

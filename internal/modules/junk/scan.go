@@ -1,0 +1,353 @@
+package junk
+
+import (
+	"cmp"
+	"context"
+	"os"
+	"path"
+	"path/filepath"
+	"runtime"
+	"slices"
+	"strings"
+	"sync"
+
+	"github.com/adzpm/broom/internal/config"
+	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/fsscan"
+	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/ui"
+)
+
+// ModuleID is the identifier of the junk module.
+const ModuleID = "junk"
+
+// maxWorkers bounds how many entries are measured at once. Measuring
+// is disk-bound; more workers than this only add contention.
+const maxWorkers = 8
+
+// candidate is an entry found by a rule, before it is measured.
+type candidate struct {
+	spec  *spec
+	order int
+	path  string
+	name  string
+	// denied is set when the entry stands for a directory the scan was
+	// not allowed to list.
+	denied bool
+}
+
+// scan runs every enabled rule and returns the findings in display
+// order: rules as declared, entries by size, largest first.
+func scan(
+	ctx context.Context, e env.Env, cfg config.Config, emit func(ui.ScanEvent),
+) ([]core.Finding, error) {
+	all := specs(e)
+
+	// A failure to list processes must not stop a scan; without the
+	// list nothing is marked as running, and nothing is preselected
+	// that belongs to an application (see finding).
+	running, runErr := e.Running(ctx)
+
+	var cands []candidate
+
+	for i := range all {
+		s := &all[i]
+		if !cfg.Enabled(s.ID) || s.RequiresAdmin {
+			continue
+		}
+
+		for _, c := range s.candidates(all) {
+			if cfg.Excludes(c.path) {
+				continue
+			}
+
+			c.order = i
+			cands = append(cands, c)
+		}
+	}
+
+	emit(ui.ScanEvent{Total: len(cands)})
+
+	findings, err := measure(ctx, cands, running, runErr != nil, emit)
+	if err != nil {
+		return nil, err
+	}
+
+	order := make(map[string]int, len(all))
+	for i := range all {
+		order[all[i].ID] = i
+	}
+
+	slices.SortStableFunc(findings, func(a, b core.Finding) int {
+		return cmp.Or(
+			cmp.Compare(order[a.RuleID], order[b.RuleID]),
+			cmp.Compare(b.Size, a.Size),
+			cmp.Compare(a.Path, b.Path),
+		)
+	})
+
+	return findings, nil
+}
+
+// measure sizes the candidates concurrently.
+func measure(
+	ctx context.Context, cands []candidate, running env.Snapshot, blind bool, emit func(ui.ScanEvent),
+) ([]core.Finding, error) {
+	var (
+		mu       sync.Mutex
+		findings []core.Finding
+		done     int
+		wg       sync.WaitGroup
+	)
+
+	links := fsscan.NewLinks()
+	jobs := make(chan candidate)
+
+	for range min(maxWorkers, runtime.NumCPU()) {
+		wg.Go(func() {
+			for c := range jobs {
+				f, ok := c.finding(ctx, links, running, blind)
+
+				mu.Lock()
+
+				done++
+				ev := ui.ScanEvent{Done: done, Total: len(cands), Current: c.spec.Title}
+
+				if ok {
+					findings = append(findings, f)
+					ev.Finding = &f
+				}
+
+				emit(ev)
+				mu.Unlock()
+			}
+		})
+	}
+
+feed:
+	for _, c := range cands {
+		select {
+		case jobs <- c:
+		case <-ctx.Done():
+			break feed
+		}
+	}
+
+	close(jobs)
+	wg.Wait()
+
+	if ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
+
+	return findings, nil
+}
+
+// finding measures a candidate. It reports false for entries that
+// vanished or occupy nothing.
+func (c candidate) finding(
+	ctx context.Context, links *fsscan.Links, running env.Snapshot, blind bool,
+) (core.Finding, bool) {
+	f := core.Finding{
+		Module:   ModuleID,
+		RuleID:   c.spec.ID,
+		Path:     c.path,
+		Name:     c.name,
+		Risk:     c.spec.Risk,
+		Disposal: c.spec.Disposal,
+	}
+
+	if c.denied {
+		f.Access = core.AccessNone
+		f.Note = core.FullDiskAccessHint
+
+		return f, true
+	}
+
+	stamp, err := safedelete.Stamp(c.path)
+	if err != nil {
+		return c.unreadable(f, err)
+	}
+
+	usage, err := fsscan.Measure(ctx, c.path, links)
+	if err != nil {
+		return c.unreadable(f, err)
+	}
+
+	if usage.Bytes == 0 && usage.Denied == 0 {
+		return f, false
+	}
+
+	f.Stamp = stamp
+	f.Size = usage.Bytes
+	f.Files = usage.Entries
+	f.Access = usage.Access()
+
+	if f.Access == core.AccessPartial {
+		f.Note = "Part of this entry could not be read; its size is a lower bound. " + core.FullDiskAccessHint
+	}
+
+	f.RunningApp = c.owner(running)
+	if f.RunningApp == systemOwner {
+		f.Note = "A macOS service keeps this cache and is always running. It is not selected for you."
+	}
+
+	if f.RunningApp == "" && blind && (len(c.spec.Apps) > 0 || c.spec.ownerByName) {
+		f.RunningApp = "an application that may be running"
+		f.Note = "The list of running applications is unavailable, so this entry is not selected for you."
+	}
+
+	return f, true
+}
+
+func (c candidate) unreadable(f core.Finding, err error) (core.Finding, bool) {
+	if !fsscan.Denied(err) {
+		return f, false // vanished, or the scan was canceled
+	}
+
+	f.Access = core.AccessNone
+	f.Note = core.FullDiskAccessHint
+
+	return f, true
+}
+
+// systemPrefix marks caches that belong to macOS services, which are
+// always running.
+const systemPrefix = "com.apple."
+
+// systemOwner is the name shown for caches of macOS services.
+const systemOwner = "macOS"
+
+// systemCaches are caches of macOS services that do not carry the
+// prefix.
+var systemCaches = []string{"CloudKit", "FamilyCircle", "GeoServices", "SiriTTS"}
+
+// owner returns the running application the entry belongs to.
+func (c candidate) owner(running env.Snapshot) string {
+	if name := running.AnyApp(c.spec.Apps); name != "" {
+		return name
+	}
+
+	if !c.spec.ownerByName {
+		return ""
+	}
+
+	base := filepath.Base(c.path)
+	if c.spec.ID == "user-caches" && (strings.HasPrefix(base, systemPrefix) || slices.Contains(systemCaches, base)) {
+		return systemOwner
+	}
+
+	return running.Owner(base)
+}
+
+// candidates lists the entries a rule finds right now.
+func (s *spec) candidates(all []spec) []candidate {
+	var out []candidate
+
+	for _, t := range s.targets {
+		if t.pattern == wholeDir {
+			// Only a real directory: a link in its place is left alone.
+			if info, err := os.Lstat(t.root); err == nil && info.IsDir() {
+				out = append(out, candidate{spec: s, path: t.root, name: filepath.Base(t.root)})
+			}
+
+			continue
+		}
+
+		paths, denied := expand(t.root, strings.Split(t.pattern, "/"))
+
+		for _, dir := range denied {
+			out = append(out, candidate{spec: s, path: dir, name: label(t.root, dir), denied: true})
+		}
+
+		for _, p := range paths {
+			if slices.Contains(s.skip, filepath.Base(p)) {
+				continue
+			}
+
+			if s.catchAll && claimed(p, s, all) {
+				continue
+			}
+
+			out = append(out, candidate{spec: s, path: p, name: label(t.root, p)})
+		}
+	}
+
+	return out
+}
+
+// label names an entry by its path below the rule root.
+func label(root, p string) string {
+	rel, err := filepath.Rel(root, p)
+	if err != nil || rel == "." {
+		return filepath.Base(p)
+	}
+
+	return rel
+}
+
+// claimed reports whether another rule declares the path, or anything
+// around it, as its own.
+func claimed(p string, self *spec, all []spec) bool {
+	for i := range all {
+		other := &all[i]
+		if other.ID == self.ID {
+			continue
+		}
+
+		for _, root := range other.Roots {
+			if p == root.Path || below(p, root.Path) || below(root.Path, p) {
+				return true
+			}
+		}
+	}
+
+	return false
+}
+
+func below(p, dir string) bool {
+	return strings.HasPrefix(p, dir+string(filepath.Separator))
+}
+
+// expand matches a pattern below dir, one segment per directory level.
+// Only real directories are entered: a symbolic link in the way is not
+// followed. It returns the matches, and the directories it was not
+// allowed to list.
+//
+//nolint:nonamedreturns // two slices of the same type need their names
+func expand(dir string, segments []string) (matches, denied []string) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		if fsscan.Denied(err) {
+			return nil, []string{dir}
+		}
+
+		return nil, nil // the directory does not exist: nothing to find
+	}
+
+	for _, entry := range entries {
+		ok, err := path.Match(segments[0], entry.Name())
+		if err != nil || !ok {
+			continue
+		}
+
+		full := filepath.Join(dir, entry.Name())
+
+		if len(segments) == 1 {
+			matches = append(matches, full)
+
+			continue
+		}
+
+		if !entry.IsDir() {
+			continue
+		}
+
+		m, d := expand(full, segments[1:])
+		matches = append(matches, m...)
+		denied = append(denied, d...)
+	}
+
+	return matches, denied
+}

@@ -1,0 +1,194 @@
+package cli
+
+import (
+	"bufio"
+	"context"
+	"errors"
+	"fmt"
+	"slices"
+	"strings"
+
+	"github.com/urfave/cli/v3"
+
+	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/safedelete"
+)
+
+// Clean handles the clean command.
+func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
+	m, err := a.module(cmd)
+	if err != nil {
+		return err
+	}
+
+	s, err := a.session()
+	if err != nil {
+		return err
+	}
+
+	findings, rules, err := scan(ctx, m, s)
+	if err != nil {
+		return err
+	}
+
+	only := cmd.StringSlice(ruleFlag.Name)
+	for _, id := range only {
+		if _, ok := rules[id]; !ok {
+			return fmt.Errorf("%w %q, see 'broom rules'", ErrUnknownRule, id)
+		}
+	}
+
+	items := choose(findings, rules, only, cmd.Bool(includeRunningFlag.Name))
+
+	// One plan serves the listing, the question and the run: what is
+	// printed here is what gets handed to the engine below.
+	accepted, size := a.list(s, s.engine.Plan(items))
+	summary := fmt.Sprintf("%s, ≈ %s", core.Plural(len(accepted), "item"), core.FormatBytes(size))
+
+	switch {
+	case len(accepted) == 0:
+		fmt.Fprintln(a.out, "Nothing to clean.")
+
+		return nil
+	case cmd.Bool(dryRunFlag.Name):
+		fmt.Fprintf(a.out, "\nDry run: %s would be cleaned. Nothing was changed.\n", summary)
+
+		return nil
+	case !cmd.Bool(yesFlag.Name):
+		err := a.ask(summary)
+		if err != nil {
+			return err
+		}
+	}
+
+	return a.execute(ctx, s, accepted)
+}
+
+// list prints the plan and returns the items the engine accepts, with
+// their total size.
+func (a *App) list(s session, checks []safedelete.Check) ([]safedelete.Item, int64) {
+	var (
+		accepted []safedelete.Item
+		size     int64
+	)
+
+	for _, c := range checks {
+		if c.Err != nil {
+			fmt.Fprintf(a.out, "%-13s %8s  %-22s %s  [%s]\n", "leave alone", core.FormatBytes(c.Item.Finding.Size),
+				c.Item.Rule.ID, s.env.Tilde(c.Item.Finding.Path), safedelete.Explain(c.Err))
+
+			continue
+		}
+
+		fmt.Fprintf(a.out, "%-13s %8s  %-22s %s\n", "would "+verb(c.Item.Finding.Disposal),
+			core.FormatBytes(c.Item.Finding.Size), c.Item.Rule.ID, s.env.Tilde(c.Item.Finding.Path))
+
+		accepted = append(accepted, c.Item)
+		size += c.Item.Finding.Size
+	}
+
+	return accepted, size
+}
+
+// choose picks the findings to clean: the named rules when any are
+// given, otherwise whatever the interface would preselect.
+func choose(findings []core.Finding, rules map[string]core.Rule, only []string, includeRunning bool) []safedelete.Item {
+	var items []safedelete.Item
+
+	for _, f := range findings {
+		if !f.Selectable() || (f.RunningApp != "" && !includeRunning) {
+			continue
+		}
+
+		named := slices.Contains(only, f.RuleID)
+
+		switch {
+		case len(only) > 0 && !named:
+			continue
+		case len(only) == 0 && f.Risk != core.RiskSafe:
+			continue
+		}
+
+		items = append(items, safedelete.Item{Rule: rules[f.RuleID], Finding: f})
+	}
+
+	return items
+}
+
+func verb(d core.Disposal) string {
+	if d == core.DisposalTrash {
+		return "trash"
+	}
+
+	return "remove"
+}
+
+// ask gets a yes from the terminal, or explains why it cannot.
+func (a *App) ask(summary string) error {
+	if !a.interactive() {
+		fmt.Fprintln(a.out)
+
+		return ErrNeedYes
+	}
+
+	fmt.Fprintf(a.out, "\nClean %s? Sizes are estimates. [y/N] ", summary)
+
+	answer, _ := bufio.NewReader(a.in).ReadString('\n')
+
+	switch strings.ToLower(strings.TrimSpace(answer)) {
+	case "y", "yes":
+		return nil
+	default:
+		return ErrDeclined
+	}
+}
+
+func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) error {
+	fmt.Fprintln(a.out)
+
+	var (
+		freed    int64
+		done     int
+		failed   int
+		noAccess bool
+	)
+
+	_, err := s.engine.Execute(ctx, items, func(r safedelete.Result) {
+		label := string(r.Outcome)
+		note := ""
+
+		switch r.Outcome {
+		case safedelete.OutcomeRemoved, safedelete.OutcomeTrashed:
+			done++
+		case safedelete.OutcomeSkipped, safedelete.OutcomeCanceled:
+			note = "  [" + safedelete.Explain(r.Err) + "]"
+		case safedelete.OutcomeFailed, safedelete.OutcomeRefused:
+			failed++
+			note = "  [" + safedelete.Explain(r.Err) + "]"
+			noAccess = noAccess || errors.Is(r.Err, safedelete.ErrNoAccess)
+		}
+
+		if r.Outcome != safedelete.OutcomeTrashed {
+			freed += r.Freed
+		}
+
+		fmt.Fprintf(a.out, "%-13s %8s  %-22s %s%s\n", label, core.FormatBytes(r.Freed), r.Item.Rule.ID,
+			s.env.Tilde(r.Item.Finding.Path), note)
+	})
+	if err != nil {
+		return err
+	}
+
+	fmt.Fprintf(a.out, "\nCleaned %s, ≈ %s freed. Log: %s\n", core.Plural(done, "item"),
+		core.FormatBytes(freed), s.env.Tilde(safedelete.LogPath(s.env)))
+
+	if noAccess {
+		fmt.Fprintln(a.out, core.FullDiskAccessHint)
+	}
+
+	if failed > 0 {
+		return fmt.Errorf("%w: %d", ErrSomeFailed, failed)
+	}
+
+	return nil
+}
