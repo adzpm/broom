@@ -18,6 +18,8 @@ internal/config        user configuration: exclusions, rules on/off
 internal/module        the Module interface
 internal/registry      the list of modules, one file per module
 internal/modules/junk  the junk cleanup module (the reference module)
+internal/history       the removal log as an undo sees it: runs, and where each trashed entry stands
+internal/modules/undo  the undo screen (listed as a module; it has no rules and removes nothing)
 internal/ui            theme, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, title bar, key hints, help overlay
 internal/cli           command tree: scan, clean, rules, the interface
@@ -28,12 +30,14 @@ Dependencies point one way: `core` and `env` know nothing of the rest;
 `safedelete` and `fsscan` build on them; `ui` builds on those; `module` on
 `ui`; modules on all of the above; `registry`, `shell` and `cli` tie it
 together. `ui` never imports `module`, and nothing imports a module except
-its registration file.
+its registration file. `history` builds on `safedelete` and is shared by
+the `undo` command (`cli`) and the undo screen (`modules/undo`).
 
 ## The one rule
 
 **Only `internal/safedelete` removes, moves, overwrites or truncates
-files.** No `os.Remove`, `os.RemoveAll`, `os.Rename`, no `os.Create`,
+files** (and moves them back: restoring from the Trash is an engine
+operation too). No `os.Remove`, `os.RemoveAll`, `os.Rename`, no `os.Create`,
 `os.WriteFile` or `os.OpenFile`, no `unlink`, no raw system call, no `rm`
 through `os/exec`, no dot import of `os`, and no `Remove`, `RemoveAll`,
 `Rename` or `Truncate` method on any value, anywhere else in production
@@ -76,7 +80,7 @@ Conventions that keep parallel work apart:
 
 - `Info().Order` sorts the main screen. Reserved: junk 10, application
   uninstaller 20, large and old files 30, duplicates 40, startup items 50,
-  disk usage 60.
+  disk usage 60, undo 90 (last: it cleans nothing).
 - Rule IDs are unique across all modules (`TestRuleIDsAreUniqueAcrossModules`
   checks). Prefix yours with the module: `uninstall-leftovers`,
   `large-files`.
@@ -275,9 +279,54 @@ also the answer on a volume whose filesystem cannot rename without
 replacing (ExFAT, FAT) and, as `ErrNoAccess`, on a read-only volume; a dry
 run says so up front.
 
-Known limit: Finder's "Put Back" does not work for entries broom trashed,
-because only Finder records where an entry came from. The removal log has
-what an undo needs instead.
+Finder's "Put Back" does not work for entries broom trashed, because only
+Finder records where an entry came from. The removal log has what is
+needed instead, and `broom undo` (and the Undo screen) puts entries back
+from it.
+
+### Restore
+
+```go
+logged, err := safedelete.ReadHistory(env)        // the log: runs, trashed entries
+checks := engine.Survey(entries)                  // where each stands now, each on its own
+checks = engine.PlanRestore(items)                // read-only verdict on one plan
+results, err := engine.Restore(ctx, items,        // acts, one item at a time
+    func(r safedelete.RestoreResult) { ... })
+```
+
+`RestoreItem` is `{Entry Trashed, KeepBoth bool}`. `PlanRestore` and
+`Restore` run the same validation; a plan also remembers the paths its
+earlier items take, so a dry run lists what a real run does. `Restore`
+validates each item again right before it moves it. Package `history`
+wraps the first two calls into what the command and the screen show.
+
+What the engine guarantees, whatever it is handed:
+
+| Check | Refusal |
+|---|---|
+| The log has the item as moved to the Trash, with these very paths: the engine acts on what the log says, not on what a caller hands it | `ErrNotLogged` |
+| The log does not say the entry was put back already | `ErrRestored` |
+| No later run trashed the same object again (it was taken out by hand in between): only the last record is undone | `ErrSuperseded` |
+| The logged Trash path is directly inside `~/.Trash`, or inside `<mount point>/.Trashes/<uid>` of a volume | `ErrNotTrash` |
+| That volume is mounted, at that mount point | `ErrNotMounted` |
+| Something is at the logged Trash path | `ErrNotInTrash` (outcome `skipped`, not a failure) |
+| It is the same object: the inode on the volume of the Trash folder and the creation time. Device numbers are not compared with the log: they change between restarts | `ErrReplaced` |
+| The original path passes the denylist and the user exclusions as a destination, by name and by the identity of every directory on the way; `ProtectTree` stays untouchable | `ErrProtected` |
+| No directory from the home directory (or the filesystem root) down to the destination is a symbolic link; the Trash folder is not one either | `ErrSymlinkInPath` |
+| The directory the entry goes into is on the volume the entry is on: an entry never changes volumes | `ErrCrossDevice` |
+| That directory exists, or lies inside the home directory, where the missing ones are made (and only those, with the user's ownership and default permissions; they are reported and logged, and taken away again if the entry does not arrive). Outside the home directory nothing is made | `ErrNoParent` |
+| Nothing is at the destination: nothing is ever replaced, and two directories are never merged. With `KeepBoth` the entry goes next to what is there under the next free numbered name (`report 2.pdf`), the way Finder keeps both | `ErrOccupied` (outcome `skipped`) |
+| Both volumes are writable, and the system allows the move | `ErrNoAccess` |
+
+How: the engine opens the Trash folder and the destination directory by
+descriptor, one component at a time with `O_NOFOLLOW` (the Trash folder
+and the shared `.Trashes` folder for passing through only: entries are
+named by the log, never listed), and moves with one
+`renameatx_np(RENAME_EXCL)` between the two descriptors. A link swapped in
+for a directory after the checks does not redirect the move: it goes into
+the directory that was opened. After the move the engine checks that what
+arrived is the object it examined; if the name changed hands in the Trash
+in between, what was moved is put back and the item fails.
 
 ### The log
 
@@ -285,29 +334,44 @@ what an undo needs instead.
 version in `v`. Every item of a run gets a `"event":"done"` line with the
 outcome; an item the engine went on to act on has a `"event":"start"` line
 before it, so a run that was killed in the middle still shows what it was
-doing. Lines are written whole and synced. **If a line cannot be written
-the run stops**: an entry whose start cannot be recorded is not touched.
+doing. A restore writes `"event":"restore_start"` and `"event":"restore"`
+lines the same way. Lines are written whole and synced. **If a line cannot
+be written the run stops**: an entry whose start cannot be recorded is not
+touched.
+
+Versions: `1` has the `start` and `done` events. `2` adds the
+`restore_start` and `restore` events and the fields `undo_run`,
+`undo_seq`, `restored_to` and `created`; `start` and `done` lines are the
+same in both, and a reader of version 2 reads version 1. A line with a
+version it does not know is skipped by a reader, and counted.
 
 | Field | Meaning |
 |---|---|
-| `v` | format version, `1` |
-| `time`, `event` | UTC time; `start` or `done` |
-| `run`, `seq` | one `Execute` call, and the item's number in it |
-| `module`, `rule` | who asked |
+| `v` | format version, `2` |
+| `time`, `event` | UTC time; `start`, `done`, `restore_start` or `restore` |
+| `run`, `seq` | one `Execute` or `Restore` call, and the item's number in it |
+| `module`, `rule` | who asked (on restore lines: who had trashed the entry) |
 | `path` | the **original absolute path** of the entry |
 | `size`, `disposal` | size from the scan; `permanent` or `trash` |
 | `dev`, `ino`, `born` | identity of the entry, to recognize it later: device, inode and creation time in nanoseconds (device numbers of external volumes change between restarts, so compare the inode on the volume of `trash_path`, and the creation time) |
-| `result` | `removed`, `trashed`, `skipped`, `refused`, `failed`, `canceled` |
+| `result` | on `done`: `removed`, `trashed`, `skipped`, `refused`, `failed`, `canceled`; on `restore`: `restored`, `skipped`, `refused`, `failed`, `canceled` |
 | `freed`, `entries` | bytes released, filesystem entries removed |
-| `trash_path` | the **exact path in the Trash**: on a `start` line where the entry is about to be moved, on the `done` line of a `trashed` entry where it is |
-| `error` | why, for every result but `removed` and `trashed` |
+| `trash_path` | the **exact path in the Trash**: on a `start` line where the entry is about to be moved, on the `done` line of a `trashed` entry where it is, on restore lines where it was taken from |
+| `error` | why, for every result but `removed`, `trashed` and `restored` |
 | `removed`, `left` | for a directory that went only in part: direct children that are gone, and entries that stayed with the reason (capped at 100 each; `removed_more`, `left_more` count the rest) |
+| `undo_run`, `undo_seq` | on restore lines: the `run` and `seq` of the item that moved the entry to the Trash |
+| `restored_to` | on restore lines: the exact path the entry was given, or is about to get: the original path, or a new name next to it when that was taken |
+| `created` | on a `restore` line: the directories that were missing and were made for the entry |
 
-An undo reads the `done` lines with `result: trashed` and moves
-`trash_path` back to `path`, after checking `ino` and `born`. A `start`
-line without a `done` line (the run was killed, or the disk was full)
-still says where the entry went: a name is announced only when it is free,
-so the last `start` line of an item is its destination.
+Reading it back (`safedelete.ReadHistory`): an entry is in the Trash
+according to the log when its `done` line says `trashed`, or when it has a
+`start` line with a `trash_path` and no `done` line at all (the run was
+killed, or the disk was full): a name is announced only when it is free,
+so the last `start` line of an item is its destination. Whether the entry
+is really there is decided on disk, by `ino` and `born`. An item with a
+`restore` line that says `restored` is not offered again. Entries removed
+permanently are listed as such, so that nobody looks for them in the
+Trash.
 
 ## The environment
 

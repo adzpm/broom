@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Undo                                             sandbox  confirm
+────────────────────────────────────────────────────────────────────────────────
+
+  Restore 2 items · ≈ 18 MB
+  ! 1 item has something else at the original path now and will stay in the
+    Trash: nothing is replaced. Press b to put it next to that under a new
+    name instead.
+  ! 1 folder is gone and will be made again:
+    ~/Library/Developer/Xcode/Archives
+
+    2.6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+     15 MB  ~/Library/Application Supp…leSync/Backup/00008030-000A51DA3C22802E
+  Nothing is replaced. Every restore is written to the log.
+
+  y  restore now    n / esc  go back
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ y yes, restore  ·  n/esc go back  ·  b keep both / leave in Trash  ·  ? help

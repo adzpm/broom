@@ -1,0 +1,24 @@
+ ╱╱ broom  ›  Undo                                              sandbox  2 runs
+────────────────────────────────────────────────────────────────────────────────
+
+  Keys
+
+  space      select
+  enter      expand                      q          quit
+  u          restore selected
+  ?          help                        ctrl+c     quit at any time
+
+  ↑/k        up
+  ↓/j        down
+  pgup       page up
+  pgdn       page down
+  g          top
+  G          bottom
+  →/l        open
+  ←/h        close
+
+  n          select none
+  r          read the log again
+  esc        back
+────────────────────────────────────────────────────────────────────────────────
+ ? or esc closes help

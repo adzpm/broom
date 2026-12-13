@@ -32,6 +32,7 @@ file and duplicate finders, startup items and a disk usage view are next.
 - [Installation](#installation)
 - [The interface](#the-interface)
 - [Command line](#command-line)
+- [Undo](#undo)
 - [Rules](#rules)
 - [Configuration](#configuration)
 - [How removal is kept safe](#how-removal-is-kept-safe)
@@ -99,6 +100,8 @@ broom clean --dry-run      # list what clean would remove; changes nothing
 broom clean                # the same list, then asks before removing
 broom clean --yes          # remove without asking
 broom clean --yes --rule npm-cache --rule go-build-cache
+broom undo                 # list the runs that moved something to the Trash
+broom undo --last          # put back what the most recent of them trashed
 broom --version
 ```
 
@@ -110,6 +113,46 @@ cannot attribute to an application) are never taken from the command line.
 Without `--yes` and without a terminal to answer in, `clean` removes
 nothing and exits with an error. Rules are named with `--rule` only: any
 other argument is an error, not something silently ignored.
+
+## Undo
+
+What broom moved to the Trash can be put back. Finder's "Put Back" does
+not work for it (only Finder records where an entry came from); broom's
+own removal log has the original path, the exact path in the Trash and
+the identity of every entry it trashed.
+
+```sh
+broom undo                           # list the runs; in a terminal, ask which to restore
+broom undo --run <run>               # restore one run (an identifier from the list, or its beginning)
+broom undo --last                    # restore the most recent run
+broom undo ~/Documents/report.pdf    # restore single entries by their original path
+broom undo --last --dry-run          # list what would be restored; changes nothing
+broom undo --last --yes              # restore without asking
+broom undo --json                    # the list, for scripts
+```
+
+In the interface the same is the **Undo** entry of the main screen: runs
+with their entries, `space` to select, `u` to restore what is selected
+(every entry and the path it gets are listed first), `r` to read the log
+again.
+
+- An entry is restored only when it is still in the Trash where broom
+  left it and is the same object. A run that was partly emptied from the
+  Trash restores what is still there and names what is gone.
+- Nothing is ever replaced. When something else is at the original path
+  now, the entry stays in the Trash, or, with `--keep-both` (`b` in the
+  interface), goes next to it under a new name: `report 2.pdf`. Two
+  folders are never merged.
+- A folder that is gone is made again only inside your home directory,
+  and reported. Elsewhere the entry is left in the Trash.
+- An entry trashed on another volume is restored on that volume only; if
+  the volume is not mounted, undo says so.
+- What was removed permanently cannot be restored. It is listed as such
+  and never offered.
+- Every restore is written to the removal log, and an entry that was put
+  back is not offered again.
+- Without `--yes` and without a terminal to answer in, `undo` restores
+  nothing and exits with an error.
 
 ## Rules
 
@@ -239,6 +282,12 @@ Every removal is recorded in `~/Library/Logs/broom/removals.jsonl`, with
 the original path and, for what went to the Trash, the exact path it has
 there. A line is written before an entry is touched and another after; if
 the log cannot be written, nothing more is removed.
+
+Putting an entry back from the Trash goes through the same package and
+the same discipline: directories are opened one by one without following
+a link, the entry must be the object the log describes, the original path
+is checked against the denylist again, and the move refuses to replace
+anything.
 
 In the interface the confirmation names every entry that is about to go.
 

@@ -14,6 +14,34 @@ func renameExcl(dirFd int, name, dest string) error {
 	return unix.RenameatxNp(dirFd, name, unix.AT_FDCWD, dest, unix.RENAME_EXCL)
 }
 
+// renameExclAt moves fromDir/from to toDir/to, both by descriptor, and
+// fails with EEXIST when the destination exists: a restore never
+// replaces anything and never merges two directories.
+func renameExclAt(fromDir int, from string, toDir int, to string) error {
+	return unix.RenameatxNp(fromDir, from, toDir, to, unix.RENAME_EXCL)
+}
+
+// openSearchOnly opens the directory name inside dir for passing
+// through only, without following a symbolic link. The shared
+// .Trashes folder of a volume cannot be read by its users, only
+// passed through.
+func openSearchOnly(dir int, name string) (int, error) {
+	return unix.Openat(dir, name, unix.O_SEARCH|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+}
+
+// mountPoint returns where the volume that holds the directory dirFd
+// is mounted.
+func mountPoint(dirFd int) (string, error) {
+	var fs unix.Statfs_t
+
+	err := unix.Fstatfs(dirFd, &fs)
+	if err != nil {
+		return "", err
+	}
+
+	return cString(fs.Mntonname[:]), nil
+}
+
 // volumeTrashDir returns the per-user Trash folder of the volume that
 // holds the directory dirFd: <mount point>/.Trashes/<uid>.
 func volumeTrashDir(dirFd, uid int) (string, error) {

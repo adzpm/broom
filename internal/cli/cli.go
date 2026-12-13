@@ -173,6 +173,7 @@ func (a *App) Root() *cli.Command {
 				Flags:  []cli.Flag{jsonFlag, moduleFlag},
 				Action: a.Rules,
 			},
+			a.undoCommand(),
 		},
 	}
 }

@@ -103,6 +103,11 @@ type Engine struct {
 	// replace it to simulate a mount point.
 	device func(*unix.Stat_t) uint64
 
+	// beforeMove, when set, runs right before a restore moves an entry,
+	// after every check. Tests use it to change the disk at the worst
+	// moment.
+	beforeMove func()
+
 	mu sync.Mutex
 }
 

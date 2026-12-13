@@ -52,6 +52,35 @@ var (
 	ErrTestGuard = errors.New("test binary refused to act outside the temporary directory")
 )
 
+// Reasons the engine does not put a trashed entry back. Compare with
+// errors.Is.
+var (
+	// ErrNotLogged: the removal log has no such entry moved to the Trash.
+	ErrNotLogged = errors.New("the removal log has no such entry in the Trash")
+	// ErrRestored: the log says the entry was put back already.
+	ErrRestored = errors.New("entry was restored already")
+	// ErrSuperseded: a later run moved the same object to the Trash
+	// again; that run is the one to undo.
+	ErrSuperseded = errors.New("entry was trashed again by a later run")
+	// ErrNotTrash: the logged Trash path is not in a Trash folder broom uses.
+	ErrNotTrash = errors.New("logged path is not inside a Trash folder broom uses")
+	// ErrNotMounted: the volume whose Trash holds the entry is not mounted.
+	ErrNotMounted = errors.New("the volume of the entry is not mounted")
+	// ErrNotInTrash: nothing is at the logged Trash path any more. Not a
+	// failure: there is nothing to put back.
+	ErrNotInTrash = errors.New("entry is no longer in the Trash")
+	// ErrReplaced: another object has the entry's name in the Trash.
+	ErrReplaced = errors.New("another entry has taken its place in the Trash")
+	// ErrOccupied: something exists at the original path. Nothing is
+	// ever replaced or merged; the entry stays in the Trash unless it
+	// is restored next to it under a new name.
+	ErrOccupied = errors.New("something else is at the original path now")
+	// ErrNoParent: the folder the entry was in is gone and the engine
+	// will not recreate it (it recreates folders inside the home
+	// directory only), or something that is not a folder stands there.
+	ErrNoParent = errors.New("the folder it was in is gone")
+)
+
 // DeniedError says which protection covers a path.
 type DeniedError struct {
 	// Path is the protected path that matched.
@@ -111,6 +140,43 @@ func Explain(err error) string {
 	case errors.Is(err, ErrLog):
 		return "the removal log could not be written"
 	default:
+		return explainRestore(err)
+	}
+}
+
+// explainRestore is Explain for the reasons an entry is not put back.
+func explainRestore(err error) string {
+	switch {
+	case errors.Is(err, ErrNotInTrash):
+		return "no longer in the Trash"
+	case errors.Is(err, ErrReplaced):
+		return "another entry has its name in the Trash now"
+	case errors.Is(err, ErrOccupied):
+		return "something else is at the original path now"
+	case errors.Is(err, ErrNoParent):
+		return explainNoParent(err)
+	case errors.Is(err, ErrNotMounted):
+		return "its volume is not mounted"
+	case errors.Is(err, ErrRestored):
+		return "restored already"
+	case errors.Is(err, ErrSuperseded):
+		return "trashed again by a later run"
+	case errors.Is(err, ErrNotLogged):
+		return "not in the removal log"
+	case errors.Is(err, ErrNotTrash):
+		return "not in a Trash folder broom uses"
+	default:
 		return err.Error()
 	}
+}
+
+// explainNoParent tells the two ways a destination folder can be
+// unusable apart: gone where the engine does not recreate it, or
+// taken by something that is not a folder.
+func explainNoParent(err error) string {
+	if errors.Is(err, unix.ENOTDIR) {
+		return "a file stands where its folder was"
+	}
+
+	return "its folder is gone, and folders are recreated only inside the home directory"
 }
