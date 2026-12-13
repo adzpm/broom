@@ -25,7 +25,9 @@ func TestSwitchesForRulesThatComeAndGoAreNotMistakes(t *testing.T) {
 		"sorted; a known rule is not absent, and an empty prefix excuses nothing")
 
 	// Together with the known rules they pass; what is left is a mistake.
-	err := cfg.Validate(slices.Concat(known, absent))
+	cfg.CheckRules(slices.Concat(known, absent))
+	require.Len(t, cfg.Problems, 1)
+	err := cfg.Problems[0].Err
 	require.ErrorIs(t, err, ErrUnknownRule)
 	assert.Contains(t, err.Error(), "uninstallation-typo-rule, user-cachez")
 	assert.NotContains(t, err.Error(), "uninstall-com-gone-app")

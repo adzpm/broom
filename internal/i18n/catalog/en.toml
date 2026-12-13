@@ -1,0 +1,43 @@
+# broom: English, the source catalog.
+#
+# Every key exists here, and a key another catalog lacks is said in
+# English. Read docs/TRANSLATING.md before you change or translate this
+# file: it has the conventions of the keys, the glossary, the plural
+# forms and the limits of length.
+
+[language]
+# The language's own name, as the settings list it.
+name = "English"
+
+[format]
+# A name quoted in a sentence.
+quote = "“{text}”"
+# Joins the items of a list: "a, b and c".
+list = "{items} and {last}"
+list_separator = ", "
+
+[size]
+bytes.one = "{count} B"
+bytes.other = "{count} B"
+kb = "{value} kB"
+mb = "{value} MB"
+gb = "{value} GB"
+tb = "{value} TB"
+pb = "{value} PB"
+eb = "{value} EB"
+
+[date]
+# A day in a sentence: "2 Jan 2006".
+day_month_year = "{day} {month} {year}"
+jan = "Jan"
+feb = "Feb"
+mar = "Mar"
+apr = "Apr"
+may = "May"
+jun = "Jun"
+jul = "Jul"
+aug = "Aug"
+sep = "Sep"
+oct = "Oct"
+nov = "Nov"
+dec = "Dec"

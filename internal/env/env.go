@@ -33,12 +33,14 @@ type Env struct {
 	Root string
 	// Home is the user's home directory, an absolute path below Root.
 	Home string
-	// ConfigDir holds the user configuration file.
+	// ConfigDir holds the user configuration file: ~/Library/Application
+	// Support/broom. The settings are saved there.
 	ConfigDir string
-	// OtherConfigDir is the second place the configuration may be:
-	// ~/.config/broom when XDG_CONFIG_HOME points somewhere else. Empty
-	// when there is only one place.
-	OtherConfigDir string
+	// LegacyConfigDirs are where earlier versions kept the
+	// configuration: ~/.config/broom, and $XDG_CONFIG_HOME/broom when
+	// the variable points somewhere else. A file there is still read,
+	// never written.
+	LegacyConfigDirs []string
 	// UID is the numeric id of the user, used for per-volume Trash folders.
 	UID int
 	// Procs lists running processes.
@@ -63,25 +65,24 @@ func System() (Env, error) {
 
 	home = filepath.Clean(home)
 
-	// The variable is set per shell, so the same user may run broom
-	// with and without it. The default location stays a candidate, and
-	// the configuration is never silently "not there".
-	configDir, other := filepath.Join(home, ".config", "broom"), ""
+	// The variable is set per shell, so the same user may have run
+	// broom with and without it: both places stay candidates.
+	legacy := []string{filepath.Join(home, ".config", "broom")}
 	if xdg := os.Getenv("XDG_CONFIG_HOME"); filepath.IsAbs(xdg) {
-		if dir := filepath.Join(filepath.Clean(xdg), "broom"); dir != configDir {
-			configDir, other = dir, configDir
+		if dir := filepath.Join(filepath.Clean(xdg), "broom"); dir != legacy[0] {
+			legacy = append(legacy, dir)
 		}
 	}
 
 	return Env{
-		Root:           "/",
-		Home:           home,
-		ConfigDir:      configDir,
-		OtherConfigDir: other,
-		UID:            os.Getuid(),
-		Procs:          SystemProcesses{},
-		Now:            time.Now,
-		Sandboxed:      false,
+		Root:             "/",
+		Home:             home,
+		ConfigDir:        SettingsDir(home),
+		LegacyConfigDirs: legacy,
+		UID:              os.Getuid(),
+		Procs:            SystemProcesses{},
+		Now:              time.Now,
+		Sandboxed:        false,
 	}, nil
 }
 
@@ -104,14 +105,22 @@ func Sandbox(dir string) (Env, error) {
 	home := filepath.Join(resolved, sandboxHome)
 
 	return Env{
-		Root:      resolved,
-		Home:      home,
-		ConfigDir: filepath.Join(home, ".config", "broom"),
-		UID:       os.Getuid(),
+		Root:             resolved,
+		Home:             home,
+		ConfigDir:        SettingsDir(home),
+		LegacyConfigDirs: []string{filepath.Join(home, ".config", "broom")},
+		UID:              os.Getuid(),
 		Procs:     fileProcesses{path: filepath.Join(resolved, "processes.json")},
 		Now:       time.Now,
 		Sandboxed: true,
 	}, nil
+}
+
+// SettingsDir is where broom keeps its settings in a home directory:
+// ~/Library/Application Support/broom, where a Mac application keeps
+// what it is not asked to keep anywhere else.
+func SettingsDir(home string) string {
+	return filepath.Join(home, "Library", "Application Support", "broom")
 }
 
 // HomePath joins elements onto the home directory.

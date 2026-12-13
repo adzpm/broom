@@ -13,8 +13,8 @@ func TestDuplicatesSettings(t *testing.T) {
 	e := envtest.New(t)
 	write(t, e, `{"duplicates": {"folders": ["~/Pictures/", "/Volumes/Archive"], "min_size": 4096}}`)
 
-	cfg, err := Load(e)
-	require.NoError(t, err)
+	cfg := Load(e)
+	require.Empty(t, cfg.Problems)
 
 	assert.Equal(t, []string{e.HomePath("Pictures"), "/Volumes/Archive"}, cfg.Duplicates.Folders)
 	assert.Equal(t, int64(4096), cfg.Duplicates.MinSize)
@@ -24,28 +24,31 @@ func TestDuplicatesSettingsDefault(t *testing.T) {
 	e := envtest.New(t)
 	write(t, e, `{}`)
 
-	cfg, err := Load(e)
-	require.NoError(t, err)
+	cfg := Load(e)
+	require.Empty(t, cfg.Problems)
 
 	assert.Empty(t, cfg.Duplicates.Folders)
 	assert.Zero(t, cfg.Duplicates.MinSize)
 }
 
-func TestDuplicatesSettingsThatCannotBeHonored(t *testing.T) {
+func TestDuplicatesSettingsThatCannotBeHonoredAreWarnings(t *testing.T) {
 	e := envtest.New(t)
 
-	write(t, e, `{"duplicates": {"folders": ["Pictures"]}}`)
+	write(t, e, `{"duplicates": {"folders": ["Pictures", "/Volumes/A"]}}`)
 
-	_, err := Load(e)
-	require.ErrorIs(t, err, ErrDuplicatesFolder)
+	cfg := Load(e)
+	require.ErrorIs(t, cfg.Problems[0].Err, ErrDuplicatesFolder)
+	assert.Equal(t, []string{"/Volumes/A"}, cfg.Duplicates.Folders)
+	assert.False(t, cfg.Degraded(), "where to search protects nothing")
 
 	write(t, e, `{"duplicates": {"min_size": -1}}`)
 
-	_, err = Load(e)
-	require.ErrorIs(t, err, ErrDuplicatesMinSize)
+	cfg = Load(e)
+	require.ErrorIs(t, cfg.Problems[0].Err, ErrDuplicatesMinSize)
+	assert.Zero(t, cfg.Duplicates.MinSize)
 
 	write(t, e, `{"duplicates": {"folder": ["~/Pictures"]}}`)
 
-	_, err = Load(e)
-	require.Error(t, err, "a misspelled setting is an error, not a silent default")
+	cfg = Load(e)
+	require.NotEmpty(t, cfg.Problems, "a misspelled setting is a warning, not a silent default")
 }

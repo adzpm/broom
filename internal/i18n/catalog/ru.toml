@@ -1,0 +1,39 @@
+# broom: русский.
+#
+# Перевод с английского (en.toml). Термины macOS — как в русской macOS:
+# Корзина, Программы, Загрузки, Библиотека. См. docs/TRANSLATING.md.
+
+[language]
+name = "Русский"
+
+[format]
+quote = "«{text}»"
+list = "{items} и {last}"
+list_separator = ", "
+
+[size]
+bytes.one = "{count} байт"
+bytes.few = "{count} байта"
+bytes.many = "{count} байт"
+bytes.other = "{count} байта"
+kb = "{value} КБ"
+mb = "{value} МБ"
+gb = "{value} ГБ"
+tb = "{value} ТБ"
+pb = "{value} ПБ"
+eb = "{value} ЭБ"
+
+[date]
+day_month_year = "{day} {month} {year} г."
+jan = "янв."
+feb = "февр."
+mar = "мар."
+apr = "апр."
+may = "мая"
+jun = "июн."
+jul = "июл."
+aug = "авг."
+sep = "сент."
+oct = "окт."
+nov = "нояб."
+dec = "дек."

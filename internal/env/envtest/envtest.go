@@ -39,11 +39,12 @@ func New(t *testing.T, procs ...env.Proc) env.Env {
 	return env.Env{
 		Root:      root,
 		Home:      home,
-		ConfigDir: filepath.Join(home, ".config", "broom"),
-		UID:       os.Getuid(),
-		Procs:     env.StaticProcesses(procs),
-		Now:       func() time.Time { return Epoch },
-		Sandboxed: true,
+		ConfigDir:        env.SettingsDir(home),
+		LegacyConfigDirs: []string{filepath.Join(home, ".config", "broom")},
+		UID:              os.Getuid(),
+		Procs:            env.StaticProcesses(procs),
+		Now:              func() time.Time { return Epoch },
+		Sandboxed:        true,
 	}
 }
 

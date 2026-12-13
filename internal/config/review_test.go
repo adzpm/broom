@@ -16,9 +16,10 @@ import (
 // a configuration that cannot be honored is never a silent no-op.
 
 // Which shell a run starts from must not decide whether the exclusions
-// are read: the file in ~/.config/broom is found when XDG_CONFIG_HOME
-// points elsewhere, and the other way round.
-func TestConfigurationIsFoundWhereverXDGPoints(t *testing.T) {
+// are read: the file of an earlier version in ~/.config/broom is found
+// when XDG_CONFIG_HOME points elsewhere, and one under XDG_CONFIG_HOME
+// is found too. Two of them add up: neither protection is lost.
+func TestOldConfigurationsAreFoundWhereverXDGPoints(t *testing.T) {
 	home, err := filepath.EvalSymlinks(t.TempDir())
 	require.NoError(t, err)
 
@@ -34,10 +35,10 @@ func TestConfigurationIsFoundWhereverXDGPoints(t *testing.T) {
 	e, err := env.System()
 	require.NoError(t, err)
 
-	cfg, err := Load(e)
-	require.NoError(t, err)
+	cfg := Load(e)
 	require.Len(t, cfg.Exclude, 1, "read without the variable")
 	assert.Equal(t, filepath.Join(dir, "config.json"), cfg.Path)
+	assert.True(t, cfg.Moving, "saving moves it to the new place")
 
 	// The same user, the same file, a shell that sets XDG_CONFIG_HOME.
 	xdg := filepath.Join(home, "xdg")
@@ -46,61 +47,120 @@ func TestConfigurationIsFoundWhereverXDGPoints(t *testing.T) {
 	e, err = env.System()
 	require.NoError(t, err)
 
-	cfg, err = Load(e)
-	require.NoError(t, err)
+	cfg = Load(e)
 	require.Len(t, cfg.Exclude, 1, "the exclusion in ~/.config/broom is still honored")
-	assert.Equal(t, filepath.Join(dir, "config.json"), cfg.Path)
 
-	// A file in both places is ambiguous, and an error.
+	// A file in both old places: both count.
 	require.NoError(t, os.MkdirAll(filepath.Join(xdg, "broom"), 0o700))
-	require.NoError(t, os.WriteFile(filepath.Join(xdg, "broom", "config.json"), []byte(`{}`), 0o600))
+	require.NoError(t, os.WriteFile(filepath.Join(xdg, "broom", "config.json"),
+		[]byte(`{"exclude": ["/opt/other"], "rules": {"trash": false}}`), 0o600))
 
-	_, err = Load(e)
-	require.ErrorIs(t, err, ErrTwoFiles)
-
-	// Only the one under XDG_CONFIG_HOME: that one is read.
-	require.NoError(t, os.Rename(filepath.Join(dir, "config.json"), filepath.Join(dir, "config.json.off")))
-
-	cfg, err = Load(e)
-	require.NoError(t, err)
-	assert.Equal(t, filepath.Join(xdg, "broom", "config.json"), cfg.Path)
+	cfg = Load(e)
+	assert.Equal(t, []string{filepath.Join(home, "Library", "Caches", "com.example.keep"), "/opt/other"}, cfg.Exclude)
+	assert.False(t, cfg.Enabled("trash"))
+	assert.Empty(t, cfg.Problems)
 }
 
-func TestExclusionThatIsAPatternIsAnError(t *testing.T) {
-	for _, exclusion := range []string{
-		"~/Library/Caches/com.example.*", "~/Library/Caches/?", "~/Library/Caches/[ab]",
-	} {
-		e := envtest.New(t)
-		write(t, e, `{"exclude": ["`+exclusion+`"]}`)
-
-		_, err := Load(e)
-		require.ErrorIs(t, err, ErrExclusionPattern, exclusion)
-	}
-}
-
-func TestUnknownRuleInTheConfigurationIsAnError(t *testing.T) {
+// Once there is a file in the new place, an old one still adds its
+// exclusions and switched-off rules: settings only ever add
+// protection. What it adds is marked, cannot be undone here, and is
+// not copied into the new file.
+func TestAnOldFileOnlyAddsProtection(t *testing.T) {
 	e := envtest.New(t)
-	write(t, e, `{"rules": {"user_caches": false, "trash": false, "user-log": true}}`)
+	old := writeLegacy(t, e, `{"exclude": ["/opt/old", "/opt/both"], "rules": {"trash": false, "logs": true},
+		"motion": "off", "language": "en"}`)
+	write(t, e, `{"version": 1, "exclude": ["/opt/both", "/opt/new"], "rules": {"logs": false}, "language": "ru"}`)
 
-	cfg, err := Load(e)
+	cfg := Load(e)
+	require.Empty(t, cfg.Problems)
+	assert.Equal(t, e.ConfigPath(), cfg.Path)
+	assert.False(t, cfg.Moving)
+	assert.ElementsMatch(t, []string{"/opt/old", "/opt/both", "/opt/new"}, cfg.Exclude)
+	assert.False(t, cfg.Enabled("trash"), "switched off in the old file")
+	assert.False(t, cfg.Enabled("logs"), "switched on in the old file and off in the new one: off")
+	assert.Equal(t, "ru", cfg.Language, "the values are the new file's")
+	assert.Empty(t, cfg.Motion)
+
+	assert.Equal(t, []string{"/opt/old"}, cfg.Inherited.Exclude)
+	assert.Equal(t, []string{"trash"}, cfg.Inherited.Off)
+	assert.Equal(t, []string{old}, cfg.Inherited.From)
+
+	require.ErrorIs(t, cfg.RemoveExclusion(e, "/opt/old"), ErrInherited)
+	require.ErrorIs(t, cfg.SetRule("trash", true), ErrInherited)
+	require.NoError(t, cfg.RemoveExclusion(e, "/opt/new"))
+	require.NoError(t, cfg.SetRule("logs", true))
+
+	require.NoError(t, Save(e, cfg))
+
+	again := Load(e)
+	assert.ElementsMatch(t, []string{"/opt/old", "/opt/both"}, again.Exclude)
+	assert.False(t, again.Enabled("trash"))
+	assert.True(t, again.Enabled("logs"))
+
+	data, err := os.ReadFile(e.ConfigPath())
 	require.NoError(t, err)
-
-	err = cfg.Validate([]string{"user-caches", "user-logs", "trash"})
-	require.ErrorIs(t, err, ErrUnknownRule)
-	assert.Contains(t, err.Error(), "user-log, user_caches", "every unknown rule is named")
-	assert.Contains(t, err.Error(), e.ConfigPath())
-
-	require.NoError(t, cfg.Validate([]string{"user_caches", "user-log", "trash"}))
-	require.NoError(t, Config{}.Validate(nil))
+	assert.NotContains(t, string(data), "/opt/old", "what the old file adds stays in the old file")
+	assert.NotContains(t, string(data), "trash")
 }
 
-func TestExclusionsThatNameNothingAreReported(t *testing.T) {
+// Saving a configuration read from an old file moves it: the new file
+// has all of it.
+func TestSavingMovesAnOldConfiguration(t *testing.T) {
 	e := envtest.New(t)
-	envtest.Mkdir(t, e.HomePath("Library", "Caches", "pip"))
-	write(t, e, `{"exclude": ["~/Library/Caches/pip", "~/Library/Cache/pip"]}`)
+	writeLegacy(t, e, `{"exclude": ["~/Music/keep"], "rules": {"trash": false}, "duplicates": {"min_size": 5}}`)
 
-	cfg, err := Load(e)
+	cfg := Load(e)
+	require.True(t, cfg.Moving)
+	require.NoError(t, Save(e, cfg))
+
+	again := Load(e)
+	assert.Equal(t, e.ConfigPath(), again.Path)
+	assert.False(t, again.Moving)
+	assert.Equal(t, []string{e.HomePath("Music", "keep")}, again.Exclude)
+	assert.False(t, again.Enabled("trash"))
+	assert.Equal(t, int64(5), again.Duplicates.MinSize)
+	assert.Empty(t, again.Inherited.Exclude, "the old file adds nothing the new one lacks")
+
+	data, err := os.ReadFile(e.ConfigPath())
 	require.NoError(t, err)
+	assert.Contains(t, string(data), `"~/Music/keep"`, "paths in the home folder are saved in the ~ form")
+	assert.Contains(t, string(data), `"version": 1`)
+}
 
-	assert.Equal(t, []string{e.HomePath("Library", "Cache", "pip")}, cfg.Missing())
+func TestSettingsSurviveASaveAndALoad(t *testing.T) {
+	e := envtest.New(t)
+
+	var cfg Config
+
+	cfg.Language, cfg.Motion = "ru", MotionOn
+	require.NoError(t, cfg.AddExclusion(e, "~/Projects/keep"))
+	require.ErrorIs(t, cfg.AddExclusion(e, "~/Projects/*"), ErrExclusionPattern)
+	require.ErrorIs(t, cfg.AddExclusion(e, "Projects"), ErrRelativeExclusion)
+	require.NoError(t, cfg.SetRule("trash", false))
+	cfg.SetModule("large", "min-size", "1GB")
+	cfg.Duplicates.MinSize = 2_000_000
+
+	require.NoError(t, Save(e, cfg))
+
+	again := Load(e)
+	require.Empty(t, again.Problems)
+	assert.Equal(t, "ru", again.Language)
+	assert.Equal(t, MotionOn, again.Motion)
+	assert.Equal(t, []string{e.HomePath("Projects", "keep")}, again.Exclude)
+	assert.False(t, again.Enabled("trash"))
+	assert.Equal(t, "1GB", again.Module("large")["min-size"])
+	assert.Equal(t, int64(2_000_000), again.Duplicates.MinSize)
+
+	require.NoError(t, again.SetRule("trash", true))
+	again.SetModule("large", "min-size", "")
+	require.NoError(t, Save(e, again))
+
+	data, err := os.ReadFile(e.ConfigPath())
+	require.NoError(t, err)
+	assert.NotContains(t, string(data), "trash", "a rule that is on is not named")
+	assert.NotContains(t, string(data), "min-size", "a default is not written")
+
+	fi, err := os.Stat(e.ConfigPath())
+	require.NoError(t, err)
+	assert.Equal(t, os.FileMode(0o600), fi.Mode().Perm())
 }
