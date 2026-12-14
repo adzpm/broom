@@ -35,6 +35,20 @@
       <button data-action="save-as" data-t="export.json"></button>
     </div>
   </div>
+  <div class="menu" id="menu-edit">
+    <button class="menu-button" data-t="menu.edit"></button>
+    <div class="menu-list">
+      <button data-action="undo" data-t="edit.undoItem" data-key="⌘Z"></button>
+      <button data-action="redo" data-t="edit.redoItem" data-key="⇧⌘Z"></button>
+      <hr>
+      <button data-action="copy" data-t="edit.copy" data-key="⌘C"></button>
+      <button data-action="cut" data-t="edit.cut" data-key="⌘X"></button>
+      <button data-action="paste" data-t="edit.paste" data-key="⌘V"></button>
+      <button data-action="duplicate" data-t="edit.duplicate" data-key="⌘D"></button>
+      <hr>
+      <button data-action="delete" data-t="edit.delete" data-key="⌫"></button>
+    </div>
+  </div>
 
   <div class="sep"></div>
   <button class="icon" data-action="undo" data-title="edit.undo" aria-label="undo">↶</button>
@@ -147,6 +161,7 @@
 <script src="js/library.js"></script>
 <script src="js/doc.js"></script>
 <script src="js/edit.js"></script>
+<script src="js/clipboard.js"></script>
 <script src="js/brief.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>

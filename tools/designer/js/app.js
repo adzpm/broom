@@ -877,25 +877,123 @@
 
   function inInstanceOuter(r) { return (r.outerChain || []).some(function (c) { return c.inst; }); }
 
+  // ---------------------------------------------------------------
+  // Copy, cut, paste, duplicate. The payload goes on the system
+  // clipboard as JSON (C.copyBlocks), so it goes between tabs and windows
+  // of the designer; the last one is kept here too, for a browser that
+  // does not let the page read the clipboard from a menu.
+
+  var clip = { last: '' };
+
+  function selectionText() {
+    var rs = selected();
+    if (!rs.length) return '';
+    return C.serializeClip(C.copyBlocks(doc(), L().place, rs));
+  }
+
+  function writeClipboard(text) {
+    clip.last = text;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {}); } catch (e) { /* the page keeps it */ }
+  }
+
+  function copySelection(evt) {
+    var text = selectionText();
+    if (!text) return false;
+    if (evt && evt.clipboardData) { evt.clipboardData.setData('text/plain', text); evt.preventDefault(); clip.last = text; }
+    else writeClipboard(text);
+    status(t('status.copied', { n: state.sel.length }));
+    return true;
+  }
+
+  function cutSelection(evt) {
+    if (!copySelection(evt)) return;
+    deleteSelected();
+    status(t('status.cut', { n: JSON.parse(clip.last).blocks.length }));
+  }
+
+  // pasteTarget is where a paste goes: into the selected container, else
+  // into the container or component the owner is in, else onto the place.
+  function pasteTarget() {
+    var sel = selected();
+    if (sel.length === 1 && sel[0].type === 'container' && !sel[0].locked) return sel[0];
+    return state.scope ? rOf(state.scope) : null;
+  }
+
+  function pasteText(text, into, shift) {
+    var payload = C.parseClip(text);
+    if (!payload) { status(t('status.clipEmpty')); return; }
+    if (payload.error === 'newer') { status(t('status.pasteNewer', { version: payload.version })); return; }
+    if (into === undefined) into = pasteTarget();
+    var p = L().place;
+    var mode = into ? modeFor(into) : 'master';
+    var res = null;
+    change(function () { res = C.pasteBlocks(doc(), p, payload, into, mode, shift); });
+    if (!res || res.error) { status(t(res && res.error === 'self' ? 'status.pasteSelf' : 'status.cantPaste')); return; }
+    var made = res.made;
+    var found = L().flat.filter(function (r) { return made.indexOf(r.def) >= 0 && !r.instance || made.indexOf(r.instance) >= 0; });
+    // The root of an instance and its def are both found: keep the top one of each.
+    var paths = [];
+    found.forEach(function (r) { if (!paths.some(function (q) { return r.path.indexOf(q + '/') === 0 || r.path === q; })) paths.push(r.path); });
+    state.sel = paths;
+    state.scope = found[0] ? parentPath(found[0]) : state.scope;
+    refresh(['overlay', 'layers', 'panel']);
+    var where = into && inInstance(into) ? (mode === 'master' ? t('status.pastedMaster') : t('status.pastedInstance')) : p.isComponent ? t('status.pastedMaster') : '';
+    status(t('status.pasted', { n: made.length }) + (where ? ' ' + where : ''));
+  }
+
+  function pasteFromMenu() {
+    var done = false;
+    var fallback = function () { if (!done) { done = true; if (clip.last) pasteText(clip.last); else status(t('status.clipEmpty')); } };
+    try {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(function (text) { if (done) return; done = true; pasteText(text || clip.last); }, fallback);
+        setTimeout(fallback, 1500);
+        return;
+      }
+    } catch (e) { /* the page's own copy */ }
+    fallback();
+  }
+
+  // duplicateSelected pastes a copy of the selection next to it, in the
+  // same container, a cell right and down.
   function duplicateSelected() {
     var rs = selected();
-    var made = [];
-    change(function () {
-      rs.forEach(function (r) {
-        var n = C.editable(r, L().place);
-        if (r.instance && !inInstanceOuter(r)) n = r.instance;
-        if (!n) return;
-        var copy = C.clone(n);
-        C.walk(copy, function (m) { m.id = C.uid('n'); });
-        copy.x = (copy.x | 0) + 1; copy.y = (copy.y | 0) + 1;
-        var where = C.parentOf(C.listsOf(doc()).concat([L().place.nodes]), n);
-        if (where) where.list.splice(where.list.indexOf(n) + 1, 0, copy);
-        made.push(copy);
-      });
-    });
-    state.sel = L().flat.filter(function (r) { return made.indexOf(r.def) >= 0 || made.indexOf(r.instance) >= 0; }).map(function (r) { return r.path; });
-    refresh(['overlay', 'layers', 'panel']);
+    if (!rs.length) return;
+    var text = C.serializeClip(C.copyBlocks(doc(), L().place, rs));
+    var parent = rs[0].parent || null;
+    pasteText(text, parent, 'auto');
   }
+
+  // The menu of a right click, on the canvas and in the layers.
+  function closeContext() { var m = $('#ctx-menu'); if (m) m.remove(); }
+
+  function openContext(x, y) {
+    closeContext();
+    var has = state.sel.length > 0;
+    var item = function (key, keys, fn, off) {
+      return h('button', { disabled: off, onclick: function (e) { e.stopPropagation(); closeContext(); fn(); } }, [h('span', { text: t(key) }), h('span', { class: 'keys', text: keys })]);
+    };
+    var m = h('div', { class: 'ctx-menu', id: 'ctx-menu', role: 'menu' }, [
+      item('edit.copy', '⌘C', function () { copySelection(); }, !has),
+      item('edit.cut', '⌘X', function () { cutSelection(); }, !has),
+      item('edit.paste', '⌘V', pasteFromMenu, false),
+      item('edit.duplicate', '⌘D', duplicateSelected, !has),
+      h('hr'),
+      item('edit.delete', '⌫', deleteSelected, !has),
+    ]);
+    document.body.appendChild(m);
+    var w = m.offsetWidth, hh = m.offsetHeight;
+    m.style.left = Math.min(x, window.innerWidth - w - 4) + 'px';
+    m.style.top = Math.min(y, window.innerHeight - hh - 4) + 'px';
+  }
+
+  function typingIn(el) {
+    var tag = (el && el.tagName || '').toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || (el && el.isContentEditable);
+  }
+
+  // The page's own text (a comment, the panel) copies as text.
+  function pageTextSelected() { var s = window.getSelection ? String(window.getSelection()) : ''; return s.length > 0; }
 
   // ---------------------------------------------------------------
   // Components: the panel, editing a master, placing an instance.
@@ -1137,6 +1235,11 @@
         state.scope = parentPath(r);
         setPanel('props');
         refresh(['overlay', 'layers', 'panel']);
+      });
+      li.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        if (state.sel.indexOf(r.path) < 0) { state.sel = [r.path]; state.scope = parentPath(r); refresh(['overlay', 'layers', 'panel']); }
+        openContext(e.clientX, e.clientY);
       });
       li.addEventListener('dblclick', function (e) {
         e.stopPropagation();
@@ -1772,6 +1875,9 @@
       case 'wrap': wrapSelected('absolute'); break;
       case 'unwrap': unwrapSelected(); break;
       case 'duplicate': duplicateSelected(); break;
+      case 'copy': copySelection(); break;
+      case 'cut': cutSelection(); break;
+      case 'paste': pasteFromMenu(); break;
       case 'delete': deleteSelected(); break;
       case 'component': makeComponentOfSelection(); break;
       case 'detach': detachSelected(); break;
@@ -1792,6 +1898,18 @@
     if (mod && (k === 'z' || k === 'Z')) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
     if (mod && k === 'y') { e.preventDefault(); redo(); return; }
     if (mod && k === 'd') { e.preventDefault(); duplicateSelected(); return; }
+    // ⌘C, ⌘X and ⌘V come as the copy, cut and paste events (bind); where
+    // a browser sends none (nothing of the page's own text is selected),
+    // they act a moment later all the same.
+    if (mod && !e.shiftKey && !e.altKey && (k === 'c' || k === 'x' || k === 'v') && !pageTextSelected()) {
+      clip.pending = k;
+      setTimeout(function () {
+        if (clip.pending !== k) return;
+        clip.pending = null;
+        if (k === 'c') copySelection(); else if (k === 'x') cutSelection(); else pasteFromMenu();
+      }, 60);
+      return;
+    }
     if (mod && e.altKey && e.code === 'KeyK') { e.preventDefault(); makeComponentOfSelection(); return; }
     if (mod && e.altKey && e.code === 'KeyB') { e.preventDefault(); detachSelected(); return; }
     if (mod && e.altKey && e.code === 'KeyG') { e.preventDefault(); wrapSelected('row'); return; }
@@ -1844,6 +1962,24 @@
 
   function bind() {
     document.addEventListener('keydown', onKey);
+    document.addEventListener('copy', function (e) { if (typingIn(e.target) || typingIn(document.activeElement) || pageTextSelected()) return; clip.pending = null; copySelection(e); });
+    document.addEventListener('cut', function (e) { if (typingIn(e.target) || typingIn(document.activeElement) || pageTextSelected()) return; clip.pending = null; if (state.sel.length) cutSelection(e); });
+    document.addEventListener('paste', function (e) {
+      if (typingIn(e.target) || typingIn(document.activeElement)) return;
+      clip.pending = null;
+      var text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
+      e.preventDefault();
+      pasteText(text || clip.last);
+    });
+    document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#ctx-menu')) closeContext(); }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#ctx-menu')) { closeContext(); e.stopImmediatePropagation(); } }, true);
+    window.addEventListener('blur', closeContext);
+    $('#overlay').addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      var got = hit(cellAt(e));
+      if (got && state.sel.indexOf(got.r.path) < 0) { state.sel = [got.r.path]; state.scope = got.scope; refresh(['overlay', 'layers', 'panel']); }
+      openContext(e.clientX, e.clientY);
+    });
     $$('[data-action]').forEach(function (b) { b.addEventListener('click', function () { act(b.dataset.action); }); });
     $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
     $$('.tool').forEach(function (b) { b.addEventListener('click', function () { state.tool = b.dataset.tool; refresh(['overlay']); }); });
