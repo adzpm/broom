@@ -1,13 +1,13 @@
- BROOM   UNINSTALL › EXAMPLE EDITOR                           SANDBOX  CHECKING
-
+ BROOM  · UNINSTALL › EXAMPLE EDITOR                         SANDBOX · CHECKING
 
   CHECKING 15 ITEMS   nothing is changed on disk
 
-  ████████████████████████████████████████████████████████████████████████
+  ██▎█████████████████████████████████████████████████████████████████████
 
   0 entries looked at inside, for what must not go with them
 
    esc  stops
+
 
 
 

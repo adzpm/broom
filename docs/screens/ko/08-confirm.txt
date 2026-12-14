@@ -1,5 +1,4 @@
- BROOM   불필요 파일 정리                                        샌드박스  확인
-
+ BROOM  · 불필요 파일 정리                                      샌드박스 · 확인
 
   항목 21개 정리 · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     1.9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
     123 KB  ~/Library/Logs/zoom.us
-  21개 중 1~6번째 표시. 화살표 키로 스크롤하면 모두 볼 수 있습니다.
+     94 KB  ~/Library/Logs/Example Editor
+  21개 중 1~7번째 표시. 화살표 키로 스크롤하면 모두 볼 수 있습니다.
 
   ┌──────────────┐   ┌─────────────┐
   │ y  지금 정리 │   │ n  돌아가기 │

@@ -1,5 +1,4 @@
- BROOM   SETĂRI                                                       SANDBOX
-
+ BROOM  · SETĂRI                                                        SANDBOX
 
   SETĂRI
   Salvat în ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   fișierele de cel puțin această mărime sunt mari. Implicit: 100 MB. Mărimi ca
   100MB sau 1.5GB, vârste ca 1y, 18m (luni), 6w sau 90d.
+
 
 
 

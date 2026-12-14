@@ -1,11 +1,11 @@
- BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · INDÍTÁSI ELEMEK                                HOMOKOZÓ · MEGERŐSÍTÉS
 
   NINCS MIT ELTÁVOLÍTANI
 
   ! Érintetlen: com.example.sync: a programja megvan; inkább tiltsa le
 
   Nincs mit futtatni. A visszatéréshez nyomja meg az n billentyűt.
+
 
 
 

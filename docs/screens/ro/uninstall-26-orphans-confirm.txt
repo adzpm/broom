@@ -1,5 +1,4 @@
- BROOM   DEZINSTALEAZĂ › RESTURI ALE APLICAȚIILOR ȘTERSE      SANDBOX  CONFIRMĂ
-
+ BROOM  · DEZINSTALEAZĂ › RESTURI ALE APLICAȚIILOR ȘTERSE    SANDBOX · CONFIRMĂ
 
   CURĂȚĂ 1 ELEMENT · ≈ 4,9 MB
 
@@ -17,6 +16,7 @@
   ┌────────────────┐   ┌───────────┐
   │ y  CURĂȚĂ ACUM │   │ n  ÎNAPOI │
   └────────────────┘   └───────────┘
+
 
 
 

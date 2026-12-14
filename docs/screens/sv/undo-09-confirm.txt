@@ -1,5 +1,4 @@
- BROOM   ÅNGRA                                               SANDLÅDA  BEKRÄFTA
-
+ BROOM  · ÅNGRA                                             SANDLÅDA · BEKRÄFTA
 
   LÄGG TILLBAKA 1 OBJEKT · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌─────────────────────┐   ┌────────────────┐
   │ y  LÄGG TILLBAKA NU │   │ n  GÅ TILLBAKA │
   └─────────────────────┘   └────────────────┘
+
 
 
 

@@ -1,4 +1,4 @@
- BROOM   ÍTEMS DE INICIO                  PRUEBAS  24 ELEMENTOS · LEÍDO EN 0,0S
+ BROOM  · ÍTEMS DE INICIO                PRUEBAS · 24 ELEMENTOS · LEÍDO EN 0,0S
 
  · ▾ Ítems de inicio                                                 4 elementos
  ·     Example                                                          ACTIVADO

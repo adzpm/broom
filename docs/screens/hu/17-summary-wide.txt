@@ -1,7 +1,7 @@
 
- OTTHON   ~  HOMOKOZÓ                                                                             enter  újraellenőrzés
- KÖTET    163 GB szabad ennyiből: 494 GB                                                          esc  vissza
- LEGUTÓBB még nem volt                                                                            ?  súgó
+ OTTHON   ~ · HOMOKOZÓ
+ KÖTET    163 GB szabad ennyiből: 494 GB
+ LEGUTÓBB még nem volt
  MOST     Szemét eltakarítása · kész
 
   KÉSZ · ≈ 83 MB felszabadítva
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  újraellenőrzés   esc  vissza   ?  súgó

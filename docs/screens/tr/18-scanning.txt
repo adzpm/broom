@@ -1,5 +1,4 @@
- BROOM   ARTIK TEMİZLİĞİ                               KORUMALI ALAN  TARANIYOR
-
+ BROOM  · ARTIK TEMİZLİĞİ                             KORUMALI ALAN · TARANIYOR
 
   TARANIYOR   diskte hiçbir şey değişmez
 
@@ -12,6 +11,7 @@
   15 öğe bulundu, şimdilik 44 MB  ·  40%
   40 öğeden 16 tanesi ölçüldü
   Safari cache
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   NAGY ÉS RÉGI FÁJLOK                                  HOMOKOZÓ  HATÁROK
-
+ BROOM  · NAGY ÉS RÉGI FÁJLOK                                HOMOKOZÓ · HATÁROK
 
   AZ ELLENŐRZÉS HATÁRAI
 
@@ -12,6 +11,7 @@
   a lemez ezt rögzíti, egyébként az utolsó módosítás szerint.
 
    enter  újraellenőrzés     tab  következő mező     esc  mégse
+
 
 
 

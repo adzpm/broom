@@ -1,5 +1,4 @@
- BROOM   BAŞLANGIÇ ÖĞELERİ                                  KORUMALI ALAN  ONAY
-
+ BROOM  · BAŞLANGIÇ ÖĞELERİ                                KORUMALI ALAN · ONAY
 
   DEVRE DIŞI BIRAKILACAK BİR ŞEY YOK
 
@@ -8,6 +7,7 @@
     /Library/LaunchAgents/com.example.cloud.plist
 
   Çalıştırılacak bir şey yok. Geri dönmek için n'ye basın.
+
 
 
 

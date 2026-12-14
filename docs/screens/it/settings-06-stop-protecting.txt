@@ -1,5 +1,4 @@
- BROOM   IMPOSTAZIONI                                          SANDBOX  SALVATO
-
+ BROOM  · IMPOSTAZIONI                                        SANDBOX · SALVATO
 
   ESCLUSIONI
 
@@ -15,6 +14,7 @@
   ┌───────────────────────┐   ┌─────────────┐
   │ y  NON PROTEGGERE PIÙ │   │ n  MANTIENI │
   └───────────────────────┘   └─────────────┘
+
 
 
 

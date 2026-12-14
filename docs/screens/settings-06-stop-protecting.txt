@@ -1,5 +1,4 @@
- BROOM   SETTINGS                                                SANDBOX  SAVED
-
+ BROOM  · SETTINGS                                              SANDBOX · SAVED
 
   EXCLUSIONS
 
@@ -15,6 +14,7 @@
   ┌────────────────────┐   ┌─────────┐
   │ y  STOP PROTECTING │   │ n  KEEP │
   └────────────────────┘   └─────────┘
+
 
 
 

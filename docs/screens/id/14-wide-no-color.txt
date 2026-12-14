@@ -1,8 +1,8 @@
 
- RUMAH    ~  SANDBOX                                                                       space  pilih      ?  bantuan
- VOLUME   163 GB / 494 GB bebas                                                            enter  perluas
- TERAKHIR belum ada                                                                        /  filter
- KINI     Pembersihan sampah · dipindai dalam 0,0 dtk                                      c  bersihkan
+ RUMAH    ~ · SANDBOX
+ VOLUME   163 GB / 494 GB bebas
+ TERAKHIR belum ada
+ KINI     Pembersihan sampah · dipindai dalam 0,0 dtk
  ◻ ▾ Sampah sistem                                       1 item    5,3 MB▌   Tong Sampah · hati-hati · dihapus permanen
  ◻   ▾ Tong Sampah                         HATI-HATI     1 item    5,3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5,3 MB▌   Item di Tong Sampah tidak dapat
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   DIPILIH 21 DARI 39   filter: old-installer (esc hapus)
+
+  space  pilih   enter  perluas   /  filter   c  bersihkan   ?  bantuan

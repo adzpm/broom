@@ -1,5 +1,4 @@
- BROOM   설정                                                  샌드박스  저장됨
-
+ BROOM  · 설정                                                샌드박스 · 저장됨
 
   설정
   ~/Library/Application Support/broom/config.json에 저장됨
@@ -15,6 +14,7 @@
 
   자동은 macOS 손쉬운 사용 설정에서 ‘동작 줄이기’를 켜지 않은 한 터미널에서
   움직입니다. BROOM_REDUCED_MOTION=1이면 항상 모든 움직임이 멈춥니다.
+
 
 
 

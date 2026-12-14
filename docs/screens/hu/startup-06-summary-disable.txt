@@ -1,5 +1,4 @@
- BROOM   INDÍTÁSI ELEMEK                                         HOMOKOZÓ  KÉSZ
-
+ BROOM  · INDÍTÁSI ELEMEK                                       HOMOKOZÓ · KÉSZ
 
   KÉSZ · 1 indítóügynök letiltva
 
@@ -8,6 +7,7 @@
       lefutott: launchctl bootout gui/501/com.example.updater
 
   Napló: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

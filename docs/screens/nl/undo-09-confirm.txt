@@ -1,5 +1,4 @@
- BROOM   ONGEDAAN MAKEN                                       SANDBOX  BEVESTIG
-
+ BROOM  · ONGEDAAN MAKEN                                     SANDBOX · BEVESTIG
 
   1 ONDERDEEL TERUGZETTEN · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌───────────────────┐   ┌──────────┐
   │ y  NU TERUGZETTEN │   │ n  TERUG │
   └───────────────────┘   └──────────┘
+
 
 
 

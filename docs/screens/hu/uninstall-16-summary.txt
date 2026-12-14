@@ -1,5 +1,4 @@
- BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR                            HOMOKOZÓ  KÉSZ
-
+ BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR                          HOMOKOZÓ · KÉSZ
 
   KÉSZ · ≈ 32 MB a Kukába
 
@@ -17,7 +16,8 @@
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt
-    és még 11, lásd a naplót
+    ~/Library/Preferences/com.example.editor.plist
+    és még 10, lásd a naplót
 
   A felszabadított hely becslés. Napló: ~/Library/Logs/broom/removals.jsonl
 

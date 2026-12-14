@@ -1,7 +1,7 @@
 
- DOM      ~  PIASKOWNICA                                                                         enter  skanuj ponownie
- WOLUMIN  wolne 163 GB z 494 GB                                                                  esc  wstecz
- OSTATNIO jeszcze nie                                                                            ?  pomoc
+ DOM      ~ · PIASKOWNICA
+ WOLUMIN  wolne 163 GB z 494 GB
+ OSTATNIO jeszcze nie
  TERAZ    Czyszczenie śmieci · gotowe
 
   GOTOWE · ≈ 83 MB zwolniono
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  skanuj ponownie   esc  wstecz   ?  pomoc

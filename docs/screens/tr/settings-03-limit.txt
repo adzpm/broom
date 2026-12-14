@@ -1,5 +1,4 @@
- BROOM   AYARLAR                                                KORUMALI ALAN
-
+ BROOM  · AYARLAR                                                 KORUMALI ALAN
 
   AYARLAR
   ~/Library/Application Support/broom/config.json içine kaydedildi
@@ -15,6 +14,7 @@
 
   bu boyutta veya daha büyük dosyalar büyük sayılır. Varsayılan: 100 MB. 100MB
   veya 1.5GB gibi boyutlar, 1y, 18m (ay), 6w veya 90d gibi süreler.
+
 
 
 

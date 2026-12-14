@@ -1,8 +1,8 @@
 
- DOMOV     ~  PÍSKOVIŠTĚ                                                                     ↑/k  nahoru    ?  nápověda
- SVAZEK    volných 163 GB z 494 GB                                                           ↓/j  dolů
- NAPOSLEDY zatím ne                                                                          ←/→  změnit
- NYNÍ      Nastavení ·                                                                       esc  zpět
+ DOMOV     ~ · PÍSKOVIŠTĚ
+ SVAZEK    volných 163 GB z 494 GB
+ NAPOSLEDY zatím ne
+ NYNÍ      Nastavení ·
 
   NASTAVENÍ
   Uloženo v ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  nahoru   ↓/j  dolů   ←/→  změnit   esc  zpět   ?  nápověda

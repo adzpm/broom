@@ -1,5 +1,4 @@
- BROOM   設定                                                            沙盒
-
+ BROOM  · 設定                                                             沙盒
 
   規則
 
@@ -20,5 +19,6 @@
  ◼     Edge Cookie
  ◼     Edge 工作階段
  ◼     Brave 快取
+ ◼     Brave 瀏覽記錄
 
   space  開/關   enter  展開   esc  返回   ?  輔助說明

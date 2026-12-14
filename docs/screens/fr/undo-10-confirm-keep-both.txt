@@ -1,5 +1,4 @@
- BROOM   ANNULER                                         BAC À SABLE  CONFIRMER
-
+ BROOM  · ANNULER                                       BAC À SABLE · CONFIRMER
 
   RESTAURER 2 ÉLÉMENTS · ≈ 3,5 Mo
   ! 1 élément a maintenant autre chose à son chemin d'origine et sera mis à
@@ -14,6 +13,7 @@
   ┌──────────────┐   ┌────────────┐
   │ y  RESTAURER │   │ n  REVENIR │
   └──────────────┘   └────────────┘
+
 
 
 

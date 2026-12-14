@@ -1,5 +1,4 @@
- BROOM   ЕЛЕМЕНТИ АВТОЗАПУСКУ                                 ПІСОЧНИЦЯ  ГОТОВО
-
+ BROOM  · ЕЛЕМЕНТИ АВТОЗАПУСКУ                               ПІСОЧНИЦЯ · ГОТОВО
 
   ГОТОВО · 1 агент запуску увімкнено
 
@@ -9,6 +8,7 @@
         dbox/Library/LaunchAgents/com.example.updater.plist
 
   Журнал: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

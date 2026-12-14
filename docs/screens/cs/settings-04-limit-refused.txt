@@ -1,5 +1,4 @@
- BROOM   NASTAVENÍ                                                 PÍSKOVIŠTĚ
-
+ BROOM  · NASTAVENÍ                                                  PÍSKOVIŠTĚ
 
   NASTAVENÍ
   Uloženo v ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   100MB nebo 1.5GB, stáří jako 1y, 18m (měsíce), 6w nebo 90d.
 
   chybné nastavení: "huge" není velikost jako 100MB nebo 1.5GB
+
 
 
 

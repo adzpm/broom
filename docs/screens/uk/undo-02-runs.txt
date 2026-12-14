@@ -1,4 +1,4 @@
- BROOM   СКАСУВАННЯ                                         ПІСОЧНИЦЯ  1 ЗАПУСК
+ BROOM  · СКАСУВАННЯ                                       ПІСОЧНИЦЯ · 1 ЗАПУСК
 
  ◻ ▾ 2026-12-14 12:00:08 · uninstall                         1 елемент    4,1 МБ
  ◻     /private/tmp/b…ions/Example Viewer.app                             4,1 МБ

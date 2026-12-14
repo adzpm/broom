@@ -1,5 +1,4 @@
- BROOM   DUBBLETTFILER                                       SANDLÅDA  BEKRÄFTA
-
+ BROOM  · DUBBLETTFILER                                     SANDLÅDA · BEKRÄFTA
 
   FLYTTA 3 EXTRAKOPIOR TILL PAPPERSKORGEN · ≈ 31 MB
   En kopia av varje blir kvar där den är. Strax innan en kopia flyttas jämförs
@@ -17,6 +16,7 @@
   ┌───────────────────────┐   ┌────────────────┐
   │ y  TILL PAPPERSKORGEN │   │ n  GÅ TILLBAKA │
   └───────────────────────┘   └────────────────┘
+
 
 
 

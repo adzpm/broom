@@ -1,5 +1,4 @@
- BROOM   ARCHIVOS DUPLICADOS                                 PRUEBAS  CONFIRMAR
-
+ BROOM  · ARCHIVOS DUPLICADOS                               PRUEBAS · CONFIRMAR
 
   MOVER 3 COPIAS EXTRA A LA PAPELERA · ≈ 31 MB
   Una copia de cada uno se queda donde está. Justo antes de mover una copia,
@@ -17,6 +16,7 @@
   ┌────────────────────────┐   ┌───────────┐
   │ y  MOVER A LA PAPELERA │   │ n  VOLVER │
   └────────────────────────┘   └───────────┘
+
 
 
 

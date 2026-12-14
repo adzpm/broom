@@ -1,8 +1,8 @@
 
- DOMOV     ~  PÍSKOVIŠTĚ                                                           space  vybrat            ?  nápověda
- SVAZEK    volných 163 GB z 494 GB                                                 enter  otevřít/zavřít
- NAPOSLEDY zatím ne                                                                s  chytrý výběr
- NYNÍ      Duplicitní soubory · prohledáno za 0,0 s                                c  do Koše
+ DOMOV     ~ · PÍSKOVIŠTĚ
+ SVAZEK    volných 163 GB z 494 GB
+ NAPOSLEDY zatím ne
+ NYNÍ      Duplicitní soubory · prohledáno za 0,0 s
 ▶◧ ▾ trip-2024.mov · 3 kopie, 25 MB                                                                  3 položky     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,8 +22,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Vybráno 7 kopií navíc: 4 skupiny.
   3 shodné kopie, 25 MB · přesunutí ostatních uvolní ≈ 49 MB (odhad: klony APFS sdílejí bloky)
@@ -34,3 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   VYBRÁNO 7 Z 8 KOPIÍ NAVÍC
+
+  space  vybrat   enter  otevřít/zavřít   s  chytrý výběr   c  do Koše   ?  nápověda

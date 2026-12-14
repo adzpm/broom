@@ -1,8 +1,8 @@
 
- THUISMAP ~  SANDBOX                                                                     space  kies            ?  help
- VOLUME   163 GB vrij van 494 GB                                                         enter  open/sluit
- LAATSTE  nog niet                                                                       s  slim kiezen
- NU       Dubbele bestanden · doorzocht in 0,0s                                          c  naar Prullenmand
+ THUISMAP ~ · SANDBOX
+ VOLUME   163 GB vrij van 494 GB
+ LAATSTE  nog niet
+ NU       Dubbele bestanden · doorzocht in 0,0s
 ▶◧ ▾ trip-2024.mov · 3 kopieën van 25 MB                                                          3 onderdelen     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,8 +22,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   7 extra kopieën gekozen in 4 groepen.
   3 identieke kopieën van 25 MB · de andere verplaatsen maakt ≈ 49 MB vrij (een schatting: APFS-klonen delen blokken)
@@ -34,3 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   7 VAN 8 EXTRA KOPIEËN GEKOZEN
+
+  space  kies   enter  open/sluit   s  slim kiezen   c  naar Prullenmand   ?  help

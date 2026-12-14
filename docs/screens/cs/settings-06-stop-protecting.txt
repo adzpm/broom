@@ -1,5 +1,4 @@
- BROOM   NASTAVENÍ                                          PÍSKOVIŠTĚ  ULOŽENO
-
+ BROOM  · NASTAVENÍ                                        PÍSKOVIŠTĚ · ULOŽENO
 
   VÝJIMKY
 
@@ -15,6 +14,7 @@
   ┌────────────────────┐   ┌─────────────┐
   │ y  PŘESTAT CHRÁNIT │   │ n  PONECHAT │
   └────────────────────┘   └─────────────┘
+
 
 
 

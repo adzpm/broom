@@ -1,8 +1,8 @@
 
- ORDNER  ~  SANDBOX                                                                             ↑/k  hoch      ?  Hilfe
- VOLUME  163 GB frei von 494 GB                                                                 ↓/j  runter
- ZULETZT noch nie                                                                               ←/→  ändern
- JETZT   Einstellungen ·                                                                        esc  zurück
+ ORDNER  ~ · SANDBOX
+ VOLUME  163 GB frei von 494 GB
+ ZULETZT noch nie
+ JETZT   Einstellungen ·
 
   EINSTELLUNGEN
   Gesichert in ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  hoch   ↓/j  runter   ←/→  ändern   esc  zurück   ?  Hilfe

@@ -1,8 +1,8 @@
 
- INÍCIO     ~  SIMULADO                                                                  space  marcar         v  visão
- VOLUME     163 GB livres de 494 GB                                                      /  filtrar            ?  ajuda
- ÚLTIMA VEZ ainda não                                                                    c  limpar marcados
- AGORA      Arquivos grandes e antigos · por tipo, maior primeiro                        s  ordenar
+ INÍCIO     ~ · SIMULADO
+ VOLUME     163 GB livres de 494 GB
+ ÚLTIMA VEZ ainda não
+ AGORA      Arquivos grandes e antigos · por tipo, maior primeiro
  ◻ ▾ Vídeo                                               1 item    252 MB▌   Holiday 2019 (same file).mov
 ▶◻      6,9a  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
                                                                          ▌   Vídeo · 252 MB · vai para o Lixo
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 byte   MARCADOS 0 DE 8   filtro: holiday (esc limpa)
+
+  space  marcar   /  filtrar   c  limpar marcados   s  ordenar   v  visão   ?  ajuda

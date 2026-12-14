@@ -1,8 +1,8 @@
 
- OTTHON   ~  HOMOKOZÓ                                                                      space  kijelölés     ?  súgó
- KÖTET    163 GB szabad ennyiből: 494 GB                                                   enter  nyit/zár
- LEGUTÓBB még nem volt                                                                     s  okos kijelölés
- MOST     Duplikált fájlok · keresve 0,0 mp alatt                                          c  Kukába
+ OTTHON   ~ · HOMOKOZÓ
+ KÖTET    163 GB szabad ennyiből: 494 GB
+ LEGUTÓBB még nem volt
+ MOST     Duplikált fájlok · keresve 0,0 mp alatt
 ▶◧ ▾ trip-2024.mov · 3 másolat, 25 MB                                                                   3 elem     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,8 +22,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Kijelölve: 7 felesleges másolat itt: 4 csoport.
   3 azonos másolat, 25 MB · a többi áthelyezése ≈ 49 MB szabadít fel (becslés: az APFS-klónok osztoznak a blokkokon)
@@ -34,3 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   8 FELESLEGES MÁSOLATBÓL 7 KIJELÖLVE
+
+  space  kijelölés   enter  nyit/zár   s  okos kijelölés   c  Kukába   ?  súgó

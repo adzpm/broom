@@ -1,5 +1,4 @@
- BROOM   ANNULLA                                              SANDBOX  CONFERMA
-
+ BROOM  · ANNULLA                                            SANDBOX · CONFERMA
 
   RIPRISTINA 2 ELEMENTI · ≈ 4,1 KB
   ! 1 cartella è anch'essa nel Cestino e conteneva ciò che hai selezionato.
@@ -12,6 +11,7 @@
   ┌───────────────────┐   ┌─────────────┐
   │ y  RIPRISTINA ORA │   │ n  INDIETRO │
   └───────────────────┘   └─────────────┘
+
 
 
 

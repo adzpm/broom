@@ -1,5 +1,4 @@
- BROOM   STARTUP ITEMS                                            SANDBOX  DONE
-
+ BROOM  · STARTUP ITEMS                                          SANDBOX · DONE
 
   DONE · 1 launch agent enabled
 
@@ -9,6 +8,7 @@
         Library/LaunchAgents/com.example.updater.plist
 
   Log: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

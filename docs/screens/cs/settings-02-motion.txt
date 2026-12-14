@@ -1,5 +1,4 @@
- BROOM   NASTAVENÍ                                          PÍSKOVIŠTĚ  ULOŽENO
-
+ BROOM  · NASTAVENÍ                                        PÍSKOVIŠTĚ · ULOŽENO
 
   NASTAVENÍ
   Uloženo v ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Automaticky se v terminálu pohybuje, pokud není v nastavení Zpřístupnění v
   macOS zapnuto Omezit pohyb. BROOM_REDUCED_MOTION=1 vždy zastaví veškerý
   pohyb.
+
 
 
 

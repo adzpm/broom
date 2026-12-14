@@ -1,5 +1,4 @@
- BROOM   ELEMENTI DI AVVIO                                    SANDBOX  CONFERMA
-
+ BROOM  · ELEMENTI DI AVVIO                                  SANDBOX · CONFERMA
 
   ATTIVA 1 AGENTE DI AVVIO
   Lascia che launchd carichi di nuovo ogni agente, e lo carica ora.
@@ -14,6 +13,7 @@
   ┌───────────────┐   ┌─────────────┐
   │ y  ESEGUI ORA │   │ n  INDIETRO │
   └───────────────┘   └─────────────┘
+
 
 
 

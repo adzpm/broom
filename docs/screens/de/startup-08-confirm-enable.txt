@@ -1,5 +1,4 @@
- BROOM   STARTOBJEKTE                                       SANDBOX  BESTÄTIGEN
-
+ BROOM  · STARTOBJEKTE                                     SANDBOX · BESTÄTIGEN
 
   1 LAUNCH-AGENT AKTIVIEREN
   Lässt launchd jeden Agent wieder laden und lädt ihn jetzt.
@@ -14,6 +13,7 @@
   ┌────────────────────┐   ┌───────────┐
   │ y  JETZT AUSFÜHREN │   │ n  ZURÜCK │
   └────────────────────┘   └───────────┘
+
 
 
 

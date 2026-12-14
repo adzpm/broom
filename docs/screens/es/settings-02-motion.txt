@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                              PRUEBAS  GUARDADO
-
+ BROOM  · AJUSTES                                            PRUEBAS · GUARDADO
 
   AJUSTES
   Guardado en ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Automática se mueve en un terminal, salvo que Reducir movimiento esté
   activado en los ajustes de Accesibilidad de macOS. BROOM_REDUCED_MOTION=1
   detiene siempre todo movimiento.
+
 
 
 

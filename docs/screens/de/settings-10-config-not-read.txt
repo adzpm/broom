@@ -1,5 +1,4 @@
- BROOM   EINSTELLUNGEN                                                SANDBOX
-
+ BROOM  · EINSTELLUNGEN                                                 SANDBOX
 
   EINSTELLUNGEN
   Gesichert in ~/Library/Application Support/broom/config.json
@@ -20,5 +19,6 @@
 
   Automatisch folgt der Sprache von macOS und LANG des Terminals. Die Option -
   -lang und BROOM_LANG gehen dieser Einstellung vor.
+
 
   ↑/k  hoch   ↓/j  runter   ←/→  ändern   esc  zurück   ?  Hilfe

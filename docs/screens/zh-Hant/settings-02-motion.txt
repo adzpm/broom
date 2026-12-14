@@ -1,5 +1,4 @@
- BROOM   設定                                                      沙盒  已儲存
-
+ BROOM  · 設定                                                    沙盒 · 已儲存
 
   設定
   已儲存到 ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   自動：在終端機中顯示動畫，除非
   macOS「輔助使用」設定中開啟了「減少動態效果」。BROOM_REDUCED_MOTION=1
   一律停止所有動畫。
+
 
 
 

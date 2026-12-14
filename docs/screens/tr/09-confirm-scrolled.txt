@@ -1,5 +1,4 @@
- BROOM   ARTIK TEMİZLİĞİ                                    KORUMALI ALAN  ONAY
-
+ BROOM  · ARTIK TEMİZLİĞİ                                  KORUMALI ALAN · ONAY
 
   21 ÖĞEYİ TEMİZLE · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
-  21 öğeden 9–14 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+    3,4 MB  ~/.npm/_cacache
+  21 öğeden 9–15 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
 
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │

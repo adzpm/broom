@@ -1,5 +1,4 @@
- BROOM   YİNELENEN DOSYALAR                     KORUMALI ALAN  0,0 SN'DE ARANDI
-
+ BROOM  · YİNELENEN DOSYALAR                   KORUMALI ALAN · 0,0 SN'DE ARANDI
 
   AKILLI SEÇİM
 
@@ -11,6 +10,7 @@
   Bir klasördeki kopyaları koru, diğerlerini seç…
   İşaretli olanı koru, diğer her kopyayı seç
   Hiçbir şey seçme
+
 
 
 

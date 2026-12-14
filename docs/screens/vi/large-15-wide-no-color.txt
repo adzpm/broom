@@ -1,8 +1,8 @@
 
- NHÀ      ~  HỘP CÁT                                                                     space  chọn        v  xem
- Ổ ĐĨA    trống 163 GB trên 494 GB                                                       /  lọc             ?  trợ giúp
- LẦN CHẠY chưa có                                                                        c  dọn mục chọn
- BÂY GIỜ  Tệp lớn và cũ · theo loại, lớn nhất trước                                      s  sắp xếp
+ NHÀ      ~ · HỘP CÁT
+ Ổ ĐĨA    trống 163 GB trên 494 GB
+ LẦN CHẠY chưa có
+ BÂY GIỜ  Tệp lớn và cũ · theo loại, lớn nhất trước
  ◻ ▾ Video                                                1 mục    252 MB▌   Holiday 2019 (same file).mov
 ▶◻      6,9n  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
                                                                          ▌   Video · 252 MB · vào Thùng rác
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 byte   ĐÃ CHỌN 0/8   lọc: holiday (esc để xóa)
+
+  space  chọn   /  lọc   c  dọn mục chọn   s  sắp xếp   v  xem   ?  trợ giúp

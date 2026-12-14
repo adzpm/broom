@@ -1,4 +1,4 @@
- BROOM   УДАЛЕНИЕ › LOCKED TOOL                   ПЕСОЧНИЦА  ПРОВЕРЕНО ЗА 0,0 С
+ BROOM  · УДАЛЕНИЕ › LOCKED TOOL                 ПЕСОЧНИЦА · ПРОВЕРЕНО ЗА 0,0 С
 
  ◻ ▾ Locked Tool                            НУЖЕН АДМИН       1 объект    4,1 КБ
  ·     Preferences/com.vendor.lockedtool.plist                 ОСТАЁТСЯ   4,1 КБ

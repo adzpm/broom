@@ -1,8 +1,8 @@
 
- HEM    ~  SANDLÅDA                                                                          space  välj       ?  hjälp
- VOLYM  163 GB ledigt av 494 GB                                                              enter  fäll ut
- SENAST ännu inte                                                                            /  filtrera
- NU     Skräprensning · genomsökt på 0,0s                                                    c  rensa valda
+ HEM    ~ · SANDLÅDA
+ VOLYM  163 GB ledigt av 494 GB
+ SENAST ännu inte
+ NU     Skräprensning · genomsökt på 0,0s
  ◻ ▾ Systemskräp                                       1 objekt    5,3 MB▌   Papperskorgen · försiktighet · tas bort
  ◻   ▾ Papperskorgen                  FÖRSIKTIGHET     1 objekt    5,3 MB▌   permanent
 ▶◻       old-installer.dmg                                         5,3 MB▌   ~/.Trash/old-installer.dmg
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   VALDA 21 AV 39   filter: old-installer (esc rensar)
+
+  space  välj   enter  fäll ut   /  filtrera   c  rensa valda   ?  hjälp

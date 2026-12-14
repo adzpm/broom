@@ -1,5 +1,4 @@
- BROOM   FICHIERS EN DOUBLE                                                  BAC À SABLE  CONFIRMER
-
+ BROOM  · FICHIERS EN DOUBLE                                                BAC À SABLE · CONFIRMER
 
   METTRE 7 COPIES EN TROP À LA CORBEILLE · ≈ 66 Mo
   Une copie de chacun reste où elle est. Juste avant qu'une copie soit déplacée, elle est comparée
@@ -15,7 +14,8 @@
   Corbeille    3,2 Mo  ~/Pictures/unsorted/IMG_0412.heic
 
   reste                ~/Music/01 intro (hard link).flac
-  Lignes 1 à 10 sur 14. Faites défiler avec les flèches pour tout voir.
+  Corbeille    5,3 Mo  ~/Music/album (backup)/01 intro.flac
+  Lignes 1 à 11 sur 14. Faites défiler avec les flèches pour tout voir.
 
   ┌──────────────────────────┐   ┌────────────┐
   │ y  METTRE À LA CORBEILLE │   │ n  REVENIR │

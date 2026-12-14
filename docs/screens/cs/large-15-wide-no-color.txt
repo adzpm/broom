@@ -1,8 +1,8 @@
 
- DOMOV     ~  PÍSKOVIŠTĚ                                                            space  vybrat          v  zobrazení
- SVAZEK    volných 163 GB z 494 GB                                                  /  filtr               ?  nápověda
- NAPOSLEDY zatím ne                                                                 c  vyčistit vybrané
- NYNÍ      Velké a staré soubory · podle typu, největší první                       s  řadit
+ DOMOV     ~ · PÍSKOVIŠTĚ
+ SVAZEK    volných 163 GB z 494 GB
+ NAPOSLEDY zatím ne
+ NYNÍ      Velké a staré soubory · podle typu, největší první
  ◻ ▾ Video                                            1 položka    252 MB▌   Holiday 2019 (same file).mov
 ▶◻      6,9r  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
                                                                          ▌   Video · 252 MB · do Koše
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bajtů   VYBRÁNO 0 Z 8   filtr: holiday (esc smaže)
+
+  space  vybrat   /  filtr   c  vyčistit vybrané   s  řadit   v  zobrazení   ?  nápověda

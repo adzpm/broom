@@ -1,8 +1,8 @@
 
- HOME     ~  SANDBOX                                                                  d  disable                ?  help
- VOLUME   163 GB free of 494 GB                                                       e  enable
- LAST RUN none yet                                                                    x  remove broken/empty
- NOW      Startup items · 24 items · read in 0.0s                                     enter  details
+ HOME     ~ · SANDBOX
+ VOLUME   163 GB free of 494 GB
+ LAST RUN none yet
+ NOW      Startup items · 24 items · read in 0.0s
  ◻ ▾ Your launch agents                                1 item│   com.example.cloud · launch agent for all users ·
  ·     com.example.cloud                          LABEL CLASH│   running (pid 4713)
  · ▾ Launch agents for all users                       1 item│   Runs    /Library/Application Support/Example/cloud
@@ -30,7 +30,7 @@
                                                              │
                                                              │
                                                              │
-                                                             │
-                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: example.cloud (esc clears)
+
+  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help

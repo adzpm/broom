@@ -1,10 +1,9 @@
- BROOM   UNINSTALL APPLICATIONS                        SANDBOX  11 APPLICATIONS
-
+ BROOM  · UNINSTALL APPLICATIONS                      SANDBOX · 11 APPLICATIONS
 
   KEYS
 
-   enter   open
-   /       filter                         ctrl+c  quit at any time
+   enter   open                           ctrl+c  quit at any time
+   /       filter
    s       sort
    o       orphaned leftovers
    ?       help
@@ -20,5 +19,6 @@
    esc     back
 
    q       quit
+
 
   ?  or  esc  closes help

@@ -1,5 +1,4 @@
- BROOM   CÀI ĐẶT                                                      HỘP CÁT
-
+ BROOM  · CÀI ĐẶT                                                       HỘP CÁT
 
   QUY TẮC
 
@@ -20,5 +19,6 @@
  ◼     Lịch sử Edge
  ◼     Cookie Edge
  ◼     Phiên Edge
+ ◼     Bộ nhớ đệm Brave
 
   space  bật/tắt   enter  mở rộng   esc  quay lại   ?  trợ giúp

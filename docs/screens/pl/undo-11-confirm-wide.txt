@@ -1,8 +1,8 @@
 
- DOM      ~  PIASKOWNICA                                                                                                   y  tak, przywróć
- WOLUMIN  wolne 163 GB z 494 GB                                                                                            n/esc  wróć
- OSTATNIO jeszcze nie                                                                                                      b  oba / zostaw
- TERAZ    Cofnij · potwierdź                                                                                               ?  pomoc
+ DOM      ~ · PIASKOWNICA
+ WOLUMIN  wolne 163 GB z 494 GB
+ OSTATNIO jeszcze nie
+ TERAZ    Cofnij · potwierdź
 
   PRZYWRÓĆ 2 ELEMENTY · ≈ 3,5 MB
   ! 1 element ma teraz pod pierwotną ścieżką coś innego i zostanie odłożony obok pod nową nazwą. Naciśnij b, aby zamiast tego zostawić go
@@ -31,4 +31,4 @@
 
 
 
-
+  y  tak, przywróć   n/esc  wróć   b  oba / zostaw   ?  pomoc

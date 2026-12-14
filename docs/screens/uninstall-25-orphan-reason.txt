@@ -1,4 +1,4 @@
- BROOM   UNINSTALL › LEFTOVERS OF REMOVED APPS         SANDBOX  SCANNED IN 0.0S
+ BROOM  · UNINSTALL › LEFTOVERS OF REMOVED APPS       SANDBOX · SCANNED IN 0.0S
 
  ◻ ▾ com.gone.painter                          CHECK FIRST     3 items    6.9 MB
  ◻     Application Support/com.gone.painter                               4.9 MB

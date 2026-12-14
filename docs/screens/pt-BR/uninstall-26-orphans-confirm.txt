@@ -1,5 +1,4 @@
- BROOM   DESINSTALAR › RESTOS DE APPS REMOVIDOS             SIMULADO  CONFIRMAR
-
+ BROOM  · DESINSTALAR › RESTOS DE APPS REMOVIDOS           SIMULADO · CONFIRMAR
 
   LIMPAR 1 ITEM · ≈ 4,9 MB
 
@@ -17,6 +16,7 @@
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │
   └─────────────────┘   └───────────┘
+
 
 
 

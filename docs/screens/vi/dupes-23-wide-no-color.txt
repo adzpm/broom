@@ -1,8 +1,8 @@
 
- NHÀ      ~  HỘP CÁT                                                                    space  chọn         ?  trợ giúp
- Ổ ĐĨA    trống 163 GB trên 494 GB                                                      enter  mở/đóng
- LẦN CHẠY chưa có                                                                       s  thông minh
- BÂY GIỜ  Tệp trùng lặp · đã tìm trong 0,0 giây                                         c  vào Thùng rác
+ NHÀ      ~ · HỘP CÁT
+ Ổ ĐĨA    trống 163 GB trên 494 GB
+ LẦN CHẠY chưa có
+ BÂY GIỜ  Tệp trùng lặp · đã tìm trong 0,0 giây
 ▶◧ ▾ trip-2024.mov · 3 bản, mỗi bản 25 MB                                                                3 mục     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,8 +22,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Đã chọn 7 bản thừa ở 4 nhóm.
   3 bản giống hệt, 25 MB/bản · bỏ bản thừa giải phóng ≈ 49 MB (ước tính: bản sao APFS dùng chung khối)
@@ -34,3 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   ĐÃ CHỌN 7/8 BẢN THỪA
+
+  space  chọn   enter  mở/đóng   s  thông minh   c  vào Thùng rác   ?  trợ giúp

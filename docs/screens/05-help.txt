@@ -1,14 +1,13 @@
- BROOM   JUNK CLEANUP                                  SANDBOX  SCANNED IN 0.0S
-
+ BROOM  · JUNK CLEANUP                                SANDBOX · SCANNED IN 0.0S
 
   KEYS
 
-   space   select                         r       scan again
-   enter   expand                         esc     back
-   /       filter
-   c       clean selected                 q       quit
-   ?       help
-                                          ctrl+c  quit at any time
+   space   select                         esc     back
+   enter   expand
+   /       filter                         q       quit
+   c       clean selected
+   ?       help                           ctrl+c  quit at any time
+
    ↑/k     up
    ↓/j     down
    pgup    page up
@@ -20,5 +19,6 @@
 
    a       select suggested
    n       select none
+   r       scan again
 
   ?  or  esc  closes help

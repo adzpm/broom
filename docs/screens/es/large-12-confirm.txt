@@ -1,5 +1,4 @@
- BROOM   ARCHIVOS GRANDES Y ANTIGUOS                         PRUEBAS  CONFIRMAR
-
+ BROOM  · ARCHIVOS GRANDES Y ANTIGUOS                       PRUEBAS · CONFIRMAR
 
   LIMPIAR 1 ELEMENTO · ≈ 15 MB
 
@@ -18,6 +17,7 @@
   ┌──────────────────┐   ┌───────────┐
   │ y  LIMPIAR AHORA │   │ n  VOLVER │
   └──────────────────┘   └───────────┘
+
 
 
 

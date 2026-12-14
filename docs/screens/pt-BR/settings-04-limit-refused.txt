@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                                     SIMULADO
-
+ BROOM  · AJUSTES                                                      SIMULADO
 
   AJUSTES
   Salvo em ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   como 100MB ou 1.5GB, idades como 1y, 18m (meses), 6w ou 90d.
 
   ajuste inválido: "huge" não é um tamanho como 100MB ou 1.5GB
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   BAŞLANGIÇ ÖĞELERİ                                  KORUMALI ALAN  ONAY
-
+ BROOM  · BAŞLANGIÇ ÖĞELERİ                                KORUMALI ALAN · ONAY
 
   KALDIRILACAK BİR ŞEY YOK
 
@@ -7,6 +6,7 @@
     bırakın
 
   Çalıştırılacak bir şey yok. Geri dönmek için n'ye basın.
+
 
 
 

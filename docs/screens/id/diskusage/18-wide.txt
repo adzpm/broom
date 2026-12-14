@@ -1,8 +1,8 @@
 
- RUMAH    ~  SANDBOX                                                                   enter  buka folder    ?  bantuan
- VOLUME   163 GB / 494 GB bebas                                                        ⌫  folder induk
- TERAKHIR belum ada                                                                    t  ke Tong Sampah
- KINI     Penggunaan disk · diukur dalam 0,0 dtk                                       s  urut
+ RUMAH    ~ · SANDBOX
+ VOLUME   163 GB / 494 GB bebas
+ TERAKHIR belum ada
+ KINI     Penggunaan disk · diukur dalam 0,0 dtk
  ~
   1,3 GB  · 341 item · diurutkan menurut ukuran
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +28,9 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 item · enter membukanya
  Volume: 494 GB, 331 GB terpakai, 163 GB tersedia (apfs)
  APFS: total perkiraan. Ruang dapat dibersihkan & snapshot tak ditampilkan.
+
+  enter  buka folder   ⌫  folder induk   t  ke Tong Sampah   s  urut   ?  bantuan

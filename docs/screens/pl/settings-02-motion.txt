@@ -1,5 +1,4 @@
- BROOM   USTAWIENIA                                       PIASKOWNICA  ZAPISANO
-
+ BROOM  · USTAWIENIA                                     PIASKOWNICA · ZAPISANO
 
   USTAWIENIA
   Zapisano w ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Automatycznie ruch jest włączony w terminalu, chyba że w ustawieniach
   Dostępności macOS włączono Redukuj ruch. BROOM_REDUCED_MOTION=1 zawsze
   zatrzymuje cały ruch.
+
 
 
 

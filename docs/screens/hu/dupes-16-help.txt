@@ -1,15 +1,14 @@
- BROOM   DUPLIKÁLT FÁJLOK                        HOMOKOZÓ  KERESVE 0,0 MP ALATT
-
+ BROOM  · DUPLIKÁLT FÁJLOK                      HOMOKOZÓ · KERESVE 0,0 MP ALATT
 
   BILLENTYŰK
 
-   space   kijelölés                      /       szűrő
-   enter   nyit/zár                       r       keresés újra
-   s       okos kijelölés                 esc     vissza
-   c       Kukába
-   ?       súgó                           q       kilépés
-
-   ↑/k     fel                            ctrl+c  kilépés bármikor
+   space   kijelölés                      r       keresés újra
+   enter   nyit/zár                       esc     vissza
+   s       okos kijelölés
+   c       Kukába                         q       kilépés
+   ?       súgó
+                                          ctrl+c  kilépés bármikor
+   ↑/k     fel
    ↓/j     le
    pgup    lap fel
    pgdn    lap le
@@ -20,5 +19,6 @@
 
    a       mind felesleges
    n       kijelölés vége
+   /       szűrő
 
   ?  vagy  esc  bezárja a súgót

@@ -1,8 +1,8 @@
 
- NHÀ      ~  HỘP CÁT                                                                       ↑/k  lên         ?  trợ giúp
- Ổ ĐĨA    trống 163 GB trên 494 GB                                                         ↓/j  xuống
- LẦN CHẠY chưa có                                                                          ←/→  đổi
- BÂY GIỜ  Cài đặt ·                                                                        esc  quay lại
+ NHÀ      ~ · HỘP CÁT
+ Ổ ĐĨA    trống 163 GB trên 494 GB
+ LẦN CHẠY chưa có
+ BÂY GIỜ  Cài đặt ·
 
   CÀI ĐẶT
   Đã lưu trong ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  lên   ↓/j  xuống   ←/→  đổi   esc  quay lại   ?  trợ giúp

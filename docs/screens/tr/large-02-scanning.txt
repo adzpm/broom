@@ -1,13 +1,12 @@
- BROOM   BÜYÜK VE ESKİ DOSYALAR                        KORUMALI ALAN  TARANIYOR
-
+ BROOM  · BÜYÜK VE ESKİ DOSYALAR                      KORUMALI ALAN · TARANIYOR
 
   ANA KLASÖRÜNÜZ TARANIYOR   diskte hiçbir şey değişmez
   Dosyalar: en az 100 MB veya 1 yıl boyunca açılmamış ya da değiştirilmemiş v…
 
   ███████████████████████████████████████████████████████████████████████▉
 
-  34.076 klasörden 34.064 okundu · 6 dosya bulundu, 1,0 GB
-  ~/projects/generated/253/105
+  15.875 klasörden 15.865 okundu · 6 dosya bulundu, 1,0 GB
+  ~/projects/generated/168/15
 
   ŞİMDİLİK EN BÜYÜKLER
     252 MB  ~/Movies/Holiday 2019.mov
@@ -16,6 +15,7 @@
     136 MB  ~/Documents/backups/photos-2022.zip
     126 MB  ~/Desktop/Screen Recording.mov
     115 MB  ~/Downloads/Zoom.pkg
+
 
 
 

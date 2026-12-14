@@ -1,5 +1,4 @@
- BROOM   USTAWIENIA                                               PIASKOWNICA
-
+ BROOM  · USTAWIENIA                                                PIASKOWNICA
 
   USTAWIENIA
   Zapisano w ~/Library/Application Support/broom/config.json
@@ -20,5 +19,6 @@
 
   Automatycznie podąża za językiem macOS i zmienną LANG terminala. Opcja --
   lang i BROOM_LANG mają pierwszeństwo przed tym ustawieniem.
+
 
   ↑/k  w górę   ↓/j  w dół   ←/→  zmień   esc  wstecz   ?  pomoc

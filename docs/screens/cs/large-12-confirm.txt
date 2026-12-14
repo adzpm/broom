@@ -1,5 +1,4 @@
- BROOM   VELKÉ A STARÉ SOUBORY                             PÍSKOVIŠTĚ  POTVRDIT
-
+ BROOM  · VELKÉ A STARÉ SOUBORY                           PÍSKOVIŠTĚ · POTVRDIT
 
   VYČISTIT 1 POLOŽKU · ≈ 15 MB
 
@@ -17,6 +16,7 @@
   ┌─────────────────┐   ┌─────────┐
   │ y  VYČISTIT TEĎ │   │ n  ZPĚT │
   └─────────────────┘   └─────────┘
+
 
 
 

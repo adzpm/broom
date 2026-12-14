@@ -1,5 +1,4 @@
- BROOM   IMPOSTAZIONI                                                 SANDBOX
-
+ BROOM  · IMPOSTAZIONI                                                  SANDBOX
 
   IMPOSTAZIONI
   Salvato in ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   Dimensioni come 100MB o 1.5GB, età come 1y, 18m (mesi), 6w o 90d.
 
   impostazione errata: "huge" non è una dimensione come 100MB o 1.5GB
+
 
 
 

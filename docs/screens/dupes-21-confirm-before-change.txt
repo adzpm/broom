@@ -1,5 +1,4 @@
- BROOM   DUPLICATE FILES                                       SANDBOX  CONFIRM
-
+ BROOM  · DUPLICATE FILES                                     SANDBOX · CONFIRM
 
   MOVE 3 EXTRA COPIES TO THE TRASH · ≈ 31 MB
   One copy of each stays where it is. Right before a copy moves, it is
@@ -16,6 +15,7 @@
   ┌──────────────────────┐   ┌────────────┐
   │ y  MOVE TO THE TRASH │   │ n  GO BACK │
   └──────────────────────┘   └────────────┘
+
 
 
 

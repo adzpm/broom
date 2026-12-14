@@ -1,5 +1,4 @@
- BROOM   JUNK CLEANUP                                          SANDBOX  CONFIRM
-
+ BROOM  · JUNK CLEANUP                                        SANDBOX · CONFIRM
 
   CLEAN 23 ITEMS · ≈ 88 MB
 
@@ -15,7 +14,8 @@
     2.5 MB  ~/Library/Caches/com.example.editor
     1.9 MB  ~/Library/Caches/com.gone.painter
     463 kB  ~/Library/Logs/Example App
-  Showing 1 to 5 of 23. Scroll with the arrow keys to see all of them.
+    123 kB  ~/Library/Logs/zoom.us
+  Showing 1 to 6 of 23. Scroll with the arrow keys to see all of them.
 
   ┌──────────────┐   ┌────────────┐
   │ y  CLEAN NOW │   │ n  GO BACK │

@@ -1,5 +1,4 @@
- BROOM   BÜYÜK VE ESKİ DOSYALAR                             KORUMALI ALAN  ONAY
-
+ BROOM  · BÜYÜK VE ESKİ DOSYALAR                           KORUMALI ALAN · ONAY
 
   1 ÖĞEYİ TEMİZLE · ≈ 15 MB
 
@@ -18,6 +17,7 @@
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
   └──────────────────┘   └─────────────┘
+
 
 
 

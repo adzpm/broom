@@ -1,5 +1,4 @@
- BROOM   DUPLIKÁLT FÁJLOK                        HOMOKOZÓ  KERESVE 0,0 MP ALATT
-
+ BROOM  · DUPLIKÁLT FÁJLOK                      HOMOKOZÓ · KERESVE 0,0 MP ALATT
 
   OKOS KIJELÖLÉS
 
@@ -11,6 +10,7 @@
   Egy mappában lévő másolatok maradnak, a többi kijelölve…
   A megjelöltek maradnak, minden más másolat kijelölve
   Semmi sem kijelölve
+
 
 
 

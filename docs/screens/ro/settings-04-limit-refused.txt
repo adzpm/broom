@@ -1,5 +1,4 @@
- BROOM   SETĂRI                                                       SANDBOX
-
+ BROOM  · SETĂRI                                                        SANDBOX
 
   SETĂRI
   Salvat în ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   100MB sau 1.5GB, vârste ca 1y, 18m (luni), 6w sau 90d.
 
   setare greșită: "huge" nu e o mărime ca 100MB sau 1.5GB
+
 
 
 

@@ -1,8 +1,8 @@
 
- HOME   ~  SANDBOX                                                                     space  seleziona        ?  aiuto
- VOLUME 163 GB liberi su 494 GB                                                        enter  espandi
- ULTIMA ancora no                                                                      /  filtra
- ORA    Pulizia dei file inutili · scansionato in 0,0s                                 c  pulisci selezione
+ HOME   ~ · SANDBOX
+ VOLUME 163 GB liberi su 494 GB
+ ULTIMA ancora no
+ ORA    Pulizia dei file inutili · scansionato in 0,0s
  ◻ ▾ File inutili del sistema                        1 elemento    5,3 MB▌   Cestino · cautela · rimosso
  ◻   ▾ Cestino                           CAUTELA     1 elemento    5,3 MB▌   definitivamente
 ▶◻       old-installer.dmg                                         5,3 MB▌   ~/.Trash/old-installer.dmg
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   SELEZIONATI 21 DI 39   filtro: old-installer (esc lo azzera)
+
+  space  seleziona   enter  espandi   /  filtra   c  pulisci selezione   ?  aiuto

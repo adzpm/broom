@@ -1,4 +1,4 @@
- BROOM   KALDIR › EXAMPLE EDİTOR               KORUMALI ALAN  0,0 SN'DE TARANDI
+ BROOM  · KALDIR › EXAMPLE EDİTOR             KORUMALI ALAN · 0,0 SN'DE TARANDI
 
  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                       1 öğe    4,1 KB
  ·     /Library/LaunchDaemons/com.example.ed…  YÖNETİCİ HAKLARI GEREKİR   4,1 KB

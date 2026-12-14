@@ -1,8 +1,8 @@
 
- HEM    ~  SANDLÅDA                                                                     space  välj            ?  hjälp
- VOLYM  163 GB ledigt av 494 GB                                                         enter  öppna/stäng
- SENAST ännu inte                                                                       s  smart val
- NU     Dubblettfiler · sökt på 0,0s                                                    c  till papperskorg
+ HEM    ~ · SANDLÅDA
+ VOLYM  163 GB ledigt av 494 GB
+ SENAST ännu inte
+ NU     Dubblettfiler · sökt på 0,0s
 ▶◧ ▾ trip-2024.mov · 3 kopior på 25 MB                                                                3 objekt     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,8 +22,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Valde 7 extrakopior i 4 grupper.
   3 identiska kopior på 25 MB · att flytta de andra frigör ≈ 49 MB (en uppskattning: APFS-kloner delar block)
@@ -34,3 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   VALDA 7 AV 8 EXTRAKOPIOR
+
+  space  välj   enter  öppna/stäng   s  smart val   c  till papperskorg   ?  hjälp

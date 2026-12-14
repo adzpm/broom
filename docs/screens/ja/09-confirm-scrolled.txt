@@ -1,5 +1,4 @@
- BROOM   不要ファイルの整理                                サンドボックス  確認
-
+ BROOM  · 不要ファイルの整理                              サンドボックス · 確認
 
   21件を整理 · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8.2 MB  ~/Library/Caches/Homebrew/downloads
-  21件中 9 - 14件を表示。矢印キーでスクロールすると、すべて見られます。
+    3.4 MB  ~/.npm/_cacache
+  21件中 9 - 15件を表示。矢印キーでスクロールすると、すべて見られます。
 
   ┌───────────────┐   ┌─────────┐
   │ y  今すぐ整理 │   │ n  戻る │

@@ -1,5 +1,4 @@
- BROOM   HAPUS › EXAMPLE EDITOR                             SANDBOX  KONFIRMASI
-
+ BROOM  · HAPUS › EXAMPLE EDITOR                           SANDBOX · KONFIRMASI
 
   BERSIHKAN 15 ITEM · ≈ 32 MB
 
@@ -15,7 +14,8 @@
      41 KB  ke Sampah  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  ke Sampah  ~/Library/Caches/com.example.editor
     5,2 MB  ke Sampah  ~/Library/Caches/com.example.editor.ShipIt
-  Tampil 1–4 dari 15. Gulir dengan panah untuk melihat semua.
+    4,1 KB  ke Sampah  ~/Library/Preferences/com.example.editor.plist
+  Tampil 1–5 dari 15. Gulir dengan panah untuk melihat semua.
 
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │

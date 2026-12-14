@@ -1,5 +1,4 @@
- BROOM   LARGE AND OLD FILES                                    SANDBOX  LIMITS
-
+ BROOM  · LARGE AND OLD FILES                                  SANDBOX · LIMITS
 
   LIMITS OF THE SCAN
 
@@ -14,6 +13,7 @@
   "x" is not a size like 100MB or 1.5GB
 
    enter  scan again     tab  next field     esc  cancel
+
 
 
 

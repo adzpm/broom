@@ -1,8 +1,8 @@
 
- OTTHON   ~  HOMOKOZÓ                                                                                                  y  igen, vissza
- KÖTET    163 GB szabad ennyiből: 494 GB                                                                               n/esc  vissza
- LEGUTÓBB még nem volt                                                                                                 b  mindkettő/Kukában
- MOST     Visszavonás · megerősítés                                                                                    ?  súgó
+ OTTHON   ~ · HOMOKOZÓ
+ KÖTET    163 GB szabad ennyiből: 494 GB
+ LEGUTÓBB még nem volt
+ MOST     Visszavonás · megerősítés
 
   2 ELEM VISSZAÁLLÍTÁSA · ≈ 3,5 MB
   ! 1 elem eredeti útvonalán most valami más van, ezért új néven mellé kerül. Ha inkább a Kukában hagyná, nyomja meg a b billentyűt.
@@ -31,4 +31,4 @@
 
 
 
-
+  y  igen, vissza   n/esc  vissza   b  mindkettő/Kukában   ?  súgó

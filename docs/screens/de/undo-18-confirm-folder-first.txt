@@ -1,5 +1,4 @@
- BROOM   RÜCKGÄNGIG                                         SANDBOX  BESTÄTIGEN
-
+ BROOM  · RÜCKGÄNGIG                                       SANDBOX · BESTÄTIGEN
 
   2 OBJEKTE ZURÜCKLEGEN · ≈ 4,1 KB
   ! 1 Ordner ist auch im Papierkorb und enthielt, was Sie gewählt haben. Er
@@ -12,6 +11,7 @@
   ┌──────────────────────┐   ┌───────────┐
   │ y  JETZT ZURÜCKLEGEN │   │ n  ZURÜCK │
   └──────────────────────┘   └───────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   設定                                          サンドボックス  保存済み
-
+ BROOM  · 設定                                        サンドボックス · 保存済み
 
   設定
   ~/Library/Application Support/broom/config.json に保存しました
@@ -16,6 +15,7 @@
   「自動」では、macOS
   のアクセシビリティ設定で「視差効果を減らす」がオンでない限り、ターミナルで動
   きます。BROOM_REDUCED_MOTION=1 を指定すると常にすべての動きが止まります。
+
 
 
 

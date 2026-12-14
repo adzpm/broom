@@ -1,4 +1,4 @@
- BROOM   УДАЛЕНИЕ › EXAMPLE EDITOR                ПЕСОЧНИЦА  ПРОВЕРЕНО ЗА 0,0 С
+ BROOM  · УДАЛЕНИЕ › EXAMPLE EDITOR              ПЕСОЧНИЦА · ПРОВЕРЕНО ЗА 0,0 С
 
  ◻ ▾ Example Editor                                           1 объект    717 КБ
  ·     Group Containers/EXAMPLE123.com.example.suite           ОСТАЁТСЯ   717 КБ

@@ -1,5 +1,4 @@
- BROOM   COFNIJ                                          PIASKOWNICA  POTWIERDŹ
-
+ BROOM  · COFNIJ                                        PIASKOWNICA · POTWIERDŹ
 
   PRZYWRÓĆ 2 ELEMENTY · ≈ 4,1 KB
   ! 1 folder też jest w Koszu i zawierał to, co wybrano. Wraca pierwszy, ze
@@ -12,6 +11,7 @@
   ┌───────────────────┐   ┌─────────┐
   │ y  PRZYWRÓĆ TERAZ │   │ n  WRÓĆ │
   └───────────────────┘   └─────────┘
+
 
 
 

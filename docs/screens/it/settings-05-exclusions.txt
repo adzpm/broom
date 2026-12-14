@@ -1,5 +1,4 @@
- BROOM   IMPOSTAZIONI                                          SANDBOX  SALVATO
-
+ BROOM  · IMPOSTAZIONI                                        SANDBOX · SALVATO
 
   ESCLUSIONI
 
@@ -9,6 +8,7 @@
 
     ~/Music
     ~/Library/Caches/pip
+
 
 
 

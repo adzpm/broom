@@ -1,11 +1,8 @@
 
- OTTHON   ~  HOMOKOZÓ                            ↑/k  fel            ?  súgó
- KÖTET    163 GB szabad ennyiből: 494 GB         ↓/j  le             q  kilépés
- LEGUTÓBB még nem volt                           enter  megnyitás
- BEÁLL.   ~/Library/Application Support/broo…    s  beállítások
-
-  Elsöpri, amire a Macnek már nincs szüksége.
-  Semmi sem törlődik, amíg Ön meg nem nézte, és igent nem mondott.
+ OTTHON   ~ · HOMOKOZÓ
+ KÖTET    163 GB szabad ennyiből: 494 GB
+ LEGUTÓBB még nem volt
+ BEÁLL.   ~/Library/Application Support/broom/config.json
 
   01  Szemét eltakarítása
       Gyorsítótárak, naplók, Kuka, böngészőadatok és fejlesztői maradékok
@@ -22,3 +19,6 @@
   ! ismeretlen beállítás a beállításokban: "exlude"
   ! A beállítások egy része nem olvasható: a parancssor addig nem töröl semmit,…
 
+
+
+  ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés

@@ -1,11 +1,10 @@
- BROOM   DISK USAGE                                   SANDBOX  MEASURED IN 0.0S
-
+ BROOM  · DISK USAGE                                 SANDBOX · MEASURED IN 0.0S
 
   KEYS
 
-   enter   open folder                    q       quit
-   ⌫       up a folder
-   t       move to Trash                  ctrl+c  quit at any time
+   enter   open folder
+   ⌫       up a folder                    ctrl+c  quit at any time
+   t       move to Trash
    s       sort
    ?       help
 
@@ -20,5 +19,6 @@
    o       other location
    esc     back
 
+   q       quit
 
   ?  or  esc  closes help

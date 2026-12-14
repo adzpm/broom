@@ -1,7 +1,7 @@
 
- HEM    ~  SANDLÅDA                                                                                  y  ja, rensa
- VOLYM  163 GB ledigt av 494 GB                                                                      n/esc  gå tillbaka
- SENAST ännu inte                                                                                    ?  hjälp
+ HEM    ~ · SANDLÅDA
+ VOLYM  163 GB ledigt av 494 GB
+ SENAST ännu inte
  NU     Skräprensning · bekräfta
 
   RENSA 21 OBJEKT · ≈ 83 MB
@@ -27,10 +27,10 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-     33 kB  ~/.npm/_logs
-    1,1 MB  ~/Library/Caches/pip/http-v2
-  Visar 1 till 17 av 21. Rulla med piltangenterna för att se alla.
+  Visar 1 till 15 av 21. Rulla med piltangenterna för att se alla.
 
   ┌─────────────┐   ┌────────────────┐
   │ y  RENSA NU │   │ n  GÅ TILLBAKA │
   └─────────────┘   └────────────────┘
+
+  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

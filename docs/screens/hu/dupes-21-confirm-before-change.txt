@@ -1,5 +1,4 @@
- BROOM   DUPLIKÁLT FÁJLOK                                 HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · DUPLIKÁLT FÁJLOK                               HOMOKOZÓ · MEGERŐSÍTÉS
 
   3 FELESLEGES MÁSOLAT ÁTHELYEZÉSE A KUKÁBA · ≈ 31 MB
   Mindegyikből egy példány a helyén marad. Közvetlenül az áthelyezés előtt a
@@ -17,6 +16,7 @@
   ┌───────────┐   ┌───────────┐
   │ y  KUKÁBA │   │ n  VISSZA │
   └───────────┘   └───────────┘
+
 
 
 

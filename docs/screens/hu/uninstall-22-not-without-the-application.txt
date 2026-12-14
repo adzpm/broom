@@ -1,5 +1,4 @@
- BROOM   ELTÁVOLÍTÁS › NOTES PLUS                         HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · ELTÁVOLÍTÁS › NOTES PLUS                       HOMOKOZÓ · MEGERŐSÍTÉS
 
   0 ELEM TÖRLÉSE · ≈ 0 bájt
 
@@ -11,6 +10,7 @@
     az is, amit tárol
 
   Nincs több törölnivaló. A visszatéréshez nyomja meg az n billentyűt.
+
 
 
 

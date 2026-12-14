@@ -1,8 +1,8 @@
 
- NHÀ      ~  HỘP CÁT                                                                    enter  mở mục       ?  trợ giúp
- Ổ ĐĨA    trống 163 GB trên 494 GB                                                      ⌫  lên một cấp
- LẦN CHẠY chưa có                                                                       t  vào Thùng rác
- BÂY GIỜ  Dung lượng đĩa · đã đo trong 0,0 giây                                         s  sắp xếp
+ NHÀ      ~ · HỘP CÁT
+ Ổ ĐĨA    trống 163 GB trên 494 GB
+ LẦN CHẠY chưa có
+ BÂY GIỜ  Dung lượng đĩa · đã đo trong 0,0 giây
  ~
   1,3 GB  · 341 mục · xếp theo dung lượng
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +28,9 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 mục · enter để mở
  Ổ đĩa: 494 GB, đã dùng 331 GB, còn trống 163 GB (apfs)
  APFS: tổng số xấp xỉ, không gồm dung lượng có thể xóa và ảnh chụp nhanh.
+
+  enter  mở mục   ⌫  lên một cấp   t  vào Thùng rác   s  sắp xếp   ?  trợ giúp

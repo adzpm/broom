@@ -1,5 +1,4 @@
- BROOM   STARTOBJEKT                                         SANDLÅDA  BEKRÄFTA
-
+ BROOM  · STARTOBJEKT                                       SANDLÅDA · BEKRÄFTA
 
   FLYTTA 1 PLIST TILL PAPPERSKORGEN
   En trasig agent laddas ur först; en tom fil har inget att ladda ur. Inget
@@ -15,6 +14,7 @@
   ┌───────────┐   ┌────────────────┐
   │ y  KÖR NU │   │ n  GÅ TILLBAKA │
   └───────────┘   └────────────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   DUPLICITNÍ SOUBORY                                PÍSKOVIŠTĚ  POTVRDIT
-
+ BROOM  · DUPLICITNÍ SOUBORY                              PÍSKOVIŠTĚ · POTVRDIT
 
   PŘESUNOUT 7 KOPIÍ NAVÍC DO KOŠE · ≈ 66 MB
   Jedna kopie každého zůstává, kde je. Těsně před přesunem se kopie ještě
@@ -9,7 +8,8 @@
   do Koše    3,2 MB  ~/Documents/scans/IMG_0412.heic
   do Koše    3,2 MB  ~/Downloads/IMG_0412.heic
   do Koše    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
-  Řádky 5 až 8 z 14. Šipkami rolujte, abyste viděli všechny.
+
+  Řádky 5 až 9 z 14. Šipkami rolujte, abyste viděli všechny.
 
    y  do Koše     n  /  esc  zpět
 

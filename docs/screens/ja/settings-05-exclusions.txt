@@ -1,5 +1,4 @@
- BROOM   設定                                          サンドボックス  保存済み
-
+ BROOM  · 設定                                        サンドボックス · 保存済み
 
   除外
 
@@ -10,6 +9,7 @@
 
     ~/Music
     ~/Library/Caches/pip
+
 
 
 

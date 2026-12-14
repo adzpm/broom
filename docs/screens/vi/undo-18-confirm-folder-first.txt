@@ -1,5 +1,4 @@
- BROOM   HOÀN TÁC                                             HỘP CÁT  XÁC NHẬN
-
+ BROOM  · HOÀN TÁC                                           HỘP CÁT · XÁC NHẬN
 
   KHÔI PHỤC 2 MỤC · ≈ 4,1 KB
   ! 1 thư mục cũng ở trong Thùng rác và chứa những gì bạn đã chọn. Chúng được
@@ -12,6 +11,7 @@
   ┌───────────────────┐   ┌─────────────┐
   │ y  KHÔI PHỤC NGAY │   │ n  QUAY LẠI │
   └───────────────────┘   └─────────────┘
+
 
 
 

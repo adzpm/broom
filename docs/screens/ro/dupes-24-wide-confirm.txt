@@ -1,5 +1,4 @@
- BROOM   FIȘIERE DUPLICATE                                                        SANDBOX  CONFIRMĂ
-
+ BROOM  · FIȘIERE DUPLICATE                                                      SANDBOX · CONFIRMĂ
 
   MUTĂ 7 COPII ÎN PLUS ÎN COȘ · ≈ 66 MB
   O copie a fiecăruia rămâne unde este. Chiar înainte să fie mutată o copie, e comparată încă o
@@ -15,7 +14,8 @@
   în Coș    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
 
   rămâne            ~/Music/01 intro (hard link).flac
-  Liniile 1 până la 10 din 14. Derulează cu săgețile ca să le vezi pe toate.
+  în Coș    5,3 MB  ~/Music/album (backup)/01 intro.flac
+  Liniile 1 până la 11 din 14. Derulează cu săgețile ca să le vezi pe toate.
 
   ┌────────────────┐   ┌───────────┐
   │ y  MUTĂ ÎN COȘ │   │ n  ÎNAPOI │

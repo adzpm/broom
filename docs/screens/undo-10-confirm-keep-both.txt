@@ -1,5 +1,4 @@
- BROOM   UNDO                                                  SANDBOX  CONFIRM
-
+ BROOM  · UNDO                                                SANDBOX · CONFIRM
 
   RESTORE 3 ITEMS · ≈ 19 MB
   ! 1 item has something else at the original path now and will be put next to
@@ -15,6 +14,7 @@
   ┌────────────────┐   ┌────────────┐
   │ y  RESTORE NOW │   │ n  GO BACK │
   └────────────────┘   └────────────┘
+
 
 
 

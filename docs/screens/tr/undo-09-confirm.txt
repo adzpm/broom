@@ -1,5 +1,4 @@
- BROOM   GERİ AL                                            KORUMALI ALAN  ONAY
-
+ BROOM  · GERİ AL                                          KORUMALI ALAN · ONAY
 
   1 ÖĞEYİ GERİ AL · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ GERİ AL │   │ n  GERİ DÖN │
   └──────────────────┘   └─────────────┘
+
 
 
 

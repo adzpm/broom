@@ -1,5 +1,4 @@
- BROOM   DÉSINSTALLER › EXAMPLE EDITOR                   BAC À SABLE  CONFIRMER
-
+ BROOM  · DÉSINSTALLER › EXAMPLE EDITOR                 BAC À SABLE · CONFIRMER
 
   NETTOYER 15 ÉLÉMENTS · ≈ 32 Mo
 
@@ -15,7 +14,8 @@
      41 Ko  Corbeille  ~/Library/Application Support/com.example.editor.helper
     2,5 Mo  Corbeille  ~/Library/Caches/com.example.editor
     5,2 Mo  Corbeille  ~/Library/Caches/com.example.editor.ShipIt
-  Affichage de 1 à 4 sur 15. Faites défiler avec les flèches pour tout voir.
+    4,1 Ko  Corbeille  ~/Library/Preferences/com.example.editor.plist
+  Affichage de 1 à 5 sur 15. Faites défiler avec les flèches pour tout voir.
 
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │

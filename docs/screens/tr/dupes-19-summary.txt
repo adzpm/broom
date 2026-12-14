@@ -1,5 +1,4 @@
- BROOM   YİNELENEN DOSYALAR                                KORUMALI ALAN  BİTTİ
-
+ BROOM  · YİNELENEN DOSYALAR                              KORUMALI ALAN · BİTTİ
 
   BİTTİ · 7 kopya Çöp Sepeti'ne taşındı, ≈ 66 MB
 
@@ -8,6 +7,7 @@
   Geri getirmek için: broom undo
   Boşaltılan alan tahminidir: APFS klonları blokları paylaşır. Günlük:
   ~/Library/Logs/broom/removals.jsonl
+
 
 
 

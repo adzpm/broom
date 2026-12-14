@@ -1,8 +1,8 @@
 
- EV      ~  KORUMALI ALAN                              ↑/k  yukarı    ?  yardım
- DİSK    494 GB içinde 163 GB boş                      ↓/j  aşağı     q  çık
- SON KEZ henüz yok                                     enter  aç
- AYAR    yok                                           s  ayarlar
+ EV      ~ · KORUMALI ALAN
+ DİSK    494 GB içinde 163 GB boş
+ SON KEZ henüz yok
+ AYAR    yok
 
   Mac'inizin artık ihtiyaç duymadığı şeyleri süpürür.
   Siz görüp onay vermeden hiçbir şey kaldırılmaz.
@@ -21,4 +21,4 @@
 
 
 
-
+  ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

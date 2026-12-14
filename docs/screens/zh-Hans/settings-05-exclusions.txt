@@ -1,5 +1,4 @@
- BROOM   设置                                                      沙盒  已保存
-
+ BROOM  · 设置                                                    沙盒 · 已保存
 
   排除项
 
@@ -8,6 +7,7 @@
 
     ~/Music
     ~/Library/Caches/pip
+
 
 
 

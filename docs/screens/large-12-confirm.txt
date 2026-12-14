@@ -1,5 +1,4 @@
- BROOM   LARGE AND OLD FILES                                   SANDBOX  CONFIRM
-
+ BROOM  · LARGE AND OLD FILES                                 SANDBOX · CONFIRM
 
   CLEAN 1 ITEM · ≈ 15 MB
 
@@ -17,6 +16,7 @@
   ┌──────────────┐   ┌────────────┐
   │ y  CLEAN NOW │   │ n  GO BACK │
   └──────────────┘   └────────────┘
+
 
 
 

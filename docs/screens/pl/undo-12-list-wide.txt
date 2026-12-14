@@ -1,8 +1,8 @@
 
- DOM      ~  PIASKOWNICA                                                                            space  wybierz
- WOLUMIN  wolne 163 GB z 494 GB                                                                     enter  rozwiń
- OSTATNIO jeszcze nie                                                                               u  przywróć wybrane
- TERAZ    Cofnij · 1 przebieg                                                                       ?  pomoc
+ DOM      ~ · PIASKOWNICA
+ WOLUMIN  wolne 163 GB z 494 GB
+ OSTATNIO jeszcze nie
+ TERAZ    Cofnij · 1 przebieg
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                  1 element    4,1 MB│   Przebieg z 2026-12-14 12:00:08 · uninstall
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   Do Kosza przeniesiono 1 element, 4,1 MB.
                                                                          │   Nadal tam: 1 element, 4,1 MB.
@@ -30,7 +30,7 @@
                                                                          │
                                                                          │
                                                                          │
-                                                                         │
-                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   WYBRANO 1 Z 1 DO PRZYWRÓCENIA
+
+  space  wybierz   enter  rozwiń   u  przywróć wybrane   ?  pomoc

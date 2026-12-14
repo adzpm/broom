@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                                SIMULADO  SALVO
-
+ BROOM  · AJUSTES                                              SIMULADO · SALVO
 
   EXCLUSÕES
 
@@ -15,6 +14,7 @@
   ┌──────────────────────┐   ┌───────────┐
   │ y  PARAR DE PROTEGER │   │ n  MANTER │
   └──────────────────────┘   └───────────┘
+
 
 
 

@@ -1,8 +1,8 @@
 
- INICIO     ~  PRUEBAS                                                                                                 y  sí, recuperar
- VOLUMEN    163 GB libres de 494 GB                                                                                    n/esc  volver
- ÚLTIMA VEZ aún no                                                                                                     b  dejar en Papelera
- AHORA      Deshacer · confirmar                                                                                       ?  ayuda
+ INICIO     ~ · PRUEBAS
+ VOLUMEN    163 GB libres de 494 GB
+ ÚLTIMA VEZ aún no
+ AHORA      Deshacer · confirmar
 
   RECUPERAR 2 ELEMENTOS · ≈ 3,5 MB
   ! 1 elemento tiene ahora otra cosa en su ruta original y se pondrá al lado con un nombre nuevo. Pulsa b para dejarlo en la Papelera.
@@ -31,4 +31,4 @@
 
 
 
-
+  y  sí, recuperar   n/esc  volver   b  dejar en Papelera   ?  ayuda

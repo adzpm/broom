@@ -1,5 +1,4 @@
- BROOM   CZYSZCZENIE ŚMIECI                              PIASKOWNICA  POTWIERDŹ
-
+ BROOM  · CZYSZCZENIE ŚMIECI                            PIASKOWNICA · POTWIERDŹ
 
   WYCZYŚĆ 21 ELEMENTÓW · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
-  Pokazano od 9 do 14 z 21. Przewijaj strzałkami, aby zobaczyć wszystkie.
+    3,4 MB  ~/.npm/_cacache
+  Pokazano od 9 do 15 z 21. Przewijaj strzałkami, aby zobaczyć wszystkie.
 
   ┌────────────────┐   ┌─────────┐
   │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │

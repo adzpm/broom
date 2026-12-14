@@ -1,5 +1,4 @@
- BROOM   ONGEDAAN MAKEN                                       SANDBOX  BEVESTIG
-
+ BROOM  · ONGEDAAN MAKEN                                     SANDBOX · BEVESTIG
 
   2 ONDERDELEN TERUGZETTEN · ≈ 3,5 MB
   ! 1 onderdeel heeft op het oorspronkelijke pad nu iets anders en wordt
@@ -15,6 +14,7 @@
   ┌───────────────────┐   ┌──────────┐
   │ y  NU TERUGZETTEN │   │ n  TERUG │
   └───────────────────┘   └──────────┘
+
 
 
 

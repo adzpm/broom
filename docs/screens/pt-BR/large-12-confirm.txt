@@ -1,5 +1,4 @@
- BROOM   ARQUIVOS GRANDES E ANTIGOS                         SIMULADO  CONFIRMAR
-
+ BROOM  · ARQUIVOS GRANDES E ANTIGOS                       SIMULADO · CONFIRMAR
 
   LIMPAR 1 ITEM · ≈ 15 MB
 
@@ -18,6 +17,7 @@
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │
   └─────────────────┘   └───────────┘
+
 
 
 

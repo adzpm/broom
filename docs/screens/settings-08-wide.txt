@@ -1,8 +1,8 @@
 
- HOME     ~  SANDBOX                                                                             ↑/k  up        ?  help
- VOLUME   163 GB free of 494 GB                                                                  ↓/j  down
- LAST RUN none yet                                                                               ←/→  change
- NOW      Settings ·                                                                             esc  back
+ HOME     ~ · SANDBOX
+ VOLUME   163 GB free of 494 GB
+ LAST RUN none yet
+ NOW      Settings ·
 
   SETTINGS
   Saved in ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  up   ↓/j  down   ←/→  change   esc  back   ?  help

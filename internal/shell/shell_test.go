@@ -171,7 +171,12 @@ func TestOpenAndCloseAModule(t *testing.T) {
 	require.True(t, screen.initialized)
 
 	view := text(app)
-	assert.Contains(t, view, " BROOM   FAKE MODULE", "a screen's title is a heading of the title bar")
+	assert.Contains(t, view, " BROOM  · FAKE MODULE", "a screen's title is a heading of the title bar, after a dot")
+	assert.Contains(t, view, "SANDBOX · IDLE ", "the right of the title bar is set apart by a dot too")
+
+	lines := strings.Split(view, "\n")
+	assert.Empty(t, strings.TrimSpace(lines[1]), "one line of air under the title bar")
+	assert.Equal(t, "fake screen body", strings.TrimSpace(lines[2]), "and no more")
 	assert.Contains(t, view, "IDLE", "everything in the title bar is in capitals")
 	assert.Contains(t, view, "fake screen body")
 	assert.Regexp(t, `x\s+do the thing`, view)

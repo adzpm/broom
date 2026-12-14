@@ -1,5 +1,4 @@
- BROOM   LIMPIEZA DE BASURA                                  PRUEBAS  CONFIRMAR
-
+ BROOM  · LIMPIEZA DE BASURA                                PRUEBAS · CONFIRMAR
 
   LIMPIAR 23 ELEMENTOS · ≈ 88 MB
 
@@ -15,7 +14,8 @@
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
-  Mostrando del 1 al 4 de 23. Usa las flechas para verlos todos.
+    463 KB  ~/Library/Logs/Example App
+  Mostrando del 1 al 5 de 23. Usa las flechas para verlos todos.
 
   ┌──────────────────┐   ┌───────────┐
   │ y  LIMPIAR AHORA │   │ n  VOLVER │

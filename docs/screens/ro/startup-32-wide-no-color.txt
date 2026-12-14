@@ -1,8 +1,8 @@
 
- ACASĂ  ~  SANDBOX                                                                      d  dezactivează       ?  ajutor
- VOLUM  163 GB libere din 494 GB                                                        e  activează
- ULTIMA încă nu                                                                         x  scoate stricate
- ACUM   Elemente de pornire · 24 de elemente · citit în 0,0s                            enter  detalii
+ ACASĂ  ~ · SANDBOX
+ VOLUM  163 GB libere din 494 GB
+ ULTIMA încă nu
+ ACUM   Elemente de pornire · 24 de elemente · citit în 0,0s
  ◻ ▾ Agenții tăi de lansare                         1 element│   com.example.cloud · agent de lansare pentru toți
  ·     com.example.cloud                       ETICHETĂ DUBLĂ│   utilizatorii · în rulare (pid 4713)
  · ▾ Agenți de lansare pentru toți utiliza…         1 element│   Rulează  /Library/Application Support/Example/cloud
@@ -30,7 +30,7 @@
                                                              │
                                                              │
                                                              │
-                                                             │
-                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 ale tale · 4 la login · 1 în aplicații · 2 agenți globali · 3 daemoni   filtru: example.cloud (esc îl șterge)
+
+  d  dezactivează   e  activează   x  scoate stricate   enter  detalii   ?  ajutor

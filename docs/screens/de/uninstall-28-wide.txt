@@ -1,8 +1,8 @@
 
- ORDNER  ~  SANDBOX                                                                       space  wählen        ?  Hilfe
- VOLUME  163 GB frei von 494 GB                                                           enter  ausklappen
- ZULETZT noch nie                                                                         /  filtern
- JETZT   Deinstallieren › Example Viewer · gescannt in 0,0 s                              c  bereinigen
+ ORDNER  ~ · SANDBOX
+ VOLUME  163 GB frei von 494 GB
+ ZULETZT noch nie
+ JETZT   Deinstallieren › Example Viewer · gescannt in 0,0 s
  ◧ ▾ Example Viewer                                   2 Objekte    4,8 MB▌   Example Viewer · Vorsicht · in den
  ◼     Example Viewer.app                                          4,1 MB▌   Papierkorb
  ·     Group Containers/EXAMPLE123.com.example.suite      BLEIBT   717 KB▌   Example Viewer 1.0 · com.example.viewer ·
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 4,1 MB   1 VON 2 GEWÄHLT
+
+  space  wählen   enter  ausklappen   /  filtern   c  bereinigen   ?  Hilfe

@@ -1,5 +1,4 @@
- BROOM   ÉLÉMENTS DE DÉMARRAGE                           BAC À SABLE  CONFIRMER
-
+ BROOM  · ÉLÉMENTS DE DÉMARRAGE                         BAC À SABLE · CONFIRMER
 
   METTRE 1 LISTE DE PROPRIÉTÉS À LA CORBEILLE
   Un agent cassé est d'abord déchargé ; un fichier vide n'a rien à décharger.
@@ -15,6 +14,7 @@
   ┌─────────────┐   ┌────────────┐
   │ y  EXÉCUTER │   │ n  REVENIR │
   └─────────────┘   └────────────┘
+
 
 
 

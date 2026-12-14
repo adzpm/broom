@@ -1,8 +1,8 @@
 
- ACASĂ  ~  SANDBOX                                                                      space  selectează     ?  ajutor
- VOLUM  163 GB libere din 494 GB                                                        enter  extinde
- ULTIMA încă nu                                                                         /  filtrează
- ACUM   Curățarea gunoiului · scanat în 0,0s                                            c  curăță selecția
+ ACASĂ  ~ · SANDBOX
+ VOLUM  163 GB libere din 494 GB
+ ULTIMA încă nu
+ ACUM   Curățarea gunoiului · scanat în 0,0s
  ◻ ▾ Gunoi de sistem                                  1 element    5,3 MB▌   Coș de gunoi · atenție · șters definitiv
  ◻   ▾ Coș de gunoi                   ATENȚIE         1 element    5,3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5,3 MB▌   După ce Coșul de gunoi e golit, elementele
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   SELECTATE 21 DIN 39   filtru: old-installer (esc îl șterge)
+
+  space  selectează   enter  extinde   /  filtrează   c  curăță selecția   ?  ajutor

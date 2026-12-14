@@ -1,5 +1,4 @@
- BROOM   GROSSE UND ALTE DATEIEN                            SANDBOX  BESTÄTIGEN
-
+ BROOM  · GROSSE UND ALTE DATEIEN                          SANDBOX · BESTÄTIGEN
 
   1 OBJEKT BEREINIGEN · ≈ 15 MB
 
@@ -18,6 +17,7 @@
   ┌─────────────────────┐   ┌───────────┐
   │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │
   └─────────────────────┘   └───────────┘
+
 
 
 

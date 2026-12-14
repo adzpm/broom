@@ -1,13 +1,12 @@
- BROOM   NAGY ÉS RÉGI FÁJLOK                               HOMOKOZÓ  ELLENŐRZÉS
-
+ BROOM  · NAGY ÉS RÉGI FÁJLOK                             HOMOKOZÓ · ELLENŐRZÉS
 
   A SAJÁT MAPPA ELLENŐRZÉSE   semmi sem változik a lemezen
   Fájlok: legalább 100 MB, vagy 1 év óta nem nyitották meg és nem módosítottá…
 
   ███████████████████████████████████████████████████████████████████████▉
 
-  16 125 mappából 16 114 beolvasva · találat: 6 fájl, 1,0 GB
-  ~/projects/generated/17/75
+  15 848 mappából 15 835 beolvasva · találat: 6 fájl, 1,0 GB
+  ~/projects/generated/167/198
 
   EDDIG A LEGNAGYOBBAK
     252 MB  ~/Movies/Holiday 2019.mov
@@ -16,6 +15,7 @@
     136 MB  ~/Documents/backups/photos-2022.zip
     126 MB  ~/Desktop/Screen Recording.mov
     115 MB  ~/Downloads/Zoom.pkg
+
 
 
 

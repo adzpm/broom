@@ -101,11 +101,11 @@ that says it.
 - **Elements** are on the left, under the components: click one to add
   it where there is room, or drag it onto the screen. They are plain
   elements, not shared: broom's own parts, drawn as broom draws them now:
-  - the **title bar**, one line in capitals over a line of air, and the
-    **masthead**, the tall top with a line of air, the facts on the left
-    and the keys in columns at the right edge (broom has no logo and no
-    mascot, and a screen whose masthead holds the keys has no line of key
-    hints at its foot);
+  - the **title bar**, one line in capitals, its parts set apart by a
+    dot (`BROOM · JUNK CLEANUP`, `SANDBOX · SCANNING`), over a line of
+    air, and the **masthead**, the tall top with a line of air and the
+    facts (broom has no logo and no mascot; the keys are in the line of
+    key hints at the foot of every screen);
   - text, a **tree list**, a tree of broom row by row, a **list with badges**, whose cursor is a band over the row and
     whose badges (`CAUTION`, `IN USE`, `NO ACCESS`) stand at the right edge
     of the row against the count and the size, and a **menu with a
@@ -212,10 +212,11 @@ what the update replaces. Undo takes the update back; **Not now** hides
 the notice for this design until broom changes again.
 
 A comment that a change to broom has answered ships in the designer,
-resolved, with its answer, on the parent it was on: when a design holds
-the same comment (the same author, the same minute, on the same
-parent), the update gives it the answer and resolves it. The comments
-of the review of the components of December 14, 2026 ship so.
+resolved, with its answer, where it was: on a parent, or on a screen of
+broom on the instance it was on. When a design holds the same comment
+(on the same parent or screen, of the same minute), the update gives it
+the answer and resolves it. The comments of the reviews of December 14,
+2026, of the components and of the screens, ship so.
 
 ## Captures
 
@@ -266,7 +267,7 @@ To add a screen to the list, put its name (a name of `scripts/screens.sh
 --list`) in `order` and run `task designer:update`.
 
 An import recognizes broom's parts in a capture: the title bar or the
-masthead with its keys, the key hints of a footer, separators, a tree
+masthead with its facts, the key hints of a footer, separators, a tree
 row by row (its checkboxes, levels, badges, counts and sizes), a list
 with the cursor's band, a menu with its two-row band, big buttons, big
 digits and the progress lane. It keeps one only when it draws exactly
@@ -345,7 +346,7 @@ Schema. Version 4 (see below for the older ones):
 
   | type | props |
   |---|---|
-  | `header` | `variant` (`bar`, one line all in capitals, or `masthead`, under a line of air), for the bar `brand`, `title`, `badge`, `status` and their styles `brandStyle`, `titleStyle`, `badgeStyle`, `statusStyle`; for the masthead `facts` (a line each: label, tab, value) and `keys` (in columns of four at the right edge), and `labelStyle`, `factStyle`, `keyStyle`, `descStyle`; `rule` (a brand rule under it, as an older broom drew under the bar; broom has none now) and `ruleStyle` |
+  | `header` | `variant` (`bar`, one line all in capitals, or `masthead`, under a line of air), for the bar `brand`, `title`, `badge`, `status` and their styles `brandStyle`, `titleStyle`, `badgeStyle`, `statusStyle`; for the masthead `facts` (a line each: label, tab, value) and `keys` (in columns of four at the right edge, as an older broom had them; broom has them at the foot now), and `labelStyle`, `factStyle`, `keyStyle`, `descStyle`; `rule` (a brand rule under it, as an older broom drew under the bar; broom has none now) and `ruleStyle` |
   | `text` | `text`, `style`, `bold`, `underline`, `align`, `wrap` |
   | `tree` | `items`, a row each: the checkbox (`◼`, `◻`, `◧`, or `·` for a row that cannot be picked), a blank, two blanks a level, `▾ ` or `▸ ` for a group (two blanks for a row), the label; then after tabs the badge, the count of a group and the size: `◻   ▸ Trash⇥caution⇥2 items⇥5.3 MB`. `cursor` (from 0; -1 none), `countWidth` and `sizeWidth` (the columns of `Tree.renderRow`). The styles of its rows are those of List row, Group row and Cursor band; a badge draws as the Badge of its word, or in the style it is marked with (`{bad:unreadable}`), else muted |
   | `row` | one row of a tree, `item` as above, and the tokens a tree takes from it: `labelStyle`, `disabledStyle`, `markerStyle`, `boxAll`, `boxNone`, `boxSome`, `boxBlocked`, `countStyle`, `sizeStyle`, `bandStyle` and `pointer` (of the cursor's row, with `focused`) |

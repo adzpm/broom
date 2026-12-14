@@ -1,5 +1,4 @@
- BROOM   垃圾清理                                                    沙盒  確認
-
+ BROOM  · 垃圾清理                                                  沙盒 · 確認
 
   清理 21 個項目 · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8.2 MB  ~/Library/Caches/Homebrew/downloads
-  顯示第 9 至 14 項，共 21 項。用方向鍵捲動可檢視全部。
+    3.4 MB  ~/.npm/_cacache
+  顯示第 9 至 15 項，共 21 項。用方向鍵捲動可檢視全部。
 
   ┌─────────────┐   ┌─────────┐
   │ y  立即清理 │   │ n  返回 │

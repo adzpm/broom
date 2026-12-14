@@ -1,7 +1,7 @@
 
- OTTHON   ~  HOMOKOZÓ                                                                                   y  igen, törlés
- KÖTET    163 GB szabad ennyiből: 494 GB                                                                n/esc  vissza
- LEGUTÓBB még nem volt                                                                                  ?  súgó
+ OTTHON   ~ · HOMOKOZÓ
+ KÖTET    163 GB szabad ennyiből: 494 GB
+ LEGUTÓBB még nem volt
  MOST     Szemét eltakarítása · megerősítés
 
   21 ELEM TÖRLÉSE · ≈ 83 MB
@@ -27,10 +27,10 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-     33 kB  ~/.npm/_logs
-    1,1 MB  ~/Library/Caches/pip/http-v2
-  21 közül 1–17 látható. A nyilakkal görgetve mind megnézheti.
+  21 közül 1–15 látható. A nyilakkal görgetve mind megnézheti.
 
   ┌────────────────┐   ┌───────────┐
   │ y  TÖRLÉS MOST │   │ n  VISSZA │
   └────────────────┘   └───────────┘
+
+  y  igen, törlés   n/esc  vissza   ?  súgó

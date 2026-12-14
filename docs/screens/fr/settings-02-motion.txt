@@ -1,5 +1,4 @@
- BROOM   RÉGLAGES                                       BAC À SABLE  ENREGISTRÉ
-
+ BROOM  · RÉGLAGES                                     BAC À SABLE · ENREGISTRÉ
 
   RÉGLAGES
   Enregistré dans ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Automatique anime dans un terminal, sauf si Réduire les animations est
   activé dans les réglages d'Accessibilité de macOS. BROOM_REDUCED_MOTION=1
   arrête toujours toute animation.
+
 
 
 

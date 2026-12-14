@@ -1,5 +1,4 @@
- BROOM   ÍTEMS DE INICIO                                     PRUEBAS  CONFIRMAR
-
+ BROOM  · ÍTEMS DE INICIO                                   PRUEBAS · CONFIRMAR
 
   ACTIVAR 1 AGENTE DE LANZAMIENTO
   Deja que launchd cargue de nuevo cada agente, y lo carga ahora.
@@ -14,6 +13,7 @@
   ┌───────────────────┐   ┌───────────┐
   │ y  EJECUTAR AHORA │   │ n  VOLVER │
   └───────────────────┘   └───────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   UNDO                                                  SANDBOX  CONFIRM
-
+ BROOM  · UNDO                                                SANDBOX · CONFIRM
 
   RESTORE 1 ITEM · ≈ 4.1 MB
 
@@ -9,6 +8,7 @@
   ┌────────────────┐   ┌────────────┐
   │ y  RESTORE NOW │   │ n  GO BACK │
   └────────────────┘   └────────────┘
+
 
 
 

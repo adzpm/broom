@@ -174,7 +174,8 @@ a color.
 
 A terminal of 80x24 is enough. From 30 rows (and on the main screen from
 24) the top of the screen is a masthead: the volume's free space, the last
-run, what is open, and the keys.
+run, what is open; elsewhere it is a title bar of one line. The keys are
+always in the line at the foot of the screen.
 
 ## Duplicate files
 

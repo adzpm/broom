@@ -1,5 +1,4 @@
- BROOM   SKRÄPRENSNING                                       SANDLÅDA  BEKRÄFTA
-
+ BROOM  · SKRÄPRENSNING                                     SANDLÅDA · BEKRÄFTA
 
   RENSA 21 OBJEKT · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
-  Visar 9 till 14 av 21. Rulla med piltangenterna för att se alla.
+    3,4 MB  ~/.npm/_cacache
+  Visar 9 till 15 av 21. Rulla med piltangenterna för att se alla.
 
   ┌─────────────┐   ┌────────────────┐
   │ y  RENSA NU │   │ n  GÅ TILLBAKA │

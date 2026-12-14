@@ -1,8 +1,8 @@
 
- HEM    ~  SANDLÅDA                                                                                    space  välj
- VOLYM  163 GB ledigt av 494 GB                                                                        enter  fäll ut
- SENAST ännu inte                                                                                      u  lägg tillbaka
- NU     Ångra · 1 körning                                                                              ?  hjälp
+ HEM    ~ · SANDLÅDA
+ VOLYM  163 GB ledigt av 494 GB
+ SENAST ännu inte
+ NU     Ångra · 1 körning
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                   1 objekt    4,1 MB│   Körning 2026-12-14 12:00:08 · uninstall
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   Flyttade 1 objekt till Papperskorgen, 4,1
                                                                          │   MB. Fortfarande där: 1 objekt, 4,1 MB.
@@ -30,7 +30,7 @@
                                                                          │
                                                                          │
                                                                          │
-                                                                         │
-                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   VALDA 1 AV 1 SOM KAN LÄGGAS TILLBAKA
+
+  space  välj   enter  fäll ut   u  lägg tillbaka   ?  hjälp

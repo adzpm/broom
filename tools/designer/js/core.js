@@ -414,11 +414,14 @@
   // EIGHTHS are the heads of the lane between whole cells.
   var EIGHTHS = ['', '▏', '▎', '▍', '▌', '▋', '▊', '▉'];
 
+  // DOT sets the parts of the title bar and of a fact apart.
+  var DOT = '·';
+
   var TYPES = {
     header: {
       label: 'Header',
       size: [80, 2],
-      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~  {warn:SANDBOX}\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', rule: false,
+      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~ {muted:·} {warn:SANDBOX}\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', rule: false,
         brandStyle: 'band', titleStyle: 'grad', badgeStyle: 'warn', statusStyle: 'muted', labelStyle: 'hot', factStyle: 'text', keyStyle: 'chip', descStyle: 'muted', ruleStyle: 'grad' },
       fields: [['variant', 'select', ['bar', 'masthead']], ['brand', 'string', null, ['variant', 'bar']], ['title', 'string', null, ['variant', 'bar']], ['badge', 'string', null, ['variant', 'bar']], ['status', 'string', null, ['variant', 'bar']], ['facts', 'textarea', null, ['variant', 'masthead']], ['keys', 'textarea', null, ['variant', 'masthead']], ['rule', 'bool'],
         ['brandStyle', 'style', null, ['variant', 'bar']], ['titleStyle', 'style', null, ['variant', 'bar']], ['badgeStyle', 'style', null, ['variant', 'bar']], ['statusStyle', 'style', null, ['variant', 'bar']],
@@ -458,13 +461,26 @@
             kx += cw + 3;
           });
         } else {
-          // The title bar: all of it in capitals.
-          var x = paint(p, 0, 0, ' ' + upper(P.brand || 'broom') + ' ', P.brandStyle || 'band') + 1;
-          if (P.title) x = paint(p, x + 1, 0, upper(P.title), P.titleStyle || 'grad');
-          var right = [];
-          if (P.badge) right = right.concat(parseMarkup(escapeMarkup(upper(P.badge)), style(P.badgeStyle || 'warn')), parseMarkup('  ', style('plain')));
-          right = right.concat(parseMarkup(escapeMarkup(upper(P.status || '')), style(P.statusStyle || 'muted')), parseMarkup(' ', style('plain')));
-          p.chars(w - charsWidth(right), 0, right);
+          // The title bar: all of it in capitals, its parts set apart by
+          // a dot, or by blanks where the dots leave too little room
+          // (App.titleBar).
+          var run = function (t, st) { return parseMarkup(escapeMarkup(t), style(st)); };
+          var brand = run(' ' + upper(P.brand || 'broom') + ' ', P.brandStyle || 'band');
+          var lefts = P.title ? [run(upper(P.title), P.titleStyle || 'grad')] : [];
+          var rights = [];
+          if (P.badge) rights.push(run(upper(P.badge), P.badgeStyle || 'warn'));
+          if (P.status) rights.push(run(upper(P.status), P.statusStyle || 'muted'));
+          var join = function (sep) {
+            var l = brand.slice(), r = [];
+            lefts.forEach(function (x) { l = l.concat(sep(), x); });
+            rights.forEach(function (x, i) { r = r.concat(i ? sep() : [], x); });
+            if (rights.length) r = r.concat(run(' ', 'plain'));
+            return [l, r];
+          };
+          var lr = join(function () { return run(' ' + DOT + ' ', 'muted'); });
+          if (charsWidth(lr[0]) + charsWidth(lr[1]) >= w) lr = join(function () { return run('  ', 'plain'); });
+          p.chars(0, 0, lr[0]);
+          p.chars(w - charsWidth(lr[1]), 0, lr[1]);
         }
         if (P.rule) paint(p, 0, bottom, repeat('▀', w), P.ruleStyle || 'grad');
       },
@@ -776,7 +792,7 @@
   // the defaults of its type.
   var PRESETS = [
     { id: 'titlebar', label: 'Title bar', type: 'header', size: [80, 2], props: { variant: 'bar' } },
-    { id: 'masthead', label: 'Masthead with keys', type: 'header', size: [80, 5], props: { variant: 'masthead', rule: false, keys: '↑/k up\n↓/j down\nenter open\ns settings\n? help\nq quit' } },
+    { id: 'masthead', label: 'Masthead', type: 'header', size: [80, 5], props: { variant: 'masthead', rule: false, keys: '' } },
     { id: 'text', label: 'Text', type: 'text' },
     { id: 'tree', label: 'Tree list', type: 'tree' },
     { id: 'list', label: 'List with badges', type: 'list' },
@@ -944,7 +960,7 @@
       component('k-titlebar', 'Title bar', 'internal/shell/frame.go: App.titleBar', 80, 2,
         [part('p1', 'header', 80, 2, { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'Sandbox', status: 'Scanned in 0.0s', rule: false })]),
       component('k-masthead', 'Masthead', 'internal/shell/frame.go: App.masthead, mastheadLines', 80, 5,
-        [part('p1', 'header', 80, 5, { variant: 'masthead', rule: false, keys: '↑/k up\n↓/j down\nenter open\ns settings\n? help\nq quit' })]),
+        [part('p1', 'header', 80, 5, { variant: 'masthead', rule: false, keys: '' })]),
       component('k-keyhints', 'Key hints', 'internal/shell/frame.go: App.footer (Theme.Chip)', 80, 1,
         [part('p1', 'keyhints', 80, 1, { keys: 'space select\nenter expand\n/ filter\nc clean selected\n? help' })]),
       component('k-tree', 'Tree list', tree + ': Tree.View', 80, 6, [part('p1', 'tree', 80, 6, {})]),
@@ -992,7 +1008,7 @@
   // change to broom has answered: they ship resolved, each with its
   // answer, so that a design that holds them (Update to current broom)
   // shows them resolved. A comment of a design is the shipped one when
-  // it is on the same parent, by the same author, of the same minute.
+  // it is on the same parent and of the same minute.
   // [parent, part, when, the comment, the answer]
   var REVIEWER = 'Designer check';
   var ANSWERED_AT = '2026-12-14T12:00:00.000Z';
@@ -1483,7 +1499,8 @@
       var x = bandEnd;
       while (x < W) {
         var c = r0[x];
-        if (!c.st || c.ch === ' ' && c.st !== 'grad') { x++; continue; }
+        // Blanks and the dots between the parts set nothing apart.
+        if (!c.st || c.ch === DOT || c.ch === ' ' && c.st !== 'grad') { x++; continue; }
         var s0 = c.st, start = x;
         while (x < W && (r0[x].st === s0 || (r0[x].ch === ' ' && r0[x].st === null && x + 1 < W && r0[x + 1].st === s0))) x++;
         var word = rowText(r0, start, x).trim();
@@ -1492,7 +1509,13 @@
         else if (s0 === 'muted' && !status) status = word;
         else if (!title && !s0) title = word;
       }
-      if (!title && !badge && !status && parts.length) { title = parts[0] || ''; status = parts.slice(1).join(' '); }
+      if (!title && !badge && !status && parts.length) {
+        // Without colors: the title, then the badge and the status, set
+        // apart by dots (or by two blanks, as an older broom did).
+        title = (parts[0] || '').replace(new RegExp('^' + DOT + '\\s*'), '');
+        var rp = parts.slice(1).join(' ').split(new RegExp(' ' + DOT + ' | {2}'));
+        if (rp.length > 1) { badge = rp[0]; status = rp.slice(1).join(' '); } else status = rp[0] || '';
+      }
       add('header', 0, 0, W, 2, { variant: 'bar', brand: (brand || 'broom').toLowerCase(), title: cap(title), badge: cap(badge), status: cap(status), rule: ruled }, 'Title bar');
       top = 2;
     } else if (H > 5 && blank(0) && /^ \S/.test(text(1))) {
@@ -1982,8 +2005,32 @@
   function shippedDoc() {
     var d = newDoc();
     (root.BROOM_CAPTURES || []).forEach(function (cap) { d.screens.push(importCapture(d, cap)); });
+    SCREEN_ANSWERED.forEach(function (a, i) {
+      var s = d.screens.filter(function (x) { return x.name === a[0]; })[0];
+      var on = s && s.elements.filter(function (e) { return e.type === 'instance' && e.props.component === a[1]; })[0];
+      if (!on) return;
+      s.comments.push({ id: 'c-' + a[0].replace(/[^A-Za-z0-9]+/g, '-') + '-' + i, anchor: { element: on.id }, resolved: true, thread: [
+        { id: 'm-s' + i + '-1', author: a[2], text: a[4], at: a[3] },
+        { id: 'm-s' + i + '-2', author: 'broom', text: a[5], at: SCREEN_ANSWERED_AT },
+      ] });
+    });
     return d;
   }
+
+  // SCREEN_ANSWERED are comments of a review of the screens that a
+  // change to broom has answered, as ANSWERED are of the components:
+  // they ship resolved on the screens, on the instance they were on.
+  // [screen, parent of the instance, author, when, the comment, the answer]
+  var SCREEN_ANSWERED_AT = '2026-12-14T14:00:00.000Z';
+  var KEYS_DOWN = 'Done: the keys are at the foot of every screen, in the line of key hints; the masthead keeps the facts alone (home, volume, last run, the configuration or what is open).';
+  var ONE_LINE = 'Done: one line of air between the title bar and what follows, on every screen with a title bar.';
+  var DOTS = 'Done: the parts of the title bar are set apart by a dot (BROOM · JUNK CLEANUP, SANDBOX · SCANNING), and so are those of the location in the masthead (~ · SANDBOX). Where a long title would lose room to the dots, the blanks of before stay.';
+  var SCREEN_ANSWERED = [
+    ['01-home', 'k-masthead', 'Aleksei', '2026-12-14T10:35:00.000Z', 'Move the hot keys down; this goes for every screen.', KEYS_DOWN],
+    ['18-scanning', 'k-titlebar', 'Aleksei', '2026-12-14T10:36:00.000Z', 'An extra blank line between the title bar and the form.', ONE_LINE],
+    ['18-scanning', 'k-titlebar', 'Aleksei', '2026-12-14T10:37:00.000Z', 'In the title bar, let us use a dot as the delimiter instead of two blanks; this goes for every screen.', DOTS],
+    ['05-help', 'k-titlebar', 'Aleksei', '2026-12-14T10:46:00.000Z', 'Here again an extra blank line between the title bar and KEYS.', ONE_LINE],
+  ];
 
   function newScreen(name, cols, rows) {
     return { id: uid('s'), name: name || 'Screen', cols: cols || 80, rows: rows || 24, elements: [], comments: [] };
@@ -2453,7 +2500,7 @@
   // captures and its components.
   function shippedBase() {
     if (baseStamp) return baseStamp;
-    var text = JSON.stringify(library()) + (root.BROOM_CAPTURES || []).map(function (c) { return c.name + '\n' + c.ansi; }).join('\n');
+    var text = JSON.stringify(library()) + JSON.stringify(SCREEN_ANSWERED) + (root.BROOM_CAPTURES || []).map(function (c) { return c.name + '\n' + c.ansi; }).join('\n');
     // FNV-1a, twice over, with two offsets: 16 hex digits.
     var h1 = 0x811c9dc5, h2 = 0x01000193 ^ 0x5bd1e995;
     for (var i = 0; i < text.length; i++) {
@@ -2558,11 +2605,11 @@
   var squeeze = function (t) { return String(t || '').replace(/\s+/g, ' ').trim(); };
 
   // sameComment tells a comment of a design that is a shipped one: the
-  // same id, or the same author in the same minute.
+  // same id, or the same minute.
   function sameComment(a, b) {
     if (a.id === b.id) return true;
     var x = a.thread[0], y = b.thread[0];
-    return !!x && !!y && x.author === y.author && (x.at || '').slice(0, 16) === (y.at || '').slice(0, 16);
+    return !!x && !!y && !!x.at && x.at.slice(0, 16) === (y.at || '').slice(0, 16);
   }
 
   // mergeComments puts the comments of a design on a shipped parent
@@ -2644,11 +2691,12 @@
         report.kept++;
       });
       now.elements.forEach(function (e) { if (e.type === 'capture') keepAsset(fresh.assets, e.props.asset); });
-      now.comments = (s.comments || []).map(function (c) {
+      var moved = (s.comments || []).map(function (c) {
         report.comments++;
         if (c.anchor && kept[c.anchor.element]) { var k = clone(c); k.anchor = { element: kept[c.anchor.element] }; return k; }
         return moveComment(c, s.elements, now.elements, now.cols, now.rows);
       });
+      now.comments = mergeComments(moved, now.comments || [], report);
       now.id = s.id;
       now.name = s.name;
       screens.push(now);

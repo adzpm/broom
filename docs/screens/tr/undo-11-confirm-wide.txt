@@ -1,8 +1,8 @@
 
- EV      ~  KORUMALI ALAN                                                                                               y  evet, geri al
- DİSK    494 GB içinde 163 GB boş                                                                                       n/esc  geri dön
- SON KEZ henüz yok                                                                                                      b  ikisi de / çöpte
- ŞİMDİ   Geri al · onay                                                                                                 ?  yardım
+ EV      ~ · KORUMALI ALAN
+ DİSK    494 GB içinde 163 GB boş
+ SON KEZ henüz yok
+ ŞİMDİ   Geri al · onay
 
   2 ÖĞEYİ GERİ AL · ≈ 3,5 MB
   ! 1 öğenin özgün yolunda şimdi başka bir şey var; yanına yeni bir adla konacak. Bunun yerine Çöp Sepeti'nde bırakmak için b'ye basın.
@@ -31,4 +31,4 @@
 
 
 
-
+  y  evet, geri al   n/esc  geri dön   b  ikisi de / çöpte   ?  yardım

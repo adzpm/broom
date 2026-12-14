@@ -1,5 +1,4 @@
- BROOM   LIMPIEZA DE BASURA                                  PRUEBAS  CONFIRMAR
-
+ BROOM  · LIMPIEZA DE BASURA                                PRUEBAS · CONFIRMAR
 
   LIMPIAR 21 ELEMENTOS · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
-  Mostrando del 9 al 14 de 21. Usa las flechas para verlos todos.
+    3,4 MB  ~/.npm/_cacache
+  Mostrando del 9 al 15 de 21. Usa las flechas para verlos todos.
 
   ┌──────────────────┐   ┌───────────┐
   │ y  LIMPIAR AHORA │   │ n  VOLVER │

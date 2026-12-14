@@ -1,5 +1,4 @@
- BROOM   BAŞLANGIÇ ÖĞELERİ                                  KORUMALI ALAN  ONAY
-
+ BROOM  · BAŞLANGIÇ ÖĞELERİ                                KORUMALI ALAN · ONAY
 
   1 BAŞLATMA ARACISINI DEVRE DIŞI BIRAK
   launchd'ye her aracıyı yeniden yüklememesini söyler ve bu oturumdan
@@ -14,6 +13,7 @@
   ┌───────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ ÇALIŞTIR │   │ n  GERİ DÖN │
   └───────────────────┘   └─────────────┘
+
 
 
 

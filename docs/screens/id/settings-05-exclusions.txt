@@ -1,5 +1,4 @@
- BROOM   PENGATURAN                                          SANDBOX  TERSIMPAN
-
+ BROOM  · PENGATURAN                                        SANDBOX · TERSIMPAN
 
   PENGECUALIAN
 
@@ -9,6 +8,7 @@
 
     ~/Music
     ~/Library/Caches/pip
+
 
 
 

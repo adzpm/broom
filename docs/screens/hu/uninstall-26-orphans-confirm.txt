@@ -1,6 +1,5 @@
  BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMAZÁSOK MARADÉK… HOMOKOZÓ  MEGERŐSÍTÉS
 
-
   1 ELEM TÖRLÉSE · ≈ 4,9 MB
 
     █ █   █▀█
@@ -18,6 +17,7 @@
   ┌────────────────┐   ┌───────────┐
   │ y  TÖRLÉS MOST │   │ n  VISSZA │
   └────────────────┘   └───────────┘
+
 
 
 

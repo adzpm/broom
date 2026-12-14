@@ -1,10 +1,9 @@
- BROOM   UYGULAMA KALDIRMA                           KORUMALI ALAN  11 UYGULAMA
-
+ BROOM  · UYGULAMA KALDIRMA                         KORUMALI ALAN · 11 UYGULAMA
 
   TUŞLAR
 
-   enter   aç
-   /       filtre                         ctrl+c  istediğiniz an çıkın
+   enter   aç                             ctrl+c  istediğiniz an çıkın
+   /       filtre
    s       sırala
    o       artık dosyalar
    ?       yardım
@@ -20,5 +19,6 @@
    esc     geri
 
    q       çık
+
 
   ?  veya  esc  yardımı kapatır

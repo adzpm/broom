@@ -1,5 +1,4 @@
- BROOM   HOÀN TÁC                                             HỘP CÁT  XÁC NHẬN
-
+ BROOM  · HOÀN TÁC                                           HỘP CÁT · XÁC NHẬN
 
   KHÔI PHỤC 2 MỤC · ≈ 3,5 MB
   ! 1 mục hiện có thứ khác ở đường dẫn gốc và sẽ được đặt cạnh đó với tên mới.
@@ -13,6 +12,7 @@
   ┌───────────────────┐   ┌─────────────┐
   │ y  KHÔI PHỤC NGAY │   │ n  QUAY LẠI │
   └───────────────────┘   └─────────────┘
+
 
 
 

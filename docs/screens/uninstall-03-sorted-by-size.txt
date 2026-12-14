@@ -1,4 +1,4 @@
- BROOM   UNINSTALL APPLICATIONS                        SANDBOX  11 APPLICATIONS
+ BROOM  · UNINSTALL APPLICATIONS                      SANDBOX · 11 APPLICATIONS
 
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
   Player                —                25 MB  —

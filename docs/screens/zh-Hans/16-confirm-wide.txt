@@ -1,7 +1,7 @@
 
- 主目录   ~  沙盒                                                                                           y  是，清理
- 宗卷     可用 163 GB，共 494 GB                                                                            n/esc  返回
- 上次运行 尚无                                                                                              ?  帮助
+ 主目录   ~ · 沙盒
+ 宗卷     可用 163 GB，共 494 GB
+ 上次运行 尚无
  现在     垃圾清理 · 确认
 
   清理 21 项 · ≈ 83 MB
@@ -27,10 +27,10 @@
     7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8.2 MB  ~/Library/Caches/Homebrew/downloads
     3.4 MB  ~/.npm/_cacache
-     33 KB  ~/.npm/_logs
-    1.1 MB  ~/Library/Caches/pip/http-v2
-  显示第 1 至 17 项，共 21 项。用方向键滚动可查看全部。
+  显示第 1 至 15 项，共 21 项。用方向键滚动可查看全部。
 
   ┌─────────────┐   ┌─────────┐
   │ y  立即清理 │   │ n  返回 │
   └─────────────┘   └─────────┘
+
+  y  是，清理   n/esc  返回   ?  帮助

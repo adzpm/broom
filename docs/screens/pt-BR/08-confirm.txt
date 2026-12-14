@@ -1,5 +1,4 @@
- BROOM   LIMPEZA DE LIXO                                    SIMULADO  CONFIRMAR
-
+ BROOM  · LIMPEZA DE LIXO                                  SIMULADO · CONFIRMAR
 
   LIMPAR 21 ITENS · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
     123 KB  ~/Library/Logs/zoom.us
-  Mostrando de 1 a 6 de 21. Use as setas para ver todos.
+     94 KB  ~/Library/Logs/Example Editor
+  Mostrando de 1 a 7 de 21. Use as setas para ver todos.
 
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │

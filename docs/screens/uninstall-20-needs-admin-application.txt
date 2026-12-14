@@ -1,4 +1,4 @@
- BROOM   UNINSTALL › LOCKED TOOL                       SANDBOX  SCANNED IN 0.0S
+ BROOM  · UNINSTALL › LOCKED TOOL                     SANDBOX · SCANNED IN 0.0S
 
  ◻ ▾ Locked Tool                        NEEDS ADMIN RIGHTS      1 item    4.1 kB
  ·     Preferences/com.vendor.lockedtool.plist                    STAYS   4.1 kB

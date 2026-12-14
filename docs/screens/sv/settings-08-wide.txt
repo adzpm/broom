@@ -1,8 +1,8 @@
 
- HEM    ~  SANDLÅDA                                                                           ↑/k  upp         ?  hjälp
- VOLYM  163 GB ledigt av 494 GB                                                               ↓/j  ned
- SENAST ännu inte                                                                             ←/→  ändra
- NU     Inställningar ·                                                                       esc  tillbaka
+ HEM    ~ · SANDLÅDA
+ VOLYM  163 GB ledigt av 494 GB
+ SENAST ännu inte
+ NU     Inställningar ·
 
   INSTÄLLNINGAR
   Sparat i ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  upp   ↓/j  ned   ←/→  ändra   esc  tillbaka   ?  hjälp

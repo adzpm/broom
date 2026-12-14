@@ -1,5 +1,4 @@
- BROOM   BEÁLLÍTÁSOK                                                 HOMOKOZÓ
-
+ BROOM  · BEÁLLÍTÁSOK                                                  HOMOKOZÓ
 
   SZABÁLYOK
 
@@ -20,5 +19,6 @@
  ◼     Edge előzmények
  ◼     Edge sütik
  ◼     Edge munkamenetek
+ ◼     Brave gyorsítótár
 
   space  be/ki   enter  kibontás   esc  vissza   ?  súgó

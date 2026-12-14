@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                                SIMULADO  SALVO
-
+ BROOM  · AJUSTES                                              SIMULADO · SALVO
 
   AJUSTES
   Salvo em ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Automática se move em um terminal, a menos que Reduzir movimento esteja
   ativado nos ajustes de Acessibilidade do macOS. BROOM_REDUCED_MOTION=1
   sempre interrompe todo movimento.
+
 
 
 

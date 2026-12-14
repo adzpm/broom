@@ -1,8 +1,8 @@
 
- INÍCIO     ~  SIMULADO                                                                           space  marcar
- VOLUME     163 GB livres de 494 GB                                                               enter  expandir
- ÚLTIMA VEZ ainda não                                                                             u  restaurar marcados
- AGORA      Desfazer · 1 execução                                                                 ?  ajuda
+ INÍCIO     ~ · SIMULADO
+ VOLUME     163 GB livres de 494 GB
+ ÚLTIMA VEZ ainda não
+ AGORA      Desfazer · 1 execução
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                     1 item    4,1 MB│   Execução de 2026-12-14 12:00:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Movidos 1 item para o Lixo, 4,1 MB. Ainda
@@ -30,7 +30,7 @@
                                                                          │
                                                                          │
                                                                          │
-                                                                         │
-                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   MARCADOS 1 DE 1 RESTAURÁVEL
+
+  space  marcar   enter  expandir   u  restaurar marcados   ?  ajuda

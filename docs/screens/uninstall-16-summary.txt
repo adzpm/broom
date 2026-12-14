@@ -1,5 +1,4 @@
- BROOM   UNINSTALL › EXAMPLE EDITOR                               SANDBOX  DONE
-
+ BROOM  · UNINSTALL › EXAMPLE EDITOR                             SANDBOX · DONE
 
   DONE · ≈ 32 MB to the Trash
 
@@ -17,7 +16,8 @@
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt
-    and 11 more, see the log
+    ~/Library/Preferences/com.example.editor.plist
+    and 10 more, see the log
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
 

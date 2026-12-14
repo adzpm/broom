@@ -1,11 +1,10 @@
- BROOM   DİSK KULLANIMI                    KORUMALI ALAN  0,0 SN İÇİNDE ÖLÇÜLDÜ
-
+ BROOM  · DİSK KULLANIMI                  KORUMALI ALAN · 0,0 SN İÇİNDE ÖLÇÜLDÜ
 
   TUŞLAR
 
-   enter   klasörü aç                     q       çık
-   ⌫       bir üst klasör
-   t       Çöp Sepeti'ne taşı             ctrl+c  istediğiniz an çıkın
+   enter   klasörü aç
+   ⌫       bir üst klasör                 ctrl+c  istediğiniz an çıkın
+   t       Çöp Sepeti'ne taşı
    s       sırala
    ?       yardım
 
@@ -20,5 +19,6 @@
    o       başka konum
    esc     geri
 
+   q       çık
 
   ?  veya  esc  yardımı kapatır

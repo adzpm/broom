@@ -1,7 +1,7 @@
- BROOM                                                               HOMOKOZÓ
+ BROOM                                                                HOMOKOZÓ
 
-
-  04  Duplikált fájlok                                                 ↑ még 3
+  03  Nagy és régi fájlok                                              ↑ még 2
+  04  Duplikált fájlok
   05  Indítási elemek
   06  Lemezhasználat
   07  Visszavonás

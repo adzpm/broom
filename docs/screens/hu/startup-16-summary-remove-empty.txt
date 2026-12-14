@@ -1,5 +1,4 @@
- BROOM   INDÍTÁSI ELEMEK                                         HOMOKOZÓ  KÉSZ
-
+ BROOM  · INDÍTÁSI ELEMEK                                       HOMOKOZÓ · KÉSZ
 
   KÉSZ · 1 indítóügynök a Kukába került
 
@@ -7,6 +6,7 @@
       a Kukában: ~/.Trash/org.updatetool.agent.plist
 
   Napló: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

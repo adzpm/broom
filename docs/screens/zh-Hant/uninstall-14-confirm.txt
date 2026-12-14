@@ -1,5 +1,4 @@
- BROOM   解除安裝 › EXAMPLE EDITOR                                   沙盒  確認
-
+ BROOM  · 解除安裝 › EXAMPLE EDITOR                                 沙盒 · 確認
 
   清理 15 個項目 · ≈ 32 MB
 
@@ -15,7 +14,8 @@
     2.5 MB  移到垃圾桶  ~/Library/Caches/com.example.editor
     5.2 MB  移到垃圾桶  ~/Library/Caches/com.example.editor.ShipIt
     4.1 KB  移到垃圾桶  ~/Library/Preferences/com.example.editor.plist
-  顯示第 1 至 5 項，共 15 項。用方向鍵捲動可檢視全部。
+    4.1 KB  移到垃圾桶  ~/Library/Preferences…000-4000-8000-00000000C0DE.plist
+  顯示第 1 至 6 項，共 15 項。用方向鍵捲動可檢視全部。
 
   ┌─────────────┐   ┌─────────┐
   │ y  立即清理 │   │ n  返回 │

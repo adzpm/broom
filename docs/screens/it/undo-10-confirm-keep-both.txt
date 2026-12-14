@@ -1,5 +1,4 @@
- BROOM   ANNULLA                                              SANDBOX  CONFERMA
-
+ BROOM  · ANNULLA                                            SANDBOX · CONFERMA
 
   RIPRISTINA 2 ELEMENTI · ≈ 3,5 MB
   ! 1 elemento ha ora qualcos'altro al percorso originale e verrà messo
@@ -14,6 +13,7 @@
   ┌───────────────────┐   ┌─────────────┐
   │ y  RIPRISTINA ORA │   │ n  INDIETRO │
   └───────────────────┘   └─────────────┘
+
 
 
 

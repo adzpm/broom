@@ -1,5 +1,4 @@
- BROOM   DUPLIKÁLT FÁJLOK                                 HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · DUPLIKÁLT FÁJLOK                               HOMOKOZÓ · MEGERŐSÍTÉS
 
   7 FELESLEGES MÁSOLAT ÁTHELYEZÉSE A KUKÁBA · ≈ 66 MB
   Mindegyikből egy példány a helyén marad. Közvetlenül az áthelyezés előtt a
@@ -9,7 +8,8 @@
   Kukába    3,2 MB  ~/Documents/scans/IMG_0412.heic
   Kukába    3,2 MB  ~/Downloads/IMG_0412.heic
   Kukába    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
-  14 sorból 5–8. A nyilakkal görgetve mind megnézheti.
+
+  14 sorból 5–9. A nyilakkal görgetve mind megnézheti.
 
    y  Kukába     n  /  esc  vissza
 

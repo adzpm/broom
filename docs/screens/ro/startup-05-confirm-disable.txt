@@ -1,5 +1,4 @@
- BROOM   ELEMENTE DE PORNIRE                                  SANDBOX  CONFIRMĂ
-
+ BROOM  · ELEMENTE DE PORNIRE                                SANDBOX · CONFIRMĂ
 
   DEZACTIVEAZĂ 1 AGENT DE LANSARE
   Spune launchd să nu mai încarce fiecare agent și îl descarcă din această
@@ -14,6 +13,7 @@
   ┌─────────────────┐   ┌───────────┐
   │ y  RULEAZĂ ACUM │   │ n  ÎNAPOI │
   └─────────────────┘   └───────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   FESTPLATTENBELEGUNG                                SANDBOX  BESTÄTIGEN
-
+ BROOM  · FESTPLATTENBELEGUNG                              SANDBOX · BESTÄTIGEN
 
   1 OBJEKT BEREINIGEN · ≈ 157 MB
 
@@ -18,6 +17,7 @@
   ┌─────────────────────┐   ┌───────────┐
   │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │
   └─────────────────────┘   └───────────┘
+
 
 
 

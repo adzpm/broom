@@ -1,5 +1,4 @@
- BROOM   RÉGLAGES                                       BAC À SABLE  ENREGISTRÉ
-
+ BROOM  · RÉGLAGES                                     BAC À SABLE · ENREGISTRÉ
 
   EXCLUSIONS
 
@@ -9,6 +8,7 @@
 
     ~/Music
     ~/Library/Caches/pip
+
 
 
 

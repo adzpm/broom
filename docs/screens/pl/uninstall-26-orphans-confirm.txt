@@ -1,6 +1,5 @@
  BROOM   ODINSTALOWANIE › POZOSTAŁOŚCI PO USUNIĘTYCH PR… PIASKOWNICA  POTWIERDŹ
 
-
   WYCZYŚĆ 1 ELEMENT · ≈ 4,9 MB
 
     █ █   █▀█
@@ -18,6 +17,7 @@
   ┌────────────────┐   ┌─────────┐
   │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │
   └────────────────┘   └─────────┘
+
 
 
 

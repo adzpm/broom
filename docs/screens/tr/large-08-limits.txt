@@ -1,5 +1,4 @@
- BROOM   BÜYÜK VE ESKİ DOSYALAR                         KORUMALI ALAN  SINIRLAR
-
+ BROOM  · BÜYÜK VE ESKİ DOSYALAR                       KORUMALI ALAN · SINIRLAR
 
   TARAMANIN SINIRLARI
 
@@ -12,6 +11,7 @@
   yoksa son değişiklik zamanına göre hesaplanır.
 
    enter  yeniden tara     tab  sonraki alan     esc  vazgeç
+
 
 
 

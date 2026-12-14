@@ -1,5 +1,4 @@
- BROOM   설정                                                        샌드박스
-
+ BROOM  · 설정                                                         샌드박스
 
   규칙
 
@@ -20,5 +19,6 @@
  ◼     Edge 기록
  ◼     Edge 쿠키
  ◼     Edge 세션
+ ◼     Brave 캐시
 
   space  켜기/끄기   enter  펼치기   esc  뒤로   ?  도움말

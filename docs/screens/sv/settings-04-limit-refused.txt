@@ -1,5 +1,4 @@
- BROOM   INSTÄLLNINGAR                                               SANDLÅDA
-
+ BROOM  · INSTÄLLNINGAR                                                SANDLÅDA
 
   INSTÄLLNINGAR
   Sparat i ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   100MB eller 1.5GB, åldrar som 1y, 18m (månader), 6w eller 90d.
 
   felaktig inställning: "huge" är ingen storlek som 100MB eller 1.5GB
+
 
 
 

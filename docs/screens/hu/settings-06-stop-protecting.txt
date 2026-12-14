@@ -1,5 +1,4 @@
- BROOM   BEÁLLÍTÁSOK                                           HOMOKOZÓ  MENTVE
-
+ BROOM  · BEÁLLÍTÁSOK                                         HOMOKOZÓ · MENTVE
 
   KIVÉTELEK
 
@@ -15,6 +14,7 @@
   ┌─────────────────┐   ┌──────────────┐
   │ y  VÉDELEM VÉGE │   │ n  MEGTARTÁS │
   └─────────────────┘   └──────────────┘
+
 
 
 

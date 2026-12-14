@@ -1,5 +1,4 @@
- BROOM   USTAWIENIA                                               PIASKOWNICA
-
+ BROOM  · USTAWIENIA                                                PIASKOWNICA
 
   USTAWIENIA
   Zapisano w ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   pliki o co najmniej takim rozmiarze są duże. Domyślnie: 100 MB. Rozmiary
   takie jak 100MB lub 1.5GB, wiek taki jak 1y, 18m (miesiące), 6w lub 90d.
+
 
 
 

@@ -1,7 +1,7 @@
 
- ACASĂ  ~  SANDBOX                                                                                  enter  scanează iar
- VOLUM  163 GB libere din 494 GB                                                                    esc  înapoi
- ULTIMA încă nu                                                                                     ?  ajutor
+ ACASĂ  ~ · SANDBOX
+ VOLUM  163 GB libere din 494 GB
+ ULTIMA încă nu
  ACUM   Curățarea gunoiului · gata
 
   GATA · ≈ 83 MB eliberați
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  scanează iar   esc  înapoi   ?  ajutor

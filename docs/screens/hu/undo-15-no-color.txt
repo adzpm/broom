@@ -1,4 +1,4 @@
- BROOM   VISSZAVONÁS                                       HOMOKOZÓ  1 FUTTATÁS
+ BROOM  · VISSZAVONÁS                                     HOMOKOZÓ · 1 FUTTATÁS
 
  ◻ ▾ 2026-12-14 12:00:15 · junk  NEM MARADT SEMMI A KUKÁBAN     2 elem    3,5 MB
 ▶·     ~/Library/Deve…ode/Archives/2026-01-01             VISSZAÁLLÍTVA   2,6 MB

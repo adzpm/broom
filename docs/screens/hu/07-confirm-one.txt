@@ -1,5 +1,4 @@
- BROOM   SZEMÉT ELTAKARÍTÁSA                              HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · SZEMÉT ELTAKARÍTÁSA                            HOMOKOZÓ · MEGERŐSÍTÉS
 
   1 ELEM TÖRLÉSE · ≈ 5,3 MB
 
@@ -16,6 +15,7 @@
   ┌────────────────┐   ┌───────────┐
   │ y  TÖRLÉS MOST │   │ n  VISSZA │
   └────────────────┘   └───────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   ÍTEMS DE INICIO                                     PRUEBAS  CONFIRMAR
-
+ BROOM  · ÍTEMS DE INICIO                                   PRUEBAS · CONFIRMAR
 
   DESACTIVAR 1 AGENTE DE LANZAMIENTO
   Le dice a launchd que no cargue de nuevo cada agente, y lo descarga de esta
@@ -14,6 +13,7 @@
   ┌───────────────────┐   ┌───────────┐
   │ y  EJECUTAR AHORA │   │ n  VOLVER │
   └───────────────────┘   └───────────┘
+
 
 
 

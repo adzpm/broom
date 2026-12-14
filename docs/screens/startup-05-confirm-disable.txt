@@ -1,5 +1,4 @@
- BROOM   STARTUP ITEMS                                         SANDBOX  CONFIRM
-
+ BROOM  · STARTUP ITEMS                                       SANDBOX · CONFIRM
 
   DISABLE 1 LAUNCH AGENT
   Tells launchd not to load each agent again, and unloads it from this
@@ -14,6 +13,7 @@
   ┌────────────┐   ┌────────────┐
   │ y  RUN NOW │   │ n  GO BACK │
   └────────────┘   └────────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   DUPLICATE FILES                                SANDBOX  CHOOSE FOLDERS
-
+ BROOM  · DUPLICATE FILES                              SANDBOX · CHOOSE FOLDERS
 
   Finds files that are byte for byte identical. One copy of each always stays
   where it is; the others can be moved to the Trash.
@@ -18,6 +17,7 @@
 
   ~/Code/site/assets: inside a repository, where every file is needed in its
   place
+
 
 
 

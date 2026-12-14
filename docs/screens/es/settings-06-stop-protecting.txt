@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                              PRUEBAS  GUARDADO
-
+ BROOM  · AJUSTES                                            PRUEBAS · GUARDADO
 
   EXCLUSIONES
 
@@ -15,6 +14,7 @@
   ┌──────────────────────┐   ┌─────────────┐
   │ y  DEJAR DE PROTEGER │   │ n  MANTENER │
   └──────────────────────┘   └─────────────┘
+
 
 
 

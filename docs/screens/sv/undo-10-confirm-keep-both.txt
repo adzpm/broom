@@ -1,5 +1,4 @@
- BROOM   ÅNGRA                                               SANDLÅDA  BEKRÄFTA
-
+ BROOM  · ÅNGRA                                             SANDLÅDA · BEKRÄFTA
 
   LÄGG TILLBAKA 2 OBJEKT · ≈ 3,5 MB
   ! 1 objekt har något annat på den ursprungliga sökvägen nu och läggs bredvid
@@ -14,6 +13,7 @@
   ┌─────────────────────┐   ┌────────────────┐
   │ y  LÄGG TILLBAKA NU │   │ n  GÅ TILLBAKA │
   └─────────────────────┘   └────────────────┘
+
 
 
 

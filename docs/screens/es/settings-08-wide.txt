@@ -1,8 +1,8 @@
 
- INICIO     ~  PRUEBAS                                                                         ↑/k  arriba     ?  ayuda
- VOLUMEN    163 GB libres de 494 GB                                                            ↓/j  abajo
- ÚLTIMA VEZ aún no                                                                             ←/→  cambiar
- AHORA      Ajustes ·                                                                          esc  atrás
+ INICIO     ~ · PRUEBAS
+ VOLUMEN    163 GB libres de 494 GB
+ ÚLTIMA VEZ aún no
+ AHORA      Ajustes ·
 
   AJUSTES
   Guardado en ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  arriba   ↓/j  abajo   ←/→  cambiar   esc  atrás   ?  ayuda

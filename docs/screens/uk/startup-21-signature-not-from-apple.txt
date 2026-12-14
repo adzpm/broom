@@ -1,5 +1,4 @@
- BROOM   ЕЛЕМЕНТИ АВТОЗАПУСКУ       ПІСОЧНИЦЯ  24 ЕЛЕМЕНТИ · ПРОЧИТАНО ЗА 0,0 С
-
+ BROOM  · ЕЛЕМЕНТИ АВТОЗАПУСКУ     ПІСОЧНИЦЯ · 24 ЕЛЕМЕНТИ · ПРОЧИТАНО ЗА 0,0 С
 
   net.homelab.lookalike · ваш агент запуску · не завантажено
   Запускає  /Users/sandbox/bin/lookalike
@@ -15,6 +14,7 @@
   ФАЙЛ PLIST
   Label: net.homelab.lookalike
   Program: /Users/sandbox/bin/lookalike
+
 
 
 

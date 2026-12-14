@@ -1,5 +1,4 @@
- BROOM   SETTINGS                                                SANDBOX  SAVED
-
+ BROOM  · SETTINGS                                              SANDBOX · SAVED
 
   SETTINGS
   Saved in ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Automatic moves on a terminal unless Reduce motion is on in the
   Accessibility settings of macOS. BROOM_REDUCED_MOTION=1 always stops all
   motion.
+
 
 
 

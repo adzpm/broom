@@ -1,5 +1,4 @@
- BROOM   UTILISATION DU DISQUE                           BAC À SABLE  CONFIRMER
-
+ BROOM  · UTILISATION DU DISQUE                         BAC À SABLE · CONFIRMER
 
   NETTOYER 1 ÉLÉMENT · ≈ 3,1 Mo
 
@@ -17,6 +16,7 @@
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │
   └─────────────┘   └────────────┘
+
 
 
 

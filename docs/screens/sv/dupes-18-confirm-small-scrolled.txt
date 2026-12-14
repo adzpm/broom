@@ -1,5 +1,4 @@
- BROOM   DUBBLETTFILER                                       SANDLÅDA  BEKRÄFTA
-
+ BROOM  · DUBBLETTFILER                                     SANDLÅDA · BEKRÄFTA
 
   FLYTTA 7 EXTRAKOPIOR TILL PAPPERSKORGEN · ≈ 66 MB
   En kopia av varje blir kvar där den är. Strax innan en kopia flyttas jämförs
@@ -9,7 +8,8 @@
   korgen     3,2 MB  ~/Documents/scans/IMG_0412.heic
   korgen     3,2 MB  ~/Downloads/IMG_0412.heic
   korgen     3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
-  Rad 5 till 8 av 14. Rulla med piltangenterna för att se alla.
+
+  Rad 5 till 9 av 14. Rulla med piltangenterna för att se alla.
 
    y  till Papperskorgen     n  /  esc  gå tillbaka
 

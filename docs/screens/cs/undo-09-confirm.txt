@@ -1,5 +1,4 @@
- BROOM   ZPĚT                                              PÍSKOVIŠTĚ  POTVRDIT
-
+ BROOM  · ZPĚT                                            PÍSKOVIŠTĚ · POTVRDIT
 
   OBNOVIT 1 POLOŽKU · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌────────────────┐   ┌─────────┐
   │ y  OBNOVIT TEĎ │   │ n  ZPĚT │
   └────────────────┘   └─────────┘
+
 
 
 

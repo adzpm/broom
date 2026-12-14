@@ -1,5 +1,4 @@
- BROOM   BEÁLLÍTÁSOK                                           HOMOKOZÓ  MENTVE
-
+ BROOM  · BEÁLLÍTÁSOK                                         HOMOKOZÓ · MENTVE
 
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Az automatikus mozgás a terminálban van, kivéve ha a macOS Kisegítő
   lehetőségek beállításai között be van kapcsolva a Mozgás csökkentése. A
   BROOM_REDUCED_MOTION=1 mindig leállít minden mozgást.
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   RÉGLAGES                                                 BAC À SABLE
-
+ BROOM  · RÉGLAGES                                                  BAC À SABLE
 
   RÉGLAGES
   Enregistré dans ~/Library/Application Support/broom/config.json
@@ -20,5 +19,6 @@
 
   Automatique suit la langue de macOS et le LANG du terminal. L'option --lang
   et BROOM_LANG l'emportent sur ce réglage.
+
 
   ↑/k  haut   ↓/j  bas   ←/→  changer   esc  retour   ?  aide

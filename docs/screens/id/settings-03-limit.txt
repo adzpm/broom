@@ -1,5 +1,4 @@
- BROOM   PENGATURAN                                                   SANDBOX
-
+ BROOM  · PENGATURAN                                                    SANDBOX
 
   PENGATURAN
   Disimpan di ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   file dengan ukuran minimal ini dianggap besar. Bawaan: 100 MB. Ukuran
   seperti 100MB atau 1.5GB, usia seperti 1y, 18m (bulan), 6w atau 90d.
+
 
 
 

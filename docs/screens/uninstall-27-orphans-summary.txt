@@ -1,5 +1,4 @@
- BROOM   UNINSTALL › LEFTOVERS OF REMOVED APPS                    SANDBOX  DONE
-
+ BROOM  · UNINSTALL › LEFTOVERS OF REMOVED APPS                  SANDBOX · DONE
 
   DONE · ≈ 4.9 MB to the Trash
 
@@ -16,6 +15,7 @@
     ~/Library/Application Support/com.gone.painter
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

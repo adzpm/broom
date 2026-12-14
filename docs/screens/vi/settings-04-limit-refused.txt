@@ -1,5 +1,4 @@
- BROOM   CÀI ĐẶT                                                      HỘP CÁT
-
+ BROOM  · CÀI ĐẶT                                                       HỘP CÁT
 
   CÀI ĐẶT
   Đã lưu trong ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   100MB hoặc 1.5GB, tuổi như 1y, 18m (tháng), 6w hoặc 90d.
 
   cài đặt sai: "huge" không phải dung lượng như 100MB hoặc 1.5GB
+
 
 
 

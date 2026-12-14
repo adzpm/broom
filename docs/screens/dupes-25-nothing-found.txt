@@ -1,9 +1,9 @@
- BROOM   DUPLICATE FILES                              SANDBOX  SEARCHED IN 0.0S
-
+ BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
 
   NO DUPLICATES FOUND
 
   4 files seen, 4 large enough to compare (1.0 MB and more).
+
 
 
 

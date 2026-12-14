@@ -1,5 +1,4 @@
- BROOM   DISK USAGE                                            SANDBOX  CONFIRM
-
+ BROOM  · DISK USAGE                                          SANDBOX · CONFIRM
 
   CLEAN 1 ITEM · ≈ 3.1 MB
 
@@ -17,6 +16,7 @@
   ┌──────────────┐   ┌────────────┐
   │ y  CLEAN NOW │   │ n  GO BACK │
   └──────────────┘   └────────────┘
+
 
 
 

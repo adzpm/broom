@@ -1,8 +1,8 @@
 
- OTTHON   ~  HOMOKOZÓ                                                                                space  kijelölés
- KÖTET    163 GB szabad ennyiből: 494 GB                                                             enter  kibontás
- LEGUTÓBB még nem volt                                                                               u  kijelölt vissza
- MOST     Visszavonás · 1 futtatás                                                                   ?  súgó
+ OTTHON   ~ · HOMOKOZÓ
+ KÖTET    163 GB szabad ennyiből: 494 GB
+ LEGUTÓBB még nem volt
+ MOST     Visszavonás · 1 futtatás
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                     1 elem    4,1 MB│   2026-12-14 12:00:08 futtatása · uninstall
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   A Kukába került: 1 elem, 4,1 MB. Még ott
                                                                          │   van: 1 elem, 4,1 MB.
@@ -30,7 +30,7 @@
                                                                          │
                                                                          │
                                                                          │
-                                                                         │
-                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   1 VISSZAÁLLÍTHATÓ ELEMBŐL 1 KIJELÖLVE
+
+  space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó

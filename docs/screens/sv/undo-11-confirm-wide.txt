@@ -1,8 +1,8 @@
 
- HEM    ~  SANDLÅDA                                                                                                    y  ja, lägg tillbaka
- VOLYM  163 GB ledigt av 494 GB                                                                                        n/esc  gå tillbaka
- SENAST ännu inte                                                                                                      b  båda / lämna
- NU     Ångra · bekräfta                                                                                               ?  hjälp
+ HEM    ~ · SANDLÅDA
+ VOLYM  163 GB ledigt av 494 GB
+ SENAST ännu inte
+ NU     Ångra · bekräfta
 
   LÄGG TILLBAKA 2 OBJEKT · ≈ 3,5 MB
   ! 1 objekt har något annat på den ursprungliga sökvägen nu och läggs bredvid det under ett nytt namn. Tryck b för att lämna det i
@@ -31,4 +31,4 @@
 
 
 
-
+  y  ja, lägg tillbaka   n/esc  gå tillbaka   b  båda / lämna   ?  hjälp

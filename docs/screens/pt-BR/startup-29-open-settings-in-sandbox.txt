@@ -1,4 +1,4 @@
- BROOM   ITENS DE INICIALIZAÇÃO               SIMULADO  24 ITENS · LIDO EM 0,0S
+ BROOM  · ITENS DE INICIALIZAÇÃO             SIMULADO · 24 ITENS · LIDO EM 0,0S
 
  · ▾ Itens de início                                                     4 itens
  ·     Example                                                            LIGADO

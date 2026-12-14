@@ -1,11 +1,8 @@
 
- HEM       ~  SANDLÅDA                           ↑/k  upp            ?  hjälp
- VOLYM     163 GB ledigt av 494 GB               ↓/j  ned            q  avsluta
- SENAST    ännu inte                             enter  öppna
- INSTÄLLN. ~/Library/Application Support/bro…    s  inställningar
-
-  Sopar bort det din Mac inte längre behöver.
-  Inget tas bort innan du har sett det och sagt ja.
+ HEM       ~ · SANDLÅDA
+ VOLYM     163 GB ledigt av 494 GB
+ SENAST    ännu inte
+ INSTÄLLN. ~/Library/Application Support/broom/config.json
 
   01  Skräprensning
       Cacher, loggar, Papperskorgen, webbläsardata och utvecklarrester
@@ -22,3 +19,6 @@
   ! okänd inställning i inställningarna: "exlude"
   ! En del av inställningarna kunde inte läsas: kommandoraden tar inte bort någ…
 
+
+
+  ↑/k  upp   ↓/j  ned   enter  öppna   s  inställningar   ?  hjälp   q  avsluta

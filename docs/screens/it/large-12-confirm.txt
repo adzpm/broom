@@ -1,5 +1,4 @@
- BROOM   FILE GRANDI E VECCHI                                 SANDBOX  CONFERMA
-
+ BROOM  · FILE GRANDI E VECCHI                               SANDBOX · CONFERMA
 
   PULISCI 1 ELEMENTO · ≈ 15 MB
 
@@ -18,6 +17,7 @@
   ┌────────────────┐   ┌─────────────┐
   │ y  PULISCI ORA │   │ n  INDIETRO │
   └────────────────┘   └─────────────┘
+
 
 
 

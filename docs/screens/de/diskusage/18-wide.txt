@@ -1,8 +1,8 @@
 
- ORDNER  ~  SANDBOX                                                                    enter  Ordner öffnen    ?  Hilfe
- VOLUME  163 GB frei von 494 GB                                                        ⌫  Ordner hoch
- ZULETZT noch nie                                                                      t  in Papierkorb
- JETZT   Festplattenbelegung · gemessen in 0,0 s                                       s  sortieren
+ ORDNER  ~ · SANDBOX
+ VOLUME  163 GB frei von 494 GB
+ ZULETZT noch nie
+ JETZT   Festplattenbelegung · gemessen in 0,0 s
  ~
   1,3 GB  · 341 Objekte · sortiert nach Größe
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +28,9 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 Objekte · Eingabe öffnet ihn
  Volume: 494 GB, 331 GB belegt, 163 GB verfügbar (apfs)
  APFS: ungefähre Summen. Löschbarer Speicher und Schnappschüsse werden nicht gezeigt.
+
+  enter  Ordner öffnen   ⌫  Ordner hoch   t  in Papierkorb   s  sortieren   ?  Hilfe

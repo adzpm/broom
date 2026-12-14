@@ -1,5 +1,4 @@
- BROOM   INSTÄLLNINGAR                                         SANDLÅDA  SPARAT
-
+ BROOM  · INSTÄLLNINGAR                                       SANDLÅDA · SPARAT
 
   UNDANTAG
 
@@ -15,6 +14,7 @@
   ┌─────────────────┐   ┌───────────┐
   │ y  SLUTA SKYDDA │   │ n  BEHÅLL │
   └─────────────────┘   └───────────┘
+
 
 
 

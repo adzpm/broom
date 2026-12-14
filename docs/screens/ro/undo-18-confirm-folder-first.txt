@@ -1,5 +1,4 @@
- BROOM   ANULARE                                              SANDBOX  CONFIRMĂ
-
+ BROOM  · ANULARE                                            SANDBOX · CONFIRMĂ
 
   RESTAUREAZĂ 2 ELEMENTE · ≈ 4,1 KB
   ! 1 dosar e și el în Coș și conținea ce ai selectat. Revine întâi, cu tot ce
@@ -12,6 +11,7 @@
   ┌─────────────────────┐   ┌───────────┐
   │ y  RESTAUREAZĂ ACUM │   │ n  ÎNAPOI │
   └─────────────────────┘   └───────────┘
+
 
 
 

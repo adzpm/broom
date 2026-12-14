@@ -1,5 +1,4 @@
- BROOM   DUPLIKÁLT FÁJLOK                         HOMOKOZÓ  MAPPÁK KIVÁLASZTÁSA
-
+ BROOM  · DUPLIKÁLT FÁJLOK                       HOMOKOZÓ · MAPPÁK KIVÁLASZTÁSA
 
   Megkeresi a bájtról bájtra azonos fájlokat. Mindegyikből egy példány mindig
   a helyén marad; a többit a Kukába lehet helyezni.
@@ -16,6 +15,7 @@
   iCloudból le nem töltött fájlok; szimbolikus hivatkozások.
   Az összehasonlítás beolvassa a fájlokat, ezért megváltozik a hozzáférési
   idejük. Más nem változik.
+
 
 
 

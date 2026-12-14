@@ -1,4 +1,4 @@
- BROOM   GERİ AL                                    KORUMALI ALAN  1 ÇALIŞTIRMA
+ BROOM  · GERİ AL                                  KORUMALI ALAN · 1 ÇALIŞTIRMA
 
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                             1 öğe    4,1 MB
  ◼     /private/tmp/b…ions/Example Viewer.app                             4,1 MB

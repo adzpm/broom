@@ -4,15 +4,15 @@ import (
 	"strings"
 
 	"charm.land/bubbles/v2/key"
+	"github.com/charmbracelet/x/ansi"
 
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
 
 // The frame: on a terminal with room for it, a masthead (what the Mac
-// looks like, and the keys) under a line of air; otherwise a
-// title bar of one line over a line of air. Key hints sit at the
-// bottom unless the masthead has them.
+// looks like) under a line of air; otherwise a title bar of one line,
+// over a line of air. Key hints sit at the bottom of every screen.
 
 const (
 	// mastheadWidth and mastheadHeight are what the masthead needs: the
@@ -33,31 +33,25 @@ func (a *App) render() string {
 		return ui.Box(ui.Wrap(i18n.T("shell.too_small", "name", Name), a.width), a.width, a.height)
 	}
 
-	var top, bottom []string
+	var top []string
 
-	inTop := false
-
-	if a.mastheadOn() {
-		top, inTop = a.masthead()
-	} else {
+	bar := !a.mastheadOn()
+	if bar {
 		top = a.titleBar()
+	} else {
+		top = a.masthead()
 	}
 
-	if !inTop || a.help {
-		bottom = []string{"", a.footer()}
-	}
-
+	// The keys are always at the foot, under a line of air.
+	bottom := []string{"", a.footer()}
 	height := a.height - len(top) - len(bottom)
 
-	var body []string
+	body := a.body(height)
 
-	switch {
-	case a.help:
-		body = a.helpLines(height)
-	case a.screen != nil:
-		body = strings.Split(a.screen.View(a.width, height), "\n")
-	default:
-		body = a.homeLines(height)
+	// Under the title bar stands one line of air: a body that does not
+	// start with one gets it, and a line less to draw in.
+	if bar && len(body) > 0 && !blank(body[0]) {
+		body = append([]string{""}, a.body(height-1)...)
 	}
 
 	lines := make([]string, 0, a.height)
@@ -66,6 +60,24 @@ func (a *App) render() string {
 	lines = append(lines, bottom...)
 
 	return ui.Box(lines, a.width, a.height)
+}
+
+// body is what the frame holds in height lines: the help, the open
+// screen or the main screen.
+func (a *App) body(height int) []string {
+	switch {
+	case a.help:
+		return a.helpLines(height)
+	case a.screen != nil:
+		return strings.Split(a.screen.View(a.width, height), "\n")
+	default:
+		return a.homeLines(height)
+	}
+}
+
+// blank tells a line that shows nothing.
+func blank(line string) bool {
+	return strings.TrimSpace(ansi.Strip(line)) == ""
 }
 
 // mastheadOn tells whether the masthead fits: always on a tall
@@ -79,24 +91,53 @@ func (a *App) mastheadOn() bool {
 }
 
 // titleBar is the frame's top on a small terminal: the brand, the
-// screen's title and status, over a line of air. All of it is in capitals,
-// as the language writes them.
+// screen's title and status, each part set apart by a dot. All of it
+// is in capitals, as the language writes them. Where the dots leave the
+// title too little room, the parts are set apart by blanks, as before.
 func (a *App) titleBar() []string {
 	th := a.theme
-	left := th.Band(" "+th.Upper(Name)+" ", 0) + " "
-	right := ""
+	brand := th.Band(" "+th.Upper(Name)+" ", 0)
+
+	var (
+		title  string
+		rights []string
+	)
 
 	if a.screen != nil {
-		left += " " + th.Heading(i18n.Text(a.screen.Title()))
-		right = th.Muted.Render(th.Upper(a.screen.Status())) + " "
+		title = th.Heading(i18n.Text(a.screen.Title()))
 	}
 
 	if a.deps.Env.Sandboxed {
-		right = th.Label(i18n.T("shell.sandbox"), th.Warn) + "  " + right
+		rights = append(rights, th.Label(i18n.T("shell.sandbox"), th.Warn))
 	}
 
-	return []string{spread(left, right, a.width), ""}
+	if a.screen != nil && a.screen.Status() != "" {
+		rights = append(rights, th.Muted.Render(th.Upper(a.screen.Status())))
+	}
+
+	join := func(sep string) (string, string) {
+		left, right := brand, ""
+		if title != "" {
+			left += sep + title
+		}
+
+		if len(rights) > 0 {
+			right = strings.Join(rights, sep) + " "
+		}
+
+		return left, right
+	}
+
+	left, right := join(th.Muted.Render(" " + dot + " "))
+	if ui.StringWidth(left)+ui.StringWidth(right) >= a.width {
+		left, right = join("  ")
+	}
+
+	return []string{spread(left, right, a.width)}
 }
+
+// dot sets the parts of the title bar and of the masthead apart.
+const dot = "·"
 
 // spread puts a at the start of a line of width w and b at its end;
 // when both do not fit, a gives way.
@@ -109,23 +150,10 @@ func spread(a, b string, w int) string {
 	return a + strings.Repeat(" ", gap) + b
 }
 
-// masthead is the tall top: a line of air, then the facts on the left
-// and the keys in columns at the right edge. It reports whether the
-// keys found a place in it; if not, they stay in the footer.
-func (a *App) masthead() ([]string, bool) {
-	th := a.theme
-
-	var keys []string
-
-	if groups := a.bindings(); len(groups) > 0 && !a.help {
-		for _, b := range groups[0] {
-			keys = append(keys, th.Chip(b.Help().Key)+" "+th.Muted.Render(b.Help().Desc))
-		}
-	}
-
-	lines, fits := mastheadLines(a.factLines(), keys, a.width)
-
-	return append([]string{""}, lines...), fits
+// masthead is the tall top: a line of air, then the facts. The keys
+// are at the foot, as on every screen.
+func (a *App) masthead() []string {
+	return append([]string{""}, mastheadLines(a.factLines(), a.width)...)
 }
 
 // factLines are the facts of the masthead: labels in one column as
@@ -136,7 +164,7 @@ func (a *App) factLines() []string {
 
 	home := th.Text.Render("~")
 	if a.deps.Env.Sandboxed {
-		home += "  " + th.Label(i18n.T("shell.sandbox"), th.Warn)
+		home += th.Muted.Render(" "+dot+" ") + th.Label(i18n.T("shell.sandbox"), th.Warn)
 	}
 
 	volume := th.Muted.Render("…")
@@ -188,96 +216,26 @@ func (a *App) configName() string {
 	return a.deps.Env.Tilde(a.deps.Config.Path)
 }
 
-// mastheadLines lays the masthead out: the facts on the left, the keys
-// in columns of four set against the right edge. Where both do not fit,
-// the facts give way down to minFacts cells, and then the keys go.
-func mastheadLines(facts, keys []string, width int) ([]string, bool) {
-	const gap = 3
-
-	fw := 0
-	for _, f := range facts {
-		fw = max(fw, ui.StringWidth(f))
-	}
-
-	colW, used := keyColumns(keys, mastheadRows, gap)
-	kw := max(used-gap, 0) // the last column needs no gap after it
-
-	// The margins: a cell on the left, as the facts have, and one on
-	// the right.
-	const margins = 2
-
-	room := width - margins - gap - kw
-	fits := len(keys) > 0 && room >= min(fw, minFacts)
-
-	if fits {
-		fw = min(fw, room)
-	} else {
-		fw = min(fw, max(width-margins, 0))
-	}
-
+// mastheadLines lays the masthead out: the facts, a line each, after a
+// margin of a cell.
+func mastheadLines(facts []string, width int) []string {
 	out := make([]string, mastheadRows)
 
 	for r := range mastheadRows {
-		var b strings.Builder
-
-		b.WriteString(" ")
-
+		line := ""
 		if r < len(facts) {
-			b.WriteString(ui.Fit(facts[r], fw))
-		} else {
-			b.WriteString(strings.Repeat(" ", fw))
+			line = facts[r]
 		}
 
-		if fits {
-			b.WriteString(strings.Repeat(" ", max(width-1-fw-kw-1, gap)))
-
-			for c := range colW {
-				entry := ""
-				if i := c*mastheadRows + r; i < len(keys) {
-					entry = keys[i]
-				}
-
-				if c < len(colW)-1 {
-					entry = ui.Fit(entry, colW[c])
-				}
-
-				b.WriteString(entry)
-			}
-		}
-
-		out[r] = b.String()
+		out[r] = " " + ui.Fit(line, max(width-2, 0)) //nolint:mnd // a margin on each side
 	}
 
-	return out, fits
+	return out
 }
 
 // mastheadRows is how many lines the masthead has under its line of
 // air: one for each fact.
 const mastheadRows = 4
-
-// minFacts is the least the facts keep beside the keys: a label and
-// the beginning of its value.
-const minFacts = 30
-
-// keyColumns lays keys out in columns of rows entries, each as wide as
-// its widest entry and a gap; it returns the widths and their sum.
-func keyColumns(keys []string, rows, gap int) ([]int, int) {
-	cols := (len(keys) + rows - 1) / max(rows, 1)
-	widths := make([]int, cols)
-	used := 0
-
-	for c := range cols {
-		for r := range rows {
-			if i := c*rows + r; i < len(keys) {
-				widths[c] = max(widths[c], ui.StringWidth(keys[i])+gap)
-			}
-		}
-
-		used += widths[c]
-	}
-
-	return widths, used
-}
 
 // bindings returns the groups of keys available right now, the
 // shell's own included.

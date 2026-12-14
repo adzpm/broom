@@ -1,4 +1,4 @@
- BROOM   ELTÁVOLÍTÁS › LOCKED TOOL           HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
+ BROOM  · ELTÁVOLÍTÁS › LOCKED TOOL         HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
 
  ◻ ▾ Locked Tool                    RENDSZERGAZDAI JOG KELL     1 elem    4,1 kB
  ·     Preferences/com.vendor.lockedtool.plist                    MARAD   4,1 kB

@@ -1,8 +1,8 @@
 
- INICIO     ~  PRUEBAS                                                                 enter  abrir carpeta    ?  ayuda
- VOLUMEN    163 GB libres de 494 GB                                                    ⌫  carpeta superior
- ÚLTIMA VEZ aún no                                                                     t  a la Papelera
- AHORA      Uso del disco · medido en 0,0s                                             s  ordenar
+ INICIO     ~ · PRUEBAS
+ VOLUMEN    163 GB libres de 494 GB
+ ÚLTIMA VEZ aún no
+ AHORA      Uso del disco · medido en 0,0s
  ~
   1,3 GB  · 341 elementos · ordenados por tamaño
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +28,9 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 elementos · intro la abre
  Volumen: 494 GB, 331 GB usados, 163 GB disponibles (apfs)
  APFS: totales aproximados. No se muestran el espacio purgable ni las instantáneas.
+
+  enter  abrir carpeta   ⌫  carpeta superior   t  a la Papelera   s  ordenar   ?  ayuda

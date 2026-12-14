@@ -1,5 +1,4 @@
- BROOM   ROMMEL OPRUIMEN                                      SANDBOX  BEVESTIG
-
+ BROOM  · ROMMEL OPRUIMEN                                    SANDBOX · BEVESTIG
 
   1 ONDERDEEL OPRUIMEN · ≈ 5,3 MB
 
@@ -17,6 +16,7 @@
   ┌────────────────┐   ┌──────────┐
   │ y  NU OPRUIMEN │   │ n  TERUG │
   └────────────────┘   └──────────┘
+
 
 
 

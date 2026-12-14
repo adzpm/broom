@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                                      PRUEBAS
-
+ BROOM  · AJUSTES                                                       PRUEBAS
 
   REGLAS
 
@@ -20,5 +19,6 @@
  ◼     Historial de Edge
  ◼     Cookies de Edge
  ◼     Sesiones de Edge
+ ◼     Caché de Brave
 
   space  sí/no   enter  expandir   esc  atrás   ?  ayuda

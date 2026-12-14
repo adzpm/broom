@@ -1,5 +1,4 @@
- BROOM   DUPLICATE FILES                                SANDBOX  CHOOSE FOLDERS
-
+ BROOM  · DUPLICATE FILES                              SANDBOX · CHOOSE FOLDERS
 
   Finds files that are byte for byte identical. One copy of each always stays
   where it is; the others can be moved to the Trash.
@@ -17,6 +16,7 @@
   Comparing reads the files, so their access times change. Nothing else does.
 
   ~/.Trash: the Trash: a copy there is not one to keep
+
 
 
 

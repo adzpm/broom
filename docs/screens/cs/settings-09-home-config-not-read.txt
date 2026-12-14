@@ -1,11 +1,8 @@
 
- DOMOV     ~  PÍSKOVIŠTĚ                          ↑/k  nahoru       ?  nápověda
- SVAZEK    volných 163 GB z 494 GB                ↓/j  dolů         q  konec
- NAPOSLEDY zatím ne                               enter  otevřít
- NASTAVENÍ ~/Library/Application Support/broo…    s  nastavení
-
-  Smetá, co váš Mac už nepotřebuje.
-  Nic se neodstraní, dokud to neuvidíte a neřeknete ano.
+ DOMOV     ~ · PÍSKOVIŠTĚ
+ SVAZEK    volných 163 GB z 494 GB
+ NAPOSLEDY zatím ne
+ NASTAVENÍ ~/Library/Application Support/broom/config.json
 
   01  Čištění odpadu
       Mezipaměti, logy, Koš, data prohlížečů a zbytky po vývoji
@@ -22,3 +19,6 @@
   ! neznámé nastavení v konfiguraci: "exlude"
   ! Část nastavení se nepodařilo přečíst: příkazová řádka nic neodstraní, dokud…
 
+
+
+  ↑/k  nahoru   ↓/j  dolů   enter  otevřít   s  nastavení   ?  nápověda   q  ko…

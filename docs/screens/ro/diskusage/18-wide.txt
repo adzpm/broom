@@ -1,8 +1,8 @@
 
- ACASĂ  ~  SANDBOX                                                                 enter  deschide dosarul    ?  ajutor
- VOLUM  163 GB libere din 494 GB                                                   ⌫  dosarul părinte
- ULTIMA încă nu                                                                    t  în Coș
- ACUM   Spațiu pe disc · măsurat în 0,0s                                           s  sortează
+ ACASĂ  ~ · SANDBOX
+ VOLUM  163 GB libere din 494 GB
+ ULTIMA încă nu
+ ACUM   Spațiu pe disc · măsurat în 0,0s
  ~
   1,3 GB  · 341 de elemente · sortate după mărime
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +28,9 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 elemente · enter îl deschide
  Volum: 494 GB, 331 GB folosiți, 163 GB disponibili (apfs)
  APFS: totaluri aproximative. Spațiul care poate fi eliberat și instantaneele nu sunt afișate.
+
+  enter  deschide dosarul   ⌫  dosarul părinte   t  în Coș   s  sortează   ?  ajutor

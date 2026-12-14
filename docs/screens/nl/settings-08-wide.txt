@@ -1,8 +1,8 @@
 
- THUISMAP ~  SANDBOX                                                                             ↑/k  omhoog    ?  help
- VOLUME   163 GB vrij van 494 GB                                                                 ↓/j  omlaag
- LAATSTE  nog niet                                                                               ←/→  wijzig
- NU       Instellingen ·                                                                         esc  terug
+ THUISMAP ~ · SANDBOX
+ VOLUME   163 GB vrij van 494 GB
+ LAATSTE  nog niet
+ NU       Instellingen ·
 
   INSTELLINGEN
   Bewaard in ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  omhoog   ↓/j  omlaag   ←/→  wijzig   esc  terug   ?  help

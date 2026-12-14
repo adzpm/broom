@@ -1,5 +1,4 @@
- BROOM   ЕЛЕМЕНТИ АВТОЗАПУСКУ       ПІСОЧНИЦЯ  24 ЕЛЕМЕНТИ · ПРОЧИТАНО ЗА 0,0 С
-
+ BROOM  · ЕЛЕМЕНТИ АВТОЗАПУСКУ     ПІСОЧНИЦЯ · 24 ЕЛЕМЕНТИ · ПРОЧИТАНО ЗА 0,0 С
 
   com.example.updater · ваш агент запуску · працює (pid 4711)
   Запускає  /Applications/Example.app/Contents/MacOS/updater
@@ -18,7 +17,8 @@
   AssociatedBundleIdentifiers: com.example.app
   Label: com.example.updater
   Program: /Applications/Example.app/Contents/MacOS/updater
+  RunAtLoad: true
 
-  Рядки 1–17 із 19. Прокручуйте стрілками.
+  Рядки 1–18 із 19. Прокручуйте стрілками.
 
   esc  назад   ?  довідка

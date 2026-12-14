@@ -1,4 +1,4 @@
- BROOM   DUPLICATE FILES                              SANDBOX  SEARCHED IN 0.0S
+ BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
 
  ◻ ▾ trip-2024.mov · 2 copies of 25 MB                         2 items     25 MB
  ◻     ~/Downloads/trip-2024 (1).mov                                       25 MB

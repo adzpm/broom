@@ -1,5 +1,4 @@
- BROOM   PEMBERSIHAN SAMPAH                                 SANDBOX  KONFIRMASI
-
+ BROOM  · PEMBERSIHAN SAMPAH                               SANDBOX · KONFIRMASI
 
   BERSIHKAN 23 ITEM · ≈ 88 MB
 
@@ -15,7 +14,8 @@
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
-  Tampil 1–4 dari 23. Gulir dengan panah untuk melihat semua.
+    463 KB  ~/Library/Logs/Example App
+  Tampil 1–5 dari 23. Gulir dengan panah untuk melihat semua.
 
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │

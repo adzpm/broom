@@ -1,24 +1,24 @@
- BROOM   BÜYÜK VE ESKİ DOSYALAR         KORUMALI ALAN  TÜRE GÖRE, EN BÜYÜK ÖNCE
-
+ BROOM  · BÜYÜK VE ESKİ DOSYALAR       KORUMALI ALAN · TÜRE GÖRE, EN BÜYÜK ÖNCE
 
   TUŞLAR
 
-   space   seç                            n       seçimi kaldır
-   /       filtre                         r       yeniden tara
-   c       seçileni temizle               esc     geri
-   s       sırala
-   v       görünüm                        enter   genişlet
-   ?       yardım                         o       Finder'da göster
-                                          t       sınırları ayarla
-   ↑/k     yukarı
-   ↓/j     aşağı                          q       çık
-   pgup    sayfa yukarı
-   pgdn    sayfa aşağı                    ctrl+c  istediğiniz an çıkın
+   space   seç                            r       yeniden tara
+   /       filtre                         esc     geri
+   c       seçileni temizle
+   s       sırala                         enter   genişlet
+   v       görünüm                        o       Finder'da göster
+   ?       yardım                         t       sınırları ayarla
+
+   ↑/k     yukarı                         q       çık
+   ↓/j     aşağı
+   pgup    sayfa yukarı                   ctrl+c  istediğiniz an çıkın
+   pgdn    sayfa aşağı
    g       başa git
    G       sona git
    →/l     aç
    ←/h     kapat
 
    a       önerileni seç
+   n       seçimi kaldır
 
   ?  veya  esc  yardımı kapatır

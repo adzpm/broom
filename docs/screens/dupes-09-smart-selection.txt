@@ -1,5 +1,4 @@
- BROOM   DUPLICATE FILES                              SANDBOX  SEARCHED IN 0.0S
-
+ BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
 
   SMART SELECTION
 
@@ -11,6 +10,7 @@
   Keep the copies in a folder, select the others…
   Keep what is marked, select every other copy
   Select nothing
+
 
 
 

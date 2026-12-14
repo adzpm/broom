@@ -1,8 +1,8 @@
 
- HOME   ~  SANDBOX                                                                     space  seleziona        v  vista
- VOLUME 163 GB liberi su 494 GB                                                        /  filtra               ?  aiuto
- ULTIMA ancora no                                                                      c  pulisci selezione
- ORA    File grandi e vecchi · per tipo, dal più grande                                s  ordina
+ HOME   ~ · SANDBOX
+ VOLUME 163 GB liberi su 494 GB
+ ULTIMA ancora no
+ ORA    File grandi e vecchi · per tipo, dal più grande
  ◻ ▾ Video                                           1 elemento    252 MB▌   Holiday 2019 (same file).mov
 ▶◻      6,9a  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
                                                                          ▌   Video · 252 MB · va nel Cestino
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 byte   SELEZIONATI 0 DI 8   filtro: holiday (esc lo azzera)
+
+  space  seleziona   /  filtra   c  pulisci selezione   s  ordina   v  vista   ?  aiuto

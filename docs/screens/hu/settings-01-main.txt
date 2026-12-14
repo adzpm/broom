@@ -1,5 +1,4 @@
- BROOM   BEÁLLÍTÁSOK                                                 HOMOKOZÓ
-
+ BROOM  · BEÁLLÍTÁSOK                                                  HOMOKOZÓ
 
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   Az automatikus a macOS nyelvét és a terminál LANG értékét követi. A --lang
   kapcsoló és a BROOM_LANG felülírja ezt a beállítást.
+
 
 
 

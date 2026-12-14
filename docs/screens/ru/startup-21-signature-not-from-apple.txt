@@ -1,5 +1,4 @@
- BROOM   ОБЪЕКТЫ АВТОЗАПУСКА         ПЕСОЧНИЦА  24 ОБЪЕКТА · ПРОЧИТАНО ЗА 0,0 С
-
+ BROOM  · ОБЪЕКТЫ АВТОЗАПУСКА       ПЕСОЧНИЦА · 24 ОБЪЕКТА · ПРОЧИТАНО ЗА 0,0 С
 
   net.homelab.lookalike · ваш агент запуска · не загружен
   Запускает  /Users/sandbox/bin/lookalike
@@ -14,6 +13,7 @@
   ФАЙЛ PLIST
   Label: net.homelab.lookalike
   Program: /Users/sandbox/bin/lookalike
+
 
 
 

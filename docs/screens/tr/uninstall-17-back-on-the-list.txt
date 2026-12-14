@@ -1,4 +1,4 @@
- BROOM   UYGULAMA KALDIRMA                           KORUMALI ALAN  10 UYGULAMA
+ BROOM  · UYGULAMA KALDIRMA                         KORUMALI ALAN · 10 UYGULAMA
 
   UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
   Example                   —                20 KB  —

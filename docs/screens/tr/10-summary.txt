@@ -1,5 +1,4 @@
- BROOM   ARTIK TEMİZLİĞİ                                   KORUMALI ALAN  BİTTİ
-
+ BROOM  · ARTIK TEMİZLİĞİ                                 KORUMALI ALAN · BİTTİ
 
   BİTTİ · ≈ 83 MB boşaltıldı
 
@@ -10,6 +9,7 @@
   Kaldırıldı  21 öğe
 
   Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

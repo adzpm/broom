@@ -1,12 +1,11 @@
- BROOM   VISSZAVONÁS                                       HOMOKOZÓ  1 FUTTATÁS
-
+ BROOM  · VISSZAVONÁS                                     HOMOKOZÓ · 1 FUTTATÁS
 
   BILLENTYŰK
 
-   space   kijelölés
-   enter   kibontás                       q       kilépés
-   u       kijelölt vissza
-   ?       súgó                           ctrl+c  kilépés bármikor
+   space   kijelölés                      q       kilépés
+   enter   kibontás
+   u       kijelölt vissza                ctrl+c  kilépés bármikor
+   ?       súgó
 
    ↑/k     fel
    ↓/j     le
@@ -20,5 +19,6 @@
    n       kijelölés vége
    r       napló újraolv.
    esc     vissza
+
 
   ?  vagy  esc  bezárja a súgót

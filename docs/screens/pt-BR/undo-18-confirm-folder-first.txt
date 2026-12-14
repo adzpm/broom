@@ -1,5 +1,4 @@
- BROOM   DESFAZER                                           SIMULADO  CONFIRMAR
-
+ BROOM  · DESFAZER                                         SIMULADO · CONFIRMAR
 
   RESTAURAR 2 ITENS · ≈ 4,1 KB
   ! 1 pasta também está no Lixo e continha o que você marcou. Ela volta
@@ -12,6 +11,7 @@
   ┌────────────────────┐   ┌───────────┐
   │ y  RESTAURAR AGORA │   │ n  VOLTAR │
   └────────────────────┘   └───────────┘
+
 
 
 

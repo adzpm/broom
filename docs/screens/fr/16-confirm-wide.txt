@@ -1,7 +1,7 @@
 
- DOSSIER  ~  BAC À SABLE                                                                               y  oui, nettoyer
- VOLUME   163 Go libres sur 494 Go                                                                     n/esc  revenir
- DERNIER  aucun                                                                                        ?  aide
+ DOSSIER  ~ · BAC À SABLE
+ VOLUME   163 Go libres sur 494 Go
+ DERNIER  aucun
  EN COURS Nettoyage des fichiers inutiles · confirmer
 
   NETTOYER 21 ÉLÉMENTS · ≈ 83 Mo
@@ -27,10 +27,10 @@
     7,2 Mo  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 Mo  ~/Library/Caches/Homebrew/downloads
     3,4 Mo  ~/.npm/_cacache
-     33 Ko  ~/.npm/_logs
-    1,1 Mo  ~/Library/Caches/pip/http-v2
-  Affichage de 1 à 17 sur 21. Faites défiler avec les flèches pour tout voir.
+  Affichage de 1 à 15 sur 21. Faites défiler avec les flèches pour tout voir.
 
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │
   └─────────────┘   └────────────┘
+
+  y  oui, nettoyer   n/esc  revenir   ?  aide

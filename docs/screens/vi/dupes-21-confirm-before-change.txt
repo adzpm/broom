@@ -1,5 +1,4 @@
- BROOM   TỆP TRÙNG LẶP                                        HỘP CÁT  XÁC NHẬN
-
+ BROOM  · TỆP TRÙNG LẶP                                      HỘP CÁT · XÁC NHẬN
 
   CHUYỂN 3 BẢN THỪA VÀO THÙNG RÁC · ≈ 31 MB
   Một bản của mỗi tệp được giữ nguyên chỗ. Ngay trước khi một bản được chuyển,
@@ -17,6 +16,7 @@
   ┌──────────────────┐   ┌─────────────┐
   │ y  VÀO THÙNG RÁC │   │ n  QUAY LẠI │
   └──────────────────┘   └─────────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   USTAWIENIA                                               PIASKOWNICA
-
+ BROOM  · USTAWIENIA                                                PIASKOWNICA
 
   USTAWIENIA
   Zapisano w ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   takie jak 100MB lub 1.5GB, wiek taki jak 1y, 18m (miesiące), 6w lub 90d.
 
   błędne ustawienie: "huge" nie jest rozmiarem takim jak 100MB lub 1.5GB
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   ELEMENTI DI AVVIO                                    SANDBOX  CONFERMA
-
+ BROOM  · ELEMENTI DI AVVIO                                  SANDBOX · CONFERMA
 
   SPOSTA 1 LISTA DELLE PROPRIETÀ NEL CESTINO
   Un agente rotto viene scaricato prima; un file vuoto non ha nulla da
@@ -14,6 +13,7 @@
   ┌───────────────┐   ┌─────────────┐
   │ y  ESEGUI ORA │   │ n  INDIETRO │
   └───────────────┘   └─────────────┘
+
 
 
 

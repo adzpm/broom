@@ -1,5 +1,4 @@
- BROOM   DISINSTALLA › EXAMPLE EDITOR                         SANDBOX  CONFERMA
-
+ BROOM  · DISINSTALLA › EXAMPLE EDITOR                       SANDBOX · CONFERMA
 
   PULISCI 15 ELEMENTI · ≈ 32 MB
 
@@ -15,7 +14,8 @@
      41 KB  nel Cestino  ~/Library/Applicatio…upport/com.example.editor.helper
     2,5 MB  nel Cestino  ~/Library/Caches/com.example.editor
     5,2 MB  nel Cestino  ~/Library/Caches/com.example.editor.ShipIt
-  Mostrati da 1 a 4 di 15. Scorri con le frecce per vederli tutti.
+    4,1 KB  nel Cestino  ~/Library/Preferences/com.example.editor.plist
+  Mostrati da 1 a 5 di 15. Scorri con le frecce per vederli tutti.
 
   ┌────────────────┐   ┌─────────────┐
   │ y  PULISCI ORA │   │ n  INDIETRO │

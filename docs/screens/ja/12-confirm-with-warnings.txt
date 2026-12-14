@@ -1,5 +1,4 @@
- BROOM   不要ファイルの整理                                サンドボックス  確認
-
+ BROOM  · 不要ファイルの整理                              サンドボックス · 確認
 
   23件を整理 · ≈ 88 MB
 
@@ -15,7 +14,8 @@
     2.5 MB  ~/Library/Caches/com.example.editor
     1.9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
-  23件中 1 - 5件を表示。矢印キーでスクロールすると、すべて見られます。
+    123 KB  ~/Library/Logs/zoom.us
+  23件中 1 - 6件を表示。矢印キーでスクロールすると、すべて見られます。
 
   ┌───────────────┐   ┌─────────┐
   │ y  今すぐ整理 │   │ n  戻る │

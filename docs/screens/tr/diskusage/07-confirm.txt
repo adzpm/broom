@@ -1,5 +1,4 @@
- BROOM   DİSK KULLANIMI                                     KORUMALI ALAN  ONAY
-
+ BROOM  · DİSK KULLANIMI                                   KORUMALI ALAN · ONAY
 
   1 ÖĞEYİ TEMİZLE · ≈ 157 MB
 
@@ -17,6 +16,7 @@
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
   └──────────────────┘   └─────────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   CZYSZCZENIE ŚMIECI                              PIASKOWNICA  POTWIERDŹ
-
+ BROOM  · CZYSZCZENIE ŚMIECI                            PIASKOWNICA · POTWIERDŹ
 
   WYCZYŚĆ 21 ELEMENTÓW · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
     123 KB  ~/Library/Logs/zoom.us
-  Pokazano od 1 do 6 z 21. Przewijaj strzałkami, aby zobaczyć wszystkie.
+     94 KB  ~/Library/Logs/Example Editor
+  Pokazano od 1 do 7 z 21. Przewijaj strzałkami, aby zobaczyć wszystkie.
 
   ┌────────────────┐   ┌─────────┐
   │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │

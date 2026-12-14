@@ -1,8 +1,8 @@
 
- ORDNER  ~  SANDBOX                                                                 space  wählen              ?  Hilfe
- VOLUME  163 GB frei von 494 GB                                                     enter  öffnen/schließen
- ZULETZT noch nie                                                                   s  Auto-Auswahl
- JETZT   Doppelte Dateien · durchsucht in 0,0 s                                     c  in Papierkorb
+ ORDNER  ~ · SANDBOX
+ VOLUME  163 GB frei von 494 GB
+ ZULETZT noch nie
+ JETZT   Doppelte Dateien · durchsucht in 0,0 s
 ▶◧ ▾ trip-2024.mov · 3 Kopien zu 25 MB                                                               3 Objekte     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,8 +22,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   7 Zusatzkopien gewählt in 4 Gruppen.
   3 identische Kopien zu 25 MB · die anderen zu verschieben gibt ≈ 49 MB frei (geschätzt)
@@ -34,3 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   7 VON 8 ZUSATZKOPIEN GEWÄHLT
+
+  space  wählen   enter  öffnen/schließen   s  Auto-Auswahl   c  in Papierkorb   ?  Hilfe

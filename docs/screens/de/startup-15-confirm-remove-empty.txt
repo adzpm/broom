@@ -1,5 +1,4 @@
- BROOM   STARTOBJEKTE                                       SANDBOX  BESTÄTIGEN
-
+ BROOM  · STARTOBJEKTE                                     SANDBOX · BESTÄTIGEN
 
   1 PROPERTY-LISTE IN DEN PAPIERKORB LEGEN
   Ein defekter Agent wird zuerst entladen; eine leere Datei hat nichts zu
@@ -15,6 +14,7 @@
   ┌────────────────────┐   ┌───────────┐
   │ y  JETZT AUSFÜHREN │   │ n  ZURÜCK │
   └────────────────────┘   └───────────┘
+
 
 
 
