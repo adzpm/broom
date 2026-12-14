@@ -139,7 +139,13 @@ function page(ws) {
     else if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: true, promptText: 'Mine' });
     else if (m.method) events.push(m);
   });
-  const send = (method, params) => new Promise((resolve, reject) => { const n = ++id; waiting.set(n, { resolve, reject }); ws.send(JSON.stringify({ id: n, method, params: params || {} })); });
+  // A call Chrome does not answer in 30 seconds fails, rather than hang.
+  const send = (method, params) => new Promise((resolve, reject) => {
+    const n = ++id;
+    const timer = setTimeout(() => { if (waiting.has(n)) { waiting.delete(n); reject(new Error('no answer from Chrome to ' + method)); } }, 30000);
+    waiting.set(n, { resolve: (v) => { clearTimeout(timer); resolve(v); }, reject: (e) => { clearTimeout(timer); reject(e); } });
+    ws.send(JSON.stringify({ id: n, method, params: params || {} }));
+  });
   const p = {
     send, events,
     errors: [],

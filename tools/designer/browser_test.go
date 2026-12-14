@@ -1,11 +1,13 @@
 package designer
 
 import (
+	"context"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/require"
 )
@@ -53,7 +55,13 @@ func TestThePageByHand(t *testing.T) {
 		t.Skip("node or Chrome is not installed: the designer is not used by hand")
 	}
 
-	cmd := exec.CommandContext(t.Context(), node, "--test", filepath.Join("test", "browser", "use.test.js"))
+	// A test that hangs fails with what it printed, before the job's
+	// own time runs out.
+	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Minute)
+	defer cancel()
+
+	cmd := exec.CommandContext(ctx, node, "--test", "--test-timeout=120000",
+		filepath.Join("test", "browser", "use.test.js"))
 
 	cmd.Env = append(os.Environ(), "CHROME="+browser)
 
