@@ -1,6 +1,6 @@
 
  EV      ~  KORUMALI ALAN                              ↑/k  yukarı    ?  yardım
- DİSK    494 GB içinde 150 GB boş                      ↓/j  aşağı     q  çık
+ DİSK    494 GB içinde 163 GB boş                      ↓/j  aşağı     q  çık
  SON KEZ henüz yok                                     enter  aç
  AYAR    yok                                           s  ayarlar
 

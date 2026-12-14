@@ -1,6 +1,6 @@
 
  ACASĂ   ~  SANDBOX                                ↑/k  sus           ?  ajutor
- VOLUM   151 GB libere din 494 GB                  ↓/j  jos           q  ieșire
+ VOLUM   163 GB libere din 494 GB                  ↓/j  jos           q  ieșire
  ULTIMA  încă nu                                   enter  deschide
  CONFIG. ~/Library/Application Support/broom/c…    s  setări
 

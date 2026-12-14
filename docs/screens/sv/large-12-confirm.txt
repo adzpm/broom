@@ -1,0 +1,24 @@
+ BROOM   STORA OCH GAMLA FILER                               SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RENSA 1 OBJEKT · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Flyttas till Papperskorgen  1 objekt  ≈ 15 MB
+  ! Gamla filer: Gammalt är inte onödigt: titta på varje fil. De går till
+    Papperskorgen, och 'broom undo' kan lägga tillbaka dem därifrån så länge
+    de ligger kvar.
+
+     15 MB  korgen  ~/Downloads/[draft] cut*.mp4
+  Storlekarna är uppskattningar. Varje borttagning skrivs i loggen.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  RENSA NU ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━━━┛   └────────────────┘
+
+
+
+
+  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

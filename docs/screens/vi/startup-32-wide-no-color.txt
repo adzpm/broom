@@ -1,0 +1,36 @@
+
+ NHÀ      ~  HỘP CÁT                                                                    d  tắt              ?  trợ giúp
+ Ổ ĐĨA    trống 163 GB trên 494 GB                                                      e  bật
+ LẦN CHẠY chưa có                                                                       x  xóa hỏng/rỗng
+ BÂY GIỜ  Mục khởi động · 24 mục · đọc trong 0,0 giây                                   enter  chi tiết
+ ◻ ▾ Tác nhân khởi chạy của bạn                         1 mục│   com.example.cloud · tác nhân khởi chạy cho mọi người
+ ·     com.example.cloud                           TRÙNG NHÃN│   dùng · đang chạy (pid 4713)
+ · ▾ Tác nhân khởi chạy cho mọi người dùng              1 mục│   Chạy      /Library/Application Support/Example/cloud
+▶·     com.example.cloud                            ĐANG CHẠY│   Bởi       không có chữ ký
+                                                             │   Khi nào   khi đăng nhập
+                                                             │   Tệp       /Library/LaunchAgents/com.example.cloud.plis
+                                                             │             t
+                                                             │   Chữ ký    không có chữ ký
+                                                             │   broom không thay đổi mục này. Hãy bật/tắt trong Cài
+                                                             │   đặt hệ thống > Cài đặt chung > Mục đăng nhập & Phần mở
+                                                             │   rộng (o để mở).
+                                                             │
+                                                             │   TỆP PLIST
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 14 của bạn · 4 đăng nhập · 1 trong ứng dụng · 2 tác nhân chung · 3 daemon   lọc: example.cloud (esc để xóa)

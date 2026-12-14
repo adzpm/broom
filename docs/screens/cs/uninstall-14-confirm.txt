@@ -1,0 +1,24 @@
+ BROOM   ODINSTALACE › EXAMPLE EDITOR                      PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  VYČISTIT 15 POLOŽEK · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  Do Koše  15 položek  ≈ 32 MB
+  ! Example Editor: Nastavení, přihlášení a data uložená v těchto složkách
+    jdou s ní.
+
+     22 MB  do Koše  /sandbox/Applications/Example Editor.app
+     41 kB  do Koše  ~/Library/Application Support/com.example.editor.helper
+    2,5 MB  do Koše  ~/Library/Caches/com.example.editor
+    5,2 MB  do Koše  ~/Library/Caches/com.example.editor.ShipIt
+    4,1 kB  do Koše  ~/Library/Preferences/com.example.editor.plist
+  Zobrazeno 1 až 5 z 15. Šipkami rolujte, abyste viděli všechny.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
+
+  y  ano, vyčistit   n/esc  zpět   ?  nápověda

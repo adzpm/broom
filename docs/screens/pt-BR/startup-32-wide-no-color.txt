@@ -1,6 +1,6 @@
 
  INÍCIO     ~  SIMULADO                                                                d  desativar            ?  ajuda
- VOLUME     146 GB livres de 494 GB                                                    e  ativar
+ VOLUME     163 GB livres de 494 GB                                                    e  ativar
  ÚLTIMA VEZ ainda não                                                                  x  remover quebrados
  AGORA      Itens de inicialização · 24 itens · lido em 0,0s                           enter  detalhes
  ◻ ▾ Seus agentes de inicialização                     1 item│   com.example.cloud · agente de inicialização para todos

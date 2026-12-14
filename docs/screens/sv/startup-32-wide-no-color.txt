@@ -1,0 +1,36 @@
+
+ HEM    ~  SANDLÅDA                                                                      d  inaktivera         ?  hjälp
+ VOLYM  163 GB ledigt av 494 GB                                                          e  aktivera
+ SENAST ännu inte                                                                        x  ta bort trasiga
+ NU     Startobjekt · 24 objekt · läst på 0,0s                                           enter  detaljer
+ ◻ ▾ Dina launch agents                              1 objekt│   com.example.cloud · launch agent för alla användare ·
+ ·     com.example.cloud                         ETIKETTKROCK│   körs (pid 4713)
+ · ▾ Launch agents för alla användare                1 objekt│   Kör       /Library/Application Support/Example/cloud
+▶·     com.example.cloud                                 KÖRS│   Av        osignerad
+                                                             │   När       vid inloggning
+                                                             │   Fil       /Library/LaunchAgents/com.example.cloud.plis
+                                                             │             t
+                                                             │   Signerad  inte signerad
+                                                             │   broom ändrar inte den här. Ändra den i
+                                                             │   Systeminställningar > Allmänt > Startobjekt och
+                                                             │   tillägg (o öppnar det).
+                                                             │
+                                                             │   PLIST
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 14 dina · 4 inloggning · 1 i program · 2 agenter för alla · 3 daemons   filter: example.cloud (esc rensar)

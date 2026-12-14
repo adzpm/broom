@@ -1,0 +1,24 @@
+ BROOM   RÜCKGÄNGIG                                         SANDBOX  BESTÄTIGEN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  2 OBJEKTE ZURÜCKLEGEN · ≈ 4,1 KB
+  ! 1 Ordner ist auch im Papierkorb und enthielt, was Sie gewählt haben. Er
+    kommt zuerst zurück, mit allem darin: ~/Movies/Project
+
+    0 Byte  ~/Movies/Project
+    4,1 KB  ~/Movies/Project/raw.mov
+  Nichts wird ersetzt. Jedes Zurücklegen wird ins Log geschrieben.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  JETZT ZURÜCKLEGEN ┃   │ n  ZURÜCK │
+  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+
+
+  y  ja, zurücklegen   n/esc  zurück   ?  Hilfe

@@ -1,6 +1,6 @@
 
  HOME   ~  SANDBOX                                                                                y  sì, pulisci
- VOLUME 150 GB liberi su 494 GB                                                                   n/esc  torna indietro
+ VOLUME 163 GB liberi su 494 GB                                                                   n/esc  torna indietro
  ULTIMA ancora no                                                                                 ?  aiuto
  ORA    Pulizia dei file inutili · conferma
 

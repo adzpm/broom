@@ -1,0 +1,36 @@
+
+ NHÀ      ~  HỘP CÁT                                                                                    enter  quét lại
+ Ổ ĐĨA    trống 163 GB trên 494 GB                                                                      esc  quay lại
+ LẦN CHẠY chưa có                                                                                       ?  trợ giúp
+ BÂY GIỜ  Dọn rác · xong
+
+  XONG · ≈ 83 MB đã giải phóng
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Đã xóa  21 mục
+
+  Dung lượng thu hồi: ước tính. Nhật ký: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,6 +1,6 @@
 
  INÍCIO     ~  SIMULADO                                                                  enter  abrir pasta    ?  ajuda
- VOLUME     145 GB livres de 494 GB                                                      ⌫  pasta acima
+ VOLUME     163 GB livres de 494 GB                                                      ⌫  pasta acima
  ÚLTIMA VEZ ainda não                                                                    t  para o Lixo
  AGORA      Uso do disco · medido em 0,0s                                                s  ordenar
  ~
@@ -32,5 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 itens · enter abre
- Volume: 494 GB, 350 GB usados, 145 GB disponíveis (apfs)
+ Volume: 494 GB, 331 GB usados, 163 GB disponíveis (apfs)
  APFS: totais aproximados. Espaço purgável e snapshots não são mostrados.

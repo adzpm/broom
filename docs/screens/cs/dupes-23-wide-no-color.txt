@@ -1,0 +1,36 @@
+
+ DOMOV     ~  PÍSKOVIŠTĚ                                                           space  vybrat            ?  nápověda
+ SVAZEK    volných 163 GB z 494 GB                                                 enter  otevřít/zavřít
+ NAPOSLEDY zatím ne                                                                s  chytrý výběr
+ NYNÍ      Duplicitní soubory · prohledáno za 0,0 s                                c  do Koše
+▶◧ ▾ trip-2024.mov · 3 kopie, 25 MB                                                                  3 položky     49 MB
+ ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
+ ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
+ ·     ~/Movies/trip-2024.mov                                                                           ZŮSTÁVÁ  0 bajtů
+ ◧ ▾ IMG_0412.heic · 5 kopií, 3,2 MB                                                                 5 položek     13 MB
+ ◼     ~/Documents/scans/IMG_0412.heic                                                                            3,2 MB
+ ◼     ~/Downloads/IMG_0412.heic                                                                                  3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                                                                    ZŮSTÁVÁ  0 bajtů
+ ◻     ~/Pictures/favorites/IMG_0412.heic                                                           JINÉ ŠTÍTKY   3,2 MB
+ ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3,2 MB
+ ◧ ▾ 01 intro (hard link).flac · 2 kopie, 5,3 MB                                                     2 položky    5,3 MB
+ ·     ~/Music/01 intro (hard link).flac                                                                ZŮSTÁVÁ  0 bajtů
+ ◼     ~/Music/album (backup)/01 intro.flac                                                                       5,3 MB
+ ◧ ▾ 2025-return.pdf · 2 kopie, 1,8 MB                                                               2 položky    1,8 MB
+ ·     ~/Documents/taxes/2025-return.pdf                                                                ZŮSTÁVÁ  0 bajtů
+ ◼     ~/Downloads/2025-return.pdf                                                                                1,8 MB
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Vybráno 7 kopií navíc: 4 skupiny.
+  3 shodné kopie, 25 MB · přesunutí ostatních uvolní ≈ 49 MB (odhad: klony APFS sdílejí bloky)
+             vytvořeno   změněno     cesta
+    navíc    2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+    navíc    2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
+    zůstává  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ≈ 66 MB   VYBRÁNO 7 Z 8 KOPIÍ NAVÍC

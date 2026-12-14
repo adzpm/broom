@@ -1,0 +1,24 @@
+ BROOM   DUPLIKATY PLIKÓW                                PIASKOWNICA  POTWIERDŹ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PRZENIEŚ 3 DODATKOWE KOPIE DO KOSZA · ≈ 31 MB
+  Jedna kopia każdego zostaje tam, gdzie jest. Tuż przed przeniesieniem kopia
+  jest jeszcze raz porównywana bajt po bajcie z tą, która zostaje.
+
+  zostaje             ~/Movies/trip-2024.mov
+  do Kosza     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+
+  zostaje             ~/Pictures/2023/IMG_0412.heic
+  do Kosza    3,2 MB  ~/Downloads/IMG_0412.heic
+  do Kosza    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Rozmiary są szacunkowe: klony APFS współdzielą bloki. Cofnij przez: broom
+  undo
+
+  ┏━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  DO KOSZA ┃   │ n  WRÓĆ │
+  ┗━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+  y  tak, do Kosza   n/esc  wróć   ?  pomoc

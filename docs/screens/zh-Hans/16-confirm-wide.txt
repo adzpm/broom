@@ -1,0 +1,36 @@
+
+ 主目录   ~  沙盒                                                                                           y  是，清理
+ 宗卷     可用 163 GB，共 494 GB                                                                            n/esc  返回
+ 上次运行 尚无                                                                                              ?  帮助
+ 现在     垃圾清理 · 确认
+
+  清理 21 项 · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  永久删除  21 项  ≈ 83 MB
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2.5 MB  ~/Library/Caches/com.example.editor
+    1.9 MB  ~/Library/Caches/com.gone.painter
+    463 KB  ~/Library/Logs/Example App
+    123 KB  ~/Library/Logs/zoom.us
+     94 KB  ~/Library/Logs/Example Editor
+     41 KB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    8.2 MB  ~/Library/Caches/Homebrew/downloads
+    3.4 MB  ~/.npm/_cacache
+     33 KB  ~/.npm/_logs
+    1.1 MB  ~/Library/Caches/pip/http-v2
+    5.2 MB  ~/Library/Caches/go-build
+  显示第 1 至 18 项，共 21 项。用方向键滚动可查看全部。
+
+  ┏━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  立即清理 ┃   │ n  返回 │
+  ┗━━━━━━━━━━━━━┛   └─────────┘

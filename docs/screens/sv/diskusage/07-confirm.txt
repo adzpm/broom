@@ -1,0 +1,24 @@
+ BROOM   DISKANVÄNDNING                                      SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RENSA 1 OBJEKT · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
+
+  Flyttas till Papperskorgen  1 objekt  ≈ 157 MB
+  ! Flytta till Papperskorgen: Den går till Papperskorgen, inte bort: 'broom
+    undo' lägger tillbaka den, och utrymmet är ledigt när Papperskorgen töms.
+
+    157 MB  korgen  ~/Downloads/ubuntu-24.04-desktop.iso
+  Storlekarna är uppskattningar. Varje borttagning skrivs i loggen.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  RENSA NU ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━━━┛   └────────────────┘
+
+
+
+
+
+  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

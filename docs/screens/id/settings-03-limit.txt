@@ -1,0 +1,24 @@
+ BROOM   PENGATURAN                                                   SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PENGATURAN
+  Disimpan di ~/Library/Application Support/broom/config.json
+
+    Bahasa                                Otomatis (Bahasa Indonesia)
+    Gerakan                               Otomatis
+  ▶ File besar: minimal                   [100 MB                              …
+    File lama: tak dibuka/diubah selama   1y
+    File lama: minimal                    10 MB
+    Duplikat: minimal                     1,0 MB
+    Pengecualian                          0 path
+    Aturan                                68 dari 68 aktif
+
+  file dengan ukuran minimal ini dianggap besar. Bawaan: 100 MB. Ukuran
+  seperti 100MB atau 1.5GB, usia seperti 1y, 18m (bulan), 6w atau 90d.
+
+
+
+
+
+
+  enter  simpan   esc  batal

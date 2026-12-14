@@ -1,0 +1,24 @@
+ BROOM   CÀI ĐẶT                                                HỘP CÁT  ĐÃ LƯU
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  LOẠI TRỪ
+
+  Các đường dẫn broom không bao giờ quét và không bao giờ xóa, cùng mọi thứ
+  bên trong. Chúng chỉ thêm sự bảo vệ: những gì macOS và broom bảo vệ vẫn được
+  bảo vệ dù ở đây có gì.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  thêm   d  xóa   esc  quay lại   ?  trợ giúp

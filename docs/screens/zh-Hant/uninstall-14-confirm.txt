@@ -1,0 +1,24 @@
+ BROOM   解除安裝 › EXAMPLE EDITOR                                   沙盒  確認
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  清理 15 個項目 · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  移到垃圾桶  15 個項目  ≈ 32 MB
+  ! Example Editor: 存放在這些檔案夾中的設定、登入狀態和資料會隨之一起消失。
+
+     22 MB  移到垃圾桶  /sandbox/Applications/Example Editor.app
+     41 KB  移到垃圾桶  ~/Library/Application…upport/com.example.editor.helper
+    2.5 MB  移到垃圾桶  ~/Library/Caches/com.example.editor
+    5.2 MB  移到垃圾桶  ~/Library/Caches/com.example.editor.ShipIt
+    4.1 KB  移到垃圾桶  ~/Library/Preferences/com.example.editor.plist
+    4.1 KB  移到垃圾桶  ~/Library/Preferences…000-4000-8000-00000000C0DE.plist
+  顯示第 1 至 6 項，共 15 項。用方向鍵捲動可檢視全部。
+
+  ┏━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  立即清理 ┃   │ n  返回 │
+  ┗━━━━━━━━━━━━━┛   └─────────┘
+
+  y  是，清理   n/esc  返回   ?  輔助說明

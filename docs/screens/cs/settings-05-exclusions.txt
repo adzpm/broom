@@ -1,0 +1,24 @@
+ BROOM   NASTAVENÍ                                          PÍSKOVIŠTĚ  ULOŽENO
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  VÝJIMKY
+
+  Cesty, které broom nikdy neskenuje a nikdy neodstraňuje, se vším uvnitř. Jen
+  přidávají ochranu: co chrání macOS a broom, zůstane chráněno, ať je tu
+  cokoli.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  přidat   d  odebrat   esc  zpět   ?  nápověda

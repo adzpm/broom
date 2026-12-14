@@ -1,0 +1,24 @@
+ BROOM   MÜLL BEREINIGEN                                    SANDBOX  BESTÄTIGEN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 OBJEKT BEREINIGEN · ≈ 5,3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Endgültig entfernt  1 Objekt  ≈ 5,3 MB
+  ! Papierkorb: Objekte im Papierkorb lassen sich nach dem Entleeren nicht
+    mehr zurücklegen.
+
+    5,3 MB  ~/.Trash/old-installer.dmg
+  Größen sind Schätzungen. Jede Entfernung wird ins Log geschrieben.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  JETZT BEREINIGEN ┃   │ n  ZURÜCK │
+  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

@@ -1,0 +1,24 @@
+ BROOM   EINSTELLUNGEN                                       SANDBOX  GESICHERT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AUSSCHLÜSSE
+
+  Pfade, die broom nie scannt und nie entfernt, samt allem darin. Sie schützen
+  nur zusätzlich: Was macOS und broom schützen, bleibt geschützt, egal was
+  hier steht.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  zufügen   d  entfernen   esc  zurück   ?  Hilfe

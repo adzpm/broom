@@ -1,6 +1,6 @@
 
  DOSSIER  ~  BAC À SABLE                                                               space  cocher            v  vue
- VOLUME   150 Go libres sur 494 Go                                                     /  filtrer               ?  aide
+ VOLUME   163 Go libres sur 494 Go                                                     /  filtrer               ?  aide
  DERNIER  aucun                                                                        c  nettoyer sélection
  EN COURS Fichiers volumineux et anciens · par type, du plus gros                      s  trier
  ◻ ▾ Vidéo                                            1 élément    252 Mo▌   Holiday 2019 (same file).mov

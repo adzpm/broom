@@ -1,0 +1,24 @@
+ BROOM   CÀI ĐẶT                                                      HỘP CÁT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CÀI ĐẶT
+  Đã lưu trong ~/Library/Application Support/broom/config.json
+
+  ! ~/Library/Application Support/broom/config.json: một cài đặt trong cấu
+  hình có giá trị broom không dùng được: rules: "trash"
+  ! ~/Library/Application Support/broom/config.json: cài đặt không rõ trong
+  cấu hình: "exlude"
+
+▶   Ngôn ngữ                                ‹ Tự động (Tiếng Việt) ›
+    Chuyển động                             Tự động
+    Tệp lớn: tối thiểu                      100 MB
+    Tệp cũ: không mở hoặc không sửa trong   1y
+    Tệp cũ: tối thiểu                       10 MB
+    Bản trùng: tối thiểu                    1,0 MB
+    Loại trừ                                0 đường dẫn
+    Quy tắc                                 68/68 đang bật
+
+  Tự động theo ngôn ngữ của macOS và LANG của terminal. Tùy chọn --lang và
+  BROOM_LANG được ưu tiên hơn cài đặt này.
+
+  ↑/k  lên   ↓/j  xuống   ←/→  đổi   esc  quay lại   ?  trợ giúp

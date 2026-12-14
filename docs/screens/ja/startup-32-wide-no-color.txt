@@ -1,0 +1,36 @@
+
+ ホーム     ~  サンドボックス                                                           d  無効にする         ?  ヘルプ
+ ボリューム 空き 163 GB / 494 GB                                                        e  有効にする
+ 前回の実行 まだなし                                                                    x  壊れた/空を削除
+ 現在       起動項目 · 24件 · 0.0秒で読み込み                                           enter  詳細
+ ◻ ▾ あなたの起動エージェント                             1件│   com.example.cloud · すべてのユーザ用の起動エージェント
+ ·     com.example.cloud                         ラベルが重複│   · 実行中（pid 4713）
+ · ▾ すべてのユーザ用の起動エージェント                   1件│   実行        /Library/Application Support/Example/cloud
+▶·     com.example.cloud                               実行中│   作成元      署名なし
+                                                             │   タイミング  ログイン時
+                                                             │   ファイル    /Library/LaunchAgents/com.example.cloud.pl
+                                                             │               ist
+                                                             │   署名        署名なし
+                                                             │   broom はこれを変更しません。システム設定 > 一般 >
+                                                             │   ログイン項目と機能拡張 で切り替えてください（o
+                                                             │   で開きます）。
+                                                             │
+                                                             │   プロパティリスト
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 自分 14 · ログイン 4 · アプリ内 1 · 全ユーザ 2 · デーモン 3   絞り込み: example.cloud （esc で解除）

@@ -1,0 +1,24 @@
+ BROOM   VERWIJDEREN › OVERBLIJFSELEN VAN VERWIJDERDE PROGRA… SANDBOX  BEVESTIG
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 ONDERDEEL OPRUIMEN · ≈ 4,9 MB
+    █ █   █▀█
+  ≈ ▀▀█   ▀▀█
+      ▀ ▜ ▀▀▀ MB
+
+  Naar de Prullenmand  1 onderdeel  ≈ 4,9 MB
+  ! Overblijfselen van verwijderde programma's: Als een van deze programma's
+    alleen is geïnstalleerd waar broom niet kijkt, verliest het zijn
+    instellingen en gegevens.
+
+    4,9 MB  Prullenm.  ~/Library/Application Support/com.gone.painter
+  Groottes zijn schattingen. Elke verwijdering wordt in het log vastgelegd.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
+  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
+  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
+
+
+
+
+  y  ja, opruimen   n/esc  terug   ?  help

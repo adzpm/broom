@@ -10,7 +10,7 @@
   ! Example Editor: Impostazioni, accessi e dati conservati in queste cartelle
     se ne vanno con essa.
 
-     22 MB  nel Cestino  /private/tmp/bs.lyhE…/Applications/Example Editor.app
+     22 MB  nel Cestino  /private/tmp/bs.0000…/Applications/Example Editor.app
      41 KB  nel Cestino  ~/Library/Applicatio…upport/com.example.editor.helper
     2,5 MB  nel Cestino  ~/Library/Caches/com.example.editor
     5,2 MB  nel Cestino  ~/Library/Caches/com.example.editor.ShipIt

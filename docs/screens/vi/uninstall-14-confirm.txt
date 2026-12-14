@@ -1,0 +1,24 @@
+ BROOM   GỠ › EXAMPLE EDITOR                                  HỘP CÁT  XÁC NHẬN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DỌN 15 MỤC · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  Vào Thùng rác  15 mục  ≈ 32 MB
+  ! Example Editor: Cài đặt, thông tin đăng nhập và dữ liệu lưu trong các thư
+    mục này sẽ mất cùng nó.
+
+     22 MB  vào rác  /sandbox/Applications/Example Editor.app
+     41 KB  vào rác  ~/Library/Application Support/com.example.editor.helper
+    2,5 MB  vào rác  ~/Library/Caches/com.example.editor
+    5,2 MB  vào rác  ~/Library/Caches/com.example.editor.ShipIt
+    4,1 KB  vào rác  ~/Library/Preferences/com.example.editor.plist
+  Hiển thị 1 đến 5 trên 15. Dùng phím mũi tên để cuộn xem tất cả.
+
+  ┏━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  DỌN NGAY ┃   │ n  QUAY LẠI │
+  ┗━━━━━━━━━━━━━┛   └─────────────┘
+
+  y  có, dọn   n/esc  quay lại   ?  trợ giúp

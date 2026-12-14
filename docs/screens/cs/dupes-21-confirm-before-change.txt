@@ -1,0 +1,24 @@
+ BROOM   DUPLICITNÍ SOUBORY                                PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PŘESUNOUT 3 KOPIE NAVÍC DO KOŠE · ≈ 31 MB
+  Jedna kopie každého zůstává, kde je. Těsně před přesunem se kopie ještě
+  jednou porovná bajt po bajtu s tou, která zůstává.
+
+  zůstává            ~/Movies/trip-2024.mov
+  do Koše     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+
+  zůstává            ~/Pictures/2023/IMG_0412.heic
+  do Koše    3,2 MB  ~/Downloads/IMG_0412.heic
+  do Koše    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Velikosti jsou odhady: klony APFS sdílejí bloky. Vrátíte přes: broom undo
+
+  ┏━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  DO KOŠE ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+  y  ano, do Koše   n/esc  zpět   ?  nápověda

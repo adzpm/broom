@@ -18,7 +18,7 @@
        29 kB    0.0%  ────────────────  Preferences/
 ────────────────────────────────────────────────────────────────────────────────
  3 elem · az enter megnyitja
- Kötet: 494 GB, 344 GB használt, 151 GB elérhető (apfs)
+ Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
  APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek …
 
   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  …

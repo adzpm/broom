@@ -1,0 +1,24 @@
+
+ RUMAH    ~  SANDBOX                                ↑/k  naik        ?  bantuan
+ VOLUME   163 GB / 494 GB bebas                     ↓/j  turun       q  keluar
+ TERAKHIR belum ada                                 enter  buka
+ KONFIG   ~/Library/Application Support/broom/c…    s  pengaturan
+
+  Menyapu yang tidak lagi dibutuhkan Mac Anda.
+  Tidak ada yang dihapus sebelum Anda melihatnya dan menjawab ya.
+
+ ▶ 01  Pembersihan sampah
+       Cache, log, Tong Sampah, data peramban, dan sisa pengembang
+  02  Hapus aplikasi
+  03  File besar dan lama
+  04  File duplikat
+  05  Item startup
+  06  Penggunaan disk
+  07  Urungkan
+
+  Konfigurasi: ~/Library/Application Support/broom/config.json (0 pengecualian,
+  0 aturan dinonaktifkan)
+  ! pengaturan dalam konfigurasi bernilai yang tidak dapat dipakai broom: rules…
+  ! pengaturan tidak dikenal dalam konfigurasi: "exlude"
+  ! Sebagian konfigurasi tidak dapat dibaca: baris perintah tidak menghapus apa…
+

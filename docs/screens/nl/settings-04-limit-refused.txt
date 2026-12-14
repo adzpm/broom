@@ -1,0 +1,24 @@
+ BROOM   INSTELLINGEN                                                 SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  INSTELLINGEN
+  Bewaard in ~/Library/Application Support/broom/config.json
+
+    Taal                          Automatisch (Nederlands)
+    Beweging                      Automatisch
+  ▶ Grote bestanden: minstens     [huge                                     ]
+    Oude bestanden: ouder dan     1y
+    Oude bestanden: minstens      10 MB
+    Dubbele bestanden: minstens   1,0 MB
+    Uitsluitingen                 0 paden
+    Regels                        68 van 68 aan
+
+  bestanden van minstens deze grootte zijn groot. Standaard: 100 MB. Groottes
+  zoals 100MB of 1.5GB, leeftijden zoals 1y, 18m (maanden), 6w of 90d.
+
+  ongeldige instelling: "huge" is geen grootte zoals 100MB of 1.5GB
+
+
+
+
+  enter  bewaar   esc  annuleer

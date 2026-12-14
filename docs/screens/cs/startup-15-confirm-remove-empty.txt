@@ -1,0 +1,24 @@
+ BROOM   POLOŽKY SPOUŠTĚNÍ                                 PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PŘESUNOUT 1 SOUBOR PLIST DO KOŠE
+  Vadný agent se nejdřív uvolní; prázdný soubor nemá co uvolňovat. Nic se
+  nemaže: „broom undo“ plist vrátí.
+  Pískoviště: příkazy jdou do simulovaného launchd, ne do skutečného.
+
+  org.updatetool.agent
+      přesunout do Koše: ~/Library/LaunchAgents/org.updatetool.agent.plist
+  Každý příkaz se zapíše do logu dřív, než se spustí.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  SPUSTIT TEĎ ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+
+
+  y  ano, spustit   n/esc  zpět   ?  nápověda

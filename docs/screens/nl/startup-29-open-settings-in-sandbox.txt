@@ -1,0 +1,24 @@
+ BROOM   STARTONDERDELEN               SANDBOX  24 ONDERDELEN · GELEZEN IN 0,0S
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ · ▾ Inlogonderdelen                                                4 onderdelen
+ ·     Example                                                               AAN
+ ·     ExampleHelper                                                         AAN
+ ·     Notes Plus                                            UIT IN INSTELLINGEN
+ ·     OldTool                                                             KAPOT
+ · ▸ Achtergrondonderdelen van programma's                           1 onderdeel
+ · ▸ Launch agents voor alle gebruikers                             2 onderdelen
+ · ▸ Launch daemons                                                 3 onderdelen
+▶·   macOS zelf                5 AGENTS EN 3 DAEMONS ONDER /SYSTEM, NIET GETOOND
+────────────────────────────────────────────────────────────────────────────────
+  macOS zelf
+  Onderdeel van macOS: 5 agents en 3 daemons onder /System, niet getoond. Ze
+  kunnen niet worden gewijzigd en broom toont ze niet.
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Sandbox: Systeeminstellingen wordt hier niet geopend.
+
+  d  uitschakelen   e  inschakelen   x  kapot/leeg weg   enter  details   ?  he…

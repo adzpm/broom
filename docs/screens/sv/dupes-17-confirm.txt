@@ -1,0 +1,24 @@
+ BROOM   DUBBLETTFILER                                       SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  FLYTTA 7 EXTRAKOPIOR TILL PAPPERSKORGEN · ≈ 66 MB
+  En kopia av varje blir kvar där den är. Strax innan en kopia flyttas jämförs
+  den ännu en gång, byte för byte, med den som blir kvar.
+
+  stannar            ~/Movies/trip-2024.mov
+  korgen      25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+  korgen      25 MB  ~/Downloads/trip-2024 (1).mov
+
+  stannar            ~/Pictures/2023/IMG_0412.heic
+  korgen     3,2 MB  ~/Documents/scans/IMG_0412.heic
+  korgen     3,2 MB  ~/Downloads/IMG_0412.heic
+  korgen     3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+
+  stannar            ~/Music/01 intro (hard link).flac
+  Rad 1 till 10 av 14. Rulla med piltangenterna för att se alla.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  TILL PAPPERSKORGEN ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └────────────────┘
+
+  y  ja, till korgen   n/esc  gå tillbaka   ?  hjälp

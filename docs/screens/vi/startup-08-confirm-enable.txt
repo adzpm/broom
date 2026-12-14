@@ -1,0 +1,24 @@
+ BROOM   MỤC KHỞI ĐỘNG                                        HỘP CÁT  XÁC NHẬN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BẬT 1 TÁC NHÂN KHỞI CHẠY
+  Cho phép launchd nạp lại từng tác nhân, và nạp nó ngay.
+  Hộp cát: các lệnh đi tới một launchd giả lập, không phải launchd thật.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  Mỗi lệnh được ghi vào nhật ký trước khi chạy.
+
+  ┏━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  CHẠY NGAY ┃   │ n  QUAY LẠI │
+  ┗━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+
+  y  có, chạy   n/esc  quay lại   ?  trợ giúp

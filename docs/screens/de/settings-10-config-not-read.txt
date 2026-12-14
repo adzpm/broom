@@ -1,0 +1,24 @@
+ BROOM   EINSTELLUNGEN                                                SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  EINSTELLUNGEN
+  Gesichert in ~/Library/Application Support/broom/config.json
+
+  ! ~/Library/Application Support/broom/config.json: eine Einstellung hat
+  einen Wert, den broom nicht verwenden kann: rules: "trash"
+  ! ~/Library/Application Support/broom/config.json: unbekannte Einstellung in
+  den Einstellungen: "exlude"
+
+▶   Sprache                   ‹ Automatisch (Deutsch) ›
+    Bewegung                  Automatisch
+    Große Dateien: ab         100 MB
+    Alte Dateien: älter als   1y
+    Alte Dateien: ab          10 MB
+    Duplikate: ab             1,0 MB
+    Ausschlüsse               0 Pfade
+    Regeln                    68 von 68 an
+
+  Automatisch folgt der Sprache von macOS und LANG des Terminals. Die Option -
+  -lang und BROOM_LANG gehen dieser Einstellung vor.
+
+  ↑/k  hoch   ↓/j  runter   ←/→  ändern   esc  zurück   ?  Hilfe

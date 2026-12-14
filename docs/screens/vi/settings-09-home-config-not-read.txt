@@ -1,0 +1,24 @@
+
+ NHÀ      ~  HỘP CÁT                                  ↑/k  lên      ?  trợ giúp
+ Ổ ĐĨA    trống 163 GB trên 494 GB                    ↓/j  xuống    q  thoát
+ LẦN CHẠY chưa có                                     enter  mở
+ CẤU HÌNH ~/Library/Application Support/broom/con…    s  cài đặt
+
+  Quét sạch những gì Mac của bạn không còn cần.
+  Không có gì bị xóa trước khi bạn xem và đồng ý.
+
+ ▶ 01  Dọn rác
+       Bộ nhớ đệm, nhật ký, Thùng rác, dữ liệu trình duyệt và rác lập trình
+  02  Gỡ ứng dụng
+  03  Tệp lớn và cũ
+  04  Tệp trùng lặp
+  05  Mục khởi động
+  06  Dung lượng đĩa
+  07  Hoàn tác
+
+  Cấu hình: ~/Library/Application Support/broom/config.json (0 mục loại trừ, 0
+  quy tắc đã tắt)
+  ! một cài đặt trong cấu hình có giá trị broom không dùng được: rules: "trash"
+  ! cài đặt không rõ trong cấu hình: "exlude"
+  ! Không đọc được một phần cấu hình: dòng lệnh không xóa gì cho đến khi sửa xo…
+

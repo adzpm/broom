@@ -1,0 +1,36 @@
+
+ HEM    ~  SANDLÅDA                                                                     space  välj            ?  hjälp
+ VOLYM  163 GB ledigt av 494 GB                                                         enter  öppna/stäng
+ SENAST ännu inte                                                                       s  smart val
+ NU     Dubblettfiler · sökt på 0,0s                                                    c  till papperskorg
+▶◧ ▾ trip-2024.mov · 3 kopior på 25 MB                                                                3 objekt     49 MB
+ ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
+ ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
+ ·     ~/Movies/trip-2024.mov                                                                           STANNAR   0 byte
+ ◧ ▾ IMG_0412.heic · 5 kopior på 3,2 MB                                                               5 objekt     13 MB
+ ◼     ~/Documents/scans/IMG_0412.heic                                                                            3,2 MB
+ ◼     ~/Downloads/IMG_0412.heic                                                                                  3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                                                                    STANNAR   0 byte
+ ◻     ~/Pictures/favorites/IMG_0412.heic                                                        TAGGAR SKILJER   3,2 MB
+ ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3,2 MB
+ ◧ ▾ 01 intro (hard link).flac · 2 kopior på 5,3 MB                                                   2 objekt    5,3 MB
+ ·     ~/Music/01 intro (hard link).flac                                                                STANNAR   0 byte
+ ◼     ~/Music/album (backup)/01 intro.flac                                                                       5,3 MB
+ ◧ ▾ 2025-return.pdf · 2 kopior på 1,8 MB                                                             2 objekt    1,8 MB
+ ·     ~/Documents/taxes/2025-return.pdf                                                                STANNAR   0 byte
+ ◼     ~/Downloads/2025-return.pdf                                                                                1,8 MB
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Valde 7 extrakopior i 4 grupper.
+  3 identiska kopior på 25 MB · att flytta de andra frigör ≈ 49 MB (en uppskattning: APFS-kloner delar block)
+             skapad      ändrad      sökväg
+    extra    2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+    extra    2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
+    stannar  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ≈ 66 MB   VALDA 7 AV 8 EXTRAKOPIOR

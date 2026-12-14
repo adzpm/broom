@@ -18,7 +18,7 @@
 
 ────────────────────────────────────────────────────────────────────────────────
  Bir dosya · t onu Çöp Sepeti'ne taşır
- Disk: 494 GB, 345 GB kullanılan, 149 GB kullanılabilir (apfs)
+ Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
 
   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

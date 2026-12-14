@@ -1,6 +1,6 @@
 
  HOME   ~  SANDBOX                                                                            ↑/k  su          ?  aiuto
- VOLUME 150 GB liberi su 494 GB                                                               ↓/j  giù
+ VOLUME 163 GB liberi su 494 GB                                                               ↓/j  giù
  ULTIMA ancora no                                                                             ←/→  cambia
  ORA    Impostazioni ·                                                                        esc  indietro
 

@@ -1,0 +1,24 @@
+ BROOM   STARTOBJEKTE                    SANDBOX  24 OBJEKTE · GELESEN IN 0,0 S
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ · ▾ Anmeldeobjekte                                                    4 Objekte
+ ·     Example                                                                AN
+ ·     ExampleHelper                                                          AN
+ ·     Notes Plus                                           IN EINSTELLUNGEN AUS
+ ·     OldTool                                                            DEFEKT
+ · ▸ Hintergrundobjekte von Programmen                                  1 Objekt
+ · ▸ Launch-Agents für alle Benutzer                                   2 Objekte
+ · ▸ Launch-Daemons                                                    3 Objekte
+▶·   macOS selbst        5 AGENTS UND 3 DAEMONS UNTER /SYSTEM, NICHT AUFGELISTET
+────────────────────────────────────────────────────────────────────────────────
+  macOS selbst
+  Teil von macOS: 5 Agents und 3 Daemons unter /System, nicht aufgelistet. Sie
+  lassen sich nicht ändern, und broom zeigt sie nicht.
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Sandbox: Die Systemeinstellungen werden von hier nicht geöffnet.
+
+  d  deaktivieren   e  aktivieren   x  defekt/leer weg   enter  Details   ?  Hi…

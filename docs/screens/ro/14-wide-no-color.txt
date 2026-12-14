@@ -1,6 +1,6 @@
 
  ACASĂ  ~  SANDBOX                                                                      space  selectează     ?  ajutor
- VOLUM  150 GB libere din 494 GB                                                        enter  extinde
+ VOLUM  163 GB libere din 494 GB                                                        enter  extinde
  ULTIMA încă nu                                                                         /  filtrează
  ACUM   Curățarea gunoiului · scanat în 0,0s                                            c  curăță selecția
  ◻ ▾ Gunoi de sistem                                  1 element    5,3 MB▌   Coș de gunoi · atenție · șters definitiv

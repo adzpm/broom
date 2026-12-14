@@ -1,0 +1,36 @@
+
+ হোম     ~  স্যান্ডবক্স                                                                                    y  হ্যাঁ, মুছুন
+ ভলিউম   ৪৯৪ GB-এর ১৬৩ GB খালি                                                                          n/esc  ফিরে যান
+ শেষ রান এখনো নেই                                                                                       ?  সহায়তা
+ এখন     জঞ্জাল পরিষ্কার · নিশ্চিত করুন
+
+  ২১টি আইটেম মুছুন · ≈ ৮৩ MB
+
+
+  ≈ ৮৩ MB
+
+  স্থায়ীভাবে সরানো হয়েছে  ২১টি আইটেম  ≈ ৮৩ MB
+
+     ১২ MB  ~/Library/Caches/com.spotify.client
+    ৫.২ MB  ~/Library/Caches/com.example.editor.ShipIt
+    ২.৫ MB  ~/Library/Caches/com.example.editor
+    ১.৯ MB  ~/Library/Caches/com.gone.painter
+    ৪৬৩ KB  ~/Library/Logs/Example App
+    ১২৩ KB  ~/Library/Logs/zoom.us
+     ৯৪ KB  ~/Library/Logs/Example Editor
+     ৪১ KB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+    ২.২ MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    ১.৫ MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     ১২ MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    ৪.১ MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    ৭.২ MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    ৮.২ MB  ~/Library/Caches/Homebrew/downloads
+    ৩.৪ MB  ~/.npm/_cacache
+     ৩৩ KB  ~/.npm/_logs
+    ১.১ MB  ~/Library/Caches/pip/http-v2
+    ৫.২ MB  ~/Library/Caches/go-build
+  ২১-এর ১ থেকে ১৮ দেখানো হচ্ছে। সব দেখতে তীর কী দিয়ে স্ক্রল করুন।
+
+  ┏━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  এখনই মুছুন ┃   │ n  ফিরে যান │
+  ┗━━━━━━━━━━━━━┛   └─────────────┘

@@ -1,6 +1,6 @@
 
  OTTHON   ~  HOMOKOZÓ                                                                    space  kijelölés       ?  súgó
- KÖTET    150 GB szabad ennyiből: 494 GB                                                 enter  kibontás
+ KÖTET    163 GB szabad ennyiből: 494 GB                                                 enter  kibontás
  LEGUTÓBB még nem volt                                                                   /  szűrő
  MOST     Eltávolítás › Example Viewer · ellenőrizve 0,0 mp alatt                        c  kijelölt törlése
 ▶◧ ▾ Example Viewer                                      2 elem    4,8 MB▌   Example Viewer · óvatosan · Kukába kerül

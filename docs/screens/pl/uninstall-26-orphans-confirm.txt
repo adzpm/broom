@@ -1,0 +1,24 @@
+ BROOM   ODINSTALOWANIE › POZOSTAŁOŚCI PO USUNIĘTYCH PR… PIASKOWNICA  POTWIERDŹ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  WYCZYŚĆ 1 ELEMENT · ≈ 4,9 MB
+    █ █   █▀█
+  ≈ ▀▀█   ▀▀█
+      ▀ ▜ ▀▀▀ MB
+
+  Do Kosza  1 element  ≈ 4,9 MB
+  ! Pozostałości po usuniętych programach: Jeśli któryś z tych programów jest
+    zainstalowany tylko tam, gdzie broom nie zagląda, traci swoje ustawienia i
+    dane.
+
+    4,9 MB  do Kosza  ~/Library/Application Support/com.gone.painter
+  Rozmiary są szacunkowe. Każde usunięcie jest zapisywane w logu.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  CZYŚĆ TERAZ ┃   │ n  WRÓĆ │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+  y  tak, wyczyść   n/esc  wróć   ?  pomoc

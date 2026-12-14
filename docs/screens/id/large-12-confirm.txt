@@ -1,0 +1,24 @@
+ BROOM   FILE BESAR DAN LAMA                                SANDBOX  KONFIRMASI
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BERSIHKAN 1 ITEM · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Dipindah ke Tong Sampah  1 item  ≈ 15 MB
+  ! File lama: Lama bukan berarti tidak dibutuhkan: periksa satu per satu.
+    Dipindah ke Tong Sampah, dan 'broom undo' dapat mengembalikannya dari sana
+    selama masih di Tong Sampah.
+
+     15 MB  ke Sampah  ~/Downloads/[draft] cut*.mp4
+  Ukuran hanya perkiraan. Setiap penghapusan dicatat di log.
+
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  BERSIHKAN ┃   │ n  KEMBALI │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+  y  ya, bersihkan   n/esc  kembali   ?  bantuan

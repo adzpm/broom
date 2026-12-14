@@ -1,0 +1,36 @@
+
+ ORDNER  ~  SANDBOX                                                                      d  deaktivieren       ?  Hilfe
+ VOLUME  163 GB frei von 494 GB                                                          e  aktivieren
+ ZULETZT noch nie                                                                        x  defekt/leer weg
+ JETZT   Startobjekte · 24 Objekte · gelesen in 0,0 s                                    enter  Details
+ ◻ ▾ Ihre Launch-Agents                              1 Objekt│   com.example.cloud · Launch-Agent für alle Benutzer ·
+ ·     com.example.cloud                       LABEL-KONFLIKT│   läuft (pid 4713)
+ · ▾ Launch-Agents für alle Benutzer                 1 Objekt│   Startet    /Library/Application Support/Example/cloud
+▶·     com.example.cloud                                LÄUFT│   Von        unsigniert
+                                                             │   Wann       bei der Anmeldung
+                                                             │   Datei      /Library/LaunchAgents/com.example.cloud.pli
+                                                             │              st
+                                                             │   Signiert   nicht signiert
+                                                             │   broom ändert dieses nicht. Schalten Sie es in
+                                                             │   Systemeinstellungen > Allgemein > Anmeldeobjekte &
+                                                             │   Erweiterungen um (o öffnet es).
+                                                             │
+                                                             │   PROPERTY-LISTE
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 14 eigene · 4 Anmeldungen · 1 in Programmen · 2 Agents für alle · 3 Daemons   Filter: example.cloud (esc löscht)

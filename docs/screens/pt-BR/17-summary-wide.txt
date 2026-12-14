@@ -1,6 +1,6 @@
 
  INÍCIO     ~  SIMULADO                                                                        enter  verificar de novo
- VOLUME     151 GB livres de 494 GB                                                            esc  voltar
+ VOLUME     163 GB livres de 494 GB                                                            esc  voltar
  ÚLTIMA VEZ ainda não                                                                          ?  ajuda
  AGORA      Limpeza de lixo · concluído
 

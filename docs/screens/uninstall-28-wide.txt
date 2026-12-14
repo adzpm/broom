@@ -1,6 +1,6 @@
 
  HOME     ~  SANDBOX                                                                       space  select        ?  help
- VOLUME   146 GB free of 494 GB                                                            enter  expand
+ VOLUME   163 GB free of 494 GB                                                            enter  expand
  LAST RUN none yet                                                                         /  filter
  NOW      Uninstall › Example Viewer · scanned in 0.0s                                     c  clean selected
 ▶◧ ▾ Example Viewer                                     2 items    4.8 MB▌   Example Viewer · caution · moved to Trash

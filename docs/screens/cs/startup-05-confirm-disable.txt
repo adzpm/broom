@@ -1,0 +1,24 @@
+ BROOM   POLOŽKY SPOUŠTĚNÍ                                 PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  VYPNOUT 1 AGENTA SPOUŠTĚNÍ
+  Řekne launchd, aby každého agenta znovu nenačítal, a uvolní ho z této
+  relace. Nic se nemaže; e ho znovu zapne.
+  Pískoviště: příkazy jdou do simulovaného launchd, ne do skutečného.
+
+  com.example.updater
+      launchctl disable gui/501/com.example.updater
+      launchctl bootout gui/501/com.example.updater
+  Každý příkaz se zapíše do logu dřív, než se spustí.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  SPUSTIT TEĎ ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+
+  y  ano, spustit   n/esc  zpět   ?  nápověda

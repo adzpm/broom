@@ -1,6 +1,6 @@
 
  INÍCIO     ~  SIMULADO                                                                                  y  sim, limpar
- VOLUME     150 GB livres de 494 GB                                                                      n/esc  voltar
+ VOLUME     163 GB livres de 494 GB                                                                      n/esc  voltar
  ÚLTIMA VEZ ainda não                                                                                    ?  ajuda
  AGORA      Limpeza de lixo · confirmar
 

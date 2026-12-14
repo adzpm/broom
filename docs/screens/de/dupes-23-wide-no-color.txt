@@ -1,0 +1,36 @@
+
+ ORDNER  ~  SANDBOX                                                                 space  wählen              ?  Hilfe
+ VOLUME  163 GB frei von 494 GB                                                     enter  öffnen/schließen
+ ZULETZT noch nie                                                                   s  Auto-Auswahl
+ JETZT   Doppelte Dateien · durchsucht in 0,0 s                                     c  in Papierkorb
+▶◧ ▾ trip-2024.mov · 3 Kopien zu 25 MB                                                               3 Objekte     49 MB
+ ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
+ ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
+ ·     ~/Movies/trip-2024.mov                                                                            BLEIBT   0 Byte
+ ◧ ▾ IMG_0412.heic · 5 Kopien zu 3,2 MB                                                              5 Objekte     13 MB
+ ◼     ~/Documents/scans/IMG_0412.heic                                                                            3,2 MB
+ ◼     ~/Downloads/IMG_0412.heic                                                                                  3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                                                                     BLEIBT   0 Byte
+ ◻     ~/Pictures/favorites/IMG_0412.heic                                                           TAGS ANDERS   3,2 MB
+ ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3,2 MB
+ ◧ ▾ 01 intro (hard link).flac · 2 Kopien zu 5,3 MB                                                  2 Objekte    5,3 MB
+ ·     ~/Music/01 intro (hard link).flac                                                                 BLEIBT   0 Byte
+ ◼     ~/Music/album (backup)/01 intro.flac                                                                       5,3 MB
+ ◧ ▾ 2025-return.pdf · 2 Kopien zu 1,8 MB                                                            2 Objekte    1,8 MB
+ ·     ~/Documents/taxes/2025-return.pdf                                                                 BLEIBT   0 Byte
+ ◼     ~/Downloads/2025-return.pdf                                                                                1,8 MB
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  7 Zusatzkopien gewählt in 4 Gruppen.
+  3 identische Kopien zu 25 MB · die anderen zu verschieben gibt ≈ 49 MB frei (geschätzt)
+            erstellt    geändert    Pfad
+    extra   2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+    extra   2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
+    bleibt  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ≈ 66 MB   7 VON 8 ZUSATZKOPIEN GEWÄHLT

@@ -1,0 +1,24 @@
+ BROOM   INSTELLINGEN                                          SANDBOX  BEWAARD
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  INSTELLINGEN
+  Bewaard in ~/Library/Application Support/broom/config.json
+
+    Taal                          Automatisch (Nederlands)
+▶   Beweging                      ‹ Aan ›
+    Grote bestanden: minstens     100 MB
+    Oude bestanden: ouder dan     1y
+    Oude bestanden: minstens      10 MB
+    Dubbele bestanden: minstens   1,0 MB
+    Uitsluitingen                 0 paden
+    Regels                        68 van 68 aan
+
+  Automatisch beweegt in een terminal, tenzij 'Verminder beweging' aan staat
+  in de instellingen voor Toegankelijkheid van macOS. BROOM_REDUCED_MOTION=1
+  stopt altijd alle beweging.
+
+
+
+
+
+  ↑/k  omhoog   ↓/j  omlaag   ←/→  wijzig   esc  terug   ?  help

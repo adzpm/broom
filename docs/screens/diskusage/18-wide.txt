@@ -1,6 +1,6 @@
 
  HOME     ~  SANDBOX                                                                      enter  open folder    ?  help
- VOLUME   149 GB free of 494 GB                                                           ⌫  up a folder
+ VOLUME   163 GB free of 494 GB                                                           ⌫  up a folder
  LAST RUN none yet                                                                        t  move to Trash
  NOW      Disk usage · measured in 0.0s                                                   s  sort
  ~
@@ -32,5 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 items · enter opens it
- Volume: 494 GB, 345 GB used, 149 GB available (apfs)
+ Volume: 494 GB, 331 GB used, 163 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.

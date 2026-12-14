@@ -1,0 +1,36 @@
+
+ โฮม     ~  แซนด์บ็อกซ์                                                                                      y  ใช่ ล้างเลย
+ ดิสก์โวลุ่ม ว่าง 163 GB จาก 494 GB                                                                            n/esc  ย้อนกลับ
+ รันล่าสุด  ยังไม่มี                                                                                            ?  ช่วยเหลือ
+ ตอนนี้    ล้างขยะ · ยืนยัน
+
+  ล้าง 21 รายการ · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  ลบถาวร  21 รายการ  ≈ 83 MB
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2.5 MB  ~/Library/Caches/com.example.editor
+    1.9 MB  ~/Library/Caches/com.gone.painter
+    463 KB  ~/Library/Logs/Example App
+    123 KB  ~/Library/Logs/zoom.us
+     94 KB  ~/Library/Logs/Example Editor
+     41 KB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    8.2 MB  ~/Library/Caches/Homebrew/downloads
+    3.4 MB  ~/.npm/_cacache
+     33 KB  ~/.npm/_logs
+    1.1 MB  ~/Library/Caches/pip/http-v2
+    5.2 MB  ~/Library/Caches/go-build
+  แสดง 1 ถึง 18 จาก 21 เลื่อนด้วยปุ่มลูกศรเพื่อดูทั้งหมด
+
+  ┏━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  ล้างเลย ┃   │ n  ย้อนกลับ │
+  ┗━━━━━━━━━━━┛   └───────────┘

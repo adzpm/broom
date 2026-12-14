@@ -1,0 +1,24 @@
+ BROOM   USTAWIENIA                                       PIASKOWNICA  ZAPISANO
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  WYKLUCZENIA
+
+  Ścieżki, których broom nigdy nie skanuje i nigdy nie usuwa, razem z całą
+  zawartością. Dodają tylko ochronę: to, co chronią macOS i broom, pozostaje
+  chronione, cokolwiek tu jest.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  dodaj   d  usuń   esc  wstecz   ?  pomoc

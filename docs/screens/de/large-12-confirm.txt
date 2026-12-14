@@ -1,0 +1,24 @@
+ BROOM   GROSSE UND ALTE DATEIEN                            SANDBOX  BESTÄTIGEN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 OBJEKT BEREINIGEN · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  In den Papierkorb  1 Objekt  ≈ 15 MB
+  ! Alte Dateien: Alt heißt nicht unnötig: Sehen Sie sich jede an. Sie kommen
+    in den Papierkorb, und „broom undo“ kann sie von dort zurücklegen, solange
+    sie noch darin liegen.
+
+     15 MB  Papierkorb  ~/Downloads/[draft] cut*.mp4
+  Größen sind Schätzungen. Jede Entfernung wird ins Log geschrieben.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  JETZT BEREINIGEN ┃   │ n  ZURÜCK │
+  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

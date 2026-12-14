@@ -1,6 +1,6 @@
 
  EV      ~  KORUMALI ALAN                                                             d  devre dışı bırak     ?  yardım
- DİSK    494 GB içinde 145 GB boş                                                     e  etkinleştir
+ DİSK    494 GB içinde 163 GB boş                                                     e  etkinleştir
  SON KEZ henüz yok                                                                    x  bozuk/boşu kaldır
  ŞİMDİ   Başlangıç öğeleri · 24 öğe · 0,0 sn'de okundu                                enter  ayrıntılar
  ◻ ▾ Başlatma aracılarınız                              1 öğe│   com.example.cloud · tüm kullanıcılar için başlatma

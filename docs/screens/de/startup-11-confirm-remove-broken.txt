@@ -1,0 +1,24 @@
+ BROOM   STARTOBJEKTE                                       SANDBOX  BESTÄTIGEN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 PROPERTY-LISTE IN DEN PAPIERKORB LEGEN
+  Ein defekter Agent wird zuerst entladen; eine leere Datei hat nichts zu
+  entladen. Nichts wird gelöscht: „broom undo“ legt eine Property-Liste
+  zurück.
+  Sandbox: Die Befehle gehen an ein simuliertes launchd, nicht an das echte.
+
+  org.oldtool.helper
+      launchctl bootout gui/501/org.oldtool.helper
+      in den Papierkorb legen: ~/Library/LaunchAgents/org.oldtool.helper.pli
+        st
+  Jeder Befehl wird ins Log geschrieben, bevor er läuft.
+
+  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  JETZT AUSFÜHREN ┃   │ n  ZURÜCK │
+  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+  y  ja, ausführen   n/esc  zurück   ?  Hilfe

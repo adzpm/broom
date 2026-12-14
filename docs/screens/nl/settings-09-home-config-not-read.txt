@@ -1,0 +1,24 @@
+
+ THUISMAP ~  SANDBOX                                 ↑/k  omhoog        ?  help
+ VOLUME   163 GB vrij van 494 GB                     ↓/j  omlaag        q  stop
+ LAATSTE  nog niet                                   enter  open
+ INSTELL. ~/Library/Application Support/broom/co…    s  instellingen
+
+  Veegt weg wat je Mac niet meer nodig heeft.
+  Er wordt niets verwijderd voordat je het hebt gezien en ja hebt gezegd.
+
+ ▶ 01  Rommel opruimen
+       Caches, logs, Prullenmand, browsergegevens en restanten van ontwikkeli…
+  02  Programma's verwijderen
+  03  Grote en oude bestanden
+  04  Dubbele bestanden
+  05  Startonderdelen
+  06  Schijfgebruik
+  07  Herstel
+
+  Instellingen: ~/Library/Application Support/broom/config.json (0
+  uitsluitingen, 0 regels uitgezet)
+  ! een instelling heeft een waarde die broom niet kan gebruiken: rules: "trash"
+  ! onbekende instelling in de instellingen: "exlude"
+  ! Een deel van de instellingen kon niet worden gelezen: de opdrachtregel verw…
+

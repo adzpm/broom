@@ -1,0 +1,24 @@
+ BROOM   MỤC KHỞI ĐỘNG                                        HỘP CÁT  XÁC NHẬN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CHUYỂN 1 TỆP PLIST VÀO THÙNG RÁC
+  Tác nhân hỏng được gỡ nạp trước; tệp rỗng không có gì để gỡ. Không có gì bị
+  xóa: 'broom undo' đặt lại tệp plist.
+  Hộp cát: các lệnh đi tới một launchd giả lập, không phải launchd thật.
+
+  org.oldtool.helper
+      launchctl bootout gui/501/org.oldtool.helper
+      chuyển vào Thùng rác: ~/Library/LaunchAgents/org.oldtool.helper.plist
+  Mỗi lệnh được ghi vào nhật ký trước khi chạy.
+
+  ┏━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  CHẠY NGAY ┃   │ n  QUAY LẠI │
+  ┗━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+
+  y  có, chạy   n/esc  quay lại   ?  trợ giúp

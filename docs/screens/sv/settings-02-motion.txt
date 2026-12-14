@@ -1,0 +1,24 @@
+ BROOM   INSTÄLLNINGAR                                         SANDLÅDA  SPARAT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  INSTÄLLNINGAR
+  Sparat i ~/Library/Application Support/broom/config.json
+
+    Språk                   Automatiskt (Svenska)
+▶   Rörelse                 ‹ På ›
+    Stora filer: minst      100 MB
+    Gamla filer: äldre än   1y
+    Gamla filer: minst      10 MB
+    Dubbletter: minst       1,0 MB
+    Undantag                0 sökvägar
+    Regler                  68 av 68 på
+
+  Automatiskt rör sig i en terminal, om inte Minska rörelser är på i
+  Hjälpmedel i macOS. BROOM_REDUCED_MOTION=1 stoppar alltid all rörelse.
+
+
+
+
+
+
+  ↑/k  upp   ↓/j  ned   ←/→  ändra   esc  tillbaka   ?  hjälp

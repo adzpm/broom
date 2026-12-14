@@ -1,0 +1,24 @@
+ BROOM   NASTAVENÍ                                                 PÍSKOVIŠTĚ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PRAVIDLA
+
+  Vypnuté pravidlo se nikdy neskenuje a nic pod ním se neodstraňuje. Vypnutí
+  pravidla jen přidává ochranu.
+
+▶◼ ▾ Čištění odpadu                                                   50 položek
+ ◼     Mezipaměti aplikací
+ ◼     Logy aplikací
+ ◼     Zprávy o pádech a diagnostické zprávy
+ ◼     Koš
+ ◼     Mezipaměť Safari
+ ◼     Mezipaměť Chrome
+ ◼     Historie Chrome
+ ◼     Soubory cookie Chrome
+ ◼     Relace Chrome
+ ◼     Mezipaměť Edge
+ ◼     Historie Edge
+ ◼     Soubory cookie Edge
+ ◼     Relace Edge
+
+  space  zap/vyp   enter  rozbalit   esc  zpět   ?  nápověda

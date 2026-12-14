@@ -1,0 +1,36 @@
+
+ 홈        ~  샌드박스                                                                    space  선택         ?  도움말
+ 볼륨      494 GB 중 163 GB 사용 가능                                                     enter  열기/닫기
+ 최근 실행 아직 없음                                                                      s  스마트 선택
+ 현재      중복 파일 · 0.0초 만에 검색함                                                  c  휴지통으로
+▶◧ ▾ trip-2024.mov · 25 MB 사본 3개                                                                   항목 3개     49 MB
+ ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
+ ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
+ ·     ~/Movies/trip-2024.mov                                                                              유지  0바이트
+ ◧ ▾ IMG_0412.heic · 3.2 MB 사본 5개                                                                  항목 5개     13 MB
+ ◼     ~/Documents/scans/IMG_0412.heic                                                                            3.2 MB
+ ◼     ~/Downloads/IMG_0412.heic                                                                                  3.2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                                                                       유지  0바이트
+ ◻     ~/Pictures/favorites/IMG_0412.heic                                                             태그 다름   3.2 MB
+ ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3.2 MB
+ ◧ ▾ 01 intro (hard link).flac · 5.3 MB 사본 2개                                                      항목 2개    5.3 MB
+ ·     ~/Music/01 intro (hard link).flac                                                                   유지  0바이트
+ ◼     ~/Music/album (backup)/01 intro.flac                                                                       5.3 MB
+ ◧ ▾ 2025-return.pdf · 1.8 MB 사본 2개                                                                항목 2개    1.8 MB
+ ·     ~/Documents/taxes/2025-return.pdf                                                                   유지  0바이트
+ ◼     ~/Downloads/2025-return.pdf                                                                                1.8 MB
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  4개 묶음에서 추가 사본 7개를 선택했습니다.
+  같은 사본 3개, 각 25 MB · 나머지를 옮기면 약 49 MB 확보 (추정치: APFS 복제본은 블록을 공유합니다)
+          생성        수정        경로
+    추가  2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+    추가  2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
+    유지  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ≈ 66 MB   추가 사본 8개 중 7개 선택됨

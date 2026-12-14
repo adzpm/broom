@@ -1,6 +1,6 @@
 
  HOME     ~  SANDBOX                                     ↑/k  up        ?  help
- VOLUME   151 GB free of 494 GB                          ↓/j  down      q  quit
+ VOLUME   163 GB free of 494 GB                          ↓/j  down      q  quit
  LAST RUN none yet                                       enter  open
  CONFIG   ~/Library/Application Support/broom/config…    s  settings
 

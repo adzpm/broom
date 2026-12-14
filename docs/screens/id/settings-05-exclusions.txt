@@ -1,0 +1,24 @@
+ BROOM   PENGATURAN                                          SANDBOX  TERSIMPAN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PENGECUALIAN
+
+  Path yang tidak pernah dipindai dan dihapus broom, beserta seluruh isinya.
+  Ini hanya menambah perlindungan: yang dilindungi macOS dan broom tetap
+  terlindungi apa pun isinya di sini.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  tambah   d  hapus   esc  kembali   ?  bantuan

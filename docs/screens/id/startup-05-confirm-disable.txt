@@ -1,0 +1,24 @@
+ BROOM   ITEM STARTUP                                       SANDBOX  KONFIRMASI
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NONAKTIFKAN 1 AGEN PELUNCURAN
+  Memberi tahu launchd agar tidak memuat tiap agen lagi, dan melepasnya dari
+  sesi ini. Tidak ada yang dihapus; e mengaktifkannya lagi.
+  Sandbox: perintah menuju launchd simulasi, bukan yang asli.
+
+  com.example.updater
+      launchctl disable gui/501/com.example.updater
+      launchctl bootout gui/501/com.example.updater
+  Setiap perintah dicatat di log sebelum dijalankan.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  JALANKAN ┃   │ n  KEMBALI │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+
+
+  y  ya, jalankan   n/esc  kembali   ?  bantuan

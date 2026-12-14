@@ -1,6 +1,6 @@
 
  HOME     ~  SANDBOX                                                                       space  select        v  view
- VOLUME   146 GB free of 494 GB                                                            /  filter            ?  help
+ VOLUME   163 GB free of 494 GB                                                            /  filter            ?  help
  LAST RUN none yet                                                                         c  clean selected
  NOW      Large and old files · by type, largest first                                     s  sort
  ◻ ▾ Video                                               1 item    252 MB▌   Holiday 2019 (same file).mov

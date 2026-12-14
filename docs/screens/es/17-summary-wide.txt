@@ -1,6 +1,6 @@
 
  INICIO     ~  PRUEBAS                                                                         enter  analizar de nuevo
- VOLUMEN    150 GB libres de 494 GB                                                            esc  atrás
+ VOLUMEN    163 GB libres de 494 GB                                                            esc  atrás
  ÚLTIMA VEZ aún no                                                                             ?  ayuda
  AHORA      Limpieza de basura · listo
 

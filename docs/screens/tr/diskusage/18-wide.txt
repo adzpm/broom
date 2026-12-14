@@ -1,6 +1,6 @@
 
  EV      ~  KORUMALI ALAN                                                            enter  klasörü aç        ?  yardım
- DİSK    494 GB içinde 148 GB boş                                                    ⌫  bir üst klasör
+ DİSK    494 GB içinde 163 GB boş                                                    ⌫  bir üst klasör
  SON KEZ henüz yok                                                                   t  Çöp Sepeti'ne taşı
  ŞİMDİ   Disk kullanımı · 0,0 sn içinde ölçüldü                                      s  sırala
  ~
@@ -32,5 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 öğe · enter açar
- Disk: 494 GB, 346 GB kullanılan, 149 GB kullanılabilir (apfs)
+ Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilmez.

@@ -14,9 +14,9 @@
   Boyutlar tahminidir: APFS klonları blokları paylaşır. Geri almak için: broom
   undo
 
-  ┏━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ÇÖPE TAŞI ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━┛   └─────────────┘
+  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ÇÖP SEPETİ'NE TAŞI ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
 
 
 

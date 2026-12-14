@@ -1,13 +1,13 @@
 
  EV      ~  KORUMALI ALAN                                                                           space  seç
- DİSK    494 GB içinde 148 GB boş                                                                   enter  genişlet
+ DİSK    494 GB içinde 163 GB boş                                                                   enter  genişlet
  SON KEZ henüz yok                                                                                  u  seçileni geri al
  ŞİMDİ   Geri al · 1 çalıştırma                                                                     ?  yardım
-▶◼ ▾ 2026-12-14 03:54:38 · uninstall                      1 öğe    4,1 MB│   2026-12-14 03:54:38 çalıştırması ·
+▶◼ ▾ 2026-12-14 12:00:08 · uninstall                      1 öğe    4,1 MB│   2026-12-14 12:00:08 çalıştırması ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   1 öğe Çöp Sepeti'ne taşındı, 4,1 MB. Hâlâ
                                                                          │   orada: 1 öğe, 4,1 MB.
-                                                                         │   20261213T235438.982685000Z-21907
+                                                                         │   20261214T120008.000000000Z-12345
                                                                          │
                                                                          │
                                                                          │

@@ -1,0 +1,24 @@
+ BROOM   MỤC KHỞI ĐỘNG                     HỘP CÁT  24 MỤC · ĐỌC TRONG 0,0 GIÂY
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ · ▾ Mục đăng nhập                                                         4 mục
+ ·     Example                                                               BẬT
+ ·     ExampleHelper                                                         BẬT
+ ·     Notes Plus                                              TẮT TRONG CÀI ĐẶT
+ ·     OldTool                                                              HỎNG
+ · ▸ Mục nền của ứng dụng                                                  1 mục
+ · ▸ Tác nhân khởi chạy cho mọi người dùng                                 2 mục
+ · ▸ Daemon khởi chạy                                                      3 mục
+▶·   Bản thân macOS           5 TÁC NHÂN VÀ 3 DAEMON DƯỚI /SYSTEM, KHÔNG LIỆT KÊ
+────────────────────────────────────────────────────────────────────────────────
+  Bản thân macOS
+  Một phần của macOS: 5 tác nhân và 3 daemon dưới /System, không liệt kê. Không
+  thể thay đổi và broom không hiển thị chúng.
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+ Hộp cát: Cài đặt hệ thống không được mở từ đây.
+
+  d  tắt   e  bật   x  xóa hỏng/rỗng   enter  chi tiết   ?  trợ giúp

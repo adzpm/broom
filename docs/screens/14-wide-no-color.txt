@@ -1,6 +1,6 @@
 
  HOME     ~  SANDBOX                                                                       space  select        ?  help
- VOLUME   150 GB free of 494 GB                                                            enter  expand
+ VOLUME   163 GB free of 494 GB                                                            enter  expand
  LAST RUN none yet                                                                         /  filter
  NOW      Junk cleanup · scanned in 0.0s                                                   c  clean selected
  ◻ ▾ System junk                                         1 item    5.3 MB▌   Trash · caution · removed permanently

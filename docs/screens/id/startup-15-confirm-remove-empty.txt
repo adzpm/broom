@@ -1,0 +1,24 @@
+ BROOM   ITEM STARTUP                                       SANDBOX  KONFIRMASI
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PINDAHKAN 1 FILE PLIST KE TONG SAMPAH
+  Agen yang rusak dilepas dulu; file kosong tidak punya apa pun untuk dilepas.
+  Tidak ada yang dihapus: 'broom undo' mengembalikan file plist.
+  Sandbox: perintah menuju launchd simulasi, bukan yang asli.
+
+  org.updatetool.agent
+      pindah ke Tong Sampah: ~/Library/LaunchAgents/org.updatetool.agent.pli
+        st
+  Setiap perintah dicatat di log sebelum dijalankan.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  JALANKAN ┃   │ n  KEMBALI │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+
+
+  y  ya, jalankan   n/esc  kembali   ?  bantuan

@@ -1,0 +1,36 @@
+
+ DOM      ~  PIASKOWNICA                                                                   d  wyłącz           ?  pomoc
+ WOLUMIN  wolne 163 GB z 494 GB                                                            e  włącz
+ OSTATNIO jeszcze nie                                                                      x  usuń zepsute
+ TERAZ    Elementy uruchamiane przy starcie · 24 elementy · odczytano w 0,0s               enter  szczegóły
+ ◻ ▾ Twoje agenty uruchamiania                      1 element│   com.example.cloud · agent uruchamiania dla wszystkich
+ ·     com.example.cloud                     KONFLIKT ETYKIET│   użytkowników · działa (pid 4713)
+ · ▾ Agenty uruchamiania dla wszystkich użyt…       1 element│   Uruchamia  /Library/Application Support/Example/cloud
+▶·     com.example.cloud                               DZIAŁA│   Przez      niepodpisany
+                                                             │   Kiedy      przy logowaniu
+                                                             │   Plik       /Library/LaunchAgents/com.example.cloud.pli
+                                                             │              st
+                                                             │   Podpisany  niepodpisany
+                                                             │   broom nie zmienia tego. Przełącz go w: Ustawienia
+                                                             │   systemowe > Ogólne > Rzeczy i rozszerzenia otwierane
+                                                             │   podczas logowania (o to otwiera).
+                                                             │
+                                                             │   PLIK PLIST
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 14 twoich · 4 logowania · 1 w programach · 2 agenty dla wszystkich · 3 demony   filtr: example.cloud (esc czyści)
