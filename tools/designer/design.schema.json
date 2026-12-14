@@ -78,6 +78,7 @@
         "phase": { "type": "number", "description": "text: the shift of a gradient (Theme.Grad's phase)." },
         "align": { "enum": ["left", "center", "right", "start", "end"], "description": "text: within its width (lipgloss Align). container: across a stack (start, center, end)." },
         "repeat": { "type": "boolean", "description": "text: the text repeats to fill the width (a rule, a track). container: its children are kinds of rows, and items say which to draw." },
+        "once": { "type": "boolean", "description": "A block added to a repeating container itself: drawn once, after its rows, not a kind of row." },
         "collapse": { "type": "boolean", "description": "text: an empty text takes no room, whatever its width." },
         "slot": { "type": "string", "description": "text in a component: a name its instances fill." },
         "layout": { "enum": ["absolute", "row", "column"], "description": "container: absolute (children at offsets from the edges they are anchored to) or a stack (lipgloss.JoinHorizontal, JoinVertical)." },

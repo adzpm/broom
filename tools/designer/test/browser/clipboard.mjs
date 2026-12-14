@@ -118,12 +118,23 @@ check('right-click menu in the layers', await D(() => !!document.querySelector('
 await page.screenshot({ path: out + '/context-menu-layers.png' });
 await page.keyboard.press('Escape'); await sleep(100);
 
-// 10. Into the component (master) and into one instance (override).
+// 10. On a screen, with a container of the title bar selected and edits
+// going to the component, a paste goes onto the screen: never into the
+// component for every screen by itself. In the component's own view it
+// goes into it: all 31 title bars.
 await select("r.def && r.def.id === 'right'");
 await D(() => window.BroomDesigner.setMode('master'));
 await D(() => { const dt = new DataTransfer(); dt.setData('text/plain', 'NEW'); document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }); await sleep(250);
+const screenCount = await D(() => { const B = window.BroomDesigner, C = window.BroomCore; const d = B.state.doc; return d.screens.filter(s => /NEW/.test(C.gridText(C.render(s, { lib: d.components }).grid))).length; });
+check('on a screen: onto this screen only (' + screenCount + ')', screenCount === 1);
+await key('KeyZ', null);
+await D(() => window.BroomDesigner.editComponent('k-titlebar')); await sleep(300);
+await select("r.def && r.def.id === 'right'");
+await D(() => { const dt = new DataTransfer(); dt.setData('text/plain', 'NEW'); document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }); await sleep(250);
 const masterCount = await D(() => { const B = window.BroomDesigner, C = window.BroomCore; const d = B.state.doc; return d.screens.filter(s => /NEW/.test(C.gridText(C.render(s, { lib: d.components }).grid).split('\n')[0])).length; });
-check('pasted into the component: all 31 title bars (' + masterCount + ')', masterCount === 31);
+check('in the component: all 31 title bars (' + masterCount + ')', masterCount === 31);
+await D(() => window.BroomDesigner.leaveComponent()); await sleep(200);
+await go('02-review');
 await key('KeyZ', null);
 await D(() => window.BroomDesigner.setMode('instance'));
 await select("r.def && r.def.id === 'right'");

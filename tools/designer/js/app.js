@@ -91,6 +91,11 @@
         var m = r ? C.measure(r) : { w: 1, h: 1 };
         p.cols = Math.max(m.w, c.root.sizeW === 'fixed' ? c.root.w : 1, 1);
         p.rows = Math.max(m.h, c.root.sizeH === 'fixed' ? c.root.h : 1, 1);
+        // Large enough to show what stands out of the component's box: a
+        // block added after its rows, one moved beyond its edge.
+        var tops = C.layoutScreen(p, lib());
+        C.flatten(tops).forEach(function (q) { if (q.rect && !q.hidden) { p.cols = Math.max(p.cols, q.rect.x + q.rect.w); p.rows = Math.max(p.rows, q.rect.y + q.rect.h); } });
+        p.cols = Math.min(p.cols, 400); p.rows = Math.min(p.rows, 200);
         return p;
       }
       state.comp = null;
@@ -482,6 +487,9 @@
     if (canvas.width !== wpx) canvas.width = wpx;
     if (canvas.height !== hpx) canvas.height = hpx;
     canvas.style.width = (wpx / dpr) + 'px';
+    // What the canvas shows, for whoever reads the page (and the tests).
+    canvas.dataset.cols = p.cols;
+    canvas.dataset.rows = p.rows;
     canvas.style.height = (hpx / dpr) + 'px';
     drawGrid(canvas.getContext('2d'), lay.grid, scale, doc().theme);
   }
@@ -665,6 +673,10 @@
   // Pointer and keys on the canvas.
 
   function onPointerDown(evt) {
+    // A field of the panel gives up the keys when the canvas is clicked:
+    // ⌘C, ⌘V and the arrows then act on the blocks.
+    var ae = document.activeElement;
+    if (ae && ae !== document.body && ae.blur && !evt.target.closest('#ctx-menu')) ae.blur();
     if (evt.button !== 0) return;
     var target = evt.target;
     if (target.dataset.comment) { openComment(target.dataset.comment, false); evt.stopPropagation(); return; }
@@ -685,12 +697,6 @@
       return;
     }
     if (state.tool === 'comment') { evt.preventDefault(); startDraft(cell, hit(cell)); return; }
-    // A second click on the same cell soon after the first goes in
-    // (pointer events do not count clicks).
-    var now = Date.now();
-    var last = state.lastDown;
-    state.lastDown = { at: now, x: cell.x, y: cell.y };
-    if (last && now - last.at < 450 && last.x === cell.x && last.y === cell.y && !evt.shiftKey) { state.lastDown = null; onDoubleClick(evt); return; }
     var got = hit(cell);
     if (got) {
       var r = got.r;
@@ -870,11 +876,16 @@
     if (kind === 'row' || kind === 'column') n.children = [C.node('text', { name: t('add.textName'), text: 'one', style: 'text' }), C.node('text', { name: t('add.textName'), text: 'two', style: 'muted' })];
     if (kind === 'row' || kind === 'column') { n.sizeW = 'fit'; n.sizeH = 'fit'; }
     var p = L().place;
+    // Where the block goes: the container, or the component's own root;
+    // out of a row of a repeating container, as addChild puts it.
+    var host = parent || (p.isComponent ? rOf(p.component.root.id) : null);
+    for (var q = host; q; q = q.parent) if (q.item !== undefined && q.item !== null && q.parent && q.parent.repeat) host = q.parent;
     var at = cell || { x: Math.floor(p.cols / 2) - 5, y: Math.floor(p.rows / 2) };
-    if (parent && parent.rect) {
-      var inner = C.innerRect(parent);
+    if (host && host.rect) {
+      var inner = C.innerRect(host);
       n.x = Math.max(at.x - inner.x, 0); n.y = Math.max(at.y - inner.y, 0);
-      if (parent.layout !== 'absolute') { n.x = 0; n.y = 0; }
+      // In a stack, the stack places it: after what is there.
+      if (host.layout !== 'absolute') { n.x = 0; n.y = 0; }
     } else { n.x = at.x; n.y = at.y; }
     var made = null;
     change(function () {
@@ -949,7 +960,22 @@
   // of the designer; the last one is kept here too, for a browser that
   // does not let the page read the clipboard from a menu.
 
-  var clip = { last: '' };
+  // CLIP keeps the last copy for the keys that send no paste event (Ctrl+V
+  // on a Mac) and the menus: the page then needs no permission to read
+  // the clipboard, and another tab of the designer reads it too.
+  var CLIP = 'broom-designer.clip';
+  var clip = { last: '', paths: [], placeId: null };
+
+  function remember(text) {
+    clip.last = text;
+    clip.paths = state.sel.slice();
+    clip.placeId = L().place.id;
+    try { localStorage.setItem(CLIP, text); } catch (e) { /* the page keeps it */ }
+  }
+
+  function storedClip() {
+    try { return localStorage.getItem(CLIP) || clip.last; } catch (e) { return clip.last; }
+  }
 
   function selectionText() {
     var rs = selected();
@@ -957,32 +983,50 @@
     return C.serializeClip(C.copyBlocks(doc(), L().place, rs));
   }
 
-  function writeClipboard(text) {
-    clip.last = text;
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {}); } catch (e) { /* the page keeps it */ }
-  }
-
   function copySelection(evt) {
     var text = selectionText();
-    if (!text) return false;
-    if (evt && evt.clipboardData) { evt.clipboardData.setData('text/plain', text); evt.preventDefault(); clip.last = text; }
-    else writeClipboard(text);
+    if (!text) { status(t('status.nothingToCopy')); return false; }
+    if (evt && evt.clipboardData) { evt.clipboardData.setData('text/plain', text); evt.preventDefault(); }
+    else {
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {}); } catch (e) { /* kept below */ }
+    }
+    remember(text);
     status(t('status.copied', { n: state.sel.length }));
     return true;
   }
 
   function cutSelection(evt) {
     if (!copySelection(evt)) return;
+    var n = state.sel.length;
     deleteSelected();
-    status(t('status.cut', { n: JSON.parse(clip.last).blocks.length }));
+    status(t('status.cut', { n: n }));
   }
 
-  // pasteTarget is where a paste goes: into the selected container, else
-  // into the container or component the owner is in, else onto the place.
+  // outsideInstances is where a block of the screen goes instead of into
+  // a container of an instance: the nearest container around it that is
+  // the screen's own, or the screen.
+  function outsideInstances(c) {
+    while (c && (inInstance(c) || c.instance)) c = c.parent;
+    return c || null;
+  }
+
+  // pasteTarget is where a paste goes. In a component (its own view):
+  // into the selected container, else into the one you are in. On a
+  // screen: into the selected container or the one you are in when it is
+  // the screen's own; into a container of an instance only when it is
+  // selected and edits go to this screen only (an override); never into a
+  // component for every screen by itself. What was copied and is still
+  // selected gets the copy next to it, not inside it.
   function pasteTarget() {
+    var p = L().place;
     var sel = selected();
-    if (sel.length === 1 && sel[0].type === 'container' && !sel[0].locked) return sel[0];
-    return state.scope ? rOf(state.scope) : null;
+    var explicit = sel.length === 1 && sel[0].type === 'container' && !sel[0].locked ? sel[0] : null;
+    if (explicit && clip.placeId === p.id && clip.paths.indexOf(explicit.path) >= 0) explicit = null;
+    var c = explicit || (state.scope ? rOf(state.scope) : null);
+    if (!c && sel.length === 1 && clip.paths.indexOf(sel[0].path) >= 0) c = sel[0].parent || null;
+    if (p.isComponent || !c) return c;
+    if (explicit && c === explicit && state.mode === 'instance') return c;
+    return outsideInstances(c);
   }
 
   function pasteText(text, into, shift) {
@@ -993,7 +1037,7 @@
     var p = L().place;
     var mode = into ? modeFor(into) : 'master';
     var res = null;
-    change(function () { res = C.pasteBlocks(doc(), p, payload, into, mode, shift); });
+    change(function () { res = C.pasteBlocks(doc(), p, payload, into, mode, shift === undefined ? 'auto' : shift); });
     if (!res || res.error) { status(t(res && res.error === 'self' ? 'status.pasteSelf' : 'status.cantPaste')); return; }
     var made = res.made;
     var found = L().flat.filter(function (r) { return made.indexOf(r.def) >= 0 && !r.instance || made.indexOf(r.instance) >= 0; });
@@ -1007,26 +1051,31 @@
     status(t('status.pasted', { n: made.length }) + (where ? ' ' + where : ''));
   }
 
-  function pasteFromMenu() {
-    var done = false;
-    var fallback = function () { if (!done) { done = true; if (clip.last) pasteText(clip.last); else status(t('status.clipEmpty')); } };
+  // pasteStored pastes the designer's last copy: for Ctrl+V, which sends
+  // no paste event on a Mac, and for the menus, which have no clipboard
+  // event either. Reading the system clipboard there would ask the
+  // browser for a permission on every paste.
+  function pasteStored() {
+    var text = storedClip();
+    if (text) { pasteText(text); return; }
     try {
       if (navigator.clipboard && navigator.clipboard.readText) {
-        navigator.clipboard.readText().then(function (text) { if (done) return; done = true; pasteText(text || clip.last); }, fallback);
-        setTimeout(fallback, 1500);
+        navigator.clipboard.readText().then(function (x) { if (x) pasteText(x); else status(t('status.clipEmpty')); }, function () { status(t('status.clipEmpty')); });
         return;
       }
-    } catch (e) { /* the page's own copy */ }
-    fallback();
+    } catch (e) { /* nothing to read */ }
+    status(t('status.clipEmpty'));
   }
 
-  // duplicateSelected pastes a copy of the selection next to it, in the
-  // same container, a cell right and down.
+  // duplicateSelected pastes a copy of the selection next to it, a cell
+  // right and down: in the same container, but on a screen, as a paste,
+  // never into a component for every screen by itself.
   function duplicateSelected() {
     var rs = selected();
     if (!rs.length) return;
     var text = C.serializeClip(C.copyBlocks(doc(), L().place, rs));
     var parent = rs[0].parent || null;
+    if (!L().place.isComponent && parent && (inInstance(parent) || parent.instance) && state.mode !== 'instance') parent = outsideInstances(parent);
     pasteText(text, parent, 'auto');
   }
 
@@ -1042,7 +1091,7 @@
     var m = h('div', { class: 'ctx-menu', id: 'ctx-menu', role: 'menu' }, [
       item('edit.copy', '⌘C', function () { copySelection(); }, !has),
       item('edit.cut', '⌘X', function () { cutSelection(); }, !has),
-      item('edit.paste', '⌘V', pasteFromMenu, false),
+      item('edit.paste', '⌘V', pasteStored, false),
       item('edit.duplicate', '⌘D', duplicateSelected, !has),
       h('hr'),
       item('edit.delete', '⌫', deleteSelected, !has),
@@ -1055,7 +1104,7 @@
 
   function typingIn(el) {
     var tag = (el && el.tagName || '').toLowerCase();
-    return tag === 'input' || tag === 'textarea' || tag === 'select' || (el && el.isContentEditable);
+    return tag === 'input' || tag === 'textarea' || (el && el.isContentEditable);
   }
 
   // The page's own text (a comment, the panel) copies as text.
@@ -1288,7 +1337,7 @@
       var isOpen = hasKids && (state.open[r.path] !== undefined ? state.open[r.path] : openPaths[r.path] || (!inInstance(r) && !r.instance && depth < 1));
       var ov = C.overridden(r);
       var editableNode = C.editable(r, lay.place);
-      var li = h('li', { class: (state.sel.indexOf(r.path) >= 0 ? 'sel ' : '') + (r.hidden ? 'off ' : '') + (inInstance(r) ? 'in-inst ' : '') + (ov ? 'overridden ' : ''), style: 'padding-left:' + (4 + depth * 12) + 'px', draggable: editableNode && !inInstance(r) ? 'true' : 'false', title: (r.def && r.def.code) || '' }, [
+      var li = h('li', { class: (state.sel.indexOf(r.path) >= 0 ? 'sel ' : '') + (r.hidden ? 'off ' : '') + (inInstance(r) ? 'in-inst ' : '') + (ov ? 'overridden ' : ''), style: 'padding-left:' + (4 + depth * 12) + 'px', draggable: editableNode && (!inInstance(r) || (r.instance && !inInstanceOuter(r))) ? 'true' : 'false', title: (r.def && r.def.code) || '' }, [
         h('span', { class: 'twisty', text: hasKids ? (isOpen ? '▾' : '▸') : ' ', onclick: function (e) { e.stopPropagation(); state.open[r.path] = !isOpen; renderLayers(); } }),
         h('span', { class: 'kind', text: glyphOf(r) }),
         h('span', { class: 'name', text: r.name + (r.item !== undefined && r.item !== null ? ' ' + (r.item + 1) : '') }),
@@ -2055,7 +2104,7 @@
       case 'duplicate': duplicateSelected(); break;
       case 'copy': copySelection(); break;
       case 'cut': cutSelection(); break;
-      case 'paste': pasteFromMenu(); break;
+      case 'paste': pasteStored(); break;
       case 'delete': deleteSelected(); break;
       case 'component': makeComponentOfSelection(); break;
       case 'detach': detachSelected(); break;
@@ -2084,7 +2133,7 @@
       setTimeout(function () {
         if (clip.pending !== k) return;
         clip.pending = null;
-        if (k === 'c') copySelection(); else if (k === 'x') cutSelection(); else pasteFromMenu();
+        if (k === 'c') copySelection(); else if (k === 'x') cutSelection(); else pasteStored();
       }, 60);
       return;
     }
@@ -2147,7 +2196,7 @@
       clip.pending = null;
       var text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
       e.preventDefault();
-      pasteText(text || clip.last);
+      pasteText(text || storedClip());
     });
     document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#ctx-menu')) closeContext(); }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#ctx-menu')) { closeContext(); e.stopImmediatePropagation(); } }, true);
@@ -2168,6 +2217,14 @@
     document.addEventListener('click', function (e) { if (!e.target.closest('.menu')) closeMenus(); });
     var ov = $('#overlay');
     ov.addEventListener('pointerdown', onPointerDown);
+    // A double click goes in: the mouse counts the clicks (detail), so a
+    // click soon followed by a drag stays a drag.
+    ov.addEventListener('mousedown', function (evt) {
+      if (evt.button !== 0 || evt.detail < 2 || state.tool !== 'select' || evt.shiftKey) return;
+      if (evt.target.dataset.handle || evt.target.dataset.frame || evt.target.dataset.comment) return;
+      state.gesture = null;
+      onDoubleClick(evt);
+    });
     ov.addEventListener('pointermove', onPointerMove);
     ov.addEventListener('pointerup', onPointerUp);
     ov.addEventListener('pointercancel', onPointerUp);

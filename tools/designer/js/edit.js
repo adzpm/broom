@@ -174,6 +174,13 @@
   function addChild(doc, place, r, n, mode) {
     var cont = r;
     while (cont && cont.type !== 'container') cont = cont.parent;
+    // A row of a repeating container (a fact of the masthead, a key of
+    // the key hints, a row of a tree) is one of many drawn from the same
+    // kind: a block added there would show in every row. It goes into the
+    // repeating container itself, once, after the rows.
+    for (var q = cont; q; q = q.parent) {
+      if (q.item !== undefined && q.item !== null && q.parent && q.parent.repeat) { cont = q.parent; }
+    }
     if (!cont) {
       place.nodes.push(n);
       return 'own';
@@ -185,12 +192,7 @@
       return 'override';
     }
     var c = cont.instance && cont.def === C.findComponent(doc.components, cont.comp).root ? cont.def : t.node;
-    if (c.repeat) {
-      // In a repeating container a block goes into every item: into the
-      // kind of the item.
-      var kind = c.children.filter(function (k) { return k.id === (cont.kids[0] && cont.kids[0].def && cont.kids[0].def.id); })[0] || c.children[0];
-      if (kind && kind.type === 'container') { kind.children.push(n); return t.kind; }
-    }
+    if (c.repeat) n.once = true;
     c.children.push(n);
     return t.kind;
   }
@@ -217,6 +219,8 @@
   // editable is the block of the file a change to r makes in master or
   // own mode, or null where it is not the place's own nor a component's.
   function editable(r, place) {
+    // An instance placed here is the instance itself, not its component.
+    if (r.instance && !(r.outerChain || []).some(function (c) { return c.inst; })) return r.instance;
     var t = target(r, 'master', place);
     return t.kind === 'override' ? null : t.node;
   }
