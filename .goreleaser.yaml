@@ -42,7 +42,12 @@ homebrew_casks:
     repository:
       owner: adzpm
       name: homebrew-tap
-      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+      # The cask is pushed over git with SSH, using a deploy key that can
+      # write to adzpm/homebrew-tap and to nothing else. (Release assets on
+      # adzpm/broom use the workflow's GITHUB_TOKEN.)
+      git:
+        url: git@github.com:adzpm/homebrew-tap.git
+        private_key: "{{ .Env.HOMEBREW_TAP_DEPLOY_KEY }}"
     directory: Casks
     homepage: https://github.com/adzpm/broom
     description: Terminal cleaner for macOS that asks before it removes anything
