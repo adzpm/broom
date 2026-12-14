@@ -170,6 +170,36 @@ draws.
 
 ![A component of two nested containers on two screens](designer/build.png)
 
+## Copy and paste
+
+Anything that can be selected can be copied: a block, a block inside a
+component (the status of the title bar), a container with all it holds, an
+instance, several at once. **⌘C** copies, **⌘X** cuts, **⌘V** pastes,
+**⌘D** duplicates; the same are in **Edit** and in the menu of a right
+click on the canvas and in the layers. While a text field has focus, the
+keys are the field's.
+
+A paste goes into the selected container, else into the container or the
+component you are in, else onto the screen, in the cells where it was
+drawn; several blocks keep their places to each other. Where the same thing
+already stands there (the original, or what was just pasted), it goes a
+cell right and down, and again. Pasted inside an instance, it goes where
+the switch over the canvas says: into the component (every screen) or into
+this instance only (an override, marked, that Reset takes away). What is
+pasted is selected.
+
+A pasted instance stays an instance of its component; a pasted block gets
+new ids and keeps its overrides; comments are not copied. Cut and paste are
+one step of undo each.
+
+The clipboard is the system's: what is copied is JSON marked
+`broom-designer` with the version of the file, so it pastes into another
+tab or window of the designer, and a component of your own that the other
+design does not have comes with it. Text copied from elsewhere pastes as a
+text block.
+
+![The menu of a right click on the title bar](designer/copy-context-menu-canvas.png)
+
 ## Comments
 
 Pick the comment tool (✎, or C) and click a block to pin a comment to it,

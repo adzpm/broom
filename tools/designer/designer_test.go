@@ -608,7 +608,8 @@ func fixtures(t *testing.T) string {
 
 // TestThePage runs the page's own tests when node is installed: the
 // model of version 5 (test/core.test.js: the import, components and
-// overrides, files, migration, the brief) and the designer of version 4
+// overrides, files, migration, the brief; test/clipboard.test.js: copy
+// and paste) and the designer of version 4
 // that opens older files (test/legacy.test.js).
 func TestThePage(t *testing.T) {
 	node, err := exec.LookPath("node")
@@ -617,7 +618,8 @@ func TestThePage(t *testing.T) {
 	}
 
 	cmd := exec.CommandContext(t.Context(), node, "--test",
-		filepath.Join("test", "core.test.js"), filepath.Join("test", "legacy.test.js"))
+		filepath.Join("test", "core.test.js"), filepath.Join("test", "clipboard.test.js"),
+		filepath.Join("test", "legacy.test.js"))
 	cmd.Env = append(os.Environ(), "BROOM_DESIGNER_FIXTURES="+fixtures(t))
 
 	out, err := cmd.CombinedOutput()
