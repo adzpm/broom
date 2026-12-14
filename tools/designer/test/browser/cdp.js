@@ -91,14 +91,19 @@ async function launch() {
   if (!exe) throw new Error('no Chrome: set CHROME');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'broom-designer-cdp-'));
   const args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--window-size=1600,1000', 'about:blank'];
-  if (process.platform === 'linux') args.unshift('--no-sandbox');
-  const proc = spawn(exe, args, { stdio: 'ignore' });
+  // A Linux runner has no sandbox for Chrome to use, and a small /dev/shm.
+  if (process.platform === 'linux') args.unshift('--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu');
+  const proc = spawn(exe, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+  let stderr = '';
+  proc.stderr.on('data', (d) => { stderr = (stderr + d).slice(-4000); });
+  let exited = null;
+  proc.on('exit', (code) => { exited = code; });
   let port = null;
-  for (let i = 0; i < 100 && !port; i++) {
+  for (let i = 0; i < 300 && !port && exited === null; i++) {
     await sleep(100);
     try { port = +fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch (e) { /* not yet */ }
   }
-  if (!port) { proc.kill(); throw new Error('Chrome did not start'); }
+  if (!port) { proc.kill(); throw new Error('Chrome did not start (' + exe + (exited !== null ? ', exit ' + exited : '') + '): ' + stderr); }
   return {
     port, dir, proc,
     async newPage() {
