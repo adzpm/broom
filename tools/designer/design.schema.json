@@ -2,69 +2,108 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/adzpm/broom/tools/designer/design.schema.json",
   "title": "broom design file",
-  "description": "A design made with the broom screen designer (tools/designer). See docs/DESIGNER.md.",
+  "description": "A design made with the broom screen designer (tools/designer), version 5: every screen and component is a tree of blocks. See docs/DESIGNER.md.",
   "type": "object",
   "required": ["format", "version", "screens"],
   "properties": {
     "format": { "const": "broom-design" },
-    "version": { "type": "integer", "minimum": 1, "maximum": 4, "description": "4 since broom's parts are components, and screens hold instances of them; 3 since the masthead holds the keys and a badge stands at the right edge of its row; 2 since broom has no logo. A file of an older version is read and brought up to 4 (see \"migrate\" in js/core.js). A newer file is refused by an older designer." },
+    "version": { "type": "integer", "minimum": 1, "maximum": 5, "description": "5 since screens and components are trees of blocks (containers, text, instances with content and overrides); 4 since broom's parts are components; 3 since the masthead held the keys and a badge stands at the right edge of its row; 2 since broom has no logo. A file of an older version is read and brought up to 5 (js/doc.js, through js/legacy.js for 1 to 4). A newer file is refused by an older designer." },
     "title": { "type": "string" },
     "theme": { "enum": ["dark", "light"], "description": "Which of the two Bristle themes the screens are drawn in." },
     "created": { "type": "string", "format": "date-time" },
     "modified": { "type": "string", "format": "date-time" },
     "base": { "type": "string", "description": "A stamp of what the designer shipped when the design was made: its captures and its components. A design whose stamp is not the designer's is offered today's screens (Update to current broom)." },
-    "components": { "type": "array", "description": "The parents: the parts the screens share. A screen holds instances of them (elements of type instance).", "items": { "$ref": "#/$defs/component" } },
+    "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
     "screens": { "type": "array", "items": { "$ref": "#/$defs/screen" } },
     "assets": {
       "type": "object",
-      "description": "Captured screens, by id, for the capture elements that show them.",
+      "description": "Captured screens, by id, for the capture blocks that show them.",
       "additionalProperties": { "$ref": "#/$defs/asset" }
     }
   },
   "$defs": {
     "component": {
       "type": "object",
-      "required": ["id", "name", "w", "h", "parts"],
+      "required": ["id", "name", "root"],
       "properties": {
-        "id": { "type": "string", "description": "Unique among the components; the shipped ones start with k-." },
+        "id": { "type": "string", "description": "Unique among the components; the ones that ship start with k-." },
         "name": { "type": "string" },
         "code": { "type": "string", "description": "The Go code that draws it: a file, a colon, the functions." },
-        "w": { "type": "integer", "minimum": 1 },
-        "h": { "type": "integer", "minimum": 1 },
-        "role": { "enum": ["row", "group", "cursor", "badge"], "description": "For the parents a tree draws its rows with: rows, rows at the top, the cursor's row, a badge." },
-        "match": { "type": "string", "description": "For a badge: the word of a row it draws." },
-        "parts": { "type": "array", "description": "Elements placed in the component's box; ids unique in it. A part that reaches its right or bottom edge stretches with an instance.", "items": { "$ref": "#/$defs/element" } },
+        "builtin": { "type": "boolean", "description": "A component of broom that ships with the designer (its master is made from a capture), or one of the design's own." },
+        "from": { "type": "string", "description": "For a component that ships: the capture its words, colors and sizes are read from." },
+        "fromRect": { "type": ["object", "null"], "description": "Where in that capture." },
+        "root": { "$ref": "#/$defs/block", "description": "Its tree. Block ids are unique in a component; overrides and content name them." },
         "comments": { "type": "array", "items": { "$ref": "#/$defs/comment" } }
       }
     },
     "screen": {
       "type": "object",
-      "required": ["id", "cols", "rows", "elements"],
+      "required": ["id", "name", "cols", "rows", "nodes"],
       "properties": {
         "id": { "type": "string" },
         "name": { "type": "string" },
         "cols": { "type": "integer", "minimum": 10, "maximum": 400 },
         "rows": { "type": "integer", "minimum": 5, "maximum": 200 },
-        "source": { "type": "string", "description": "The capture the screen started from, when it did." },
-        "elements": { "type": "array", "description": "Bottom first: later elements draw over earlier ones.", "items": { "$ref": "#/$defs/element" } },
+        "source": { "type": "string", "description": "The capture the screen was imported from, if it was." },
+        "nodes": { "type": "array", "description": "The blocks of the screen, the screen being an absolute container of cols by rows; drawn in order, a later one over an earlier one.", "items": { "$ref": "#/$defs/block" } },
         "comments": { "type": "array", "items": { "$ref": "#/$defs/comment" } }
       }
     },
-    "element": {
+    "block": {
       "type": "object",
-      "required": ["id", "type", "x", "y", "w", "h"],
+      "required": ["id", "type"],
       "properties": {
-        "id": { "type": "string", "description": "Unique in the file." },
-        "type": { "enum": ["header", "logo", "text", "list", "tree", "row", "badge", "progress", "buttons", "bignum", "box", "separator", "keyhints", "checkbox", "capture", "instance"], "description": "logo is only in files of version 1: broom has no logo any more, and it is dropped when the file is read. An instance has props.component (a component's id) and props.overrides ({part id: {prop: value}})." },
+        "id": { "type": "string" },
+        "type": { "enum": ["text", "container", "instance", "legacy", "capture"] },
         "name": { "type": "string" },
-        "x": { "type": "integer", "description": "Column of the left edge, from 0." },
-        "y": { "type": "integer", "description": "Row of the top edge, from 0." },
-        "w": { "type": "integer", "minimum": 1 },
-        "h": { "type": "integer", "minimum": 1 },
-        "locked": { "type": "boolean" },
+        "x": { "type": "integer", "description": "In an absolute container: cells from the edge the block is anchored to (left: from the left edge; right: from its right edge to the container's; center: from where centering puts it). In a stack: a nudge from where the stack puts it." },
+        "y": { "type": "integer", "description": "Cells from the top in an absolute container; a nudge in a stack." },
+        "w": { "type": "integer", "minimum": 0 },
+        "h": { "type": "integer", "minimum": 0 },
+        "sizeW": { "enum": ["fit", "fixed", "fill"], "description": "fit: as wide as what it holds; fixed: w; fill: the room its container leaves (lipgloss Width)." },
+        "sizeH": { "enum": ["fit", "fixed", "fill"] },
+        "anchor": { "enum": ["left", "right", "center"] },
         "hidden": { "type": "boolean" },
-        "group": { "type": ["string", "null"], "description": "Elements with the same group move and select together." },
-        "props": { "type": "object", "description": "What the type draws; see docs/DESIGNER.md. Left out, a property takes its default." }
+        "locked": { "type": "boolean" },
+        "code": { "type": "string", "description": "For a block of a component of broom: the Go code that draws it." },
+        "lipgloss": { "type": "string", "description": "How a container of broom maps onto lipgloss." },
+        "text": { "type": "string", "description": "text: lines of markup; {style:words} draws words in another style, {{ and }} are braces." },
+        "style": { "type": "string", "description": "text: a style of the Bristle theme (text, muted, faint, title, hot, accent, warn, bad, good, key, rule, current, brand), grad (Theme.Grad), band (Theme.Band), bandLight, chip (Theme.Chip), plain, term, termCursor; +b or -b changes only the weight; #RRGGBB (+b, +r) is a color of its own." },
+        "phase": { "type": "number", "description": "text: the shift of a gradient (Theme.Grad's phase)." },
+        "align": { "enum": ["left", "center", "right", "start", "end"], "description": "text: within its width (lipgloss Align). container: across a stack (start, center, end)." },
+        "repeat": { "type": "boolean", "description": "text: the text repeats to fill the width (a rule, a track). container: its children are kinds of rows, and items say which to draw." },
+        "collapse": { "type": "boolean", "description": "text: an empty text takes no room, whatever its width." },
+        "slot": { "type": "string", "description": "text in a component: a name its instances fill." },
+        "layout": { "enum": ["absolute", "row", "column"], "description": "container: absolute (children at offsets from the edges they are anchored to) or a stack (lipgloss.JoinHorizontal, JoinVertical)." },
+        "gap": { "type": "integer", "minimum": 0 },
+        "padding": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 4, "maxItems": 4, "description": "top, right, bottom, left (lipgloss Padding)." },
+        "justify": { "enum": ["start", "center", "end", "between"], "description": "container: along a stack." },
+        "border": { "enum": ["none", "normal", "rounded", "thick", "double"] },
+        "borderStyle": { "type": "string" },
+        "fill": { "type": "string", "description": "container: a style the whole box is filled with (band: the cursor's band; its text takes the band's colors, as Theme.Selected)." },
+        "fillPhase": { "type": "number" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/block" } },
+        "items": { "type": "array", "description": "container that repeats: one child per item, of the kind the item names, with its words.", "items": { "$ref": "#/$defs/item" } },
+        "component": { "type": "string", "description": "instance: the id of its component." },
+        "content": { "$ref": "#/$defs/byKey", "description": "instance: the screen's own words (and the like) for blocks of the component, as broom drew them; not an override." },
+        "overrides": { "$ref": "#/$defs/byKey", "description": "instance: what the owner changed on this instance only; Reset to component takes them away." },
+        "extra": { "type": "object", "description": "instance: blocks added to a container of the component on this instance only, by its key.", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/block" } } },
+        "el": { "type": "object", "description": "legacy: an element of a design of version 4 or older, drawn as that designer drew it." },
+        "asset": { "type": "string", "description": "capture: the id of the captured screen in assets." },
+        "dim": { "type": "boolean" }
+      }
+    },
+    "byKey": {
+      "type": "object",
+      "description": "Props by the key of a block inside an instance: its id; inside a component placed in it, that instance's id, /, the block's id; in a repeating container, id[i]/ before it for the item i.",
+      "additionalProperties": { "type": "object" }
+    },
+    "item": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "description": "The id of the child of the repeating container it is drawn with." },
+        "content": { "$ref": "#/$defs/byKey" }
       }
     },
     "comment": {
@@ -73,10 +112,9 @@
       "properties": {
         "id": { "type": "string" },
         "anchor": {
-          "oneOf": [
-            { "type": "object", "required": ["element"], "properties": { "element": { "type": "string" } } },
-            { "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "integer" }, "y": { "type": "integer" }, "was": { "type": "string", "description": "The element it was pinned to, if that was deleted." } } }
-          ]
+          "type": "object",
+          "description": "A block, by its path on the screen (ids from the top, / between; id[i] for an item), or a cell.",
+          "properties": { "node": { "type": "string" }, "x": { "type": "integer" }, "y": { "type": "integer" } }
         },
         "resolved": { "type": "boolean" },
         "thread": {
@@ -84,43 +122,20 @@
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["author", "text", "at"],
-            "properties": {
-              "id": { "type": "string" },
-              "author": { "type": "string" },
-              "text": { "type": "string" },
-              "at": { "type": "string", "format": "date-time" }
-            }
+            "required": ["id", "text"],
+            "properties": { "id": { "type": "string" }, "author": { "type": "string" }, "text": { "type": "string" }, "at": { "type": "string", "format": "date-time" } }
           }
         }
       }
     },
     "asset": {
       "type": "object",
-      "required": ["cols", "rows", "lines", "runs", "styles"],
+      "required": ["cols", "rows"],
       "properties": {
         "cols": { "type": "integer" },
         "rows": { "type": "integer" },
         "source": { "type": "string" },
-        "lines": { "type": "array", "items": { "type": "string" }, "description": "The text of each row." },
-        "runs": {
-          "type": "array",
-          "description": "For each row, [column, width, style index] for every run of styled cells.",
-          "items": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "integer" }, { "type": "integer" }, { "type": "integer" }] } }
-        },
-        "styles": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "fg": { "type": ["string", "null"] },
-              "bg": { "type": ["string", "null"] },
-              "bold": { "type": "boolean" },
-              "reverse": { "type": "boolean" },
-              "underline": { "type": "boolean" }
-            }
-          }
-        }
+        "ansi": { "type": "string", "description": "The screen as ANSI text, a line a row." }
       }
     }
   }

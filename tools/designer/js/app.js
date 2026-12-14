@@ -1,5 +1,6 @@
 // The page of the screen designer: the canvas, the panels, the mouse
-// and the keys, undo, comments, files. The model is core.js.
+// and the keys, undo, comments, files. The model is core.js and the
+// files after it; the canvas draws exactly the grid C.render returns.
 (function () {
   'use strict';
 
@@ -8,12 +9,18 @@
   var t = I.t;
 
   var STORE = 'broom-designer.doc';
+  var BACKUP = 'broom-designer.doc.before-v5';
   var AUTHOR = 'broom-designer.author';
   var SCREEN = 'broom-designer.screen';
   var LATER = 'broom-designer.update-later';
-  // The size of a cell at 100%: a terminal's, about twice as high as wide.
-  var CW = 9, CH = 18, FONT = 14;
-  var FONTS = 'Menlo, "SF Mono", Monaco, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace';
+  var MODE = 'broom-designer.mode';
+
+  // The font of the terminal: SF Mono (ui-monospace in Safari and
+  // Chrome on macOS), else Menlo. The cell is the font's own advance
+  // and its line height, as a terminal makes it, measured below.
+  var FONTS = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, monospace';
+  var FONT = 13;
+  var CW = 8, CH = 16, ASCENT = 12;
 
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
@@ -34,71 +41,75 @@
     return el;
   }
 
+  // measureCell finds the cell of the terminal font: the advance of a
+  // character and the height of a line (ascent and descent, as a
+  // terminal sets lines with no gap between them).
+  function measureCell() {
+    var ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = FONT + 'px ' + FONTS;
+    var m = ctx.measureText('M');
+    CW = m.width || FONT * 0.6;
+    var asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+    if (!(asc > 0)) { asc = FONT * 0.95; desc = FONT * 0.25; }
+    CH = Math.ceil(asc + desc);
+    ASCENT = asc;
+  }
+
   // ---------------------------------------------------------------
   // State.
 
   var state = {
-    doc: null,
-    screenId: null,
-    sel: [],
-    tool: 'select',
-    zoom: 1,
-    preview: false,
-    fileHandle: null,
-    fileName: null,
-    savedFile: true,
-    panel: 'props',
-    activeComment: null,
-    draft: null,
-    commentFilter: 'open',
-    allScreens: false,
-    hoverCell: null,
-    hoverId: null,
-    gesture: null,
-    flashPin: null,
-    // comp is the parent being edited: the canvas shows it instead of a
-    // screen. hoverComp is the one the pointer is over in Components.
-    comp: null,
-    hoverComp: null,
+    doc: null, screenId: null, comp: null,
+    sel: [], scope: '', mode: 'master', tool: 'select', zoom: 1,
+    fileHandle: null, fileName: null, savedFile: true,
+    panel: 'props', activeComment: null, draft: null, commentFilter: 'open', allScreens: false,
+    hover: null, gesture: null, flashPin: null, hoverComp: null, open: {}, L: null,
   };
   var history = { undo: [], redo: [], last: null };
 
   function doc() { return state.doc; }
   function lib() { return doc().components; }
-  function compById(id) { return lib().filter(function (c) { return c.id === id; })[0] || null; }
+  function compById(id) { return C.findComponent(lib(), id); }
 
-  // compScreen is a parent as a screen, for the canvas and the panels:
-  // its parts are the elements, its box the screen, its comments the
-  // screen's. What is changed on it is changed on the parent.
-  function compScreen(c) {
-    var s = { id: 'comp:' + c.id, isComponent: true, component: c };
-    var prop = function (k, get, set) { Object.defineProperty(s, k, { enumerable: true, get: get, set: set }); };
-    prop('elements', function () { return c.parts; }, function (v) { c.parts = v; });
-    prop('comments', function () { return c.comments || (c.comments = []); }, function (v) { c.comments = v; });
-    prop('cols', function () { return c.w; }, function (v) { c.w = v; });
-    prop('rows', function () { return c.h; }, function (v) { c.h = v; });
-    prop('name', function () { return c.name; }, function (v) { c.name = v; });
-    return s;
-  }
-
-  function screen() {
-    var d = doc();
+  // place is what the canvas shows: a screen, or a component being
+  // edited, as a screen of its own as large as it draws.
+  function place() {
     if (state.comp) {
       var c = compById(state.comp);
-      if (c) return compScreen(c);
+      if (c) {
+        var p = C.compPlace(c);
+        var r = C.resolveTree([c.root], lib(), c.id)[0];
+        var m = r ? C.measure(r) : { w: 1, h: 1 };
+        p.cols = Math.max(m.w, c.root.sizeW === 'fixed' ? c.root.w : 1, 1);
+        p.rows = Math.max(m.h, c.root.sizeH === 'fixed' ? c.root.h : 1, 1);
+        return p;
+      }
       state.comp = null;
     }
+    var d = doc();
     return d.screens.filter(function (s) { return s.id === state.screenId; })[0] || d.screens[0];
   }
 
-  // places are where comments live: the screens, then the parents.
-  function places() { return doc().screens.concat(lib().map(compScreen)); }
-  function byId(id, s) { return ((s || screen()).elements.filter(function (e) { return e.id === id; })[0]) || null; }
-  function selected() { return state.sel.map(function (id) { return byId(id); }).filter(Boolean); }
+  function placeComments(p) { return p.isComponent ? (p.component.comments = p.component.comments || []) : (p.comments = p.comments || []); }
+  function places() { return doc().screens.concat(lib().map(C.compPlace)); }
+
+  // layout lays the place out: the grid it draws and every block.
+  function layout() {
+    var p = place();
+    var out = C.render(p, { mode: doc().theme, assets: doc().assets, lib: lib() });
+    var flat = C.flatten(out.tops);
+    var byPath = {};
+    flat.forEach(function (r) { byPath[r.path] = r; });
+    state.L = { place: p, grid: out.grid, tops: out.tops, flat: flat, byPath: byPath };
+    return state.L;
+  }
+
+  function L() { return state.L || layout(); }
+  function rOf(path) { return L().byPath[path] || null; }
+  function selected() { return state.sel.map(rOf).filter(Boolean); }
 
   // ---------------------------------------------------------------
-  // Undo: every change is a snapshot of the design before it. The
-  // captures (assets) never change, so they stay out of it.
+  // Undo: a snapshot of the design before each change.
 
   function snapshot() {
     var d = doc();
@@ -108,18 +119,18 @@
   function restore(snap) {
     var o = JSON.parse(snap);
     var d = doc();
-    d.title = o.title; d.theme = o.theme; d.created = o.created; d.modified = o.modified; d.base = o.base; d.screens = o.screens; d.components = o.components;
+    ['title', 'theme', 'created', 'modified', 'base', 'screens', 'components'].forEach(function (k) { d[k] = o[k]; });
     if (state.comp && !compById(state.comp)) state.comp = null;
     if (!d.screens.some(function (s) { return s.id === state.screenId; })) state.screenId = d.screens[0].id;
-    state.sel = state.sel.filter(function (id) { return byId(id); });
+    state.L = null;
+    state.sel = state.sel.filter(function (p) { return rOf(p); });
   }
 
-  // change runs fn as one step that undo takes back. Steps with the
-  // same coalesce key close together (typing, nudging) are one step.
   function change(fn, opts) {
     opts = opts || {};
     var before = snapshot();
     fn();
+    state.L = null;
     var after = snapshot();
     if (after === before) { refresh(opts.parts); return; }
     var now = Date.now();
@@ -167,13 +178,9 @@
   function prunedDoc() {
     var d = doc();
     var used = {};
-    d.screens.forEach(function (s) { s.elements.forEach(function (e) { if (e.type === 'capture') used[e.props.asset] = true; }); });
-    // Undo may bring back a screen whose capture is gone from the file;
-    // keep what history still names.
-    history.undo.concat(history.redo).forEach(function (snap) {
-      var m = snap.match(/"asset":"([^"]+)"/g) || [];
-      m.forEach(function (x) { used[x.slice(9, -1)] = true; });
-    });
+    var mark = function (n) { C.walk(n, function (m) { if (m.type === 'capture') used[m.asset] = true; }); };
+    d.screens.forEach(function (s) { s.nodes.forEach(mark); });
+    history.undo.concat(history.redo).forEach(function (snap) { (snap.match(/"asset":"([^"]+)"/g) || []).forEach(function (x) { used[x.slice(9, -1)] = true; }); });
     var assets = {};
     Object.keys(d.assets).forEach(function (k) { if (used[k]) assets[k] = d.assets[k]; });
     return Object.assign({}, d, { assets: assets });
@@ -191,7 +198,7 @@
 
   function setSaveStatus() {
     var el = $('#status-save');
-    if (state.fileName) el.textContent = state.savedFile ? t('status.savedFile', { name: state.fileName }) : t('status.saved') + ' · ' + t('status.unsaved');
+    if (state.fileName && state.savedFile) el.textContent = t('status.savedFile', { name: state.fileName });
     else el.textContent = t('status.saved') + ' · ' + t('status.unsaved');
   }
 
@@ -200,7 +207,7 @@
     var el = $('#status-msg');
     el.textContent = msg;
     clearTimeout(statusTimer);
-    statusTimer = setTimeout(function () { el.textContent = ''; }, 6000);
+    statusTimer = setTimeout(function () { el.textContent = ''; }, 7000);
   }
 
   function download(name, blob) {
@@ -213,7 +220,6 @@
   }
 
   function slug(s) { return String(s || 'design').toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '-').replace(/^-|-$/g, '') || 'design'; }
-
   function fileText() { return C.save(prunedDoc()); }
 
   async function writeHandle(handle) {
@@ -234,9 +240,7 @@
         var handle = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'broom design', accept: { 'application/json': ['.json'] } }] });
         await writeHandle(handle);
         return;
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;
-      }
+      } catch (e) { if (e && e.name === 'AbortError') return; }
     }
     download(name, new Blob([fileText()], { type: 'application/json' }));
     state.fileName = name;
@@ -246,9 +250,7 @@
   }
 
   async function save() {
-    if (state.fileHandle) {
-      try { await writeHandle(state.fileHandle); return; } catch (e) { /* fall through to a new file */ }
-    }
+    if (state.fileHandle) { try { await writeHandle(state.fileHandle); return; } catch (e) { /* a new file */ } }
     await saveAs();
   }
 
@@ -261,7 +263,7 @@
       state.savedFile = true;
       autosave();
       setSaveStatus();
-      status(t('status.opened', { name: name }));
+      status(d.migrated ? t('status.migrated', Object.assign({ name: name }, d.migrated)) : t('status.opened', { name: name }));
     } catch (e) {
       status(t('status.loadFailed', { error: e.message }));
     }
@@ -274,9 +276,7 @@
         var file = await handles[0].getFile();
         loadText(await file.text(), file.name, handles[0]);
         return;
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;
-      }
+      } catch (e) { if (e && e.name === 'AbortError') return; }
     }
     $('#file-open').click();
   }
@@ -286,8 +286,10 @@
     state.screenId = d.screens[0] ? d.screens[0].id : null;
     state.comp = null;
     state.sel = [];
+    state.scope = '';
     state.draft = null;
     state.activeComment = null;
+    state.L = null;
     history.undo = [];
     history.redo = [];
     history.last = null;
@@ -307,8 +309,6 @@
     return d;
   }
 
-  // importText adds a captured screen from a file, as tmux writes one
-  // (with or without its colors).
   function importText(text, fileName) {
     var lines = text.replace(/\n+$/, '').split('\n');
     var widest = 0;
@@ -319,7 +319,9 @@
       var s = C.importCapture(doc(), { name: name, ansi: text, cols: cols, rows: Math.max(lines.length, 5), source: fileName });
       doc().screens.push(s);
       state.screenId = s.id;
+      state.comp = null;
       state.sel = [];
+      state.scope = '';
     });
     zoomFit();
     status(t('status.imported', { name: fileName }));
@@ -330,18 +332,20 @@
       var s = C.importCapture(doc(), cap);
       doc().screens.push(s);
       state.screenId = s.id;
+      state.comp = null;
       state.sel = [];
+      state.scope = '';
     });
     zoomFit();
     status(t('status.imported', { name: cap.name }));
   }
 
   // ---------------------------------------------------------------
-  // Drawing the grid: block and box characters are drawn as shapes, so
-  // that big digits, bars and frames join up as in a terminal.
+  // Drawing the grid: every cell at its place, its background over the
+  // whole cell; block and box characters as shapes that fill the cell
+  // edge to edge, so that ▀ █ ▄ join without seams, as in a terminal.
 
   var QUADS = { '█': 15, '▀': 3, '▄': 12, '▌': 5, '▐': 10, '▜': 11, '▛': 7, '▙': 13, '▟': 14, '▖': 4, '▗': 8, '▘': 1, '▝': 2, '▚': 9, '▞': 6 };
-  // Lines: left, right, up, down; 1 light, 2 heavy, 3 double.
   var LINES = {
     '─': [1, 1, 0, 0], '━': [2, 2, 0, 0], '│': [0, 0, 1, 1], '┃': [0, 0, 2, 2],
     '┌': [0, 1, 0, 1], '┐': [1, 0, 0, 1], '└': [0, 1, 1, 0], '┘': [1, 0, 1, 0],
@@ -355,38 +359,41 @@
   function drawGlyph(ctx, ch, x, y, w, hgt, s, bold) {
     var q = QUADS[ch];
     if (q !== undefined) {
-      var hw = w / 2, hh = hgt / 2;
-      if (q & 1) ctx.fillRect(x, y, Math.ceil(hw), Math.ceil(hh));
-      if (q & 2) ctx.fillRect(x + Math.floor(hw), y, Math.ceil(hw), Math.ceil(hh));
-      if (q & 4) ctx.fillRect(x, y + Math.floor(hh), Math.ceil(hw), Math.ceil(hh));
-      if (q & 8) ctx.fillRect(x + Math.floor(hw), y + Math.floor(hh), Math.ceil(hw), Math.ceil(hh));
+      var hw = Math.round(w / 2), hh = Math.round(hgt / 2);
+      if (q & 1) ctx.fillRect(x, y, hw, hh);
+      if (q & 2) ctx.fillRect(x + hw, y, w - hw, hh);
+      if (q & 4) ctx.fillRect(x, y + hh, hw, hgt - hh);
+      if (q & 8) ctx.fillRect(x + hw, y + hh, w - hw, hgt - hh);
       return;
     }
     if (ch === '▔') { ctx.fillRect(x, y, w, Math.max(1, Math.round(hgt / 8))); return; }
+    if (ch === '▁') { var b = Math.max(1, Math.round(hgt / 8)); ctx.fillRect(x, y + hgt - b, w, b); return; }
     var left = '▏▎▍▌▋▊▉'.indexOf(ch);
     if (left >= 0) { ctx.fillRect(x, y, Math.max(1, Math.round(w * (left + 1) / 8)), hgt); return; }
-    if (ch === '▁') { var b = Math.max(1, Math.round(hgt / 8)); ctx.fillRect(x, y + hgt - b, w, b); return; }
-    var light = Math.max(1, Math.round(s)), heavy = Math.max(2, Math.round(s * 2.4));
-    var L = LINES[ch];
-    var cx = Math.round(x + w / 2), cy = Math.round(y + hgt / 2);
-    if (L) {
+    if (ch === '░' || ch === '▒' || ch === '▓') {
+      ctx.save(); ctx.globalAlpha *= ch === '░' ? 0.25 : ch === '▒' ? 0.5 : 0.75; ctx.fillRect(x, y, w, hgt); ctx.restore(); return;
+    }
+    var light = Math.max(1, Math.round(s)), heavy = Math.max(2, Math.round(s * 2.2));
+    var L0 = LINES[ch];
+    var cx = x + Math.floor(w / 2), cy = y + Math.floor(hgt / 2);
+    if (L0) {
       var seg = function (weight, x0, y0, x1, y1, horizontal) {
         if (!weight) return;
         var th = weight === 2 ? heavy : light;
         if (weight === 3) {
           var off = light + 1;
-          if (horizontal) { ctx.fillRect(Math.min(x0, x1), cy - off - Math.floor(light / 2), Math.abs(x1 - x0), light); ctx.fillRect(Math.min(x0, x1), cy + off - Math.floor(light / 2), Math.abs(x1 - x0), light); }
-          else { ctx.fillRect(cx - off - Math.floor(light / 2), Math.min(y0, y1), light, Math.abs(y1 - y0)); ctx.fillRect(cx + off - Math.floor(light / 2), Math.min(y0, y1), light, Math.abs(y1 - y0)); }
+          if (horizontal) { ctx.fillRect(Math.min(x0, x1), cy - off, Math.abs(x1 - x0), light); ctx.fillRect(Math.min(x0, x1), cy + off, Math.abs(x1 - x0), light); }
+          else { ctx.fillRect(cx - off, Math.min(y0, y1), light, Math.abs(y1 - y0)); ctx.fillRect(cx + off, Math.min(y0, y1), light, Math.abs(y1 - y0)); }
           return;
         }
         if (horizontal) ctx.fillRect(Math.min(x0, x1), cy - Math.floor(th / 2), Math.abs(x1 - x0), th);
         else ctx.fillRect(cx - Math.floor(th / 2), Math.min(y0, y1), th, Math.abs(y1 - y0));
       };
       var ext = function (wgt) { return wgt === 2 ? Math.ceil(heavy / 2) : wgt === 3 ? light + 1 + light : Math.ceil(light / 2); };
-      seg(L[0], x, cy, cx + ext(Math.max(L[2], L[3])), cy, true);
-      seg(L[1], cx - ext(Math.max(L[2], L[3])), cy, x + w, cy, true);
-      seg(L[2], cx, y, cx, cy + ext(Math.max(L[0], L[1])), false);
-      seg(L[3], cx, cy - ext(Math.max(L[0], L[1])), cx, y + hgt, false);
+      seg(L0[0], x, cy, cx + ext(Math.max(L0[2], L0[3])), cy, true);
+      seg(L0[1], cx - ext(Math.max(L0[2], L0[3])), cy, x + w, cy, true);
+      seg(L0[2], cx, y, cx, cy + ext(Math.max(L0[0], L0[1])), false);
+      seg(L0[3], cx, cy - ext(Math.max(L0[0], L0[1])), cx, y + hgt, false);
       return;
     }
     var R = ROUND[ch];
@@ -396,35 +403,27 @@
       ctx.strokeStyle = ctx.fillStyle;
       ctx.beginPath();
       var ex = R[0] ? x : x + w, ey = R[1] ? y + hgt : y;
-      ctx.moveTo(ex, cy);
-      ctx.arcTo(cx, cy, cx, ey, Math.min(w, hgt) / 2);
-      ctx.lineTo(cx, ey);
+      ctx.moveTo(ex, cy + 0.5);
+      ctx.arcTo(cx + 0.5, cy + 0.5, cx + 0.5, ey, Math.min(w, hgt) / 2);
+      ctx.lineTo(cx + 0.5, ey);
       ctx.stroke();
       ctx.restore();
       return;
     }
-    if (ch === '╲' || ch === '╱') {
-      ctx.save();
-      ctx.lineWidth = bold ? heavy * 0.8 : light;
-      ctx.strokeStyle = ctx.fillStyle;
-      ctx.beginPath();
-      if (ch === '╲') { ctx.moveTo(x, y); ctx.lineTo(x + w, y + hgt); } else { ctx.moveTo(x, y + hgt); ctx.lineTo(x + w, y); }
-      ctx.stroke();
-      ctx.restore();
-      return;
-    }
-    ctx.fillText(ch, x, cy + s * 0.5, w * 1.05);
+    var cw = ctx.measureText(ch).width;
+    ctx.fillText(ch, x, y + ASCENT * s, cw > w * 1.02 ? w : undefined);
+    void bold;
   }
 
-  // drawGrid paints a grid into a 2D context at scale s (device pixels
-  // per CSS pixel times the zoom).
+  // drawGrid paints a grid at scale s (device pixels per CSS pixel times
+  // the zoom): each cell at round(x * cell), so that cells meet.
   function drawGrid(ctx, grid, s, mode) {
     var cw = CW * s, ch = CH * s;
     var ground = C.GROUND[mode];
     var text = C.palette(mode).colors.text;
     ctx.fillStyle = ground;
-    ctx.fillRect(0, 0, grid.cols * cw, grid.rows * ch);
-    ctx.textBaseline = 'middle';
+    ctx.fillRect(0, 0, Math.round(grid.cols * cw), Math.round(grid.rows * ch));
+    ctx.textBaseline = 'alphabetic';
     var fontN = FONT * s + 'px ' + FONTS, fontB = '700 ' + FONT * s + 'px ' + FONTS;
     for (var y = 0; y < grid.rows; y++) {
       for (var x = 0; x < grid.cols; x++) {
@@ -435,7 +434,7 @@
         if (c.reverse) { bg = c.fg || text; fg = c.bg || ground; }
         var px = Math.round(x * cw), py = Math.round(y * ch);
         var pw = Math.round((x + wide) * cw) - px, ph = Math.round((y + 1) * ch) - py;
-        ctx.globalAlpha = c.dim ? 0.45 : 1;
+        ctx.globalAlpha = c.dim ? 0.5 : 1;
         if (bg) { ctx.fillStyle = bg; ctx.fillRect(px, py, pw, ph); }
         if (c.ch !== ' ') {
           ctx.fillStyle = fg;
@@ -448,242 +447,194 @@
     ctx.globalAlpha = 1;
   }
 
-  // ---------------------------------------------------------------
-  // Preview: the main motions of broom, played on a copy of the screen.
-
-  var previewState = { start: 0, rows: {}, last: 0, frame: null };
-
-  function previewScreen(s, now) {
-    var secs = (now - previewState.start) / 1000;
-    var dt = Math.min((now - (previewState.last || now)) / 1000, 0.1);
-    previewState.last = now;
-    var copy = C.clone(s);
-    // Instances play as what they draw.
-    copy.elements = C.expand(copy.elements, lib());
-    copy.elements.forEach(function (el) {
-      var p = el.props;
-      if (el.type === 'tree' && (p.items || '').split('\n').length > 1) {
-        var rowsN = Math.min((p.items || '').split('\n').length, el.h);
-        var per = 2 * (rowsN - 1), stp = Math.floor(secs / 0.75) % per;
-        var goal = stp < rowsN ? stp : per - stp;
-        var gl = previewState.rows[el.id] || (previewState.rows[el.id] = { pos: +p.cursor || 0 });
-        gl.pos += (goal - gl.pos) * (1 - Math.exp(-dt * 14));
-        p.cursor = Math.min(Math.max(Math.round(gl.pos), 0), rowsN - 1);
-      }
-      if (el.type === 'list' && p.cursorStyle !== 'none') {
-        var lines = (p.items || '').split('\n');
-        // In a menu the lines indented under an item are its description:
-        // the cursor goes from item to item, and the description is
-        // shown, in the band, for the item it is under.
-        var menu = p.cursorStyle === 'pill';
-        var isDesc = function (l, i) { return menu && i > 0 && /^ {4}/.test(l); };
-        var entries = [];
-        lines.forEach(function (l, i) { if (!isDesc(l, i)) entries.push(i); });
-        var n = entries.length;
-        if (n < 2) return;
-        // The cursor walks down and back up; its band glides there on a
-        // spring (ui.Glide), a row at a time as a terminal can.
-        var period = 2 * (n - 1), step = Math.floor(secs / 0.75) % period;
-        var target = step < n ? step : period - step;
-        var st = previewState.rows[el.id] || (previewState.rows[el.id] = { pos: Math.max(entries.indexOf(p.cursor | 0), 0) });
-        st.pos += (target - st.pos) * (1 - Math.exp(-dt * 14));
-        var at = Math.min(Math.max(Math.round(st.pos), 0), n - 1);
-        if (!menu) { p.cursor = entries[at]; return; }
-        // Only the item under the cursor shows its description.
-        var owner = -1, shown = [], cursor = 0;
-        lines.forEach(function (l, i) {
-          if (isDesc(l, i)) { if (owner === entries[at]) shown.push(l); return; }
-          owner = i;
-          if (i === entries[at]) cursor = shown.length;
-          shown.push(l);
-        });
-        p.items = shown.join('\n');
-        p.cursor = cursor;
-      }
-      if (el.type === 'progress') {
-        p.fraction = Math.min((secs % 4.5) / 4, 1);
-      }
-      if (el.type === 'buttons') p.phase = secs / 3;
-    });
-    return copy;
-  }
-
-  function previewLoop(now) {
-    if (!state.preview) return;
-    drawCanvas(previewScreen(screen(), now));
-    previewState.frame = requestAnimationFrame(previewLoop);
-  }
-
-  function togglePreview(on) {
-    state.preview = on === undefined ? !state.preview : on;
-    $('[data-action=preview]').classList.toggle('on', state.preview);
-    $('#preview-label').textContent = t(state.preview ? 'preview.stop' : 'preview.play');
-    $('#stage').classList.toggle('preview', state.preview);
-    if (state.preview) {
-      previewState = { start: performance.now(), rows: {}, last: 0, frame: null };
-      status(t('status.previewing'));
-      previewState.frame = requestAnimationFrame(previewLoop);
-    } else {
-      cancelAnimationFrame(previewState.frame);
-      refresh();
-    }
-    renderOverlay();
-  }
-
-  // ---------------------------------------------------------------
-  // The canvas and what lies over it.
-
   function cellPx() { return { w: CW * state.zoom, h: CH * state.zoom }; }
 
-  function drawCanvas(s) {
-    s = s || screen();
+  function drawCanvas() {
+    var lay = layout();
+    var p = lay.place;
     var canvas = $('#screen');
     var dpr = window.devicePixelRatio || 1;
     var scale = state.zoom * dpr;
-    var wpx = Math.round(s.cols * CW * scale), hpx = Math.round(s.rows * CH * scale);
+    var wpx = Math.round(p.cols * CW * scale), hpx = Math.round(p.rows * CH * scale);
     if (canvas.width !== wpx) canvas.width = wpx;
     if (canvas.height !== hpx) canvas.height = hpx;
-    canvas.style.width = (s.cols * CW * state.zoom) + 'px';
-    canvas.style.height = (s.rows * CH * state.zoom) + 'px';
-    var grid = C.render(s, { mode: doc().theme, assets: doc().assets, lib: lib() });
-    drawGrid(canvas.getContext('2d'), grid, scale, doc().theme);
+    canvas.style.width = (wpx / dpr) + 'px';
+    canvas.style.height = (hpx / dpr) + 'px';
+    drawGrid(canvas.getContext('2d'), lay.grid, scale, doc().theme);
   }
 
-  function groupIds(el) {
-    if (!el.group) return [el.id];
-    return screen().elements.filter(function (e) { return e.group === el.group; }).map(function (e) { return e.id; });
+  // ---------------------------------------------------------------
+  // Picking blocks. The canvas picks among the children of the scope
+  // (the container or instance the owner went into); a double-click or
+  // Enter goes in, Esc comes out.
+
+  function parentPath(r) { return r.parent ? r.parent.path : ''; }
+
+  function pickable(r) {
+    if (r.hidden || r.type === 'capture') return false;
+    for (var p = r; p; p = p.parent) if (p.locked) return false;
+    return true;
+  }
+
+  function contains(r, cell) { return r.rect && cell.x >= r.rect.x && cell.x < r.rect.x + r.rect.w && cell.y >= r.rect.y && cell.y < r.rect.y + r.rect.h; }
+
+  // hitIn is the top block under a cell among the children of scope.
+  function hitIn(scope, cell) {
+    var flat = L().flat;
+    for (var i = flat.length - 1; i >= 0; i--) {
+      var r = flat[i];
+      if (parentPath(r) !== scope || !pickable(r)) continue;
+      if (contains(r, cell)) return r;
+    }
+    return null;
+  }
+
+  // hit picks at the scope, and if nothing is there, at the scopes
+  // around it.
+  function hit(cell) {
+    var scope = state.scope;
+    for (;;) {
+      var r = hitIn(scope, cell);
+      if (r) return { r: r, scope: scope };
+      if (!scope) return null;
+      var sr = rOf(scope);
+      scope = sr && sr.parent ? sr.parent.path : '';
+    }
+  }
+
+  // deepest is the innermost block under a cell, for a double-click.
+  function deepest(cell, under) {
+    var flat = L().flat;
+    var best = null;
+    flat.forEach(function (r) {
+      if (!pickable(r) || !contains(r, cell)) return;
+      if (under && r.path.indexOf(under + '/') !== 0 && r.path.indexOf(under + '[') !== 0) return;
+      if (!best || r.depth >= best.depth) best = r;
+    });
+    return best;
+  }
+
+  function enterScope(r) {
+    if (!r || !(r.kids && r.kids.length)) return false;
+    state.scope = r.path;
+    return true;
+  }
+
+  function cellAt(evt) {
+    var rc = $('#screen').getBoundingClientRect();
+    var c = cellPx();
+    return { x: Math.floor((evt.clientX - rc.left) / c.w), y: Math.floor((evt.clientY - rc.top) / c.h), fx: (evt.clientX - rc.left) / c.w, fy: (evt.clientY - rc.top) / c.h };
+  }
+
+  // ---------------------------------------------------------------
+  // What a block is in: its instance, its component, where edits go.
+
+  function inInstance(r) { return (r.chain || []).some(function (c) { return c.inst; }) || !!(r.instance && (r.outerChain || []).some(function (c) { return c.inst; })); }
+  function compOf(r) { var c = r.comp ? r.comp : r.owner !== 'screen' && r.owner !== (L().place.owner || 'screen') ? r.owner : null; return c ? compById(c) : null; }
+  function modeFor(r) { return inInstance(r) || (r.instance && r.comp) ? state.mode : 'master'; }
+
+  // ---------------------------------------------------------------
+  // The overlay: frames of the selection, the hover, the scope, the
+  // instances of a lit component, comment pins.
+
+  function boxDiv(rect, cls) {
+    var c = cellPx();
+    return h('div', { class: 'box ' + cls, style: 'left:' + rect.x * c.w + 'px;top:' + rect.y * c.h + 'px;width:' + Math.max(rect.w, 0.3) * c.w + 'px;height:' + Math.max(rect.h, 1) * c.h + 'px' });
   }
 
   function renderOverlay() {
     var ov = $('#overlay');
     ov.innerHTML = '';
-    if (state.preview) return;
-    var c = cellPx();
-    var s = screen();
-    var box = function (el, cls) {
-      return h('div', { class: 'box ' + cls, style: 'left:' + el.x * c.w + 'px;top:' + el.y * c.h + 'px;width:' + el.w * c.w + 'px;height:' + el.h * c.h + 'px' });
-    };
-    if (state.hoverId && state.sel.indexOf(state.hoverId) < 0) {
-      var hv = byId(state.hoverId);
-      if (hv) ov.appendChild(box(hv, 'hover'));
-    }
-    // The instances of the lit parent.
+    var lay = L();
+    if (state.scope && rOf(state.scope)) ov.appendChild(boxDiv(rOf(state.scope).rect, 'scopebox'));
     var lit = litComp();
-    if (lit && !s.isComponent) {
-      s.elements.forEach(function (e) {
-        if (e.hidden || state.sel.indexOf(e.id) >= 0 || e.type === 'capture') return;
-        if (C.uses({ elements: [e] }, lib())[lit]) ov.appendChild(box(e, 'lit'));
+    if (lit && !lay.place.isComponent) {
+      lay.tops.forEach(function (r) {
+        if (r.comp === lit || (r.kids && C.flatten([r]).some(function (k) { return k.comp === lit; }))) ov.appendChild(boxDiv(r.rect, 'lit'));
       });
     }
+    if (state.hover && state.sel.indexOf(state.hover) < 0 && rOf(state.hover)) {
+      var hv = rOf(state.hover);
+      ov.appendChild(boxDiv(hv.rect, 'hover' + (inInstance(hv) ? ' in-inst' : '')));
+    }
     var sel = selected();
-    // Groups in the selection get a frame of their own.
-    var groups = {};
-    sel.forEach(function (el) { if (el.group) groups[el.group] = true; });
-    Object.keys(groups).forEach(function (g) {
-      var b = bounds(s.elements.filter(function (e) { return e.group === g; }));
-      ov.appendChild(box(b, 'group'));
-    });
-    sel.forEach(function (el) {
-      var b = box(el, 'sel' + (el.locked ? ' locked' : ''));
-      if (sel.length === 1) b.appendChild(h('span', { class: 'label', text: (el.type === 'instance' ? '◇ ' : '') + el.name + ' · ' + el.x + ',' + el.y + ' · ' + el.w + '×' + el.h }));
+    sel.forEach(function (r) {
+      var over = C.overridden(r);
+      var cls = 'sel' + (r.locked ? ' locked' : '') + (inInstance(r) ? (state.mode === 'master' ? ' master' : ' override') : '') + (over ? ' overridden' : '');
+      var b = boxDiv(r.rect, cls);
+      if (sel.length === 1) {
+        var where = inInstance(r) ? (state.mode === 'master' ? ' · ◇ ' + t('mode.masterShort') : ' · ' + t('mode.instanceShort')) : '';
+        b.appendChild(h('span', { class: 'label', text: (r.instance ? '◇ ' : '') + r.name + ' · ' + r.rect.x + ',' + r.rect.y + ' · ' + r.rect.w + '×' + r.rect.h + where + (over ? ' · ' + t('ov.mark') : '') }));
+      }
       ov.appendChild(b);
     });
     if (sel.length === 1 && !sel[0].locked) {
-      var el = sel[0];
-      var x0 = el.x * c.w, y0 = el.y * c.h, x1 = (el.x + el.w) * c.w, y1 = (el.y + el.h) * c.h;
+      var c = cellPx();
+      var rr = sel[0].rect;
+      var x0 = rr.x * c.w, y0 = rr.y * c.h, x1 = (rr.x + rr.w) * c.w, y1 = (rr.y + rr.h) * c.h;
       var xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
-      [['nw', x0, y0], ['n', xm, y0], ['ne', x1, y0], ['e', x1, ym], ['se', x1, y1], ['s', xm, y1], ['sw', x0, y1], ['w', x0, ym]].forEach(function (hd) {
-        var cursor = { n: 'ns', s: 'ns', e: 'ew', w: 'ew', ne: 'nesw', sw: 'nesw', nw: 'nwse', se: 'nwse' }[hd[0]] + '-resize';
-        var hEl = h('div', { class: 'handle', 'data-handle': hd[0], style: 'left:' + (hd[1] - 5) + 'px;top:' + (hd[2] - 5) + 'px;cursor:' + cursor });
-        ov.appendChild(hEl);
+      [['e', x1, ym], ['s', xm, y1], ['se', x1, y1], ['w', x0, ym], ['n', xm, y0]].forEach(function (hd) {
+        var cursor = { n: 'ns', s: 'ns', e: 'ew', w: 'ew', se: 'nwse' }[hd[0]] + '-resize';
+        ov.appendChild(h('div', { class: 'handle', 'data-handle': hd[0], style: 'left:' + (hd[1] - 5) + 'px;top:' + (hd[2] - 5) + 'px;cursor:' + cursor }));
       });
     }
-    if (state.gesture && state.gesture.kind === 'marquee' && state.gesture.rect) {
-      var r = state.gesture.rect;
-      ov.appendChild(h('div', { class: 'marquee', style: 'left:' + r.x * c.w + 'px;top:' + r.y * c.h + 'px;width:' + r.w * c.w + 'px;height:' + r.h * c.h + 'px' }));
-    }
-    // Comment pins.
-    s.comments.forEach(function (cm, i) {
+    if (state.gesture && state.gesture.kind === 'marquee' && state.gesture.rect) ov.appendChild(boxDiv(state.gesture.rect, 'marquee'));
+    var comments = placeComments(lay.place);
+    comments.forEach(function (cm, i) {
       if (cm.resolved && state.commentFilter === 'open' && state.activeComment !== cm.id) return;
-      var at = pinAt(cm, s);
-      var pin = h('div', {
+      var at = pinAt(cm);
+      ov.appendChild(h('div', {
         class: 'pin' + (cm.resolved ? ' resolved' : '') + (state.activeComment === cm.id ? ' active' : '') + (state.flashPin === cm.id ? ' flash' : ''),
         style: 'left:' + at.x + 'px;top:' + at.y + 'px', text: String(i + 1), 'data-comment': cm.id, title: (cm.thread[0] || {}).text || '',
-      });
-      ov.appendChild(pin);
-      if (state.activeComment === cm.id && !cm.anchor.element) {
-        ov.appendChild(h('div', { class: 'cellmark', style: 'left:' + cm.anchor.x * c.w + 'px;top:' + cm.anchor.y * c.h + 'px;width:' + c.w + 'px;height:' + c.h + 'px' }));
-      }
+      }));
     });
-    if (state.draft && state.draft.screenId === s.id) {
-      var dat = pinAt({ anchor: state.draft.anchor }, s);
+    if (state.draft && state.draft.placeId === lay.place.id) {
+      var dat = pinAt({ anchor: state.draft.anchor });
       ov.appendChild(h('div', { class: 'pin draft', style: 'left:' + dat.x + 'px;top:' + dat.y + 'px', text: '+' }));
     }
   }
 
-  function pinAt(cm, s) {
+  function pinAt(cm) {
     var c = cellPx();
-    var el = cm.anchor.element ? byId(cm.anchor.element, s) : null;
-    if (el) return { x: Math.min(el.x + el.w, s.cols) * c.w - 4, y: el.y * c.h + 4 };
-    return { x: (cm.anchor.x + 1) * c.w, y: cm.anchor.y * c.h };
+    var p = L().place;
+    var r = cm.anchor && cm.anchor.node !== undefined ? rOf(cm.anchor.node) : null;
+    if (r && r.rect) return { x: Math.min(r.rect.x + Math.max(r.rect.w, 1), p.cols) * c.w - 4, y: r.rect.y * c.h + 4 };
+    var a = cm.anchor || {};
+    return { x: ((a.x | 0) + 1) * c.w, y: (a.y | 0) * c.h };
   }
 
-  function bounds(els) {
-    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    els.forEach(function (e) { x0 = Math.min(x0, e.x); y0 = Math.min(y0, e.y); x1 = Math.max(x1, e.x + e.w); y1 = Math.max(y1, e.y + e.h); });
-    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-  }
-
-  function cellAt(evt) {
-    var r = $('#screen').getBoundingClientRect();
-    var c = cellPx();
-    return { x: Math.floor((evt.clientX - r.left) / c.w), y: Math.floor((evt.clientY - r.top) / c.h), fx: (evt.clientX - r.left) / c.w, fy: (evt.clientY - r.top) / c.h };
-  }
-
-  // hit is the element on top at a cell, leaving out what is locked or
-  // hidden (the layers pick those).
-  function hit(cell) {
-    var els = screen().elements;
-    for (var i = els.length - 1; i >= 0; i--) {
-      var e = els[i];
-      if (e.hidden || e.locked) continue;
-      if (cell.x >= e.x && cell.x < e.x + e.w && cell.y >= e.y && cell.y < e.y + e.h) return e;
-    }
-    return null;
-  }
+  // ---------------------------------------------------------------
+  // Pointer and keys on the canvas.
 
   function onPointerDown(evt) {
-    if (state.preview || evt.button !== 0) return;
+    if (evt.button !== 0) return;
     var target = evt.target;
     if (target.dataset.comment) { openComment(target.dataset.comment, false); evt.stopPropagation(); return; }
     var cell = cellAt(evt);
     if (target.dataset.handle) {
-      var el = selected()[0];
-      state.gesture = { kind: 'resize', dir: target.dataset.handle, start: cell, orig: { x: el.x, y: el.y, w: el.w, h: el.h }, before: snapshot(), id: el.id };
+      var r0 = selected()[0];
+      state.gesture = { kind: 'resize', dir: target.dataset.handle, start: cell, path: r0.path, orig: { x: r0.rect.x, y: r0.rect.y, w: r0.rect.w, h: r0.rect.h }, applied: { x: 0, y: 0, w: 0, h: 0 }, before: snapshot() };
       $('#overlay').setPointerCapture(evt.pointerId);
       evt.preventDefault();
       return;
     }
-    if (state.tool === 'comment') {
-      // Keep the focus in the comment the draft opens.
-      evt.preventDefault();
-      startDraft(cell, hit(cell));
-      return;
-    }
-    var e = hit(cell);
-    if (e) {
-      var ids = evt.detail >= 2 ? [e.id] : groupIds(e);
+    if (state.tool === 'comment') { evt.preventDefault(); startDraft(cell, hit(cell)); return; }
+    // A second click on the same cell soon after the first goes in
+    // (pointer events do not count clicks).
+    var now = Date.now();
+    var last = state.lastDown;
+    state.lastDown = { at: now, x: cell.x, y: cell.y };
+    if (last && now - last.at < 450 && last.x === cell.x && last.y === cell.y && !evt.shiftKey) { state.lastDown = null; onDoubleClick(evt); return; }
+    var got = hit(cell);
+    if (got) {
+      var r = got.r;
+      if (got.scope !== state.scope) state.scope = got.scope;
       if (evt.shiftKey || evt.metaKey || evt.ctrlKey) {
-        var all = ids.every(function (id) { return state.sel.indexOf(id) >= 0; });
-        state.sel = all ? state.sel.filter(function (id) { return ids.indexOf(id) < 0; }) : state.sel.concat(ids.filter(function (id) { return state.sel.indexOf(id) < 0; }));
-      } else if (state.sel.indexOf(e.id) < 0 || evt.detail >= 2) {
-        state.sel = ids;
-      }
-      var orig = {};
-      selected().forEach(function (s) { orig[s.id] = { x: s.x, y: s.y }; });
-      state.gesture = { kind: 'move', start: cell, orig: orig, before: snapshot() };
+        state.sel = state.sel.indexOf(r.path) >= 0 ? state.sel.filter(function (p) { return p !== r.path; }) : state.sel.filter(function (p) { var q = rOf(p); return q && parentPath(q) === parentPath(r); }).concat([r.path]);
+      } else if (state.sel.indexOf(r.path) < 0) state.sel = [r.path];
+      state.gesture = { kind: 'move', start: cell, applied: { x: 0, y: 0 }, before: snapshot() };
     } else {
-      if (!evt.shiftKey) state.sel = [];
+      if (!evt.shiftKey) { state.sel = []; state.scope = ''; }
       state.gesture = { kind: 'marquee', start: cell, base: state.sel.slice() };
     }
     $('#overlay').setPointerCapture(evt.pointerId);
@@ -692,46 +643,51 @@
 
   function onPointerMove(evt) {
     var cell = cellAt(evt);
-    var s = screen();
-    var inside = cell.x >= 0 && cell.y >= 0 && cell.x < s.cols && cell.y < s.rows;
+    var p = L().place;
+    var inside = cell.x >= 0 && cell.y >= 0 && cell.x < p.cols && cell.y < p.rows;
     $('#status-cell').textContent = inside ? t('status.cell', { x: cell.x, y: cell.y }) : '';
     var g = state.gesture;
     if (!g) {
-      var hv = inside && !state.preview ? hit(cell) : null;
-      var id = hv ? hv.id : null;
-      if (id !== state.hoverId) { state.hoverId = id; renderOverlay(); }
+      var got = inside ? hit(cell) : null;
+      var id = got ? got.r.path : null;
+      if (id !== state.hover) { state.hover = id; renderOverlay(); }
       return;
     }
     if (g.kind === 'move') {
       var dx = cell.x - g.start.x, dy = cell.y - g.start.y;
       if (evt.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; }
-      selected().forEach(function (el) {
-        if (el.locked || !g.orig[el.id]) return;
-        el.x = g.orig[el.id].x + dx;
-        el.y = g.orig[el.id].y + dy;
-      });
+      var ddx = dx - g.applied.x, ddy = dy - g.applied.y;
+      if (!ddx && !ddy) return;
+      moveSelection(ddx, ddy);
+      g.applied = { x: dx, y: dy };
       g.moved = true;
+      state.L = null;
       refresh(['canvas', 'overlay']);
     } else if (g.kind === 'resize') {
-      var el = byId(g.id);
       var o = g.orig;
-      var ddx = Math.round(cell.fx - g.start.fx), ddy = Math.round(cell.fy - g.start.fy);
-      var x = o.x, y = o.y, w = o.w, hh = o.h;
-      if (g.dir.indexOf('e') >= 0) w = Math.max(1, o.w + ddx);
-      if (g.dir.indexOf('s') >= 0) hh = Math.max(1, o.h + ddy);
-      if (g.dir.indexOf('w') >= 0) { var nx = Math.min(o.x + ddx, o.x + o.w - 1); w = o.w + (o.x - nx); x = nx; }
-      if (g.dir.indexOf('n') >= 0) { var ny = Math.min(o.y + ddy, o.y + o.h - 1); hh = o.h + (o.y - ny); y = ny; }
-      el.x = x; el.y = y; el.w = w; el.h = hh;
+      var rx = Math.round(cell.fx - g.start.fx), ry = Math.round(cell.fy - g.start.fy);
+      var w = o.w, hh = o.h, mx = 0, my = 0;
+      if (g.dir.indexOf('e') >= 0) w = Math.max(1, o.w + rx);
+      if (g.dir.indexOf('s') >= 0) hh = Math.max(1, o.h + ry);
+      if (g.dir === 'w') { mx = Math.min(rx, o.w - 1); w = o.w - mx; }
+      if (g.dir === 'n') { my = Math.min(ry, o.h - 1); hh = o.h - my; }
+      var r = rOf(g.path);
+      if (!r) return;
+      var m = modeFor(r);
+      C.resizeTo(r, w, hh, m, L().place);
+      state.L = null;
+      if (mx - g.applied.x || my - g.applied.y) { var r2 = rOf(g.path); if (r2) C.moveBy(r2, mx - g.applied.x, my - g.applied.y, m, L().place); g.applied = { x: mx, y: my }; }
       g.moved = true;
+      state.L = null;
       refresh(['canvas', 'overlay']);
     } else if (g.kind === 'marquee') {
       var x0 = Math.min(g.start.x, cell.x), y0 = Math.min(g.start.y, cell.y);
       var rect = { x: x0, y: y0, w: Math.abs(cell.x - g.start.x) + 1, h: Math.abs(cell.y - g.start.y) + 1 };
       g.rect = rect;
-      var picked = s.elements.filter(function (e) {
-        return !e.hidden && !e.locked && e.x < rect.x + rect.w && e.x + e.w > rect.x && e.y < rect.y + rect.h && e.y + e.h > rect.y;
-      }).map(function (e) { return e.id; });
-      state.sel = g.base.concat(picked.filter(function (id) { return g.base.indexOf(id) < 0; }));
+      var picked = L().flat.filter(function (r) {
+        return parentPath(r) === state.scope && pickable(r) && r.rect && r.rect.x < rect.x + rect.w && r.rect.x + r.rect.w > rect.x && r.rect.y < rect.y + rect.h && r.rect.y + r.rect.h > rect.y;
+      }).map(function (r) { return r.path; });
+      state.sel = g.base.concat(picked.filter(function (p) { return g.base.indexOf(p) < 0; }));
       refresh(['overlay']);
     }
   }
@@ -745,316 +701,309 @@
       history.redo = [];
       history.last = null;
       touched();
+      if (g.kind === 'move') reportEdit(selected()[0]);
+    }
+    state.L = null;
+    refresh(['canvas', 'overlay', 'layers', 'panel']);
+  }
+
+  // reportEdit says in the status bar where an edit went.
+  function reportEdit(r) {
+    if (!r) return;
+    if (inInstance(r) && state.mode === 'master') {
+      var c = compOf(r) || compById(r.owner);
+      var n = c ? C.usage(doc(), c.id).length : 0;
+      status(t('status.inMaster', { name: c ? c.name : '', n: n }));
+    } else if (inInstance(r)) status(t('status.inInstance'));
+  }
+
+  function onDoubleClick(evt) {
+    if (state.tool !== 'select') return;
+    var cell = cellAt(evt);
+    var got = hit(cell);
+    if (!got) return;
+    var r = got.r;
+    if (r.kids && r.kids.length) {
+      // Go into it, and pick what is under the pointer there.
+      state.scope = r.path;
+      var inner = hitIn(r.path, cell);
+      state.sel = inner ? [inner.path] : [r.path];
+      if (inner && evt.altKey) { var d = deepest(cell, r.path); if (d) { state.sel = [d.path]; state.scope = parentPath(d); } }
+    } else {
+      state.sel = [r.path];
+      setPanel('props');
+      refresh(['overlay', 'layers', 'panel']);
+      var ta = $('#panel-props textarea[data-main]');
+      if (ta) { ta.focus(); ta.select(); }
+      return;
     }
     refresh(['overlay', 'layers', 'panel']);
   }
 
-  function onDoubleClick(evt) {
-    if (state.preview || state.tool !== 'select') return;
-    var e = hit(cellAt(evt));
-    if (!e) return;
-    state.sel = [e.id];
-    setPanel('props');
-    refresh(['overlay', 'layers', 'panel']);
-    var first = $('#panel-props textarea, #panel-props [data-main]');
-    if (first) { first.focus(); if (first.select) first.select(); }
+  function moveSelection(dx, dy) {
+    var p = L().place;
+    var paths = state.sel.slice();
+    paths.forEach(function (path) {
+      var r = rOf(path);
+      if (!r || r.locked) return;
+      C.moveBy(r, dx, dy, modeFor(r), p);
+    });
+    state.L = null;
+  }
+
+  function nudge(dx, dy) {
+    if (!state.sel.length) return;
+    change(function () { moveSelection(dx, dy); }, { coalesce: 'nudge:' + state.sel.join(','), parts: ['canvas', 'overlay', 'panel'] });
+    reportEdit(selected()[0]);
   }
 
   // ---------------------------------------------------------------
   // Editing.
 
-  // addElement adds what a palette entry stands for (a preset, see
-  // C.PRESETS), at a cell or where there is room.
-  function addElement(preset, cell) {
-    var s = screen();
-    var el = C.newFromPreset(preset, 0, 0);
-    var type = el.type;
-    if (['header', 'separator', 'keyhints', 'list', 'tree'].indexOf(type) >= 0) el.w = s.cols;
-    if (type === 'progress') el.w = Math.min(s.cols - 4, 72);
-    el.name = t('preset.' + preset);
-    place(el, cell);
+  function setProp(r, props, opts) {
+    var res = null;
+    change(function () { res = C.setProps(r, props, modeFor(r), L().place); }, Object.assign({ coalesce: 'prop:' + r.path + ':' + Object.keys(props).join(','), parts: ['canvas', 'overlay', 'layers'] }, opts || {}));
+    return res;
+  }
+
+  function deleteSelected() {
+    var rs = selected();
+    if (!rs.length) return;
+    change(function () {
+      rs.forEach(function (r) { var q = rOf(r.path); if (q) C.remove(doc(), L().place, q, modeFor(q)); state.L = null; });
+      state.sel = [];
+    });
+  }
+
+  function toggleFlag(flag, rs) {
+    rs = rs || selected();
+    if (!rs.length) return;
+    var on = !rs.every(function (r) { return r[flag]; });
+    change(function () { rs.forEach(function (r) { var q = rOf(r.path); if (q) C.setProps(q, makeProp(flag, on), modeFor(q), L().place); state.L = null; }); });
+  }
+
+  function makeProp(k, v) { var o = {}; o[k] = v; return o; }
+
+  // addBlock adds a text or a container to the scope (or the selected
+  // container), in the middle of its box.
+  function addBlock(kind, cell) {
+    var sel = selected();
+    var parent = sel.length === 1 && sel[0].type === 'container' ? sel[0] : state.scope ? rOf(state.scope) : null;
+    var n;
+    if (kind === 'text') n = C.node('text', { name: t('add.textName'), text: t('add.textSample'), style: 'text' });
+    else n = C.node('container', { name: t('add.boxName'), layout: kind === 'row' ? 'row' : kind === 'column' ? 'column' : 'absolute', sizeW: 'fixed', sizeH: 'fixed', w: 20, h: kind === 'row' ? 1 : 4, gap: kind === 'row' ? 1 : 0, border: kind === 'box' ? 'normal' : 'none' });
+    if (kind === 'row' || kind === 'column') n.children = [C.node('text', { name: t('add.textName'), text: 'one', style: 'text' }), C.node('text', { name: t('add.textName'), text: 'two', style: 'muted' })];
+    if (kind === 'row' || kind === 'column') { n.sizeW = 'fit'; n.sizeH = 'fit'; }
+    var p = L().place;
+    var at = cell || { x: Math.floor(p.cols / 2) - 5, y: Math.floor(p.rows / 2) };
+    if (parent && parent.rect) {
+      var inner = C.innerRect(parent);
+      n.x = Math.max(at.x - inner.x, 0); n.y = Math.max(at.y - inner.y, 0);
+      if (parent.layout !== 'absolute') { n.x = 0; n.y = 0; }
+    } else { n.x = at.x; n.y = at.y; }
+    var made = null;
+    change(function () {
+      made = parent ? C.addChild(doc(), p, parent, n, modeFor(parent)) : (p.isComponent ? C.addChild(doc(), p, rOf(p.component.root.id), n, 'master') : (p.nodes.push(n), 'own'));
+    });
+    var found = L().flat.filter(function (r) { return r.def === n; })[0];
+    if (found) { state.sel = [found.path]; state.scope = parentPath(found); }
+    refresh(['overlay', 'layers', 'panel']);
+    if (made === 'master') status(t('status.addedMaster'));
+  }
+
+  function wrapSelected(layoutMode) {
+    var rs = selected();
+    if (!rs.length) return;
+    var c = null;
+    change(function () { c = C.wrap(doc(), L().place, rs, layoutMode || 'absolute'); });
+    if (!c) { status(t('status.cantWrap')); return; }
+    var found = L().flat.filter(function (r) { return r.def === c; })[0];
+    if (found) { state.sel = [found.path]; state.scope = parentPath(found); }
+    refresh(['overlay', 'layers', 'panel']);
+  }
+
+  function unwrapSelected() {
+    var rs = selected();
+    if (rs.length !== 1) return;
+    var kids = null;
+    change(function () { kids = C.unwrap(doc(), L().place, rs[0]); });
+    if (!kids) { status(t('status.cantUnwrap')); return; }
+    state.sel = L().flat.filter(function (r) { return kids.indexOf(r.def) >= 0; }).map(function (r) { return r.path; });
+    refresh(['overlay', 'layers', 'panel']);
+  }
+
+  function makeComponentOfSelection() {
+    var rs = selected();
+    if (!rs.length) return;
+    var name = window.prompt ? window.prompt(t('comp.namePrompt'), t('comp.newName')) : t('comp.newName');
+    if (name === null) return;
+    var res = null;
+    change(function () { res = C.makeComponent(doc(), L().place, rs, name || t('comp.newName')); });
+    if (!res) { status(t('status.cantComponent')); return; }
+    var found = L().flat.filter(function (r) { return r.instance === res.instance; })[0];
+    state.sel = found ? [found.path] : [];
+    refresh();
+    status(t('status.made', { name: res.component.name }));
+  }
+
+  function detachSelected() {
+    var rs = selected().filter(function (r) { return r.instance; });
+    if (rs.length !== 1) return;
+    var n = null;
+    change(function () { n = C.detach(doc(), L().place, rs[0]); });
+    if (n) { state.sel = [n.id]; status(t('status.detached', { name: rs[0].name })); }
+    refresh();
+  }
+
+  function resetSelected() {
+    var rs = selected();
+    change(function () {
+      rs.forEach(function (r) {
+        (C.overridden(r) || []).forEach(function (o) { C.resetOverride(o.inst, o.key); });
+        if (r.instance && !inInstanceOuter(r)) C.resetInstance(r.instance);
+      });
+    });
+    status(t('status.reset'));
+  }
+
+  function inInstanceOuter(r) { return (r.outerChain || []).some(function (c) { return c.inst; }); }
+
+  function duplicateSelected() {
+    var rs = selected();
+    var made = [];
+    change(function () {
+      rs.forEach(function (r) {
+        var n = C.editable(r, L().place);
+        if (r.instance && !inInstanceOuter(r)) n = r.instance;
+        if (!n) return;
+        var copy = C.clone(n);
+        C.walk(copy, function (m) { m.id = C.uid('n'); });
+        copy.x = (copy.x | 0) + 1; copy.y = (copy.y | 0) + 1;
+        var where = C.parentOf(C.listsOf(doc()).concat([L().place.nodes]), n);
+        if (where) where.list.splice(where.list.indexOf(n) + 1, 0, copy);
+        made.push(copy);
+      });
+    });
+    state.sel = L().flat.filter(function (r) { return made.indexOf(r.def) >= 0 || made.indexOf(r.instance) >= 0; }).map(function (r) { return r.path; });
+    refresh(['overlay', 'layers', 'panel']);
   }
 
   // ---------------------------------------------------------------
-  // Components: the parents, and their instances on the screens.
+  // Components: the panel, editing a master, placing an instance.
 
-  // litComp is the parent whose screens and instances are lit: the one
-  // the pointer is over in Components, else the one being edited, else
-  // the parent of the selected instance.
   function litComp() {
     if (state.hoverComp) return state.hoverComp;
     if (state.comp) return state.comp;
     var sel = selected();
-    return sel.length === 1 && sel[0].type === 'instance' ? sel[0].props.component : null;
-  }
-
-  // screenUses counts, for each parent, the screens that use it.
-  function screenUses() {
-    var n = {};
-    doc().screens.forEach(function (s) { Object.keys(C.uses(s, lib())).forEach(function (k) { n[k] = (n[k] || 0) + 1; }); });
-    return n;
+    if (sel.length === 1) { var c = compOf(sel[0]); if (c) return c.id; }
+    return null;
   }
 
   function renderComponents() {
     var ul = $('#components');
     ul.innerHTML = '';
-    var counts = screenUses();
-    var lit = litComp();
     lib().forEach(function (c) {
-      var n = counts[c.id] || 0;
-      var li = h('li', { class: (state.comp === c.id ? 'editing ' : '') + (lit === c.id ? 'lit ' : '') + (c.role === 'badge' ? 'badge-comp' : ''), title: (c.code ? c.code + ' · ' : '') + usesText(n), 'data-comp': c.id, draggable: 'true' }, [
-        h('span', { class: 'kind', text: c.role === 'badge' ? '▪' : '◇' }),
+      var n = C.usage(doc(), c.id).length;
+      var li = h('li', { class: (state.comp === c.id ? 'editing ' : '') + (litComp() === c.id ? 'lit ' : '') + (c.builtin ? 'builtin' : 'own'), 'data-comp': c.id, draggable: 'true', title: c.code || t('comp.own') }, [
+        h('span', { class: 'kind', text: c.builtin ? '◇' : '◆' }),
         h('span', { class: 'name', text: c.name }),
-        h('span', { class: 'uses', text: n ? String(n) : '·' }),
+        h('span', { class: 'count', text: String(n), title: usesText(n) }),
         h('button', { class: 'add', text: '＋', title: t('comp.add'), onclick: function (e) { e.stopPropagation(); addInstance(c.id); } }),
       ]);
       li.addEventListener('click', function () { editComponent(c.id); });
-      li.addEventListener('mouseenter', function () { state.hoverComp = c.id; lightUp(); });
-      li.addEventListener('mouseleave', function () { if (state.hoverComp === c.id) { state.hoverComp = null; lightUp(); } });
+      li.addEventListener('mouseenter', function () { state.hoverComp = c.id; markTabs(); renderOverlay(); });
+      li.addEventListener('mouseleave', function () { state.hoverComp = null; markTabs(); renderOverlay(); });
       li.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', 'comp:' + c.id); e.dataTransfer.effectAllowed = 'copy'; });
       ul.appendChild(li);
     });
   }
 
-  // lightUp marks the screens that use the lit parent, its entry in
-  // Components and its instances on the canvas.
-  function lightUp() {
-    var lit = litComp();
-    markTabs();
-    $$('#components li').forEach(function (li) { li.classList.toggle('lit', li.dataset.comp === lit); });
-    renderOverlay();
-  }
+  function usesText(n) { return n === 0 ? t('comp.usesNone') : n === 1 ? t('comp.usesOne') : t('comp.usesN', { n: n }); }
 
   function editComponent(id) {
     if (!compById(id)) return;
-    togglePreview(false);
     state.comp = id;
     state.sel = [];
-    state.hoverId = null;
-    state.draft = null;
-    setPanel('props');
+    state.scope = '';
+    state.hover = null;
+    state.L = null;
     refresh();
     zoomFit();
   }
 
   function leaveComponent() {
-    if (!state.comp) return;
     state.comp = null;
     state.sel = [];
+    state.scope = '';
+    state.L = null;
     refresh();
     zoomFit();
   }
 
-  function deleteComponent(id) {
-    var inUse = doc().screens.some(function (s) { return s.elements.some(function (e) { return e.type === 'instance' && e.props.component === id; }); }) ||
-      lib().some(function (c) { return c.parts.some(function (p) { return p.type === 'instance' && p.props.component === id; }); });
-    if (inUse) { status(t('status.cantDelete')); return; }
-    change(function () {
-      doc().components = lib().filter(function (c) { return c.id !== id; });
-      if (state.comp === id) { state.comp = null; state.sel = []; }
-    });
-    zoomFit();
-  }
-
-  // place puts a new element where it covers nothing, or at a cell.
-  function place(el, cell) {
-    var s = screen();
-    var type = el.type;
-    if (cell) { el.x = cell.x; el.y = cell.y; } else {
-      // The first place where it covers nothing: the frame goes to its
-      // edge, the rest from the top down, two cells in.
-      var free = function (x, y) {
-        return !s.elements.some(function (e) {
-          return !e.hidden && e.type !== 'capture' && e.x < x + el.w && e.x + e.w > x && e.y < y + el.h && e.y + e.h > y;
-        });
-      };
-      var x0 = el.w >= s.cols ? 0 : 2;
-      var spot = null;
-      var top = type === 'header' || (type === 'instance' && /^k-(titlebar|masthead)$/.test(el.props.component));
-      var foot = type === 'keyhints' || (type === 'instance' && el.props.component === 'k-keyhints');
-      if (top) spot = free(0, 0) ? [0, 0] : null;
-      else if (foot) spot = free(0, s.rows - el.h) ? [0, s.rows - el.h] : null;
-      for (var y = 0; !spot && y + el.h <= s.rows; y++) if (free(x0, y)) spot = [x0, y];
-      if (!spot) { var n = s.elements.length % 8; spot = [x0 + n, Math.max(Math.min(3 + n * 2, s.rows - el.h), 0)]; }
-      el.x = spot[0]; el.y = spot[1];
-    }
-    el.x = Math.max(0, Math.min(el.x, s.cols - 1));
-    el.y = Math.max(0, Math.min(el.y, s.rows - 1));
-    change(function () { s.elements.push(el); state.sel = [el.id]; });
-    setPanel('props');
-  }
-
-  // addInstance puts an instance of a parent on the screen; a parent as
-  // wide as a screen of 80 columns spans the screen.
   function addInstance(id, cell) {
-    var comp = compById(id);
-    if (!comp) return;
-    var s = screen();
-    var el = C.newInstance(comp, 0, 0, comp.w >= 80 && !state.comp ? s.cols : comp.w, comp.h);
-    // A parent cannot hold itself.
-    if (state.comp && (id === state.comp || C.uses({ elements: [el] }, lib())[state.comp])) return;
-    place(el, cell);
-  }
-
-  function makeComponentOfSelection() {
-    var sel = selected().filter(function (e) { return e.type !== 'capture'; });
-    if (!sel.length) return;
-    var made = null;
-    var name = sel.length === 1 ? sel[0].name : t('comp.editing') + ' ' + (lib().length + 1);
+    var c = compById(id);
+    if (!c) return;
+    var p = L().place;
+    if (p.isComponent && p.component.id === id) { status(t('status.selfInstance')); return; }
+    var inst = C.newInstance(c, cell ? cell.x : 0, cell ? cell.y : 0);
+    var r = C.resolveTree([c.root], lib(), c.id)[0];
+    var m = r ? C.measure(r) : { w: 10, h: 1 };
+    inst.w = c.root.sizeW === 'fixed' ? Math.min(c.root.w, p.cols) : m.w;
+    inst.h = c.root.sizeH === 'fixed' ? c.root.h : m.h;
+    // A component of broom as wide as its screen is as wide as this one.
+    if (c.builtin && c.root.sizeW === 'fixed' && c.root.w === 80) inst.w = p.cols;
+    if (!cell) { inst.x = 0; inst.y = Math.max(0, Math.floor((p.rows - inst.h) / 2)); }
     change(function () {
-      made = C.makeComponent(doc(), screen(), sel.map(function (e) { return e.id; }), name);
-      if (made) state.sel = [made.instance.id];
+      if (p.isComponent) C.addChild(doc(), p, rOf(p.component.root.id), inst, 'master');
+      else p.nodes.push(inst);
     });
-    if (made) status(t('status.made', { name: made.component.name }));
+    var found = L().flat.filter(function (q) { return q.instance === inst; })[0];
+    state.sel = found ? [found.path] : [];
+    state.scope = found ? parentPath(found) : '';
+    refresh();
   }
 
-  function detachSelected() {
-    var sel = selected().filter(function (e) { return e.type === 'instance'; });
-    if (!sel.length) return;
-    var names = [];
-    change(function () {
-      var ids = [];
-      sel.forEach(function (e) {
-        var c = compById(e.props.component);
-        names.push(c ? c.name : e.props.component);
-        C.detach(doc(), screen(), e.id).forEach(function (m) { ids.push(m.id); });
-      });
-      state.sel = ids;
-    });
-    status(t('status.detached', { name: names.join(', ') }));
+  function renameComponent(c) {
+    var name = window.prompt(t('comp.namePrompt'), c.name);
+    if (!name) return;
+    change(function () { c.name = name; });
   }
 
-  function deleteSelected() {
-    var ids = selected().filter(function (e) { return !e.locked; }).map(function (e) { return e.id; });
-    if (!ids.length) return;
-    change(function () {
-      var s = screen();
-      // Comments on what goes stay where it was.
-      s.comments.forEach(function (c) {
-        if (c.anchor.element && ids.indexOf(c.anchor.element) >= 0) {
-          var el = byId(c.anchor.element);
-          c.anchor = { x: el.x, y: el.y, was: el.name };
-        }
-      });
-      s.elements = s.elements.filter(function (e) { return ids.indexOf(e.id) < 0; });
-      state.sel = [];
-    });
-  }
-
-  function duplicateSelected() {
-    var sel = selected();
-    if (!sel.length) return;
-    change(function () {
-      var s = screen();
-      var groups = {};
-      var copies = sel.map(function (el) {
-        var c = C.clone(el);
-        c.id = C.uid('e');
-        c.x += 1; c.y += 1;
-        c.locked = false;
-        if (c.group) c.group = groups[c.group] || (groups[c.group] = C.uid('g'));
-        return c;
-      });
-      s.elements = s.elements.concat(copies);
-      state.sel = copies.map(function (c) { return c.id; });
-    });
-  }
-
-  function nudge(dx, dy) {
-    var sel = selected().filter(function (e) { return !e.locked; });
-    if (!sel.length) return;
-    change(function () { sel.forEach(function (e) { e.x += dx; e.y += dy; }); }, { coalesce: 'nudge', parts: ['canvas', 'overlay', 'panel'] });
-  }
-
-  function arrange(how) {
-    var s = screen();
-    var ids = state.sel;
-    if (!ids.length) return;
-    change(function () {
-      var els = s.elements;
-      var isSel = function (e) { return ids.indexOf(e.id) >= 0; };
-      if (how === 'front') s.elements = els.filter(function (e) { return !isSel(e); }).concat(els.filter(isSel));
-      else if (how === 'back') s.elements = els.filter(isSel).concat(els.filter(function (e) { return !isSel(e); }));
-      else if (how === 'forward') {
-        for (var i = els.length - 2; i >= 0; i--) if (isSel(els[i]) && !isSel(els[i + 1])) { var a = els[i]; els[i] = els[i + 1]; els[i + 1] = a; }
-      } else if (how === 'backward') {
-        for (var j = 1; j < els.length; j++) if (isSel(els[j]) && !isSel(els[j - 1])) { var b = els[j]; els[j] = els[j - 1]; els[j - 1] = b; }
-      }
-    });
-  }
-
-  function group(on) {
-    var sel = selected();
-    if (on && sel.length < 2) return;
-    change(function () {
-      var g = on ? C.uid('g') : null;
-      sel.forEach(function (e) { e.group = g; });
-    });
-  }
-
-  // align moves the selection: one element (or one group) to the
-  // screen, several to the box around them.
-  function align(how) {
-    var sel = selected().filter(function (e) { return !e.locked; });
-    if (!sel.length) return;
-    var s = screen();
-    // Units: a group moves as one.
-    var units = [], seen = {};
-    sel.forEach(function (e) {
-      if (e.group) { if (!seen[e.group]) { seen[e.group] = true; units.push(sel.filter(function (x) { return x.group === e.group; })); } }
-      else units.push([e]);
-    });
-    var area = units.length === 1 ? { x: 0, y: 0, w: s.cols, h: s.rows } : bounds(sel);
-    change(function () {
-      units.forEach(function (u) {
-        var b = bounds(u), dx = 0, dy = 0;
-        if (how === 'left') dx = area.x - b.x;
-        if (how === 'center') dx = area.x + Math.floor((area.w - b.w) / 2) - b.x;
-        if (how === 'right') dx = area.x + area.w - b.w - b.x;
-        if (how === 'top') dy = area.y - b.y;
-        if (how === 'middle') dy = area.y + Math.floor((area.h - b.h) / 2) - b.y;
-        if (how === 'bottom') dy = area.y + area.h - b.h - b.y;
-        u.forEach(function (e) { e.x += dx; e.y += dy; });
-      });
-    });
-  }
-
-  function toggleFlag(flag, ids) {
-    var els = (ids || state.sel).map(function (id) { return byId(id); }).filter(Boolean);
-    if (!els.length) return;
-    var to = !els.every(function (e) { return e[flag]; });
-    change(function () { els.forEach(function (e) { e[flag] = to; }); });
+  function deleteComponent(c) {
+    if (C.usage(doc(), c.id).length || lib().some(function (k) { var used = false; C.walk(k.root, function (m) { if (m.type === 'instance' && m.component === c.id) used = true; }); return used; })) { status(t('status.cantDelete')); return; }
+    change(function () { doc().components = lib().filter(function (k) { return k !== c; }); if (state.comp === c.id) state.comp = null; });
   }
 
   // ---------------------------------------------------------------
   // Screens.
 
   function addScreen() {
-    var cur = state.comp ? null : screen();
+    var cur = state.comp ? null : place();
     state.comp = null;
     change(function () {
       var s = C.newScreen(t('screen.new'), cur ? cur.cols : 80, cur ? cur.rows : 24);
       doc().screens.push(s);
       state.screenId = s.id;
       state.sel = [];
+      state.scope = '';
     });
     zoomFit();
   }
 
   function duplicateScreen() {
     if (state.comp) return;
-    var cur = screen();
+    var cur = place();
     change(function () {
       var s = C.clone(cur);
       s.id = C.uid('s');
       s.name = t('screen.copy', { name: cur.name });
-      var ids = {};
-      s.elements.forEach(function (e) { var n = C.uid('e'); ids[e.id] = n; e.id = n; });
-      s.comments.forEach(function (c) { c.id = C.uid('c'); if (c.anchor.element) c.anchor.element = ids[c.anchor.element] || c.anchor.element; });
+      s.source = '';
+      s.comments.forEach(function (c) { c.id = C.uid('c'); });
       var d = doc();
       d.screens.splice(d.screens.indexOf(cur) + 1, 0, s);
       state.screenId = s.id;
       state.sel = [];
+      state.scope = '';
     });
   }
 
@@ -1062,12 +1011,13 @@
     if (state.comp) return;
     var d = doc();
     if (d.screens.length < 2) { status(t('status.lastScreen')); return; }
-    var cur = screen();
+    var cur = place();
     change(function () {
       var i = d.screens.indexOf(cur);
       d.screens.splice(i, 1);
       state.screenId = d.screens[Math.max(i - 1, 0)].id;
       state.sel = [];
+      state.scope = '';
     });
     status(t('status.deletedScreen'));
   }
@@ -1078,17 +1028,18 @@
     state.screenId = id;
     try { localStorage.setItem(SCREEN, id); } catch (e) { /* private mode */ }
     state.sel = [];
-    state.hoverId = null;
+    state.scope = '';
+    state.hover = null;
+    state.L = null;
     refresh();
     zoomFit();
   }
 
-  // markTabs marks the tabs of the screens that use the lit parent.
   function markTabs() {
     var lit = litComp();
     $$('#tabs .tab[data-id]').forEach(function (tab) {
       var s = doc().screens.filter(function (x) { return x.id === tab.dataset.id; })[0];
-      tab.classList.toggle('uses', !!(lit && s && C.uses(s, lib())[lit]));
+      tab.classList.toggle('uses', !!(lit && s && C.usage({ screens: [s], components: lib() }, lit).length));
     });
   }
 
@@ -1101,12 +1052,11 @@
       var c = compById(state.comp);
       nav.appendChild(h('div', { class: 'tab comp active', title: c.code || '' }, [
         h('span', { class: 'name', text: '◇ ' + c.name }),
-        h('span', { class: 'size', text: c.w + '×' + c.h }),
         h('button', { class: 'close', text: '×', title: t('comp.back'), onclick: function (e) { e.stopPropagation(); leaveComponent(); } }),
       ]));
     }
     d.screens.forEach(function (s, i) {
-      var tab = h('div', { class: 'tab' + (s.id === screen().id ? ' active' : ''), draggable: 'true', title: t('screen.rename'), 'data-id': s.id }, [
+      var tab = h('div', { class: 'tab' + (!state.comp && s.id === place().id ? ' active' : ''), draggable: 'true', title: t('screen.rename'), 'data-id': s.id }, [
         h('span', { class: 'name', text: s.name }),
         h('span', { class: 'size', text: s.cols + '×' + s.rows }),
       ]);
@@ -1116,10 +1066,7 @@
         tab.replaceChild(input, tab.firstChild);
         input.focus();
         input.select();
-        var done = function (keep) {
-          if (keep && input.value.trim() && input.value !== s.name) change(function () { s.name = input.value.trim(); });
-          else renderTabs();
-        };
+        var done = function (keep) { if (keep && input.value.trim() && input.value !== s.name) change(function () { s.name = input.value.trim(); }); else renderTabs(); };
         input.addEventListener('keydown', function (e) { if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); e.stopPropagation(); });
         input.addEventListener('blur', function () { done(true); });
       });
@@ -1131,12 +1078,8 @@
         var from = dragging;
         dragging = null;
         if (from === null || from === i) { renderTabs(); return; }
-        change(function () {
-          var moved = d.screens.splice(from, 1)[0];
-          d.screens.splice(from < i ? i - 1 : i, 0, moved);
-        });
+        change(function () { var moved = d.screens.splice(from, 1)[0]; d.screens.splice(from < i ? i - 1 : i, 0, moved); });
       });
-      tab.addEventListener('dragend', function () { dragging = null; });
       nav.appendChild(tab);
     });
     markTabs();
@@ -1144,73 +1087,121 @@
     if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     var actions = $('#tab-actions');
     actions.innerHTML = '';
-    [
-      h('button', { title: t('screen.add'), text: '+', onclick: addScreen }),
-      h('button', { title: t('screen.duplicate'), text: '⎘', onclick: duplicateScreen }),
-      h('button', { title: t('screen.delete'), text: '🗑', onclick: deleteScreen }),
-    ].forEach(function (b) { actions.appendChild(b); });
+    [h('button', { title: t('screen.add'), text: '+', onclick: addScreen }), h('button', { title: t('screen.duplicate'), text: '⎘', onclick: duplicateScreen }), h('button', { title: t('screen.delete'), text: '🗑', onclick: deleteScreen })].forEach(function (b) { actions.appendChild(b); });
   }
 
   // ---------------------------------------------------------------
-  // The left panel: the elements to add, and the layers.
+  // Layers: the tree of the place, nested as the blocks are.
 
-  var GLYPH = { header: '▀▀', text: 'Aa', list: '▌≡', tree: '▾≡', row: '◻▸', badge: '▪', instance: '◇', progress: '━─', buttons: '┏┓', bignum: '█▀', box: '╭╮', separator: '──', keyhints: '⌨', checkbox: '◼', capture: '▦' };
-  // Glyphs of the entries that are not the first of their type.
-  var PRESET_GLYPH = { masthead: '▀ ', menu: '▌▌', lane: '█▁', share: '━─' };
+  var GLYPH = { text: 'Aa', container: '▢', instance: '◇', legacy: '▤', capture: '▦' };
 
-  // presetOf says which palette entry an element is: a title bar and a
-  // masthead are both headers, a menu is a list with the two-row band.
-  function presetOf(el) {
-    if (el.type === 'header') return el.props.variant === 'masthead' ? 'masthead' : 'titlebar';
-    if (el.type === 'list') return el.props.cursorStyle === 'pill' ? 'menu' : 'list';
-    if (el.type === 'progress') return el.props.variant === 'bar' ? 'share' : 'lane';
-    return el.type;
-  }
-
-  function typeTitle(el) {
-    if (el.type === 'instance') { var c = compById(el.props.component); return '◇ ' + (c ? c.name : el.props.component); }
-    if (el.type === 'capture') return t('type.capture');
-    var s = t('preset.' + presetOf(el));
-    return s === 'preset.' + presetOf(el) ? el.type : s;
-  }
-
-  function renderPalette() {
-    var p = $('#palette');
-    p.innerHTML = '';
-    C.PRESETS.forEach(function (pr) {
-      var b = h('button', { draggable: 'true', title: t('preset.' + pr.id) }, [h('span', { class: 'glyph', text: PRESET_GLYPH[pr.id] || GLYPH[pr.type] }), t('preset.' + pr.id)]);
-      b.addEventListener('click', function () { addElement(pr.id); });
-      b.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', 'broom:' + pr.id); e.dataTransfer.effectAllowed = 'copy'; });
-      p.appendChild(b);
-    });
+  function glyphOf(r) {
+    if (r.instance) return '◇';
+    if (r.type === 'container') return r.fill ? '▆' : r.layout === 'row' ? '⇥' : r.layout === 'column' ? '⇩' : '▢';
+    return GLYPH[r.type] || '?';
   }
 
   function renderLayers() {
     var ul = $('#layers');
     ul.innerHTML = '';
-    var els = screen().elements.slice().reverse();
-    els.forEach(function (el) {
-      var li = h('li', { class: (state.sel.indexOf(el.id) >= 0 ? 'sel ' : '') + (el.group ? 'grouped ' : '') + (el.hidden ? 'off' : ''), title: typeTitle(el) }, [
-        h('span', { class: 'kind', text: PRESET_GLYPH[presetOf(el)] || GLYPH[el.type] || '?' }),
-        h('span', { class: 'name', text: el.name }),
-        h('button', { class: el.hidden ? '' : 'on', title: t('arrange.hide'), text: el.hidden ? '◌' : '●', onclick: function (e) { e.stopPropagation(); toggleFlag('hidden', [el.id]); } }),
-        h('button', { class: el.locked ? 'on' : '', title: t('arrange.lock'), text: el.locked ? '🔒' : '🔓', onclick: function (e) { e.stopPropagation(); toggleFlag('locked', [el.id]); } }),
+    var lay = L();
+    var openPaths = {};
+    // What holds the selection is open.
+    state.sel.concat([state.scope]).forEach(function (p) { var r = rOf(p); while (r) { openPaths[r.path] = true; r = r.parent; } });
+    var dragging = null;
+    var row = function (r, depth) {
+      var hasKids = r.kids && r.kids.length;
+      var isOpen = hasKids && (state.open[r.path] !== undefined ? state.open[r.path] : openPaths[r.path] || (!inInstance(r) && !r.instance && depth < 1));
+      var ov = C.overridden(r);
+      var editableNode = C.editable(r, lay.place);
+      var li = h('li', { class: (state.sel.indexOf(r.path) >= 0 ? 'sel ' : '') + (r.hidden ? 'off ' : '') + (inInstance(r) ? 'in-inst ' : '') + (ov ? 'overridden ' : ''), style: 'padding-left:' + (4 + depth * 12) + 'px', draggable: editableNode && !inInstance(r) ? 'true' : 'false', title: (r.def && r.def.code) || '' }, [
+        h('span', { class: 'twisty', text: hasKids ? (isOpen ? '▾' : '▸') : ' ', onclick: function (e) { e.stopPropagation(); state.open[r.path] = !isOpen; renderLayers(); } }),
+        h('span', { class: 'kind', text: glyphOf(r) }),
+        h('span', { class: 'name', text: r.name + (r.item !== undefined && r.item !== null ? ' ' + (r.item + 1) : '') }),
+        ov ? h('span', { class: 'ovdot', title: t('ov.mark') }) : null,
+        h('button', { class: r.hidden ? '' : 'on', title: t('arrange.hide'), text: r.hidden ? '◌' : '●', onclick: function (e) { e.stopPropagation(); toggleFlag('hidden', [r]); } }),
+        h('button', { class: r.locked ? 'on' : '', title: t('arrange.lock'), text: r.locked ? '🔒' : '🔓', onclick: function (e) { e.stopPropagation(); toggleFlag('locked', [r]); } }),
       ]);
       li.addEventListener('click', function (e) {
-        if (e.shiftKey || e.metaKey) state.sel = state.sel.indexOf(el.id) >= 0 ? state.sel.filter(function (x) { return x !== el.id; }) : state.sel.concat([el.id]);
-        else state.sel = [el.id];
+        if (e.shiftKey || e.metaKey) state.sel = state.sel.indexOf(r.path) >= 0 ? state.sel.filter(function (x) { return x !== r.path; }) : state.sel.concat([r.path]);
+        else state.sel = [r.path];
+        state.scope = parentPath(r);
         setPanel('props');
         refresh(['overlay', 'layers', 'panel']);
       });
+      li.addEventListener('dblclick', function (e) {
+        e.stopPropagation();
+        var name = window.prompt(t('layers.rename'), r.name);
+        if (name) setProp(r, { name: name }, { parts: null });
+      });
+      li.addEventListener('dragstart', function (e) { dragging = r; e.dataTransfer.setData('text/plain', 'layer:' + r.path); e.dataTransfer.effectAllowed = 'move'; e.stopPropagation(); });
+      li.addEventListener('dragover', function (e) {
+        if (!dragging) return;
+        e.preventDefault();
+        var rc = li.getBoundingClientRect();
+        var y = (e.clientY - rc.top) / rc.height;
+        li.classList.toggle('drop-into', r.type === 'container' && y > 0.3 && y < 0.7);
+        li.classList.toggle('drop-before', !(r.type === 'container' && y > 0.3 && y < 0.7) && y <= 0.5);
+        li.classList.toggle('drop-after', !(r.type === 'container' && y > 0.3 && y < 0.7) && y > 0.5);
+      });
+      li.addEventListener('dragleave', function () { li.classList.remove('drop-into', 'drop-before', 'drop-after'); });
+      li.addEventListener('drop', function (e) {
+        e.preventDefault();
+        var into = li.classList.contains('drop-into'), after = li.classList.contains('drop-after');
+        li.classList.remove('drop-into', 'drop-before', 'drop-after');
+        var from = dragging;
+        dragging = null;
+        if (!from || from === r) return;
+        dropLayer(from, r, into, after);
+      });
       ul.appendChild(li);
+      if (isOpen) r.kids.forEach(function (k) { row(k, depth + 1); });
+    };
+    // Top first, as the screen covers: the last drawn is on top.
+    lay.tops.slice().reverse().forEach(function (r) { row(r, 0); });
+  }
+
+  // dropLayer moves a block in the layers: into a container, or before
+  // or after another block (layers list the top first, so before in the
+  // list is after in drawing order).
+  function dropLayer(from, to, into, after) {
+    var p = L().place;
+    var n = C.editable(from, p);
+    if (from.instance && !inInstanceOuter(from)) n = from.instance;
+    var dest = into ? C.editable(to, p) : null;
+    if (!n) { status(t('status.cantMove')); return; }
+    var ok = false;
+    change(function () {
+      if (into) {
+        if (!dest || dest.type !== 'container' || dest.repeat) return;
+        ok = C.moveTo(doc(), p, n, dest.children, dest.children.length);
+        if (ok && dest.layout === 'absolute' && from.rect && to.rect) { var inner = C.innerRect(to); n.x = from.rect.x - inner.x; n.y = from.rect.y - inner.y; n.anchor = 'left'; }
+        else if (ok) { n.x = 0; n.y = 0; }
+        return;
+      }
+      var tn = to.instance && !inInstanceOuter(to) ? to.instance : C.editable(to, p);
+      if (!tn) return;
+      var where = C.parentOf(C.listsOf(doc()).concat([p.nodes]), tn);
+      if (!where) return;
+      var idx = where.list.indexOf(tn) + (after ? 0 : 1);
+      ok = C.moveTo(doc(), p, n, where.list, idx);
     });
+    if (!ok) status(t('status.cantMove'));
   }
 
   // ---------------------------------------------------------------
-  // The properties.
+  // The properties of the selection.
 
-  function field(label, input, cls) {
-    return h('div', { class: 'field ' + (cls || '') }, [label ? h('label', { text: label }) : null, input]);
+  function field(label, input, cls, ovProp, r) {
+    var mark = null;
+    if (ovProp && r) {
+      var ov = C.overridden(r);
+      var hit2 = ov && ov.filter(function (o) { return o.props.indexOf(ovProp) >= 0; })[0];
+      if (hit2) {
+        mark = h('span', { class: 'ov' }, [h('span', { class: 'ovdot', title: t('ov.mark') }), h('button', { class: 'reset', text: '↺', title: t('ov.resetOne'), onclick: function () { change(function () { C.resetOverride(hit2.inst, hit2.key, ovProp); }); } })]);
+      }
+    }
+    return h('div', { class: 'field ' + (cls || '') }, [label ? h('label', {}, [h('span', { text: label }), mark]) : null, input]);
   }
 
   function styleSwatch(name) {
@@ -1218,27 +1209,32 @@
     var sw = h('span', { class: 'swatch' + (d.fg === 'gradient' ? ' gradient' : '') });
     if (d.fg && d.fg !== 'gradient') sw.style.background = C.resolveColor(d.fg, doc().theme);
     if (!d.fg) sw.style.background = C.palette(doc().theme).colors.text;
-    if (d.reverse && d.fg !== 'gradient') sw.style.outline = '2px solid ' + C.GROUND[doc().theme];
     return sw;
   }
 
-  function styleSelect(value, onchange) {
+  function styleSelect(value, onchange, allowNone) {
     var sel = h('select');
-    C.styleNames().forEach(function (n) {
+    var names = C.styleNames();
+    if (allowNone) names = [''].concat(names);
+    if (value && names.indexOf(value) < 0) names = names.concat([value]);
+    names.forEach(function (n) {
       var d = C.styleDef(n);
-      var o = h('option', { value: n, text: n + (d.fg && d.fg !== 'gradient' && d.fg !== n ? ' (' + d.fg + (d.bold ? ', bold' : '') + ')' : d.bold && d.fg !== 'gradient' ? ' (bold)' : '') });
-      if (n === value) o.selected = true;
-      sel.appendChild(o);
+      sel.appendChild(h('option', { value: n, text: n ? n + (d.fg && d.fg !== 'gradient' && d.fg !== n ? ' (' + d.fg + (d.bold ? ', bold' : '') + ')' : d.bold && d.fg !== 'gradient' ? ' (bold)' : '') : t('opt.none'), selected: n === value }));
     });
     var sw = styleSwatch(value);
-    var note = h('div', { class: 'style-note', text: C.styleDef(value).note || '' });
-    sel.addEventListener('change', function () {
-      onchange(sel.value);
-      sw.replaceWith(sw = styleSwatch(sel.value));
-      note.textContent = C.styleDef(sel.value).note || '';
-    });
+    var note = h('div', { class: 'style-note', text: value ? C.styleDef(value).note || '' : '' });
+    sel.addEventListener('change', function () { onchange(sel.value); });
     return h('div', {}, [h('div', { class: 'style-row' }, [sw, sel]), note]);
   }
+
+  function select(value, options, onchange) {
+    var s = h('select');
+    options.forEach(function (o) { s.appendChild(h('option', { value: o, text: optLabel(o), selected: o === value })); });
+    s.addEventListener('change', function () { onchange(s.value); });
+    return s;
+  }
+
+  function optLabel(o) { var s = t('opt.' + o); return s === 'opt.' + o ? o : s; }
 
   function numberInput(value, onchange, attrs) {
     var i = h('input', Object.assign({ type: 'number', value: String(value) }, attrs || {}));
@@ -1246,249 +1242,207 @@
     return i;
   }
 
-  function setGeom(el, key, value) {
-    change(function () { el[key] = key === 'w' || key === 'h' ? Math.max(1, Math.round(value)) : Math.round(value); }, { coalesce: 'geom:' + el.id + ':' + key, parts: ['canvas', 'overlay'] });
+  function modeSwitch(r) {
+    var c = compOf(r);
+    var n = c ? C.usage(doc(), c.id).length : 0;
+    return h('div', { class: 'mode-switch' }, [
+      h('div', { class: 'mode-title', text: t('mode.title') }),
+      h('div', { class: 'seg' }, [
+        h('button', { class: state.mode === 'master' ? 'on master' : '', text: t('mode.master', { n: n }), onclick: function () { setMode('master'); } }),
+        h('button', { class: state.mode === 'instance' ? 'on instance' : '', text: t('mode.instance'), onclick: function () { setMode('instance'); } }),
+      ]),
+      h('div', { class: 'hint', text: state.mode === 'master' ? t('mode.masterHint', { name: c ? c.name : '', n: n }) : t('mode.instanceHint') }),
+    ]);
   }
 
-  // label names a property as the panel shows it; the brief and the
-  // file use the key.
-  function label(key) {
-    var s = t('field.' + key);
-    return s === 'field.' + key ? key : s;
-  }
-
-  // optionLabel names a choice of a select; the file keeps its value.
-  function optionLabel(key, o) {
-    var s = t('opt.' + key + '.' + o);
-    return s === 'opt.' + key + '.' + o ? o : s;
-  }
-
-  var HINTS = { text: 'props.markupHint', items: 'props.itemsHint', keys: 'props.keysHint', facts: 'props.factsHint' };
-
-  // renderFields puts the fields of a type into the panel, for props:
-  // set(key, value, typing) changes one. For an instance, over(key)
-  // tells a property it overrides, and reset(key) gives it back to the
-  // parent.
-  function renderFields(panel, type, props, set, o) {
-    o = o || {};
-    var mainSet = false;
-    var mark = function (key, node) {
-      if (!o.over || !o.over(key)) return node;
-      node.classList.add('over');
-      var lab = node.querySelector('label');
-      var btn = h('button', { class: 'reset', text: '↺', title: t('inst.resetOne'), onclick: function (e) { e.preventDefault(); e.stopPropagation(); o.reset(key); } });
-      if (lab) lab.appendChild(btn); else node.insertBefore(btn, node.firstChild);
-      return node;
-    };
-    C.TYPES[type].fields.forEach(function (f) {
-      var key = f[0], kind = f[1], v = props[key];
-      // Some fields are for one variant only: a masthead has no brand.
-      if (f[3] && props[f[3][0]] !== f[3][1]) return;
-      var input;
-      if (kind === 'textarea' || kind === 'string') {
-        input = h(kind === 'textarea' ? 'textarea' : 'input', { type: 'text', value: v || '', rows: kind === 'textarea' ? Math.min(Math.max(String(v || '').split('\n').length, 3), 14) : null, spellcheck: 'false' });
-        if (kind === 'textarea') input.value = v || '';
-        // Lines of a list, keys and facts are lines of the screen: no wrapping.
-        if (key === 'items' || key === 'keys' || key === 'facts' || key === 'item') input.setAttribute('wrap', 'off');
-        if (!mainSet) { input.setAttribute('data-main', ''); mainSet = true; }
-        input.addEventListener('keydown', function (e) {
-          // A tab in a list, a row or facts is part of the text.
-          if (e.key === 'Tab' && (key === 'items' || key === 'facts' || key === 'item')) {
-            e.preventDefault();
-            var s0 = input.selectionStart;
-            input.value = input.value.slice(0, s0) + '\t' + input.value.slice(input.selectionEnd);
-            input.selectionStart = input.selectionEnd = s0 + 1;
-            set(key, input.value, true);
-          }
-        });
-        input.addEventListener('input', function () { set(key, input.value, true); });
-        var hint = type === 'tree' && key === 'items' ? 'props.treeHint' : HINTS[key];
-        var wrap = h('div', {}, [input, hint ? h('div', { class: 'style-note', text: t(hint) }) : null]);
-        panel.appendChild(mark(key, field(label(key), wrap)));
-      } else if (kind === 'number') {
-        input = numberInput(v, function (n) { set(key, n, true); }, { step: key === 'fraction' || key === 'phase' ? '0.05' : '1' });
-        panel.appendChild(mark(key, field(label(key), input)));
-      } else if (kind === 'bool') {
-        input = h('input', { type: 'checkbox', checked: !!v });
-        input.addEventListener('change', function () { set(key, input.checked); });
-        panel.appendChild(mark(key, h('div', { class: 'field check' }, [h('label', {}, [input, label(key)])])));
-      } else if (kind === 'select') {
-        input = h('select');
-        f[2].forEach(function (op) { var x = h('option', { value: op, text: optionLabel(key, op) }); if (op === v) x.selected = true; input.appendChild(x); });
-        input.addEventListener('change', function () { set(key, input.value); });
-        panel.appendChild(mark(key, field(label(key), input)));
-      } else if (kind === 'style') {
-        panel.appendChild(mark(key, field(label(key), styleSelect(v, function (n) { set(key, n); }))));
-      } else if (kind === 'readonly') {
-        panel.appendChild(field(label(key), h('div', { class: 'style-note', text: String(v || '') })));
-      }
-    });
-    if (type !== 'capture' && type !== 'instance') {
-      var pd = props.padding || [0, 0, 0, 0];
-      panel.appendChild(mark('padding', field(t('props.padding'), h('div', { class: 'row' }, [0, 1, 2, 3].map(function (k) {
-        return numberInput(pd[k] || 0, function (n) {
-          var q = (props.padding || [0, 0, 0, 0]).slice();
-          q[k] = Math.max(0, Math.round(n));
-          set('padding', q, true);
-        }, { min: 0 });
-      })))));
-      var opaque = h('input', { type: 'checkbox', checked: props.opaque !== false });
-      opaque.addEventListener('change', function () { set('opaque', opaque.checked); });
-      panel.appendChild(mark('opaque', h('div', { class: 'field check' }, [h('label', {}, [opaque, t('props.opaque')])])));
-    }
-  }
-
-  function geometryFields(panel, el) {
-    var name = h('input', { type: 'text', value: el.name });
-    name.addEventListener('input', function () { change(function () { el.name = name.value; }, { coalesce: 'name:' + el.id, parts: ['overlay', 'layers'] }); });
-    panel.appendChild(field(t('props.name'), name));
-    panel.appendChild(field(t('props.position'), h('div', { class: 'row' }, [
-      numberInput(el.x, function (v) { setGeom(el, 'x', v); }), numberInput(el.y, function (v) { setGeom(el, 'y', v); }),
-    ])));
-    panel.appendChild(field(t('props.size'), h('div', { class: 'row' }, [
-      numberInput(el.w, function (v) { setGeom(el, 'w', v); }, { min: 1 }), numberInput(el.h, function (v) { setGeom(el, 'h', v); }, { min: 1 }),
-    ])));
-  }
-
-  function flagFields(panel, el) {
-    ['locked', 'hidden'].forEach(function (flag) {
-      var cb = h('input', { type: 'checkbox', checked: el[flag] });
-      cb.addEventListener('change', function () { change(function () { el[flag] = cb.checked; }); });
-      panel.appendChild(h('div', { class: 'field check' }, [h('label', {}, [cb, t('props.' + flag)])]));
-    });
+  function setMode(m) {
+    state.mode = m;
+    try { localStorage.setItem(MODE, m); } catch (e) { /* private mode */ }
+    refresh(['overlay', 'panel', 'canvasbar']);
   }
 
   function renderProps() {
     var panel = $('#panel-props');
     panel.innerHTML = '';
     var sel = selected();
-    if (!sel.length) {
-      if (state.comp) renderComponentProps(panel, compById(state.comp));
-      else renderScreenProps(panel);
-      return;
-    }
+    var p = L().place;
+    if (!sel.length) { if (p.isComponent) renderComponentProps(panel, p.component); else renderScreenProps(panel); return; }
     if (sel.length > 1) {
       panel.appendChild(h('h2', { text: t('props.many', { n: sel.length }) }));
-      panel.appendChild(arrangeButtons());
-      panel.appendChild(h('p', { class: 'hint', text: t('align.toScreen') }));
+      if (sel.some(inInstance)) panel.appendChild(modeSwitch(sel[0]));
+      panel.appendChild(h('p', { class: 'hint', text: t('props.manyHint') }));
+      panel.appendChild(actionsRow(sel));
       return;
     }
-    var el = sel[0];
-    if (el.type === 'instance') { renderInstanceProps(panel, el); return; }
-    panel.appendChild(h('h2', {}, [h('span', { class: 'kind-tag', text: (PRESET_GLYPH[presetOf(el)] || GLYPH[el.type]) + ' ' }), typeTitle(el)]));
-    geometryFields(panel, el);
-    renderFields(panel, el.type, el.props, function (key, value, typing) {
-      change(function () { el.props[key] = value; }, { coalesce: typing ? 'prop:' + el.id + ':' + key : null, parts: ['canvas', 'overlay', 'layers'] });
-    });
-    flagFields(panel, el);
-    panel.appendChild(h('h2', { text: t('arrange.title') }));
-    panel.appendChild(arrangeButtons());
-    panel.appendChild(h('p', { class: 'hint', text: t('props.styleHint') }));
+    var r = sel[0];
+    var mode = modeFor(r);
+    var set = function (props, o) { setProp(r, props, o); };
+    var comp = compOf(r);
+
+    // Where it is and where an edit goes.
+    var crumbs = [];
+    for (var q = r; q; q = q.parent) crumbs.unshift(q.name + (q.item !== undefined && q.item !== null ? ' ' + (q.item + 1) : ''));
+    panel.appendChild(h('div', { class: 'crumbs', text: (p.isComponent ? '◇ ' + p.component.name + ' › ' : p.name + ' › ') + crumbs.join(' › ') }));
+    var name = h('input', { type: 'text', value: r.name });
+    name.addEventListener('input', function () { set({ name: name.value }, { parts: ['layers', 'overlay'] }); });
+    panel.appendChild(field(t('props.name'), name));
+    panel.appendChild(h('div', { class: 'type', text: typeText(r) }));
+    if (inInstance(r) || (r.instance && inInstanceOuter(r))) panel.appendChild(modeSwitch(r));
+
+    // Overrides of this block, and of the whole instance.
+    var ov = C.overridden(r);
+    if (ov) {
+      var props = [];
+      ov.forEach(function (o) { props = props.concat(o.props); });
+      panel.appendChild(h('div', { class: 'overrides' }, [
+        h('span', { class: 'ovdot' }), h('span', { text: t('ov.list', { props: props.join(', ') }) }),
+        h('button', { text: t('ov.resetBlock'), onclick: function () { change(function () { ov.forEach(function (o) { C.resetOverride(o.inst, o.key); }); }); status(t('status.reset')); } }),
+      ]));
+    }
+    if (r.instance && !inInstanceOuter(r)) renderInstanceBox(panel, r);
+    if (r.content && Object.keys(r.content).length && inInstance(r)) panel.appendChild(h('p', { class: 'hint', text: t('props.content') }));
+
+    // The Go code.
+    var code = (r.def && r.def.code) || (comp && r.instance ? comp.code : '');
+    if (code) panel.appendChild(field(t('props.code'), h('div', { class: 'code', text: code })));
+    var lg = r.def && r.def.lipgloss;
+    if (lg) panel.appendChild(field(t('props.lipgloss'), h('div', { class: 'code', text: lg })));
+
+    // Place and size.
+    panel.appendChild(h('h2', { text: t('props.place') }));
+    var stack = r.parent && r.parent.type === 'container' && r.parent.layout !== 'absolute';
+    if (stack) panel.appendChild(h('p', { class: 'hint', text: t('props.inStack', { layout: optLabel(r.parent.layout), parent: r.parent.name, anchor: optLabel(anchorOfGroup(r)) }) }));
+    else panel.appendChild(field(t('props.anchor'), h('div', { class: 'seg anchors' }, ['left', 'center', 'right'].map(function (a) {
+      return h('button', { class: (r.anchor || 'left') === a ? 'on' : '', text: t('anchor.' + a), onclick: function () { change(function () { C.anchorAt(r, a, mode, p); }); } });
+    })), '', 'anchor', r));
+    panel.appendChild(field(stack ? t('props.nudge') : t('props.offset'), h('div', { class: 'row' }, [
+      h('span', { class: 'axis', text: 'x' }), numberInput(r.x | 0, function (v) { set({ x: Math.round(v) }); }),
+      h('span', { class: 'axis', text: 'y' }), numberInput(r.y | 0, function (v) { set({ y: Math.round(v) }); }),
+    ]), '', 'x', r));
+    panel.appendChild(h('div', { class: 'style-note', text: t('props.drawnAt', { x: r.rect.x, y: r.rect.y, w: r.rect.w, h: r.rect.h }) }));
+    panel.appendChild(field(t('props.width'), h('div', { class: 'row' }, [
+      select(r.sizeW || 'fit', ['fit', 'fixed', 'fill'], function (v) { set({ sizeW: v, w: r.rect.w }); }),
+      numberInput(r.sizeW === 'fixed' ? r.w : r.rect.w, function (v) { set({ sizeW: 'fixed', w: Math.max(0, Math.round(v)) }); }, { min: 0 }),
+    ]), '', 'w', r));
+    panel.appendChild(field(t('props.height'), h('div', { class: 'row' }, [
+      select(r.sizeH || 'fit', ['fit', 'fixed', 'fill'], function (v) { set({ sizeH: v, h: r.rect.h }); }),
+      numberInput(r.sizeH === 'fixed' ? r.h : r.rect.h, function (v) { set({ sizeH: 'fixed', h: Math.max(1, Math.round(v)) }); }, { min: 1 }),
+    ]), '', 'h', r));
+
+    if (r.type === 'text') {
+      panel.appendChild(h('h2', { text: t('props.text') }));
+      var ta = h('textarea', { 'data-main': '1', rows: Math.min(Math.max(String(r.text).split('\n').length, 2), 8) });
+      ta.value = r.text;
+      ta.addEventListener('input', function () { set({ text: ta.value }, { parts: ['canvas', 'overlay'] }); });
+      panel.appendChild(field(t('props.textLabel'), ta, '', 'text', r));
+      panel.appendChild(h('p', { class: 'hint', text: t('props.markup') }));
+      panel.appendChild(field(t('props.style'), styleSelect(r.style, function (v) { set({ style: v }); }), '', 'style', r));
+      panel.appendChild(field(t('props.align'), select(r.align || 'left', ['left', 'center', 'right'], function (v) { set({ align: v }); }), '', 'align', r));
+      var rep = h('input', { type: 'checkbox', checked: !!r.repeat });
+      rep.addEventListener('change', function () { set({ repeat: rep.checked }); });
+      panel.appendChild(field(t('props.repeat'), rep, 'inline', 'repeat', r));
+      if (C.isGradient(r.style)) panel.appendChild(field(t('props.phase'), numberInput(r.phase || 0, function (v) { set({ phase: v }); }, { step: 0.1 }), '', 'phase', r));
+      if (!inInstance(r) || state.mode === 'master') {
+        var slot = h('input', { type: 'text', value: r.slot || '', placeholder: t('props.slotHint') });
+        slot.addEventListener('input', function () { set({ slot: slot.value }, { parts: [] }); });
+        panel.appendChild(field(t('props.slot'), slot));
+      }
+    }
+    if (r.type === 'container') {
+      panel.appendChild(h('h2', { text: t('props.container') }));
+      if (r.repeat) panel.appendChild(h('p', { class: 'hint', text: t('props.repeats', { n: r.kids.length }) }));
+      panel.appendChild(field(t('props.layout'), select(r.layout, ['absolute', 'row', 'column'], function (v) { set({ layout: v }); }), '', 'layout', r));
+      if (r.layout !== 'absolute') {
+        panel.appendChild(field(t('props.gap'), numberInput(r.gap | 0, function (v) { set({ gap: Math.max(0, Math.round(v)) }); }, { min: 0 }), '', 'gap', r));
+        panel.appendChild(field(t('props.justify'), select(r.justify || 'start', ['start', 'center', 'end', 'between'], function (v) { set({ justify: v }); }), '', 'justify', r));
+        panel.appendChild(field(t('props.alignItems'), select(r.align || 'start', ['start', 'center', 'end'], function (v) { set({ align: v }); }), '', 'align', r));
+      }
+      var pad = r.padding || [0, 0, 0, 0];
+      panel.appendChild(field(t('props.padding'), h('div', { class: 'row pad' }, [0, 1, 2, 3].map(function (i) {
+        return numberInput(pad[i] | 0, function (v) { var np = pad.slice(); np[i] = Math.max(0, Math.round(v)); set({ padding: np }); }, { min: 0, title: ['top', 'right', 'bottom', 'left'][i] });
+      })), '', 'padding', r));
+      panel.appendChild(field(t('props.border'), select(r.border || 'none', ['none', 'normal', 'rounded', 'thick', 'double'], function (v) { set({ border: v }); }), '', 'border', r));
+      if (r.border && r.border !== 'none') panel.appendChild(field(t('props.borderStyle'), styleSelect(r.borderStyle || 'muted', function (v) { set({ borderStyle: v }); }), '', 'borderStyle', r));
+      panel.appendChild(field(t('props.fill'), styleSelect(r.fill || '', function (v) { set({ fill: v }); }, true), '', 'fill', r));
+      panel.appendChild(h('p', { class: 'hint', text: t('props.fillHint') }));
+    }
+    if (r.type === 'legacy') panel.appendChild(h('p', { class: 'hint', text: t('props.legacy', { type: r.el && r.el.type }) }));
+    panel.appendChild(actionsRow([r]));
   }
 
-  // renderInstanceProps shows an instance: its parent, and the fields of
-  // each part with what the instance overrides marked; a change here is
-  // an override, ↺ gives the parent's value back.
-  function renderInstanceProps(panel, el) {
-    var comp = compById(el.props.component);
-    panel.appendChild(h('h2', {}, [h('span', { class: 'kind-tag comp', text: '◇ ' }), t('inst.of', { name: comp ? comp.name : el.props.component })]));
-    if (!comp) { panel.appendChild(h('p', { class: 'notice', text: t('inst.missing') })); flagFields(panel, el); return; }
-    if (comp.code) panel.appendChild(h('div', { class: 'code-note', text: comp.code }));
-    var ov = el.props.overrides || {};
-    var n = 0;
-    Object.keys(ov).forEach(function (k) { n += Object.keys(ov[k]).length; });
-    panel.appendChild(h('div', { class: 'buttons-row inst-acts' }, [
-      h('button', { text: t('inst.edit'), onclick: function () { editComponent(comp.id); } }),
-      h('button', { text: t('inst.reset') + (n ? ' (' + n + ')' : ''), disabled: !n, onclick: function () { resetOverrides(el); } }),
-      h('button', { text: t('inst.detach'), onclick: function () { detachSelected(); } }),
-    ]));
-    geometryFields(panel, el);
-    comp.parts.forEach(function (p) {
-      var type = C.partType(lib(), p);
-      if (comp.parts.length > 1) panel.appendChild(h('h3', { text: t('inst.part', { name: p.name }) }));
-      var mine = ov[p.id] || {};
-      var props = C.partProps(lib(), comp, p, mine);
-      renderFields(panel, type, props, function (key, value, typing) {
-        setOverride(el, p.id, key, value, typing);
-      }, {
-        over: function (key) { return key in mine; },
-        reset: function (key) { resetOverride(el, p.id, key); },
-      });
-    });
-    flagFields(panel, el);
-    panel.appendChild(h('h2', { text: t('arrange.title') }));
-    panel.appendChild(arrangeButtons());
+  function anchorOfGroup(r) {
+    for (var q = r.parent; q; q = q.parent) if (!q.parent || q.parent.layout === 'absolute') return q.anchor || 'left';
+    return 'left';
   }
 
-  function setOverride(el, pid, key, value, typing) {
-    change(function () {
-      var comp = compById(el.props.component);
-      var p = comp && comp.parts.filter(function (x) { return x.id === pid; })[0];
-      var base = p ? C.partProps(lib(), comp, p, {}) : {};
-      var ov = el.props.overrides || (el.props.overrides = {});
-      var o = ov[pid] || (ov[pid] = {});
-      // A value the parent has is no override.
-      if (JSON.stringify(base[key]) === JSON.stringify(value)) delete o[key];
-      else o[key] = value;
-      if (!Object.keys(o).length) delete ov[pid];
-    }, { coalesce: typing ? 'over:' + el.id + ':' + pid + ':' + key : null, parts: typing ? ['canvas', 'overlay', 'components'] : ['canvas', 'overlay', 'panel', 'components'] });
+  function typeText(r) {
+    if (r.instance) { var c = compById(r.comp); return t('type.instance', { name: c ? c.name : r.comp }); }
+    var s = t('type.' + r.type);
+    if (r.type === 'container') s += ' · ' + optLabel(r.layout);
+    return s;
   }
 
-  function resetOverride(el, pid, key) {
-    change(function () {
-      var ov = el.props.overrides || {};
-      if (ov[pid]) { delete ov[pid][key]; if (!Object.keys(ov[pid]).length) delete ov[pid]; }
-    });
-  }
-
-  function resetOverrides(el) {
-    change(function () { el.props.overrides = {}; });
-    status(t('status.reset'));
-  }
-
-  // renderComponentProps shows the parent being edited, with nothing
-  // of it selected: its name, its code, its size and where it is used.
-  function renderComponentProps(panel, comp) {
-    panel.appendChild(h('h2', {}, [h('span', { class: 'kind-tag comp', text: '◇ ' }), t('comp.editing')]));
-    panel.appendChild(h('p', { class: 'hint', text: t('comp.pageHint') }));
-    var name = h('input', { type: 'text', value: comp.name });
-    name.addEventListener('input', function () { change(function () { comp.name = name.value; }, { coalesce: 'cname:' + comp.id, parts: ['tabs', 'components'] }); });
-    panel.appendChild(field(t('comp.name'), name));
-    var code = h('input', { type: 'text', value: comp.code || '', spellcheck: 'false' });
-    code.addEventListener('input', function () { change(function () { comp.code = code.value; }, { coalesce: 'ccode:' + comp.id, parts: [] }); });
-    panel.appendChild(field(t('comp.code'), code));
-    if (comp.role === 'badge') panel.appendChild(h('p', { class: 'hint', text: t('comp.badgeNote', { word: comp.match }) }));
-    else if (comp.role) panel.appendChild(h('p', { class: 'hint', text: t('comp.roleNote', { role: t('comp.role.' + comp.role) }) }));
-    panel.appendChild(field(t('comp.size'), h('div', { class: 'row' }, [
-      numberInput(comp.w, function (v) { resize(v, comp.h); }, { min: 1, max: 400 }), h('span', { class: 'times', text: '×' }),
-      numberInput(comp.h, function (v) { resize(comp.w, v); }, { min: 1, max: 200 }),
-    ])));
-    var used = C.usage(doc(), comp.id);
-    panel.appendChild(h('h2', { text: t('comp.usedOn') + ' · ' + usesText(used.length) }));
-    var list = h('div', { class: 'used-on' });
-    used.forEach(function (s) {
-      list.appendChild(h('button', { text: s.name, onclick: function () { state.comp = null; switchScreen(s.id, true); } }));
-    });
-    panel.appendChild(list);
-    panel.appendChild(h('div', { class: 'buttons-row' }, [
-      h('button', { text: '← ' + t('comp.back'), onclick: function () { leaveComponent(); } }),
-      h('button', { text: t('comp.delete'), onclick: function () { deleteComponent(comp.id); } }),
-    ]));
-  }
-
-  function usesText(n) { return n === 0 ? t('comp.usesNone') : n === 1 ? t('comp.usesOne') : t('comp.usesN', { n: n }); }
-
-  function arrangeButtons() {
-    var b = function (action, label, title) { return h('button', { text: label, title: t(title), onclick: function () { act(action); } }); };
-    return h('div', { class: 'buttons-row' }, [
-      b('front', '⤒', 'arrange.front'), b('forward', '△', 'arrange.forward'), b('backward', '▽', 'arrange.backward'), b('back', '⤓', 'arrange.back'),
-      b('duplicate', '⎘', 'arrange.duplicate'), b('group', '⧉', 'arrange.group'), b('ungroup', '⧈', 'arrange.ungroup'),
-      b('lock', '🔒', 'arrange.lock'), b('hide', '◌', 'arrange.hide'), b('component', '◇', 'arrange.component'), b('delete', '⌫', 'arrange.delete'),
+  function actionsRow(rs) {
+    var one = rs.length === 1 ? rs[0] : null;
+    var btn = function (key, fn, show) { return show === false ? null : h('button', { text: t(key), onclick: fn }); };
+    return h('div', { class: 'acts props-acts' }, [
+      btn('act.hide', function () { toggleFlag('hidden'); }),
+      btn('act.delete', deleteSelected),
+      btn('act.addText', function () { addBlock('text'); }, !!one && one.type === 'container'),
+      btn('act.addBox', function () { addBlock('box'); }, !!one && one.type === 'container'),
+      btn('act.wrap', function () { wrapSelected('absolute'); }),
+      btn('act.wrapRow', function () { wrapSelected('row'); }),
+      btn('act.unwrap', unwrapSelected, !!one && one.type === 'container' && !one.instance),
+      btn('act.component', makeComponentOfSelection, !rs.some(inInstance)),
+      btn('act.detach', detachSelected, !!one && !!one.instance && !inInstanceOuter(one)),
     ]);
   }
 
+  function renderInstanceBox(panel, r) {
+    var c = compById(r.comp);
+    var inst = r.instance;
+    var nOv = Object.keys(inst.overrides || {}).length + Object.keys(inst.extra || {}).length;
+    panel.appendChild(h('div', { class: 'instance-box' }, [
+      h('div', {}, [h('span', { class: 'kind', text: '◇ ' }), t('inst.of', { name: c ? c.name : r.comp })]),
+      h('div', { class: 'acts' }, [
+        h('button', { text: t('inst.edit'), onclick: function () { editComponent(r.comp); } }),
+        h('button', { text: t('inst.resetAll', { n: nOv }), disabled: !nOv, onclick: function () { change(function () { C.resetInstance(inst); }); status(t('status.reset')); } }),
+      ]),
+    ]));
+    // The slots the component exposes: text an instance fills.
+    var slots = c ? C.slotsOf(doc(), c) : [];
+    if (slots.length) {
+      panel.appendChild(h('h2', { text: t('props.slots') }));
+      var flat = C.flatten([r]);
+      slots.forEach(function (sn) {
+        var sr = flat.filter(function (k) { return k.def === sn && (k.item === undefined || k.item === null); })[0];
+        if (!sr) return;
+        var inp = h('input', { type: 'text', value: C.plainOf(sr.text) === sr.text ? sr.text : sr.text });
+        inp.addEventListener('input', function () { change(function () { C.setProps(rOf(sr.path) || sr, { text: inp.value }, 'instance', L().place); }, { coalesce: 'slot:' + sr.path, parts: ['canvas', 'overlay'] }); });
+        panel.appendChild(field(sn.slot, inp, '', 'text', sr));
+      });
+    }
+  }
+
+  function renderComponentProps(panel, c) {
+    panel.appendChild(h('h2', { text: t('comp.editing') }));
+    panel.appendChild(h('p', { class: 'hint', text: t('comp.pageHint') }));
+    var name = h('input', { type: 'text', value: c.name });
+    name.addEventListener('input', function () { change(function () { c.name = name.value; }, { coalesce: 'cname:' + c.id, parts: ['tabs', 'components'] }); });
+    panel.appendChild(field(t('comp.name'), name));
+    if (c.code) panel.appendChild(field(t('comp.code'), h('div', { class: 'code', text: c.code })));
+    var used = C.usage(doc(), c.id);
+    panel.appendChild(field(t('comp.usedOn'), h('div', { class: 'used' }, used.length ? used.map(function (s) { return h('button', { class: 'chip', text: s.name, onclick: function () { switchScreen(s.id); } }); }) : [h('span', { class: 'hint', text: t('comp.usesNone') })])));
+    panel.appendChild(h('div', { class: 'acts' }, [
+      h('button', { text: t('comp.rename'), onclick: function () { renameComponent(c); } }),
+      h('button', { text: t('comp.duplicate'), onclick: function () { var k = null; change(function () { k = C.duplicateComponent(doc(), c); }); if (k) editComponent(k.id); } }),
+      c.builtin ? null : h('button', { text: t('comp.delete'), onclick: function () { deleteComponent(c); } }),
+      h('button', { text: t('comp.back'), onclick: leaveComponent }),
+    ]));
+  }
+
   function renderScreenProps(panel) {
-    var s = screen(), d = doc();
+    var s = place(), d = doc();
     panel.appendChild(h('p', { class: 'hint', text: t('props.none') }));
     panel.appendChild(h('h2', { text: t('props.screen') }));
     var name = h('input', { type: 'text', value: s.name });
@@ -1503,36 +1457,57 @@
     var title = h('input', { type: 'text', value: d.title });
     title.addEventListener('input', function () { change(function () { d.title = title.value; }, { coalesce: 'title', parts: [] }); });
     panel.appendChild(field(t('props.designTitle'), title));
+    panel.appendChild(h('h2', { text: t('props.howTo') }));
+    panel.appendChild(h('ul', { class: 'howto' }, ['howto.1', 'howto.2', 'howto.3', 'howto.4', 'howto.5'].map(function (k) { return h('li', { text: t(k) }); })));
   }
 
+  // resize changes the size of the screen; the instances that ran from
+  // edge to edge follow it, as broom's frame fills the terminal.
   function resize(cols, rows) {
-    // A parent may be as small as a cell; a screen is a terminal.
-    var lo = state.comp ? [1, 1] : [10, 5];
-    cols = Math.max(lo[0], Math.min(400, Math.round(cols)));
-    rows = Math.max(lo[1], Math.min(200, Math.round(rows)));
-    var s = screen();
-    change(function () { s.cols = cols; s.rows = rows; }, { coalesce: 'size:' + s.id, parts: ['canvas', 'overlay', 'tabs', 'sizebar'] });
+    if (state.comp) return;
+    cols = Math.max(10, Math.min(400, Math.round(cols)));
+    rows = Math.max(5, Math.min(200, Math.round(rows)));
+    var s = place();
+    change(function () {
+      s.nodes.forEach(function (n) {
+        if (n.type === 'instance' && n.x === 0 && n.sizeW === 'fixed' && n.w === s.cols) n.w = cols;
+        if (n.type === 'instance' && n.y + n.h === s.rows && n.h === 1) n.y = rows - 1;
+      });
+      s.cols = cols; s.rows = rows;
+    }, { coalesce: 'size:' + s.id, parts: null });
   }
 
-  function renderSizeBar() {
-    var s = screen();
+  function renderCanvasBar() {
+    var s = place();
     var key = s.cols + 'x' + s.rows;
     var preset = $('#size-preset');
     preset.value = ['80x24', '100x30', '120x40'].indexOf(key) >= 0 ? key : 'custom';
+    preset.disabled = !!state.comp;
     if (document.activeElement !== $('#size-cols')) $('#size-cols').value = s.cols;
     if (document.activeElement !== $('#size-rows')) $('#size-rows').value = s.rows;
+    $$('#mode-bar button').forEach(function (b) { b.classList.toggle('on', b.dataset.mode === state.mode); });
+    var sc = state.scope ? rOf(state.scope) : null;
+    var crumbs = $('#scope');
+    crumbs.innerHTML = '';
+    crumbs.appendChild(h('button', { text: s.isComponent ? '◇ ' + s.component.name : s.name, onclick: function () { state.scope = ''; state.sel = []; refresh(['overlay', 'layers', 'panel', 'canvasbar']); } }));
+    var chain = [];
+    for (var q = sc; q; q = q.parent) chain.unshift(q);
+    chain.forEach(function (q) {
+      crumbs.appendChild(h('span', { class: 'sep', text: '›' }));
+      crumbs.appendChild(h('button', { text: q.name + (q.item !== undefined && q.item !== null ? ' ' + (q.item + 1) : ''), onclick: function () { state.scope = q.path; state.sel = []; refresh(['overlay', 'layers', 'panel', 'canvasbar']); } }));
+    });
   }
 
   // ---------------------------------------------------------------
-  // Comments.
+  // Comments: pinned to a block (by its path) or a cell.
 
   function author() { return ($('#author').value || '').trim(); }
 
-  function startDraft(cell, el) {
-    var s = screen();
-    if (cell.x < 0 || cell.y < 0 || cell.x >= s.cols || cell.y >= s.rows) return;
-    var anchor = el && el.type !== 'capture' ? { element: el.id } : { x: cell.x, y: cell.y };
-    state.draft = { screenId: s.id, anchor: anchor };
+  function startDraft(cell, got) {
+    var p = L().place;
+    if (cell.x < 0 || cell.y < 0 || cell.x >= p.cols || cell.y >= p.rows) return;
+    var anchor = got && got.r.type !== 'capture' ? { node: got.r.path } : { x: cell.x, y: cell.y };
+    state.draft = { placeId: p.id, anchor: anchor };
     state.activeComment = null;
     setPanel('comments');
     refresh(['overlay', 'comments']);
@@ -1542,44 +1517,37 @@
 
   function openComment(id, flash) {
     var found = null;
-    places().forEach(function (s) { s.comments.forEach(function (c) { if (c.id === id) found = { s: s, c: c }; }); });
+    places().forEach(function (s) { (s.comments || []).forEach(function (c) { if (c.id === id) found = { s: s, c: c }; }); });
     if (!found) return;
-    if (found.s.isComponent) {
-      if (state.comp !== found.s.component.id) { state.comp = found.s.component.id; state.sel = []; zoomFit(); }
-    } else if (found.s.id !== state.screenId || state.comp) { state.comp = null; state.screenId = found.s.id; state.sel = []; zoomFit(); }
+    if (found.s.isComponent) { if (state.comp !== found.s.component.id) { state.comp = found.s.component.id; state.sel = []; state.scope = ''; state.L = null; zoomFit(); } }
+    else if (found.s.id !== state.screenId || state.comp) { state.comp = null; state.screenId = found.s.id; state.sel = []; state.scope = ''; state.L = null; zoomFit(); }
     state.activeComment = id;
-    if (found.c.anchor.element && byId(found.c.anchor.element)) state.sel = [found.c.anchor.element];
-    if (flash) {
-      state.flashPin = id;
-      setTimeout(function () { if (state.flashPin === id) { state.flashPin = null; } }, 1900);
-    }
+    var a = found.c.anchor || {};
+    if (a.node !== undefined && rOf(a.node)) { state.sel = [a.node]; state.scope = parentPath(rOf(a.node)); }
+    if (flash) { state.flashPin = id; setTimeout(function () { if (state.flashPin === id) state.flashPin = null; }, 1900); }
     setPanel('comments');
     refresh();
-    // Bring the pin into view.
     var pin = $('.pin[data-comment="' + id + '"]');
     if (pin && pin.scrollIntoView) pin.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
   }
 
   function anchorLabel(s, c) {
-    if (c.anchor.element) {
-      var el = byId(c.anchor.element, s);
-      return el ? t('comments.onElement', { name: el.name }) : t('comments.onGone');
+    var a = c.anchor || {};
+    if (a.node !== undefined) {
+      var r = s === L().place || (s.id === L().place.id) ? rOf(a.node) : null;
+      return r ? t('comments.onElement', { name: r.name }) : t('comments.onPath', { path: a.node });
     }
-    return t('comments.onCell', { x: c.anchor.x, y: c.anchor.y }) + (c.anchor.was ? ' (' + c.anchor.was + ')' : '');
+    return t('comments.onCell', { x: a.x, y: a.y });
   }
 
-  function when(iso) {
-    try { return new Date(iso).toLocaleString(I.lang(), { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return iso; }
-  }
+  function when(iso) { try { return new Date(iso).toLocaleString(I.lang(), { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return iso; } }
 
   function renderComments() {
     var panel = $('#panel-comments');
     panel.innerHTML = '';
-    var d = doc();
     var open = 0;
-    places().forEach(function (s) { s.comments.forEach(function (c) { if (!c.resolved) open++; }); });
+    places().forEach(function (s) { (s.comments || []).forEach(function (c) { if (!c.resolved) open++; }); });
     $('#comment-count').textContent = open ? String(open) : '';
-
     var filters = h('div', { class: 'filters' });
     [['open', 'comments.open'], ['resolved', 'comments.resolved'], ['all', 'comments.all']].forEach(function (f) {
       filters.appendChild(h('button', { class: state.commentFilter === f[0] ? 'on' : '', text: t(f[1]), onclick: function () { state.commentFilter = f[0]; refresh(['comments', 'overlay']); } }));
@@ -1588,10 +1556,9 @@
     all.addEventListener('change', function () { state.allScreens = all.checked; renderComments(); });
     filters.appendChild(h('label', {}, [all, t('comments.allScreens')]));
     panel.appendChild(filters);
-
     if (!author()) panel.appendChild(h('div', { class: 'notice', text: t('comments.needName') }));
-
-    if (state.draft && state.draft.screenId === screen().id) {
+    var cur = L().place;
+    if (state.draft && state.draft.placeId === cur.id) {
       var ta = h('textarea', { placeholder: t('comments.write') });
       var post = function () {
         var text = ta.value.trim();
@@ -1601,23 +1568,19 @@
         var c = { id: C.uid('c'), anchor: draft.anchor, resolved: false, thread: [{ id: C.uid('m'), author: author(), text: text, at: new Date().toISOString() }] };
         state.draft = null;
         state.activeComment = c.id;
-        change(function () { screen().comments.push(c); });
+        change(function () { placeComments(place()).push(c); });
       };
       ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) post(); if (e.key === 'Escape') { state.draft = null; refresh(['overlay', 'comments']); } });
       panel.appendChild(h('div', { class: 'thread draft active' }, [
-        h('div', { class: 'where' }, [h('span', { class: 'badge', text: '+' }), anchorLabel(screen(), state.draft)]),
+        h('div', { class: 'where' }, [h('span', { class: 'badge', text: '+' }), anchorLabel(cur, state.draft)]),
         ta,
-        h('div', { class: 'acts' }, [
-          h('button', { class: 'on', text: t('comments.send'), onclick: post }),
-          h('button', { text: t('comments.cancel'), onclick: function () { state.draft = null; refresh(['overlay', 'comments']); } }),
-        ]),
+        h('div', { class: 'acts' }, [h('button', { class: 'on', text: t('comments.send'), onclick: post }), h('button', { text: t('comments.cancel'), onclick: function () { state.draft = null; refresh(['overlay', 'comments']); } })]),
       ]));
     }
-
     var shown = 0;
     places().forEach(function (s) {
-      if (!state.allScreens && s.id !== screen().id) return;
-      s.comments.forEach(function (c, i) {
+      if (!state.allScreens && s.id !== cur.id) return;
+      (s.comments || []).forEach(function (c, i) {
         if (state.commentFilter === 'open' && c.resolved) return;
         if (state.commentFilter === 'resolved' && !c.resolved) return;
         shown++;
@@ -1631,19 +1594,13 @@
         reply.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) sendReply(); });
         reply.addEventListener('click', function (e) { e.stopPropagation(); });
         var box = h('div', { class: 'thread' + (c.resolved ? ' resolved' : '') + (state.activeComment === c.id ? ' active' : ''), 'data-thread': c.id }, [
-          h('div', { class: 'where' }, [
-            h('span', { class: 'badge', text: String(i + 1) }),
-            h('span', { text: anchorLabel(s, c) }),
-            state.allScreens ? h('span', { class: 'screen-tag', text: '· ' + (s.isComponent ? t('comments.onComponent', { name: s.name }) : s.name) }) : null,
-          ]),
-        ].concat(c.thread.map(function (m) {
-          return h('div', { class: 'msg' }, [h('span', { class: 'who', text: m.author || t('comments.someone') }), h('span', { class: 'when', text: when(m.at) }), h('div', { class: 'text', text: m.text })]);
-        })).concat([
+          h('div', { class: 'where' }, [h('span', { class: 'badge', text: String(i + 1) }), h('span', { text: anchorLabel(s, c) }), state.allScreens ? h('span', { class: 'screen-tag', text: '· ' + (s.isComponent ? t('comments.onComponent', { name: s.component.name }) : s.name) }) : null]),
+        ].concat(c.thread.map(function (m) { return h('div', { class: 'msg' }, [h('span', { class: 'who', text: m.author || t('comments.someone') }), h('span', { class: 'when', text: when(m.at) }), h('div', { class: 'text', text: m.text })]); })).concat([
           state.activeComment === c.id ? reply : null,
           h('div', { class: 'acts' }, [
             state.activeComment === c.id ? h('button', { text: t('comments.sendReply'), onclick: function (e) { e.stopPropagation(); sendReply(); } }) : null,
             h('button', { text: t(c.resolved ? 'comments.reopen' : 'comments.resolve'), onclick: function (e) { e.stopPropagation(); change(function () { c.resolved = !c.resolved; }); } }),
-            h('button', { text: t('comments.delete'), onclick: function (e) { e.stopPropagation(); change(function () { s.comments = s.comments.filter(function (x) { return x.id !== c.id; }); }); } }),
+            h('button', { text: t('comments.delete'), onclick: function (e) { e.stopPropagation(); change(function () { var list = s.isComponent ? s.component.comments : s.comments; list.splice(list.indexOf(c), 1); }); } }),
           ]),
         ]));
         box.addEventListener('click', function () { if (state.activeComment !== c.id) openComment(c.id, true); });
@@ -1664,39 +1621,38 @@
   }
 
   function setZoom(z) {
-    state.zoom = Math.max(0.4, Math.min(3, Math.round(z * 20) / 20));
+    state.zoom = Math.max(0.3, Math.min(4, Math.round(z * 20) / 20));
     $('#zoom-label').textContent = Math.round(state.zoom * 100) + '%';
     refresh(['canvas', 'overlay']);
   }
 
   function zoomFit() {
     var vp = $('#viewport');
-    var s = screen();
-    if (!s || !vp.clientWidth) return;
-    var z = Math.min((vp.clientWidth - 64) / (s.cols * CW), (vp.clientHeight - 64) / (s.rows * CH));
-    setZoom(Math.min(Math.max(z, 0.4), 2));
+    var p = place();
+    if (!p || !vp.clientWidth) return;
+    var z = Math.min((vp.clientWidth - 64) / (p.cols * CW), (vp.clientHeight - 64) / (p.rows * CH));
+    setZoom(Math.min(Math.max(z, 0.3), 3));
   }
 
-  // refresh draws again what changed; parts names which (all when not
-  // given). The panel the user types in is left alone while typing.
   function refresh(parts) {
     if (!state.doc) return;
     var all = !parts;
     var has = function (p) { return all || parts.indexOf(p) >= 0; };
+    if (has('canvas') || all || !state.L) drawCanvas();
     if (has('tabs')) renderTabs();
-    if (has('canvas') && !state.preview) drawCanvas();
     if (has('overlay')) renderOverlay();
     if (has('layers')) renderLayers();
     if (has('components')) renderComponents();
     else if (has('panel')) { markTabs(); $$('#components li').forEach(function (li) { li.classList.toggle('lit', li.dataset.comp === litComp()); }); }
-    if (has('panel') || all) renderProps();
+    if (has('panel')) renderProps();
     if (has('comments') || all) renderComments();
-    if (has('sizebar') || all) renderSizeBar();
+    renderCanvasBar();
     $('[data-action=undo]').disabled = !history.undo.length;
     $('[data-action=redo]').disabled = !history.redo.length;
     $('#theme-button').textContent = t(doc().theme === 'light' ? 'theme.light' : 'theme.dark');
     $$('.tool').forEach(function (b) { b.classList.toggle('on', b.dataset.tool === state.tool); });
     $('#stage').classList.toggle('commenting', state.tool === 'comment');
+    $('#stage').classList.toggle('mode-instance', state.mode === 'instance');
     if (all) renderNotice();
     setSaveStatus();
   }
@@ -1707,8 +1663,6 @@
     $$('[data-title]').forEach(function (el) { el.title = t(el.dataset.title); });
     $('#author').placeholder = t('author.placeholder');
     $('#lang-button').textContent = t('lang.switch');
-    $('#preview-label').textContent = t(state.preview ? 'preview.stop' : 'preview.play');
-    renderPalette();
     renderShipped();
     refresh();
   }
@@ -1716,9 +1670,7 @@
   function renderShipped() {
     var box = $('#shipped-list');
     box.innerHTML = '';
-    (window.BROOM_CAPTURES || []).forEach(function (cap) {
-      box.appendChild(h('button', { text: cap.name, onclick: function () { closeMenus(); importShipped(cap); } }));
-    });
+    (window.BROOM_CAPTURES || []).forEach(function (cap) { box.appendChild(h('button', { text: cap.name, onclick: function () { closeMenus(); importShipped(cap); } })); });
   }
 
   function closeMenus() { $$('.menu').forEach(function (m) { m.classList.remove('open'); }); }
@@ -1732,24 +1684,26 @@
     status(t('status.exported', { name: name }));
   }
 
+  function exportTree() {
+    var name = slug(doc().title) + '-tree.json';
+    download(name, new Blob([JSON.stringify(C.exportTree(doc()), null, 1)], { type: 'application/json' }));
+    status(t('status.exported', { name: name }));
+  }
+
   function exportPNG() {
-    var s = screen();
+    var lay = L();
+    var p = lay.place;
     var scale = 2;
     var canvas = document.createElement('canvas');
-    canvas.width = Math.round(s.cols * CW * scale);
-    canvas.height = Math.round(s.rows * CH * scale);
-    var grid = C.render(s, { mode: doc().theme, assets: doc().assets, lib: lib() });
-    drawGrid(canvas.getContext('2d'), grid, scale, doc().theme);
-    var name = slug(s.name) + '.png';
+    canvas.width = Math.round(p.cols * CW * scale);
+    canvas.height = Math.round(p.rows * CH * scale);
+    drawGrid(canvas.getContext('2d'), lay.grid, scale, doc().theme);
+    var name = slug(p.name || (p.component && p.component.name)) + '.png';
     canvas.toBlob(function (blob) { download(name, blob); status(t('status.exported', { name: name })); });
   }
 
   // ---------------------------------------------------------------
-  // Commands and keys.
-
-  // ---------------------------------------------------------------
-  // A design made from what the designer shipped before: it says so,
-  // and offers today's screens and components.
+  // Today's broom.
 
   function laterKey() { return C.shippedBase() + '|' + (doc().created || ''); }
 
@@ -1766,10 +1720,10 @@
       d.base = u.base;
       d.components = u.components;
       d.screens = u.screens;
-      // The captures of before stay while undo may bring them back.
       d.assets = Object.assign({}, d.assets, u.assets);
       state.comp = null;
       state.sel = [];
+      state.scope = '';
       state.draft = null;
       state.activeComment = null;
       if (!d.screens.some(function (s) { return s.id === state.screenId; })) state.screenId = d.screens[0].id;
@@ -1778,14 +1732,14 @@
     status(t('status.updated', res.report));
   }
 
+  // ---------------------------------------------------------------
+  // Commands and keys.
+
   function act(action) {
     closeMenus();
     switch (action) {
       case 'update-broom': updateToBroom(); break;
-      case 'update-later':
-        try { localStorage.setItem(LATER, laterKey()); } catch (e) { /* private mode */ }
-        renderNotice();
-        break;
+      case 'update-later': try { localStorage.setItem(LATER, laterKey()); } catch (e) { /* private mode */ } renderNotice(); break;
       case 'new-broom': setDoc(fromBroom()); state.fileHandle = null; state.fileName = null; touched(); break;
       case 'new-blank': setDoc(blankDoc()); state.fileHandle = null; state.fileName = null; touched(); break;
       case 'open': open(); break;
@@ -1793,24 +1747,28 @@
       case 'save-as': saveAs(); break;
       case 'import-file': $('#file-import').click(); break;
       case 'export-brief': exportBrief(); break;
+      case 'export-tree': exportTree(); break;
       case 'export-png': exportPNG(); break;
       case 'undo': undo(); break;
       case 'redo': redo(); break;
-      case 'preview': togglePreview(); break;
       case 'theme': change(function () { doc().theme = doc().theme === 'light' ? 'dark' : 'light'; }); break;
       case 'lang': I.set(I.lang() === 'ru' ? 'en' : 'ru'); applyLanguage(); break;
       case 'zoom-in': setZoom(state.zoom + 0.1); break;
       case 'zoom-out': setZoom(state.zoom - 0.1); break;
       case 'zoom-fit': zoomFit(); break;
-      case 'forward': case 'backward': case 'front': case 'back': arrange(action); break;
-      case 'group': group(true); break;
-      case 'ungroup': group(false); break;
+      case 'add-text': addBlock('text'); break;
+      case 'add-box': addBlock('box'); break;
+      case 'add-row': addBlock('row'); break;
+      case 'add-column': addBlock('column'); break;
+      case 'wrap': wrapSelected('absolute'); break;
+      case 'unwrap': unwrapSelected(); break;
       case 'duplicate': duplicateSelected(); break;
       case 'delete': deleteSelected(); break;
-      case 'lock': toggleFlag('locked'); break;
       case 'component': makeComponentOfSelection(); break;
       case 'detach': detachSelected(); break;
+      case 'reset': resetSelected(); break;
       case 'hide': toggleFlag('hidden'); break;
+      case 'lock': toggleFlag('locked'); break;
     }
   }
 
@@ -1827,16 +1785,36 @@
     if (mod && k === 'd') { e.preventDefault(); duplicateSelected(); return; }
     if (mod && e.altKey && e.code === 'KeyK') { e.preventDefault(); makeComponentOfSelection(); return; }
     if (mod && e.altKey && e.code === 'KeyB') { e.preventDefault(); detachSelected(); return; }
-    if (mod && (k === 'g' || k === 'G')) { e.preventDefault(); group(!e.shiftKey); return; }
-    if (mod && k === 'a') { e.preventDefault(); state.sel = screen().elements.filter(function (x) { return !x.hidden && !x.locked; }).map(function (x) { return x.id; }); refresh(['overlay', 'layers', 'panel']); return; }
-    if (mod && (k === ']' || k === '}')) { e.preventDefault(); arrange(e.altKey ? 'front' : 'forward'); return; }
-    if (mod && (k === '[' || k === '{')) { e.preventDefault(); arrange(e.altKey ? 'back' : 'backward'); return; }
+    if (mod && e.altKey && e.code === 'KeyG') { e.preventDefault(); wrapSelected('row'); return; }
+    if (mod && (k === 'g' || k === 'G')) { e.preventDefault(); if (e.shiftKey) unwrapSelected(); else wrapSelected('absolute'); return; }
+    if (mod && k === 'a') {
+      e.preventDefault();
+      state.sel = L().flat.filter(function (r) { return parentPath(r) === state.scope && pickable(r); }).map(function (r) { return r.path; });
+      refresh(['overlay', 'layers', 'panel']);
+      return;
+    }
     if (mod) return;
     if (k === 'Escape') {
-      if (state.preview) togglePreview(false);
-      else if (state.draft) { state.draft = null; refresh(['overlay', 'comments']); }
-      else if (state.comp && !state.sel.length) leaveComponent();
-      else { state.sel = []; state.activeComment = null; state.tool = 'select'; refresh(['overlay', 'layers', 'panel', 'comments']); }
+      if (state.draft) { state.draft = null; refresh(['overlay', 'comments']); return; }
+      if (state.sel.length) {
+        // Out one level: the container the selection is in.
+        var r = selected()[0];
+        var up = r && r.parent ? r.parent : null;
+        state.sel = up ? [up.path] : [];
+        state.scope = up ? parentPath(up) : '';
+      } else if (state.scope) {
+        var sc = rOf(state.scope);
+        state.sel = sc ? [sc.path] : [];
+        state.scope = sc ? parentPath(sc) : '';
+      } else if (state.comp) { leaveComponent(); return; }
+      state.tool = 'select';
+      refresh(['overlay', 'layers', 'panel']);
+      return;
+    }
+    if (k === 'Enter') {
+      var cur = selected()[0];
+      if (cur && cur.kids && cur.kids.length) { state.scope = cur.path; state.sel = [cur.kids[0].path]; refresh(['overlay', 'layers', 'panel']); e.preventDefault(); }
+      else if (cur && cur.type === 'text') { var ta = $('#panel-props textarea[data-main]'); if (ta) { e.preventDefault(); ta.focus(); ta.select(); } }
       return;
     }
     if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); deleteSelected(); return; }
@@ -1847,90 +1825,72 @@
     if (k === 'ArrowDown') { e.preventDefault(); nudge(0, step); return; }
     if (k === 'c' || k === 'C') { state.tool = state.tool === 'comment' ? 'select' : 'comment'; refresh(['overlay']); return; }
     if (k === 'v' || k === 'V') { state.tool = 'select'; refresh(['overlay']); return; }
-    if (k === 'p' || k === 'P') { togglePreview(); return; }
+    if (k === 'm' || k === 'M') { setMode(state.mode === 'master' ? 'instance' : 'master'); return; }
+    if (k === 't' || k === 'T') { addBlock('text'); return; }
+    if (k === 'h' || k === 'H') { toggleFlag('hidden'); return; }
     if (k === '+' || k === '=') { setZoom(state.zoom + 0.1); return; }
     if (k === '-') { setZoom(state.zoom - 0.1); return; }
-    if (k === '0') { zoomFit(); }
+    if (k === '0') zoomFit();
   }
 
   function bind() {
     document.addEventListener('keydown', onKey);
     $$('[data-action]').forEach(function (b) { b.addEventListener('click', function () { act(b.dataset.action); }); });
-    $$('[data-align]').forEach(function (b) { b.addEventListener('click', function () { align(b.dataset.align); }); });
+    $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
     $$('.tool').forEach(function (b) { b.addEventListener('click', function () { state.tool = b.dataset.tool; refresh(['overlay']); }); });
     $$('.panel-tabs button').forEach(function (b) { b.addEventListener('click', function () { setPanel(b.dataset.panel); }); });
     $$('.menu-button').forEach(function (b) {
-      b.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var m = b.parentNode, was = m.classList.contains('open');
-        closeMenus();
-        if (!was) m.classList.add('open');
-      });
+      b.addEventListener('click', function (e) { e.stopPropagation(); var m = b.parentNode, was = m.classList.contains('open'); closeMenus(); if (!was) m.classList.add('open'); });
     });
     document.addEventListener('click', function (e) { if (!e.target.closest('.menu')) closeMenus(); });
-
     var ov = $('#overlay');
     ov.addEventListener('pointerdown', onPointerDown);
     ov.addEventListener('pointermove', onPointerMove);
     ov.addEventListener('pointerup', onPointerUp);
     ov.addEventListener('pointercancel', onPointerUp);
-    ov.addEventListener('dblclick', onDoubleClick);
-    ov.addEventListener('pointerleave', function () { if (state.hoverId && !state.gesture) { state.hoverId = null; renderOverlay(); } $('#status-cell').textContent = ''; });
-
+    ov.addEventListener('pointerleave', function () { if (state.hover && !state.gesture) { state.hover = null; renderOverlay(); } $('#status-cell').textContent = ''; });
     var stage = $('#stage');
     stage.addEventListener('dragover', function (e) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
     stage.addEventListener('drop', function (e) {
       var data = e.dataTransfer.getData('text/plain') || '';
-      if (data.indexOf('comp:') === 0) { e.preventDefault(); addInstance(data.slice(5), cellAt(e)); return; }
-      if (data.indexOf('broom:') !== 0) return;
-      e.preventDefault();
-      addElement(data.slice(6), cellAt(e));
+      if (data.indexOf('comp:') === 0) { e.preventDefault(); addInstance(data.slice(5), cellAt(e)); }
     });
-
-    $('#author').addEventListener('input', function () {
-      try { localStorage.setItem(AUTHOR, author()); } catch (e) { /* private mode */ }
-      renderComments();
-    });
-
-    $('#file-open').addEventListener('change', function (e) {
-      var f = e.target.files[0];
-      if (!f) return;
-      f.text().then(function (text) { loadText(text, f.name, null); });
-      e.target.value = '';
-    });
-    $('#file-import').addEventListener('change', function (e) {
-      var f = e.target.files[0];
-      if (!f) return;
-      f.text().then(function (text) { importText(text, f.name); });
-      e.target.value = '';
-    });
-
-    $('#size-preset').addEventListener('change', function () {
-      var v = $('#size-preset').value;
-      if (v === 'custom') { $('#size-cols').focus(); return; }
-      var p = v.split('x');
-      resize(+p[0], +p[1]);
-      zoomFit();
-    });
-    $('#size-cols').addEventListener('change', function () { resize(+$('#size-cols').value, screen().rows); });
-    $('#size-rows').addEventListener('change', function () { resize(screen().cols, +$('#size-rows').value); });
+    $('#author').addEventListener('input', function () { try { localStorage.setItem(AUTHOR, author()); } catch (e) { /* private mode */ } renderComments(); });
+    $('#file-open').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; f.text().then(function (text) { loadText(text, f.name, null); }); e.target.value = ''; });
+    $('#file-import').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; f.text().then(function (text) { importText(text, f.name); }); e.target.value = ''; });
+    $('#size-preset').addEventListener('change', function () { var v = $('#size-preset').value; if (v === 'custom') { $('#size-cols').focus(); return; } var p = v.split('x'); resize(+p[0], +p[1]); zoomFit(); });
+    $('#size-cols').addEventListener('change', function () { resize(+$('#size-cols').value, place().rows); });
+    $('#size-rows').addEventListener('change', function () { resize(place().cols, +$('#size-rows').value); });
     window.addEventListener('resize', function () { zoomFit(); });
     window.addEventListener('beforeunload', function () { clearTimeout(autosaveTimer); autosave(); });
   }
 
   // ---------------------------------------------------------------
-  // Start: the design of last time, or broom's screens.
+  // Start: the design of last time (of any older version too, brought
+  // up to this one, its old text kept aside), or broom's screens.
 
   function start() {
     I.init();
+    measureCell();
     try { $('#author').value = localStorage.getItem(AUTHOR) || ''; } catch (e) { /* private mode */ }
+    try { state.mode = localStorage.getItem(MODE) === 'instance' ? 'instance' : 'master'; } catch (e) { /* private mode */ }
     bind();
-    var restored = false;
+    var restored = false, migrated = null;
     try {
       var saved = localStorage.getItem(STORE);
-      if (saved) { state.doc = C.load(saved); restored = true; }
+      if (saved) {
+        var old = JSON.parse(saved);
+        if (old && old.version < C.VERSION) {
+          // Keep the old design as it was, before anything is written over it.
+          if (!localStorage.getItem(BACKUP)) localStorage.setItem(BACKUP, saved);
+        }
+        state.doc = C.load(saved);
+        migrated = state.doc.migrated || null;
+        restored = true;
+      }
     } catch (e) {
       state.doc = null;
+      status(t('status.loadFailed', { error: e.message }));
     }
     if (!state.doc) state.doc = fromBroom();
     state.screenId = state.doc.screens[0].id;
@@ -1941,11 +1901,15 @@
     setPanel('props');
     applyLanguage();
     zoomFit();
-    if (restored) status(t('status.restored'));
+    if (migrated) { autosave(); status(t('status.migratedAutosave', migrated)); }
+    else if (restored) status(t('status.restored'));
     else autosave();
-    // For tests and the curious: the page's state.
-    window.BroomDesigner = { state: state, history: history, change: change, refresh: refresh, act: act, importText: importText, loadText: loadText, fileText: fileText,
-      updateToBroom: updateToBroom, editComponent: editComponent, leaveComponent: leaveComponent, addInstance: addInstance, switchScreen: switchScreen, screen: screen, undo: undo, redo: redo, brief: function () { return C.brief(doc()); } };
+    window.BroomDesigner = {
+      state: state, history: history, change: change, refresh: refresh, act: act, importText: importText, loadText: loadText, fileText: fileText,
+      updateToBroom: updateToBroom, editComponent: editComponent, leaveComponent: leaveComponent, addInstance: addInstance, switchScreen: switchScreen,
+      place: place, layout: layout, undo: undo, redo: redo, setMode: setMode, cell: function () { return { w: CW, h: CH }; },
+      brief: function () { return C.brief(doc()); }, tree: function () { return C.exportTree(doc()); },
+    };
   }
 
   start();

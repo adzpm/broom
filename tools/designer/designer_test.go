@@ -8,7 +8,8 @@
 // -update the tests fail when the theme, a capture or the page's file
 // of captures is not what the interface draws now, so that the designer
 // cannot fall behind. When node is installed, the tests also run the
-// page's own tests (test/core.test.js) with it.
+// page's own tests (test/*.test.js) with it, and compare what the page
+// draws with the captures cell by cell (cells_test.go).
 package designer
 
 import (
@@ -605,16 +606,18 @@ func fixtures(t *testing.T) string {
 	return path
 }
 
-// TestThePage runs the page's own tests (test/core.test.js) when node
-// is installed: loading and saving a design, importing captures, and
-// drawing what the interface draws.
+// TestThePage runs the page's own tests when node is installed: the
+// model of version 5 (test/core.test.js: the import, components and
+// overrides, files, migration, the brief) and the designer of version 4
+// that opens older files (test/legacy.test.js).
 func TestThePage(t *testing.T) {
 	node, err := exec.LookPath("node")
 	if err != nil {
 		t.Skip("node is not installed: the page's own tests are skipped")
 	}
 
-	cmd := exec.CommandContext(t.Context(), node, "--test", filepath.Join("test", "core.test.js"))
+	cmd := exec.CommandContext(t.Context(), node, "--test",
+		filepath.Join("test", "core.test.js"), filepath.Join("test", "legacy.test.js"))
 	cmd.Env = append(os.Environ(), "BROOM_DESIGNER_FIXTURES="+fixtures(t))
 
 	out, err := cmd.CombinedOutput()

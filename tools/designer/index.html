@@ -30,6 +30,7 @@
     <button class="menu-button" data-t="menu.export"></button>
     <div class="menu-list">
       <button data-action="export-brief" data-t="export.brief"></button>
+      <button data-action="export-tree" data-t="export.tree"></button>
       <button data-action="export-png" data-t="export.png"></button>
       <button data-action="save-as" data-t="export.json"></button>
     </div>
@@ -41,8 +42,6 @@
   <div class="sep"></div>
   <button class="tool" data-tool="select" data-title="tool.select">⬚</button>
   <button class="tool" data-tool="comment" data-title="tool.comment">✎</button>
-  <div class="sep"></div>
-  <button class="play" data-action="preview"><span class="dot"></span><span id="preview-label" data-t="preview.play"></span></button>
 
   <div class="spacer"></div>
   <button class="pill" data-action="theme" id="theme-button"></button>
@@ -64,8 +63,13 @@
       <p class="hint" data-t="comp.hint"></p>
     </section>
     <section>
-      <h2 data-t="panel.elements"></h2>
-      <div class="palette" id="palette"></div>
+      <h2 data-t="panel.add"></h2>
+      <div class="palette" id="palette">
+        <button data-action="add-text"><span class="glyph">Aa</span><span data-t="add.text"></span></button>
+        <button data-action="add-box"><span class="glyph">▢</span><span data-t="add.box"></span></button>
+        <button data-action="add-row"><span class="glyph">⇥</span><span data-t="add.row"></span></button>
+        <button data-action="add-column"><span class="glyph">⇩</span><span data-t="add.column"></span></button>
+      </div>
       <p class="hint" data-t="panel.addHint"></p>
     </section>
     <section class="grow">
@@ -88,29 +92,24 @@
       <span class="times">×</span>
       <input id="size-rows" type="number" min="5" max="200" class="num" aria-label="rows">
       <div class="sep"></div>
-      <div class="align" id="align-bar">
-        <button data-align="left" data-title="align.left">⇤</button>
-        <button data-align="center" data-title="align.center">↔</button>
-        <button data-align="right" data-title="align.right">⇥</button>
-        <button data-align="top" data-title="align.top">⤒</button>
-        <button data-align="middle" data-title="align.middle">↕</button>
-        <button data-align="bottom" data-title="align.bottom">⤓</button>
+      <div class="seg mode" id="mode-bar" data-title="mode.title">
+        <button data-mode="master" data-t="mode.masterBar"></button>
+        <button data-mode="instance" data-t="mode.instanceBar"></button>
       </div>
       <div class="sep"></div>
-      <button data-action="backward" data-title="arrange.backward">▽</button>
-      <button data-action="forward" data-title="arrange.forward">△</button>
-      <button data-action="group" data-title="arrange.group">⧉</button>
-      <button data-action="ungroup" data-title="arrange.ungroup">⧈</button>
-      <button data-action="duplicate" data-title="arrange.duplicate">⎘</button>
-      <button data-action="component" data-title="arrange.component">◇</button>
-      <button data-action="detach" data-title="inst.detach">◈</button>
-      <button data-action="delete" data-title="arrange.delete">⌫</button>
+      <button data-action="wrap" data-title="act.wrapKey">⧉</button>
+      <button data-action="unwrap" data-title="act.unwrapKey">⧈</button>
+      <button data-action="component" data-title="act.componentKey">◇</button>
+      <button data-action="detach" data-title="act.detachKey">◈</button>
+      <button data-action="reset" data-title="act.resetKey">↺</button>
+      <button data-action="delete" data-title="act.deleteKey">⌫</button>
       <div class="spacer"></div>
       <button data-action="zoom-out" data-title="zoom.out">−</button>
       <span id="zoom-label" class="zoom-label">100%</span>
       <button data-action="zoom-in" data-title="zoom.in">+</button>
       <button data-action="zoom-fit" data-t="zoom.fit"></button>
     </div>
+    <div class="scope-bar" id="scope"></div>
     <div class="viewport" id="viewport">
       <div class="stage" id="stage">
         <canvas id="screen"></canvas>
@@ -142,7 +141,13 @@
 
 <script src="js/theme.js"></script>
 <script src="js/captures.js"></script>
+<script src="js/legacy.js"></script>
 <script src="js/core.js"></script>
+<script src="js/import.js"></script>
+<script src="js/library.js"></script>
+<script src="js/doc.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/brief.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 </body>
