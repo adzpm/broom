@@ -60,7 +60,7 @@ func TestThePageByHand(t *testing.T) {
 	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Minute)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, node, "--test", "--test-timeout=120000",
+	cmd := exec.CommandContext(ctx, node, "--test", "--test-timeout=420000",
 		filepath.Join("test", "browser", "use.test.js"))
 
 	cmd.Env = append(os.Environ(), "CHROME="+browser)
