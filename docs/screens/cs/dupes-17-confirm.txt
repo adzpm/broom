@@ -1,0 +1,24 @@
+ BROOM   DUPLICITNÍ SOUBORY                                PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PŘESUNOUT 7 KOPIÍ NAVÍC DO KOŠE · ≈ 66 MB
+  Jedna kopie každého zůstává, kde je. Těsně před přesunem se kopie ještě
+  jednou porovná bajt po bajtu s tou, která zůstává.
+
+  zůstává            ~/Movies/trip-2024.mov
+  do Koše     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+  do Koše     25 MB  ~/Downloads/trip-2024 (1).mov
+
+  zůstává            ~/Pictures/2023/IMG_0412.heic
+  do Koše    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  do Koše    3,2 MB  ~/Downloads/IMG_0412.heic
+  do Koše    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+
+  zůstává            ~/Music/01 intro (hard link).flac
+  Řádky 1 až 10 z 14. Šipkami rolujte, abyste viděli všechny.
+
+  ┏━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  DO KOŠE ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━┛   └─────────┘
+
+  y  ano, do Koše   n/esc  zpět   ?  nápověda

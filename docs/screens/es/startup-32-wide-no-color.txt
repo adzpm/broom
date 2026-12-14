@@ -1,6 +1,6 @@
 
  INICIO     ~  PRUEBAS                                                                      d  desactivar      ?  ayuda
- VOLUMEN    150 GB libres de 494 GB                                                         e  activar
+ VOLUMEN    163 GB libres de 494 GB                                                         e  activar
  ÚLTIMA VEZ aún no                                                                          x  quitar rotos
  AHORA      Ítems de inicio · 24 elementos · leído en 0,0s                                  enter  detalles
  ◻ ▾ Tus agentes de lanzamiento                    1 elemento│   com.example.cloud · agente de lanzamiento para todos
@@ -12,8 +12,8 @@
                                                              │             t
                                                              │   Firma     sin firmar
                                                              │   broom no cambia este. Actívalo o desactívalo en
-                                                             │   Ajustes del Sistema > General > Ítems de inicio de
-                                                             │   sesión y extensiones (o lo abre).
+                                                             │   Ajustes del Sistema > General > Ítems de inicio y
+                                                             │   extensiones (o lo abre).
                                                              │
                                                              │   LISTA DE PROPIEDADES
                                                              │   Label: com.example.cloud

@@ -1,0 +1,24 @@
+ BROOM   GROTE EN OUDE BESTANDEN                              SANDBOX  BEVESTIG
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 ONDERDEEL OPRUIMEN · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Naar de Prullenmand  1 onderdeel  ≈ 15 MB
+  ! Oude bestanden: Oud is niet overbodig: bekijk ze stuk voor stuk. Ze gaan
+    naar de Prullenmand, en 'broom undo' kan ze er weer uit terugzetten zolang
+    ze er nog in staan.
+
+     15 MB  Prullenm.  ~/Downloads/[draft] cut*.mp4
+  Groottes zijn schattingen. Elke verwijdering wordt in het log vastgelegd.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
+  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
+  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
+
+
+
+
+  y  ja, opruimen   n/esc  terug   ?  help

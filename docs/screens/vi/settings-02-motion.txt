@@ -1,0 +1,24 @@
+ BROOM   CÀI ĐẶT                                                HỘP CÁT  ĐÃ LƯU
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CÀI ĐẶT
+  Đã lưu trong ~/Library/Application Support/broom/config.json
+
+    Ngôn ngữ                                Tự động (Tiếng Việt)
+▶   Chuyển động                             ‹ Bật ›
+    Tệp lớn: tối thiểu                      100 MB
+    Tệp cũ: không mở hoặc không sửa trong   1y
+    Tệp cũ: tối thiểu                       10 MB
+    Bản trùng: tối thiểu                    1,0 MB
+    Loại trừ                                0 đường dẫn
+    Quy tắc                                 68/68 đang bật
+
+  Tự động có chuyển động trên terminal, trừ khi bật Giảm chuyển động trong cài
+  đặt Trợ năng của macOS. BROOM_REDUCED_MOTION=1 luôn tắt mọi chuyển động.
+
+
+
+
+
+
+  ↑/k  lên   ↓/j  xuống   ←/→  đổi   esc  quay lại   ?  trợ giúp

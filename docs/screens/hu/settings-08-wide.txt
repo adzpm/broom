@@ -1,6 +1,6 @@
 
  OTTHON   ~  HOMOKOZÓ                                                                         ↑/k  fel          ?  súgó
- KÖTET    150 GB szabad ennyiből: 494 GB                                                      ↓/j  le
+ KÖTET    163 GB szabad ennyiből: 494 GB                                                      ↓/j  le
  LEGUTÓBB még nem volt                                                                        ←/→  módosítás
  MOST     Beállítások ·                                                                       esc  vissza
 

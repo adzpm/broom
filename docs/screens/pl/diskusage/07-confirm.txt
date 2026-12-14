@@ -1,0 +1,24 @@
+ BROOM   UŻYCIE DYSKU                                    PIASKOWNICA  POTWIERDŹ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  WYCZYŚĆ 1 ELEMENT · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
+
+  Do Kosza  1 element  ≈ 157 MB
+  ! Przenieś do Kosza: Trafia do Kosza, nie w niebyt: „broom undo” go
+    przywraca, a miejsce jest wolne po opróżnieniu Kosza.
+
+    157 MB  do Kosza  ~/Downloads/ubuntu-24.04-desktop.iso
+  Rozmiary są szacunkowe. Każde usunięcie jest zapisywane w logu.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  CZYŚĆ TERAZ ┃   │ n  WRÓĆ │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+  y  tak, wyczyść   n/esc  wróć   ?  pomoc

@@ -1,0 +1,24 @@
+ BROOM   啟動項目                                                    沙盒  確認
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  啟用 1 個啟動代理程式
+  讓 launchd 可以再次載入每個代理程式，並立即載入。
+  沙盒：指令發給模擬的 launchd，而不是真實的 launchd。
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  每條指令在執行前都會寫入記錄。
+
+  ┏━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  立即執行 ┃   │ n  返回 │
+  ┗━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+
+  y  是，執行   n/esc  返回   ?  輔助說明

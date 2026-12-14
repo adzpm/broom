@@ -1,0 +1,24 @@
+ BROOM   TỆP TRÙNG LẶP                                        HỘP CÁT  XÁC NHẬN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CHUYỂN 7 BẢN THỪA VÀO THÙNG RÁC · ≈ 66 MB
+  Một bản của mỗi tệp được giữ nguyên chỗ. Ngay trước khi một bản được chuyển,
+  nó được so sánh lần nữa với bản được giữ, từng byte.
+
+  giữ                ~/Movies/trip-2024.mov
+  vào rác     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+  vào rác     25 MB  ~/Downloads/trip-2024 (1).mov
+
+  giữ                ~/Pictures/2023/IMG_0412.heic
+  vào rác    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  vào rác    3,2 MB  ~/Downloads/IMG_0412.heic
+  vào rác    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+
+  giữ                ~/Music/01 intro (hard link).flac
+  Dòng 1 đến 10 trên 14. Dùng phím mũi tên để cuộn xem tất cả.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  VÀO THÙNG RÁC ┃   │ n  QUAY LẠI │
+  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+  y  có, vào Thùng rác   n/esc  quay lại   ?  trợ giúp

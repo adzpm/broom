@@ -1,0 +1,24 @@
+ BROOM   MÜLL BEREINIGEN                                    SANDBOX  BESTÄTIGEN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  21 OBJEKTE BEREINIGEN · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Endgültig entfernt  21 Objekte  ≈ 83 MB
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 MB  ~/Library/Caches/com.example.editor
+    1,9 MB  ~/Library/Caches/com.gone.painter
+    463 KB  ~/Library/Logs/Example App
+    123 KB  ~/Library/Logs/zoom.us
+     94 KB  ~/Library/Logs/Example Editor
+  Zeige 1 bis 7 von 21. Mit den Pfeiltasten blättern, um alle zu sehen.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  JETZT BEREINIGEN ┃   │ n  ZURÜCK │
+  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

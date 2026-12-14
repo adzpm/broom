@@ -17,8 +17,8 @@
   kalır                 ~/Music/01 intro (hard link).flac
   14 satırdan 1–10. Hepsini görmek için ok tuşlarıyla kaydırın.
 
-  ┏━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ÇÖPE TAŞI ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━┛   └─────────────┘
+  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ÇÖP SEPETİ'NE TAŞI ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
 
   y  evet, çöpe taşı   n/esc  geri dön   ?  yardım

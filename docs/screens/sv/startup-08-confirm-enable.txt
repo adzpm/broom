@@ -1,0 +1,24 @@
+ BROOM   STARTOBJEKT                                         SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AKTIVERA 1 LAUNCH AGENT
+  Låter launchd ladda varje agent igen, och laddar den nu.
+  Sandlåda: kommandona går till en simulerad launchd, inte den riktiga.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  Varje kommando skrivs i loggen innan det körs.
+
+  ┏━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  KÖR NU ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━┛   └────────────────┘
+
+
+
+
+
+
+
+  y  ja, kör   n/esc  gå tillbaka   ?  hjälp

@@ -1,0 +1,24 @@
+ BROOM   ČIŠTĚNÍ ODPADU                                    PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  VYČISTIT 1 POLOŽKU · ≈ 5,3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Odstraněno trvale  1 položka  ≈ 5,3 MB
+  ! Koš: Položky v Koši už nelze vrátit zpět, jakmile se Koš vysype.
+
+    5,3 MB  ~/.Trash/old-installer.dmg
+  Velikosti jsou odhady. Každé odstranění se zapisuje do logu.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+  y  ano, vyčistit   n/esc  zpět   ?  nápověda

@@ -1,0 +1,24 @@
+ BROOM   アンインストール › EXAMPLE EDITOR                 サンドボックス  確認
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  15件を整理 · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  ゴミ箱へ  15件  ≈ 32 MB
+  ! Example Editor:
+    これらのフォルダに保存された設定、サインイン情報、データも一緒になくなりま
+    す。
+
+     22 MB  ゴミ箱へ  /sandbox/Applications/Example Editor.app
+     41 KB  ゴミ箱へ  ~/Library/Application Support/com.example.editor.helper
+    2.5 MB  ゴミ箱へ  ~/Library/Caches/com.example.editor
+    5.2 MB  ゴミ箱へ  ~/Library/Caches/com.example.editor.ShipIt
+  15件中 1 - 4件を表示。矢印キーでスクロールすると、すべて見られます。
+
+  ┏━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  今すぐ整理 ┃   │ n  戻る │
+  ┗━━━━━━━━━━━━━━━┛   └─────────┘
+
+  y  はい、整理する   n/esc  戻る   ?  ヘルプ

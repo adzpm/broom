@@ -1,6 +1,6 @@
 
  DOSSIER ~  BAC À SABLE                             ↑/k  haut        ?  aide
- VOLUME  150 Go libres sur 494 Go                   ↓/j  bas         q  quitter
+ VOLUME  163 Go libres sur 494 Go                   ↓/j  bas         q  quitter
  DERNIER aucun                                      enter  ouvrir
  CONFIG  ~/Library/Application Support/broom/co…    s  réglages
 

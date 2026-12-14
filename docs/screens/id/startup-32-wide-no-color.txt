@@ -1,0 +1,36 @@
+
+ RUMAH    ~  SANDBOX                                                                d  nonaktif              ?  bantuan
+ VOLUME   163 GB / 494 GB bebas                                                     e  aktif
+ TERAKHIR belum ada                                                                 x  hapus rusak/kosong
+ KINI     Item startup · 24 item · dibaca dalam 0,0 dtk                             enter  detail
+ ◻ ▾ Agen peluncuran Anda                              1 item│   com.example.cloud · agen peluncuran untuk semua
+ ·     com.example.cloud                        LABEL BENTROK│   pengguna · berjalan (pid 4713)
+ · ▾ Agen peluncuran untuk semua pengguna              1 item│   Menjalankan   /Library/Application
+▶·     com.example.cloud                             BERJALAN│                 Support/Example/cloud
+                                                             │   Oleh          tidak bertanda tangan
+                                                             │   Kapan         saat login
+                                                             │   File          /Library/LaunchAgents/com.example.cloud.
+                                                             │                 plist
+                                                             │   Tanda tangan  tidak bertanda tangan
+                                                             │   broom tidak mengubah yang ini. Atur di Pengaturan
+                                                             │   Sistem > Umum > Item Masuk & Ekstensi (o membukanya).
+                                                             │
+                                                             │   FILE PLIST
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 14 milik Anda · 4 login · 1 di aplikasi · 2 agen untuk semua · 3 daemon   filter: example.cloud (esc hapus)

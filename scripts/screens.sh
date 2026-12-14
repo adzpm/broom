@@ -1,10 +1,24 @@
 #!/usr/bin/env bash
-# Captures the text screens in docs/screens: broom runs in tmux on a
-# fresh sandbox (scripts/sandbox.sh) for every screen, is driven by
-# keys, and the terminal is saved as plain text. Nothing outside the
-# sandbox is read or changed.
+# Captures the text screens in docs/screens in a real terminal: broom
+# runs in tmux on a fresh sandbox (scripts/sandbox.sh) for every
+# screen, is driven by keys, and the terminal is saved as plain text.
+# Nothing outside the sandbox is read or changed.
 #
-# Usage: scripts/screens.sh [--lang <tag>] [--ansi <dir>] [pattern]
+# This is the slow way (about 11 seconds a screen). Most screens are
+# captured in seconds, without a terminal, by the tests of
+# internal/screens, which read the list of screens from this script
+# (--list):
+#
+#   go test ./internal/screens -update            all committed languages
+#   go test ./internal/screens -update -lang ru   one language
+#
+# What a test cannot do stays here (TERMINAL_ONLY below): screens that
+# are caught half way, by timing, and the ones that need a real disk
+# image. Run those with --terminal. Everything else this script can
+# still capture, to check the tests against a real terminal.
+#
+# Usage: scripts/screens.sh [--lang <tag>] [--ansi <dir>] [--terminal] [pattern]
+#        scripts/screens.sh --list
 #
 #   --lang ru     in another language, into docs/screens/<tag>/ (English
 #                 goes to docs/screens itself); en-XA and en-XW are the
@@ -14,6 +28,12 @@
 #                 the terminal holds them (ANSI escape sequences), to
 #                 <dir>/<name>.ans; the screen designer
 #                 (tools/designer) imports these
+#   --terminal    only the screens that need a terminal (TERMINAL_ONLY)
+#   --list        print the screens, one a line, and capture nothing:
+#                 name, columns, rows, extra environment, what is done to
+#                 the sandbox first, 1 for a terminal-only screen, and
+#                 the keys (see key), separated by tabs; the keys by
+#                 the character 0x1f
 #   pattern       only screens whose name matches
 #
 # Runs may go in parallel (one per language, say): every run has a
@@ -31,36 +51,54 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/docs/screens"
-# A short place, so that the paths of the sandbox on screen are short.
-# Everything the run makes lives in it: the sandbox, the binary, and
-# the socket of the run's own tmux server.
-WORK="$(mktemp -d /tmp/bs.XXXX)"
-case "$WORK" in /tmp/bs.????) ;; *)
-	echo "screens.sh: unexpected temporary directory: $WORK" >&2
-	exit 1
-	;;
-esac
-BIN="$WORK/broom"
-SESSION="broom-screens-$$"
-# Not the tmux server of the user, nor of another run: tmux takes its
-# socket from TMUX_TMPDIR, and from TMUX when this runs inside tmux.
-unset TMUX
-mkdir -p "$WORK/tmux"
-export TMUX_TMPDIR="$WORK/tmux"
+
+# The screens that a test cannot capture: the first four are caught half
+# way, which depends on how long the work takes; the others mount a disk
+# image inside the sandbox.
+TERMINAL_ONLY=" 18-scanning large-02-scanning diskusage/01-measuring uninstall-30-checking
+	diskusage/12-choose-location diskusage/13-volume diskusage/14-volume-confirm
+	diskusage/15-volume-after diskusage/16-whole-disk diskusage/17-mount-point "
+
 LANGUAGE="en"
-if [ "${1:-}" = "--lang" ]; then
-	LANGUAGE="${2:?--lang needs a language}"
-	shift 2
-fi
+ANSI=""
+LIST=""
+TERMINAL=""
+while [ $# -gt 0 ]; do
+	case "$1" in
+	--lang)
+		LANGUAGE="${2:?--lang needs a language}"
+		shift 2
+		;;
+	--ansi)
+		ANSI="$(mkdir -p "${2:?--ansi needs a directory}" && cd "$2" && pwd)"
+		shift 2
+		;;
+	--list)
+		LIST=1
+		shift
+		;;
+	--terminal)
+		TERMINAL=1
+		shift
+		;;
+	--*)
+		echo "screens.sh: unknown option: $1" >&2
+		exit 2
+		;;
+	*) break ;;
+	esac
+done
+ONLY="${1:-}"
 if [ "$LANGUAGE" != "en" ]; then
 	OUT="$OUT/$LANGUAGE"
 fi
-ANSI=""
-if [ "${1:-}" = "--ansi" ]; then
-	ANSI="$(mkdir -p "${2:?--ansi needs a directory}" && cd "$2" && pwd)"
-	shift 2
-fi
-ONLY="${1:-}"
+
+# A short place, so that the paths of the sandbox on screen are short.
+# Everything the run makes lives in it: the sandbox, the binary, and
+# the socket of the run's own tmux server.
+WORK=""
+BIN=""
+SESSION="broom-screens-$$"
 # The colors as broom draws them, not as tmux narrows them: broom asks
 # tmux whether it takes 24-bit color unless it does not know it runs in
 # one. Only for the colored copy; the plain text is the same either way.
@@ -89,25 +127,53 @@ cleanup() {
 	chmod -R u+rwx "$WORK" 2>/dev/null || true
 	rm -rf "$WORK"
 }
-trap cleanup EXIT
-trap 'exit 130' INT TERM
 
-go build -tags demo -o "$BIN" "$ROOT/cmd/broom"
+if [ -z "$LIST" ]; then
+	WORK="$(mktemp -d /tmp/bs.XXXX)"
+	case "$WORK" in /tmp/bs.????) ;; *)
+		echo "screens.sh: unexpected temporary directory: $WORK" >&2
+		exit 1
+		;;
+	esac
+	BIN="$WORK/broom"
+	# Not the tmux server of the user, nor of another run: tmux takes its
+	# socket from TMUX_TMPDIR, and from TMUX when this runs inside tmux.
+	unset TMUX
+	mkdir -p "$WORK/tmux"
+	export TMUX_TMPDIR="$WORK/tmux"
+	trap cleanup EXIT
+	trap 'exit 130' INT TERM
+
+	go build -tags demo -o "$BIN" "$ROOT/cmd/broom"
+fi
 
 # key <token>: a tmux key name (Enter, Escape, Space, Down, BSpace...),
 # "=text" typed as it is, "@" to wait for a scan, "%seconds" to wait
-# that long, "^COLSxROWS" to resize the terminal, or "!command" to run
-# a shell command on the sandbox, which it finds in $S (its home in $H;
-# the tmux session is $SESSION, for a command that moves the cursor).
+# that long, "^COLSxROWS" to resize the terminal, "!command" to run
+# a shell command on the sandbox, which it finds in $S (its home in $H),
+# or ">folder|name" to move the cursor of a list sorted by name down to
+# name, as the folder (with $S and $H in it) lists it.
 key() {
 	case "$1" in
+	\>*)
+		local spec="${1#>}" dir name n i S="$WORK/s" H="$WORK/s/Users/sandbox"
+		dir="${spec%%|*}"
+		name="${spec#*|}"
+		dir="${dir//\$H/$H}"
+		dir="${dir//\$S/$S}"
+		n=$(ls -A "$dir" | LC_ALL=C sort -f | grep -nx "$name" | cut -d: -f1)
+		for i in $(seq 2 "$n"); do
+			tmux send-keys -t "$SESSION" Down
+			sleep 0.05
+		done
+		;;
 	@) sleep 1.5 ;;
 	%*) sleep "${1#%}" ;;
 	^*)
 		local size="${1#^}"
 		tmux resize-window -t "$SESSION" -x "${size%x*}" -y "${size#*x}" && sleep 0.5
 		;;
-	!*) SESSION="$SESSION" S="$WORK/s" H="$WORK/s/Users/sandbox" bash -c "${1#!}" ;;
+	!*) S="$WORK/s" H="$WORK/s/Users/sandbox" bash -c "${1#!}" ;;
 	=*) tmux send-keys -t "$SESSION" -l "${1#=}" && sleep 0.2 ;;
 	*) tmux send-keys -t "$SESSION" "$1" && sleep 0.2 ;;
 	esac
@@ -119,6 +185,24 @@ shot() {
 	shift 4
 
 	if [ -n "$ONLY" ] && [[ "$name" != *$ONLY* ]]; then
+		return
+	fi
+
+	local terminal=""
+	if [[ "$TERMINAL_ONLY" == *[[:space:]]"$name"[[:space:]]* ]]; then
+		terminal=1
+	fi
+
+	if [ -n "$LIST" ]; then
+		local k line="$name"$'\t'"$cols"$'\t'"$rows"$'\t'"$extra"$'\t'"${BEFORE:-}"$'\t'"${terminal:-0}"$'\t'
+		for k in "$@"; do
+			line+="$k"$'\037'
+		done
+		printf '%s\n' "$line"
+		return
+	fi
+
+	if [ -n "$TERMINAL" ] && [ -z "$terminal" ]; then
 		return
 	fi
 
@@ -348,7 +432,7 @@ VOL='!hdiutil create -quiet -size 64m -fs APFS -volname BroomTestVol "$S/vol.dmg
 
 # to <name> <dir>: the cursor of a folder sorted by name goes to name.
 to() {
-	echo "!n=\$(ls -A \"$2\" | LC_ALL=C sort -f | grep -nx '$1' | cut -d: -f1); for i in \$(seq 2 \$n); do tmux send-keys -t \$SESSION Down; sleep 0.05; done"
+	echo ">$2|$1"
 }
 
 shot diskusage/01-measuring 80 24 "$N" "$BIG" Down Down Down Down Down Enter %0.4

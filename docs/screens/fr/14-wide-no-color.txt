@@ -1,6 +1,6 @@
 
  DOSSIER  ~  BAC À SABLE                                                               space  cocher            ?  aide
- VOLUME   150 Go libres sur 494 Go                                                     enter  déplier
+ VOLUME   163 Go libres sur 494 Go                                                     enter  déplier
  DERNIER  aucun                                                                        /  filtrer
  EN COURS Nettoyage des fichiers inutiles · analysé en 0,0 s                           c  nettoyer sélection
  ◻ ▾ Fichiers inutiles du système                     1 élément    5,3 Mo▌   Corbeille · prudence · supprimé

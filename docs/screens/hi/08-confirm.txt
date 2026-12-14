@@ -1,0 +1,24 @@
+ BROOM   कबाड़ की सफ़ाई                                              सैंडबॉक्स  पुष्टि
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  21 आइटम साफ़ करें · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  स्थायी रूप से हटाया गया  21 आइटम  ≈ 83 MB
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2.5 MB  ~/Library/Caches/com.example.editor
+    1.9 MB  ~/Library/Caches/com.gone.painter
+    463 KB  ~/Library/Logs/Example App
+    123 KB  ~/Library/Logs/zoom.us
+     94 KB  ~/Library/Logs/Example Editor
+  21 में से 1 से 7 दिख रहे हैं। सब देखने के लिए तीर कुंजियों से स्क्रोल करें।
+
+  ┏━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  अभी साफ़ करें ┃   │ n  वापस जाएँ │
+  ┗━━━━━━━━━━━━━━━┛   └─────────────┘
+
+  y  हाँ, साफ़ करें   n/esc  वापस जाएँ   ?  सहायता

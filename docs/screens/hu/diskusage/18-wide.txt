@@ -1,6 +1,6 @@
 
  OTTHON   ~  HOMOKOZÓ                                                                enter  mappa megnyitása    ?  súgó
- KÖTET    150 GB szabad ennyiből: 494 GB                                             ⌫  egy mappával fel
+ KÖTET    163 GB szabad ennyiből: 494 GB                                             ⌫  egy mappával fel
  LEGUTÓBB még nem volt                                                               t  Kukába
  MOST     Lemezhasználat · megmérve 0,0 mp alatt                                     s  rendezés
  ~
@@ -32,5 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 elem · az enter megnyitja
- Kötet: 494 GB, 345 GB használt, 150 GB elérhető (apfs)
+ Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
  APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek nem látszanak.

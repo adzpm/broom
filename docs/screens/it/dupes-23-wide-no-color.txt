@@ -1,6 +1,6 @@
 
  HOME   ~  SANDBOX                                                                       space  seleziona      ?  aiuto
- VOLUME 150 GB liberi su 494 GB                                                          enter  apri/chiudi
+ VOLUME 163 GB liberi su 494 GB                                                          enter  apri/chiudi
  ULTIMA ancora no                                                                        s  selezione smart
  ORA    File duplicati · cercato in 0,0s                                                 c  nel Cestino
 ▶◧ ▾ trip-2024.mov · 3 copie da 25 MB                                                               3 elementi     49 MB

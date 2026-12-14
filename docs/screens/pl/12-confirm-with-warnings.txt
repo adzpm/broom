@@ -1,0 +1,24 @@
+ BROOM   CZYSZCZENIE ŚMIECI                              PIASKOWNICA  POTWIERDŹ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  WYCZYŚĆ 23 ELEMENTY · ≈ 88 MB
+    █▀█ █▀█
+  ≈ █▀█ █▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Usunięto na stałe  23 elementy  ≈ 88 MB
+  ! Kosz: Elementów z Kosza nie można już odłożyć na miejsce po jego
+    opróżnieniu.
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 MB  ~/Library/Caches/com.example.editor
+    1,9 MB  ~/Library/Caches/com.gone.painter
+    463 KB  ~/Library/Logs/Example App
+  Pokazano od 1 do 5 z 23. Przewijaj strzałkami, aby zobaczyć wszystkie.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  CZYŚĆ TERAZ ┃   │ n  WRÓĆ │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+
+  y  tak, wyczyść   n/esc  wróć   ?  pomoc

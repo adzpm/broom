@@ -1,0 +1,24 @@
+ BROOM   ZPĚT                                              PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  OBNOVIT 2 POLOŽKY · ≈ 4,1 kB
+  ! 1 složka je také v Koši a obsahovala, co jste vybrali. Vrátí se první, se
+    vším, co obsahuje: ~/Movies/Project
+
+   0 bajtů  ~/Movies/Project
+    4,1 kB  ~/Movies/Project/raw.mov
+  Nic se nenahrazuje. Každé obnovení se zapisuje do logu.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  OBNOVIT TEĎ ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+
+
+
+  y  ano, obnovit   n/esc  zpět   ?  nápověda

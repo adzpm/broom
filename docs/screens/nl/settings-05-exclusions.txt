@@ -1,0 +1,24 @@
+ BROOM   INSTELLINGEN                                          SANDBOX  BEWAARD
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  UITSLUITINGEN
+
+  Paden die broom nooit scant en nooit verwijdert, met alles erin. Ze voegen
+  alleen bescherming toe: wat macOS en broom beschermen, blijft beschermd, wat
+  hier ook staat.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  voeg toe   d  verwijder   esc  terug   ?  help

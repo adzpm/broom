@@ -1,0 +1,36 @@
+
+ 個人檔案夾 ~  沙盒                                                                     d  停用             ?  輔助說明
+ 卷宗       可用 163 GB，共 494 GB                                                      e  啟用
+ 上次執行   尚無                                                                        x  移除損毀/空項
+ 現在       啟動項目 · 24 個項目 · 讀取用時 0.0 秒                                      enter  詳細資訊
+ ◻ ▾ 你的啟動代理程式                                1 個項目│   com.example.cloud · 適用所有使用者的啟動代理程式 ·
+ ·     com.example.cloud                             標籤衝突│   執行中（pid 4713）
+ · ▾ 適用所有使用者的啟動代理程式                    1 個項目│   執行  /Library/Application Support/Example/cloud
+▶·     com.example.cloud                               執行中│   來自  未簽署
+                                                             │   時機  登入時
+                                                             │   檔案  /Library/LaunchAgents/com.example.cloud.plist
+                                                             │   簽署  未簽署
+                                                             │   broom 不會更改此項。請在「系統設定 > 一般 >
+                                                             │   登入項目與延伸功能」中開關（按 o 打開）。
+                                                             │
+                                                             │   屬性列表
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 自有 14 · 登入項目 4 · 應用內 1 · 全使用者代理 2 · 常駐程式 3   篩選： example.cloud （esc 清除）

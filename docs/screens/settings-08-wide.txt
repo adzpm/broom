@@ -1,6 +1,6 @@
 
  HOME     ~  SANDBOX                                                                             ↑/k  up        ?  help
- VOLUME   149 GB free of 494 GB                                                                  ↓/j  down
+ VOLUME   163 GB free of 494 GB                                                                  ↓/j  down
  LAST RUN none yet                                                                               ←/→  change
  NOW      Settings ·                                                                             esc  back
 

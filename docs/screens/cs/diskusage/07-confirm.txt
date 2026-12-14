@@ -1,0 +1,24 @@
+ BROOM   VYUŽITÍ DISKU                                     PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  VYČISTIT 1 POLOŽKU · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
+
+  Do Koše  1 položka  ≈ 157 MB
+  ! Přesunout do Koše: Jde do Koše, ne do ztracena: „broom undo“ ho vrátí a
+    místo se uvolní, jakmile se Koš vysype.
+
+    157 MB  do Koše  ~/Downloads/ubuntu-24.04-desktop.iso
+  Velikosti jsou odhady. Každé odstranění se zapisuje do logu.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+  y  ano, vyčistit   n/esc  zpět   ?  nápověda

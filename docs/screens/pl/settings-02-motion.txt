@@ -1,0 +1,24 @@
+ BROOM   USTAWIENIA                                       PIASKOWNICA  ZAPISANO
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  USTAWIENIA
+  Zapisano w ~/Library/Application Support/broom/config.json
+
+    Język                      Automatycznie (Polski)
+▶   Ruch                       ‹ Włączony ›
+    Duże pliki: co najmniej    100 MB
+    Stare pliki: starsze niż   1y
+    Stare pliki: co najmniej   10 MB
+    Duplikaty: co najmniej     1,0 MB
+    Wykluczenia                0 ścieżek
+    Reguły                     68 z 68 włączonych
+
+  Automatycznie ruch jest włączony w terminalu, chyba że w ustawieniach
+  Dostępności macOS włączono Redukuj ruch. BROOM_REDUCED_MOTION=1 zawsze
+  zatrzymuje cały ruch.
+
+
+
+
+
+  ↑/k  w górę   ↓/j  w dół   ←/→  zmień   esc  wstecz   ?  pomoc

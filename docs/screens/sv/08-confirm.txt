@@ -1,0 +1,24 @@
+ BROOM   SKRÄPRENSNING                                       SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RENSA 21 OBJEKT · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Tas bort permanent  21 objekt  ≈ 83 MB
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 MB  ~/Library/Caches/com.example.editor
+    1,9 MB  ~/Library/Caches/com.gone.painter
+    463 kB  ~/Library/Logs/Example App
+    123 kB  ~/Library/Logs/zoom.us
+     94 kB  ~/Library/Logs/Example Editor
+  Visar 1 till 7 av 21. Rulla med piltangenterna för att se alla.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  RENSA NU ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━━━┛   └────────────────┘
+
+  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

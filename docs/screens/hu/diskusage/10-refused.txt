@@ -19,6 +19,6 @@
 ────────────────────────────────────────────────────────────────────────────────
  Nem lett áthelyezve: a broom nem mozgatja a saját mappa legfelső szintjén lévő
  rejtett elemeket: ezek beállítások; a gyorsítótáraikat a szemét eltakarítása k…
- Kötet: 494 GB, 345 GB használt, 150 GB elérhető (apfs)
+ Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
 
   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  …

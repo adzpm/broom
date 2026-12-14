@@ -1,0 +1,24 @@
+ BROOM   HOÀN TÁC                                             HỘP CÁT  XÁC NHẬN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  KHÔI PHỤC 2 MỤC · ≈ 3,5 MB
+  ! 1 mục hiện có thứ khác ở đường dẫn gốc và sẽ được đặt cạnh đó với tên mới.
+    Nhấn b để để chúng lại trong Thùng rác.
+  ! 1 thư mục đã mất và sẽ được tạo lại: ~/Library/Developer/Xcode/Archives
+
+    2,6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 KB  tên mới  ~/.m2/repository/org 2
+  Không có gì bị thay thế. Mọi lần khôi phục đều được ghi vào nhật ký.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  KHÔI PHỤC NGAY ┃   │ n  QUAY LẠI │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+
+
+  y  có, khôi phục   n/esc  quay lại   b  giữ cả hai   ?  trợ giúp

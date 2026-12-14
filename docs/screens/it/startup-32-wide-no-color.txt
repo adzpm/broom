@@ -1,6 +1,6 @@
 
  HOME   ~  SANDBOX                                                                     d  disattiva            ?  aiuto
- VOLUME 150 GB liberi su 494 GB                                                        e  attiva
+ VOLUME 163 GB liberi su 494 GB                                                        e  attiva
  ULTIMA ancora no                                                                      x  togli rotti/vuoti
  ORA    Elementi di avvio · 24 elementi · letto in 0,0s                                enter  dettagli
  ◻ ▾ I tuoi agenti di avvio                        1 elemento│   com.example.cloud · agente di avvio per tutti gli

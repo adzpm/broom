@@ -1,0 +1,24 @@
+ BROOM   INSTÄLLNINGAR                                               SANDLÅDA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  INSTÄLLNINGAR
+  Sparat i ~/Library/Application Support/broom/config.json
+
+    Språk                   Automatiskt (Svenska)
+    Rörelse                 Automatiskt
+  ▶ Stora filer: minst      [100 MB                                   ]
+    Gamla filer: äldre än   1y
+    Gamla filer: minst      10 MB
+    Dubbletter: minst       1,0 MB
+    Undantag                0 sökvägar
+    Regler                  68 av 68 på
+
+  filer som är minst så här stora är stora. Standard: 100 MB. Storlekar som
+  100MB eller 1.5GB, åldrar som 1y, 18m (månader), 6w eller 90d.
+
+
+
+
+
+
+  enter  spara   esc  avbryt

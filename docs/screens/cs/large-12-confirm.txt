@@ -1,0 +1,24 @@
+ BROOM   VELKÉ A STARÉ SOUBORY                             PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  VYČISTIT 1 POLOŽKU · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Do Koše  1 položka  ≈ 15 MB
+  ! Staré soubory: Staré neznamená nepotřebné: podívejte se na každý. Jdou do
+    Koše a „broom undo“ je odtud může vrátit, dokud tam jsou.
+
+     15 MB  do Koše  ~/Downloads/[draft] cut*.mp4
+  Velikosti jsou odhady. Každé odstranění se zapisuje do logu.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+  y  ano, vyčistit   n/esc  zpět   ?  nápověda

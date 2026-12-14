@@ -1,0 +1,24 @@
+ BROOM   अनइंस्टॉल › EXAMPLE EDITOR                                  सैंडबॉक्स  पुष्टि
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  15 आइटम साफ़ करें · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  रद्दी में भेजा गया  15 आइटम  ≈ 32 MB
+  ! Example Editor: इन फ़ोल्डरों में रखी सेटिंग, साइन-इन और डेटा इसके साथ चले जाते हैं।
+
+     22 MB  रद्दी में  /sandbox/Applications/Example Editor.app
+     41 KB  रद्दी में  ~/Library/Application Support/com.example.editor.helper
+    2.5 MB  रद्दी में  ~/Library/Caches/com.example.editor
+    5.2 MB  रद्दी में  ~/Library/Caches/com.example.editor.ShipIt
+    4.1 KB  रद्दी में  ~/Library/Preferences/com.example.editor.plist
+    4.1 KB  रद्दी में  ~/Library/Preferences/…D-0000-4000-8000-00000000C0DE.plist
+  15 में से 1 से 6 दिख रहे हैं। सब देखने के लिए तीर कुंजियों से स्क्रोल करें।
+
+  ┏━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  अभी साफ़ करें ┃   │ n  वापस जाएँ │
+  ┗━━━━━━━━━━━━━━━┛   └─────────────┘
+
+  y  हाँ, साफ़ करें   n/esc  वापस जाएँ   ?  सहायता

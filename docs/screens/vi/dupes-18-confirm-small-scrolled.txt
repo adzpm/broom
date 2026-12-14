@@ -1,0 +1,16 @@
+ BROOM   TỆP TRÙNG LẶP                                        HỘP CÁT  XÁC NHẬN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CHUYỂN 7 BẢN THỪA VÀO THÙNG RÁC · ≈ 66 MB
+  Một bản của mỗi tệp được giữ nguyên chỗ. Ngay trước khi một bản được chuyển,
+  nó được so sánh lần nữa với bản được giữ, từng byte.
+
+  giữ                ~/Pictures/2023/IMG_0412.heic
+  vào rác    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  vào rác    3,2 MB  ~/Downloads/IMG_0412.heic
+  vào rác    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Dòng 5 đến 8 trên 14. Dùng phím mũi tên để cuộn xem tất cả.
+
+   y  vào Thùng rác     n  /  esc  quay lại
+
+  y  có, vào Thùng rác   n/esc  quay lại   ?  trợ giúp

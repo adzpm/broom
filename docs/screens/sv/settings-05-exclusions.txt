@@ -1,0 +1,24 @@
+ BROOM   INSTÄLLNINGAR                                         SANDLÅDA  SPARAT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  UNDANTAG
+
+  Sökvägar som broom aldrig söker igenom och aldrig tar bort, med allt i dem.
+  De ger bara mer skydd: det som macOS och broom skyddar förblir skyddat, vad
+  som än står här.
+
+    ~/Music
+▶   ~/Library/Caches/pip
+
+
+
+
+
+
+
+
+
+
+
+
+  a  lägg till   d  ta bort   esc  tillbaka   ?  hjälp

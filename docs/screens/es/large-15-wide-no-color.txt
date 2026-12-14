@@ -1,6 +1,6 @@
 
  INICIO     ~  PRUEBAS                                                                  space  elegir          v  vista
- VOLUMEN    150 GB libres de 494 GB                                                     /  filtrar             ?  ayuda
+ VOLUMEN    163 GB libres de 494 GB                                                     /  filtrar             ?  ayuda
  ÚLTIMA VEZ aún no                                                                      c  limpiar elegidos
  AHORA      Archivos grandes y antiguos · por tipo, el mayor primero                    s  ordenar
  ◻ ▾ Vídeo                                           1 elemento    252 MB▌   Holiday 2019 (same file).mov

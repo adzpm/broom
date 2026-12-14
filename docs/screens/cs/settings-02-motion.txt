@@ -1,0 +1,24 @@
+ BROOM   NASTAVENÍ                                          PÍSKOVIŠTĚ  ULOŽENO
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  NASTAVENÍ
+  Uloženo v ~/Library/Application Support/broom/config.json
+
+    Jazyk                       Automaticky (Čeština)
+▶   Pohyb                       ‹ Zapnuto ›
+    Velké soubory: alespoň      100 MB
+    Staré soubory: starší než   1y
+    Staré soubory: alespoň      10 MB
+    Duplicity: alespoň          1,0 MB
+    Výjimky                     0 cest
+    Pravidla                    68 z 68 zapnuto
+
+  Automaticky se v terminálu pohybuje, pokud není v nastavení Zpřístupnění v
+  macOS zapnuto Omezit pohyb. BROOM_REDUCED_MOTION=1 vždy zastaví veškerý
+  pohyb.
+
+
+
+
+
+  ↑/k  nahoru   ↓/j  dolů   ←/→  změnit   esc  zpět   ?  nápověda

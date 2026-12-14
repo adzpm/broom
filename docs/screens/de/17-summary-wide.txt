@@ -1,0 +1,36 @@
+
+ ORDNER  ~  SANDBOX                                                                                  enter  neu scannen
+ VOLUME  163 GB frei von 494 GB                                                                      esc  zurück
+ ZULETZT noch nie                                                                                    ?  Hilfe
+ JETZT   Müll bereinigen · fertig
+
+  FERTIG · ≈ 83 MB frei
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Entfernt  21 Objekte
+
+  Der freie Platz ist eine Schätzung. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,6 +1,6 @@
 
  OTTHON   ~  HOMOKOZÓ                            ↑/k  fel            ?  súgó
- KÖTET    150 GB szabad ennyiből: 494 GB         ↓/j  le             q  kilépés
+ KÖTET    163 GB szabad ennyiből: 494 GB         ↓/j  le             q  kilépés
  LEGUTÓBB még nem volt                           enter  megnyitás
  BEÁLL.   nincs                                  s  beállítások
 

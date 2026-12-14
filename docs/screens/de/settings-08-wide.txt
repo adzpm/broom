@@ -1,0 +1,36 @@
+
+ ORDNER  ~  SANDBOX                                                                             ↑/k  hoch      ?  Hilfe
+ VOLUME  163 GB frei von 494 GB                                                                 ↓/j  runter
+ ZULETZT noch nie                                                                               ←/→  ändern
+ JETZT   Einstellungen ·                                                                        esc  zurück
+
+  EINSTELLUNGEN
+  Gesichert in ~/Library/Application Support/broom/config.json
+
+    Sprache                   Automatisch (Deutsch)
+▶   Bewegung                  ‹ Automatisch ›
+    Große Dateien: ab         100 MB
+    Alte Dateien: älter als   1y
+    Alte Dateien: ab          10 MB
+    Duplikate: ab             1,0 MB
+    Ausschlüsse               0 Pfade
+    Regeln                    68 von 68 an
+
+  Automatisch bewegt sich im Terminal, außer „Bewegung reduzieren“ ist in den Bedienungshilfen von macOS an.
+  BROOM_REDUCED_MOTION=1 stoppt jede Bewegung.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

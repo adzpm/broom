@@ -1,0 +1,24 @@
+ BROOM   ČIŠTĚNÍ ODPADU                                    PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  VYČISTIT 21 POLOŽEK · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Odstraněno trvale  21 položek  ≈ 83 MB
+
+    2,2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    8,2 MB  ~/Library/Caches/Homebrew/downloads
+    3,4 MB  ~/.npm/_cacache
+  Zobrazeno 9 až 15 z 21. Šipkami rolujte, abyste viděli všechny.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
+
+  y  ano, vyčistit   n/esc  zpět   ?  nápověda

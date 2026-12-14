@@ -1,0 +1,24 @@
+ BROOM   HAPUS › SISA APLIKASI YANG DIHAPUS                 SANDBOX  KONFIRMASI
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BERSIHKAN 1 ITEM · ≈ 4,9 MB
+    █ █   █▀█
+  ≈ ▀▀█   ▀▀█
+      ▀ ▜ ▀▀▀ MB
+
+  Dipindah ke Tong Sampah  1 item  ≈ 4,9 MB
+  ! Sisa aplikasi yang sudah dihapus: Jika salah satu aplikasi ini hanya
+    terpasang di tempat yang tidak dilihat broom, ia kehilangan pengaturan dan
+    datanya.
+
+    4,9 MB  ke Sampah  ~/Library/Application Support/com.gone.painter
+  Ukuran hanya perkiraan. Setiap penghapusan dicatat di log.
+
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  BERSIHKAN ┃   │ n  KEMBALI │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+  y  ya, bersihkan   n/esc  kembali   ?  bantuan

@@ -1,0 +1,24 @@
+ BROOM   PENGATURAN                                          SANDBOX  TERSIMPAN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PENGATURAN
+  Disimpan di ~/Library/Application Support/broom/config.json
+
+    Bahasa                                Otomatis (Bahasa Indonesia)
+▶   Gerakan                               ‹ Nyala ›
+    File besar: minimal                   100 MB
+    File lama: tak dibuka/diubah selama   1y
+    File lama: minimal                    10 MB
+    Duplikat: minimal                     1,0 MB
+    Pengecualian                          0 path
+    Aturan                                68 dari 68 aktif
+
+  Otomatis bergerak di terminal kecuali Kurangi gerakan aktif di pengaturan
+  Aksesibilitas macOS. BROOM_REDUCED_MOTION=1 selalu menghentikan semua
+  gerakan.
+
+
+
+
+
+  ↑/k  naik   ↓/j  turun   ←/→  ubah   esc  kembali   ?  bantuan

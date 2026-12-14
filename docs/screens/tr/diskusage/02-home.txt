@@ -18,7 +18,7 @@
       4,5 MB    0.3%  ────────────────  .gradle/
 ────────────────────────────────────────────────────────────────────────────────
  8 öğe · enter açar
- Disk: 494 GB, 348 GB kullanılan, 146 GB kullanılabilir (apfs)
+ Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
 
   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

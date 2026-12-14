@@ -1,0 +1,24 @@
+
+ HEM       ~  SANDLÅDA                           ↑/k  upp            ?  hjälp
+ VOLYM     163 GB ledigt av 494 GB               ↓/j  ned            q  avsluta
+ SENAST    ännu inte                             enter  öppna
+ INSTÄLLN. ~/Library/Application Support/bro…    s  inställningar
+
+  Sopar bort det din Mac inte längre behöver.
+  Inget tas bort innan du har sett det och sagt ja.
+
+ ▶ 01  Skräprensning
+       Cacher, loggar, Papperskorgen, webbläsardata och utvecklarrester
+  02  Avinstallera program
+  03  Stora och gamla filer
+  04  Dubblettfiler
+  05  Startobjekt
+  06  Diskanvändning
+  07  Ångra
+
+  Inställningar: ~/Library/Application Support/broom/config.json (0 undantag, 0
+  regler avstängda)
+  ! en inställning har ett värde som broom inte kan använda: rules: "trash"
+  ! okänd inställning i inställningarna: "exlude"
+  ! En del av inställningarna kunde inte läsas: kommandoraden tar inte bort någ…
+

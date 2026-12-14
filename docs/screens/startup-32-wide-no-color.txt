@@ -1,6 +1,6 @@
 
  HOME     ~  SANDBOX                                                                  d  disable                ?  help
- VOLUME   151 GB free of 494 GB                                                       e  enable
+ VOLUME   163 GB free of 494 GB                                                       e  enable
  LAST RUN none yet                                                                    x  remove broken/empty
  NOW      Startup items · 24 items · read in 0.0s                                     enter  details
  ◻ ▾ Your launch agents                                1 item│   com.example.cloud · launch agent for all users ·

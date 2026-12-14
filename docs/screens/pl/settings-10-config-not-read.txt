@@ -1,0 +1,24 @@
+ BROOM   USTAWIENIA                                               PIASKOWNICA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  USTAWIENIA
+  Zapisano w ~/Library/Application Support/broom/config.json
+
+  ! ~/Library/Application Support/broom/config.json: ustawienie w konfiguracji
+  ma wartość, której broom nie może użyć: rules: "trash"
+  ! ~/Library/Application Support/broom/config.json: nieznane ustawienie w
+  konfiguracji: "exlude"
+
+▶   Język                      ‹ Automatycznie (Polski) ›
+    Ruch                       Automatycznie
+    Duże pliki: co najmniej    100 MB
+    Stare pliki: starsze niż   1y
+    Stare pliki: co najmniej   10 MB
+    Duplikaty: co najmniej     1,0 MB
+    Wykluczenia                0 ścieżek
+    Reguły                     68 z 68 włączonych
+
+  Automatycznie podąża za językiem macOS i zmienną LANG terminala. Opcja --
+  lang i BROOM_LANG mają pierwszeństwo przed tym ustawieniem.
+
+  ↑/k  w górę   ↓/j  w dół   ←/→  zmień   esc  wstecz   ?  pomoc

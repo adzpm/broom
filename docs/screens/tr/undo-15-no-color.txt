@@ -1,6 +1,6 @@
  BROOM   GERİ AL                                    KORUMALI ALAN  1 ÇALIŞTIRMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ 2026-12-14 03:57:30 · …  ÇÖP SEPETİ'NDE BİR ŞEY KALMADI     2 öğe    3,5 MB
+ ◻ ▾ 2026-12-14 12:00:15 · …  ÇÖP SEPETİ'NDE BİR ŞEY KALMADI     2 öğe    3,5 MB
 ▶·     ~/Library/Deve…ode/Archives/2026-01-01               GERİ ALINDI   2,6 MB
  ·     ~/.m2/repository/org                                 GERİ ALINDI   922 KB
  ◻ ▸ Kalıcı olarak kaldırıldı                  GERİ ALINAMAZ    21 öğe     83 MB
@@ -15,7 +15,7 @@
   Sunulmayanlar · zaten geri alındı
   Önceki yeri ~/Library/Developer/Xcode/Archives/2026-01-01
   Gittiği yer ~/.Trash/2026-01-01
-  2026-12-14 03:57:30 tarihinde junk (xcode-archives) tarafından Çöp Sepeti'ne
+  2026-12-14 12:00:15 tarihinde junk (xcode-archives) tarafından Çöp Sepeti'ne
   taşındı
 
 ────────────────────────────────────────────────────────────────────────────────

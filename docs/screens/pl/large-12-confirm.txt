@@ -1,0 +1,24 @@
+ BROOM   DUŻE I STARE PLIKI                              PIASKOWNICA  POTWIERDŹ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  WYCZYŚĆ 1 ELEMENT · ≈ 15 MB
+    ▀█  █▀▀
+  ≈  █  ▀▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Do Kosza  1 element  ≈ 15 MB
+  ! Stare pliki: Stary nie znaczy niepotrzebny: obejrzyj każdy. Trafiają do
+    Kosza, a „broom undo” może je stamtąd przywrócić, dopóki tam są.
+
+     15 MB  do Kosza  ~/Downloads/[draft] cut*.mp4
+  Rozmiary są szacunkowe. Każde usunięcie jest zapisywane w logu.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  CZYŚĆ TERAZ ┃   │ n  WRÓĆ │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+  y  tak, wyczyść   n/esc  wróć   ?  pomoc

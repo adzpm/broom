@@ -1,0 +1,24 @@
+ BROOM   DUBBELE BESTANDEN                                    SANDBOX  BEVESTIG
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  7 EXTRA KOPIEËN NAAR DE PRULLENMAND VERPLAATSEN · ≈ 66 MB
+  Van elk blijft één kopie staan waar ze staat. Vlak voordat een kopie wordt
+  verplaatst, wordt ze nog eens byte voor byte vergeleken met de kopie die
+  blijft.
+
+  blijft               ~/Movies/trip-2024.mov
+  Prullenm.     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+  Prullenm.     25 MB  ~/Downloads/trip-2024 (1).mov
+
+  blijft               ~/Pictures/2023/IMG_0412.heic
+  Prullenm.    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  Prullenm.    3,2 MB  ~/Downloads/IMG_0412.heic
+  Prullenm.    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+
+  Regels 1 tot 9 van 14. Scroll met de pijltoetsen om alles te zien.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌──────────┐
+  ┃ y  NAAR DE PRULLENMAND ┃   │ n  TERUG │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━━┛   └──────────┘
+
+  y  ja, Prullenmand   n/esc  terug   ?  help

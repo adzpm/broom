@@ -1,0 +1,24 @@
+ BROOM   INSTÄLLNINGAR                                               SANDLÅDA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  INSTÄLLNINGAR
+  Sparat i ~/Library/Application Support/broom/config.json
+
+  ! ~/Library/Application Support/broom/config.json: en inställning har ett
+  värde som broom inte kan använda: rules: "trash"
+  ! ~/Library/Application Support/broom/config.json: okänd inställning i
+  inställningarna: "exlude"
+
+▶   Språk                   ‹ Automatiskt (Svenska) ›
+    Rörelse                 Automatiskt
+    Stora filer: minst      100 MB
+    Gamla filer: äldre än   1y
+    Gamla filer: minst      10 MB
+    Dubbletter: minst       1,0 MB
+    Undantag                0 sökvägar
+    Regler                  68 av 68 på
+
+  Automatiskt följer språket i macOS och LANG i terminalen. Alternativet --
+  lang och BROOM_LANG går före den här inställningen.
+
+  ↑/k  upp   ↓/j  ned   ←/→  ändra   esc  tillbaka   ?  hjälp

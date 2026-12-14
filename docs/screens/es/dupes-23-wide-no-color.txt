@@ -1,6 +1,6 @@
 
  INICIO     ~  PRUEBAS                                                                  space  elegir          ?  ayuda
- VOLUMEN    150 GB libres de 494 GB                                                     enter  abrir/cerrar
+ VOLUMEN    163 GB libres de 494 GB                                                     enter  abrir/cerrar
  ÚLTIMA VEZ aún no                                                                      s  selección smart
  AHORA      Archivos duplicados · buscado en 0,0s                                       c  a la Papelera
 ▶◧ ▾ trip-2024.mov · 3 copias de 25 MB                                                             3 elementos     49 MB

@@ -1,0 +1,24 @@
+
+ DOMOV     ~  PÍSKOVIŠTĚ                          ↑/k  nahoru       ?  nápověda
+ SVAZEK    volných 163 GB z 494 GB                ↓/j  dolů         q  konec
+ NAPOSLEDY zatím ne                               enter  otevřít
+ NASTAVENÍ ~/Library/Application Support/broo…    s  nastavení
+
+  Smetá, co váš Mac už nepotřebuje.
+  Nic se neodstraní, dokud to neuvidíte a neřeknete ano.
+
+ ▶ 01  Čištění odpadu
+       Mezipaměti, logy, Koš, data prohlížečů a zbytky po vývoji
+  02  Odinstalace aplikací
+  03  Velké a staré soubory
+  04  Duplicitní soubory
+  05  Položky spouštění
+  06  Využití disku
+  07  Zpět
+
+  Nastavení: ~/Library/Application Support/broom/config.json (0 výjimek, 0
+  pravidel vypnuto)
+  ! nastavení v konfiguraci má hodnotu, kterou broom nemůže použít: rules: "tra…
+  ! neznámé nastavení v konfiguraci: "exlude"
+  ! Část nastavení se nepodařilo přečíst: příkazová řádka nic neodstraní, dokud…
+

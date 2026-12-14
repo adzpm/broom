@@ -1,0 +1,24 @@
+
+ DOM        ~  PIASKOWNICA                            ↑/k  w górę      ?  pomoc
+ WOLUMIN    wolne 163 GB z 494 GB                     ↓/j  w dół       q  wyjdź
+ OSTATNIO   jeszcze nie                               enter  otwórz
+ USTAWIENIA ~/Library/Application Support/broom/c…    s  ustawienia
+
+  Zamiata to, czego twój Mac już nie potrzebuje.
+  Nic nie jest usuwane, zanim to zobaczysz i powiesz tak.
+
+ ▶ 01  Czyszczenie śmieci
+       Pamięci podręczne, logi, Kosz, dane przeglądarek i pozostałości po pro…
+  02  Odinstalowanie programów
+  03  Duże i stare pliki
+  04  Duplikaty plików
+  05  Elementy uruchamiane przy starcie
+  06  Użycie dysku
+  07  Cofnij
+
+  Ustawienia: ~/Library/Application Support/broom/config.json (0 wykluczeń, 0
+  reguł wyłączonych)
+  ! ustawienie w konfiguracji ma wartość, której broom nie może użyć: rules: "t…
+  ! nieznane ustawienie w konfiguracji: "exlude"
+  ! Część ustawień nie została odczytana: wiersz poleceń niczego nie usuwa, dop…
+

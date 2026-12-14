@@ -1,0 +1,24 @@
+ BROOM   EINSTELLUNGEN                                       SANDBOX  GESICHERT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AUSSCHLÜSSE
+
+  Pfade, die broom nie scannt und nie entfernt, samt allem darin. Sie schützen
+  nur zusätzlich: Was macOS und broom schützen, bleibt geschützt, egal was
+  hier steht.
+
+    ~/Music
+
+  ~/Music nicht mehr schützen? broom darf den Pfad dann scannen und den Inhalt
+  zum Bereinigen anbieten.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  NICHT MEHR SCHÜTZEN ┃   │ n  BEHALTEN │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+  y  nicht schützen   n  behalten

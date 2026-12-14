@@ -1,6 +1,6 @@
 
  HOME    ~  SANDBOX                                 ↑/k  su            ?  aiuto
- VOLUME  150 GB liberi su 494 GB                    ↓/j  giù           q  esci
+ VOLUME  163 GB liberi su 494 GB                    ↓/j  giù           q  esci
  ULTIMA  ancora no                                  enter  apri
  CONFIG. ~/Library/Application Support/broom/co…    s  impostazioni
 

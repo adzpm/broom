@@ -1,0 +1,36 @@
+
+ THUISMAP ~  SANDBOX                                                                             enter  opnieuw scannen
+ VOLUME   163 GB vrij van 494 GB                                                                 esc  terug
+ LAATSTE  nog niet                                                                               ?  help
+ NU       Rommel opruimen · klaar
+
+  KLAAR · ≈ 83 MB vrijgemaakt
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Verwijderd  21 onderdelen
+
+  Vrijgemaakte ruimte is een schatting. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

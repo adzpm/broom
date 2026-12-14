@@ -1,0 +1,24 @@
+
+ ORDNER    ~  SANDBOX                               ↑/k  hoch        ?  Hilfe
+ VOLUME    163 GB frei von 494 GB                   ↓/j  runter      q  beenden
+ ZULETZT   noch nie                                 enter  öffnen
+ EINSTELL. ~/Library/Application Support/broom/…    s  Einstell.
+
+  Fegt weg, was Ihr Mac nicht mehr braucht.
+  Nichts wird entfernt, bevor Sie es gesehen und bestätigt haben.
+
+ ▶ 01  Müll bereinigen
+       Caches, Logs, Papierkorb, Browserdaten und Entwicklungsreste
+  02  Programme deinstallieren
+  03  Große und alte Dateien
+  04  Doppelte Dateien
+  05  Startobjekte
+  06  Festplattenbelegung
+  07  Rückgängig
+
+  Einstellungen: ~/Library/Application Support/broom/config.json (0 Ausschlüsse,
+  0 Regeln ausgeschaltet)
+  ! eine Einstellung hat einen Wert, den broom nicht verwenden kann: rules: "tr…
+  ! unbekannte Einstellung in den Einstellungen: "exlude"
+  ! Ein Teil der Einstellungen konnte nicht gelesen werden: Die Befehlszeile en…
+

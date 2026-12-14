@@ -1,13 +1,13 @@
 
  ACASĂ  ~  SANDBOX                                                                              space  selectează
- VOLUM  149 GB libere din 494 GB                                                                enter  extinde
+ VOLUM  163 GB libere din 494 GB                                                                enter  extinde
  ULTIMA încă nu                                                                                 u  restaurează selecția
  ACUM   Anulare · 1 rulare                                                                      ?  ajutor
-▶◼ ▾ 2026-12-14 03:54:39 · uninstall                  1 element    4,1 MB│   Rularea din 2026-12-14 03:54:39 ·
+▶◼ ▾ 2026-12-14 12:00:08 · uninstall                  1 element    4,1 MB│   Rularea din 2026-12-14 12:00:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Mutate 1 element în Coș, 4,1 MB. Încă
                                                                          │   acolo: 1 element, 4,1 MB.
-                                                                         │   20261213T235439.613702000Z-22225
+                                                                         │   20261214T120008.000000000Z-12345
                                                                          │
                                                                          │
                                                                          │

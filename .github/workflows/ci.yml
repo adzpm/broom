@@ -70,10 +70,12 @@ jobs:
           exit-code: "1"
 
   # One short job on the real target: build, and the full test suite
-  # (the Trash, a mounted disk image, case-insensitive paths).
+  # (the Trash, a mounted disk image, case-insensitive paths), which
+  # also draws the screens of every language that has captures in
+  # docs/screens and fails on any difference (internal/screens).
   macos:
     runs-on: macos-26
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -84,4 +86,4 @@ jobs:
       - name: Build and test
         run: |
           go build ./...
-          go test -timeout 120s ./...
+          go test -timeout 480s ./...

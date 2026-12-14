@@ -1,6 +1,6 @@
 
  HOME     ~  SANDBOX                                                                       space  select        ?  help
- VOLUME   147 GB free of 494 GB                                                            enter  open/close
+ VOLUME   163 GB free of 494 GB                                                            enter  open/close
  LAST RUN none yet                                                                         s  smart select
  NOW      Duplicate files · searched in 0.0s                                               c  to Trash
 ▶◧ ▾ trip-2024.mov · 3 copies of 25 MB                                                                 3 items     49 MB

@@ -1,6 +1,6 @@
 
  EV      ~  KORUMALI ALAN                                                                                               y  evet, geri al
- DİSK    494 GB içinde 148 GB boş                                                                                       n/esc  geri dön
+ DİSK    494 GB içinde 163 GB boş                                                                                       n/esc  geri dön
  SON KEZ henüz yok                                                                                                      b  ikisi de / çöpte
  ŞİMDİ   Geri al · onay                                                                                                 ?  yardım
 

@@ -18,7 +18,7 @@
       614 KB    0.0%  ────────────────  go/
 ────────────────────────────────────────────────────────────────────────────────
  Sıralama: ad.
- Disk: 494 GB, 346 GB kullanılan, 148 GB kullanılabilir (apfs)
+ Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
 
   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

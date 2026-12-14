@@ -1,0 +1,24 @@
+ BROOM   垃圾清理                                                    沙盒  确认
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  清理 21 项 · ≈ 83 MB
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  永久删除  21 项  ≈ 83 MB
+
+    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+    4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
+    7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
+    8.2 MB  ~/Library/Caches/Homebrew/downloads
+    3.4 MB  ~/.npm/_cacache
+  显示第 9 至 15 项，共 21 项。用方向键滚动可查看全部。
+
+  ┏━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  立即清理 ┃   │ n  返回 │
+  ┗━━━━━━━━━━━━━┛   └─────────┘
+
+  y  是，清理   n/esc  返回   ?  帮助

@@ -1,0 +1,24 @@
+ BROOM   EINSTELLUNGEN                                                SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  REGELN
+
+  Eine ausgeschaltete Regel wird nie gescannt, und nichts darunter wird
+  entfernt. Eine Regel auszuschalten schützt nur zusätzlich.
+
+▶◼ ▾ Müll bereinigen                                                  50 Objekte
+ ◼     Programm-Caches
+ ◼     Programm-Logs
+ ◼     Absturz- und Diagnoseberichte
+ ◼     Papierkorb
+ ◼     Safari-Cache
+ ◼     Chrome-Cache
+ ◼     Chrome-Verlauf
+ ◼     Chrome-Cookies
+ ◼     Chrome-Sitzungen
+ ◼     Edge-Cache
+ ◼     Edge-Verlauf
+ ◼     Edge-Cookies
+ ◼     Edge-Sitzungen
+
+  space  an/aus   enter  ausklappen   esc  zurück   ?  Hilfe

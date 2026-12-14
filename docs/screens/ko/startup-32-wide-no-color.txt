@@ -1,0 +1,36 @@
+
+ 홈        ~  샌드박스                                                                d  끄기                 ?  도움말
+ 볼륨      494 GB 중 163 GB 사용 가능                                                 e  켜기
+ 최근 실행 아직 없음                                                                  x  손상/빈 항목 삭제
+ 현재      시작 항목 · 항목 24개 · 0.0초 만에 읽음                                    enter  자세히
+ ◻ ▾ 내 실행 에이전트                                항목 1개│   com.example.cloud · 모든 사용자용 실행 에이전트 · 실행
+ ·     com.example.cloud                          레이블 충돌│   중(pid 4713)
+ · ▾ 모든 사용자용 실행 에이전트                     항목 1개│   실행     /Library/Application Support/Example/cloud
+▶·     com.example.cloud                              실행 중│   만든 곳  서명 안 됨
+                                                             │   시점     로그인할 때
+                                                             │   파일     /Library/LaunchAgents/com.example.cloud.plist
+                                                             │   서명     서명 안 됨
+                                                             │   broom은 이것을 바꾸지 않습니다. 시스템 설정 > 일반 >
+                                                             │   로그인 항목 및 확장 프로그램에서 켜고 끄세요(o로
+                                                             │   엽니다).
+                                                             │
+                                                             │   속성 목록
+                                                             │   Label: com.example.cloud
+                                                             │   Program: /Library/Application Support/Example/cloud
+                                                             │   RunAtLoad: true
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+                                                             │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 내 것 14 · 로그인 4 · 앱 안 1 · 전체 사용자 2 · 데몬 3   필터: example.cloud (esc로 해제)

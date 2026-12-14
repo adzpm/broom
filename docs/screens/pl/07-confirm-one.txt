@@ -1,0 +1,24 @@
+ BROOM   CZYSZCZENIE ŚMIECI                              PIASKOWNICA  POTWIERDŹ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  WYCZYŚĆ 1 ELEMENT · ≈ 5,3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Usunięto na stałe  1 element  ≈ 5,3 MB
+  ! Kosz: Elementów z Kosza nie można już odłożyć na miejsce po jego
+    opróżnieniu.
+
+    5,3 MB  ~/.Trash/old-installer.dmg
+  Rozmiary są szacunkowe. Każde usunięcie jest zapisywane w logu.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  CZYŚĆ TERAZ ┃   │ n  WRÓĆ │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+  y  tak, wyczyść   n/esc  wróć   ?  pomoc

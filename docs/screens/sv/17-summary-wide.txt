@@ -1,0 +1,36 @@
+
+ HEM    ~  SANDLÅDA                                                                                     enter  sök igen
+ VOLYM  163 GB ledigt av 494 GB                                                                         esc  tillbaka
+ SENAST ännu inte                                                                                       ?  hjälp
+ NU     Skräprensning · klart
+
+  KLART · ≈ 83 MB frigjort
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Borttaget  21 objekt
+
+  Frigjort utrymme är en uppskattning. Logg: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

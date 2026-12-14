@@ -1,0 +1,36 @@
+
+ DOMOV     ~  PÍSKOVIŠTĚ                                                                          enter  skenovat znovu
+ SVAZEK    volných 163 GB z 494 GB                                                                esc  zpět
+ NAPOSLEDY zatím ne                                                                               ?  nápověda
+ NYNÍ      Čištění odpadu · hotovo
+
+  HOTOVO · ≈ 83 MB uvolněno
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Odstraněno  21 položek
+
+  Uvolněné místo je odhad. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

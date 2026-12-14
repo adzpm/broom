@@ -1,0 +1,24 @@
+ BROOM   PENGGUNAAN DISK                                    SANDBOX  KONFIRMASI
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  BERSIHKAN 1 ITEM · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
+
+  Dipindah ke Tong Sampah  1 item  ≈ 157 MB
+  ! Pindahkan ke Tong Sampah: Dipindah ke Tong Sampah, bukan dibuang: 'broom
+    undo' mengembalikannya, dan ruangnya bebas setelah Tong Sampah
+    dikosongkan.
+
+    157 MB  ke Sampah  ~/Downloads/ubuntu-24.04-desktop.iso
+  Ukuran hanya perkiraan. Setiap penghapusan dicatat di log.
+
+  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  BERSIHKAN ┃   │ n  KEMBALI │
+  ┗━━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+  y  ya, bersihkan   n/esc  kembali   ?  bantuan

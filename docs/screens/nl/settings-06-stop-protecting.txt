@@ -1,0 +1,24 @@
+ BROOM   INSTELLINGEN                                          SANDBOX  BEWAARD
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  UITSLUITINGEN
+
+  Paden die broom nooit scant en nooit verwijdert, met alles erin. Ze voegen
+  alleen bescherming toe: wat macOS en broom beschermen, blijft beschermd, wat
+  hier ook staat.
+
+    ~/Music
+
+  ~/Music niet meer beschermen? broom mag het dan scannen en wat erin zit
+  aanbieden om op te ruimen.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  NIET MEER BESCHERMEN ┃   │ n  HOUDEN │
+  ┗━━━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+  y  niet beschermen   n  houd

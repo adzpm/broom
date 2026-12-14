@@ -1,0 +1,24 @@
+ BROOM   起動項目                                          サンドボックス  確認
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  起動エージェント 1件を有効にする
+  launchd が各エージェントを再び読み込めるようにし、今すぐ読み込みます。
+  サンドボックス: コマンドは本物ではなく、模擬の launchd に送られます。
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  すべてのコマンドは、実行の前にログに記録されます。
+
+  ┏━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  今すぐ実行 ┃   │ n  戻る │
+  ┗━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+
+  y  はい、実行   n/esc  戻る   ?  ヘルプ

@@ -1,0 +1,24 @@
+ BROOM   PENGATURAN                                                   SANDBOX
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PENGATURAN
+  Disimpan di ~/Library/Application Support/broom/config.json
+
+  ! ~/Library/Application Support/broom/config.json: pengaturan dalam
+  konfigurasi bernilai yang tidak dapat dipakai broom: rules: "trash"
+  ! ~/Library/Application Support/broom/config.json: pengaturan tidak dikenal
+  dalam konfigurasi: "exlude"
+
+▶   Bahasa                                ‹ Otomatis (Bahasa Indonesia) ›
+    Gerakan                               Otomatis
+    File besar: minimal                   100 MB
+    File lama: tak dibuka/diubah selama   1y
+    File lama: minimal                    10 MB
+    Duplikat: minimal                     1,0 MB
+    Pengecualian                          0 path
+    Aturan                                68 dari 68 aktif
+
+  Otomatis mengikuti bahasa macOS dan LANG terminal. Opsi --lang dan
+  BROOM_LANG lebih diutamakan daripada pengaturan ini.
+
+  ↑/k  naik   ↓/j  turun   ←/→  ubah   esc  kembali   ?  bantuan

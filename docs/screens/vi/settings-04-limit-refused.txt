@@ -1,0 +1,24 @@
+ BROOM   CÀI ĐẶT                                                      HỘP CÁT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  CÀI ĐẶT
+  Đã lưu trong ~/Library/Application Support/broom/config.json
+
+    Ngôn ngữ                                Tự động (Tiếng Việt)
+    Chuyển động                             Tự động
+  ▶ Tệp lớn: tối thiểu                      [huge                              …
+    Tệp cũ: không mở hoặc không sửa trong   1y
+    Tệp cũ: tối thiểu                       10 MB
+    Bản trùng: tối thiểu                    1,0 MB
+    Loại trừ                                0 đường dẫn
+    Quy tắc                                 68/68 đang bật
+
+  tệp từ dung lượng này trở lên là tệp lớn. Mặc định: 100 MB. Dung lượng như
+  100MB hoặc 1.5GB, tuổi như 1y, 18m (tháng), 6w hoặc 90d.
+
+  cài đặt sai: "huge" không phải dung lượng như 100MB hoặc 1.5GB
+
+
+
+
+  enter  lưu   esc  hủy

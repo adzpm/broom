@@ -1,0 +1,24 @@
+ BROOM   STARTOBJEKT                                         SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  INAKTIVERA 1 LAUNCH AGENT
+  Säger åt launchd att inte ladda varje agent igen, och laddar ur den ur den
+  här sessionen. Inget raderas; e aktiverar den igen.
+  Sandlåda: kommandona går till en simulerad launchd, inte den riktiga.
+
+  com.example.updater
+      launchctl disable gui/501/com.example.updater
+      launchctl bootout gui/501/com.example.updater
+  Varje kommando skrivs i loggen innan det körs.
+
+  ┏━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  KÖR NU ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━┛   └────────────────┘
+
+
+
+
+
+
+
+  y  ja, kör   n/esc  gå tillbaka   ?  hjälp

@@ -1,0 +1,24 @@
+ BROOM   ROMMEL OPRUIMEN                                      SANDBOX  BEVESTIG
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 ONDERDEEL OPRUIMEN · ≈ 5,3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Definitief verwijderd  1 onderdeel  ≈ 5,3 MB
+  ! Prullenmand: Onderdelen in de Prullenmand kunnen niet meer worden
+    teruggezet als die is geleegd.
+
+    5,3 MB  ~/.Trash/old-installer.dmg
+  Groottes zijn schattingen. Elke verwijdering wordt in het log vastgelegd.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
+  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
+  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
+
+
+
+
+
+  y  ja, opruimen   n/esc  terug   ?  help

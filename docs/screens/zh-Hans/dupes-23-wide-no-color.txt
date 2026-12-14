@@ -1,0 +1,36 @@
+
+ 主目录   ~  沙盒                                                                           space  选择         ?  帮助
+ 宗卷     可用 163 GB，共 494 GB                                                            enter  展开/收起
+ 上次运行 尚无                                                                              s  智能选择
+ 现在     重复文件 · 搜索用时 0.0 秒                                                        c  移到废纸篓
+▶◧ ▾ trip-2024.mov · 3 个副本，每个 25 MB                                                                 3 项     49 MB
+ ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
+ ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
+ ·     ~/Movies/trip-2024.mov                                                                              保留   0 字节
+ ◧ ▾ IMG_0412.heic · 5 个副本，每个 3.2 MB                                                                5 项     13 MB
+ ◼     ~/Documents/scans/IMG_0412.heic                                                                            3.2 MB
+ ◼     ~/Downloads/IMG_0412.heic                                                                                  3.2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                                                                       保留   0 字节
+ ◻     ~/Pictures/favorites/IMG_0412.heic                                                              标签不同   3.2 MB
+ ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3.2 MB
+ ◧ ▾ 01 intro (hard link).flac · 2 个副本，每个 5.3 MB                                                    2 项    5.3 MB
+ ·     ~/Music/01 intro (hard link).flac                                                                   保留   0 字节
+ ◼     ~/Music/album (backup)/01 intro.flac                                                                       5.3 MB
+ ◧ ▾ 2025-return.pdf · 2 个副本，每个 1.8 MB                                                              2 项    1.8 MB
+ ·     ~/Documents/taxes/2025-return.pdf                                                                   保留   0 字节
+ ◼     ~/Downloads/2025-return.pdf                                                                                1.8 MB
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  在 4 组中已选择 7 个多余副本。
+  3 个相同副本，每个 25 MB · 移走其余副本可释放约 49 MB （估算值：APFS 克隆共享数据块）
+          创建        修改        路径
+    多余  2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+    多余  2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
+    保留  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ≈ 66 MB   已选 7/8 个多余副本

@@ -1,0 +1,24 @@
+ BROOM   ELEMENTY URUCHAMIANE PRZY STARCIE               PIASKOWNICA  POTWIERDŹ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PRZENIEŚ 1 PLIK PLIST DO KOSZA
+  Zepsuty agent jest najpierw wyładowywany; pusty plik nie ma czego wyładować.
+  Nic nie jest kasowane: „broom undo” przywraca plik plist.
+  Piaskownica: polecenia trafiają do symulowanego launchd, nie do prawdziwego.
+
+  org.updatetool.agent
+      przenieś do Kosza: ~/Library/LaunchAgents/org.updatetool.agent.plist
+  Każde polecenie jest zapisywane w logu, zanim zostanie uruchomione.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  URUCHOM TERAZ ┃   │ n  WRÓĆ │
+  ┗━━━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+
+
+  y  tak, uruchom   n/esc  wróć   ?  pomoc

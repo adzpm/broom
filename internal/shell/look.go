@@ -136,16 +136,14 @@ type facts struct {
 type factsMsg facts
 
 func (a *App) loadFacts() tea.Cmd {
-	e := a.deps.Env
+	e, volume := a.deps.Env, a.hooks.Volume
+	if volume == nil {
+		volume = systemVolume
+	}
 
 	return func() tea.Msg {
 		f := facts{loaded: true}
-
-		var st unix.Statfs_t
-		if unix.Statfs(e.HomePath(), &st) == nil {
-			f.size = whole(st.Blocks) * whole(st.Bsize)
-			f.free = whole(st.Bavail) * whole(st.Bsize)
-		}
+		f.size, f.free = volume(e.HomePath())
 
 		if h, err := safedelete.ReadHistory(e); err == nil && len(h.Runs) > 0 {
 			f.lastRun = h.Runs[0].Time
@@ -154,6 +152,17 @@ func (a *App) loadFacts() tea.Cmd {
 
 		return factsMsg(f)
 	}
+}
+
+// systemVolume is the size and the free space of the volume a path is on,
+// as the system tells.
+func systemVolume(path string) (int64, int64) {
+	var st unix.Statfs_t
+	if unix.Statfs(path, &st) != nil {
+		return 0, 0
+	}
+
+	return whole(st.Blocks) * whole(st.Bsize), whole(st.Bavail) * whole(st.Bsize)
 }
 
 // whole is a field of statfs as an int64: its types differ between

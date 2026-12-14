@@ -1,6 +1,6 @@
 
  INICIO     ~  PRUEBAS                                                                  space  elegir          ?  ayuda
- VOLUMEN    150 GB libres de 494 GB                                                     enter  expandir
+ VOLUMEN    163 GB libres de 494 GB                                                     enter  expandir
  ÚLTIMA VEZ aún no                                                                      /  filtrar
  AHORA      Limpieza de basura · analizado en 0,0s                                      c  limpiar elegidos
  ◻ ▾ Basura del sistema                              1 elemento    5,3 MB▌   Papelera · precaución · eliminado

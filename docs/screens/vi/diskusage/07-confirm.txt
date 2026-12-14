@@ -1,0 +1,24 @@
+ BROOM   DUNG LƯỢNG ĐĨA                                       HỘP CÁT  XÁC NHẬN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  DỌN 1 MỤC · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
+
+  Vào Thùng rác  1 mục  ≈ 157 MB
+  ! Chuyển vào Thùng rác: Nó vào Thùng rác chứ không biến mất: 'broom undo'
+    đưa nó về, và dung lượng được giải phóng sau khi dọn Thùng rác.
+
+    157 MB  vào rác  ~/Downloads/ubuntu-24.04-desktop.iso
+  Dung lượng chỉ là ước tính. Mọi lần xóa đều được ghi vào nhật ký.
+
+  ┏━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  DỌN NGAY ┃   │ n  QUAY LẠI │
+  ┗━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+  y  có, dọn   n/esc  quay lại   ?  trợ giúp

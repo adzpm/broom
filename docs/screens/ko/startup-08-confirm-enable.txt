@@ -1,0 +1,24 @@
+ BROOM   시작 항목                                               샌드박스  확인
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  실행 에이전트 1개 활성화
+  launchd가 각 에이전트를 다시 로드할 수 있게 하고, 지금 로드합니다.
+  샌드박스: 명령은 실제 launchd가 아니라 모의 launchd로 갑니다.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  모든 명령은 실행하기 전에 기록에 남습니다.
+
+  ┏━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  지금 실행 ┃   │ n  돌아가기 │
+  ┗━━━━━━━━━━━━━━┛   └─────────────┘
+
+
+
+
+
+
+
+  y  예, 실행   n/esc  돌아가기   ?  도움말

@@ -1,0 +1,24 @@
+ BROOM   設定                                                            沙盒
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  設定
+  已儲存到 ~/Library/Application Support/broom/config.json
+
+  ! ~/Library/Application Support/broom/config.json：設定中有一個設定的值
+  broom 無法使用：rules："trash"
+  ! ~/Library/Application
+  Support/broom/config.json：設定中有未知設定："exlude"
+
+▶   語言                       ‹ 自動（繁體中文） ›
+    動畫                       自動
+    大型檔案：至少             100 MB
+    舊檔案：未打開或更改已有   1y
+    舊檔案：至少               10 MB
+    重複項目：至少             1.0 MB
+    排除項目                   0 個路徑
+    規則                       68/68 已開啟
+
+  自動會跟隨 macOS 的語言和終端機的 LANG。--lang 選項和 BROOM_LANG
+  優先於此設定。
+
+  ↑/k  上移   ↓/j  下移   ←/→  更改   esc  返回   ?  輔助說明

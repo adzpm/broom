@@ -1,0 +1,24 @@
+ BROOM   FESTPLATTENBELEGUNG                                SANDBOX  BESTÄTIGEN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 OBJEKT BEREINIGEN · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
+
+  In den Papierkorb  1 Objekt  ≈ 157 MB
+  ! In den Papierkorb legen: Sie kommt in den Papierkorb, nicht ins Nichts:
+    „broom undo“ legt sie zurück, und der Platz ist frei, sobald der
+    Papierkorb geleert ist.
+
+    157 MB  Papierkorb  ~/Downloads/ubuntu-24.04-desktop.iso
+  Größen sind Schätzungen. Jede Entfernung wird ins Log geschrieben.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  JETZT BEREINIGEN ┃   │ n  ZURÜCK │
+  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

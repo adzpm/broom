@@ -1,0 +1,24 @@
+ BROOM   SCHIJFGEBRUIK                                        SANDBOX  BEVESTIG
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 ONDERDEEL OPRUIMEN · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
+
+  Naar de Prullenmand  1 onderdeel  ≈ 157 MB
+  ! Naar de Prullenmand: Het gaat naar de Prullenmand, niet in het niets:
+    'broom undo' zet het terug, en de ruimte is vrij zodra de Prullenmand is
+    geleegd.
+
+    157 MB  Prullenm.  ~/Downloads/ubuntu-24.04-desktop.iso
+  Groottes zijn schattingen. Elke verwijdering wordt in het log vastgelegd.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
+  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
+  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
+
+
+
+
+  y  ja, opruimen   n/esc  terug   ?  help

@@ -1,0 +1,24 @@
+ BROOM   ถอนการติดตั้ง › EXAMPLE EDITOR                             แซนด์บ็อกซ์  ยืนยัน
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ล้าง 15 รายการ · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  ย้ายไปถังขยะ  15 รายการ  ≈ 32 MB
+  ! Example Editor: การตั้งค่า การลงชื่อเข้าใช้
+    และข้อมูลที่เก็บในโฟลเดอร์เหล่านี้จะหายไปพร้อมกัน
+
+     22 MB  ลงถังขยะ  /sandbox/Applications/Example Editor.app
+     41 KB  ลงถังขยะ  ~/Library/Application Support/com.example.editor.helper
+    2.5 MB  ลงถังขยะ  ~/Library/Caches/com.example.editor
+    5.2 MB  ลงถังขยะ  ~/Library/Caches/com.example.editor.ShipIt
+    4.1 KB  ลงถังขยะ  ~/Library/Preferences/com.example.editor.plist
+  แสดง 1 ถึง 5 จาก 15 เลื่อนด้วยปุ่มลูกศรเพื่อดูทั้งหมด
+
+  ┏━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  ล้างเลย ┃   │ n  ย้อนกลับ │
+  ┗━━━━━━━━━━━┛   └───────────┘
+
+  y  ใช่ ล้างเลย   n/esc  ย้อนกลับ   ?  ช่วยเหลือ

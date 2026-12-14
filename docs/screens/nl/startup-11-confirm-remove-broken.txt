@@ -1,0 +1,24 @@
+ BROOM   STARTONDERDELEN                                      SANDBOX  BEVESTIG
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 PLIST NAAR DE PRULLENMAND VERPLAATSEN
+  Een kapotte agent wordt eerst uitgeladen; een leeg bestand heeft niets om
+  uit te laden. Er wordt niets verwijderd: 'broom undo' zet een plist terug.
+  Sandbox: de opdrachten gaan naar een gesimuleerde launchd, niet naar de echte.
+
+  org.oldtool.helper
+      launchctl bootout gui/501/org.oldtool.helper
+      naar de Prullenmand: ~/Library/LaunchAgents/org.oldtool.helper.plist
+  Elke opdracht wordt in het log vastgelegd voordat ze wordt uitgevoerd.
+
+  ┏━━━━━━━━━━━━━━━━━┓   ┌──────────┐
+  ┃ y  NU UITVOEREN ┃   │ n  TERUG │
+  ┗━━━━━━━━━━━━━━━━━┛   └──────────┘
+
+
+
+
+
+
+
+  y  ja, uitvoeren   n/esc  terug   ?  help

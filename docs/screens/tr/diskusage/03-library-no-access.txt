@@ -18,7 +18,7 @@
        29 KB    0.0%  ────────────────  Preferences/
 ────────────────────────────────────────────────────────────────────────────────
  3 öğe · enter açar
- Disk: 494 GB, 344 GB kullanılan, 151 GB kullanılabilir (apfs)
+ Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
 
   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

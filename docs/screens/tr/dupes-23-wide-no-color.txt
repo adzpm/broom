@@ -1,6 +1,6 @@
 
  EV      ~  KORUMALI ALAN                                                                 space  seç          ?  yardım
- DİSK    494 GB içinde 150 GB boş                                                         enter  aç/kapat
+ DİSK    494 GB içinde 163 GB boş                                                         enter  aç/kapat
  SON KEZ henüz yok                                                                        s  akıllı seçim
  ŞİMDİ   Yinelenen dosyalar · 0,0 sn'de arandı                                            c  Çöp Sepeti'ne
 ▶◧ ▾ trip-2024.mov · 25 MB boyutunda 3 kopya                                                             3 öğe     49 MB

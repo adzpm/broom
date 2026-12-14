@@ -1,0 +1,24 @@
+ BROOM   POLOŽKY SPOUŠTĚNÍ                                 PÍSKOVIŠTĚ  POTVRDIT
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ZAPNOUT 1 AGENTA SPOUŠTĚNÍ
+  Nechá launchd každého agenta znovu načítat a načte ho teď.
+  Pískoviště: příkazy jdou do simulovaného launchd, ne do skutečného.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  Každý příkaz se zapíše do logu dřív, než se spustí.
+
+  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  SPUSTIT TEĎ ┃   │ n  ZPĚT │
+  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+
+  y  ano, spustit   n/esc  zpět   ?  nápověda

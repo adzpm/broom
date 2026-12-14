@@ -1,0 +1,24 @@
+ BROOM   不要ファイルの整理                                サンドボックス  確認
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  23件を整理 · ≈ 88 MB
+    █▀█ █▀█
+  ≈ █▀█ █▀█
+    ▀▀▀ ▀▀▀ MB
+
+  完全に削除  23件  ≈ 88 MB
+  ! ゴミ箱: ゴミ箱を空にすると、中の項目はもう元に戻せません。
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2.5 MB  ~/Library/Caches/com.example.editor
+    1.9 MB  ~/Library/Caches/com.gone.painter
+    463 KB  ~/Library/Logs/Example App
+    123 KB  ~/Library/Logs/zoom.us
+  23件中 1 - 6件を表示。矢印キーでスクロールすると、すべて見られます。
+
+  ┏━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  今すぐ整理 ┃   │ n  戻る │
+  ┗━━━━━━━━━━━━━━━┛   └─────────┘
+
+  y  はい、整理する   n/esc  戻る   ?  ヘルプ

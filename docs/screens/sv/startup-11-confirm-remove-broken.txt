@@ -1,0 +1,24 @@
+ BROOM   STARTOBJEKT                                         SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  FLYTTA 1 PLIST TILL PAPPERSKORGEN
+  En trasig agent laddas ur först; en tom fil har inget att ladda ur. Inget
+  raderas: 'broom undo' lägger tillbaka en plist.
+  Sandlåda: kommandona går till en simulerad launchd, inte den riktiga.
+
+  org.oldtool.helper
+      launchctl bootout gui/501/org.oldtool.helper
+      flytta till Papperskorgen: ~/Library/LaunchAgents/org.oldtool.helper.p
+        list
+  Varje kommando skrivs i loggen innan det körs.
+
+  ┏━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  KÖR NU ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━┛   └────────────────┘
+
+
+
+
+
+
+  y  ja, kör   n/esc  gå tillbaka   ?  hjälp

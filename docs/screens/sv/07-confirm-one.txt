@@ -1,0 +1,24 @@
+ BROOM   SKRÄPRENSNING                                       SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RENSA 1 OBJEKT · ≈ 5,3 MB
+    █▀▀   ▀▀█
+  ≈ ▀▀█    ▀█
+    ▀▀▀ ▜ ▀▀▀ MB
+
+  Tas bort permanent  1 objekt  ≈ 5,3 MB
+  ! Papperskorgen: Objekt i Papperskorgen kan inte läggas tillbaka när den har
+    tömts.
+
+    5,3 MB  ~/.Trash/old-installer.dmg
+  Storlekarna är uppskattningar. Varje borttagning skrivs i loggen.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  RENSA NU ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━━━┛   └────────────────┘
+
+
+
+
+
+  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

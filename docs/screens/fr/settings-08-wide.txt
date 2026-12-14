@@ -1,6 +1,6 @@
 
  DOSSIER  ~  BAC À SABLE                                                                        ↑/k  haut       ?  aide
- VOLUME   150 Go libres sur 494 Go                                                              ↓/j  bas
+ VOLUME   163 Go libres sur 494 Go                                                              ↓/j  bas
  DERNIER  aucun                                                                                 ←/→  changer
  EN COURS Réglages ·                                                                            esc  retour
 

@@ -1,0 +1,24 @@
+ BROOM   DEINSTALLIEREN › RESTE ENTFERNTER PROGRAMME        SANDBOX  BESTÄTIGEN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  1 OBJEKT BEREINIGEN · ≈ 4,9 MB
+    █ █   █▀█
+  ≈ ▀▀█   ▀▀█
+      ▀ ▜ ▀▀▀ MB
+
+  In den Papierkorb  1 Objekt  ≈ 4,9 MB
+  ! Reste entfernter Programme: Wenn eins dieser Programme nur dort
+    installiert ist, wo broom nicht sucht, verliert es seine Einstellungen und
+    Daten.
+
+    4,9 MB  Papierkorb  ~/Library/Application Support/com.gone.painter
+  Größen sind Schätzungen. Jede Entfernung wird ins Log geschrieben.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  JETZT BEREINIGEN ┃   │ n  ZURÜCK │
+  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

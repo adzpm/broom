@@ -1,0 +1,24 @@
+ BROOM   ONGEDAAN MAKEN                                       SANDBOX  BEVESTIG
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  2 ONDERDELEN TERUGZETTEN · ≈ 4,1 kB
+  ! 1 map staat ook in de Prullenmand en bevatte wat je koos. Ze komt eerst
+    terug, met alles erin: ~/Movies/Project
+
+   0 bytes  ~/Movies/Project
+    4,1 kB  ~/Movies/Project/raw.mov
+  Er wordt niets vervangen. Elke terugzetting wordt in het log vastgelegd.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌──────────┐
+  ┃ y  NU TERUGZETTEN ┃   │ n  TERUG │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └──────────┘
+
+
+
+
+
+
+
+
+
+  y  ja, terugzetten   n/esc  terug   ?  help

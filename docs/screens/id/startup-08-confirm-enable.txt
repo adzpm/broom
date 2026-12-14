@@ -1,0 +1,24 @@
+ BROOM   ITEM STARTUP                                       SANDBOX  KONFIRMASI
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  AKTIFKAN 1 AGEN PELUNCURAN
+  Mengizinkan launchd memuat tiap agen lagi, dan memuatnya sekarang.
+  Sandbox: perintah menuju launchd simulasi, bukan yang asli.
+
+  com.example.updater
+      launchctl enable gui/501/com.example.updater
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
+  Setiap perintah dicatat di log sebelum dijalankan.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  JALANKAN ┃   │ n  KEMBALI │
+  ┗━━━━━━━━━━━━━┛   └────────────┘
+
+
+
+
+
+
+
+  y  ya, jalankan   n/esc  kembali   ?  bantuan

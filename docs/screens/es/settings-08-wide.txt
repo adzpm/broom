@@ -1,6 +1,6 @@
 
  INICIO     ~  PRUEBAS                                                                         ↑/k  arriba     ?  ayuda
- VOLUMEN    150 GB libres de 494 GB                                                            ↓/j  abajo
+ VOLUMEN    163 GB libres de 494 GB                                                            ↓/j  abajo
  ÚLTIMA VEZ aún no                                                                             ←/→  cambiar
  AHORA      Ajustes ·                                                                          esc  atrás
 

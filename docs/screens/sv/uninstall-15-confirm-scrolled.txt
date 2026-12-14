@@ -1,0 +1,24 @@
+ BROOM   AVINSTALLERA › EXAMPLE EDITOR                       SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RENSA 15 OBJEKT · ≈ 32 MB
+    ▀▀█ ▀▀█
+  ≈  ▀█ █▀▀
+    ▀▀▀ ▀▀▀ MB
+
+  Flyttas till Papperskorgen  15 objekt  ≈ 32 MB
+  ! Example Editor: Inställningar, inloggningar och data som lagras i de här
+    mapparna följer med.
+
+    614 kB  korgen  ~/Library/Containers/com.example.editor
+     12 kB  korgen  ~/Library/Saved Applic…State/com.example.editor.savedState
+     82 kB  korgen  ~/Library/HTTPStorages/com.example.editor
+    4,1 kB  korgen  ~/Library/HTTPStorages/com.example.editor.binarycookies
+    258 kB  korgen  ~/Library/WebKit/com.example.editor
+  Visar 7 till 11 av 15. Rulla med piltangenterna för att se alla.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  RENSA NU ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━━━┛   └────────────────┘
+
+  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

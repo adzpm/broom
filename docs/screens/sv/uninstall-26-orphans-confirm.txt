@@ -1,0 +1,24 @@
+ BROOM   AVINSTALLERA › KVARLEVOR EFTER BORTTAGNA PROGRAM    SANDLÅDA  BEKRÄFTA
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  RENSA 1 OBJEKT · ≈ 4,9 MB
+    █ █   █▀█
+  ≈ ▀▀█   ▀▀█
+      ▀ ▜ ▀▀▀ MB
+
+  Flyttas till Papperskorgen  1 objekt  ≈ 4,9 MB
+  ! Kvarlevor efter borttagna program: Om ett av de här programmen bara är
+    installerat där broom inte tittar förlorar det sina inställningar och
+    data.
+
+    4,9 MB  korgen  ~/Library/Application Support/com.gone.painter
+  Storlekarna är uppskattningar. Varje borttagning skrivs i loggen.
+
+  ┏━━━━━━━━━━━━━┓   ┌────────────────┐
+  ┃ y  RENSA NU ┃   │ n  GÅ TILLBAKA │
+  ┗━━━━━━━━━━━━━┛   └────────────────┘
+
+
+
+
+  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

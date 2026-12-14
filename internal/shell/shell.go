@@ -53,6 +53,10 @@ type Hooks struct {
 	Reload func(e env.Env) config.Config
 	// ReducedMotion is the setting "Reduce motion" of macOS.
 	ReducedMotion bool
+	// Volume tells the size and the free space of the volume a path is
+	// on, for the masthead. Nil asks the system; the captures of the
+	// screens give it a fixed answer.
+	Volume func(path string) (size, free int64)
 }
 
 // App is the root model of the terminal interface.
@@ -124,6 +128,11 @@ func (a *App) View() tea.View {
 
 	return view
 }
+
+// Working reports whether the open screen is at work: scanning,
+// measuring, checking or cleaning. Whoever drives the interface
+// without a terminal waits on it.
+func (a *App) Working() bool { return a.busy() }
 
 // openSettings opens the settings screen.
 func (a *App) openSettings() tea.Cmd {

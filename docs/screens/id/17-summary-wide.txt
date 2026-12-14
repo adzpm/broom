@@ -1,0 +1,36 @@
+
+ RUMAH    ~  SANDBOX                                                                                enter  pindai ulang
+ VOLUME   163 GB / 494 GB bebas                                                                     esc  kembali
+ TERAKHIR belum ada                                                                                 ?  bantuan
+ KINI     Pembersihan sampah · selesai
+
+  SELESAI · ≈ 83 MB dibebaskan
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Dihapus  21 item
+
+  Ruang yang dibebaskan: perkiraan. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

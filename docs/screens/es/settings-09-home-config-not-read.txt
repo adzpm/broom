@@ -1,6 +1,6 @@
 
  INICIO     ~  PRUEBAS                                 ↑/k  arriba     ?  ayuda
- VOLUMEN    150 GB libres de 494 GB                    ↓/j  abajo      q  salir
+ VOLUMEN    163 GB libres de 494 GB                    ↓/j  abajo      q  salir
  ÚLTIMA VEZ aún no                                     enter  abrir
  CONFIG.    ~/Library/Application Support/broom/co…    s  ajustes
 

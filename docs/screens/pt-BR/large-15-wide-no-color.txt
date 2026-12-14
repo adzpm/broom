@@ -1,6 +1,6 @@
 
  INÍCIO     ~  SIMULADO                                                                  space  marcar         v  visão
- VOLUME     148 GB livres de 494 GB                                                      /  filtrar            ?  ajuda
+ VOLUME     163 GB livres de 494 GB                                                      /  filtrar            ?  ajuda
  ÚLTIMA VEZ ainda não                                                                    c  limpar marcados
  AGORA      Arquivos grandes e antigos · por tipo, maior primeiro                        s  ordenar
  ◻ ▾ Vídeo                                               1 item    252 MB▌   Holiday 2019 (same file).mov

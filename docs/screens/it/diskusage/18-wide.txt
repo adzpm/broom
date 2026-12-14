@@ -1,6 +1,6 @@
 
  HOME   ~  SANDBOX                                                                    enter  apri cartella     ?  aiuto
- VOLUME 150 GB liberi su 494 GB                                                       ⌫  cartella superiore
+ VOLUME 163 GB liberi su 494 GB                                                       ⌫  cartella superiore
  ULTIMA ancora no                                                                     t  nel Cestino
  ORA    Uso del disco · misurato in 0,0s                                              s  ordina
  ~
@@ -32,5 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 elementi · invio lo apre
- Volume: 494 GB, 345 GB usati, 150 GB disponibili (apfs)
+ Volume: 494 GB, 331 GB usati, 163 GB disponibili (apfs)
  APFS: totali approssimativi. Lo spazio disponibile su richiesta e gli snapshot non sono mostrati.

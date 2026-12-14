@@ -1,0 +1,24 @@
+ BROOM   COFNIJ                                          PIASKOWNICA  POTWIERDŹ
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PRZYWRÓĆ 2 ELEMENTY · ≈ 4,1 KB
+  ! 1 folder też jest w Koszu i zawierał to, co wybrano. Wraca pierwszy, ze
+    wszystkim, co zawiera: ~/Movies/Project
+
+  0 bajtów  ~/Movies/Project
+    4,1 KB  ~/Movies/Project/raw.mov
+  Nic nie jest zastępowane. Każde przywrócenie jest zapisywane w logu.
+
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────┐
+  ┃ y  PRZYWRÓĆ TERAZ ┃   │ n  WRÓĆ │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────┘
+
+
+
+
+
+
+
+
+
+  y  tak, przywróć   n/esc  wróć   ?  pomoc

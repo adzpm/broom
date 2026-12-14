@@ -1,0 +1,24 @@
+ BROOM   FILE DUPLIKAT                                      SANDBOX  KONFIRMASI
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  PINDAHKAN 7 SALINAN EKSTRA KE TONG SAMPAH · ≈ 66 MB
+  Satu salinan dari tiap file tetap di tempatnya. Tepat sebelum sebuah salinan
+  dipindah, ia dibandingkan sekali lagi dengan yang tetap, byte demi byte.
+
+  tetap                ~/Movies/trip-2024.mov
+  ke Sampah     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
+  ke Sampah     25 MB  ~/Downloads/trip-2024 (1).mov
+
+  tetap                ~/Pictures/2023/IMG_0412.heic
+  ke Sampah    3,2 MB  ~/Documents/scans/IMG_0412.heic
+  ke Sampah    3,2 MB  ~/Downloads/IMG_0412.heic
+  ke Sampah    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+
+  tetap                ~/Music/01 intro (hard link).flac
+  Baris 1–10 dari 14. Gulir dengan panah untuk melihat semua.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────┐
+  ┃ y  PINDAH KE SAMPAH ┃   │ n  KEMBALI │
+  ┗━━━━━━━━━━━━━━━━━━━━━┛   └────────────┘
+
+  y  ya, ke Sampah   n/esc  kembali   ?  bantuan

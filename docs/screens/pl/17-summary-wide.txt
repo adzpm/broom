@@ -1,0 +1,36 @@
+
+ DOM      ~  PIASKOWNICA                                                                         enter  skanuj ponownie
+ WOLUMIN  wolne 163 GB z 494 GB                                                                  esc  wstecz
+ OSTATNIO jeszcze nie                                                                            ?  pomoc
+ TERAZ    Czyszczenie śmieci · gotowe
+
+  GOTOWE · ≈ 83 MB zwolniono
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Usunięto  21 elementów
+
+  Zwolnione miejsce jest szacunkowe. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

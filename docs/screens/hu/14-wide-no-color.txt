@@ -1,6 +1,6 @@
 
  OTTHON   ~  HOMOKOZÓ                                                                    space  kijelölés       ?  súgó
- KÖTET    150 GB szabad ennyiből: 494 GB                                                 enter  kibontás
+ KÖTET    163 GB szabad ennyiből: 494 GB                                                 enter  kibontás
  LEGUTÓBB még nem volt                                                                   /  szűrő
  MOST     Szemét eltakarítása · ellenőrizve 0,0 mp alatt                                 c  kijelölt törlése
  ◻ ▾ Rendszerszemét                                      1 elem    5,3 MB▌   Kuka · óvatosan · véglegesen törlődik

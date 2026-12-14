@@ -1,0 +1,24 @@
+ BROOM   RÜCKGÄNGIG                                         SANDBOX  BESTÄTIGEN
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  3 OBJEKTE ZURÜCKLEGEN · ≈ 19 MB
+  ! 1 Objekt hat am ursprünglichen Pfad jetzt etwas anderes und wird daneben
+    unter neuem Namen zurückgelegt. Mit b stattdessen im Papierkorb belassen.
+  ! 1 Ordner ist weg und wird neu angelegt: ~/Library/Developer/Xcode/Archives
+
+     15 MB  ~/Library/Application Supp…leSync/Backup/00008030-000A51DA3C22802E
+    2,6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 KB  neuer Name  ~/.m2/repository/org 2
+  Nichts wird ersetzt. Jedes Zurücklegen wird ins Log geschrieben.
+
+  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
+  ┃ y  JETZT ZURÜCKLEGEN ┃   │ n  ZURÜCK │
+  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+
+
+
+
+
+
+
+  y  ja, zurücklegen   n/esc  zurück   b  beide / belassen   ?  Hilfe
