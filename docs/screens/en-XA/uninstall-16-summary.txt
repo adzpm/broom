@@ -1,5 +1,4 @@
- BROOM   ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ÉĐÍŢÖŔ~~~                ŠÁÑĐɃÖẊ~~~  ĐÖÑÉ~~
-
+ BROOM  · ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ÉĐÍŢÖŔ~~~              ŠÁÑĐɃÖẊ~~~ · ĐÖÑÉ~~
 
   ÐÖÑÉ~~ · ≈ 32 ṀƁ~ ţö~ ţĥé~~ Ţŕášĥ~~
 
@@ -17,7 +16,8 @@
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt
-    áñđ~~ 11 ɱöŕé~~, šéé~~ ţĥé~~ ĺöĝ~~
+    ~/Library/Preferences/com.example.editor.plist
+    áñđ~~ 10 ɱöŕé~~, šéé~~ ţĥé~~ ĺöĝ~~
 
   Ƒŕééđ~~ šþáçé~~ íš~ áñ~ éšţíɱáţé~~~~. Ĺöĝ~~: ~/Ĺíƀŕáŕý~~~/Ĺöĝš~~/ƀŕööɱ~~/ŕéɱö…
 

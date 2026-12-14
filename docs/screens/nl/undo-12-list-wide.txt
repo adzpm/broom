@@ -1,8 +1,8 @@
 
- THUISMAP ~  SANDBOX                                                                                  space  kies
- VOLUME   163 GB vrij van 494 GB                                                                      enter  uitklappen
- LAATSTE  nog niet                                                                                    u  zet terug
- NU       Ongedaan maken · 1 run                                                                      ?  help
+ THUISMAP ~ · SANDBOX
+ VOLUME   163 GB vrij van 494 GB
+ LAATSTE  nog niet
+ NU       Ongedaan maken · 1 run
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                1 onderdeel    4,1 MB│   Run van 2026-12-14 12:00:08 · uninstall
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   1 onderdeel naar de Prullenmand
                                                                          │   verplaatst, 4,1 MB. Nog daar: 1 onderdeel,
@@ -30,7 +30,7 @@
                                                                          │
                                                                          │
                                                                          │
-                                                                         │
-                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   1 VAN 1 TERUG TE ZETTEN GEKOZEN
+
+  space  kies   enter  uitklappen   u  zet terug   ?  help

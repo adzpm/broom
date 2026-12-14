@@ -1,5 +1,4 @@
- BROOM   YİNELENEN DOSYALAR                                 KORUMALI ALAN  ONAY
-
+ BROOM  · YİNELENEN DOSYALAR                               KORUMALI ALAN · ONAY
 
   7 FAZLA KOPYAYI ÇÖP SEPETİ'NE TAŞI · ≈ 66 MB
   Her birinin bir kopyası yerinde kalır. Bir kopya taşınmadan hemen önce,
@@ -9,7 +8,8 @@
   Çöp Sepeti    3,2 MB  ~/Documents/scans/IMG_0412.heic
   Çöp Sepeti    3,2 MB  ~/Downloads/IMG_0412.heic
   Çöp Sepeti    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
-  14 satırdan 5–8. Hepsini görmek için ok tuşlarıyla kaydırın.
+
+  14 satırdan 5–9. Hepsini görmek için ok tuşlarıyla kaydırın.
 
    y  Çöp Sepeti'ne taşı     n  /  esc  geri dön
 

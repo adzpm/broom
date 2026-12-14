@@ -1,8 +1,8 @@
 
- ORDNER  ~  SANDBOX                                                                                                     y  ja, zurücklegen
- VOLUME  163 GB frei von 494 GB                                                                                         n/esc  zurück
- ZULETZT noch nie                                                                                                       b  beide / belassen
- JETZT   Rückgängig · bestätigen                                                                                        ?  Hilfe
+ ORDNER  ~ · SANDBOX
+ VOLUME  163 GB frei von 494 GB
+ ZULETZT noch nie
+ JETZT   Rückgängig · bestätigen
 
   3 OBJEKTE ZURÜCKLEGEN · ≈ 19 MB
   ! 1 Objekt hat am ursprünglichen Pfad jetzt etwas anderes und wird daneben unter neuem Namen zurückgelegt. Mit b stattdessen im
@@ -31,4 +31,4 @@
 
 
 
-
+  y  ja, zurücklegen   n/esc  zurück   b  beide / belassen   ?  Hilfe

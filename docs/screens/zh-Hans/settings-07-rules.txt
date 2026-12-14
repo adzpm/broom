@@ -1,5 +1,4 @@
- BROOM   设置                                                            沙盒
-
+ BROOM  · 设置                                                             沙盒
 
   规则
 
@@ -20,5 +19,6 @@
  ◼     Edge Cookie
  ◼     Edge 会话
  ◼     Brave 缓存
+ ◼     Brave 历史记录
 
   space  开/关   enter  展开   esc  返回   ?  帮助

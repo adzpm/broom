@@ -1,8 +1,8 @@
 
- DOM      ~  PIASKOWNICA                                                                        ↑/k  w górę    ?  pomoc
- WOLUMIN  wolne 163 GB z 494 GB                                                                 ↓/j  w dół
- OSTATNIO jeszcze nie                                                                           ←/→  zmień
- TERAZ    Ustawienia ·                                                                          esc  wstecz
+ DOM      ~ · PIASKOWNICA
+ WOLUMIN  wolne 163 GB z 494 GB
+ OSTATNIO jeszcze nie
+ TERAZ    Ustawienia ·
 
   USTAWIENIA
   Zapisano w ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  w górę   ↓/j  w dół   ←/→  zmień   esc  wstecz   ?  pomoc

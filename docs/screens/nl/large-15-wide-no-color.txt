@@ -1,8 +1,8 @@
 
- THUISMAP ~  SANDBOX                                                                         space  kies    v  weergave
- VOLUME   163 GB vrij van 494 GB                                                             /  filter      ?  help
- LAATSTE  nog niet                                                                           c  opruimen
- NU       Grote en oude bestanden · op soort, grootste eerst                                 s  sorteer
+ THUISMAP ~ · SANDBOX
+ VOLUME   163 GB vrij van 494 GB
+ LAATSTE  nog niet
+ NU       Grote en oude bestanden · op soort, grootste eerst
  ◻ ▾ Video                                          1 onderdeel    252 MB▌   Holiday 2019 (same file).mov
 ▶◻      6,9j  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
                                                                          ▌   Video · 252 MB · naar Prullenmand
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bytes   0 VAN 8 GEKOZEN   filter: holiday (esc wist)
+
+  space  kies   /  filter   c  opruimen   s  sorteer   v  weergave   ?  help

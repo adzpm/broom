@@ -1,5 +1,4 @@
- BROOM   CÀI ĐẶT                                                HỘP CÁT  ĐÃ LƯU
-
+ BROOM  · CÀI ĐẶT                                              HỘP CÁT · ĐÃ LƯU
 
   LOẠI TRỪ
 
@@ -9,6 +8,7 @@
 
     ~/Music
     ~/Library/Caches/pip
+
 
 
 

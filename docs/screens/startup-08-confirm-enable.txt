@@ -1,5 +1,4 @@
- BROOM   STARTUP ITEMS                                         SANDBOX  CONFIRM
-
+ BROOM  · STARTUP ITEMS                                       SANDBOX · CONFIRM
 
   ENABLE 1 LAUNCH AGENT
   Lets launchd load each agent again, and loads it now.
@@ -14,6 +13,7 @@
   ┌────────────┐   ┌────────────┐
   │ y  RUN NOW │   │ n  GO BACK │
   └────────────┘   └────────────┘
+
 
 
 

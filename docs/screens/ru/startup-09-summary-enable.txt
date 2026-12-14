@@ -1,5 +1,4 @@
- BROOM   ОБЪЕКТЫ АВТОЗАПУСКА                                  ПЕСОЧНИЦА  ГОТОВО
-
+ BROOM  · ОБЪЕКТЫ АВТОЗАПУСКА                                ПЕСОЧНИЦА · ГОТОВО
 
   ГОТОВО · Включён 1 агент запуска
 
@@ -9,6 +8,7 @@
         ndbox/Library/LaunchAgents/com.example.updater.plist
 
   Журнал: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

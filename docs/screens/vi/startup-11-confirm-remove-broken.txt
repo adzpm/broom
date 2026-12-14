@@ -1,5 +1,4 @@
- BROOM   MỤC KHỞI ĐỘNG                                        HỘP CÁT  XÁC NHẬN
-
+ BROOM  · MỤC KHỞI ĐỘNG                                      HỘP CÁT · XÁC NHẬN
 
   CHUYỂN 1 TỆP PLIST VÀO THÙNG RÁC
   Tác nhân hỏng được gỡ nạp trước; tệp rỗng không có gì để gỡ. Không có gì bị
@@ -14,6 +13,7 @@
   ┌──────────────┐   ┌─────────────┐
   │ y  CHẠY NGAY │   │ n  QUAY LẠI │
   └──────────────┘   └─────────────┘
+
 
 
 

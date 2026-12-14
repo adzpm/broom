@@ -1,5 +1,4 @@
- BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · INDÍTÁSI ELEMEK                                HOMOKOZÓ · MEGERŐSÍTÉS
 
   1 INDÍTÓÜGYNÖK LETILTÁSA
   Megmondja a launchd-nek, hogy ne töltse be újra az ügynököket, és kiveszi
@@ -14,6 +13,7 @@
   ┌──────────────────┐   ┌───────────┐
   │ y  FUTTATÁS MOST │   │ n  VISSZA │
   └──────────────────┘   └───────────┘
+
 
 
 

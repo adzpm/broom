@@ -1,5 +1,4 @@
- BROOM   KALDIR › EXAMPLE EDİTOR                            KORUMALI ALAN  ONAY
-
+ BROOM  · KALDIR › EXAMPLE EDİTOR                          KORUMALI ALAN · ONAY
 
   15 ÖĞEYİ TEMİZLE · ≈ 32 MB
 
@@ -15,7 +14,8 @@
      41 KB  Çöp Sepeti  ~/Library/Application…upport/com.example.editor.helper
     2,5 MB  Çöp Sepeti  ~/Library/Caches/com.example.editor
     5,2 MB  Çöp Sepeti  ~/Library/Caches/com.example.editor.ShipIt
-  15 öğeden 1–4 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+    4,1 KB  Çöp Sepeti  ~/Library/Preferences/com.example.editor.plist
+  15 öğeden 1–5 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
 
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │

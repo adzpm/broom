@@ -1,5 +1,4 @@
- BROOM   STARTOBJEKT                                         SANDLÅDA  BEKRÄFTA
-
+ BROOM  · STARTOBJEKT                                       SANDLÅDA · BEKRÄFTA
 
   INAKTIVERA 1 LAUNCH AGENT
   Säger åt launchd att inte ladda varje agent igen, och laddar ur den ur den
@@ -14,6 +13,7 @@
   ┌───────────┐   ┌────────────────┐
   │ y  KÖR NU │   │ n  GÅ TILLBAKA │
   └───────────┘   └────────────────┘
+
 
 
 

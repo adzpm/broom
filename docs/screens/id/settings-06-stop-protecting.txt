@@ -1,5 +1,4 @@
- BROOM   PENGATURAN                                          SANDBOX  TERSIMPAN
-
+ BROOM  · PENGATURAN                                        SANDBOX · TERSIMPAN
 
   PENGECUALIAN
 
@@ -15,6 +14,7 @@
   ┌──────────────────────┐   ┌────────────────┐
   │ y  BERHENTI LINDUNGI │   │ n  PERTAHANKAN │
   └──────────────────────┘   └────────────────┘
+
 
 
 

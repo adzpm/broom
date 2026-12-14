@@ -1,4 +1,4 @@
- BROOM   UNINSTALL APPLICATIONS                        SANDBOX  11 APPLICATIONS
+ BROOM  · UNINSTALL APPLICATIONS                      SANDBOX · 11 APPLICATIONS
 
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
   Locked Tool           3.1             2.1 MB  —             NEEDS ADMIN RIGHTS

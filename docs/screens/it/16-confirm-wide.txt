@@ -1,7 +1,7 @@
 
- HOME   ~  SANDBOX                                                                                y  sì, pulisci
- VOLUME 163 GB liberi su 494 GB                                                                   n/esc  torna indietro
- ULTIMA ancora no                                                                                 ?  aiuto
+ HOME   ~ · SANDBOX
+ VOLUME 163 GB liberi su 494 GB
+ ULTIMA ancora no
  ORA    Pulizia dei file inutili · conferma
 
   PULISCI 21 ELEMENTI · ≈ 83 MB
@@ -27,10 +27,10 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-     33 KB  ~/.npm/_logs
-    1,1 MB  ~/Library/Caches/pip/http-v2
-  Mostrati da 1 a 17 di 21. Scorri con le frecce per vederli tutti.
+  Mostrati da 1 a 15 di 21. Scorri con le frecce per vederli tutti.
 
   ┌────────────────┐   ┌─────────────┐
   │ y  PULISCI ORA │   │ n  INDIETRO │
   └────────────────┘   └─────────────┘
+
+  y  sì, pulisci   n/esc  torna indietro   ?  aiuto

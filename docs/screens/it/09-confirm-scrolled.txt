@@ -1,5 +1,4 @@
- BROOM   PULIZIA DEI FILE INUTILI                             SANDBOX  CONFERMA
-
+ BROOM  · PULIZIA DEI FILE INUTILI                           SANDBOX · CONFERMA
 
   PULISCI 21 ELEMENTI · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
-  Mostrati da 9 a 14 di 21. Scorri con le frecce per vederli tutti.
+    3,4 MB  ~/.npm/_cacache
+  Mostrati da 9 a 15 di 21. Scorri con le frecce per vederli tutti.
 
   ┌────────────────┐   ┌─────────────┐
   │ y  PULISCI ORA │   │ n  INDIETRO │

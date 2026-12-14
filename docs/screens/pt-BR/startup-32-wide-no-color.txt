@@ -1,8 +1,8 @@
 
- INÍCIO     ~  SIMULADO                                                                d  desativar            ?  ajuda
- VOLUME     163 GB livres de 494 GB                                                    e  ativar
- ÚLTIMA VEZ ainda não                                                                  x  remover quebrados
- AGORA      Itens de inicialização · 24 itens · lido em 0,0s                           enter  detalhes
+ INÍCIO     ~ · SIMULADO
+ VOLUME     163 GB livres de 494 GB
+ ÚLTIMA VEZ ainda não
+ AGORA      Itens de inicialização · 24 itens · lido em 0,0s
  ◻ ▾ Seus agentes de inicialização                     1 item│   com.example.cloud · agente de inicialização para todos
  ·     com.example.cloud                      RÓTULO REPETIDO│   os usuários · em execução (pid 4713)
  · ▾ Agentes de inicialização para todos os usuá…      1 item│   Executa     /Library/Application Support/Example/cloud
@@ -30,7 +30,7 @@
                                                              │
                                                              │
                                                              │
-                                                             │
-                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 seus · 4 de início · 1 em apps · 2 agentes globais · 3 daemons   filtro: example.cloud (esc limpa)
+
+  d  desativar   e  ativar   x  remover quebrados   enter  detalhes   ?  ajuda

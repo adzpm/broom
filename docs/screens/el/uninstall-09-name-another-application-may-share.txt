@@ -1,4 +1,4 @@
- BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR             ΔΟΚΙΜΑΣΤΙΚΟ  ΣΑΡΩΣΗ ΣΕ 0,0Δ
+ BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR           ΔΟΚΙΜΑΣΤΙΚΟ · ΣΑΡΩΣΗ ΣΕ 0,0Δ
 
  ◻ ▾ Example Editor                                         1 στοιχείο    3,3 MB
  ·     Application Support/Example Editor                         ΜΕΝΕΙ   3,3 MB

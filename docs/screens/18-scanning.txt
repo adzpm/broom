@@ -1,5 +1,4 @@
- BROOM   JUNK CLEANUP                                         SANDBOX  SCANNING
-
+ BROOM  · JUNK CLEANUP                                       SANDBOX · SCANNING
 
   SCANNING   nothing is changed on disk
 
@@ -12,6 +11,7 @@
   Found 15 items, 44 MB so far  ·  40%
   16 of 40 entries measured
   Safari cache
+
 
 
 

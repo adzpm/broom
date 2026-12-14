@@ -1,5 +1,4 @@
- BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR                     ΔΟΚΙΜΑΣΤΙΚΟ  ΕΤΟΙΜΟ
-
+ BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR                   ΔΟΚΙΜΑΣΤΙΚΟ · ΕΤΟΙΜΟ
 
   ΟΛΟΚΛΗΡΩΘΗΚΕ · ≈ 32 MB στον Κάδο
 
@@ -17,7 +16,8 @@
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt
-    και 11 ακόμη, δείτε το αρχείο καταγραφής
+    ~/Library/Preferences/com.example.editor.plist
+    και 10 ακόμη, δείτε το αρχείο καταγραφής
 
   Ο ελεύθερος χώρος είναι εκτίμηση. Αρχείο καταγραφής: ~/Library/Logs/broom/rem…
 

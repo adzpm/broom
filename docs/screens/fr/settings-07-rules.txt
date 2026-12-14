@@ -1,5 +1,4 @@
- BROOM   RÉGLAGES                                                 BAC À SABLE
-
+ BROOM  · RÉGLAGES                                                  BAC À SABLE
 
   RÈGLES
 
@@ -20,5 +19,6 @@
  ◼     Historique d'Edge
  ◼     Cookies d'Edge
  ◼     Sessions d'Edge
+ ◼     Cache de Brave
 
   space  oui/non   enter  déplier   esc  retour   ?  aide

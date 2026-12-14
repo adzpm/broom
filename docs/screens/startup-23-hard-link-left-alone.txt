@@ -1,5 +1,4 @@
- BROOM   STARTUP ITEMS                                         SANDBOX  CONFIRM
-
+ BROOM  · STARTUP ITEMS                                       SANDBOX · CONFIRM
 
   NOTHING TO DISABLE
 
@@ -7,6 +6,7 @@
     hard link): it may be another service's property list
 
   Nothing to run. Press n to go back.
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   UNDO                                                  SANDBOX  CONFIRM
-
+ BROOM  · UNDO                                                SANDBOX · CONFIRM
 
   RESTORE 2 ITEMS · ≈ 4.1 kB
   ! 1 folder is in the Trash too and held what you selected. It comes back
@@ -12,6 +11,7 @@
   ┌────────────────┐   ┌────────────┐
   │ y  RESTORE NOW │   │ n  GO BACK │
   └────────────────┘   └────────────┘
+
 
 
 

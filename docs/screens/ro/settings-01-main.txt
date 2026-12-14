@@ -1,5 +1,4 @@
- BROOM   SETĂRI                                                       SANDBOX
-
+ BROOM  · SETĂRI                                                        SANDBOX
 
   SETĂRI
   Salvat în ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   Automat urmează limba macOS și variabila LANG a terminalului. Opțiunea --
   lang și BROOM_LANG au prioritate față de această setare.
+
 
 
 

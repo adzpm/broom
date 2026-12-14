@@ -1,5 +1,4 @@
- BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · INDÍTÁSI ELEMEK                                HOMOKOZÓ · MEGERŐSÍTÉS
 
   1 PLIST FÁJL ÁTHELYEZÉSE A KUKÁBA
   A hibás ügynök előbb kikerül a betöltésből; üres fájlnál nincs mit kivenni.
@@ -13,6 +12,7 @@
   ┌──────────────────┐   ┌───────────┐
   │ y  FUTTATÁS MOST │   │ n  VISSZA │
   └──────────────────┘   └───────────┘
+
 
 
 

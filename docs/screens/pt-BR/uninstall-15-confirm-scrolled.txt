@@ -1,5 +1,4 @@
- BROOM   DESINSTALAR › EXAMPLE EDITOR                       SIMULADO  CONFIRMAR
-
+ BROOM  · DESINSTALAR › EXAMPLE EDITOR                     SIMULADO · CONFIRMAR
 
   LIMPAR 15 ITENS · ≈ 32 MB
 
@@ -15,7 +14,8 @@
      12 KB  p/ Lixo  ~/Library/Saved Applic…tate/com.example.editor.savedState
      82 KB  p/ Lixo  ~/Library/HTTPStorages/com.example.editor
     4,1 KB  p/ Lixo  ~/Library/HTTPStorages/com.example.editor.binarycookies
-  Mostrando de 7 a 10 de 15. Use as setas para ver todos.
+    258 KB  p/ Lixo  ~/Library/WebKit/com.example.editor
+  Mostrando de 7 a 11 de 15. Use as setas para ver todos.
 
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │

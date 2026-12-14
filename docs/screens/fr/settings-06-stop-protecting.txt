@@ -1,5 +1,4 @@
- BROOM   RÉGLAGES                                       BAC À SABLE  ENREGISTRÉ
-
+ BROOM  · RÉGLAGES                                     BAC À SABLE · ENREGISTRÉ
 
   EXCLUSIONS
 
@@ -15,6 +14,7 @@
   ┌─────────────────────┐   ┌───────────┐
   │ y  NE PLUS PROTÉGER │   │ n  GARDER │
   └─────────────────────┘   └───────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   設定                                                  サンドボックス
-
+ BROOM  · 設定                                                   サンドボックス
 
   設定
   ~/Library/Application Support/broom/config.json に保存しました
@@ -20,5 +19,6 @@
 
   「自動」は macOS の言語とターミナルの LANG に従います。--lang オプションと
   BROOM_LANG はこの設定より優先されます。
+
 
   ↑/k  上へ   ↓/j  下へ   ←/→  変更   esc  戻る   ?  ヘルプ

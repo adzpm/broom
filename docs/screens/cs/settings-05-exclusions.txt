@@ -1,5 +1,4 @@
- BROOM   NASTAVENÍ                                          PÍSKOVIŠTĚ  ULOŽENO
-
+ BROOM  · NASTAVENÍ                                        PÍSKOVIŠTĚ · ULOŽENO
 
   VÝJIMKY
 
@@ -9,6 +8,7 @@
 
     ~/Music
     ~/Library/Caches/pip
+
 
 
 

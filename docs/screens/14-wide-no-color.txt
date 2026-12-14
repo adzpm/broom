@@ -1,8 +1,8 @@
 
- HOME     ~  SANDBOX                                                                       space  select        ?  help
- VOLUME   163 GB free of 494 GB                                                            enter  expand
- LAST RUN none yet                                                                         /  filter
- NOW      Junk cleanup · scanned in 0.0s                                                   c  clean selected
+ HOME     ~ · SANDBOX
+ VOLUME   163 GB free of 494 GB
+ LAST RUN none yet
+ NOW      Junk cleanup · scanned in 0.0s
  ◻ ▾ System junk                                         1 item    5.3 MB▌   Trash · caution · removed permanently
  ◻   ▾ Trash                                CAUTION      1 item    5.3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5.3 MB▌   Items in the Trash can no longer be put
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   SELECTED 21 OF 39   filter: old-installer (esc clears)
+
+  space  select   enter  expand   /  filter   c  clean selected   ?  help

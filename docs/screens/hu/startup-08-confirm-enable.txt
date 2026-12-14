@@ -1,5 +1,4 @@
- BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · INDÍTÁSI ELEMEK                                HOMOKOZÓ · MEGERŐSÍTÉS
 
   1 INDÍTÓÜGYNÖK ENGEDÉLYEZÉSE
   Engedi a launchd-nek az ügynökök újratöltését, és most be is tölti őket.
@@ -14,6 +13,7 @@
   ┌──────────────────┐   ┌───────────┐
   │ y  FUTTATÁS MOST │   │ n  VISSZA │
   └──────────────────┘   └───────────┘
+
 
 
 

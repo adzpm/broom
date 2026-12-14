@@ -1,5 +1,4 @@
- BROOM   VISSZAVONÁS                                      HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · VISSZAVONÁS                                    HOMOKOZÓ · MEGERŐSÍTÉS
 
   2 ELEM VISSZAÁLLÍTÁSA · ≈ 3,5 MB
   ! 1 elem eredeti útvonalán most valami más van, ezért új néven mellé kerül.
@@ -13,6 +12,7 @@
   ┌───────────────────────┐   ┌───────────┐
   │ y  VISSZAÁLLÍTÁS MOST │   │ n  VISSZA │
   └───────────────────────┘   └───────────┘
+
 
 
 

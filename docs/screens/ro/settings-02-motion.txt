@@ -1,5 +1,4 @@
- BROOM   SETĂRI                                                 SANDBOX  SALVAT
-
+ BROOM  · SETĂRI                                               SANDBOX · SALVAT
 
   SETĂRI
   Salvat în ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Automată se mișcă într-un terminal, în afară de cazul în care Reducere
   mișcare e activată în setările de Accesibilitate din macOS.
   BROOM_REDUCED_MOTION=1 oprește mereu orice mișcare.
+
 
 
 

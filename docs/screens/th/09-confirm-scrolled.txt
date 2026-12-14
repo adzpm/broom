@@ -1,5 +1,4 @@
- BROOM   ล้างขยะ                                                  แซนด์บ็อกซ์  ยืนยัน
-
+ BROOM  · ล้างขยะ                                                แซนด์บ็อกซ์ · ยืนยัน
 
   ล้าง 21 รายการ · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8.2 MB  ~/Library/Caches/Homebrew/downloads
-  แสดง 9 ถึง 14 จาก 21 เลื่อนด้วยปุ่มลูกศรเพื่อดูทั้งหมด
+    3.4 MB  ~/.npm/_cacache
+  แสดง 9 ถึง 15 จาก 21 เลื่อนด้วยปุ่มลูกศรเพื่อดูทั้งหมด
 
   ┌───────────┐   ┌───────────┐
   │ y  ล้างเลย │   │ n  ย้อนกลับ │

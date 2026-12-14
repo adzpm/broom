@@ -1,11 +1,11 @@
- BROOM   VISSZAVONÁS                                             HOMOKOZÓ  KÉSZ
-
+ BROOM  · VISSZAVONÁS                                           HOMOKOZÓ · KÉSZ
 
   KÉSZ · ≈ 4,1 MB visszatéve
 
   Visszaállítva 1 elem
 
   Napló: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

@@ -1,13 +1,13 @@
- BROOM   LEMEZHASZNÁLAT                                         HOMOKOZÓ  MÉRÉS
-
+ BROOM  · LEMEZHASZNÁLAT                                       HOMOKOZÓ · MÉRÉS
 
   ╲   MÉRÉS ~
   semmi sem változik a lemezen
 
-  23 858 elem · eddig 1,3 GB · 0,6 mp
-  ~/projects/webapp/node_modules/pkg146/lib/21
+  23 457 elem · eddig 1,3 GB · 0,6 mp
+  ~/projects/webapp/node_modules/pkg394/lib/166
 
    esc  leállít
+
 
 
 

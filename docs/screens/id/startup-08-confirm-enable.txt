@@ -1,5 +1,4 @@
- BROOM   ITEM STARTUP                                       SANDBOX  KONFIRMASI
-
+ BROOM  · ITEM STARTUP                                     SANDBOX · KONFIRMASI
 
   AKTIFKAN 1 AGEN PELUNCURAN
   Mengizinkan launchd memuat tiap agen lagi, dan memuatnya sekarang.
@@ -14,6 +13,7 @@
   ┌─────────────┐   ┌────────────┐
   │ y  JALANKAN │   │ n  KEMBALI │
   └─────────────┘   └────────────┘
+
 
 
 

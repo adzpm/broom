@@ -1,4 +1,4 @@
- BROOM   UNINSTALL APPLICATIONS                        SANDBOX  11 APPLICATIONS
+ BROOM  · UNINSTALL APPLICATIONS                      SANDBOX · 11 APPLICATIONS
 
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
   Notes Plus            2.0             6.2 MB  2025-03-02             App Store

@@ -1,8 +1,8 @@
 
- DOMOV     ~  PÍSKOVIŠTĚ                                                                                                  y  ano, obnovit
- SVAZEK    volných 163 GB z 494 GB                                                                                        n/esc  zpět
- NAPOSLEDY zatím ne                                                                                                       b  obě / ponechat
- NYNÍ      Zpět · potvrdit                                                                                                ?  nápověda
+ DOMOV     ~ · PÍSKOVIŠTĚ
+ SVAZEK    volných 163 GB z 494 GB
+ NAPOSLEDY zatím ne
+ NYNÍ      Zpět · potvrdit
 
   OBNOVIT 2 POLOŽKY · ≈ 3,5 MB
   ! 1 položka má na původní cestě teď něco jiného a bude vrácena vedle pod novým názvem. Klávesou b ji místo toho necháte v Koši.
@@ -31,4 +31,4 @@
 
 
 
-
+  y  ano, obnovit   n/esc  zpět   b  obě / ponechat   ?  nápověda

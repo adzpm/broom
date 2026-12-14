@@ -1,5 +1,4 @@
- BROOM   설정                                                        샌드박스
-
+ BROOM  · 설정                                                         샌드박스
 
   설정
   ~/Library/Application Support/broom/config.json에 저장됨
@@ -17,6 +16,7 @@
   1.5GB, 기간은 1y, 18m(개월), 6w, 90d처럼 씁니다.
 
   잘못된 설정: "huge"은(는) 100MB나 1.5GB 같은 크기가 아닙니다
+
 
 
 

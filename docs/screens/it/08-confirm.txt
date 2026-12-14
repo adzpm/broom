@@ -1,5 +1,4 @@
- BROOM   PULIZIA DEI FILE INUTILI                             SANDBOX  CONFERMA
-
+ BROOM  · PULIZIA DEI FILE INUTILI                           SANDBOX · CONFERMA
 
   PULISCI 21 ELEMENTI · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
     123 KB  ~/Library/Logs/zoom.us
-  Mostrati da 1 a 6 di 21. Scorri con le frecce per vederli tutti.
+     94 KB  ~/Library/Logs/Example Editor
+  Mostrati da 1 a 7 di 21. Scorri con le frecce per vederli tutti.
 
   ┌────────────────┐   ┌─────────────┐
   │ y  PULISCI ORA │   │ n  INDIETRO │

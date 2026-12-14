@@ -1,7 +1,7 @@
 
- EV      ~  KORUMALI ALAN                                                                           enter  yeniden tara
- DİSK    494 GB içinde 163 GB boş                                                                   esc  geri
- SON KEZ henüz yok                                                                                  ?  yardım
+ EV      ~ · KORUMALI ALAN
+ DİSK    494 GB içinde 163 GB boş
+ SON KEZ henüz yok
  ŞİMDİ   Artık temizliği · bitti
 
   BİTTİ · ≈ 83 MB boşaltıldı
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  yeniden tara   esc  geri   ?  yardım

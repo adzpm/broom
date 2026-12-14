@@ -1,5 +1,4 @@
- BROOM   垃圾清理                                                    沙盒  確認
-
+ BROOM  · 垃圾清理                                                  沙盒 · 確認
 
   清理 23 個項目 · ≈ 88 MB
 
@@ -15,7 +14,8 @@
     2.5 MB  ~/Library/Caches/com.example.editor
     1.9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
-  顯示第 1 至 5 項，共 23 項。用方向鍵捲動可檢視全部。
+    123 KB  ~/Library/Logs/zoom.us
+  顯示第 1 至 6 項，共 23 項。用方向鍵捲動可檢視全部。
 
   ┌─────────────┐   ┌─────────┐
   │ y  立即清理 │   │ n  返回 │

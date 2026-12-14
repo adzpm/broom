@@ -1,8 +1,8 @@
 
- RUMAH    ~  SANDBOX                                                                    space  pilih         ?  bantuan
- VOLUME   163 GB / 494 GB bebas                                                         enter  buka/tutup
- TERAKHIR belum ada                                                                     s  pilih cerdas
- KINI     File duplikat · dicari dalam 0,0 dtk                                          c  ke Tong Sampah
+ RUMAH    ~ · SANDBOX
+ VOLUME   163 GB / 494 GB bebas
+ TERAKHIR belum ada
+ KINI     File duplikat · dicari dalam 0,0 dtk
 ▶◧ ▾ trip-2024.mov · 3 salinan berukuran 25 MB                                                          3 item     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,8 +22,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Memilih 7 salinan ekstra dalam 4 grup.
   3 salinan identik, 25 MB/salinan · sisanya dipindah: ≈ 49 MB (perkiraan: klon APFS berbagi blok)
@@ -34,3 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   DIPILIH 7 DARI 8 SALINAN
+
+  space  pilih   enter  buka/tutup   s  pilih cerdas   c  ke Tong Sampah   ?  bantuan

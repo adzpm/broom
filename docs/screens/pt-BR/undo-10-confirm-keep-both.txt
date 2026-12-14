@@ -1,5 +1,4 @@
- BROOM   DESFAZER                                           SIMULADO  CONFIRMAR
-
+ BROOM  · DESFAZER                                         SIMULADO · CONFIRMAR
 
   RESTAURAR 3 ITENS · ≈ 19 MB
   ! 1 item tem agora outra coisa no caminho original e será colocado ao lado,
@@ -15,6 +14,7 @@
   ┌────────────────────┐   ┌───────────┐
   │ y  RESTAURAR AGORA │   │ n  VOLTAR │
   └────────────────────┘   └───────────┘
+
 
 
 

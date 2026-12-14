@@ -1,4 +1,4 @@
- BROOM   DUPLICATE FILES                              SANDBOX  SEARCHED IN 0.0S
+ BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
 
  ◻     ~/Pictures/favorites/IMG_0412.heic                   TAGS DIFFER   3.2 MB
  ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3.2 MB

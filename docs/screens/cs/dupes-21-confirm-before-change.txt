@@ -1,5 +1,4 @@
- BROOM   DUPLICITNÍ SOUBORY                                PÍSKOVIŠTĚ  POTVRDIT
-
+ BROOM  · DUPLICITNÍ SOUBORY                              PÍSKOVIŠTĚ · POTVRDIT
 
   PŘESUNOUT 3 KOPIE NAVÍC DO KOŠE · ≈ 31 MB
   Jedna kopie každého zůstává, kde je. Těsně před přesunem se kopie ještě
@@ -16,6 +15,7 @@
   ┌────────────┐   ┌─────────┐
   │ y  DO KOŠE │   │ n  ZPĚT │
   └────────────┘   └─────────┘
+
 
 
 

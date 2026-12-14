@@ -1,5 +1,4 @@
- BROOM   ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ      ΔΟΚΙΜΑΣΤΙΚΟ  24 ΣΤΟΙΧΕΙΑ · ΔΙΑΒΑΣΤΗΚΑΝ ΣΕ 0,0Δ
-
+ BROOM  · ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ    ΔΟΚΙΜΑΣΤΙΚΟ · 24 ΣΤΟΙΧΕΙΑ · ΔΙΑΒΑΣΤΗΚΑΝ ΣΕ 0,0Δ
 
   net.homelab.lookalike · δικός σας παράγοντας εκκίνησης · δεν είναι φορτωμένο
   Εκτελεί    /Users/sandbox/bin/lookalike
@@ -15,6 +14,7 @@
   ΛΙΣΤΑ ΙΔΙΟΤΗΤΩΝ
   Label: net.homelab.lookalike
   Program: /Users/sandbox/bin/lookalike
+
 
 
 

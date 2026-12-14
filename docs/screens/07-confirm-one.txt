@@ -1,5 +1,4 @@
- BROOM   JUNK CLEANUP                                          SANDBOX  CONFIRM
-
+ BROOM  · JUNK CLEANUP                                        SANDBOX · CONFIRM
 
   CLEAN 1 ITEM · ≈ 5.3 MB
 
@@ -16,6 +15,7 @@
   ┌──────────────┐   ┌────────────┐
   │ y  CLEAN NOW │   │ n  GO BACK │
   └──────────────┘   └────────────┘
+
 
 
 

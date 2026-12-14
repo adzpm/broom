@@ -1,8 +1,8 @@
 
- DOM      ~  PIASKOWNICA                                                                 space  wybierz        ?  pomoc
- WOLUMIN  wolne 163 GB z 494 GB                                                          enter  rozwiń
- OSTATNIO jeszcze nie                                                                    /  filtruj
- TERAZ    Czyszczenie śmieci · zeskanowano w 0,0s                                        c  wyczyść wybrane
+ DOM      ~ · PIASKOWNICA
+ WOLUMIN  wolne 163 GB z 494 GB
+ OSTATNIO jeszcze nie
+ TERAZ    Czyszczenie śmieci · zeskanowano w 0,0s
  ◻ ▾ Śmieci systemowe                                 1 element    5,3 MB▌   Kosz · ostrożnie · usunięty na stałe
  ◻   ▾ Kosz                           OSTROŻNIE       1 element    5,3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5,3 MB▌   Elementów z Kosza nie można już odłożyć na
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   WYBRANO 21 Z 39   filtr: old-installer (esc czyści)
+
+  space  wybierz   enter  rozwiń   /  filtruj   c  wyczyść wybrane   ?  pomoc

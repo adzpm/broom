@@ -1,5 +1,4 @@
- BROOM   設定                                                  サンドボックス
-
+ BROOM  · 設定                                                   サンドボックス
 
   設定
   ~/Library/Application Support/broom/config.json に保存しました
@@ -15,6 +14,7 @@
 
   このサイズ以上のファイルを大きいとみなします。初期値: 100 MB。サイズは 100MB
   や 1.5GB、期間は 1y、18m（月）、6w、90d のように書きます。
+
 
 
 

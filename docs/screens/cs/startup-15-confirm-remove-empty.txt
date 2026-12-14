@@ -1,5 +1,4 @@
- BROOM   POLOŽKY SPOUŠTĚNÍ                                 PÍSKOVIŠTĚ  POTVRDIT
-
+ BROOM  · POLOŽKY SPOUŠTĚNÍ                               PÍSKOVIŠTĚ · POTVRDIT
 
   PŘESUNOUT 1 SOUBOR PLIST DO KOŠE
   Vadný agent se nejdřív uvolní; prázdný soubor nemá co uvolňovat. Nic se
@@ -13,6 +12,7 @@
   ┌────────────────┐   ┌─────────┐
   │ y  SPUSTIT TEĎ │   │ n  ZPĚT │
   └────────────────┘   └─────────┘
+
 
 
 

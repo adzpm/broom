@@ -1,4 +1,4 @@
- BROOM   BAŞLANGIÇ ÖĞELERİ             KORUMALI ALAN  24 ÖĞE · 0,0 SN'DE OKUNDU
+ BROOM  · BAŞLANGIÇ ÖĞELERİ           KORUMALI ALAN · 24 ÖĞE · 0,0 SN'DE OKUNDU
 
  · ▾ Başlatma daemon'ları                                                  1 öğe
  ·     com.example.helperd                                             ÇALIŞIYOR

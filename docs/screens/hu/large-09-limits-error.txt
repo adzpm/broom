@@ -1,5 +1,4 @@
- BROOM   NAGY ÉS RÉGI FÁJLOK                                  HOMOKOZÓ  HATÁROK
-
+ BROOM  · NAGY ÉS RÉGI FÁJLOK                                HOMOKOZÓ · HATÁROK
 
   AZ ELLENŐRZÉS HATÁRAI
 
@@ -14,6 +13,7 @@
   a(z) "x" nem méret, mint a 100MB vagy az 1.5GB
 
    enter  újraellenőrzés     tab  következő mező     esc  mégse
+
 
 
 

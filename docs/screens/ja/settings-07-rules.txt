@@ -1,5 +1,4 @@
- BROOM   設定                                                  サンドボックス
-
+ BROOM  · 設定                                                   サンドボックス
 
   ルール
 
@@ -20,5 +19,6 @@
  ◼     Edge の履歴
  ◼     Edge の Cookie
  ◼     Edge のセッション
+ ◼     Brave のキャッシュ
 
   space  オン/オフ   enter  展開   esc  戻る   ?  ヘルプ

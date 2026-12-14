@@ -1,11 +1,11 @@
- BROOM   UNDO                                                     SANDBOX  DONE
-
+ BROOM  · UNDO                                                   SANDBOX · DONE
 
   DONE · ≈ 4.1 kB put back
 
   Restored   2 items
 
   Log: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   UNINSTALL › NOTES PLUS                                SANDBOX  CONFIRM
-
+ BROOM  · UNINSTALL › NOTES PLUS                              SANDBOX · CONFIRM
 
   CLEAN 0 ITEMS · ≈ 0 B
 
@@ -11,6 +10,7 @@
     stays with it
 
   Nothing left to clean. Press n to go back.
+
 
 
 

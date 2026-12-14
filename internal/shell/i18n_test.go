@@ -91,8 +91,13 @@ func TestTheMastheadShowsWhereThereIsRoom(t *testing.T) {
 	assert.Contains(t, view, "Fake module · idle")
 
 	lines := strings.Split(view, "\n")
-	assert.Contains(t, lines[0]+lines[1], "do the thing", "the keys are in the masthead")
-	assert.NotContains(t, lines[len(lines)-1], "do the thing", "so the footer goes")
+	assert.Contains(t, lines[1], "~ · SANDBOX", "the parts of a fact are set apart by a dot")
+
+	for _, line := range lines[:len(lines)-1] {
+		assert.NotContains(t, line, "do the thing", "the keys are not in the masthead")
+	}
+
+	assert.Contains(t, lines[len(lines)-1], "do the thing", "they are at the foot, as on every screen")
 }
 
 func TestWithoutMotionNothingAsksForFrames(t *testing.T) {

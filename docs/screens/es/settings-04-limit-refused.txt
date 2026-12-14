@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                                      PRUEBAS
-
+ BROOM  · AJUSTES                                                       PRUEBAS
 
   AJUSTES
   Guardado en ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   Tamaños como 100MB o 1.5GB, edades como 1y, 18m (meses), 6w o 90d.
 
   ajuste incorrecto: "huge" no es un tamaño como 100MB o 1.5GB
+
 
 
 

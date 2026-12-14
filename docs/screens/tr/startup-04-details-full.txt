@@ -1,5 +1,4 @@
- BROOM   BAŞLANGIÇ ÖĞELERİ             KORUMALI ALAN  24 ÖĞE · 0,0 SN'DE OKUNDU
-
+ BROOM  · BAŞLANGIÇ ÖĞELERİ           KORUMALI ALAN · 24 ÖĞE · 0,0 SN'DE OKUNDU
 
   com.example.updater · kendi başlatma aracınız · çalışıyor (pid 4711)
   Çalıştırır  /Applications/Example.app/Contents/MacOS/updater
@@ -18,7 +17,8 @@
   AssociatedBundleIdentifiers: com.example.app
   Label: com.example.updater
   Program: /Applications/Example.app/Contents/MacOS/updater
+  RunAtLoad: true
 
-  19 satırdan 1–17. Ok tuşlarıyla kaydırın.
+  19 satırdan 1–18. Ok tuşlarıyla kaydırın.
 
   esc  geri   ?  yardım

@@ -1,5 +1,4 @@
- BROOM   DEINSTALLIEREN › EXAMPLE EDITOR                    SANDBOX  BESTÄTIGEN
-
+ BROOM  · DEINSTALLIEREN › EXAMPLE EDITOR                  SANDBOX · BESTÄTIGEN
 
   15 OBJEKTE BEREINIGEN · ≈ 32 MB
 
@@ -15,7 +14,8 @@
      41 KB  Papierkorb  ~/Library/Application…upport/com.example.editor.helper
     2,5 MB  Papierkorb  ~/Library/Caches/com.example.editor
     5,2 MB  Papierkorb  ~/Library/Caches/com.example.editor.ShipIt
-  Zeige 1 bis 4 von 15. Mit den Pfeiltasten blättern, um alle zu sehen.
+    4,1 KB  Papierkorb  ~/Library/Preferences/com.example.editor.plist
+  Zeige 1 bis 5 von 15. Mit den Pfeiltasten blättern, um alle zu sehen.
 
   ┌─────────────────────┐   ┌───────────┐
   │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │

@@ -1,5 +1,4 @@
- BROOM   INSTELLINGEN                                          SANDBOX  BEWAARD
-
+ BROOM  · INSTELLINGEN                                        SANDBOX · BEWAARD
 
   UITSLUITINGEN
 
@@ -9,6 +8,7 @@
 
     ~/Music
     ~/Library/Caches/pip
+
 
 
 

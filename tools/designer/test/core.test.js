@@ -87,7 +87,10 @@ test('the frame of broom is recognized', () => {
   const home = C.expand(C.importCapture(doc, byName['01-home']).elements, doc.components);
   const head = home.find((e) => e.type === 'header');
   assert.equal(head.props.variant, 'masthead');
-  assert.ok(head.props.keys.includes('enter'), 'the keys are in the masthead');
+  assert.equal(head.props.keys, '', 'the masthead holds no keys');
+  assert.match(head.props.facts, /~ \{muted:·\} \{warn:SANDBOX\}/, 'the location is set apart by a dot');
+  const foot = home.find((e) => e.type === 'keyhints');
+  assert.ok(foot && foot.props.keys.includes('enter') && foot.y === 23, 'the keys are at the foot');
   const list = home.find((e) => e.type === 'list');
   assert.equal(list.props.cursorStyle, 'pill');
 });
@@ -317,14 +320,19 @@ test('every preset of the palette draws what broom draws, and a menu has its two
   const bar = C.newScreen('t', 80, 24);
   bar.elements.push(C.newFromPreset('titlebar', 0, 0));
   const [top, rule] = C.gridText(C.render(bar)).split('\n');
-  assert.match(top, /^ BROOM {3}JUNK CLEANUP +SANDBOX {2}SCANNED IN 0\.0S$/);
+  assert.match(top, /^ BROOM {2}· JUNK CLEANUP +SANDBOX · SCANNED IN 0\.0S$/, 'the parts are set apart by dots');
+  const narrow = C.newScreen('t', 47, 5);
+  const nb = C.newFromPreset('titlebar', 0, 0);
+  nb.w = 47;
+  narrow.elements.push(nb);
+  assert.match(C.gridText(C.render(narrow)), /^ BROOM {3}JUNK CLEANUP +SANDBOX {2}SCANNED IN 0\.0S$/, 'or by blanks where the dots leave no room');
   assert.ok(!top.includes('/'), 'no slashes in the title bar');
   assert.equal(rule, undefined, 'no brand rule under it: a line of air');
   const mast = C.newScreen('t', 80, 24);
   mast.elements.push(C.newFromPreset('masthead', 0, 0));
   const rows = C.gridText(C.render(mast)).split('\n');
   assert.equal(rows[0], '', 'a line of air on top');
-  assert.match(rows[1], /^ HOME +~  SANDBOX +↑\/k {2}up +\? {2}help$/);
+  assert.match(rows[1], /^ HOME +~ · SANDBOX$/, 'the facts alone, the keys are at the foot');
   assert.equal(rows.length <= 5, true, 'no rule under it');
   const menu = C.newScreen('t', 80, 24);
   menu.elements.push(C.newFromPreset('menu', 0, 0));
@@ -371,9 +379,7 @@ test('what the interface draws is what the page draws (fixtures of the Go tests)
 
 // A design of broom's own screens, as File → New makes it.
 function broomDesign() {
-  const doc = C.newDoc();
-  for (const cap of window.BROOM_CAPTURES) doc.screens.push(C.importCapture(doc, cap));
-  return doc;
+  return C.shippedDoc();
 }
 
 const draw = (doc, s) => C.gridText(C.render(s, { assets: doc.assets, lib: doc.components }));
@@ -604,4 +610,31 @@ test('the comments of the review of the components ship answered and resolved', 
   // The brief lists open comments only.
   const doc = C.newDoc();
   assert.doesNotMatch(C.brief(doc), /Open comments/);
+});
+
+test('the comments of the review of the screens ship answered, and a design that holds them gets the answers', () => {
+  const fresh = broomDesign();
+  const answered = fresh.screens.flatMap((s) => s.comments.map((c) => [s.name, c]));
+  assert.deepEqual(answered.map(([n]) => n).sort(), ['01-home', '05-help', '18-scanning', '18-scanning']);
+  for (const [name, c] of answered) {
+    assert.ok(c.resolved, name);
+    const s = fresh.screens.find((x) => x.name === name);
+    assert.ok(s.elements.some((e) => e.id === c.anchor.element && e.type === 'instance'), name + ': on an instance');
+  }
+  // An older design, with the owner's comment on the title bar of the
+  // scanning screen, of the minute of the shipped one.
+  const old = C.load(C.save(fresh));
+  delete old.base;
+  old.screens.forEach((s) => { s.comments = []; });
+  const scan = old.screens.find((s) => s.name === '18-scanning');
+  const bar = scan.elements.find((e) => e.props.component === 'k-titlebar');
+  scan.comments.push({ id: 'mine', anchor: { element: bar.id }, resolved: false, thread: [
+    { id: 'q1', author: 'Owner', text: 'Dots, please', at: '2026-12-14T10:37:12.000Z' },
+    { id: 'q2', author: 'Owner', text: 'Everywhere', at: '2026-12-14T10:37:40.000Z' }] });
+  const { doc: up } = C.update(old);
+  const comments = up.screens.find((s) => s.name === '18-scanning').comments;
+  assert.equal(comments.length, 2, 'the owner’s comment and the other one shipped');
+  const mine = comments.find((c) => c.id === 'mine');
+  assert.ok(mine.resolved);
+  assert.deepEqual(mine.thread.map((m) => m.author), ['Owner', 'Owner', 'broom'], 'its words stay, the answer follows');
 });

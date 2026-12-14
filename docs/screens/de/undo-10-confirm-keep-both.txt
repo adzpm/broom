@@ -1,5 +1,4 @@
- BROOM   RÜCKGÄNGIG                                         SANDBOX  BESTÄTIGEN
-
+ BROOM  · RÜCKGÄNGIG                                       SANDBOX · BESTÄTIGEN
 
   3 OBJEKTE ZURÜCKLEGEN · ≈ 19 MB
   ! 1 Objekt hat am ursprünglichen Pfad jetzt etwas anderes und wird daneben
@@ -14,6 +13,7 @@
   ┌──────────────────────┐   ┌───────────┐
   │ y  JETZT ZURÜCKLEGEN │   │ n  ZURÜCK │
   └──────────────────────┘   └───────────┘
+
 
 
 

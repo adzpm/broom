@@ -1,5 +1,4 @@
- BROOM   STARTONDERDELEN                                      SANDBOX  BEVESTIG
-
+ BROOM  · STARTONDERDELEN                                    SANDBOX · BEVESTIG
 
   1 LAUNCH AGENT INSCHAKELEN
   Laat launchd elke agent weer laden, en laadt hem nu.
@@ -14,6 +13,7 @@
   ┌─────────────────┐   ┌──────────┐
   │ y  NU UITVOEREN │   │ n  TERUG │
   └─────────────────┘   └──────────┘
+
 
 
 

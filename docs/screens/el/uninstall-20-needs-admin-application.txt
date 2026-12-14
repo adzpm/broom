@@ -1,4 +1,4 @@
- BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › LOCKED TOOL                ΔΟΚΙΜΑΣΤΙΚΟ  ΣΑΡΩΣΗ ΣΕ 0,0Δ
+ BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › LOCKED TOOL              ΔΟΚΙΜΑΣΤΙΚΟ · ΣΑΡΩΣΗ ΣΕ 0,0Δ
 
  ◻ ▾ Locked Tool      ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ     1 στοιχείο    4,1 KB
  ·     Preferences/com.vendor.lockedtool.plist                    ΜΕΝΕΙ   4,1 KB

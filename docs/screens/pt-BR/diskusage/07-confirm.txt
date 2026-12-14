@@ -1,5 +1,4 @@
- BROOM   USO DO DISCO                                       SIMULADO  CONFIRMAR
-
+ BROOM  · USO DO DISCO                                     SIMULADO · CONFIRMAR
 
   LIMPAR 1 ITEM · ≈ 157 MB
 
@@ -17,6 +16,7 @@
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │
   └─────────────────┘   └───────────┘
+
 
 
 

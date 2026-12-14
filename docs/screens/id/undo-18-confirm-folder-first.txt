@@ -1,5 +1,4 @@
- BROOM   URUNGKAN                                           SANDBOX  KONFIRMASI
-
+ BROOM  · URUNGKAN                                         SANDBOX · KONFIRMASI
 
   PULIHKAN 2 ITEM · ≈ 4,1 KB
   ! 1 folder juga di Tong Sampah dan menyimpan yang Anda pilih. Dipulihkan
@@ -12,6 +11,7 @@
   ┌─────────────┐   ┌────────────┐
   │ y  PULIHKAN │   │ n  KEMBALI │
   └─────────────┘   └────────────┘
+
 
 
 

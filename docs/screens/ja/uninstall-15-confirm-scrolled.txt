@@ -1,5 +1,4 @@
- BROOM   アンインストール › EXAMPLE EDITOR                 サンドボックス  確認
-
+ BROOM  · アンインストール › EXAMPLE EDITOR               サンドボックス · 確認
 
   15件を整理 · ≈ 32 MB
 
@@ -15,7 +14,8 @@
     614 KB  ゴミ箱へ  ~/Library/Containers/com.example.editor
      12 KB  ゴミ箱へ  ~/Library/Saved Applic…ate/com.example.editor.savedState
      82 KB  ゴミ箱へ  ~/Library/HTTPStorages/com.example.editor
-  15件中 7 - 9件を表示。矢印キーでスクロールすると、すべて見られます。
+    4.1 KB  ゴミ箱へ  ~/Library/HTTPStorages/com.example.editor.binarycookies
+  15件中 7 - 10件を表示。矢印キーでスクロールすると、すべて見られます。
 
   ┌───────────────┐   ┌─────────┐
   │ y  今すぐ整理 │   │ n  戻る │

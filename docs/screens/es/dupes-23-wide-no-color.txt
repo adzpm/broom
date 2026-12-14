@@ -1,8 +1,8 @@
 
- INICIO     ~  PRUEBAS                                                                  space  elegir          ?  ayuda
- VOLUMEN    163 GB libres de 494 GB                                                     enter  abrir/cerrar
- ÚLTIMA VEZ aún no                                                                      s  selección smart
- AHORA      Archivos duplicados · buscado en 0,0s                                       c  a la Papelera
+ INICIO     ~ · PRUEBAS
+ VOLUMEN    163 GB libres de 494 GB
+ ÚLTIMA VEZ aún no
+ AHORA      Archivos duplicados · buscado en 0,0s
 ▶◧ ▾ trip-2024.mov · 3 copias de 25 MB                                                             3 elementos     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,8 +22,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Elegidas 7 copias extra en 4 grupos.
   3 copias idénticas de 25 MB · mover las demás libera ≈ 49 MB (una estimación: los clones de APFS comparten bloques)
@@ -34,3 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   ELEGIDAS 7 DE 8 COPIAS EXTRA
+
+  space  elegir   enter  abrir/cerrar   s  selección smart   c  a la Papelera   ?  ayuda

@@ -1,7 +1,7 @@
 
- HOME   ~  SANDBOX                                                                               enter  nuova scansione
- VOLUME 163 GB liberi su 494 GB                                                                  esc  indietro
- ULTIMA ancora no                                                                                ?  aiuto
+ HOME   ~ · SANDBOX
+ VOLUME 163 GB liberi su 494 GB
+ ULTIMA ancora no
  ORA    Pulizia dei file inutili · fatto
 
   FATTO · ≈ 83 MB liberati
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  nuova scansione   esc  indietro   ?  aiuto

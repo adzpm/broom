@@ -1,5 +1,4 @@
- BROOM   ANNULLA                                              SANDBOX  CONFERMA
-
+ BROOM  · ANNULLA                                            SANDBOX · CONFERMA
 
   RIPRISTINA 1 ELEMENTO · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌───────────────────┐   ┌─────────────┐
   │ y  RIPRISTINA ORA │   │ n  INDIETRO │
   └───────────────────┘   └─────────────┘
+
 
 
 

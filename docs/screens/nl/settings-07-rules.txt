@@ -1,5 +1,4 @@
- BROOM   INSTELLINGEN                                                 SANDBOX
-
+ BROOM  · INSTELLINGEN                                                  SANDBOX
 
   REGELS
 
@@ -20,5 +19,6 @@
  ◼     Edge-geschiedenis
  ◼     Edge-cookies
  ◼     Edge-sessies
+ ◼     Brave-cache
 
   space  aan/uit   enter  uitklappen   esc  terug   ?  help

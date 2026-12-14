@@ -1,5 +1,4 @@
- BROOM   DISKANVÄNDNING                                      SANDLÅDA  BEKRÄFTA
-
+ BROOM  · DISKANVÄNDNING                                    SANDLÅDA · BEKRÄFTA
 
   RENSA 1 OBJEKT · ≈ 157 MB
 
@@ -17,6 +16,7 @@
   ┌─────────────┐   ┌────────────────┐
   │ y  RENSA NU │   │ n  GÅ TILLBAKA │
   └─────────────┘   └────────────────┘
+
 
 
 

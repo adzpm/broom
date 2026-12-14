@@ -1,5 +1,4 @@
- BROOM   DUPLIKÁLT FÁJLOK                         HOMOKOZÓ  MAPPÁK KIVÁLASZTÁSA
-
+ BROOM  · DUPLIKÁLT FÁJLOK                       HOMOKOZÓ · MAPPÁK KIVÁLASZTÁSA
 
   Megkeresi a bájtról bájtra azonos fájlokat. Mindegyikből egy példány mindig
   a helyén marad; a többit a Kukába lehet helyezni.
@@ -18,6 +17,7 @@
   idejük. Más nem változik.
 
   ~/.Trash: a Kuka: az ottani másolat nem megtartandó
+
 
 
 

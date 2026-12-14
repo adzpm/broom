@@ -1,4 +1,4 @@
- BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
+ BROOM  · STARTUP ITEMS                       SANDBOX · 24 ITEMS · READ IN 0.0S
 
  ◻ ▾ Your launch agents                                                   1 item
  ◻     com.example.updater                                              DISABLED

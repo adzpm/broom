@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                                      PRUEBAS
-
+ BROOM  · AJUSTES                                                       PRUEBAS
 
   AJUSTES
   Guardado en ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   Automático sigue el idioma de macOS y el LANG del terminal. La opción --lang
   y BROOM_LANG tienen prioridad sobre este ajuste.
+
 
 
 

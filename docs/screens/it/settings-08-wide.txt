@@ -1,8 +1,8 @@
 
- HOME   ~  SANDBOX                                                                            ↑/k  su          ?  aiuto
- VOLUME 163 GB liberi su 494 GB                                                               ↓/j  giù
- ULTIMA ancora no                                                                             ←/→  cambia
- ORA    Impostazioni ·                                                                        esc  indietro
+ HOME   ~ · SANDBOX
+ VOLUME 163 GB liberi su 494 GB
+ ULTIMA ancora no
+ ORA    Impostazioni ·
 
   IMPOSTAZIONI
   Salvato in ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  su   ↓/j  giù   ←/→  cambia   esc  indietro   ?  aiuto

@@ -1,5 +1,4 @@
- BROOM   LARGE AND OLD FILES                                    SANDBOX  LIMITS
-
+ BROOM  · LARGE AND OLD FILES                                  SANDBOX · LIMITS
 
   LIMITS OF THE SCAN
 
@@ -12,6 +11,7 @@
   it, else by when it was last changed.
 
    enter  scan again     tab  next field     esc  cancel
+
 
 
 

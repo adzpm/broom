@@ -1,5 +1,4 @@
- BROOM   DUPLICATE FILES                                          SANDBOX  DONE
-
+ BROOM  · DUPLICATE FILES                                        SANDBOX · DONE
 
   DONE · 7 copies moved to the Trash, ≈ 66 MB
 
@@ -8,6 +7,7 @@
   To bring them back: broom undo
   Freed space is an estimate: APFS clones share blocks. Log:
   ~/Library/Logs/broom/removals.jsonl
+
 
 
 

@@ -1,4 +1,4 @@
- BROOM   ALKALMAZÁSOK ELTÁVOLÍTÁSA                      HOMOKOZÓ  10 ALKALMAZÁS
+ BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA                    HOMOKOZÓ · 10 ALKALMAZÁS
 
   ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
   Example                   —                20 kB  —

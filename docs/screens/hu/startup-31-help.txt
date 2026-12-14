@@ -1,17 +1,16 @@
- BROOM   INDÍTÁSI ELEMEK             HOMOKOZÓ  24 ELEM · BEOLVASVA 0,0 MP ALATT
-
+ BROOM  · INDÍTÁSI ELEMEK           HOMOKOZÓ · 24 ELEM · BEOLVASVA 0,0 MP ALATT
 
   BILLENTYŰK
 
-   d       kikapcsolás                    n       kijelölés vége
-   e       bekapcsolás                    /       szűrő
-   x       hibás/üres törl.               o       Rendszerbeáll.
-   enter   részletek                      r       újraellenőrzés
-   ?       súgó                           esc     vissza
-
-   ↑/k     fel                            q       kilépés
-   ↓/j     le
-   pgup    lap fel                        ctrl+c  kilépés bármikor
+   d       kikapcsolás                    /       szűrő
+   e       bekapcsolás                    o       Rendszerbeáll.
+   x       hibás/üres törl.               r       újraellenőrzés
+   enter   részletek                      esc     vissza
+   ?       súgó
+                                          q       kilépés
+   ↑/k     fel
+   ↓/j     le                             ctrl+c  kilépés bármikor
+   pgup    lap fel
    pgdn    lap le
    g       a tetejére
    G       az aljára
@@ -20,5 +19,6 @@
 
    space   kijelölés
    a       saját fájlok
+   n       kijelölés vége
 
   ?  vagy  esc  bezárja a súgót

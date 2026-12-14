@@ -1,5 +1,4 @@
- BROOM   STARTONDERDELEN                                      SANDBOX  BEVESTIG
-
+ BROOM  · STARTONDERDELEN                                    SANDBOX · BEVESTIG
 
   1 PLIST NAAR DE PRULLENMAND VERPLAATSEN
   Een kapotte agent wordt eerst uitgeladen; een leeg bestand heeft niets om
@@ -14,6 +13,7 @@
   ┌─────────────────┐   ┌──────────┐
   │ y  NU UITVOEREN │   │ n  TERUG │
   └─────────────────┘   └──────────┘
+
 
 
 

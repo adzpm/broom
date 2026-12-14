@@ -1,5 +1,4 @@
- BROOM   COFNIJ                                          PIASKOWNICA  POTWIERDŹ
-
+ BROOM  · COFNIJ                                        PIASKOWNICA · POTWIERDŹ
 
   PRZYWRÓĆ 2 ELEMENTY · ≈ 3,5 MB
   ! 1 element ma teraz pod pierwotną ścieżką coś innego i zostanie odłożony
@@ -14,6 +13,7 @@
   ┌───────────────────┐   ┌─────────┐
   │ y  PRZYWRÓĆ TERAZ │   │ n  WRÓĆ │
   └───────────────────┘   └─────────┘
+
 
 
 

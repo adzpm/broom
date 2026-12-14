@@ -1,8 +1,8 @@
 
- RUMAH    ~  SANDBOX                                                                                                     y  ya, pulihkan
- VOLUME   163 GB / 494 GB bebas                                                                                          n/esc  kembali
- TERAKHIR belum ada                                                                                                      b  simpan keduanya
- KINI     Urungkan · konfirmasi                                                                                          ?  bantuan
+ RUMAH    ~ · SANDBOX
+ VOLUME   163 GB / 494 GB bebas
+ TERAKHIR belum ada
+ KINI     Urungkan · konfirmasi
 
   PULIHKAN 2 ITEM · ≈ 3,5 MB
   ! 1 item kini punya sesuatu yang lain di path aslinya dan akan ditaruh di sebelahnya dengan nama baru. Tekan b untuk membiarkannya di
@@ -31,4 +31,4 @@
 
 
 
-
+  y  ya, pulihkan   n/esc  kembali   b  simpan keduanya   ?  bantuan

@@ -1,5 +1,4 @@
- BROOM   LIMPEZA DE LIXO                                    SIMULADO  CONFIRMAR
-
+ BROOM  · LIMPEZA DE LIXO                                  SIMULADO · CONFIRMAR
 
   LIMPAR 21 ITENS · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
-  Mostrando de 9 a 14 de 21. Use as setas para ver todos.
+    3,4 MB  ~/.npm/_cacache
+  Mostrando de 9 a 15 de 21. Use as setas para ver todos.
 
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │

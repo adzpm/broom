@@ -1,5 +1,4 @@
- BROOM   URUNGKAN                                           SANDBOX  KONFIRMASI
-
+ BROOM  · URUNGKAN                                         SANDBOX · KONFIRMASI
 
   PULIHKAN 1 ITEM · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌─────────────┐   ┌────────────┐
   │ y  PULIHKAN │   │ n  KEMBALI │
   └─────────────┘   └────────────┘
+
 
 
 

@@ -1,7 +1,7 @@
 
- ORDNER  ~  SANDBOX                                                                                  enter  neu scannen
- VOLUME  163 GB frei von 494 GB                                                                      esc  zurück
- ZULETZT noch nie                                                                                    ?  Hilfe
+ ORDNER  ~ · SANDBOX
+ VOLUME  163 GB frei von 494 GB
+ ZULETZT noch nie
  JETZT   Müll bereinigen · fertig
 
   FERTIG · ≈ 83 MB frei
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  neu scannen   esc  zurück   ?  Hilfe

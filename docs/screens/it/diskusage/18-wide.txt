@@ -1,8 +1,8 @@
 
- HOME   ~  SANDBOX                                                                    enter  apri cartella     ?  aiuto
- VOLUME 163 GB liberi su 494 GB                                                       ⌫  cartella superiore
- ULTIMA ancora no                                                                     t  nel Cestino
- ORA    Uso del disco · misurato in 0,0s                                              s  ordina
+ HOME   ~ · SANDBOX
+ VOLUME 163 GB liberi su 494 GB
+ ULTIMA ancora no
+ ORA    Uso del disco · misurato in 0,0s
  ~
   1,3 GB  · 341 elementi · ordinati per dimensione
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +28,9 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 elementi · invio lo apre
  Volume: 494 GB, 331 GB usati, 163 GB disponibili (apfs)
  APFS: totali approssimativi. Lo spazio disponibile su richiesta e gli snapshot non sono mostrati.
+
+  enter  apri cartella   ⌫  cartella superiore   t  nel Cestino   s  ordina   ?  aiuto

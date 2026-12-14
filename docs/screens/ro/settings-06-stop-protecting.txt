@@ -1,5 +1,4 @@
- BROOM   SETĂRI                                                 SANDBOX  SALVAT
-
+ BROOM  · SETĂRI                                               SANDBOX · SALVAT
 
   EXCLUDERI
 
@@ -15,6 +14,7 @@
   ┌───────────────────┐   ┌──────────────┐
   │ y  NU MAI PROTEJA │   │ n  PĂSTREAZĂ │
   └───────────────────┘   └──────────────┘
+
 
 
 

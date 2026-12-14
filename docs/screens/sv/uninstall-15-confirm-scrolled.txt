@@ -1,5 +1,4 @@
- BROOM   AVINSTALLERA › EXAMPLE EDITOR                       SANDLÅDA  BEKRÄFTA
-
+ BROOM  · AVINSTALLERA › EXAMPLE EDITOR                     SANDLÅDA · BEKRÄFTA
 
   RENSA 15 OBJEKT · ≈ 32 MB
 
@@ -15,7 +14,8 @@
      12 kB  korgen  ~/Library/Saved Applic…State/com.example.editor.savedState
      82 kB  korgen  ~/Library/HTTPStorages/com.example.editor
     4,1 kB  korgen  ~/Library/HTTPStorages/com.example.editor.binarycookies
-  Visar 7 till 10 av 15. Rulla med piltangenterna för att se alla.
+    258 kB  korgen  ~/Library/WebKit/com.example.editor
+  Visar 7 till 11 av 15. Rulla med piltangenterna för att se alla.
 
   ┌─────────────┐   ┌────────────────┐
   │ y  RENSA NU │   │ n  GÅ TILLBAKA │

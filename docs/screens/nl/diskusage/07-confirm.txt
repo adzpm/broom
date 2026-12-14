@@ -1,5 +1,4 @@
- BROOM   SCHIJFGEBRUIK                                        SANDBOX  BEVESTIG
-
+ BROOM  · SCHIJFGEBRUIK                                      SANDBOX · BEVESTIG
 
   1 ONDERDEEL OPRUIMEN · ≈ 157 MB
 
@@ -18,6 +17,7 @@
   ┌────────────────┐   ┌──────────┐
   │ y  NU OPRUIMEN │   │ n  TERUG │
   └────────────────┘   └──────────┘
+
 
 
 

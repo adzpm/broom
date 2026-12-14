@@ -1,5 +1,4 @@
- BROOM   EINSTELLUNGEN                                       SANDBOX  GESICHERT
-
+ BROOM  · EINSTELLUNGEN                                     SANDBOX · GESICHERT
 
   AUSSCHLÜSSE
 
@@ -15,6 +14,7 @@
   ┌────────────────────────┐   ┌─────────────┐
   │ y  NICHT MEHR SCHÜTZEN │   │ n  BEHALTEN │
   └────────────────────────┘   └─────────────┘
+
 
 
 

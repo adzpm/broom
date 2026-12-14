@@ -1,5 +1,4 @@
- BROOM   DİSK KULLANIMI                                    KORUMALI ALAN  BİTTİ
-
+ BROOM  · DİSK KULLANIMI                                  KORUMALI ALAN · BİTTİ
 
   BİTTİ · ≈ 157 MB Çöp Sepeti'ne
 
@@ -13,6 +12,7 @@
   koyduklarını, hâlâ orada olduğu sürece geri taşır.
 
   Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

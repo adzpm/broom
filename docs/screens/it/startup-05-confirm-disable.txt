@@ -1,5 +1,4 @@
- BROOM   ELEMENTI DI AVVIO                                    SANDBOX  CONFERMA
-
+ BROOM  · ELEMENTI DI AVVIO                                  SANDBOX · CONFERMA
 
   DISATTIVA 1 AGENTE DI AVVIO
   Dice a launchd di non caricare più ogni agente, e lo scarica da questa
@@ -14,6 +13,7 @@
   ┌───────────────┐   ┌─────────────┐
   │ y  ESEGUI ORA │   │ n  INDIETRO │
   └───────────────┘   └─────────────┘
+
 
 
 

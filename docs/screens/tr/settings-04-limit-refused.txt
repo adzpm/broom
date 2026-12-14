@@ -1,5 +1,4 @@
- BROOM   AYARLAR                                                KORUMALI ALAN
-
+ BROOM  · AYARLAR                                                 KORUMALI ALAN
 
   AYARLAR
   ~/Library/Application Support/broom/config.json içine kaydedildi
@@ -17,6 +16,7 @@
   veya 1.5GB gibi boyutlar, 1y, 18m (ay), 6w veya 90d gibi süreler.
 
   hatalı ayar: "huge", 100MB veya 1.5GB gibi bir boyut değil
+
 
 
 

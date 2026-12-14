@@ -1,5 +1,4 @@
- BROOM   STARTUP ITEMS                                         SANDBOX  CONFIRM
-
+ BROOM  · STARTUP ITEMS                                       SANDBOX · CONFIRM
 
   MOVE 1 PROPERTY LIST TO THE TRASH
   A broken agent is unloaded first; an empty file has nothing to unload.
@@ -13,6 +12,7 @@
   ┌────────────┐   ┌────────────┐
   │ y  RUN NOW │   │ n  GO BACK │
   └────────────┘   └────────────┘
+
 
 
 

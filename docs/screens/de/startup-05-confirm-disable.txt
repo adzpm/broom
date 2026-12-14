@@ -1,5 +1,4 @@
- BROOM   STARTOBJEKTE                                       SANDBOX  BESTÄTIGEN
-
+ BROOM  · STARTOBJEKTE                                     SANDBOX · BESTÄTIGEN
 
   1 LAUNCH-AGENT DEAKTIVIEREN
   Sagt launchd, jeden Agent nicht erneut zu laden, und entlädt ihn aus dieser
@@ -14,6 +13,7 @@
   ┌────────────────────┐   ┌───────────┐
   │ y  JETZT AUSFÜHREN │   │ n  ZURÜCK │
   └────────────────────┘   └───────────┘
+
 
 
 

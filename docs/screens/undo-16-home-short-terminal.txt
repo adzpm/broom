@@ -1,7 +1,7 @@
- BROOM                                                                SANDBOX
+ BROOM                                                                 SANDBOX
 
-
-  04  Duplicate files                                                 ↑ 3 more
+  03  Large and old files                                             ↑ 2 more
+  04  Duplicate files
   05  Startup items
   06  Disk usage
   07  Undo

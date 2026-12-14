@@ -1,5 +1,4 @@
- BROOM   VISSZAVONÁS                                      HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · VISSZAVONÁS                                    HOMOKOZÓ · MEGERŐSÍTÉS
 
   1 ELEM VISSZAÁLLÍTÁSA · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌───────────────────────┐   ┌───────────┐
   │ y  VISSZAÁLLÍTÁS MOST │   │ n  VISSZA │
   └───────────────────────┘   └───────────┘
+
 
 
 

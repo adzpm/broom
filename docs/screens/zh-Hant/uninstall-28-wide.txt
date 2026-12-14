@@ -1,8 +1,8 @@
 
- 個人檔案夾 ~  沙盒                                                                          space  選擇    ?  輔助說明
- 卷宗       可用 163 GB，共 494 GB                                                           enter  展開
- 上次執行   尚無                                                                             /  篩選
- 現在       解除安裝 › Example Viewer · 掃描用時 0.0 秒                                      c  清理所選
+ 個人檔案夾 ~ · 沙盒
+ 卷宗       可用 163 GB，共 494 GB
+ 上次執行   尚無
+ 現在       解除安裝 › Example Viewer · 掃描用時 0.0 秒
  ◧ ▾ Example Viewer                                    2 個項目    4.8 MB▌   Example Viewer · 謹慎 · 移到垃圾桶
  ◼     Example Viewer.app                                          4.1 MB▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite        保留   717 KB▌   /sandbox/Applications/Exampl
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 4.1 MB   已選 1/2
+
+  space  選擇   enter  展開   /  篩選   c  清理所選   ?  輔助說明

@@ -1,5 +1,4 @@
- BROOM   ARTIK TEMİZLİĞİ                                   KORUMALI ALAN  BİTTİ
-
+ BROOM  · ARTIK TEMİZLİĞİ                                 KORUMALI ALAN · BİTTİ
 
   SORUNLARLA BİTTİ · ≈ 0 bayt boşaltıldı
 
@@ -14,6 +13,7 @@
   Disk Erişimi verin, sonra yeniden tarayın.
 
   Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

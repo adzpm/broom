@@ -1,5 +1,4 @@
- BROOM   DESHACER                                            PRUEBAS  CONFIRMAR
-
+ BROOM  · DESHACER                                          PRUEBAS · CONFIRMAR
 
   RECUPERAR 2 ELEMENTOS · ≈ 4,1 KB
   ! 1 carpeta también está en la Papelera y contenía lo que elegiste. Vuelve
@@ -12,6 +11,7 @@
   ┌────────────────────┐   ┌───────────┐
   │ y  RECUPERAR AHORA │   │ n  VOLVER │
   └────────────────────┘   └───────────┘
+
 
 
 

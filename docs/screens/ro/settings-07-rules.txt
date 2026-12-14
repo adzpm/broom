@@ -1,5 +1,4 @@
- BROOM   SETĂRI                                                       SANDBOX
-
+ BROOM  · SETĂRI                                                        SANDBOX
 
   REGULI
 
@@ -20,5 +19,6 @@
  ◼     Istoricul Edge
  ◼     Cookie-urile Edge
  ◼     Sesiunile Edge
+ ◼     Cache-ul Brave
 
   space  pornit/oprit   enter  extinde   esc  înapoi   ?  ajutor

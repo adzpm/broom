@@ -1,5 +1,4 @@
- BROOM   BÜYÜK VE ESKİ DOSYALAR                         KORUMALI ALAN  SINIRLAR
-
+ BROOM  · BÜYÜK VE ESKİ DOSYALAR                       KORUMALI ALAN · SINIRLAR
 
   TARAMANIN SINIRLARI
 
@@ -14,6 +13,7 @@
   "x", 100MB veya 1.5GB gibi bir boyut değil
 
    enter  yeniden tara     tab  sonraki alan     esc  vazgeç
+
 
 
 

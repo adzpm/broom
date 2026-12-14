@@ -1,4 +1,4 @@
- BROOM   UNDO                                                    SANDBOX  1 RUN
+ BROOM  · UNDO                                                  SANDBOX · 1 RUN
 
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                            1 item    4.1 MB
  ◼     /private/tmp/b…ions/Example Viewer.app                             4.1 MB

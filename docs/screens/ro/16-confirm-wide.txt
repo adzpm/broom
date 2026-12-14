@@ -1,7 +1,7 @@
 
- ACASĂ  ~  SANDBOX                                                                                        y  da, curăță
- VOLUM  163 GB libere din 494 GB                                                                          n/esc  înapoi
- ULTIMA încă nu                                                                                           ?  ajutor
+ ACASĂ  ~ · SANDBOX
+ VOLUM  163 GB libere din 494 GB
+ ULTIMA încă nu
  ACUM   Curățarea gunoiului · confirmă
 
   CURĂȚĂ 21 DE ELEMENTE · ≈ 83 MB
@@ -27,10 +27,10 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-     33 KB  ~/.npm/_logs
-    1,1 MB  ~/Library/Caches/pip/http-v2
-  Se arată de la 1 la 17 din 21. Derulează cu săgețile ca să le vezi pe toate.
+  Se arată de la 1 la 15 din 21. Derulează cu săgețile ca să le vezi pe toate.
 
   ┌────────────────┐   ┌───────────┐
   │ y  CURĂȚĂ ACUM │   │ n  ÎNAPOI │
   └────────────────┘   └───────────┘
+
+  y  da, curăță   n/esc  înapoi   ?  ajutor

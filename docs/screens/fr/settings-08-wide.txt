@@ -1,8 +1,8 @@
 
- DOSSIER  ~  BAC À SABLE                                                                        ↑/k  haut       ?  aide
- VOLUME   163 Go libres sur 494 Go                                                              ↓/j  bas
- DERNIER  aucun                                                                                 ←/→  changer
- EN COURS Réglages ·                                                                            esc  retour
+ DOSSIER  ~ · BAC À SABLE
+ VOLUME   163 Go libres sur 494 Go
+ DERNIER  aucun
+ EN COURS Réglages ·
 
   RÉGLAGES
   Enregistré dans ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  haut   ↓/j  bas   ←/→  changer   esc  retour   ?  aide

@@ -1,5 +1,4 @@
- BROOM   ELEMENTY URUCHAMIANE PRZY STARCIE               PIASKOWNICA  POTWIERDŹ
-
+ BROOM  · ELEMENTY URUCHAMIANE PRZY STARCIE             PIASKOWNICA · POTWIERDŹ
 
   WYŁĄCZ 1 AGENTA URUCHAMIANIA
   Mówi launchd, aby nie ładował już każdego agenta, i wyładowuje go z tej
@@ -14,6 +13,7 @@
   ┌──────────────────┐   ┌─────────┐
   │ y  URUCHOM TERAZ │   │ n  WRÓĆ │
   └──────────────────┘   └─────────┘
+
 
 
 

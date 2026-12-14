@@ -1,5 +1,4 @@
- BROOM   DOPPELTE DATEIEN                                   SANDBOX  BESTÄTIGEN
-
+ BROOM  · DOPPELTE DATEIEN                                 SANDBOX · BESTÄTIGEN
 
   3 ZUSATZKOPIEN IN DEN PAPIERKORB LEGEN · ≈ 31 MB
   Eine Kopie jeder Datei bleibt an ihrem Platz. Direkt bevor eine Kopie
@@ -18,6 +17,7 @@
   ┌──────────────────────┐   ┌───────────┐
   │ y  IN DEN PAPIERKORB │   │ n  ZURÜCK │
   └──────────────────────┘   └───────────┘
+
 
 
 

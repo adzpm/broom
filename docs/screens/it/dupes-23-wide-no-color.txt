@@ -1,8 +1,8 @@
 
- HOME   ~  SANDBOX                                                                       space  seleziona      ?  aiuto
- VOLUME 163 GB liberi su 494 GB                                                          enter  apri/chiudi
- ULTIMA ancora no                                                                        s  selezione smart
- ORA    File duplicati · cercato in 0,0s                                                 c  nel Cestino
+ HOME   ~ · SANDBOX
+ VOLUME 163 GB liberi su 494 GB
+ ULTIMA ancora no
+ ORA    File duplicati · cercato in 0,0s
 ▶◧ ▾ trip-2024.mov · 3 copie da 25 MB                                                               3 elementi     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,8 +22,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Selezionate 7 copie extra in 4 gruppi.
   3 copie identiche di 25 MB · spostando le altre si liberano ≈ 49 MB (una stima: i cloni APFS condividono blocchi)
@@ -34,3 +32,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   SELEZIONATE 7 DI 8 COPIE EXTRA
+
+  space  seleziona   enter  apri/chiudi   s  selezione smart   c  nel Cestino   ?  aiuto

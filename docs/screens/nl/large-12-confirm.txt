@@ -1,5 +1,4 @@
- BROOM   GROTE EN OUDE BESTANDEN                              SANDBOX  BEVESTIG
-
+ BROOM  · GROTE EN OUDE BESTANDEN                            SANDBOX · BEVESTIG
 
   1 ONDERDEEL OPRUIMEN · ≈ 15 MB
 
@@ -18,6 +17,7 @@
   ┌────────────────┐   ┌──────────┐
   │ y  NU OPRUIMEN │   │ n  TERUG │
   └────────────────┘   └──────────┘
+
 
 
 

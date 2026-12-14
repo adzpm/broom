@@ -1,5 +1,4 @@
- BROOM   設定                                                  サンドボックス
-
+ BROOM  · 設定                                                   サンドボックス
 
   設定
   ~/Library/Application Support/broom/config.json に保存しました
@@ -18,6 +17,7 @@
 
   設定が正しくありません: "huge" は 100MB や 1.5GB
   のようなサイズではありません
+
 
 
 

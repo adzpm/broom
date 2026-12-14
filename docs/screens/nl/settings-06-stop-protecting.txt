@@ -1,5 +1,4 @@
- BROOM   INSTELLINGEN                                          SANDBOX  BEWAARD
-
+ BROOM  · INSTELLINGEN                                        SANDBOX · BEWAARD
 
   UITSLUITINGEN
 
@@ -15,6 +14,7 @@
   ┌─────────────────────────┐   ┌───────────┐
   │ y  NIET MEER BESCHERMEN │   │ n  HOUDEN │
   └─────────────────────────┘   └───────────┘
+
 
 
 

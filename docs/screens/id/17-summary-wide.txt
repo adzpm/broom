@@ -1,7 +1,7 @@
 
- RUMAH    ~  SANDBOX                                                                                enter  pindai ulang
- VOLUME   163 GB / 494 GB bebas                                                                     esc  kembali
- TERAKHIR belum ada                                                                                 ?  bantuan
+ RUMAH    ~ · SANDBOX
+ VOLUME   163 GB / 494 GB bebas
+ TERAKHIR belum ada
  KINI     Pembersihan sampah · selesai
 
   SELESAI · ≈ 83 MB dibebaskan
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  pindai ulang   esc  kembali   ?  bantuan

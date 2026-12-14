@@ -1,5 +1,4 @@
- BROOM   HAPUS › SISA APLIKASI YANG DIHAPUS                 SANDBOX  KONFIRMASI
-
+ BROOM  · HAPUS › SISA APLIKASI YANG DIHAPUS               SANDBOX · KONFIRMASI
 
   BERSIHKAN 1 ITEM · ≈ 4,9 MB
 
@@ -18,6 +17,7 @@
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │
   └──────────────┘   └────────────┘
+
 
 
 

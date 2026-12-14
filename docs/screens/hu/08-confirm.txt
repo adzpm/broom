@@ -1,5 +1,4 @@
- BROOM   SZEMÉT ELTAKARÍTÁSA                              HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · SZEMÉT ELTAKARÍTÁSA                            HOMOKOZÓ · MEGERŐSÍTÉS
 
   21 ELEM TÖRLÉSE · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 kB  ~/Library/Logs/Example App
     123 kB  ~/Library/Logs/zoom.us
-  21 közül 1–6 látható. A nyilakkal görgetve mind megnézheti.
+     94 kB  ~/Library/Logs/Example Editor
+  21 közül 1–7 látható. A nyilakkal görgetve mind megnézheti.
 
   ┌────────────────┐   ┌───────────┐
   │ y  TÖRLÉS MOST │   │ n  VISSZA │

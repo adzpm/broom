@@ -1,5 +1,4 @@
- BROOM   DUPLIKÁLT FÁJLOK                                        HOMOKOZÓ  KÉSZ
-
+ BROOM  · DUPLIKÁLT FÁJLOK                                      HOMOKOZÓ · KÉSZ
 
   KÉSZ · 7 másolat a Kukába került, ≈ 66 MB
 
@@ -8,6 +7,7 @@
   Visszahozásukhoz: broom undo
   A felszabadított hely becslés: az APFS-klónok osztoznak a blokkokon. Napló:
   ~/Library/Logs/broom/removals.jsonl
+
 
 
 

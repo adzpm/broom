@@ -1,8 +1,8 @@
 
- DOMOV     ~  PÍSKOVIŠTĚ                                                             space  vybrat          ?  nápověda
- SVAZEK    volných 163 GB z 494 GB                                                   enter  rozbalit
- NAPOSLEDY zatím ne                                                                  /  filtr
- NYNÍ      Čištění odpadu · naskenováno za 0,0 s                                     c  vyčistit vybrané
+ DOMOV     ~ · PÍSKOVIŠTĚ
+ SVAZEK    volných 163 GB z 494 GB
+ NAPOSLEDY zatím ne
+ NYNÍ      Čištění odpadu · naskenováno za 0,0 s
  ◻ ▾ Systémový odpad                                  1 položka    5,3 MB▌   Koš · pozor · odstraní se trvale
  ◻   ▾ Koš                                  POZOR     1 položka    5,3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5,3 MB▌   Položky v Koši už nelze vrátit zpět,
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   VYBRÁNO 21 Z 39   filtr: old-installer (esc smaže)
+
+  space  vybrat   enter  rozbalit   /  filtr   c  vyčistit vybrané   ?  nápověda

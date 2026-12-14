@@ -1,5 +1,4 @@
- BROOM   MỤC KHỞI ĐỘNG                                        HỘP CÁT  XÁC NHẬN
-
+ BROOM  · MỤC KHỞI ĐỘNG                                      HỘP CÁT · XÁC NHẬN
 
   TẮT 1 TÁC NHÂN KHỞI CHẠY
   Bảo launchd đừng nạp lại từng tác nhân, và gỡ nạp nó khỏi phiên này. Không
@@ -14,6 +13,7 @@
   ┌──────────────┐   ┌─────────────┐
   │ y  CHẠY NGAY │   │ n  QUAY LẠI │
   └──────────────┘   └─────────────┘
+
 
 
 

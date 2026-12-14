@@ -1,5 +1,4 @@
- BROOM   ZPĚT                                              PÍSKOVIŠTĚ  POTVRDIT
-
+ BROOM  · ZPĚT                                            PÍSKOVIŠTĚ · POTVRDIT
 
   OBNOVIT 2 POLOŽKY · ≈ 3,5 MB
   ! 1 položka má na původní cestě teď něco jiného a bude vrácena vedle pod
@@ -14,6 +13,7 @@
   ┌────────────────┐   ┌─────────┐
   │ y  OBNOVIT TEĎ │   │ n  ZPĚT │
   └────────────────┘   └─────────┘
+
 
 
 

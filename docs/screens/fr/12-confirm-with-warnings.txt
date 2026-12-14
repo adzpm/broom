@@ -1,5 +1,4 @@
- BROOM   NETTOYAGE DES FICHIERS INUTILES                 BAC À SABLE  CONFIRMER
-
+ BROOM  · NETTOYAGE DES FICHIERS INUTILES               BAC À SABLE · CONFIRMER
 
   NETTOYER 23 ÉLÉMENTS · ≈ 88 Mo
 
@@ -15,7 +14,8 @@
     5,2 Mo  ~/Library/Caches/com.example.editor.ShipIt
     2,5 Mo  ~/Library/Caches/com.example.editor
     1,9 Mo  ~/Library/Caches/com.gone.painter
-  Affichage de 1 à 4 sur 23. Faites défiler avec les flèches pour tout voir.
+    463 Ko  ~/Library/Logs/Example App
+  Affichage de 1 à 5 sur 23. Faites défiler avec les flèches pour tout voir.
 
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │

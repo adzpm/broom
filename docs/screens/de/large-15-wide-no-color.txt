@@ -1,8 +1,8 @@
 
- ORDNER  ~  SANDBOX                                                                         space  wählen    v  Ansicht
- VOLUME  163 GB frei von 494 GB                                                             /  filtern       ?  Hilfe
- ZULETZT noch nie                                                                           c  bereinigen
- JETZT   Große und alte Dateien · nach Art, größte zuerst                                   s  sortieren
+ ORDNER  ~ · SANDBOX
+ VOLUME  163 GB frei von 494 GB
+ ZULETZT noch nie
+ JETZT   Große und alte Dateien · nach Art, größte zuerst
  ◻ ▾ Video                                             1 Objekt    252 MB▌   Holiday 2019 (same file).mov
 ▶◻      6,9J  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
                                                                          ▌   Video · 252 MB · in den Papierkorb
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 Byte   0 VON 8 GEWÄHLT   Filter: holiday (esc löscht)
+
+  space  wählen   /  filtern   c  bereinigen   s  sortieren   v  Ansicht   ?  Hilfe

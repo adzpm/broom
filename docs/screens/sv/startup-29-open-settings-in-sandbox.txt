@@ -1,4 +1,4 @@
- BROOM   STARTOBJEKT                         SANDLÅDA  24 OBJEKT · LÄST PÅ 0,0S
+ BROOM  · STARTOBJEKT                       SANDLÅDA · 24 OBJEKT · LÄST PÅ 0,0S
 
  · ▾ Startobjekt                                                        4 objekt
  ·     Example                                                                PÅ

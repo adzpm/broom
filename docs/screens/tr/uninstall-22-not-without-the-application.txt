@@ -1,5 +1,4 @@
- BROOM   KALDIR › NOTES PLUS                                KORUMALI ALAN  ONAY
-
+ BROOM  · KALDIR › NOTES PLUS                              KORUMALI ALAN · ONAY
 
   0 ÖĞEYİ TEMİZLE · ≈ 0 bayt
 
@@ -11,6 +10,7 @@
     onunla kalır
 
   Temizlenecek bir şey kalmadı. Geri dönmek için n'ye basın.
+
 
 
 

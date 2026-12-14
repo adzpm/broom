@@ -1,5 +1,4 @@
- BROOM   BAŞLANGIÇ ÖĞELERİ                                 KORUMALI ALAN  BİTTİ
-
+ BROOM  · BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN · BİTTİ
 
   BİTTİ · 1 başlatma aracısı etkinleştirildi
 
@@ -9,6 +8,7 @@
         box/Library/LaunchAgents/com.example.updater.plist
 
   Günlük: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

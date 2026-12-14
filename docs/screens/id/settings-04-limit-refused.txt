@@ -1,5 +1,4 @@
- BROOM   PENGATURAN                                                   SANDBOX
-
+ BROOM  · PENGATURAN                                                    SANDBOX
 
   PENGATURAN
   Disimpan di ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   seperti 100MB atau 1.5GB, usia seperti 1y, 18m (bulan), 6w atau 90d.
 
   pengaturan salah: "huge" bukan ukuran seperti 100MB atau 1.5GB
+
 
 
 

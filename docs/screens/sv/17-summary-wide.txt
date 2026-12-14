@@ -1,7 +1,7 @@
 
- HEM    ~  SANDLÅDA                                                                                     enter  sök igen
- VOLYM  163 GB ledigt av 494 GB                                                                         esc  tillbaka
- SENAST ännu inte                                                                                       ?  hjälp
+ HEM    ~ · SANDLÅDA
+ VOLYM  163 GB ledigt av 494 GB
+ SENAST ännu inte
  NU     Skräprensning · klart
 
   KLART · ≈ 83 MB frigjort
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  sök igen   esc  tillbaka   ?  hjälp

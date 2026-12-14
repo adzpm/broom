@@ -1,5 +1,4 @@
- BROOM   FILE DUPLIKAT                                                          SANDBOX  KONFIRMASI
-
+ BROOM  · FILE DUPLIKAT                                                        SANDBOX · KONFIRMASI
 
   PINDAHKAN 7 SALINAN EKSTRA KE TONG SAMPAH · ≈ 66 MB
   Satu salinan dari tiap file tetap di tempatnya. Tepat sebelum sebuah salinan dipindah, ia
@@ -15,7 +14,8 @@
   ke Sampah    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
 
   tetap                ~/Music/01 intro (hard link).flac
-  Baris 1–10 dari 14. Gulir dengan panah untuk melihat semua.
+  ke Sampah    5,3 MB  ~/Music/album (backup)/01 intro.flac
+  Baris 1–11 dari 14. Gulir dengan panah untuk melihat semua.
 
   ┌─────────────────────┐   ┌────────────┐
   │ y  PINDAH KE SAMPAH │   │ n  KEMBALI │

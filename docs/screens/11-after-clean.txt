@@ -1,4 +1,4 @@
- BROOM   JUNK CLEANUP                                  SANDBOX  SCANNED IN 0.0S
+ BROOM  · JUNK CLEANUP                                SANDBOX · SCANNED IN 0.0S
 
  ◻ ▾ System junk                                               6 items     19 MB
  ◻   ▸ Application caches                                      4 items     14 MB

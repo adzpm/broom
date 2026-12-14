@@ -1,5 +1,4 @@
- BROOM   INSTÄLLNINGAR                                               SANDLÅDA
-
+ BROOM  · INSTÄLLNINGAR                                                SANDLÅDA
 
   REGLER
 
@@ -20,5 +19,6 @@
  ◼     Edge-historik
  ◼     Edge-cookies
  ◼     Edge-sessioner
+ ◼     Brave-cache
 
   space  på/av   enter  fäll ut   esc  tillbaka   ?  hjälp

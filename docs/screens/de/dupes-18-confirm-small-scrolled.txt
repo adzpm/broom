@@ -1,5 +1,4 @@
- BROOM   DOPPELTE DATEIEN                                   SANDBOX  BESTÄTIGEN
-
+ BROOM  · DOPPELTE DATEIEN                                 SANDBOX · BESTÄTIGEN
 
   7 ZUSATZKOPIEN IN DEN PAPIERKORB LEGEN · ≈ 66 MB
   Eine Kopie jeder Datei bleibt an ihrem Platz. Direkt bevor eine Kopie
@@ -9,7 +8,8 @@
   bleibt                ~/Pictures/2023/IMG_0412.heic
   Papierkorb    3,2 MB  ~/Documents/scans/IMG_0412.heic
   Papierkorb    3,2 MB  ~/Downloads/IMG_0412.heic
-  Zeilen 5 bis 7 von 14. Mit den Pfeiltasten blättern, um alle zu sehen.
+  Papierkorb    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
+  Zeilen 5 bis 8 von 14. Mit den Pfeiltasten blättern, um alle zu sehen.
 
    y  in den Papierkorb     n  /  esc  zurück
 

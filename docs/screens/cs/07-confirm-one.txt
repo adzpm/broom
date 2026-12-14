@@ -1,5 +1,4 @@
- BROOM   ČIŠTĚNÍ ODPADU                                    PÍSKOVIŠTĚ  POTVRDIT
-
+ BROOM  · ČIŠTĚNÍ ODPADU                                  PÍSKOVIŠTĚ · POTVRDIT
 
   VYČISTIT 1 POLOŽKU · ≈ 5,3 MB
 
@@ -16,6 +15,7 @@
   ┌─────────────────┐   ┌─────────┐
   │ y  VYČISTIT TEĎ │   │ n  ZPĚT │
   └─────────────────┘   └─────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   YİNELENEN DOSYALAR                         KORUMALI ALAN  KLASÖR SEÇİN
-
+ BROOM  · YİNELENEN DOSYALAR                       KORUMALI ALAN · KLASÖR SEÇİN
 
   Bayt bayt aynı olan dosyaları bulur. Her birinin bir kopyası daima yerinde
   kalır; diğerleri Çöp Sepeti'ne taşınabilir.
@@ -17,6 +16,7 @@
   iCloud'dan indirilmemiş dosyalar; sembolik bağlantılar.
   Karşılaştırma dosyaları okur, bu yüzden erişim zamanları değişir. Başka
   hiçbir şey değişmez.
+
 
 
 

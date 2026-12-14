@@ -1,5 +1,4 @@
- BROOM   НАСТРОЙКИ                                                  ПЕСОЧНИЦА
-
+ BROOM  · НАСТРОЙКИ                                                   ПЕСОЧНИЦА
 
   НАСТРОЙКИ
   Хранятся в ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   «Автоматически» — язык macOS и переменная LANG терминала. Параметр --lang и
   BROOM_LANG важнее этой настройки.
+
 
 
 

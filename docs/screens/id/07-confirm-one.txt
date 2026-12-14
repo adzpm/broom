@@ -1,5 +1,4 @@
- BROOM   PEMBERSIHAN SAMPAH                                 SANDBOX  KONFIRMASI
-
+ BROOM  · PEMBERSIHAN SAMPAH                               SANDBOX · KONFIRMASI
 
   BERSIHKAN 1 ITEM · ≈ 5,3 MB
 
@@ -17,6 +16,7 @@
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │
   └──────────────┘   └────────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   IMPOSTAZIONI                                          SANDBOX  SALVATO
-
+ BROOM  · IMPOSTAZIONI                                        SANDBOX · SALVATO
 
   IMPOSTAZIONI
   Salvato in ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Automatica si muove in un terminale, a meno che Riduci movimento non sia
   attivo nelle impostazioni di Accessibilità di macOS. BROOM_REDUCED_MOTION=1
   ferma sempre ogni movimento.
+
 
 
 

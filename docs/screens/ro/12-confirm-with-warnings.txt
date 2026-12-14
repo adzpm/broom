@@ -1,5 +1,4 @@
- BROOM   CURĂȚAREA GUNOIULUI                                  SANDBOX  CONFIRMĂ
-
+ BROOM  · CURĂȚAREA GUNOIULUI                                SANDBOX · CONFIRMĂ
 
   CURĂȚĂ 23 DE ELEMENTE · ≈ 88 MB
 
@@ -15,7 +14,8 @@
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
-  Se arată de la 1 la 4 din 23. Derulează cu săgețile ca să le vezi pe toate.
+    463 KB  ~/Library/Logs/Example App
+  Se arată de la 1 la 5 din 23. Derulează cu săgețile ca să le vezi pe toate.
 
   ┌────────────────┐   ┌───────────┐
   │ y  CURĂȚĂ ACUM │   │ n  ÎNAPOI │

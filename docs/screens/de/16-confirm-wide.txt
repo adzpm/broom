@@ -1,7 +1,7 @@
 
- ORDNER  ~  SANDBOX                                                                                   y  ja, bereinigen
- VOLUME  163 GB frei von 494 GB                                                                       n/esc  zurück
- ZULETZT noch nie                                                                                     ?  Hilfe
+ ORDNER  ~ · SANDBOX
+ VOLUME  163 GB frei von 494 GB
+ ZULETZT noch nie
  JETZT   Müll bereinigen · bestätigen
 
   21 OBJEKTE BEREINIGEN · ≈ 83 MB
@@ -27,10 +27,10 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-     33 KB  ~/.npm/_logs
-    1,1 MB  ~/Library/Caches/pip/http-v2
-  Zeige 1 bis 17 von 21. Mit den Pfeiltasten blättern, um alle zu sehen.
+  Zeige 1 bis 15 von 21. Mit den Pfeiltasten blättern, um alle zu sehen.
 
   ┌─────────────────────┐   ┌───────────┐
   │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │
   └─────────────────────┘   └───────────┘
+
+  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

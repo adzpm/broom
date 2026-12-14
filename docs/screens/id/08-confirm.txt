@@ -1,5 +1,4 @@
- BROOM   PEMBERSIHAN SAMPAH                                 SANDBOX  KONFIRMASI
-
+ BROOM  · PEMBERSIHAN SAMPAH                               SANDBOX · KONFIRMASI
 
   BERSIHKAN 21 ITEM · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
     123 KB  ~/Library/Logs/zoom.us
-  Tampil 1–6 dari 21. Gulir dengan panah untuk melihat semua.
+     94 KB  ~/Library/Logs/Example Editor
+  Tampil 1–7 dari 21. Gulir dengan panah untuk melihat semua.
 
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │

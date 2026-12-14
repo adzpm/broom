@@ -1,8 +1,8 @@
 
- HEM    ~  SANDLÅDA                                                                          space  välj       v  vy
- VOLYM  163 GB ledigt av 494 GB                                                              /  filtrera       ?  hjälp
- SENAST ännu inte                                                                            c  rensa valda
- NU     Stora och gamla filer · efter typ, största först                                     s  sortera
+ HEM    ~ · SANDLÅDA
+ VOLYM  163 GB ledigt av 494 GB
+ SENAST ännu inte
+ NU     Stora och gamla filer · efter typ, största först
  ◻ ▾ Video                                             1 objekt    252 MB▌   Holiday 2019 (same file).mov
 ▶◻      6,9å  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
                                                                          ▌   Video · 252 MB · till Papperskorgen
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 byte   VALDA 0 AV 8   filter: holiday (esc rensar)
+
+  space  välj   /  filtrera   c  rensa valda   s  sortera   v  vy   ?  hjälp

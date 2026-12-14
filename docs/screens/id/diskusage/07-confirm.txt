@@ -1,5 +1,4 @@
- BROOM   PENGGUNAAN DISK                                    SANDBOX  KONFIRMASI
-
+ BROOM  · PENGGUNAAN DISK                                  SANDBOX · KONFIRMASI
 
   BERSIHKAN 1 ITEM · ≈ 157 MB
 
@@ -18,6 +17,7 @@
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │
   └──────────────┘   └────────────┘
+
 
 
 

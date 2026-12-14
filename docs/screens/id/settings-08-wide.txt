@@ -1,8 +1,8 @@
 
- RUMAH    ~  SANDBOX                                                                         ↑/k  naik       ?  bantuan
- VOLUME   163 GB / 494 GB bebas                                                              ↓/j  turun
- TERAKHIR belum ada                                                                          ←/→  ubah
- KINI     Pengaturan ·                                                                       esc  kembali
+ RUMAH    ~ · SANDBOX
+ VOLUME   163 GB / 494 GB bebas
+ TERAKHIR belum ada
+ KINI     Pengaturan ·
 
   PENGATURAN
   Disimpan di ~/Library/Application Support/broom/config.json
@@ -33,4 +33,4 @@
 
 
 
-
+  ↑/k  naik   ↓/j  turun   ←/→  ubah   esc  kembali   ?  bantuan

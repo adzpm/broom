@@ -1,5 +1,4 @@
- BROOM   STARTUP ITEMS                                         SANDBOX  CONFIRM
-
+ BROOM  · STARTUP ITEMS                                       SANDBOX · CONFIRM
 
   NOTHING TO DISABLE
 
@@ -8,6 +7,7 @@
     /Library/LaunchAgents/com.example.cloud.plist
 
   Nothing to run. Press n to go back.
+
 
 
 

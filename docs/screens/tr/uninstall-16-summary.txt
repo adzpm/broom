@@ -1,5 +1,4 @@
- BROOM   KALDIR › EXAMPLE EDİTOR                           KORUMALI ALAN  BİTTİ
-
+ BROOM  · KALDIR › EXAMPLE EDİTOR                         KORUMALI ALAN · BİTTİ
 
   BİTTİ · ≈ 32 MB Çöp Sepeti'ne
 
@@ -17,7 +16,8 @@
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt
-    ve 11 tane daha, günlüğe bakın
+    ~/Library/Preferences/com.example.editor.plist
+    ve 10 tane daha, günlüğe bakın
 
   Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
 

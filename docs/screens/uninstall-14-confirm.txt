@@ -1,5 +1,4 @@
- BROOM   UNINSTALL › EXAMPLE EDITOR                            SANDBOX  CONFIRM
-
+ BROOM  · UNINSTALL › EXAMPLE EDITOR                          SANDBOX · CONFIRM
 
   CLEAN 15 ITEMS · ≈ 32 MB
 
@@ -15,7 +14,8 @@
      41 kB  to Trash  ~/Library/Application Support/com.example.editor.helper
     2.5 MB  to Trash  ~/Library/Caches/com.example.editor
     5.2 MB  to Trash  ~/Library/Caches/com.example.editor.ShipIt
-  Showing 1 to 4 of 15. Scroll with the arrow keys to see all of them.
+    4.1 kB  to Trash  ~/Library/Preferences/com.example.editor.plist
+  Showing 1 to 5 of 15. Scroll with the arrow keys to see all of them.
 
   ┌──────────────┐   ┌────────────┐
   │ y  CLEAN NOW │   │ n  GO BACK │

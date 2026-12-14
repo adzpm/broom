@@ -1,5 +1,4 @@
- BROOM   STARTUP ITEMS                                            SANDBOX  DONE
-
+ BROOM  · STARTUP ITEMS                                          SANDBOX · DONE
 
   DONE · 1 launch agent moved to the Trash
 
@@ -7,6 +6,7 @@
       in the Trash: ~/.Trash/org.updatetool.agent.plist
 
   Log: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

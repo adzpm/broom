@@ -1,5 +1,4 @@
- BROOM   設定                                                            沙盒
-
+ BROOM  · 設定                                                             沙盒
 
   設定
   已儲存到 ~/Library/Application Support/broom/config.json
@@ -20,5 +19,6 @@
 
   自動會跟隨 macOS 的語言和終端機的 LANG。--lang 選項和 BROOM_LANG
   優先於此設定。
+
 
   ↑/k  上移   ↓/j  下移   ←/→  更改   esc  返回   ?  輔助說明

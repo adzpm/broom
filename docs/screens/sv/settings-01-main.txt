@@ -1,5 +1,4 @@
- BROOM   INSTÄLLNINGAR                                               SANDLÅDA
-
+ BROOM  · INSTÄLLNINGAR                                                SANDLÅDA
 
   INSTÄLLNINGAR
   Sparat i ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   Automatiskt följer språket i macOS och LANG i terminalen. Alternativet --
   lang och BROOM_LANG går före den här inställningen.
+
 
 
 

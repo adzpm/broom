@@ -1,11 +1,11 @@
- BROOM   GERİ AL                                           KORUMALI ALAN  BİTTİ
-
+ BROOM  · GERİ AL                                         KORUMALI ALAN · BİTTİ
 
   BİTTİ · ≈ 4,1 KB geri konuldu
 
   Geri alındı 2 öğe
 
   Günlük: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

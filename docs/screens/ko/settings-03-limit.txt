@@ -1,5 +1,4 @@
- BROOM   설정                                                        샌드박스
-
+ BROOM  · 설정                                                         샌드박스
 
   설정
   ~/Library/Application Support/broom/config.json에 저장됨
@@ -15,6 +14,7 @@
 
   이 크기 이상인 파일을 큰 파일로 봅니다. 기본값: 100 MB. 크기는 100MB나
   1.5GB, 기간은 1y, 18m(개월), 6w, 90d처럼 씁니다.
+
 
 
 

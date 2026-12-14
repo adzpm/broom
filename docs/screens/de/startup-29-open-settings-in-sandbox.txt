@@ -1,4 +1,4 @@
- BROOM   STARTOBJEKTE                    SANDBOX  24 OBJEKTE · GELESEN IN 0,0 S
+ BROOM  · STARTOBJEKTE                  SANDBOX · 24 OBJEKTE · GELESEN IN 0,0 S
 
  · ▾ Anmeldeobjekte                                                    4 Objekte
  ·     Example                                                                AN

@@ -1,5 +1,4 @@
- BROOM   NASTAVENÍ                                                 PÍSKOVIŠTĚ
-
+ BROOM  · NASTAVENÍ                                                  PÍSKOVIŠTĚ
 
   NASTAVENÍ
   Uloženo v ~/Library/Application Support/broom/config.json
@@ -20,5 +19,6 @@
 
   Automaticky se řídí jazykem macOS a proměnnou LANG terminálu. Volba --lang a
   BROOM_LANG mají přednost před tímto nastavením.
+
 
   ↑/k  nahoru   ↓/j  dolů   ←/→  změnit   esc  zpět   ?  nápověda

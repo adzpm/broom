@@ -1,5 +1,4 @@
- BROOM   BEÁLLÍTÁSOK                                                 HOMOKOZÓ
-
+ BROOM  · BEÁLLÍTÁSOK                                                  HOMOKOZÓ
 
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   az ekkora vagy nagyobb fájlok nagynak számítanak. Alapértelmezés: 100 MB.
   Méretek, például 100MB vagy 1.5GB; korok, például 1y, 18m (hónap), 6w vagy
   90d.
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   ONGEDAAN MAKEN                                       SANDBOX  BEVESTIG
-
+ BROOM  · ONGEDAAN MAKEN                                     SANDBOX · BEVESTIG
 
   2 ONDERDELEN TERUGZETTEN · ≈ 4,1 kB
   ! 1 map staat ook in de Prullenmand en bevatte wat je koos. Ze komt eerst
@@ -12,6 +11,7 @@
   ┌───────────────────┐   ┌──────────┐
   │ y  NU TERUGZETTEN │   │ n  TERUG │
   └───────────────────┘   └──────────┘
+
 
 
 

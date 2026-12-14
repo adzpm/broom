@@ -1,5 +1,4 @@
- BROOM   BAŞLANGIÇ ÖĞELERİ                                 KORUMALI ALAN  BİTTİ
-
+ BROOM  · BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN · BİTTİ
 
   BİTTİ · 1 başlatma aracısı Çöp Sepeti'ne taşındı
 
@@ -7,6 +6,7 @@
       Çöp Sepeti'nde: ~/.Trash/org.updatetool.agent.plist
 
   Günlük: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

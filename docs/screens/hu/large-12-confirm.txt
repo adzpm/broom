@@ -1,5 +1,4 @@
- BROOM   NAGY ÉS RÉGI FÁJLOK                              HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · NAGY ÉS RÉGI FÁJLOK                            HOMOKOZÓ · MEGERŐSÍTÉS
 
   1 ELEM TÖRLÉSE · ≈ 15 MB
 
@@ -18,6 +17,7 @@
   ┌────────────────┐   ┌───────────┐
   │ y  TÖRLÉS MOST │   │ n  VISSZA │
   └────────────────┘   └───────────┘
+
 
 
 

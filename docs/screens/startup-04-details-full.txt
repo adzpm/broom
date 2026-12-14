@@ -1,5 +1,4 @@
- BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
-
+ BROOM  · STARTUP ITEMS                       SANDBOX · 24 ITEMS · READ IN 0.0S
 
   com.example.updater · launch agent of yours · running (pid 4711)
   Runs    /Applications/Example.app/Contents/MacOS/updater
@@ -18,7 +17,8 @@
   AssociatedBundleIdentifiers: com.example.app
   Label: com.example.updater
   Program: /Applications/Example.app/Contents/MacOS/updater
+  RunAtLoad: true
 
-  Lines 1 to 17 of 19. Scroll with the arrow keys.
+  Lines 1 to 18 of 19. Scroll with the arrow keys.
 
   esc  back   ?  help

@@ -1,4 +1,4 @@
- BROOM   УДАЛЕНИЕ › EXAMPLE EDITOR                ПЕСОЧНИЦА  ПРОВЕРЕНО ЗА 0,0 С
+ BROOM  · УДАЛЕНИЕ › EXAMPLE EDITOR              ПЕСОЧНИЦА · ПРОВЕРЕНО ЗА 0,0 С
 
  ◻ ▾ Нужны права администратора, не удаляется                 1 объект    4,1 КБ
  ·     /Library/LaunchDaemons/com.example.editor.daemon.p…  НУЖЕН АДМИН   4,1 КБ

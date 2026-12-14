@@ -1,5 +1,4 @@
- BROOM   INSTÄLLNINGAR                                         SANDLÅDA  SPARAT
-
+ BROOM  · INSTÄLLNINGAR                                       SANDLÅDA · SPARAT
 
   INSTÄLLNINGAR
   Sparat i ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   Automatiskt rör sig i en terminal, om inte Minska rörelser är på i
   Hjälpmedel i macOS. BROOM_REDUCED_MOTION=1 stoppar alltid all rörelse.
+
 
 
 

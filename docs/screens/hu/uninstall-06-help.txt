@@ -1,10 +1,9 @@
- BROOM   ALKALMAZÁSOK ELTÁVOLÍTÁSA                      HOMOKOZÓ  11 ALKALMAZÁS
-
+ BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA                    HOMOKOZÓ · 11 ALKALMAZÁS
 
   BILLENTYŰK
 
-   enter   megnyitás
-   /       szűrő                          ctrl+c  kilépés bármikor
+   enter   megnyitás                      ctrl+c  kilépés bármikor
+   /       szűrő
    s       rendezés
    o       maradékok
    ?       súgó
@@ -20,5 +19,6 @@
    esc     vissza
 
    q       kilépés
+
 
   ?  vagy  esc  bezárja a súgót

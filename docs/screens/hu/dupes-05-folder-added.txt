@@ -1,5 +1,4 @@
- BROOM   DUPLIKÁLT FÁJLOK                         HOMOKOZÓ  MAPPÁK KIVÁLASZTÁSA
-
+ BROOM  · DUPLIKÁLT FÁJLOK                       HOMOKOZÓ · MAPPÁK KIVÁLASZTÁSA
 
   Megkeresi a bájtról bájtra azonos fájlokat. Mindegyikből egy példány mindig
   a helyén marad; a többit a Kukába lehet helyezni.
@@ -20,5 +19,6 @@
   ~/Library/Application Support: mappa, amelyből a broom egy másik része
   elemeket visz a Kukába (az eltávolító, amit egy alkalmazás ott hagyott; a
   szemétkitakarítás, archívumokkal és mentésekkel): az ottani másolat nem
+  megtartandó
 
   enter  keresés   a  mappa hozzáadása   d  mappa elvétele   -/+  méret   ?  sú…

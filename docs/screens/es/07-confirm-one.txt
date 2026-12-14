@@ -1,5 +1,4 @@
- BROOM   LIMPIEZA DE BASURA                                  PRUEBAS  CONFIRMAR
-
+ BROOM  · LIMPIEZA DE BASURA                                PRUEBAS · CONFIRMAR
 
   LIMPIAR 1 ELEMENTO · ≈ 5,3 MB
 
@@ -17,6 +16,7 @@
   ┌──────────────────┐   ┌───────────┐
   │ y  LIMPIAR AHORA │   │ n  VOLVER │
   └──────────────────┘   └───────────┘
+
 
 
 

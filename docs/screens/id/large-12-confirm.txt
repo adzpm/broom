@@ -1,5 +1,4 @@
- BROOM   FILE BESAR DAN LAMA                                SANDBOX  KONFIRMASI
-
+ BROOM  · FILE BESAR DAN LAMA                              SANDBOX · KONFIRMASI
 
   BERSIHKAN 1 ITEM · ≈ 15 MB
 
@@ -18,6 +17,7 @@
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │
   └──────────────┘   └────────────┘
+
 
 
 

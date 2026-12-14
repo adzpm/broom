@@ -1,5 +1,4 @@
- BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR                ΔΟΚΙΜΑΣΤΙΚΟ  ΕΠΙΒΕΒΑΙΩΣΗ
-
+ BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR              ΔΟΚΙΜΑΣΤΙΚΟ · ΕΠΙΒΕΒΑΙΩΣΗ
 
   ΚΑΘΑΡΙΣΜΟΣ 15 ΣΤΟΙΧΕΙΩΝ · ≈ 32 MB
 
@@ -15,7 +14,8 @@
      41 KB  στον Κάδο  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  στον Κάδο  ~/Library/Caches/com.example.editor
     5,2 MB  στον Κάδο  ~/Library/Caches/com.example.editor.ShipIt
-  Εμφανίζονται 1 έως 4 από 15. Κυλίστε με τα βέλη για να τα δείτε όλα.
+    4,1 KB  στον Κάδο  ~/Library/Preferences/com.example.editor.plist
+  Εμφανίζονται 1 έως 5 από 15. Κυλίστε με τα βέλη για να τα δείτε όλα.
 
   ┌────────────────────┐   ┌──────────────┐
   │ y  ΚΑΘΑΡΙΣΜΟΣ ΤΩΡΑ │   │ n  ΕΠΙΣΤΡΟΦΗ │

@@ -1,5 +1,4 @@
- BROOM   HOÀN TÁC                                             HỘP CÁT  XÁC NHẬN
-
+ BROOM  · HOÀN TÁC                                           HỘP CÁT · XÁC NHẬN
 
   KHÔI PHỤC 1 MỤC · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌───────────────────┐   ┌─────────────┐
   │ y  KHÔI PHỤC NGAY │   │ n  QUAY LẠI │
   └───────────────────┘   └─────────────┘
+
 
 
 

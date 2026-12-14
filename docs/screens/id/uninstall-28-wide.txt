@@ -1,8 +1,8 @@
 
- RUMAH    ~  SANDBOX                                                                       space  pilih      ?  bantuan
- VOLUME   163 GB / 494 GB bebas                                                            enter  perluas
- TERAKHIR belum ada                                                                        /  filter
- KINI     Hapus › Example Viewer · dipindai dalam 0,0 dtk                                  c  bersihkan
+ RUMAH    ~ · SANDBOX
+ VOLUME   163 GB / 494 GB bebas
+ TERAKHIR belum ada
+ KINI     Hapus › Example Viewer · dipindai dalam 0,0 dtk
  ◧ ▾ Example Viewer                                      2 item    4,8 MB▌   Example Viewer · hati-hati · dipindah ke
  ◼     Example Viewer.app                                          4,1 MB▌   Tong Sampah
  ·     Group Containers/EXAMPLE123.com.example.suite       TETAP   717 KB▌   Example Viewer 1.0 · com.example.viewer ·
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 4,1 MB   DIPILIH 1 DARI 2
+
+  space  pilih   enter  perluas   /  filter   c  bersihkan   ?  bantuan

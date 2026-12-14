@@ -1,8 +1,8 @@
 
- HOME     ~  SANDBOX                                                                                space  select
- VOLUME   163 GB free of 494 GB                                                                     enter  expand
- LAST RUN none yet                                                                                  u  restore selected
- NOW      Undo · 1 run                                                                              ?  help
+ HOME     ~ · SANDBOX
+ VOLUME   163 GB free of 494 GB
+ LAST RUN none yet
+ NOW      Undo · 1 run
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                     1 item    4.1 MB│   Run of 2026-12-14 12:00:08 · uninstall
  ◼     /private/tmp/b…ions/Example Viewer.app                      4.1 MB│   Moved 1 item to the Trash, 4.1 MB. Still
                                                                          │   there: 1 item, 4.1 MB.
@@ -30,7 +30,7 @@
                                                                          │
                                                                          │
                                                                          │
-                                                                         │
-                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4.1 MB   SELECTED 1 OF 1 THAT CAN BE RESTORED
+
+  space  select   enter  expand   u  restore selected   ?  help

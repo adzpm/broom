@@ -1,5 +1,4 @@
- BROOM   DESFAZER                                           SIMULADO  CONFIRMAR
-
+ BROOM  · DESFAZER                                         SIMULADO · CONFIRMAR
 
   RESTAURAR 1 ITEM · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌────────────────────┐   ┌───────────┐
   │ y  RESTAURAR AGORA │   │ n  VOLTAR │
   └────────────────────┘   └───────────┘
+
 
 
 

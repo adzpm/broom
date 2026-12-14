@@ -1,5 +1,4 @@
- BROOM   EINSTELLUNGEN                                                SANDBOX
-
+ BROOM  · EINSTELLUNGEN                                                 SANDBOX
 
   EINSTELLUNGEN
   Gesichert in ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   oder 1.5GB, Alter wie 1y, 18m (Monate), 6w oder 90d.
 
   ungültige Einstellung: "huge" ist keine Größe wie 100MB oder 1.5GB
+
 
 
 

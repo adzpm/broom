@@ -1,5 +1,4 @@
- BROOM   SKRÄPRENSNING                                       SANDLÅDA  BEKRÄFTA
-
+ BROOM  · SKRÄPRENSNING                                     SANDLÅDA · BEKRÄFTA
 
   RENSA 1 OBJEKT · ≈ 5,3 MB
 
@@ -17,6 +16,7 @@
   ┌─────────────┐   ┌────────────────┐
   │ y  RENSA NU │   │ n  GÅ TILLBAKA │
   └─────────────┘   └────────────────┘
+
 
 
 

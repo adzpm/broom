@@ -1,4 +1,4 @@
- BROOM   УДАЛЕНИЕ › EXAMPLE EDITOR                ПЕСОЧНИЦА  ПРОВЕРЕНО ЗА 0,0 С
+ BROOM  · УДАЛЕНИЕ › EXAMPLE EDITOR              ПЕСОЧНИЦА · ПРОВЕРЕНО ЗА 0,0 С
 
  ◼ ▾ Example Editor                                           1 объект    5,2 МБ
  ◼     Caches/com.example.editor.ShipIt                                   5,2 МБ

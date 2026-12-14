@@ -1,5 +1,4 @@
- BROOM   PENGATURAN                                          SANDBOX  TERSIMPAN
-
+ BROOM  · PENGATURAN                                        SANDBOX · TERSIMPAN
 
   PENGATURAN
   Disimpan di ~/Library/Application Support/broom/config.json
@@ -16,6 +15,7 @@
   Otomatis bergerak di terminal kecuali Kurangi gerakan aktif di pengaturan
   Aksesibilitas macOS. BROOM_REDUCED_MOTION=1 selalu menghentikan semua
   gerakan.
+
 
 
 

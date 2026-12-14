@@ -1,5 +1,4 @@
- BROOM   ARTIK TEMİZLİĞİ                                    KORUMALI ALAN  ONAY
-
+ BROOM  · ARTIK TEMİZLİĞİ                                  KORUMALI ALAN · ONAY
 
   21 ÖĞEYİ TEMİZLE · ≈ 83 MB
 
@@ -15,7 +14,8 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
     123 KB  ~/Library/Logs/zoom.us
-  21 öğeden 1–6 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+     94 KB  ~/Library/Logs/Example Editor
+  21 öğeden 1–7 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
 
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │

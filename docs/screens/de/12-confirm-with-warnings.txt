@@ -1,5 +1,4 @@
- BROOM   MÜLL BEREINIGEN                                    SANDBOX  BESTÄTIGEN
-
+ BROOM  · MÜLL BEREINIGEN                                  SANDBOX · BESTÄTIGEN
 
   23 OBJEKTE BEREINIGEN · ≈ 88 MB
 
@@ -15,7 +14,8 @@
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
-  Zeige 1 bis 4 von 23. Mit den Pfeiltasten blättern, um alle zu sehen.
+    463 KB  ~/Library/Logs/Example App
+  Zeige 1 bis 5 von 23. Mit den Pfeiltasten blättern, um alle zu sehen.
 
   ┌─────────────────────┐   ┌───────────┐
   │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │

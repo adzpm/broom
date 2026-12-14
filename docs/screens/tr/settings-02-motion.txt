@@ -1,5 +1,4 @@
- BROOM   AYARLAR                                      KORUMALI ALAN  KAYDEDİLDİ
-
+ BROOM  · AYARLAR                                    KORUMALI ALAN · KAYDEDİLDİ
 
   AYARLAR
   ~/Library/Application Support/broom/config.json içine kaydedildi
@@ -16,6 +15,7 @@
   Otomatik, macOS Erişilebilirlik ayarlarında Hareketi Azalt açık değilse
   terminalde hareketli olur. BROOM_REDUCED_MOTION=1 tüm hareketi her zaman
   durdurur.
+
 
 
 

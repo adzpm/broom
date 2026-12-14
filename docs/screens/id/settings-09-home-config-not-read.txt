@@ -1,11 +1,8 @@
 
- RUMAH    ~  SANDBOX                                ↑/k  naik        ?  bantuan
- VOLUME   163 GB / 494 GB bebas                     ↓/j  turun       q  keluar
- TERAKHIR belum ada                                 enter  buka
- KONFIG   ~/Library/Application Support/broom/c…    s  pengaturan
-
-  Menyapu yang tidak lagi dibutuhkan Mac Anda.
-  Tidak ada yang dihapus sebelum Anda melihatnya dan menjawab ya.
+ RUMAH    ~ · SANDBOX
+ VOLUME   163 GB / 494 GB bebas
+ TERAKHIR belum ada
+ KONFIG   ~/Library/Application Support/broom/config.json
 
   01  Pembersihan sampah
       Cache, log, Tong Sampah, data peramban, dan sisa pengembang
@@ -22,3 +19,6 @@
   ! pengaturan tidak dikenal dalam konfigurasi: "exlude"
   ! Sebagian konfigurasi tidak dapat dibaca: baris perintah tidak menghapus apa…
 
+
+
+  ↑/k  naik   ↓/j  turun   enter  buka   s  pengaturan   ?  bantuan   q  keluar

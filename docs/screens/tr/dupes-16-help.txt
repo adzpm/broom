@@ -1,15 +1,14 @@
- BROOM   YİNELENEN DOSYALAR                     KORUMALI ALAN  0,0 SN'DE ARANDI
-
+ BROOM  · YİNELENEN DOSYALAR                   KORUMALI ALAN · 0,0 SN'DE ARANDI
 
   TUŞLAR
 
-   space   seç                            /       filtre
-   enter   aç/kapat                       r       yeniden ara
-   s       akıllı seçim                   esc     geri
-   c       Çöp Sepeti'ne
-   ?       yardım                         q       çık
-
-   ↑/k     yukarı                         ctrl+c  istediğiniz an çıkın
+   space   seç                            r       yeniden ara
+   enter   aç/kapat                       esc     geri
+   s       akıllı seçim
+   c       Çöp Sepeti'ne                  q       çık
+   ?       yardım
+                                          ctrl+c  istediğiniz an çıkın
+   ↑/k     yukarı
    ↓/j     aşağı
    pgup    sayfa yukarı
    pgdn    sayfa aşağı
@@ -20,5 +19,6 @@
 
    a       fazlaların hepsi
    n       seçimi kaldır
+   /       filtre
 
   ?  veya  esc  yardımı kapatır

@@ -1,5 +1,4 @@
- BROOM   SETTINGS                                                     SANDBOX
-
+ BROOM  · SETTINGS                                                      SANDBOX
 
   SETTINGS
   Saved in ~/Library/Application Support/broom/config.json
@@ -17,6 +16,7 @@
   1.5GB, ages like 1y, 18m (months), 6w or 90d.
 
   bad setting: "huge" is not a size like 100MB or 1.5GB
+
 
 
 

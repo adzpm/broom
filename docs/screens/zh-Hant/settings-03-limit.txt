@@ -1,5 +1,4 @@
- BROOM   設定                                                            沙盒
-
+ BROOM  · 設定                                                             沙盒
 
   設定
   已儲存到 ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   不小於此大小的檔案算作大型檔案。預設：100 MB。大小寫法如 100MB 或
   1.5GB，時間寫法如 1y、18m（月）、6w 或 90d。
+
 
 
 

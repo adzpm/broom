@@ -1,7 +1,7 @@
 
- NHÀ      ~  HỘP CÁT                                                                                    enter  quét lại
- Ổ ĐĨA    trống 163 GB trên 494 GB                                                                      esc  quay lại
- LẦN CHẠY chưa có                                                                                       ?  trợ giúp
+ NHÀ      ~ · HỘP CÁT
+ Ổ ĐĨA    trống 163 GB trên 494 GB
+ LẦN CHẠY chưa có
  BÂY GIỜ  Dọn rác · xong
 
   XONG · ≈ 83 MB đã giải phóng
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  quét lại   esc  quay lại   ?  trợ giúp

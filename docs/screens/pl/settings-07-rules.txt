@@ -1,5 +1,4 @@
- BROOM   USTAWIENIA                                               PIASKOWNICA
-
+ BROOM  · USTAWIENIA                                                PIASKOWNICA
 
   REGUŁY
 
@@ -20,5 +19,6 @@
  ◼     Historia Edge
  ◼     Ciasteczka Edge
  ◼     Sesje Edge
+ ◼     Pamięć podręczna Brave
 
   space  wł./wył.   enter  rozwiń   esc  wstecz   ?  pomoc

@@ -1,5 +1,4 @@
- BROOM   FICHIERS VOLUMINEUX ET ANCIENS                  BAC À SABLE  CONFIRMER
-
+ BROOM  · FICHIERS VOLUMINEUX ET ANCIENS                BAC À SABLE · CONFIRMER
 
   NETTOYER 1 ÉLÉMENT · ≈ 15 Mo
 
@@ -18,6 +17,7 @@
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │
   └─────────────┘   └────────────┘
+
 
 
 

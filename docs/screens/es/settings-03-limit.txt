@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                                      PRUEBAS
-
+ BROOM  · AJUSTES                                                       PRUEBAS
 
   AJUSTES
   Guardado en ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   los archivos de al menos este tamaño son grandes. Predeterminado: 100 MB.
   Tamaños como 100MB o 1.5GB, edades como 1y, 18m (meses), 6w o 90d.
+
 
 
 

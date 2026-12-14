@@ -1,5 +1,4 @@
- BROOM   MỤC KHỞI ĐỘNG                                        HỘP CÁT  XÁC NHẬN
-
+ BROOM  · MỤC KHỞI ĐỘNG                                      HỘP CÁT · XÁC NHẬN
 
   BẬT 1 TÁC NHÂN KHỞI CHẠY
   Cho phép launchd nạp lại từng tác nhân, và nạp nó ngay.
@@ -14,6 +13,7 @@
   ┌──────────────┐   ┌─────────────┐
   │ y  CHẠY NGAY │   │ n  QUAY LẠI │
   └──────────────┘   └─────────────┘
+
 
 
 

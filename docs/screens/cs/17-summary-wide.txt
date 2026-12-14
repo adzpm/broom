@@ -1,7 +1,7 @@
 
- DOMOV     ~  PÍSKOVIŠTĚ                                                                          enter  skenovat znovu
- SVAZEK    volných 163 GB z 494 GB                                                                esc  zpět
- NAPOSLEDY zatím ne                                                                               ?  nápověda
+ DOMOV     ~ · PÍSKOVIŠTĚ
+ SVAZEK    volných 163 GB z 494 GB
+ NAPOSLEDY zatím ne
  NYNÍ      Čištění odpadu · hotovo
 
   HOTOVO · ≈ 83 MB uvolněno
@@ -33,4 +33,4 @@
 
 
 
-
+  enter  skenovat znovu   esc  zpět   ?  nápověda

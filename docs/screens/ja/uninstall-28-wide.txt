@@ -1,8 +1,8 @@
 
- ホーム     ~  サンドボックス                                                                space  選択      ?  ヘルプ
- ボリューム 空き 163 GB / 494 GB                                                             enter  展開
- 前回の実行 まだなし                                                                         /  絞り込み
- 現在       アンインストール › Example Viewer · 0.0秒でスキャン                              c  選択を整理
+ ホーム     ~ · サンドボックス
+ ボリューム 空き 163 GB / 494 GB
+ 前回の実行 まだなし
+ 現在       アンインストール › Example Viewer · 0.0秒でスキャン
  ◧ ▾ Example Viewer                                         2件    4.8 MB▌   Example Viewer · 注意 · ゴミ箱へ
  ◼     Example Viewer.app                                          4.1 MB▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite        残す   717 KB▌   /sandbox/Applications/Exampl
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 4.1 MB   2件中 1件を選択
+
+  space  選択   enter  展開   /  絞り込み   c  選択を整理   ?  ヘルプ

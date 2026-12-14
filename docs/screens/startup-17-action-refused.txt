@@ -1,11 +1,11 @@
- BROOM   STARTUP ITEMS                                         SANDBOX  CONFIRM
-
+ BROOM  · STARTUP ITEMS                                       SANDBOX · CONFIRM
 
   NOTHING TO REMOVE
 
   ! Left alone: com.example.sync: its program is there; disable it instead
 
   Nothing to run. Press n to go back.
+
 
 
 

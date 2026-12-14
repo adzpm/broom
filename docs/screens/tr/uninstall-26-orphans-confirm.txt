@@ -1,5 +1,4 @@
- BROOM   KALDIR › KALDIRILAN UYGULAMALARIN ARTIKLARI        KORUMALI ALAN  ONAY
-
+ BROOM  · KALDIR › KALDIRILAN UYGULAMALARIN ARTIKLARI      KORUMALI ALAN · ONAY
 
   1 ÖĞEYİ TEMİZLE · ≈ 4,9 MB
 
@@ -17,6 +16,7 @@
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
   └──────────────────┘   └─────────────┘
+
 
 
 

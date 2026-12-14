@@ -1,8 +1,8 @@
 
- ORDNER  ~  SANDBOX                                                                       space  wählen        ?  Hilfe
- VOLUME  163 GB frei von 494 GB                                                           enter  ausklappen
- ZULETZT noch nie                                                                         /  filtern
- JETZT   Müll bereinigen · gescannt in 0,0 s                                              c  bereinigen
+ ORDNER  ~ · SANDBOX
+ VOLUME  163 GB frei von 494 GB
+ ZULETZT noch nie
+ JETZT   Müll bereinigen · gescannt in 0,0 s
  ◻ ▾ Systemmüll                                        1 Objekt    5,3 MB▌   Papierkorb · Vorsicht · endgültig entfernt
  ◻   ▾ Papierkorb                        VORSICHT      1 Objekt    5,3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5,3 MB▌   Objekte im Papierkorb lassen sich nach dem
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
-                                                                         ▌
-                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   21 VON 39 GEWÄHLT   Filter: old-installer (esc löscht)
+
+  space  wählen   enter  ausklappen   /  filtern   c  bereinigen   ?  Hilfe

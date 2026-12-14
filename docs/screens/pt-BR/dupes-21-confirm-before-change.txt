@@ -1,5 +1,4 @@
- BROOM   ARQUIVOS DUPLICADOS                                SIMULADO  CONFIRMAR
-
+ BROOM  · ARQUIVOS DUPLICADOS                              SIMULADO · CONFIRMAR
 
   MOVER 3 CÓPIAS EXTRAS PARA O LIXO · ≈ 31 MB
   Uma cópia de cada um fica onde está. Logo antes de mover uma cópia, ela é
@@ -17,6 +16,7 @@
   ┌────────────────────┐   ┌───────────┐
   │ y  MOVER P/ O LIXO │   │ n  VOLTAR │
   └────────────────────┘   └───────────┘
+
 
 
 

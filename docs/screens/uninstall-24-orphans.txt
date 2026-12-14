@@ -1,4 +1,4 @@
- BROOM   UNINSTALL › LEFTOVERS OF REMOVED APPS         SANDBOX  SCANNED IN 0.0S
+ BROOM  · UNINSTALL › LEFTOVERS OF REMOVED APPS       SANDBOX · SCANNED IN 0.0S
 
  ◻ ▾ com.spotify.client                        CHECK FIRST      1 item     12 MB
  ◻     Caches/com.spotify.client                                           12 MB

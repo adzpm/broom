@@ -1,11 +1,8 @@
 
- INICIO     ~  PRUEBAS                                 ↑/k  arriba     ?  ayuda
- VOLUMEN    163 GB libres de 494 GB                    ↓/j  abajo      q  salir
- ÚLTIMA VEZ aún no                                     enter  abrir
- CONFIG.    ~/Library/Application Support/broom/co…    s  ajustes
-
-  Barre lo que tu Mac ya no necesita.
-  No se elimina nada antes de que lo hayas visto y hayas dicho que sí.
+ INICIO     ~ · PRUEBAS
+ VOLUMEN    163 GB libres de 494 GB
+ ÚLTIMA VEZ aún no
+ CONFIG.    ~/Library/Application Support/broom/config.json
 
   01  Limpieza de basura
       Cachés, registros, Papelera, datos de navegadores y restos de desarrollo
@@ -22,3 +19,6 @@
   ! ajuste desconocido en la configuración: "exlude"
   ! No se pudo leer una parte de la configuración: la línea de comandos no elim…
 
+
+
+  ↑/k  arriba   ↓/j  abajo   enter  abrir   s  ajustes   ?  ayuda   q  salir

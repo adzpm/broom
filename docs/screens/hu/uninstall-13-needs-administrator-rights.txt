@@ -1,4 +1,4 @@
- BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR        HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
+ BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR      HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
 
  ◻ ▾ Rendszergazdai jog kell, nem törlődik                      1 elem    4,1 kB
  ·     /Library/LaunchDaemons/com.example.edi…  RENDSZERGAZDAI JOG KELL   4,1 kB

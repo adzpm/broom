@@ -1,11 +1,8 @@
 
- DOM        ~  PIASKOWNICA                            ↑/k  w górę      ?  pomoc
- WOLUMIN    wolne 163 GB z 494 GB                     ↓/j  w dół       q  wyjdź
- OSTATNIO   jeszcze nie                               enter  otwórz
- USTAWIENIA ~/Library/Application Support/broom/c…    s  ustawienia
-
-  Zamiata to, czego twój Mac już nie potrzebuje.
-  Nic nie jest usuwane, zanim to zobaczysz i powiesz tak.
+ DOM        ~ · PIASKOWNICA
+ WOLUMIN    wolne 163 GB z 494 GB
+ OSTATNIO   jeszcze nie
+ USTAWIENIA ~/Library/Application Support/broom/config.json
 
   01  Czyszczenie śmieci
       Pamięci podręczne, logi, Kosz, dane przeglądarek i pozostałości po progra…
@@ -22,3 +19,6 @@
   ! nieznane ustawienie w konfiguracji: "exlude"
   ! Część ustawień nie została odczytana: wiersz poleceń niczego nie usuwa, dop…
 
+
+
+  ↑/k  w górę   ↓/j  w dół   enter  otwórz   s  ustawienia   ?  pomoc   q  wyjdź

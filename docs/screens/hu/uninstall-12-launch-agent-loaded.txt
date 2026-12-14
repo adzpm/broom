@@ -1,4 +1,4 @@
- BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR        HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
+ BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR      HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
 
  ◻ ▾ Example Editor                                             1 elem    4,1 kB
  ·     LaunchAgents/com.example.editor.sync.plist          HASZNÁLATBAN   4,1 kB

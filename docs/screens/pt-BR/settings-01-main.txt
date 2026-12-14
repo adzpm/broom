@@ -1,5 +1,4 @@
- BROOM   AJUSTES                                                     SIMULADO
-
+ BROOM  · AJUSTES                                                      SIMULADO
 
   AJUSTES
   Salvo em ~/Library/Application Support/broom/config.json
@@ -15,6 +14,7 @@
 
   Automático segue o idioma do macOS e o LANG do terminal. A opção --lang e
   BROOM_LANG têm prioridade sobre este ajuste.
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   URUNGKAN                                           SANDBOX  KONFIRMASI
-
+ BROOM  · URUNGKAN                                         SANDBOX · KONFIRMASI
 
   PULIHKAN 2 ITEM · ≈ 3,5 MB
   ! 1 item kini punya sesuatu yang lain di path aslinya dan akan ditaruh di
@@ -14,6 +13,7 @@
   ┌─────────────┐   ┌────────────┐
   │ y  PULIHKAN │   │ n  KEMBALI │
   └─────────────┘   └────────────┘
+
 
 
 

@@ -1,5 +1,4 @@
- BROOM   ВИДАЛЕННЯ › EXAMPLE EDITOR                    ПІСОЧНИЦЯ  ПІДТВЕРДЖЕННЯ
-
+ BROOM  · ВИДАЛЕННЯ › EXAMPLE EDITOR                  ПІСОЧНИЦЯ · ПІДТВЕРДЖЕННЯ
 
   ОЧИСТИТИ 15 ЕЛЕМЕНТІВ · ≈ 32 МБ
 
@@ -15,7 +14,8 @@
      41 КБ  у Смітник  ~/Library/Application Support/com.example.editor.helper
     2,5 МБ  у Смітник  ~/Library/Caches/com.example.editor
     5,2 МБ  у Смітник  ~/Library/Caches/com.example.editor.ShipIt
-  Показано 1–4 із 15. Прокручуйте стрілками, щоб побачити все.
+    4,1 КБ  у Смітник  ~/Library/Preferences/com.example.editor.plist
+  Показано 1–5 із 15. Прокручуйте стрілками, щоб побачити все.
 
   ┌─────────────┐   ┌──────────┐
   │ y  ОЧИСТИТИ │   │ n  НАЗАД │

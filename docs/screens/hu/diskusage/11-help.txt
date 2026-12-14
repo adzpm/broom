@@ -1,11 +1,10 @@
- BROOM   LEMEZHASZNÁLAT                         HOMOKOZÓ  MEGMÉRVE 0,0 MP ALATT
-
+ BROOM  · LEMEZHASZNÁLAT                       HOMOKOZÓ · MEGMÉRVE 0,0 MP ALATT
 
   BILLENTYŰK
 
-   enter   mappa megnyitása               q       kilépés
-   ⌫       egy mappával fel
-   t       Kukába                         ctrl+c  kilépés bármikor
+   enter   mappa megnyitása
+   ⌫       egy mappával fel               ctrl+c  kilépés bármikor
+   t       Kukába
    s       rendezés
    ?       súgó
 
@@ -20,5 +19,6 @@
    o       másik hely
    esc     vissza
 
+   q       kilépés
 
   ?  vagy  esc  bezárja a súgót

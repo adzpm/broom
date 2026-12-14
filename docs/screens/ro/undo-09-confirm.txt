@@ -1,5 +1,4 @@
- BROOM   ANULARE                                              SANDBOX  CONFIRMĂ
-
+ BROOM  · ANULARE                                            SANDBOX · CONFIRMĂ
 
   RESTAUREAZĂ 1 ELEMENT · ≈ 4,1 MB
 
@@ -9,6 +8,7 @@
   ┌─────────────────────┐   ┌───────────┐
   │ y  RESTAUREAZĂ ACUM │   │ n  ÎNAPOI │
   └─────────────────────┘   └───────────┘
+
 
 
 

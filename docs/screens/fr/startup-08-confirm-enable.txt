@@ -1,5 +1,4 @@
- BROOM   ÉLÉMENTS DE DÉMARRAGE                           BAC À SABLE  CONFIRMER
-
+ BROOM  · ÉLÉMENTS DE DÉMARRAGE                         BAC À SABLE · CONFIRMER
 
   ACTIVER 1 AGENT DE LANCEMENT
   Laisse launchd charger à nouveau chaque agent, et le charge maintenant.
@@ -14,6 +13,7 @@
   ┌─────────────┐   ┌────────────┐
   │ y  EXÉCUTER │   │ n  REVENIR │
   └─────────────┘   └────────────┘
+
 
 
 

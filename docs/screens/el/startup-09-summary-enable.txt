@@ -1,5 +1,4 @@
- BROOM   ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ                                 ΔΟΚΙΜΑΣΤΙΚΟ  ΕΤΟΙΜΟ
-
+ BROOM  · ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ                               ΔΟΚΙΜΑΣΤΙΚΟ · ΕΤΟΙΜΟ
 
   ΟΛΟΚΛΗΡΩΘΗΚΕ · 1 παράγοντας εκκίνησης ενεργοποιήθηκε
 
@@ -9,6 +8,7 @@
         sandbox/Library/LaunchAgents/com.example.updater.plist
 
   Αρχείο καταγραφής: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

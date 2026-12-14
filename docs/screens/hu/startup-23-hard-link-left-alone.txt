@@ -1,5 +1,4 @@
- BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
-
+ BROOM  · INDÍTÁSI ELEMEK                                HOMOKOZÓ · MEGERŐSÍTÉS
 
   NINCS MIT LETILTANI
 
@@ -7,6 +6,7 @@
     link): lehet egy másik szolgáltatás plist fájlja
 
   Nincs mit futtatni. A visszatéréshez nyomja meg az n billentyűt.
+
 
 
 

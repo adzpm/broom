@@ -1,5 +1,4 @@
- BROOM   INSTÄLLNINGAR                                         SANDLÅDA  SPARAT
-
+ BROOM  · INSTÄLLNINGAR                                       SANDLÅDA · SPARAT
 
   UNDANTAG
 
@@ -9,6 +8,7 @@
 
     ~/Music
     ~/Library/Caches/pip
+
 
 
 
