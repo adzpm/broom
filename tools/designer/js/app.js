@@ -430,19 +430,37 @@
     copy.elements.forEach(function (el) {
       var p = el.props;
       if (el.type === 'list' && p.cursorStyle !== 'none') {
-        var n = (p.items || '').split('\n').length;
+        var lines = (p.items || '').split('\n');
+        // In a menu the lines indented under an item are its description:
+        // the cursor goes from item to item, and the description is
+        // shown, in the band, for the item it is under.
+        var menu = p.cursorStyle === 'pill';
+        var isDesc = function (l, i) { return menu && i > 0 && /^ {4}/.test(l); };
+        var entries = [];
+        lines.forEach(function (l, i) { if (!isDesc(l, i)) entries.push(i); });
+        var n = entries.length;
         if (n < 2) return;
         // The cursor walks down and back up; its band glides there on a
-        // spring, a row at a time as a terminal can.
+        // spring (ui.Glide), a row at a time as a terminal can.
         var period = 2 * (n - 1), step = Math.floor(secs / 0.75) % period;
         var target = step < n ? step : period - step;
-        var st = previewState.rows[el.id] || (previewState.rows[el.id] = { pos: p.cursor | 0 });
+        var st = previewState.rows[el.id] || (previewState.rows[el.id] = { pos: Math.max(entries.indexOf(p.cursor | 0), 0) });
         st.pos += (target - st.pos) * (1 - Math.exp(-dt * 14));
-        p.cursor = Math.round(st.pos);
+        var at = Math.min(Math.max(Math.round(st.pos), 0), n - 1);
+        if (!menu) { p.cursor = entries[at]; return; }
+        // Only the item under the cursor shows its description.
+        var owner = -1, shown = [], cursor = 0;
+        lines.forEach(function (l, i) {
+          if (isDesc(l, i)) { if (owner === entries[at]) shown.push(l); return; }
+          owner = i;
+          if (i === entries[at]) cursor = shown.length;
+          shown.push(l);
+        });
+        p.items = shown.join('\n');
+        p.cursor = cursor;
       }
       if (el.type === 'progress') {
         p.fraction = Math.min((secs % 4.5) / 4, 1);
-        p.tick = Math.floor(secs * 8);
       }
       if (el.type === 'buttons') p.phase = secs / 3;
     });
@@ -694,9 +712,12 @@
   // ---------------------------------------------------------------
   // Editing.
 
-  function addElement(type, cell) {
+  // addElement adds what a palette entry stands for (a preset, see
+  // C.PRESETS), at a cell or where there is room.
+  function addElement(preset, cell) {
     var s = screen();
-    var el = C.newElement(type, 0, 0);
+    var el = C.newFromPreset(preset, 0, 0);
+    var type = el.type;
     if (['header', 'separator', 'keyhints', 'list'].indexOf(type) >= 0) el.w = s.cols;
     if (type === 'progress') el.w = Math.min(s.cols - 4, 72);
     if (cell) { el.x = cell.x; el.y = cell.y; }
@@ -718,7 +739,7 @@
     }
     el.x = Math.max(0, Math.min(el.x, s.cols - 1));
     el.y = Math.max(0, Math.min(el.y, s.rows - 1));
-    el.name = t('type.' + type);
+    el.name = t('preset.' + preset);
     change(function () { s.elements.push(el); state.sel = [el.id]; });
     setPanel('props');
   }
@@ -932,15 +953,27 @@
   // The left panel: the elements to add, and the layers.
 
   var GLYPH = { header: '▀▀', text: 'Aa', list: '▶≡', progress: '━─', buttons: '┏┓', bignum: '█▀', box: '╭╮', separator: '──', keyhints: '⌨', checkbox: '◼', capture: '▦' };
+  // Glyphs of the entries that are not the first of their type.
+  var PRESET_GLYPH = { masthead: '▀ ', menu: '▶▌', lane: '█▁', share: '━─' };
+
+  // presetOf says which palette entry an element is: a title bar and a
+  // masthead are both headers, a menu is a list with the two-row band.
+  function presetOf(el) {
+    if (el.type === 'header') return el.props.variant === 'masthead' ? 'masthead' : 'titlebar';
+    if (el.type === 'list') return el.props.cursorStyle === 'pill' ? 'menu' : 'list';
+    if (el.type === 'progress') return el.props.variant === 'bar' ? 'share' : 'lane';
+    return el.type;
+  }
+
+  function typeTitle(el) { return el.type === 'capture' ? t('type.capture') : t('preset.' + presetOf(el)); }
 
   function renderPalette() {
     var p = $('#palette');
     p.innerHTML = '';
-    Object.keys(C.TYPES).forEach(function (type) {
-      if (type === 'capture') return;
-      var b = h('button', { draggable: 'true', title: t('type.' + type) }, [h('span', { class: 'glyph', text: GLYPH[type] }), t('type.' + type)]);
-      b.addEventListener('click', function () { addElement(type); });
-      b.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', 'broom:' + type); e.dataTransfer.effectAllowed = 'copy'; });
+    C.PRESETS.forEach(function (pr) {
+      var b = h('button', { draggable: 'true', title: t('preset.' + pr.id) }, [h('span', { class: 'glyph', text: PRESET_GLYPH[pr.id] || GLYPH[pr.type] }), t('preset.' + pr.id)]);
+      b.addEventListener('click', function () { addElement(pr.id); });
+      b.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', 'broom:' + pr.id); e.dataTransfer.effectAllowed = 'copy'; });
       p.appendChild(b);
     });
   }
@@ -950,8 +983,8 @@
     ul.innerHTML = '';
     var els = screen().elements.slice().reverse();
     els.forEach(function (el) {
-      var li = h('li', { class: (state.sel.indexOf(el.id) >= 0 ? 'sel ' : '') + (el.group ? 'grouped ' : '') + (el.hidden ? 'off' : ''), title: el.type }, [
-        h('span', { class: 'kind', text: GLYPH[el.type] || '?' }),
+      var li = h('li', { class: (state.sel.indexOf(el.id) >= 0 ? 'sel ' : '') + (el.group ? 'grouped ' : '') + (el.hidden ? 'off' : ''), title: typeTitle(el) }, [
+        h('span', { class: 'kind', text: PRESET_GLYPH[presetOf(el)] || GLYPH[el.type] || '?' }),
         h('span', { class: 'name', text: el.name }),
         h('button', { class: el.hidden ? '' : 'on', title: t('arrange.hide'), text: el.hidden ? '◌' : '●', onclick: function (e) { e.stopPropagation(); toggleFlag('hidden', [el.id]); } }),
         h('button', { class: el.locked ? 'on' : '', title: t('arrange.lock'), text: el.locked ? '🔒' : '🔓', onclick: function (e) { e.stopPropagation(); toggleFlag('locked', [el.id]); } }),
@@ -1021,7 +1054,13 @@
     return s === 'field.' + key ? key : s;
   }
 
-  var HINTS = { text: 'props.markupHint', items: 'props.markupHint', keys: 'props.keysHint', facts: 'props.factsHint' };
+  // optionLabel names a choice of a select; the file keeps its value.
+  function optionLabel(key, o) {
+    var s = t('opt.' + key + '.' + o);
+    return s === 'opt.' + key + '.' + o ? o : s;
+  }
+
+  var HINTS = { text: 'props.markupHint', items: 'props.itemsHint', keys: 'props.keysHint', facts: 'props.factsHint' };
 
   function renderProps() {
     var panel = $('#panel-props');
@@ -1036,7 +1075,7 @@
     }
     var el = sel[0];
     var type = C.TYPES[el.type];
-    panel.appendChild(h('h2', {}, [h('span', { class: 'kind-tag', text: GLYPH[el.type] + ' ' }), t('type.' + el.type)]));
+    panel.appendChild(h('h2', {}, [h('span', { class: 'kind-tag', text: (PRESET_GLYPH[presetOf(el)] || GLYPH[el.type]) + ' ' }), typeTitle(el)]));
     var name = h('input', { type: 'text', value: el.name });
     name.addEventListener('input', function () { change(function () { el.name = name.value; }, { coalesce: 'name:' + el.id, parts: ['overlay', 'layers'] }); });
     panel.appendChild(field(t('props.name'), name));
@@ -1049,6 +1088,8 @@
     var mainSet = false;
     type.fields.forEach(function (f) {
       var key = f[0], kind = f[1], v = el.props[key];
+      // Some fields are for one variant only: a masthead has no brand.
+      if (f[3] && el.props[f[3][0]] !== f[3][1]) return;
       var input;
       if (kind === 'textarea' || kind === 'string') {
         input = h(kind === 'textarea' ? 'textarea' : 'input', { type: 'text', value: v || '', rows: kind === 'textarea' ? Math.min(Math.max(String(v || '').split('\n').length, 3), 14) : null, spellcheck: 'false' });
@@ -1078,7 +1119,7 @@
         panel.appendChild(h('div', { class: 'field check' }, [h('label', {}, [input, label(key)])]));
       } else if (kind === 'select') {
         input = h('select');
-        f[2].forEach(function (o) { var op = h('option', { value: o, text: o }); if (o === v) op.selected = true; input.appendChild(op); });
+        f[2].forEach(function (o) { var op = h('option', { value: o, text: optionLabel(key, o) }); if (o === v) op.selected = true; input.appendChild(op); });
         input.addEventListener('change', function () { setProp(el, key, input.value); });
         panel.appendChild(field(label(key), input));
       } else if (kind === 'style') {

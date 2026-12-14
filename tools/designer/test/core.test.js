@@ -130,17 +130,85 @@ test('a file that is not a design is refused with a reason', () => {
   assert.throws(() => C.load({ format: 'broom-design', version: 1, screens: [{ id: 's', cols: 80, rows: 24, elements: [{ id: 'a', type: 'text', x: 0.5, y: 0, w: 1, h: 1 }] }] }), /whole number/);
 });
 
+// An old design, as the designer wrote it before broom lost its logo
+// and its footer: a masthead with a logo and a rule, the keys in a line
+// at the foot, a badge written after the label, and the screen it was
+// imported from kept as an asset.
+function oldDesign(version) {
+  const home = window.BROOM_CAPTURES.find((c) => c.name === '01-home');
+  const doc = C.newDoc();
+  const shot = C.importCapture(doc, home);
+  const [layer] = shot.elements;
+  const old = {
+    format: 'broom-design', version, title: 'old', theme: 'dark', created: 'x', modified: 'x', assets: doc.assets,
+    screens: [{
+      id: 's1', name: '01-home', cols: 80, rows: 24, source: home.source,
+      elements: [
+        layer,
+        ...(version < 2 ? [{ id: 'a', type: 'logo', x: 30, y: 1, w: 42, h: 4, props: { phase: 0.2 } }] : []),
+        { id: 'b', type: 'header', x: 0, y: 0, w: 80, h: 5, props: { variant: 'masthead', logo: true, rule: true, facts: 'Home\t~  {warn:SANDBOX}', keys: '' } },
+        { id: 'k', type: 'keyhints', x: 0, y: 23, w: 80, h: 1, props: { keys: '↑/k up\n↓/j down\nenter open\n? help', variant: 'chips', padding: [0, 0, 0, 1] } },
+        { id: 'l', type: 'list', x: 0, y: 7, w: 80, h: 3, props: { items: ' ◻   ▸ Trash  {warn:CAUTION}\t2 items    5.3 MB\n ◻   ▸ Logs\t3 items    680 kB\n ◻   ▸ Chrome  {bad:NO ACCESS}\t1 item     2.0 MB', cursor: 1, cursorStyle: 'band' } },
+        { id: 'p', type: 'progress', x: 2, y: 12, w: 40, h: 1, props: { variant: 'lane', fraction: 0.5 } },
+      ],
+      comments: [
+        { id: 'c1', anchor: { element: version < 2 ? 'a' : 'b' }, resolved: false, thread: [{ id: 'm1', author: 'Ann', text: 'No logo', at: '2026-12-13T10:00:00Z' }] },
+        { id: 'c2', anchor: { element: 'k' }, resolved: false, thread: [{ id: 'm2', author: 'Ann', text: 'Keys', at: '2026-12-13T10:00:00Z' }] },
+      ],
+    }],
+  };
+  return JSON.parse(JSON.stringify(old));
+}
+
 test('a file of version 1 opens without its logo', () => {
-  const doc = C.load({ format: 'broom-design', version: 1, screens: [{ id: 's', name: 'x', cols: 80, rows: 24, elements: [
-    { id: 'a', type: 'logo', x: 30, y: 1, w: 42, h: 4, props: { phase: 0.2 } },
-    { id: 'b', type: 'header', x: 0, y: 0, w: 80, h: 5, props: { variant: 'masthead', logo: true, rule: true } },
-  ], comments: [{ id: 'c', anchor: { element: 'a' }, resolved: false, thread: [{ id: 'm', author: 'Ann', text: 'No logo', at: '2026-12-13T10:00:00Z' }] }] }] });
+  const doc = C.load(oldDesign(1));
   assert.equal(doc.version, C.VERSION);
   const els = doc.screens[0].elements;
-  assert.deepEqual(els.map((e) => e.type), ['header']);
-  assert.equal('logo' in els[0].props, false);
+  assert.equal(els.some((e) => e.type === 'logo'), false);
+  assert.equal('logo' in els.find((e) => e.id === 'b').props, false);
   assert.deepEqual(doc.screens[0].comments[0].anchor, { x: 30, y: 1 }, 'a comment on the logo stays where it was');
   assert.throws(() => C.load({ format: 'broom-design', version: 2, screens: [{ id: 's', cols: 80, rows: 24, elements: [{ id: 'a', type: 'logo', x: 0, y: 0, w: 1, h: 1 }] }] }), /type/);
+});
+
+test('an older file gets the keys in its masthead, badges at the right edge and today\'s captures', () => {
+  for (const version of [1, 2]) {
+    const doc = C.load(oldDesign(version));
+    const s = doc.screens[0];
+    const head = s.elements.find((e) => e.id === 'b');
+    assert.equal(head.props.rule, false, 'no line under the masthead');
+    assert.equal(head.props.keys, '↑/k up\n↓/j down\nenter open\n? help', 'the keys moved up from the foot');
+    assert.equal(s.elements.some((e) => e.id === 'k'), false, 'and the line at the foot is gone');
+    assert.deepEqual(s.comments[1].anchor, { element: 'b' }, 'a comment on it follows the keys');
+    const list = s.elements.find((e) => e.id === 'l');
+    assert.deepEqual(list.props.items.split('\n'), [
+      ' ◻   ▸ Trash\tcaution\t2 items    5.3 MB',
+      ' ◻   ▸ Logs\t3 items    680 kB',
+      ' ◻   ▸ Chrome\t{bad:no access}\t1 item     2.0 MB',
+    ]);
+    const text = C.gridText(C.render(s, { assets: doc.assets })).split('\n');
+    assert.match(text[7], /Trash +CAUTION 2 items    5\.3 MB$/);
+    assert.match(text[9], /Chrome +NO ACCESS 1 item     2\.0 MB$/);
+    // The capture kept for comparison is the screen of today.
+    const home = window.BROOM_CAPTURES.find((c) => c.name === '01-home');
+    const asset = doc.assets[s.elements[0].props.asset];
+    assert.equal(C.gridText(C.render({ cols: 80, rows: 24, elements: [{ ...s.elements[0], hidden: false }] }, { assets: doc.assets, dimCaptures: false })), C.gridText(C.parseAnsi(home.ansi, home.cols, home.rows)));
+    assert.equal(asset.source, home.source);
+  }
+});
+
+test('a file of the current version is not changed by opening it', () => {
+  const doc = C.load(oldDesign(1));
+  const json = C.save(doc);
+  assert.equal(C.save(C.load(json)), json);
+});
+
+test('a design of version 2 keeps its own captures, whose source is not one that ships', () => {
+  const old = oldDesign(2);
+  const id = Object.keys(old.assets)[0];
+  old.assets[id].source = 'my own capture.ans';
+  old.assets[id].lines[1] = 'edited by hand';
+  const doc = C.load(old);
+  assert.equal(doc.assets[id].lines[1], 'edited by hand');
 });
 
 test('a file may leave out what has a default', () => {
@@ -205,4 +273,72 @@ test('an element that is not opaque shows what is under its blanks', () => {
   assert.equal(C.gridText(C.render(s)), 'X   Y');
   over.props.opaque = false;
   assert.equal(C.gridText(C.render(s)), 'XbcdYfghij');
+});
+
+test('a badge stands against the measures at the right edge of its row', () => {
+  const s = C.newScreen('t', 40, 4);
+  const el = C.newElement('list', 0, 0, { w: 40, h: 4 });
+  el.props.cursorStyle = 'none';
+  el.props.items = ' Trash\tin use\t 2 items    5.3 MB\n A very long name of a folder that goes on\tcaution\t 2 items    5.3 MB\n Broken\t{bad:broken}\t\n Plain\t2 items';
+  s.elements.push(el);
+  const lines = C.gridText(C.render(s)).split('\n');
+  assert.equal(lines[0], ' Trash         IN USE  2 items    5.3 MB');
+  assert.equal(lines[1].length, 40);
+  assert.match(lines[1], /^ A very lon… {2}CAUTION {2}2 items    5\.3 MB$/, 'a long label gives way to it');
+  assert.ok(lines[2].startsWith(' Broken ') && lines[2].endsWith(' BROKEN') && lines[2].length === 40, 'without measures it goes right to the edge');
+  assert.ok(lines[3].startsWith(' Plain ') && lines[3].endsWith(' 2 items') && lines[3].length === 40, 'one tab: the measures are at the edge');
+  const grid = C.render(s);
+  assert.equal(grid.cells[2 * 40 + 34].fg, C.palette('dark').colors.bad, 'its tone is the style it is marked with');
+  assert.equal(grid.cells[0 * 40 + 16].fg, C.palette('dark').colors.warn, 'and warn when it is not marked');
+});
+
+test('every preset of the palette draws what broom draws, and a menu has its two-row band', () => {
+  assert.ok(!C.PRESETS.some((p) => /logo|mascot/i.test(p.id)));
+  const ids = C.PRESETS.map((p) => p.id);
+  for (const id of ['titlebar', 'masthead', 'list', 'menu', 'lane', 'share']) assert.ok(ids.includes(id), id);
+  for (const pr of C.PRESETS) {
+    const s = C.newScreen('t', 80, 24);
+    const el = C.newFromPreset(pr.id, 0, 0);
+    el.w = Math.min(el.w, 80);
+    s.elements.push(el);
+    assert.ok(C.gridText(C.render(s)).trim(), pr.id + ' draws something');
+  }
+  const bar = C.newScreen('t', 80, 24);
+  bar.elements.push(C.newFromPreset('titlebar', 0, 0));
+  const [top, rule] = C.gridText(C.render(bar)).split('\n');
+  assert.match(top, /^ BROOM {3}JUNK CLEANUP +SANDBOX {2}SCANNED IN 0\.0S$/);
+  assert.ok(!top.includes('/'), 'no slashes in the title bar');
+  assert.equal(rule, '▀'.repeat(80));
+  const mast = C.newScreen('t', 80, 24);
+  mast.elements.push(C.newFromPreset('masthead', 0, 0));
+  const rows = C.gridText(C.render(mast)).split('\n');
+  assert.equal(rows[0], '', 'a line of air on top');
+  assert.match(rows[1], /^ HOME +~  SANDBOX +↑\/k {2}up +\? {2}help$/);
+  assert.equal(rows.length <= 5, true, 'no rule under it');
+  const menu = C.newScreen('t', 80, 24);
+  menu.elements.push(C.newFromPreset('menu', 0, 0));
+  const g = C.render(menu);
+  assert.equal(g.cells[0 * 80 + 1].ch, '▶');
+  assert.ok(g.cells[0 * 80 + 10].reverse && g.cells[1 * 80 + 10].reverse, 'the band spans the item and its description');
+  assert.ok(!g.cells[2 * 80 + 10].reverse);
+  const lane = C.newScreen('t', 80, 3);
+  lane.elements.push(C.newFromPreset('lane', 0, 0));
+  assert.match(C.gridText(C.render(lane)), /^█+[▏▎▍▌▋▊▉]?▁+$/, 'a solid bar over a faint track');
+});
+
+test('what the interface draws is what the page draws (fixtures of the Go tests)', (t) => {
+  const file = process.env.BROOM_DESIGNER_FIXTURES;
+  if (!file) { t.skip('run by go test ./tools/designer'); return; }
+  const fx = JSON.parse(require('node:fs').readFileSync(file, 'utf8'));
+  assert.ok(fx.lanes.length > 10);
+  for (const f of fx.lanes) {
+    const s = C.newScreen('t', Math.max(f.width, 10), 5);
+    s.elements.push(C.newElement('progress', 0, 0, { w: f.width, h: 1, props: { variant: 'lane', fraction: f.fraction } }));
+    assert.equal(C.gridText(C.render(s)).split('\n')[0], f.text.replace(/\s+$/, ''), 'lane ' + f.width + ' at ' + f.fraction);
+  }
+  for (const f of fx.bars) {
+    const s = C.newScreen('t', Math.max(f.width, 10), 5);
+    s.elements.push(C.newElement('progress', 0, 0, { w: f.width, h: 1, props: { variant: 'bar', fraction: f.fraction } }));
+    assert.equal(C.gridText(C.render(s)).split('\n')[0], f.text.replace(/\s+$/, ''), 'bar ' + f.width + ' at ' + f.fraction);
+  }
 });
