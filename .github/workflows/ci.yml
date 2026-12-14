@@ -23,8 +23,8 @@ permissions:
   contents: read
 
 jobs:
-  # Everything that does not need macOS runs on Linux: the repository
-  # is private and macOS minutes are billed at ten times the rate.
+  # Everything that does not need macOS runs on Linux, which is faster
+  # to start; one short job runs on the real target.
   check:
     runs-on: ubuntu-24.04
     steps:
