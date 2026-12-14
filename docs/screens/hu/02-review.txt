@@ -1,6 +1,6 @@
  BROOM   SZEMÉT ELTAKARÍTÁSA                 HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◧ ▾ Rendszerszemét                                            14 elem     42 MB
+ ◧ ▾ Rendszerszemét                                            14 elem     42 MB
  ◧   ▸ Alkalmazások gyorsítótárai                               8 elem     36 MB
  ◼   ▸ Alkalmazásnaplók                                         3 elem    680 kB
  ◼   ▸ Összeomlási és diagnosztikai jelentések                  1 elem     41 kB

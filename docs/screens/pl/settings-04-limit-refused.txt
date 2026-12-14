@@ -6,7 +6,7 @@
 
     Język                      Automatycznie (Polski)
     Ruch                       Automatycznie
-  ▶ Duże pliki: co najmniej    [huge                                     ]
+    Duże pliki: co najmniej    [huge                                     ]
     Stare pliki: starsze niż   1y
     Stare pliki: co najmniej   10 MB
     Duplikaty: co najmniej     1,0 MB

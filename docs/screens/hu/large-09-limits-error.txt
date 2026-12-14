@@ -3,7 +3,7 @@
 
   AZ ELLENŐRZÉS HATÁRAI
 
-  ▶ Nagy fájlok: legalább                [x            ]
+    Nagy fájlok: legalább                [x            ]
     Régi fájlok: ennyi ideje érintetlen  [1y           ]
     Régi fájlok: legalább                [10 MB        ]
 

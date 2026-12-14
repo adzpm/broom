@@ -7,8 +7,8 @@
   Smetá, co váš Mac už nepotřebuje.
   Nic se neodstraní, dokud to neuvidíte a neřeknete ano.
 
- ▶ 01  Čištění odpadu
-       Mezipaměti, logy, Koš, data prohlížečů a zbytky po vývoji
+  01  Čištění odpadu
+      Mezipaměti, logy, Koš, data prohlížečů a zbytky po vývoji
   02  Odinstalace aplikací
   03  Velké a staré soubory
   04  Duplicitní soubory

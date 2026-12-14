@@ -3,7 +3,7 @@
  ~ › Movies
   301 MB  · 5 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
-▶     252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holiday 2019 (same file).mov
+      252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holiday 2019 (same file).mov
       252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holi…2019.mov  [hard link, counted once]
        25 MB    8.2%  ━╸──────────────  other-trip.mov
        25 MB    8.2%  ━╸──────────────  trip-2024.mov

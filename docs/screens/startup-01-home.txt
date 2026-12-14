@@ -11,8 +11,8 @@
   02  Uninstall applications
   03  Large and old files
   04  Duplicate files
- ▶ 05  Startup items
-       What starts by itself: launch agents, daemons and login items
+  05  Startup items
+      What starts by itself: launch agents, daemons and login items
   06  Disk usage
   07  Undo
 

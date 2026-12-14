@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: cài đặt không rõ trong
   cấu hình: "exlude"
 
-▶   Ngôn ngữ                                ‹ Tự động (Tiếng Việt) ›
+    Ngôn ngữ                                ‹ Tự động (Tiếng Việt) ›
     Chuyển động                             Tự động
     Tệp lớn: tối thiểu                      100 MB
     Tệp cũ: không mở hoặc không sửa trong   1y

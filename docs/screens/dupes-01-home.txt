@@ -10,8 +10,8 @@
   01  Junk cleanup
   02  Uninstall applications
   03  Large and old files
- ▶ 04  Duplicate files
-       Identical files; one copy of each stays, the others go to the Trash
+  04  Duplicate files
+      Identical files; one copy of each stays, the others go to the Trash
   05  Startup items
   06  Disk usage
   07  Undo

@@ -8,7 +8,7 @@
  · ▸ Mục nền của ứng dụng                                                  1 mục
  · ▸ Tác nhân khởi chạy cho mọi người dùng                                 2 mục
  · ▸ Daemon khởi chạy                                                      3 mục
-▶·   Bản thân macOS           5 TÁC NHÂN VÀ 3 DAEMON DƯỚI /SYSTEM, KHÔNG LIỆT KÊ
+ ·   Bản thân macOS           5 TÁC NHÂN VÀ 3 DAEMON DƯỚI /SYSTEM, KHÔNG LIỆT KÊ
 ────────────────────────────────────────────────────────────────────────────────
   Bản thân macOS
   Một phần của macOS: 5 tác nhân và 3 daemon dưới /System, không liệt kê. Không

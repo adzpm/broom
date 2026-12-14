@@ -8,7 +8,7 @@
  · ▸ Elementi in background delle applicazioni                        1 elemento
  · ▸ Agenti di avvio per tutti gli utenti                             2 elementi
  · ▸ Daemon di avvio                                                  3 elementi
-▶·   macOS stesso                   5 AGENTI E 3 DAEMON IN /SYSTEM, NON ELENCATI
+ ·   macOS stesso                   5 AGENTI E 3 DAEMON IN /SYSTEM, NON ELENCATI
 ────────────────────────────────────────────────────────────────────────────────
   macOS stesso
   Parte di macOS: 5 agenti e 3 daemon in /System, non elencati. Non si possono

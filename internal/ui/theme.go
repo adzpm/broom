@@ -3,10 +3,14 @@ package ui
 import (
 	"image/color"
 	"math"
+	"os"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"time"
 
 	"charm.land/lipgloss/v2"
+	"github.com/charmbracelet/colorprofile"
 	"github.com/charmbracelet/x/ansi"
 
 	"github.com/adzpm/broom/internal/i18n"
@@ -18,6 +22,10 @@ import (
 // same with NO_COLOR: the cursor is a reversed band, states are words.
 type Theme struct {
 	Dark bool
+	// Mono is true where colors are off (NO_COLOR, a terminal without
+	// colors): there a band is not seen, and the row of the cursor
+	// carries a pointer too.
+	Mono bool
 	// Lang is the BCP 47 tag of the language the interface speaks. It
 	// decides how headings change case (Turkish has a dotted capital I;
 	// Chinese, Japanese, Korean, Thai, Hindi and Bengali have no case).
@@ -62,6 +70,7 @@ func NewTheme(dark bool) Theme {
 
 	return Theme{
 		Dark:    dark,
+		Mono:    monochrome(),
 		Lang:    language,
 		Ramp:    ramp,
 		Brand:   plain.Bold(true).Foreground(ramp[0]),
@@ -125,17 +134,49 @@ func (t Theme) BandLight(s string, phase float64) string {
 func (t Theme) Selected(line string, width int) string {
 	plain := Fit(ansi.Strip(line), width)
 
-	// A pointer in the first cell says where the cursor is even where
-	// neither color nor reverse video reaches: a copied screen, a log.
-	if strings.HasPrefix(plain, " ") {
-		plain = Pointer + plain[1:]
+	if t.Mono {
+		plain = t.Point(plain)
 	}
 
 	return t.Band(plain, 0)
 }
 
-// Pointer marks the row of the cursor.
+// Pointer marks the row of the cursor, but only where colors are off:
+// the band shows the cursor everywhere else.
 const Pointer = "▶"
+
+// Point puts the pointer in the first cell of a cursor row when the
+// theme is monochrome, and leaves the row as it is otherwise. The cell
+// is the margin: the row does not move.
+func (t Theme) Point(line string) string {
+	if t.Mono && strings.HasPrefix(line, " ") {
+		return Pointer + line[1:]
+	}
+
+	return line
+}
+
+var (
+	monoOverride atomic.Pointer[bool] // nil as detected
+	monoDetected = sync.OnceValue(func() bool {
+		return colorprofile.Detect(os.Stdout, os.Environ()) == colorprofile.Ascii
+	})
+)
+
+// SetMonochrome says that colors are off (or on) for the themes made
+// from now on, instead of what the terminal says. It is for tests and
+// for the screens, which are drawn without a terminal.
+func SetMonochrome(on bool) { monoOverride.Store(&on) }
+
+// monochrome says whether colors are off: NO_COLOR, or a terminal
+// that has none. A pipe is not asked: it takes whatever is written.
+func monochrome() bool {
+	if on := monoOverride.Load(); on != nil {
+		return *on
+	}
+
+	return monoDetected()
+}
 
 // Chip draws a key as a small reversed chip.
 func (t Theme) Chip(k string) string {

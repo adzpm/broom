@@ -8,7 +8,7 @@
  · ▸ Background items of applications                                     1 item
  · ▸ Launch agents for all users                                         2 items
  · ▸ Launch daemons                                                      3 items
-▶·   macOS itself               5 AGENTS AND 3 DAEMONS UNDER /SYSTEM, NOT LISTED
+ ·   macOS itself               5 AGENTS AND 3 DAEMONS UNDER /SYSTEM, NOT LISTED
 ────────────────────────────────────────────────────────────────────────────────
   macOS itself
   Part of macOS: 5 agents and 3 daemons under /System, not listed. They cannot

@@ -8,7 +8,7 @@
  · ▸ Rzeczy programów działające w tle                                 1 element
  · ▸ Agenty uruchamiania dla wszystkich użytkowników                  2 elementy
  · ▸ Demony uruchamiania                                              3 elementy
-▶·   sam macOS                     5 AGENTÓW I 3 DEMONY W /SYSTEM, NIEWYMIENIONE
+ ·   sam macOS                     5 AGENTÓW I 3 DEMONY W /SYSTEM, NIEWYMIENIONE
 ────────────────────────────────────────────────────────────────────────────────
   sam macOS
   Część macOS: 5 agentów i 3 demony w /System, niewymienione. Nie można ich

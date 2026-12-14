@@ -13,8 +13,8 @@
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri
   06  Disk kullanımı
- ▶ 07  Geri al
-       broom'un Çöp Sepeti'ne taşıdıklarını geri koyun
+  07  Geri al
+      broom'un Çöp Sepeti'ne taşıdıklarını geri koyun
 
   Yapılandırma: yok
 

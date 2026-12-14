@@ -2,7 +2,7 @@
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ System junk                                                1 item    5.3 MB
  ◻   ▾ Trash                                       CAUTION      1 item    5.3 MB
-▶◻       old-installer.dmg                                                5.3 MB
+ ◻       old-installer.dmg                                                5.3 MB
 
 
 

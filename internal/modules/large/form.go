@@ -128,12 +128,14 @@ func (f *limitsForm) view(th ui.Theme, width int) []string {
 	field := func(i int) string {
 		label := labels[i]
 
-		mark := "  "
+		// The field in focus shows its cursor in its brackets; its label is
+		// bold, and where colors are off it has the pointer.
+		text := ui.Fit(label, labelWidth)
 		if i == f.current {
-			mark = th.Hot.Render("▶ ")
+			text = th.Current.Render(text)
 		}
 
-		return margin + mark + ui.Fit(label, labelWidth) + "[" + f.inputs[i].View() + "]"
+		return th.Point(margin + "  " + text + "[" + f.inputs[i].View() + "]")
 	}
 
 	lines := []string{

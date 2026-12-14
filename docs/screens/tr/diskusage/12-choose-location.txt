@@ -3,7 +3,7 @@
 
   NEYİN ÖLÇÜLECEĞİNİ SEÇİN
 
-▶ Ana klasör  ~  ·  494 GB içinde 149 GB kullanılabilir
+  Ana klasör  ~  ·  494 GB içinde 149 GB kullanılabilir
     ~ içindeki her şey.
 
   Tüm disk  /sandbox  ·  494 GB içinde 149 GB kullanılabilir

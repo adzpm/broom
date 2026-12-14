@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json : réglage inconnu dans la
   configuration : "exlude"
 
-▶   Langue                               ‹ Automatique (Français) ›
+    Langue                               ‹ Automatique (Français) ›
     Animation                            Automatique
     Fichiers volumineux : au moins       100 Mo
     Fichiers anciens : inactifs depuis   1y

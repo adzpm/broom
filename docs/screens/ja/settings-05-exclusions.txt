@@ -9,7 +9,7 @@
   が保護しているものは、ここの設定にかかわらず保護されたままです。
 
     ~/Music
-▶   ~/Library/Caches/pip
+    ~/Library/Caches/pip
 
 
 

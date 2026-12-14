@@ -5,7 +5,7 @@
   Bewaard in ~/Library/Application Support/broom/config.json
 
     Taal                          Automatisch (Nederlands)
-▶   Beweging                      ‹ Aan ›
+    Beweging                      ‹ Aan ›
     Grote bestanden: minstens     100 MB
     Oude bestanden: ouder dan     1y
     Oude bestanden: minstens      10 MB

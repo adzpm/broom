@@ -5,7 +5,7 @@
   Uloženo v ~/Library/Application Support/broom/config.json
 
     Jazyk                       Automaticky (Čeština)
-▶   Pohyb                       ‹ Zapnuto ›
+    Pohyb                       ‹ Zapnuto ›
     Velké soubory: alespoň      100 MB
     Staré soubory: starší než   1y
     Staré soubory: alespoň      10 MB

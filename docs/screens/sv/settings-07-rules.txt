@@ -6,7 +6,7 @@
   En regel som är av söks aldrig igenom och inget under den tas bort. Att
   stänga av en regel ger bara mer skydd.
 
-▶◼ ▾ Skräprensning                                                     50 objekt
+ ◼ ▾ Skräprensning                                                     50 objekt
  ◼     Programcacher
  ◼     Programloggar
  ◼     Krasch- och diagnosrapporter

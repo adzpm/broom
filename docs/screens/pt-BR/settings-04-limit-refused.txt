@@ -6,7 +6,7 @@
 
     Idioma                         Automático (Português (Brasil))
     Animação                       Automática
-  ▶ Arquivos grandes: pelo menos   [huge                                     ]
+    Arquivos grandes: pelo menos   [huge                                     ]
     Arquivos antigos: sem uso há   1y
     Arquivos antigos: pelo menos   10 MB
     Duplicatas: pelo menos         1,0 MB

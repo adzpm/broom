@@ -4,8 +4,8 @@
   04  Duplicate files                                                 ↑ 3 more
   05  Startup items
   06  Disk usage
- ▶ 07  Undo
-       Put back what broom moved to the Trash
+  07  Undo
+      Put back what broom moved to the Trash
 
   Configuration: none
 

@@ -3,7 +3,7 @@
  ~ › Library
   ≥ 172 MB  · 195 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
-▶     4.1 kB    0.0%  ────────────────  Application Scripts/
+      4.1 kB    0.0%  ────────────────  Application Scripts/
        62 MB   35.8%  ━━━━━━──────────  Application Support/
        79 MB   46.1%  ━━━━━━━╸────────  Caches/
       2.2 MB    1.2%  ╸───────────────  Containers/

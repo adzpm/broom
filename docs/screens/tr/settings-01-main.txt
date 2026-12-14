@@ -4,7 +4,7 @@
   AYARLAR
   ~/Library/Application Support/broom/config.json içine kaydedildi
 
-▶   Dil                               ‹ Otomatik (Türkçe) ›
+    Dil                               ‹ Otomatik (Türkçe) ›
     Hareket                           Otomatik
     Büyük dosyalar: en az             100 MB
     Eski: açılmamış/değişmemiş süre   1y

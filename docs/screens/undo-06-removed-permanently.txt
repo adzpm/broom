@@ -4,7 +4,7 @@
  ◻     ~/Library/Appl…008030-000A51DA3C22802E                              15 MB
  ·     ~/Library/Appl…008030-001C29E82E38802E          NOT IN THE TRASH   9.2 MB
  ◻ ▸ 2026-12-14 12:00:15 · junk                                2 items    3.5 MB
-▶◻ ▾ Removed permanently                CANNOT BE RESTORED    21 items     83 MB
+ ◻ ▾ Removed permanently                CANNOT BE RESTORED    21 items     83 MB
  ◻   ▸ 2026-12-14 12:00:15 · junk                             21 items     83 MB
 
 

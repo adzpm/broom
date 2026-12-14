@@ -6,7 +6,7 @@
 
     Jazyk                       Automaticky (Čeština)
     Pohyb                       Automaticky
-  ▶ Velké soubory: alespoň      [huge                                     ]
+    Velké soubory: alespoň      [huge                                     ]
     Staré soubory: starší než   1y
     Staré soubory: alespoň      10 MB
     Duplicity: alespoň          1,0 MB

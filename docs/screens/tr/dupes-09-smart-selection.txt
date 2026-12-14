@@ -6,7 +6,7 @@
   Her grupta hangi kopyanın kalacağını bir kerede seçer ve diğerlerini
   işaretler. Siz onaylayana kadar hiçbir şey taşınmaz.
 
-▶ Her birinin en eski kopyasını koru, diğerlerini seç
+  Her birinin en eski kopyasını koru, diğerlerini seç
   Her birinin en yeni kopyasını koru, diğerlerini seç
   Bir klasördeki kopyaları koru, diğerlerini seç…
   İşaretli olanı koru, diğer her kopyayı seç

@@ -1,7 +1,7 @@
  BROOM   УДАЛЕНИЕ › EXAMPLE EDITOR                ПЕСОЧНИЦА  ПРОВЕРЕНО ЗА 0,0 С
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Example Editor                                           1 объект    4,1 КБ
-▶·     LaunchAgents/com.example.editor.sync.plist                ЗАНЯТО   4,1 КБ
+ ·     LaunchAgents/com.example.editor.sync.plist                ЗАНЯТО   4,1 КБ
 
 
 

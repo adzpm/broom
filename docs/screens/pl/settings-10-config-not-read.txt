@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: nieznane ustawienie w
   konfiguracji: "exlude"
 
-▶   Język                      ‹ Automatycznie (Polski) ›
+    Język                      ‹ Automatycznie (Polski) ›
     Ruch                       Automatycznie
     Duże pliki: co najmniej    100 MB
     Stare pliki: starsze niż   1y

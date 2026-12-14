@@ -8,8 +8,8 @@
   Siz görüp onay vermeden hiçbir şey kaldırılmaz.
 
   01  Artık temizliği
- ▶ 02  Uygulama kaldırma
-       Bir uygulama ve Kütüphane'nizde bıraktığı her şey, Çöp Sepeti'ne taşın…
+  02  Uygulama kaldırma
+      Bir uygulama ve Kütüphane'nizde bıraktığı her şey, Çöp Sepeti'ne taşınır
   03  Büyük ve eski dosyalar
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri

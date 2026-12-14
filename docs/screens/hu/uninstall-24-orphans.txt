@@ -1,6 +1,6 @@
  BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMA… HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ com.spotify.client                           NÉZZE MEG     1 elem     12 MB
+ ◻ ▾ com.spotify.client                           NÉZZE MEG     1 elem     12 MB
  ◻     Caches/com.spotify.client                                           12 MB
  ◻ ▾ com.gone.painter                             NÉZZE MEG     3 elem    6,9 MB
  ◻     Application Support/com.gone.painter                               4,9 MB

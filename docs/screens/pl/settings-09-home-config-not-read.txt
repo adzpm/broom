@@ -7,8 +7,8 @@
   Zamiata to, czego twój Mac już nie potrzebuje.
   Nic nie jest usuwane, zanim to zobaczysz i powiesz tak.
 
- ▶ 01  Czyszczenie śmieci
-       Pamięci podręczne, logi, Kosz, dane przeglądarek i pozostałości po pro…
+  01  Czyszczenie śmieci
+      Pamięci podręczne, logi, Kosz, dane przeglądarek i pozostałości po progra…
   02  Odinstalowanie programów
   03  Duże i stare pliki
   04  Duplikaty plików

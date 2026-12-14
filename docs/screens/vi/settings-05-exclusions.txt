@@ -8,7 +8,7 @@
   bảo vệ dù ở đây có gì.
 
     ~/Music
-▶   ~/Library/Caches/pip
+    ~/Library/Caches/pip
 
 
 

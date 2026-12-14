@@ -1,6 +1,6 @@
  BROOM   KALDIR › EXAMPLE EDİTOR               KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◧ ▾ Example Editor                                             19 öğe     36 MB
+ ◧ ▾ Example Editor                                             19 öğe     36 MB
  ◼     Example Editor.app                                                  22 MB
  ·     Application Support/Example Editor                         KALIR   3,3 MB
  ◼     Application Support/com.example.editor.helper                       41 KB

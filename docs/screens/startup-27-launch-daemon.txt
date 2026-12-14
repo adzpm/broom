@@ -1,7 +1,7 @@
  BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  · ▾ Launch daemons                                                       1 item
-▶·     com.example.helperd                                               RUNNING
+ ·     com.example.helperd                                               RUNNING
 
 
 

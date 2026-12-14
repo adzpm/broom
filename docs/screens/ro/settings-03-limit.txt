@@ -6,7 +6,7 @@
 
     Limbă                           Automat (Română)
     Animație                        Automată
-  ▶ Fișiere mari: cel puțin         [100 MB                                   ]
+    Fișiere mari: cel puțin         [100 MB                                   ]
     Fișiere vechi: neutilizate de   1y
     Fișiere vechi: cel puțin        10 MB
     Duplicate: cel puțin            1,0 MB

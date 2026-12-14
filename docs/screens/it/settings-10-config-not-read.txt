@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: impostazione sconosciuta
   nella configurazione: "exlude"
 
-▶   Lingua                      ‹ Automatica (Italiano) ›
+    Lingua                      ‹ Automatica (Italiano) ›
     Animazione                  Automatica
     File grandi: almeno         100 MB
     File vecchi: non usati da   1y

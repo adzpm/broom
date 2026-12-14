@@ -3,7 +3,7 @@
  ◻ ▾ 2026-12-14 12:00:39 · diskusage                        1 στοιχείο    0 byte
  ◻     ~/Movies/Project                                                   0 byte
  ◻ ▾ 2026-12-14 12:00:30 · diskusage                        1 στοιχείο    4,1 KB
-▶◻     ~/Movies/Project/raw.mov                       ΜΕ ΤΟΝ ΦΑΚΕΛΟ ΤΟΥ   4,1 KB
+ ◻     ~/Movies/Project/raw.mov                       ΜΕ ΤΟΝ ΦΑΚΕΛΟ ΤΟΥ   4,1 KB
 
 
 

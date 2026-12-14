@@ -3,7 +3,7 @@
  ΤΟΜΟΣ     163 GB ελεύθερα από 494 GB                                                   enter  ανάπτυξη
  ΤΕΛ. ΦΟΡΑ ακόμη καμία                                                                  /  φίλτρο
  ΤΩΡΑ      Απεγκατάσταση › Example Viewer · σάρωση σε 0,0δ                              c  καθαρ. επιλεγ.
-▶◧ ▾ Example Viewer                                  2 στοιχεία    4,8 MB▌   Example Viewer · προσοχή · μετακινείται
+ ◧ ▾ Example Viewer                                  2 στοιχεία    4,8 MB▌   Example Viewer · προσοχή · μετακινείται
  ◼     Example Viewer.app                                          4,1 MB▌   στον Κάδο
  ·     Group Containers/EXAMPLE123.com.example.suite       ΜΕΝΕΙ   717 KB▌   Example Viewer 1.0 · com.example.viewer ·
                                                                          ▌   /sandbox/Applications/Exampl

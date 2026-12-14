@@ -1,7 +1,7 @@
  BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR             ΔΟΚΙΜΑΣΤΙΚΟ  ΣΑΡΩΣΗ ΣΕ 0,0Δ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◼ ▾ Example Editor                                         1 στοιχείο    5,2 MB
-▶◼     Caches/com.example.editor.ShipIt                                   5,2 MB
+ ◼     Caches/com.example.editor.ShipIt                                   5,2 MB
 
 
 

@@ -9,7 +9,7 @@
   Notes Plus                2.0             6,2 МБ  2025-03-02         App Store
   Example Viewer            1.0             4,1 МБ  —
   Locked Tool               3.1             2,1 МБ  —            ПОТРІБЕН АДМІН.
-▶ Example                   —                20 КБ  —
+  Example                   —                20 КБ  —
   Notes Plus                —               4,1 КБ  —
   Safari                    18.0                 —  —              ЧАСТИНА MACOS
 

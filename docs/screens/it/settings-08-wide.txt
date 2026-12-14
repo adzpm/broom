@@ -8,7 +8,7 @@
   Salvato in ~/Library/Application Support/broom/config.json
 
     Lingua                      Automatica (Italiano)
-▶   Animazione                  ‹ Automatica ›
+    Animazione                  ‹ Automatica ›
     File grandi: almeno         100 MB
     File vecchi: non usati da   1y
     File vecchi: almeno         10 MB

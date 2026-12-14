@@ -8,7 +8,7 @@
  · ▸ Item latar belakang aplikasi                                         1 item
  · ▸ Agen peluncuran untuk semua pengguna                                 2 item
  · ▸ Daemon peluncuran                                                    3 item
-▶·   macOS sendiri          5 AGEN DAN 3 DAEMON DI BAWAH /SYSTEM, TIDAK DIDAFTAR
+ ·   macOS sendiri          5 AGEN DAN 3 DAEMON DI BAWAH /SYSTEM, TIDAK DIDAFTAR
 ────────────────────────────────────────────────────────────────────────────────
   macOS sendiri
   Bagian dari macOS: 5 agen dan 3 daemon di bawah /System, tidak didaftar. Tidak

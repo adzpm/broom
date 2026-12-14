@@ -2,7 +2,7 @@
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ 2026-12-14 12:00:15 · junk                                  2 öğe    3,5 MB
  ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2,6 MB
-▶◻     ~/.m2/repository/org                                    YOL DOLU   922 KB
+ ◻     ~/.m2/repository/org                                    YOL DOLU   922 KB
  ◻ ▸ Kalıcı olarak kaldırıldı                  GERİ ALINAMAZ    21 öğe     83 MB
 
 

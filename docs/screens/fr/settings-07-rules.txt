@@ -6,7 +6,7 @@
   Une règle désactivée n'est jamais analysée et rien de ce qui en relève n'est
   supprimé. Désactiver une règle n'ajoute que de la protection.
 
-▶◼ ▾ Nettoyage des fichiers inutiles                                 50 éléments
+ ◼ ▾ Nettoyage des fichiers inutiles                                 50 éléments
  ◼     Caches des applications
  ◼     Journaux des applications
  ◼     Rapports d'incident et de diagnostic

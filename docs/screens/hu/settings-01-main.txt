@@ -4,7 +4,7 @@
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json
 
-▶   Nyelv                                 ‹ Automatikus (Magyar) ›
+    Nyelv                                 ‹ Automatikus (Magyar) ›
     Mozgás                                Automatikus
     Nagy fájlok: legalább                 100 MB
     Régi fájlok: ennyi ideje érintetlen   1y

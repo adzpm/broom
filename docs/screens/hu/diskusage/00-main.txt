@@ -12,8 +12,8 @@
   03  Nagy és régi fájlok
   04  Duplikált fájlok
   05  Indítási elemek
- ▶ 06  Lemezhasználat
-       Mi viszi el a helyet, mappánként; amit kiválaszt, a Kukába kerül
+  06  Lemezhasználat
+      Mi viszi el a helyet, mappánként; amit kiválaszt, a Kukába kerül
   07  Visszavonás
 
   Beállítások: nincsenek

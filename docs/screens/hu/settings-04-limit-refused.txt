@@ -6,7 +6,7 @@
 
     Nyelv                                 Automatikus (Magyar)
     Mozgás                                Automatikus
-  ▶ Nagy fájlok: legalább                 [huge                                …
+    Nagy fájlok: legalább                 [huge                                …
     Régi fájlok: ennyi ideje érintetlen   1y
     Régi fájlok: legalább                 10 MB
     Duplikátumok: legalább                1,0 MB

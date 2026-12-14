@@ -3,7 +3,7 @@
  VOLYM  163 GB ledigt av 494 GB                                                                        enter  fäll ut
  SENAST ännu inte                                                                                      u  lägg tillbaka
  NU     Ångra · 1 körning                                                                              ?  hjälp
-▶◼ ▾ 2026-12-14 12:00:08 · uninstall                   1 objekt    4,1 MB│   Körning 2026-12-14 12:00:08 · uninstall
+ ◼ ▾ 2026-12-14 12:00:08 · uninstall                   1 objekt    4,1 MB│   Körning 2026-12-14 12:00:08 · uninstall
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   Flyttade 1 objekt till Papperskorgen, 4,1
                                                                          │   MB. Fortfarande där: 1 objekt, 4,1 MB.
                                                                          │   20261214T120008.000000000Z-12345

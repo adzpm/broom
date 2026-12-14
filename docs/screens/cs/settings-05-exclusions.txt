@@ -8,7 +8,7 @@
   cokoli.
 
     ~/Music
-▶   ~/Library/Caches/pip
+    ~/Library/Caches/pip
 
 
 

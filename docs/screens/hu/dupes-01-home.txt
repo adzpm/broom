@@ -10,8 +10,8 @@
   01  Szemét eltakarítása
   02  Alkalmazások eltávolítása
   03  Nagy és régi fájlok
- ▶ 04  Duplikált fájlok
-       Azonos fájlok; mindegyikből egy példány marad, a többi a Kukába kerül
+  04  Duplikált fájlok
+      Azonos fájlok; mindegyikből egy példány marad, a többi a Kukába kerül
   05  Indítási elemek
   06  Lemezhasználat
   07  Visszavonás

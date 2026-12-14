@@ -6,7 +6,7 @@
 
     Sprache                   Automatisch (Deutsch)
     Bewegung                  Automatisch
-  ▶ Große Dateien: ab         [huge                                     ]
+    Große Dateien: ab         [huge                                     ]
     Alte Dateien: älter als   1y
     Alte Dateien: ab          10 MB
     Duplikate: ab             1,0 MB

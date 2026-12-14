@@ -6,7 +6,7 @@
   A kikapcsolt szabályt a broom soha nem ellenőrzi, és semmit sem töröl
   általa. Egy szabály kikapcsolása csak védelmet ad.
 
-▶◼ ▾ Szemét eltakarítása                                                 50 elem
+ ◼ ▾ Szemét eltakarítása                                                 50 elem
  ◼     Alkalmazások gyorsítótárai
  ◼     Alkalmazásnaplók
  ◼     Összeomlási és diagnosztikai jelentések

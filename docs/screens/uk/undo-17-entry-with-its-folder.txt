@@ -3,7 +3,7 @@
  ◻ ▾ 2026-12-14 12:00:39 · diskusage                         1 елемент  0 байтів
  ◻     ~/Movies/Project                                                 0 байтів
  ◻ ▾ 2026-12-14 12:00:30 · diskusage                         1 елемент    4,1 КБ
-▶◻     ~/Movies/Project/raw.mov                         РАЗОМ ІЗ ПАПКОЮ   4,1 КБ
+ ◻     ~/Movies/Project/raw.mov                         РАЗОМ ІЗ ПАПКОЮ   4,1 КБ
 
 
 

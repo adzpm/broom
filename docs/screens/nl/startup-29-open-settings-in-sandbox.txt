@@ -8,7 +8,7 @@
  · ▸ Achtergrondonderdelen van programma's                           1 onderdeel
  · ▸ Launch agents voor alle gebruikers                             2 onderdelen
  · ▸ Launch daemons                                                 3 onderdelen
-▶·   macOS zelf                5 AGENTS EN 3 DAEMONS ONDER /SYSTEM, NIET GETOOND
+ ·   macOS zelf                5 AGENTS EN 3 DAEMONS ONDER /SYSTEM, NIET GETOOND
 ────────────────────────────────────────────────────────────────────────────────
   macOS zelf
   Onderdeel van macOS: 5 agents en 3 daemons onder /System, niet getoond. Ze

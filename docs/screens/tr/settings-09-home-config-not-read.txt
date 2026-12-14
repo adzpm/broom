@@ -7,8 +7,8 @@
   Mac'inizin artık ihtiyaç duymadığı şeyleri süpürür.
   Siz görüp onay vermeden hiçbir şey kaldırılmaz.
 
- ▶ 01  Artık temizliği
-       Önbellekler, günlükler, Çöp Sepeti, tarayıcı verileri ve geliştirici a…
+  01  Artık temizliği
+      Önbellekler, günlükler, Çöp Sepeti, tarayıcı verileri ve geliştirici artı…
   02  Uygulama kaldırma
   03  Büyük ve eski dosyalar
   04  Yinelenen dosyalar

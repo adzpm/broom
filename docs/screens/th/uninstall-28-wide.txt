@@ -3,7 +3,7 @@
  ดิสก์โวลุ่ม ว่าง 163 GB จาก 494 GB                                                                enter  ขยาย
  รันล่าสุด  ยังไม่มี                                                                                /  กรอง
  ตอนนี้    ถอนการติดตั้ง › Example Viewer · สแกนใน 0.0 วิ                                           c  ล้างที่เลือก
-▶◧ ▾ Example Viewer                                    2 รายการ    4.8 MB▌   Example Viewer · ระวัง · ย้ายไปถังขยะ
+ ◧ ▾ Example Viewer                                    2 รายการ    4.8 MB▌   Example Viewer · ระวัง · ย้ายไปถังขยะ
  ◼     Example Viewer.app                                          4.1 MB▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite        คงไว้   717 KB▌   /sandbox/Applications/Exampl
                                                                          ▌   e Viewer.app.

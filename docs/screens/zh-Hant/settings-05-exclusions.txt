@@ -7,7 +7,7 @@
   和 broom 已保護的項目無論此處如何設定都會保持受保護。
 
     ~/Music
-▶   ~/Library/Caches/pip
+    ~/Library/Caches/pip
 
 
 

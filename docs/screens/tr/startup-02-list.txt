@@ -1,6 +1,6 @@
  BROOM   BAŞLANGIÇ ÖĞELERİ             KORUMALI ALAN  24 ÖĞE · 0,0 SN'DE OKUNDU
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Başlatma aracılarınız                                                14 öğe
+ ◻ ▾ Başlatma aracılarınız                                                14 öğe
  ◻     com.acme.backup                                                     BOZUK
  ·     com.example.cloud                                        ETİKET ÇAKIŞMASI
  ◻     com.example.editor.sync                                         ÇALIŞIYOR

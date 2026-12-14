@@ -6,7 +6,7 @@
 
     Idioma                             Automático (Español)
     Animación                          Automática
-  ▶ Archivos grandes: al menos         [huge                                   …
+    Archivos grandes: al menos         [huge                                   …
     Archivos antiguos: sin uso desde   1y
     Archivos antiguos: al menos        10 MB
     Duplicados: al menos               1,0 MB

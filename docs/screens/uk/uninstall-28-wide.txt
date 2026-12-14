@@ -3,7 +3,7 @@
  ТОМ    вільно 163 ГБ з 494 ГБ                                                        enter  розгорнути
  ЗАПУСК ще не було                                                                    /  фільтр
  ЗАРАЗ  Видалення › Example Viewer · перевірено за 0,0 с                              c  очистити вибране
-▶◧ ▾ Example Viewer                                  2 елементи    4,8 МБ▌   Example Viewer · обережно · до Смітника
+ ◧ ▾ Example Viewer                                  2 елементи    4,8 МБ▌   Example Viewer · обережно · до Смітника
  ◼     Example Viewer.app                                          4,1 МБ▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite   ЛИШАЄТЬСЯ   717 КБ▌   /sandbox/Applications/Exampl
                                                                          ▌   e Viewer.app.

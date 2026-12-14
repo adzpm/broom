@@ -7,8 +7,8 @@
   Fegt weg, was Ihr Mac nicht mehr braucht.
   Nichts wird entfernt, bevor Sie es gesehen und bestätigt haben.
 
- ▶ 01  Müll bereinigen
-       Caches, Logs, Papierkorb, Browserdaten und Entwicklungsreste
+  01  Müll bereinigen
+      Caches, Logs, Papierkorb, Browserdaten und Entwicklungsreste
   02  Programme deinstallieren
   03  Große und alte Dateien
   04  Doppelte Dateien

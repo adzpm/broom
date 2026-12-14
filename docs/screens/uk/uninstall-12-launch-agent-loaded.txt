@@ -1,7 +1,7 @@
  BROOM   ВИДАЛЕННЯ › EXAMPLE EDITOR              ПІСОЧНИЦЯ  ПЕРЕВІРЕНО ЗА 0,0 С
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Example Editor                                          1 елемент    4,1 КБ
-▶·     LaunchAgents/com.example.editor.sync.plist               ЗАЙНЯТО   4,1 КБ
+ ·     LaunchAgents/com.example.editor.sync.plist               ЗАЙНЯТО   4,1 КБ
 
 
 

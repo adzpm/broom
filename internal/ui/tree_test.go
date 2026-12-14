@@ -270,6 +270,9 @@ func TestTreeViewFitsItsAreaExactly(t *testing.T) {
 
 func TestTreeViewReadsWithoutColor(t *testing.T) {
 	// Everything a color says is also said in characters.
+	SetMonochrome(true)
+	t.Cleanup(func() { SetMonochrome(false) })
+
 	tree, n := sample()
 
 	keys(tree, "down", "enter")

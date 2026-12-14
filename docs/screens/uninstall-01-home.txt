@@ -8,8 +8,8 @@
   Nothing is removed before you have seen it and said yes.
 
   01  Junk cleanup
- ▶ 02  Uninstall applications
-       An application and everything it left in your Library, moved to the Tr…
+  02  Uninstall applications
+      An application and everything it left in your Library, moved to the Trash
   03  Large and old files
   04  Duplicate files
   05  Startup items

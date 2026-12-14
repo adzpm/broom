@@ -8,7 +8,7 @@
   Zapisano w ~/Library/Application Support/broom/config.json
 
     Język                      Automatycznie (Polski)
-▶   Ruch                       ‹ Automatycznie ›
+    Ruch                       ‹ Automatycznie ›
     Duże pliki: co najmniej    100 MB
     Stare pliki: starsze niż   1y
     Stare pliki: co najmniej   10 MB

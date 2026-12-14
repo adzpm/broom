@@ -5,7 +5,7 @@
   where it is; the others can be moved to the Trash.
 
   FOLDERS TO SEARCH
-▶ ~
+  ~
 
   Smallest file  1.0 MB and more   - and + change it
 

@@ -1,7 +1,7 @@
  BROOM   INDÍTÁSI ELEMEK             HOMOKOZÓ  24 ELEM · BEOLVASVA 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Saját indítóügynökök                                                 1 elem
-▶·     zz-not-a-file                                               NEM OLVASHATÓ
+ ·     zz-not-a-file                                               NEM OLVASHATÓ
 
 
 

@@ -7,7 +7,7 @@
   बढ़ाते हैं: जो macOS और broom बचाते हैं, वह यहाँ कुछ भी हो, बचा रहता है।
 
     ~/Music
-▶   ~/Library/Caches/pip
+    ~/Library/Caches/pip
 
 
 

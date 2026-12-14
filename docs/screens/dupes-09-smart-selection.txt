@@ -6,7 +6,7 @@
   Chooses which copy stays in every group at once, and checks the others.
   Nothing is moved until you confirm.
 
-▶ Keep the oldest copy of each, select the others
+  Keep the oldest copy of each, select the others
   Keep the newest copy of each, select the others
   Keep the copies in a folder, select the others…
   Keep what is marked, select every other copy

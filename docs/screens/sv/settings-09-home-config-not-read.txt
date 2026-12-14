@@ -7,8 +7,8 @@
   Sopar bort det din Mac inte längre behöver.
   Inget tas bort innan du har sett det och sagt ja.
 
- ▶ 01  Skräprensning
-       Cacher, loggar, Papperskorgen, webbläsardata och utvecklarrester
+  01  Skräprensning
+      Cacher, loggar, Papperskorgen, webbläsardata och utvecklarrester
   02  Avinstallera program
   03  Stora och gamla filer
   04  Dubblettfiler

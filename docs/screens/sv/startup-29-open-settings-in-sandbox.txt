@@ -8,7 +8,7 @@
  · ▸ Bakgrundsobjekt för program                                        1 objekt
  · ▸ Launch agents för alla användare                                   2 objekt
  · ▸ Launch daemons                                                     3 objekt
-▶·   macOS självt             5 AGENTER OCH 3 DAEMONS UNDER /SYSTEM, LISTAS INTE
+ ·   macOS självt             5 AGENTER OCH 3 DAEMONS UNDER /SYSTEM, LISTAS INTE
 ────────────────────────────────────────────────────────────────────────────────
   macOS självt
   Del av macOS: 5 agenter och 3 daemons under /System, listas inte. De kan inte

@@ -8,7 +8,7 @@
  · ▸ Ítems en segundo plano de aplicaciones                           1 elemento
  · ▸ Agentes de lanzamiento para todos los usuarios                  2 elementos
  · ▸ Demonios de lanzamiento                                         3 elementos
-▶·   El propio macOS           5 AGENTES Y 3 DEMONIOS DE /SYSTEM, NO SE MUESTRAN
+ ·   El propio macOS           5 AGENTES Y 3 DEMONIOS DE /SYSTEM, NO SE MUESTRAN
 ────────────────────────────────────────────────────────────────────────────────
   El propio macOS
   Parte de macOS: 5 agentes y 3 demonios de /System, no se muestran. No se

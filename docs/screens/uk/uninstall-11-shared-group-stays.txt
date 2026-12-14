@@ -1,7 +1,7 @@
  BROOM   ВИДАЛЕННЯ › EXAMPLE EDITOR              ПІСОЧНИЦЯ  ПЕРЕВІРЕНО ЗА 0,0 С
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Example Editor                                          1 елемент    717 КБ
-▶·     Group Containers/EXAMPLE123.com.example.suite          ЛИШАЄТЬСЯ   717 КБ
+ ·     Group Containers/EXAMPLE123.com.example.suite          ЛИШАЄТЬСЯ   717 КБ
 
 
 

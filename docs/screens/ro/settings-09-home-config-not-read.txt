@@ -7,8 +7,8 @@
   Mătură ce nu-i mai trebuie Mac-ului tău.
   Nimic nu e șters înainte să vezi și să spui da.
 
- ▶ 01  Curățarea gunoiului
-       Cache-uri, jurnale, Coș, date de browser și resturi de dezvoltare
+  01  Curățarea gunoiului
+      Cache-uri, jurnale, Coș, date de browser și resturi de dezvoltare
   02  Dezinstalează aplicații
   03  Fișiere mari și vechi
   04  Fișiere duplicate

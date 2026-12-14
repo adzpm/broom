@@ -1,6 +1,6 @@
  BROOM   INDÍTÁSI ELEMEK             HOMOKOZÓ  24 ELEM · BEOLVASVA 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Saját indítóügynökök                                                 5 elem
+ ◻ ▾ Saját indítóügynökök                                                 5 elem
  ·     com.example.cloud                                            CÍMKEÜTKÖZÉS
  ◻     com.example.editor.sync                                               FUT
  ◻     com.example.editor.updater                                 NINCS BETÖLTVE

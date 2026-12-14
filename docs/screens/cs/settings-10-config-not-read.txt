@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: neznámé nastavení v
   konfiguraci: "exlude"
 
-▶   Jazyk                       ‹ Automaticky (Čeština) ›
+    Jazyk                       ‹ Automaticky (Čeština) ›
     Pohyb                       Automaticky
     Velké soubory: alespoň      100 MB
     Staré soubory: starší než   1y

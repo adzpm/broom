@@ -3,7 +3,7 @@
 
   CHOOSE WHAT TO MEASURE
 
-▶ Home folder  ~  ·  150 GB available of 494 GB
+  Home folder  ~  ·  150 GB available of 494 GB
     Everything in ~.
 
   Whole disk  /sandbox  ·  150 GB available of 494 GB

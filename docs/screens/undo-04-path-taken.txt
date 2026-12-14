@@ -5,7 +5,7 @@
  ·     ~/Library/Appl…008030-001C29E82E38802E          NOT IN THE TRASH   9.2 MB
  ◻ ▾ 2026-12-14 12:00:15 · junk                                2 items    3.5 MB
  ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2.6 MB
-▶◻     ~/.m2/repository/org                               PATH IS TAKEN   922 kB
+ ◻     ~/.m2/repository/org                               PATH IS TAKEN   922 kB
  ◻ ▸ Removed permanently                CANNOT BE RESTORED    21 items     83 MB
 
 

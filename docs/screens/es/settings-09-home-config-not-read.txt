@@ -7,8 +7,8 @@
   Barre lo que tu Mac ya no necesita.
   No se elimina nada antes de que lo hayas visto y hayas dicho que sí.
 
- ▶ 01  Limpieza de basura
-       Cachés, registros, Papelera, datos de navegadores y restos de desarrol…
+  01  Limpieza de basura
+      Cachés, registros, Papelera, datos de navegadores y restos de desarrollo
   02  Desinstalar aplicaciones
   03  Archivos grandes y antiguos
   04  Archivos duplicados

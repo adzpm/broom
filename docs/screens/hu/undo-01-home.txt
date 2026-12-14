@@ -13,8 +13,8 @@
   04  Duplikált fájlok
   05  Indítási elemek
   06  Lemezhasználat
- ▶ 07  Visszavonás
-       Visszateszi, amit a broom a Kukába helyezett
+  07  Visszavonás
+      Visszateszi, amit a broom a Kukába helyezett
 
   Beállítások: nincsenek
 

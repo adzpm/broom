@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: ismeretlen beállítás a
   beállításokban: "exlude"
 
-▶   Nyelv                                 ‹ Automatikus (Magyar) ›
+    Nyelv                                 ‹ Automatikus (Magyar) ›
     Mozgás                                Automatikus
     Nagy fájlok: legalább                 100 MB
     Régi fájlok: ennyi ideje érintetlen   1y

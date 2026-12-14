@@ -8,7 +8,7 @@
  · ▸ Alkalmazások háttérelemei                                            1 elem
  · ▸ Indítóügynökök minden felhasználónak                                 2 elem
  · ▸ Indítási démonok                                                     3 elem
-▶·   maga a macOS          5 ÜGYNÖK ÉS 3 DÉMON A /SYSTEM ALATT, NINCS FELSOROLVA
+ ·   maga a macOS          5 ÜGYNÖK ÉS 3 DÉMON A /SYSTEM ALATT, NINCS FELSOROLVA
 ────────────────────────────────────────────────────────────────────────────────
   maga a macOS
   A macOS része: 5 ügynök és 3 démon a /System alatt, nincs felsorolva. Nem

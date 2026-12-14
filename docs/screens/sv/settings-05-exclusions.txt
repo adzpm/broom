@@ -8,7 +8,7 @@
   som än står här.
 
     ~/Music
-▶   ~/Library/Caches/pip
+    ~/Library/Caches/pip
 
 
 

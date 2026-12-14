@@ -4,7 +4,7 @@
   AJUSTES
   Salvo em ~/Library/Application Support/broom/config.json
 
-▶   Idioma                         ‹ Automático (Português (Brasil)) ›
+    Idioma                         ‹ Automático (Português (Brasil)) ›
     Animação                       Automática
     Arquivos grandes: pelo menos   100 MB
     Arquivos antigos: sem uso há   1y

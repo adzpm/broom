@@ -8,7 +8,7 @@
   resta protetto, qualunque cosa ci sia qui.
 
     ~/Music
-▶   ~/Library/Caches/pip
+    ~/Library/Caches/pip
 
 
 

@@ -3,7 +3,7 @@
  VOLUME   163 GB vrij van 494 GB                                                           enter  uitklappen
  LAATSTE  nog niet                                                                         /  filter
  NU       Verwijderen › Example Viewer · gescand in 0,0s                                   c  opruimen
-▶◧ ▾ Example Viewer                                2 onderdelen    4,8 MB▌   Example Viewer · let op · naar Prullenmand
+ ◧ ▾ Example Viewer                                2 onderdelen    4,8 MB▌   Example Viewer · let op · naar Prullenmand
  ◼     Example Viewer.app                                          4,1 MB▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite      BLIJFT   717 kB▌   /sandbox/Applications/Exampl
                                                                          ▌   e Viewer.app.

@@ -8,7 +8,7 @@
  · ▸ Articole de fundal ale aplicațiilor                               1 element
  · ▸ Agenți de lansare pentru toți utilizatorii                       2 elemente
  · ▸ Daemoni de lansare                                               3 elemente
-▶·   macOS însuși                   5 AGENȚI ȘI 3 DAEMONI DIN /SYSTEM, NELISTAȚI
+ ·   macOS însuși                   5 AGENȚI ȘI 3 DAEMONI DIN /SYSTEM, NELISTAȚI
 ────────────────────────────────────────────────────────────────────────────────
   macOS însuși
   Parte din macOS: 5 agenți și 3 daemoni din /System, nelistați. Nu pot fi
