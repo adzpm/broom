@@ -39,14 +39,14 @@ test('the shipped captures are the screens of scripts/screens.sh', () => {
   }
 });
 
-test('an imported capture draws again as broom drew it', () => {
+test('an imported capture draws again as broom drew it, from the instances of the shipped components', () => {
   for (const cap of window.BROOM_CAPTURES) {
     const doc = C.newDoc();
     const screen = C.importCapture(doc, cap);
     const want = C.parseAnsi(cap.ansi, cap.cols, cap.rows);
-    const got = C.render(screen, { mode: 'dark', assets: doc.assets });
+    const got = C.render(screen, { mode: 'dark', assets: doc.assets, lib: doc.components });
     const alike = cellsAlike(want, got);
-    assert.ok(alike.text >= 0.995, `${cap.name}: ${(alike.text * 100).toFixed(1)}% of the cells hold the same character\n` +
+    assert.equal(alike.text, 1, `${cap.name}: ${(alike.text * 100).toFixed(1)}% of the cells hold the same character\n` +
       C.gridText(got));
     assert.ok(alike.color >= 0.95, `${cap.name}: ${(alike.color * 100).toFixed(1)}% of the drawn cells have the same color`);
     assert.ok(screen.elements.length > 2, cap.name + ' is more than its capture');
@@ -71,22 +71,24 @@ test('the capture layer is the capture itself', () => {
 
 test('the frame of broom is recognized', () => {
   const byName = Object.fromEntries(window.BROOM_CAPTURES.map((c) => [c.name, c]));
+  // What a screen draws, its instances expanded.
   const kinds = (name) => {
     const doc = C.newDoc();
-    return C.importCapture(doc, byName[name]).elements.map((e) => e.type);
+    return C.expand(C.importCapture(doc, byName[name]).elements, doc.components).map((e) => e.type);
   };
   assert.ok(kinds('02-review').includes('header'));
-  assert.ok(kinds('02-review').includes('list'));
+  assert.ok(kinds('02-review').includes('tree'));
   assert.ok(kinds('02-review').includes('keyhints'));
   assert.ok(kinds('02-review').includes('separator'));
   assert.ok(kinds('08-confirm').includes('buttons'));
   assert.ok(kinds('08-confirm').includes('bignum'));
   assert.ok(kinds('18-scanning').includes('progress'));
-  const home = C.importCapture(C.newDoc(), byName['01-home']);
-  const head = home.elements.find((e) => e.type === 'header');
+  const doc = C.newDoc();
+  const home = C.expand(C.importCapture(doc, byName['01-home']).elements, doc.components);
+  const head = home.find((e) => e.type === 'header');
   assert.equal(head.props.variant, 'masthead');
   assert.ok(head.props.keys.includes('enter'), 'the keys are in the masthead');
-  const list = home.elements.find((e) => e.type === 'list');
+  const list = home.find((e) => e.type === 'list');
   assert.equal(list.props.cursorStyle, 'pill');
 });
 
@@ -105,7 +107,7 @@ test('a plain text capture imports too', () => {
   const screen = C.importCapture(doc, { name: 'plain', text, cols: cap.cols, rows: cap.rows });
   const got = C.gridText(C.render(screen, { mode: 'dark', assets: doc.assets }));
   assert.equal(got, want);
-  const types = screen.elements.map((e) => e.type);
+  const types = C.expand(screen.elements, doc.components).map((e) => e.type);
   assert.ok(types.includes('header') && types.includes('list') && types.includes('keyhints'), types.join(','));
 });
 
@@ -181,18 +183,20 @@ test('an older file gets the keys in its masthead, badges at the right edge and 
   for (const version of [1, 2]) {
     const doc = C.load(oldDesign(version));
     const s = doc.screens[0];
-    const head = s.elements.find((e) => e.id === 'b');
+    assert.equal(s.elements.find((e) => e.id === 'b').props.component, 'k-masthead', 'the masthead is an instance');
+    const head = C.expand(s.elements, doc.components).find((e) => e.instance === 'b');
     assert.equal(head.props.rule, false, 'no line under the masthead');
     assert.equal(head.props.keys, '↑/k up\n↓/j down\nenter open\n? help', 'the keys moved up from the foot');
     assert.equal(s.elements.some((e) => e.id === 'k'), false, 'and the line at the foot is gone');
     assert.deepEqual(s.comments[1].anchor, { element: 'b' }, 'a comment on it follows the keys');
     const list = s.elements.find((e) => e.id === 'l');
+    assert.equal(list.type, 'list', 'a list that is not a tree of broom stays a list');
     assert.deepEqual(list.props.items.split('\n'), [
       ' ◻   ▸ Trash\tcaution\t2 items    5.3 MB',
       ' ◻   ▸ Logs\t3 items    680 kB',
       ' ◻   ▸ Chrome\t{bad:no access}\t1 item     2.0 MB',
     ]);
-    const text = C.gridText(C.render(s, { assets: doc.assets })).split('\n');
+    const text = C.gridText(C.render(s, { assets: doc.assets, lib: doc.components })).split('\n');
     assert.match(text[7], /Trash +CAUTION 2 items    5\.3 MB$/);
     assert.match(text[9], /Chrome +NO ACCESS 1 item     2\.0 MB$/);
     // The capture kept for comparison is the screen of today.
@@ -255,7 +259,7 @@ test('the brief has every screen, its elements and its open comments', () => {
 
 test('every element type draws inside its box', () => {
   for (const type of Object.keys(C.TYPES)) {
-    if (type === 'capture') continue;
+    if (type === 'capture' || type === 'instance') continue;
     const s = C.newScreen('t', 100, 30);
     const el = C.newElement(type, 5, 5);
     s.elements.push(el);
@@ -349,4 +353,168 @@ test('what the interface draws is what the page draws (fixtures of the Go tests)
     s.elements.push(C.newElement('progress', 0, 0, { w: f.width, h: 1, props: { variant: 'bar', fraction: f.fraction } }));
     assert.equal(C.gridText(C.render(s)).split('\n')[0], f.text.replace(/\s+$/, ''), 'bar ' + f.width + ' at ' + f.fraction);
   }
+});
+
+// A design of broom's own screens, as File → New makes it.
+function broomDesign() {
+  const doc = C.newDoc();
+  for (const cap of window.BROOM_CAPTURES) doc.screens.push(C.importCapture(doc, cap));
+  return doc;
+}
+
+const draw = (doc, s) => C.gridText(C.render(s, { assets: doc.assets, lib: doc.components }));
+
+test('the shared pieces of the screens are instances of the components', () => {
+  const doc = broomDesign();
+  const count = (id) => C.usage(doc, id).length;
+  const n = doc.screens.length;
+  assert.equal(count('k-titlebar') + count('k-masthead'), n, 'every screen has a title bar or a masthead');
+  assert.ok(count('k-keyhints') >= n - 6, 'and most the key hints at the foot');
+  for (const id of ['k-tree', 'k-row', 'k-group', 'k-cursor', 'k-rule', 'k-totals', 'k-lane', 'k-bignum', 'k-buttons', 'k-headline', 'k-menu', 'k-settings', 'k-badge-caution', 'k-badge-in-use']) {
+    assert.ok(count(id) >= 1, id + ' is used');
+  }
+  assert.ok(count('k-tree') >= 10, 'every tree of broom is one');
+  // What is the screen's own stays a plain element.
+  const review = doc.screens.find((s) => s.name === '02-review');
+  assert.ok(review.elements.some((e) => e.type === 'text'));
+  // Per screen what differs is kept: the title, which row is focused.
+  const bar = review.elements.find((e) => e.props.component === 'k-titlebar');
+  assert.equal((bar.props.overrides.p1 || {}).title, undefined, 'the title of junk cleanup is the parent’s');
+  const tree = review.elements.find((e) => e.props.component === 'k-tree');
+  assert.match(tree.props.overrides.p1.items, /System junk/);
+});
+
+test('every component names the Go code that draws it', () => {
+  const fs = require('node:fs');
+  const repo = path.join(__dirname, '..', '..', '..');
+  for (const c of C.library()) {
+    const at = c.code.indexOf(': ');
+    const file = c.code.slice(0, at), funcs = c.code.slice(at + 2);
+    const body = fs.readFileSync(path.join(repo, file), 'utf8');
+    for (const f of funcs.replace(/\(.*\)/, '').split(',').map((x) => x.trim()).filter(Boolean)) {
+      const name = f.split('.').pop();
+      assert.ok(new RegExp('func (\\([^)]*\\) )?' + name + '\\(').test(body), `${c.name}: ${f} in ${file}`);
+    }
+  }
+});
+
+test('a change to a parent shows on every screen that uses it, and only there', () => {
+  const doc = broomDesign();
+  const before = doc.screens.map((s) => draw(doc, s));
+  const users = C.usage(doc, 'k-badge-caution').map((s) => s.id);
+  const badge = doc.components.find((c) => c.id === 'k-badge-caution');
+  badge.parts[0].props.text = 'careful';
+  doc.screens.forEach((s, i) => {
+    const now = draw(doc, s);
+    if (users.includes(s.id)) assert.ok(now.includes('CAREFUL') && !now.includes('CAUTION'), s.name);
+    else assert.equal(now, before[i], s.name + ' is not touched');
+  });
+  // A style token of the rows of every tree.
+  const group = doc.components.find((c) => c.id === 'k-group');
+  group.parts[0].props.labelStyle = 'bad';
+  const review = doc.screens.find((s) => s.name === '02-review');
+  const g = C.render(review, { lib: doc.components });
+  const y = C.gridText(g).split('\n').findIndex((l) => l.includes('Browsers'));
+  const x = C.gridText(g).split('\n')[y].indexOf('Browsers');
+  assert.equal(g.cells[y * 80 + x].fg, C.palette('dark').colors.bad);
+  // The size and a part of a parent: the title bar loses its rule.
+  doc.components.find((c) => c.id === 'k-titlebar').parts[0].props.rule = false;
+  assert.ok(!draw(doc, review).split('\n')[1].includes('▀'));
+});
+
+test('an override stays when its parent changes, and a reset gives the parent back', () => {
+  const doc = broomDesign();
+  const s = doc.screens.find((x) => x.name === '02-review');
+  const bar = s.elements.find((e) => e.props.component === 'k-titlebar');
+  bar.props.overrides.p1 = Object.assign(bar.props.overrides.p1 || {}, { title: 'Sweep' });
+  const parent = doc.components.find((c) => c.id === 'k-titlebar').parts[0].props;
+  parent.title = 'Elsewhere';
+  parent.badgeStyle = 'bad';
+  assert.match(draw(doc, s).split('\n')[0], /SWEEP/);
+  const other = doc.screens.find((x) => x.name === '20-nothing-to-clean');
+  assert.match(draw(doc, other).split('\n')[0], /ELSEWHERE/, 'where it is not overridden, the parent shows');
+  delete bar.props.overrides.p1.title;
+  assert.match(draw(doc, s).split('\n')[0], /ELSEWHERE/);
+});
+
+test('an instance detached, or elements made a component, draw as they did', () => {
+  const doc = broomDesign();
+  for (const name of ['08-confirm', '02-review', 'settings-08-wide']) {
+    const s = doc.screens.find((x) => x.name === name);
+    const want = draw(doc, s);
+    // A part that is an instance stays one: detach again.
+    while (s.elements.some((x) => x.type === 'instance')) for (const e of s.elements.filter((x) => x.type === 'instance')) C.detach(doc, s, e.id);
+    assert.ok(!s.elements.some((e) => e.type === 'instance'));
+    assert.equal(draw(doc, s), want, name + ' detached');
+    const texts = s.elements.filter((e) => e.type === 'text').map((e) => e.id);
+    const made = C.makeComponent(doc, s, texts, 'Mine');
+    assert.equal(made.component.parts.length, texts.length);
+    assert.equal(draw(doc, s), want, name + ' made a component');
+    assert.deepEqual(C.usage(doc, made.component.id).map((x) => x.name), [name]);
+  }
+  // A comment on what goes into an instance stays on it.
+  const s = doc.screens.find((x) => x.name === '10-summary');
+  const text = s.elements.find((e) => e.type === 'text');
+  s.comments.push({ id: 'c9', anchor: { element: text.id }, resolved: false, thread: [{ id: 'm9', author: 'Ann', text: 'x', at: 'now' }] });
+  const made = C.makeComponent(doc, s, [text.id], 'Note');
+  assert.deepEqual(s.comments[0].anchor, { element: made.instance.id });
+});
+
+test('a design of version 4 keeps its components, their comments and the instances', () => {
+  const doc = broomDesign();
+  const c = doc.components.find((x) => x.id === 'k-masthead');
+  c.parts[0].props.labelStyle = 'accent';
+  c.comments.push({ id: 'k1', anchor: { element: 'p1' }, resolved: false, thread: [{ id: 'q1', author: 'Ann', text: 'Labels in accent?', at: '2026-12-14T10:00:00Z' }] });
+  const json = C.save(doc);
+  const back = C.load(json);
+  assert.equal(back.version, 4);
+  assert.equal(C.save(back), json);
+  assert.equal(back.components.find((x) => x.id === 'k-masthead').comments[0].thread[0].text, 'Labels in accent?');
+  back.screens.forEach((s, i) => assert.equal(draw(back, s), draw(doc, doc.screens[i])));
+  const bad = JSON.parse(json);
+  bad.screens[0].elements.find((e) => e.type === 'instance').props.component = 'k-nope';
+  assert.throws(() => C.load(bad), /names no component/);
+});
+
+test('every older version opens as version 4, with its screens made of components', () => {
+  for (const version of [1, 2, 3]) {
+    const old = oldDesign(version);
+    const doc = C.load(old);
+    assert.equal(doc.version, 4);
+    assert.ok(doc.components.length > 10);
+    const s = doc.screens[0];
+    const kinds = s.elements.map((e) => e.type === 'instance' ? e.props.component : e.type);
+    assert.ok(kinds.includes('k-masthead') && kinds.includes('k-lane'), kinds.join());
+    assert.equal(s.comments.length, 2, 'the comments stay');
+  }
+});
+
+test('a list of an older file that is a tree of broom becomes a tree', () => {
+  const doc = C.load({
+    format: 'broom-design', version: 3, screens: [{
+      id: 's', name: 'x', cols: 80, rows: 24, elements: [{
+        id: 'l', type: 'list', x: 0, y: 2, w: 80, h: 3,
+        props: { items: ' ◧ ▾ System junk\t14 items     42 MB\n {muted:◻   ▸} Trash\tcaution\t2 items    {text:5.3 MB}\n {good:◼}   {muted:▸} Logs\t3 items    {text:680 kB}', cursor: 0, cursorStyle: 'band', style: 'text' },
+      }],
+    }],
+  });
+  const el = doc.screens[0].elements[0];
+  assert.equal(el.props.component, 'k-tree');
+  const text = draw(doc, doc.screens[0]).split('\n');
+  assert.match(text[3], /Trash +CAUTION {5}2 items {4}5\.3 MB$/, 'the badge stands where broom sets it');
+});
+
+test('the brief puts the changes to the components first, then each screen', () => {
+  const doc = broomDesign();
+  doc.components.find((c) => c.id === 'k-keyhints').parts[0].props.descStyle = 'text';
+  const s = doc.screens.find((x) => x.name === '02-review');
+  const ov = s.elements.find((e) => e.props.component === 'k-titlebar').props.overrides;
+  ov.p1 = Object.assign(ov.p1 || {}, { title: 'Sweep' });
+  const md = C.brief(doc);
+  const comp = md.indexOf('### Change Key hints in `internal/shell/frame.go`: affects ' + C.usage(doc, 'k-keyhints').length + ' screens');
+  assert.ok(comp > 0, md.slice(0, 2000));
+  assert.ok(comp < md.indexOf('## Screens'));
+  assert.match(md, /- `descStyle`: `muted` → `text`/);
+  assert.match(md, /Title bar \(instance of Title bar\): `title` \(the component’s\) → "Sweep"/);
+  assert.match(md, /Nothing is changed on this screen but what its components change\./);
 });

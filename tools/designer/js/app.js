@@ -55,14 +55,43 @@
     hoverId: null,
     gesture: null,
     flashPin: null,
+    // comp is the parent being edited: the canvas shows it instead of a
+    // screen. hoverComp is the one the pointer is over in Components.
+    comp: null,
+    hoverComp: null,
   };
   var history = { undo: [], redo: [], last: null };
 
   function doc() { return state.doc; }
+  function lib() { return doc().components; }
+  function compById(id) { return lib().filter(function (c) { return c.id === id; })[0] || null; }
+
+  // compScreen is a parent as a screen, for the canvas and the panels:
+  // its parts are the elements, its box the screen, its comments the
+  // screen's. What is changed on it is changed on the parent.
+  function compScreen(c) {
+    var s = { id: 'comp:' + c.id, isComponent: true, component: c };
+    var prop = function (k, get, set) { Object.defineProperty(s, k, { enumerable: true, get: get, set: set }); };
+    prop('elements', function () { return c.parts; }, function (v) { c.parts = v; });
+    prop('comments', function () { return c.comments || (c.comments = []); }, function (v) { c.comments = v; });
+    prop('cols', function () { return c.w; }, function (v) { c.w = v; });
+    prop('rows', function () { return c.h; }, function (v) { c.h = v; });
+    prop('name', function () { return c.name; }, function (v) { c.name = v; });
+    return s;
+  }
+
   function screen() {
     var d = doc();
+    if (state.comp) {
+      var c = compById(state.comp);
+      if (c) return compScreen(c);
+      state.comp = null;
+    }
     return d.screens.filter(function (s) { return s.id === state.screenId; })[0] || d.screens[0];
   }
+
+  // places are where comments live: the screens, then the parents.
+  function places() { return doc().screens.concat(lib().map(compScreen)); }
   function byId(id, s) { return ((s || screen()).elements.filter(function (e) { return e.id === id; })[0]) || null; }
   function selected() { return state.sel.map(function (id) { return byId(id); }).filter(Boolean); }
 
@@ -72,13 +101,14 @@
 
   function snapshot() {
     var d = doc();
-    return JSON.stringify({ title: d.title, theme: d.theme, created: d.created, modified: d.modified, screens: d.screens });
+    return JSON.stringify({ title: d.title, theme: d.theme, created: d.created, modified: d.modified, components: d.components, screens: d.screens });
   }
 
   function restore(snap) {
     var o = JSON.parse(snap);
     var d = doc();
-    d.title = o.title; d.theme = o.theme; d.created = o.created; d.modified = o.modified; d.screens = o.screens;
+    d.title = o.title; d.theme = o.theme; d.created = o.created; d.modified = o.modified; d.screens = o.screens; d.components = o.components;
+    if (state.comp && !compById(state.comp)) state.comp = null;
     if (!d.screens.some(function (s) { return s.id === state.screenId; })) state.screenId = d.screens[0].id;
     state.sel = state.sel.filter(function (id) { return byId(id); });
   }
@@ -253,6 +283,7 @@
   function setDoc(d) {
     state.doc = d;
     state.screenId = d.screens[0] ? d.screens[0].id : null;
+    state.comp = null;
     state.sel = [];
     state.draft = null;
     state.activeComment = null;
@@ -427,8 +458,18 @@
     var dt = Math.min((now - (previewState.last || now)) / 1000, 0.1);
     previewState.last = now;
     var copy = C.clone(s);
+    // Instances play as what they draw.
+    copy.elements = C.expand(copy.elements, lib());
     copy.elements.forEach(function (el) {
       var p = el.props;
+      if (el.type === 'tree' && (p.items || '').split('\n').length > 1) {
+        var rowsN = Math.min((p.items || '').split('\n').length, el.h);
+        var per = 2 * (rowsN - 1), stp = Math.floor(secs / 0.75) % per;
+        var goal = stp < rowsN ? stp : per - stp;
+        var gl = previewState.rows[el.id] || (previewState.rows[el.id] = { pos: +p.cursor || 0 });
+        gl.pos += (goal - gl.pos) * (1 - Math.exp(-dt * 14));
+        p.cursor = Math.min(Math.max(Math.round(gl.pos), 0), rowsN - 1);
+      }
       if (el.type === 'list' && p.cursorStyle !== 'none') {
         var lines = (p.items || '').split('\n');
         // In a menu the lines indented under an item are its description:
@@ -504,7 +545,7 @@
     if (canvas.height !== hpx) canvas.height = hpx;
     canvas.style.width = (s.cols * CW * state.zoom) + 'px';
     canvas.style.height = (s.rows * CH * state.zoom) + 'px';
-    var grid = C.render(s, { mode: doc().theme, assets: doc().assets });
+    var grid = C.render(s, { mode: doc().theme, assets: doc().assets, lib: lib() });
     drawGrid(canvas.getContext('2d'), grid, scale, doc().theme);
   }
 
@@ -526,6 +567,14 @@
       var hv = byId(state.hoverId);
       if (hv) ov.appendChild(box(hv, 'hover'));
     }
+    // The instances of the lit parent.
+    var lit = litComp();
+    if (lit && !s.isComponent) {
+      s.elements.forEach(function (e) {
+        if (e.hidden || state.sel.indexOf(e.id) >= 0 || e.type === 'capture') return;
+        if (C.uses({ elements: [e] }, lib())[lit]) ov.appendChild(box(e, 'lit'));
+      });
+    }
     var sel = selected();
     // Groups in the selection get a frame of their own.
     var groups = {};
@@ -536,7 +585,7 @@
     });
     sel.forEach(function (el) {
       var b = box(el, 'sel' + (el.locked ? ' locked' : ''));
-      if (sel.length === 1) b.appendChild(h('span', { class: 'label', text: el.name + ' · ' + el.x + ',' + el.y + ' · ' + el.w + '×' + el.h }));
+      if (sel.length === 1) b.appendChild(h('span', { class: 'label', text: (el.type === 'instance' ? '◇ ' : '') + el.name + ' · ' + el.x + ',' + el.y + ' · ' + el.w + '×' + el.h }));
       ov.appendChild(b);
     });
     if (sel.length === 1 && !sel[0].locked) {
@@ -616,6 +665,8 @@
       return;
     }
     if (state.tool === 'comment') {
+      // Keep the focus in the comment the draft opens.
+      evt.preventDefault();
       startDraft(cell, hit(cell));
       return;
     }
@@ -718,10 +769,98 @@
     var s = screen();
     var el = C.newFromPreset(preset, 0, 0);
     var type = el.type;
-    if (['header', 'separator', 'keyhints', 'list'].indexOf(type) >= 0) el.w = s.cols;
+    if (['header', 'separator', 'keyhints', 'list', 'tree'].indexOf(type) >= 0) el.w = s.cols;
     if (type === 'progress') el.w = Math.min(s.cols - 4, 72);
-    if (cell) { el.x = cell.x; el.y = cell.y; }
-    else {
+    el.name = t('preset.' + preset);
+    place(el, cell);
+  }
+
+  // ---------------------------------------------------------------
+  // Components: the parents, and their instances on the screens.
+
+  // litComp is the parent whose screens and instances are lit: the one
+  // the pointer is over in Components, else the one being edited, else
+  // the parent of the selected instance.
+  function litComp() {
+    if (state.hoverComp) return state.hoverComp;
+    if (state.comp) return state.comp;
+    var sel = selected();
+    return sel.length === 1 && sel[0].type === 'instance' ? sel[0].props.component : null;
+  }
+
+  // screenUses counts, for each parent, the screens that use it.
+  function screenUses() {
+    var n = {};
+    doc().screens.forEach(function (s) { Object.keys(C.uses(s, lib())).forEach(function (k) { n[k] = (n[k] || 0) + 1; }); });
+    return n;
+  }
+
+  function renderComponents() {
+    var ul = $('#components');
+    ul.innerHTML = '';
+    var counts = screenUses();
+    var lit = litComp();
+    lib().forEach(function (c) {
+      var n = counts[c.id] || 0;
+      var li = h('li', { class: (state.comp === c.id ? 'editing ' : '') + (lit === c.id ? 'lit ' : '') + (c.role === 'badge' ? 'badge-comp' : ''), title: (c.code ? c.code + ' · ' : '') + usesText(n), 'data-comp': c.id, draggable: 'true' }, [
+        h('span', { class: 'kind', text: c.role === 'badge' ? '▪' : '◇' }),
+        h('span', { class: 'name', text: c.name }),
+        h('span', { class: 'uses', text: n ? String(n) : '·' }),
+        h('button', { class: 'add', text: '＋', title: t('comp.add'), onclick: function (e) { e.stopPropagation(); addInstance(c.id); } }),
+      ]);
+      li.addEventListener('click', function () { editComponent(c.id); });
+      li.addEventListener('mouseenter', function () { state.hoverComp = c.id; lightUp(); });
+      li.addEventListener('mouseleave', function () { if (state.hoverComp === c.id) { state.hoverComp = null; lightUp(); } });
+      li.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', 'comp:' + c.id); e.dataTransfer.effectAllowed = 'copy'; });
+      ul.appendChild(li);
+    });
+  }
+
+  // lightUp marks the screens that use the lit parent, its entry in
+  // Components and its instances on the canvas.
+  function lightUp() {
+    var lit = litComp();
+    markTabs();
+    $$('#components li').forEach(function (li) { li.classList.toggle('lit', li.dataset.comp === lit); });
+    renderOverlay();
+  }
+
+  function editComponent(id) {
+    if (!compById(id)) return;
+    togglePreview(false);
+    state.comp = id;
+    state.sel = [];
+    state.hoverId = null;
+    state.draft = null;
+    setPanel('props');
+    refresh();
+    zoomFit();
+  }
+
+  function leaveComponent() {
+    if (!state.comp) return;
+    state.comp = null;
+    state.sel = [];
+    refresh();
+    zoomFit();
+  }
+
+  function deleteComponent(id) {
+    var inUse = doc().screens.some(function (s) { return s.elements.some(function (e) { return e.type === 'instance' && e.props.component === id; }); }) ||
+      lib().some(function (c) { return c.parts.some(function (p) { return p.type === 'instance' && p.props.component === id; }); });
+    if (inUse) { status(t('status.cantDelete')); return; }
+    change(function () {
+      doc().components = lib().filter(function (c) { return c.id !== id; });
+      if (state.comp === id) { state.comp = null; state.sel = []; }
+    });
+    zoomFit();
+  }
+
+  // place puts a new element where it covers nothing, or at a cell.
+  function place(el, cell) {
+    var s = screen();
+    var type = el.type;
+    if (cell) { el.x = cell.x; el.y = cell.y; } else {
       // The first place where it covers nothing: the frame goes to its
       // edge, the rest from the top down, two cells in.
       var free = function (x, y) {
@@ -731,17 +870,58 @@
       };
       var x0 = el.w >= s.cols ? 0 : 2;
       var spot = null;
-      if (type === 'header') spot = free(0, 0) ? [0, 0] : null;
-      else if (type === 'keyhints') spot = free(0, s.rows - 1) ? [0, s.rows - 1] : null;
+      var top = type === 'header' || (type === 'instance' && /^k-(titlebar|masthead)$/.test(el.props.component));
+      var foot = type === 'keyhints' || (type === 'instance' && el.props.component === 'k-keyhints');
+      if (top) spot = free(0, 0) ? [0, 0] : null;
+      else if (foot) spot = free(0, s.rows - el.h) ? [0, s.rows - el.h] : null;
       for (var y = 0; !spot && y + el.h <= s.rows; y++) if (free(x0, y)) spot = [x0, y];
-      if (!spot) { var n = s.elements.length % 8; spot = [x0 + n, Math.min(3 + n * 2, s.rows - el.h)]; }
+      if (!spot) { var n = s.elements.length % 8; spot = [x0 + n, Math.max(Math.min(3 + n * 2, s.rows - el.h), 0)]; }
       el.x = spot[0]; el.y = spot[1];
     }
     el.x = Math.max(0, Math.min(el.x, s.cols - 1));
     el.y = Math.max(0, Math.min(el.y, s.rows - 1));
-    el.name = t('preset.' + preset);
     change(function () { s.elements.push(el); state.sel = [el.id]; });
     setPanel('props');
+  }
+
+  // addInstance puts an instance of a parent on the screen; a parent as
+  // wide as a screen of 80 columns spans the screen.
+  function addInstance(id, cell) {
+    var comp = compById(id);
+    if (!comp) return;
+    var s = screen();
+    var el = C.newInstance(comp, 0, 0, comp.w >= 80 && !state.comp ? s.cols : comp.w, comp.h);
+    // A parent cannot hold itself.
+    if (state.comp && (id === state.comp || C.uses({ elements: [el] }, lib())[state.comp])) return;
+    place(el, cell);
+  }
+
+  function makeComponentOfSelection() {
+    var sel = selected().filter(function (e) { return e.type !== 'capture'; });
+    if (!sel.length) return;
+    var made = null;
+    var name = sel.length === 1 ? sel[0].name : t('comp.editing') + ' ' + (lib().length + 1);
+    change(function () {
+      made = C.makeComponent(doc(), screen(), sel.map(function (e) { return e.id; }), name);
+      if (made) state.sel = [made.instance.id];
+    });
+    if (made) status(t('status.made', { name: made.component.name }));
+  }
+
+  function detachSelected() {
+    var sel = selected().filter(function (e) { return e.type === 'instance'; });
+    if (!sel.length) return;
+    var names = [];
+    change(function () {
+      var ids = [];
+      sel.forEach(function (e) {
+        var c = compById(e.props.component);
+        names.push(c ? c.name : e.props.component);
+        C.detach(doc(), screen(), e.id).forEach(function (m) { ids.push(m.id); });
+      });
+      state.sel = ids;
+    });
+    status(t('status.detached', { name: names.join(', ') }));
   }
 
   function deleteSelected() {
@@ -850,7 +1030,8 @@
   // Screens.
 
   function addScreen() {
-    var cur = screen();
+    var cur = state.comp ? null : screen();
+    state.comp = null;
     change(function () {
       var s = C.newScreen(t('screen.new'), cur ? cur.cols : 80, cur ? cur.rows : 24);
       doc().screens.push(s);
@@ -861,6 +1042,7 @@
   }
 
   function duplicateScreen() {
+    if (state.comp) return;
     var cur = screen();
     change(function () {
       var s = C.clone(cur);
@@ -877,6 +1059,7 @@
   }
 
   function deleteScreen() {
+    if (state.comp) return;
     var d = doc();
     if (d.screens.length < 2) { status(t('status.lastScreen')); return; }
     var cur = screen();
@@ -890,7 +1073,8 @@
   }
 
   function switchScreen(id) {
-    if (state.screenId === id) return;
+    if (state.screenId === id && !state.comp) return;
+    state.comp = null;
     state.screenId = id;
     try { localStorage.setItem(SCREEN, id); } catch (e) { /* private mode */ }
     state.sel = [];
@@ -899,11 +1083,28 @@
     zoomFit();
   }
 
+  // markTabs marks the tabs of the screens that use the lit parent.
+  function markTabs() {
+    var lit = litComp();
+    $$('#tabs .tab[data-id]').forEach(function (tab) {
+      var s = doc().screens.filter(function (x) { return x.id === tab.dataset.id; })[0];
+      tab.classList.toggle('uses', !!(lit && s && C.uses(s, lib())[lit]));
+    });
+  }
+
   function renderTabs() {
     var nav = $('#tabs');
     nav.innerHTML = '';
     var d = doc();
     var dragging = null;
+    if (state.comp) {
+      var c = compById(state.comp);
+      nav.appendChild(h('div', { class: 'tab comp active', title: c.code || '' }, [
+        h('span', { class: 'name', text: '◇ ' + c.name }),
+        h('span', { class: 'size', text: c.w + '×' + c.h }),
+        h('button', { class: 'close', text: '×', title: t('comp.back'), onclick: function (e) { e.stopPropagation(); leaveComponent(); } }),
+      ]));
+    }
     d.screens.forEach(function (s, i) {
       var tab = h('div', { class: 'tab' + (s.id === screen().id ? ' active' : ''), draggable: 'true', title: t('screen.rename'), 'data-id': s.id }, [
         h('span', { class: 'name', text: s.name }),
@@ -938,6 +1139,7 @@
       tab.addEventListener('dragend', function () { dragging = null; });
       nav.appendChild(tab);
     });
+    markTabs();
     var active = $('.tab.active', nav);
     if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     var actions = $('#tab-actions');
@@ -952,7 +1154,7 @@
   // ---------------------------------------------------------------
   // The left panel: the elements to add, and the layers.
 
-  var GLYPH = { header: '▀▀', text: 'Aa', list: '▌≡', progress: '━─', buttons: '┏┓', bignum: '█▀', box: '╭╮', separator: '──', keyhints: '⌨', checkbox: '◼', capture: '▦' };
+  var GLYPH = { header: '▀▀', text: 'Aa', list: '▌≡', tree: '▾≡', row: '◻▸', badge: '▪', instance: '◇', progress: '━─', buttons: '┏┓', bignum: '█▀', box: '╭╮', separator: '──', keyhints: '⌨', checkbox: '◼', capture: '▦' };
   // Glyphs of the entries that are not the first of their type.
   var PRESET_GLYPH = { masthead: '▀ ', menu: '▌▌', lane: '█▁', share: '━─' };
 
@@ -965,7 +1167,12 @@
     return el.type;
   }
 
-  function typeTitle(el) { return el.type === 'capture' ? t('type.capture') : t('preset.' + presetOf(el)); }
+  function typeTitle(el) {
+    if (el.type === 'instance') { var c = compById(el.props.component); return '◇ ' + (c ? c.name : el.props.component); }
+    if (el.type === 'capture') return t('type.capture');
+    var s = t('preset.' + presetOf(el));
+    return s === 'preset.' + presetOf(el) ? el.type : s;
+  }
 
   function renderPalette() {
     var p = $('#palette');
@@ -1039,10 +1246,6 @@
     return i;
   }
 
-  function setProp(el, key, value, coalesce) {
-    change(function () { el.props[key] = value; }, { coalesce: coalesce ? 'prop:' + el.id + ':' + key : null, parts: ['canvas', 'overlay', 'layers'] });
-  }
-
   function setGeom(el, key, value) {
     change(function () { el[key] = key === 'w' || key === 'h' ? Math.max(1, Math.round(value)) : Math.round(value); }, { coalesce: 'geom:' + el.id + ':' + key, parts: ['canvas', 'overlay'] });
   }
@@ -1062,20 +1265,80 @@
 
   var HINTS = { text: 'props.markupHint', items: 'props.itemsHint', keys: 'props.keysHint', facts: 'props.factsHint' };
 
-  function renderProps() {
-    var panel = $('#panel-props');
-    panel.innerHTML = '';
-    var sel = selected();
-    if (!sel.length) { renderScreenProps(panel); return; }
-    if (sel.length > 1) {
-      panel.appendChild(h('h2', { text: t('props.many', { n: sel.length }) }));
-      panel.appendChild(arrangeButtons());
-      panel.appendChild(h('p', { class: 'hint', text: t('align.toScreen') }));
-      return;
+  // renderFields puts the fields of a type into the panel, for props:
+  // set(key, value, typing) changes one. For an instance, over(key)
+  // tells a property it overrides, and reset(key) gives it back to the
+  // parent.
+  function renderFields(panel, type, props, set, o) {
+    o = o || {};
+    var mainSet = false;
+    var mark = function (key, node) {
+      if (!o.over || !o.over(key)) return node;
+      node.classList.add('over');
+      var lab = node.querySelector('label');
+      var btn = h('button', { class: 'reset', text: '↺', title: t('inst.resetOne'), onclick: function (e) { e.preventDefault(); e.stopPropagation(); o.reset(key); } });
+      if (lab) lab.appendChild(btn); else node.insertBefore(btn, node.firstChild);
+      return node;
+    };
+    C.TYPES[type].fields.forEach(function (f) {
+      var key = f[0], kind = f[1], v = props[key];
+      // Some fields are for one variant only: a masthead has no brand.
+      if (f[3] && props[f[3][0]] !== f[3][1]) return;
+      var input;
+      if (kind === 'textarea' || kind === 'string') {
+        input = h(kind === 'textarea' ? 'textarea' : 'input', { type: 'text', value: v || '', rows: kind === 'textarea' ? Math.min(Math.max(String(v || '').split('\n').length, 3), 14) : null, spellcheck: 'false' });
+        if (kind === 'textarea') input.value = v || '';
+        // Lines of a list, keys and facts are lines of the screen: no wrapping.
+        if (key === 'items' || key === 'keys' || key === 'facts' || key === 'item') input.setAttribute('wrap', 'off');
+        if (!mainSet) { input.setAttribute('data-main', ''); mainSet = true; }
+        input.addEventListener('keydown', function (e) {
+          // A tab in a list, a row or facts is part of the text.
+          if (e.key === 'Tab' && (key === 'items' || key === 'facts' || key === 'item')) {
+            e.preventDefault();
+            var s0 = input.selectionStart;
+            input.value = input.value.slice(0, s0) + '\t' + input.value.slice(input.selectionEnd);
+            input.selectionStart = input.selectionEnd = s0 + 1;
+            set(key, input.value, true);
+          }
+        });
+        input.addEventListener('input', function () { set(key, input.value, true); });
+        var hint = type === 'tree' && key === 'items' ? 'props.treeHint' : HINTS[key];
+        var wrap = h('div', {}, [input, hint ? h('div', { class: 'style-note', text: t(hint) }) : null]);
+        panel.appendChild(mark(key, field(label(key), wrap)));
+      } else if (kind === 'number') {
+        input = numberInput(v, function (n) { set(key, n, true); }, { step: key === 'fraction' || key === 'phase' ? '0.05' : '1' });
+        panel.appendChild(mark(key, field(label(key), input)));
+      } else if (kind === 'bool') {
+        input = h('input', { type: 'checkbox', checked: !!v });
+        input.addEventListener('change', function () { set(key, input.checked); });
+        panel.appendChild(mark(key, h('div', { class: 'field check' }, [h('label', {}, [input, label(key)])])));
+      } else if (kind === 'select') {
+        input = h('select');
+        f[2].forEach(function (op) { var x = h('option', { value: op, text: optionLabel(key, op) }); if (op === v) x.selected = true; input.appendChild(x); });
+        input.addEventListener('change', function () { set(key, input.value); });
+        panel.appendChild(mark(key, field(label(key), input)));
+      } else if (kind === 'style') {
+        panel.appendChild(mark(key, field(label(key), styleSelect(v, function (n) { set(key, n); }))));
+      } else if (kind === 'readonly') {
+        panel.appendChild(field(label(key), h('div', { class: 'style-note', text: String(v || '') })));
+      }
+    });
+    if (type !== 'capture' && type !== 'instance') {
+      var pd = props.padding || [0, 0, 0, 0];
+      panel.appendChild(mark('padding', field(t('props.padding'), h('div', { class: 'row' }, [0, 1, 2, 3].map(function (k) {
+        return numberInput(pd[k] || 0, function (n) {
+          var q = (props.padding || [0, 0, 0, 0]).slice();
+          q[k] = Math.max(0, Math.round(n));
+          set('padding', q, true);
+        }, { min: 0 });
+      })))));
+      var opaque = h('input', { type: 'checkbox', checked: props.opaque !== false });
+      opaque.addEventListener('change', function () { set('opaque', opaque.checked); });
+      panel.appendChild(mark('opaque', h('div', { class: 'field check' }, [h('label', {}, [opaque, t('props.opaque')])])));
     }
-    var el = sel[0];
-    var type = C.TYPES[el.type];
-    panel.appendChild(h('h2', {}, [h('span', { class: 'kind-tag', text: (PRESET_GLYPH[presetOf(el)] || GLYPH[el.type]) + ' ' }), typeTitle(el)]));
+  }
+
+  function geometryFields(panel, el) {
     var name = h('input', { type: 'text', value: el.name });
     name.addEventListener('input', function () { change(function () { el.name = name.value; }, { coalesce: 'name:' + el.id, parts: ['overlay', 'layers'] }); });
     panel.appendChild(field(t('props.name'), name));
@@ -1085,76 +1348,142 @@
     panel.appendChild(field(t('props.size'), h('div', { class: 'row' }, [
       numberInput(el.w, function (v) { setGeom(el, 'w', v); }, { min: 1 }), numberInput(el.h, function (v) { setGeom(el, 'h', v); }, { min: 1 }),
     ])));
-    var mainSet = false;
-    type.fields.forEach(function (f) {
-      var key = f[0], kind = f[1], v = el.props[key];
-      // Some fields are for one variant only: a masthead has no brand.
-      if (f[3] && el.props[f[3][0]] !== f[3][1]) return;
-      var input;
-      if (kind === 'textarea' || kind === 'string') {
-        input = h(kind === 'textarea' ? 'textarea' : 'input', { type: 'text', value: v || '', rows: kind === 'textarea' ? Math.min(Math.max(String(v || '').split('\n').length, 3), 14) : null, spellcheck: 'false' });
-        if (kind === 'textarea') input.value = v || '';
-        // Lines of a list, keys and facts are lines of the screen: no wrapping.
-        if (key === 'items' || key === 'keys' || key === 'facts') input.setAttribute('wrap', 'off');
-        if (!mainSet) { input.setAttribute('data-main', ''); mainSet = true; }
-        input.addEventListener('keydown', function (e) {
-          // A tab in a list or in facts is part of the text.
-          if (e.key === 'Tab' && kind === 'textarea' && (key === 'items' || key === 'facts')) {
-            e.preventDefault();
-            var s0 = input.selectionStart;
-            input.value = input.value.slice(0, s0) + '\t' + input.value.slice(input.selectionEnd);
-            input.selectionStart = input.selectionEnd = s0 + 1;
-            setProp(el, key, input.value, true);
-          }
-        });
-        input.addEventListener('input', function () { setProp(el, key, input.value, true); });
-        var wrap = h('div', {}, [input, HINTS[key] ? h('div', { class: 'style-note', text: t(HINTS[key]) }) : null]);
-        panel.appendChild(field(label(key), wrap));
-      } else if (kind === 'number') {
-        input = numberInput(v, function (n) { setProp(el, key, n, true); }, { step: key === 'fraction' || key === 'phase' ? '0.05' : '1' });
-        panel.appendChild(field(label(key), input));
-      } else if (kind === 'bool') {
-        input = h('input', { type: 'checkbox', checked: !!v });
-        input.addEventListener('change', function () { setProp(el, key, input.checked); });
-        panel.appendChild(h('div', { class: 'field check' }, [h('label', {}, [input, label(key)])]));
-      } else if (kind === 'select') {
-        input = h('select');
-        f[2].forEach(function (o) { var op = h('option', { value: o, text: optionLabel(key, o) }); if (o === v) op.selected = true; input.appendChild(op); });
-        input.addEventListener('change', function () { setProp(el, key, input.value); });
-        panel.appendChild(field(label(key), input));
-      } else if (kind === 'style') {
-        panel.appendChild(field(label(key), styleSelect(v, function (n) { setProp(el, key, n); })));
-      } else if (kind === 'readonly') {
-        panel.appendChild(field(label(key), h('div', { class: 'style-note', text: String(v || '') })));
-      }
-    });
-    if (el.type !== 'capture') {
-      var p = el.props.padding || [0, 0, 0, 0];
-      panel.appendChild(field(t('props.padding'), h('div', { class: 'row' }, [0, 1, 2, 3].map(function (k) {
-        return numberInput(p[k] || 0, function (n) {
-          change(function () { var q = (el.props.padding || [0, 0, 0, 0]).slice(); q[k] = Math.max(0, Math.round(n)); el.props.padding = q; }, { coalesce: 'pad:' + el.id + k, parts: ['canvas'] });
-        }, { min: 0 });
-      }))));
-      var opaque = h('input', { type: 'checkbox', checked: el.props.opaque !== false });
-      opaque.addEventListener('change', function () { setProp(el, 'opaque', opaque.checked); });
-      panel.appendChild(h('div', { class: 'field check' }, [h('label', {}, [opaque, t('props.opaque')])]));
-    }
+  }
+
+  function flagFields(panel, el) {
     ['locked', 'hidden'].forEach(function (flag) {
       var cb = h('input', { type: 'checkbox', checked: el[flag] });
       cb.addEventListener('change', function () { change(function () { el[flag] = cb.checked; }); });
       panel.appendChild(h('div', { class: 'field check' }, [h('label', {}, [cb, t('props.' + flag)])]));
     });
+  }
+
+  function renderProps() {
+    var panel = $('#panel-props');
+    panel.innerHTML = '';
+    var sel = selected();
+    if (!sel.length) {
+      if (state.comp) renderComponentProps(panel, compById(state.comp));
+      else renderScreenProps(panel);
+      return;
+    }
+    if (sel.length > 1) {
+      panel.appendChild(h('h2', { text: t('props.many', { n: sel.length }) }));
+      panel.appendChild(arrangeButtons());
+      panel.appendChild(h('p', { class: 'hint', text: t('align.toScreen') }));
+      return;
+    }
+    var el = sel[0];
+    if (el.type === 'instance') { renderInstanceProps(panel, el); return; }
+    panel.appendChild(h('h2', {}, [h('span', { class: 'kind-tag', text: (PRESET_GLYPH[presetOf(el)] || GLYPH[el.type]) + ' ' }), typeTitle(el)]));
+    geometryFields(panel, el);
+    renderFields(panel, el.type, el.props, function (key, value, typing) {
+      change(function () { el.props[key] = value; }, { coalesce: typing ? 'prop:' + el.id + ':' + key : null, parts: ['canvas', 'overlay', 'layers'] });
+    });
+    flagFields(panel, el);
     panel.appendChild(h('h2', { text: t('arrange.title') }));
     panel.appendChild(arrangeButtons());
     panel.appendChild(h('p', { class: 'hint', text: t('props.styleHint') }));
   }
+
+  // renderInstanceProps shows an instance: its parent, and the fields of
+  // each part with what the instance overrides marked; a change here is
+  // an override, ↺ gives the parent's value back.
+  function renderInstanceProps(panel, el) {
+    var comp = compById(el.props.component);
+    panel.appendChild(h('h2', {}, [h('span', { class: 'kind-tag comp', text: '◇ ' }), t('inst.of', { name: comp ? comp.name : el.props.component })]));
+    if (!comp) { panel.appendChild(h('p', { class: 'notice', text: t('inst.missing') })); flagFields(panel, el); return; }
+    if (comp.code) panel.appendChild(h('div', { class: 'code-note', text: comp.code }));
+    var ov = el.props.overrides || {};
+    var n = 0;
+    Object.keys(ov).forEach(function (k) { n += Object.keys(ov[k]).length; });
+    panel.appendChild(h('div', { class: 'buttons-row inst-acts' }, [
+      h('button', { text: t('inst.edit'), onclick: function () { editComponent(comp.id); } }),
+      h('button', { text: t('inst.reset') + (n ? ' (' + n + ')' : ''), disabled: !n, onclick: function () { resetOverrides(el); } }),
+      h('button', { text: t('inst.detach'), onclick: function () { detachSelected(); } }),
+    ]));
+    geometryFields(panel, el);
+    comp.parts.forEach(function (p) {
+      var type = C.partType(lib(), p);
+      if (comp.parts.length > 1) panel.appendChild(h('h3', { text: t('inst.part', { name: p.name }) }));
+      var mine = ov[p.id] || {};
+      var props = C.partProps(lib(), comp, p, mine);
+      renderFields(panel, type, props, function (key, value, typing) {
+        setOverride(el, p.id, key, value, typing);
+      }, {
+        over: function (key) { return key in mine; },
+        reset: function (key) { resetOverride(el, p.id, key); },
+      });
+    });
+    flagFields(panel, el);
+    panel.appendChild(h('h2', { text: t('arrange.title') }));
+    panel.appendChild(arrangeButtons());
+  }
+
+  function setOverride(el, pid, key, value, typing) {
+    change(function () {
+      var comp = compById(el.props.component);
+      var p = comp && comp.parts.filter(function (x) { return x.id === pid; })[0];
+      var base = p ? C.partProps(lib(), comp, p, {}) : {};
+      var ov = el.props.overrides || (el.props.overrides = {});
+      var o = ov[pid] || (ov[pid] = {});
+      // A value the parent has is no override.
+      if (JSON.stringify(base[key]) === JSON.stringify(value)) delete o[key];
+      else o[key] = value;
+      if (!Object.keys(o).length) delete ov[pid];
+    }, { coalesce: typing ? 'over:' + el.id + ':' + pid + ':' + key : null, parts: typing ? ['canvas', 'overlay', 'components'] : ['canvas', 'overlay', 'panel', 'components'] });
+  }
+
+  function resetOverride(el, pid, key) {
+    change(function () {
+      var ov = el.props.overrides || {};
+      if (ov[pid]) { delete ov[pid][key]; if (!Object.keys(ov[pid]).length) delete ov[pid]; }
+    });
+  }
+
+  function resetOverrides(el) {
+    change(function () { el.props.overrides = {}; });
+    status(t('status.reset'));
+  }
+
+  // renderComponentProps shows the parent being edited, with nothing
+  // of it selected: its name, its code, its size and where it is used.
+  function renderComponentProps(panel, comp) {
+    panel.appendChild(h('h2', {}, [h('span', { class: 'kind-tag comp', text: '◇ ' }), t('comp.editing')]));
+    panel.appendChild(h('p', { class: 'hint', text: t('comp.pageHint') }));
+    var name = h('input', { type: 'text', value: comp.name });
+    name.addEventListener('input', function () { change(function () { comp.name = name.value; }, { coalesce: 'cname:' + comp.id, parts: ['tabs', 'components'] }); });
+    panel.appendChild(field(t('comp.name'), name));
+    var code = h('input', { type: 'text', value: comp.code || '', spellcheck: 'false' });
+    code.addEventListener('input', function () { change(function () { comp.code = code.value; }, { coalesce: 'ccode:' + comp.id, parts: [] }); });
+    panel.appendChild(field(t('comp.code'), code));
+    if (comp.role === 'badge') panel.appendChild(h('p', { class: 'hint', text: t('comp.badgeNote', { word: comp.match }) }));
+    else if (comp.role) panel.appendChild(h('p', { class: 'hint', text: t('comp.roleNote', { role: t('comp.role.' + comp.role) }) }));
+    panel.appendChild(field(t('comp.size'), h('div', { class: 'row' }, [
+      numberInput(comp.w, function (v) { resize(v, comp.h); }, { min: 1, max: 400 }), h('span', { class: 'times', text: '×' }),
+      numberInput(comp.h, function (v) { resize(comp.w, v); }, { min: 1, max: 200 }),
+    ])));
+    var used = C.usage(doc(), comp.id);
+    panel.appendChild(h('h2', { text: t('comp.usedOn') + ' · ' + usesText(used.length) }));
+    var list = h('div', { class: 'used-on' });
+    used.forEach(function (s) {
+      list.appendChild(h('button', { text: s.name, onclick: function () { state.comp = null; switchScreen(s.id, true); } }));
+    });
+    panel.appendChild(list);
+    panel.appendChild(h('div', { class: 'buttons-row' }, [
+      h('button', { text: '← ' + t('comp.back'), onclick: function () { leaveComponent(); } }),
+      h('button', { text: t('comp.delete'), onclick: function () { deleteComponent(comp.id); } }),
+    ]));
+  }
+
+  function usesText(n) { return n === 0 ? t('comp.usesNone') : n === 1 ? t('comp.usesOne') : t('comp.usesN', { n: n }); }
 
   function arrangeButtons() {
     var b = function (action, label, title) { return h('button', { text: label, title: t(title), onclick: function () { act(action); } }); };
     return h('div', { class: 'buttons-row' }, [
       b('front', '⤒', 'arrange.front'), b('forward', '△', 'arrange.forward'), b('backward', '▽', 'arrange.backward'), b('back', '⤓', 'arrange.back'),
       b('duplicate', '⎘', 'arrange.duplicate'), b('group', '⧉', 'arrange.group'), b('ungroup', '⧈', 'arrange.ungroup'),
-      b('lock', '🔒', 'arrange.lock'), b('hide', '◌', 'arrange.hide'), b('delete', '⌫', 'arrange.delete'),
+      b('lock', '🔒', 'arrange.lock'), b('hide', '◌', 'arrange.hide'), b('component', '◇', 'arrange.component'), b('delete', '⌫', 'arrange.delete'),
     ]);
   }
 
@@ -1177,8 +1506,10 @@
   }
 
   function resize(cols, rows) {
-    cols = Math.max(10, Math.min(400, Math.round(cols)));
-    rows = Math.max(5, Math.min(200, Math.round(rows)));
+    // A parent may be as small as a cell; a screen is a terminal.
+    var lo = state.comp ? [1, 1] : [10, 5];
+    cols = Math.max(lo[0], Math.min(400, Math.round(cols)));
+    rows = Math.max(lo[1], Math.min(200, Math.round(rows)));
     var s = screen();
     change(function () { s.cols = cols; s.rows = rows; }, { coalesce: 'size:' + s.id, parts: ['canvas', 'overlay', 'tabs', 'sizebar'] });
   }
@@ -1211,9 +1542,11 @@
 
   function openComment(id, flash) {
     var found = null;
-    doc().screens.forEach(function (s) { s.comments.forEach(function (c) { if (c.id === id) found = { s: s, c: c }; }); });
+    places().forEach(function (s) { s.comments.forEach(function (c) { if (c.id === id) found = { s: s, c: c }; }); });
     if (!found) return;
-    if (found.s.id !== state.screenId) { state.screenId = found.s.id; state.sel = []; zoomFit(); }
+    if (found.s.isComponent) {
+      if (state.comp !== found.s.component.id) { state.comp = found.s.component.id; state.sel = []; zoomFit(); }
+    } else if (found.s.id !== state.screenId || state.comp) { state.comp = null; state.screenId = found.s.id; state.sel = []; zoomFit(); }
     state.activeComment = id;
     if (found.c.anchor.element && byId(found.c.anchor.element)) state.sel = [found.c.anchor.element];
     if (flash) {
@@ -1244,7 +1577,7 @@
     panel.innerHTML = '';
     var d = doc();
     var open = 0;
-    d.screens.forEach(function (s) { s.comments.forEach(function (c) { if (!c.resolved) open++; }); });
+    places().forEach(function (s) { s.comments.forEach(function (c) { if (!c.resolved) open++; }); });
     $('#comment-count').textContent = open ? String(open) : '';
 
     var filters = h('div', { class: 'filters' });
@@ -1282,7 +1615,7 @@
     }
 
     var shown = 0;
-    d.screens.forEach(function (s) {
+    places().forEach(function (s) {
       if (!state.allScreens && s.id !== screen().id) return;
       s.comments.forEach(function (c, i) {
         if (state.commentFilter === 'open' && c.resolved) return;
@@ -1301,7 +1634,7 @@
           h('div', { class: 'where' }, [
             h('span', { class: 'badge', text: String(i + 1) }),
             h('span', { text: anchorLabel(s, c) }),
-            state.allScreens ? h('span', { class: 'screen-tag', text: '· ' + s.name }) : null,
+            state.allScreens ? h('span', { class: 'screen-tag', text: '· ' + (s.isComponent ? t('comments.onComponent', { name: s.name }) : s.name) }) : null,
           ]),
         ].concat(c.thread.map(function (m) {
           return h('div', { class: 'msg' }, [h('span', { class: 'who', text: m.author || t('comments.someone') }), h('span', { class: 'when', text: when(m.at) }), h('div', { class: 'text', text: m.text })]);
@@ -1354,6 +1687,8 @@
     if (has('canvas') && !state.preview) drawCanvas();
     if (has('overlay')) renderOverlay();
     if (has('layers')) renderLayers();
+    if (has('components')) renderComponents();
+    else if (has('panel')) { markTabs(); $$('#components li').forEach(function (li) { li.classList.toggle('lit', li.dataset.comp === litComp()); }); }
     if (has('panel') || all) renderProps();
     if (has('comments') || all) renderComments();
     if (has('sizebar') || all) renderSizeBar();
@@ -1402,7 +1737,7 @@
     var canvas = document.createElement('canvas');
     canvas.width = Math.round(s.cols * CW * scale);
     canvas.height = Math.round(s.rows * CH * scale);
-    var grid = C.render(s, { mode: doc().theme, assets: doc().assets });
+    var grid = C.render(s, { mode: doc().theme, assets: doc().assets, lib: lib() });
     drawGrid(canvas.getContext('2d'), grid, scale, doc().theme);
     var name = slug(s.name) + '.png';
     canvas.toBlob(function (blob) { download(name, blob); status(t('status.exported', { name: name })); });
@@ -1436,6 +1771,8 @@
       case 'duplicate': duplicateSelected(); break;
       case 'delete': deleteSelected(); break;
       case 'lock': toggleFlag('locked'); break;
+      case 'component': makeComponentOfSelection(); break;
+      case 'detach': detachSelected(); break;
       case 'hide': toggleFlag('hidden'); break;
     }
   }
@@ -1451,6 +1788,8 @@
     if (mod && (k === 'z' || k === 'Z')) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
     if (mod && k === 'y') { e.preventDefault(); redo(); return; }
     if (mod && k === 'd') { e.preventDefault(); duplicateSelected(); return; }
+    if (mod && e.altKey && e.code === 'KeyK') { e.preventDefault(); makeComponentOfSelection(); return; }
+    if (mod && e.altKey && e.code === 'KeyB') { e.preventDefault(); detachSelected(); return; }
     if (mod && (k === 'g' || k === 'G')) { e.preventDefault(); group(!e.shiftKey); return; }
     if (mod && k === 'a') { e.preventDefault(); state.sel = screen().elements.filter(function (x) { return !x.hidden && !x.locked; }).map(function (x) { return x.id; }); refresh(['overlay', 'layers', 'panel']); return; }
     if (mod && (k === ']' || k === '}')) { e.preventDefault(); arrange(e.altKey ? 'front' : 'forward'); return; }
@@ -1459,6 +1798,7 @@
     if (k === 'Escape') {
       if (state.preview) togglePreview(false);
       else if (state.draft) { state.draft = null; refresh(['overlay', 'comments']); }
+      else if (state.comp && !state.sel.length) leaveComponent();
       else { state.sel = []; state.activeComment = null; state.tool = 'select'; refresh(['overlay', 'layers', 'panel', 'comments']); }
       return;
     }
@@ -1504,6 +1844,7 @@
     stage.addEventListener('dragover', function (e) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
     stage.addEventListener('drop', function (e) {
       var data = e.dataTransfer.getData('text/plain') || '';
+      if (data.indexOf('comp:') === 0) { e.preventDefault(); addInstance(data.slice(5), cellAt(e)); return; }
       if (data.indexOf('broom:') !== 0) return;
       e.preventDefault();
       addElement(data.slice(6), cellAt(e));
@@ -1566,7 +1907,8 @@
     if (restored) status(t('status.restored'));
     else autosave();
     // For tests and the curious: the page's state.
-    window.BroomDesigner = { state: state, history: history, change: change, refresh: refresh, act: act, importText: importText, loadText: loadText, fileText: fileText };
+    window.BroomDesigner = { state: state, history: history, change: change, refresh: refresh, act: act, importText: importText, loadText: loadText, fileText: fileText,
+      editComponent: editComponent, leaveComponent: leaveComponent, addInstance: addInstance, switchScreen: switchScreen, screen: screen, undo: undo, redo: redo, brief: function () { return C.brief(doc()); } };
   }
 
   start();

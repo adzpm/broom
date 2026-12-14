@@ -22,21 +22,91 @@ every change is kept in the browser at once.
 The page speaks English or Russian, as the browser does; the button at the
 top right switches.
 
+## Components
+
+broom draws its screens from a few shared pieces: the title bar, the key
+hints at the foot, the rows of a tree, the badges, the progress lane. In
+the designer each of them is a **component**, a parent, listed on the left
+under **Components**, and the screens are made of **instances** of them.
+Change a parent and every screen that uses it changes at once, as a
+change to the Go code that draws it would.
+
+![The Group row component: every tree on every screen draws its top rows with it](designer/components.png)
+
+The components that come with the designer, each with the code that
+draws it (`code` in the file; the page's tests check that the file and
+the functions are there):
+
+| Component | Drawn by | Where |
+|---|---|---|
+| Title bar | `internal/shell/frame.go`: `App.titleBar` (`Theme.BrandRule`) | every screen but the home screens and the wide ones |
+| Masthead | `internal/shell/frame.go`: `App.masthead`, `mastheadLines` | the home screens and the wide ones |
+| Key hints | `internal/shell/frame.go`: `App.footer` (`Theme.Chip`) | the foot of a screen without a masthead |
+| Tree list | `internal/ui/tree_view.go`: `Tree.View` | junk cleanup, uninstall, large files, duplicates, startup, undo, the rules |
+| List row | `internal/ui/tree_view.go`: `Tree.renderRow` | every row of every tree |
+| Group row | `internal/ui/tree_view.go`: `Tree.renderRow` (`Theme.Title` at the top) | the rows at the top of a tree |
+| Cursor band | `internal/ui/theme.go`: `Theme.Selected` (`Theme.Band`) | the row under the cursor of a tree |
+| Badge: CAUTION, IN USE, CHECK FIRST, PARTLY READABLE, NO ACCESS, STAYS, TAGS DIFFER, RUNNING, LOADED, NOT LOADED, DISABLED, BROKEN, LABEL CLASH, UNREADABLE | `internal/ui/tree_view.go`: `Tree.tone` (`Theme.Upper`) | the rows that say it |
+| Module menu | `internal/shell/home.go`: `App.moduleLines`, `App.band`, `App.bandUnder` | the home screens |
+| Settings rows | `internal/settings/view.go`: `Screen.viewMain` | the settings |
+| Rule | `internal/ui/theme.go`: `Theme.Line` | the lines across a screen |
+| Totals | `internal/ui/flow_view.go`: `Flow.totalsLines` | the line of the selection under a tree |
+| Progress lane | `internal/ui/lane.go`: `Theme.Lane` | scanning |
+| Share bar | `internal/ui/theme.go`: `Theme.Bar` | (none yet: disk usage draws its bars in its rows) |
+| Big number | `internal/ui/big.go`: `Theme.Big` | scanning, and in the headline |
+| Big buttons | `internal/ui/theme.go`: `Theme.Buttons` | every confirmation |
+| Headline with a big number | `internal/ui/flow_view.go`: `Flow.viewConfirm`, `Flow.viewSummary`, `Flow.big` | the confirmation and the summary of a clean-up |
+
+A tree is drawn row by row with the parents of its rows: the row under
+the cursor by **Cursor band**, a row at the top by **Group row**, the
+others by **List row**, and a badge by the **Badge** of its word. So a
+change to Group row (its label in another style, say) shows in every
+tree; a change to the CAUTION badge (its word or its style) on every row
+that says it.
+
+- **Edit a parent**: click it in Components (or **Edit the parent** on an
+  instance). The canvas shows the parent alone, under a violet tab: its
+  parts are elements like any other, so its styles, size, padding, its
+  parts and where they stand all change as on a screen, and undo takes
+  every change back. The panel says which Go code draws it and lists the
+  screens that use it. Comments pin to a parent as to a screen. `Esc` or
+  × goes back to the screens.
+- **Where a parent is used**: the pointer over a parent in Components,
+  a parent being edited, or a selected instance light up the tabs of the
+  screens that use it, and its instances on the screen, in violet. The
+  number after a parent is how many screens use it.
+- **An instance** shows its parent at the top of the panel. What is
+  changed on it (the title of a screen, its rows, which row is focused)
+  is an **override**: marked with a violet dot, and given back to the
+  parent with ↺; **Reset all overrides** gives all of them back.
+  Everything not overridden follows the parent. An instance can be made
+  wider or narrower than its parent: a part that reaches the right or the
+  bottom edge of the parent stretches with it (a title bar on a screen of
+  120 columns).
+- **Detach** (⌥⌘B) turns an instance into the plain elements it draws,
+  overrides included; a parent of several parts gives a group.
+- **Make a component** (⌥⌘K, or ◇ in the bar over the canvas) of the
+  selection: it becomes a new parent, and the selection one instance of
+  it. ＋ on a parent, or dragging it onto the screen, puts an instance
+  there.
+
+![An instance of Title bar with its title overridden; the screens that use it are lit](designer/instance.png)
+
 ## Using it
 
 - **Screens** are the tabs over the canvas. `+` adds one, `⎘` duplicates the
   current one, `🗑` deletes it (undo brings it back). Double-click a tab to
   rename it, drag it to reorder. The size of a screen is set over the canvas:
   80×24, 100×30, 120×40, or any other.
-- **Elements** are on the left: click one to add it where there is room,
-  or drag it onto the screen. They are broom's own parts, drawn as broom
-  draws them now:
+- **Elements** are on the left, under the components: click one to add
+  it where there is room, or drag it onto the screen. They are plain
+  elements, not shared: broom's own parts, drawn as broom draws them now:
   - the **title bar**, one line in capitals over the brand rule, and the
     **masthead**, the tall top with a line of air, the facts on the left
     and the keys in columns at the right edge (broom has no logo and no
     mascot, and a screen whose masthead holds the keys has no line of key
     hints at its foot);
-  - text, a **list with badges**, whose cursor is a band over the row and
+  - text, a **tree list**, a tree of broom row by row, a **list with badges**, whose cursor is a band over the row and
     whose badges (`CAUTION`, `IN USE`, `NO ACCESS`) stand at the right edge
     of the row against the count and the size, and a **menu with a
     two-row band**, as on the main screen, where the band spans the item
@@ -58,7 +128,9 @@ top right switches.
   element from the top down, and lock and hide them; a locked element is
   picked there, not on the canvas.
 - **Properties** of the selected element are on the right: its text, size
-  and place in cells, padding, styles and what its type draws. Styles are
+  and place in cells, padding, styles and what its type draws (the style
+  of each of its pieces, too: the title and the status of a title bar,
+  the keys of the key hints, the digits of a big number). Styles are
   the names of the Bristle theme (`internal/ui/theme.go`): `text`, `muted`,
   `faint`, `title`, `accent`, `hot`, `warn`, `bad`, `good`, `key`, `rule`,
   and `grad` (the gradient of headings), `band` (the cursor's band) and
@@ -97,9 +169,16 @@ access to files, downloads it instead. **File → Open** (⌘O) reads one.
 with the designer, or a file from the tests of `internal/screens` or `scripts/screens.sh`
 (`.ans` with colors, or the plain `.txt` of `docs/screens`).
 
-**Export → Brief** writes a Markdown file for whoever builds the screens:
-for each screen, its text as a terminal shows it, every element with its
-place, size and properties, and the open comments with their replies.
+**Export → Brief** writes a Markdown file for whoever builds the screens.
+It puts the changes to the components first, each as one change to the
+Go code: *Change Title bar in `internal/shell/frame.go`: affects 31
+screens*, with what changed (``titleStyle`: `grad` → `hot``), the
+screens, and the comments on the parent. Then each screen: its text as a
+terminal shows it, what the design changed on it besides its components
+(against the screen it was imported from: an override, an element moved,
+added or removed), every element with its place, size and properties (of
+an instance, what it overrides), and the open comments with their
+replies.
 **Export → Screen** writes a PNG of the current screen.
 
 ## Captures
@@ -151,25 +230,36 @@ To add a screen to the list, put its name (a name of `scripts/screens.sh
 --list`) in `order` and run `task designer:update`.
 
 An import recognizes broom's parts in a capture: the title bar or the
-masthead with its keys, the key hints of a footer, separators, a list with
-the cursor's band and the badges of its rows, a menu with its two-row band,
-big buttons, big digits and the progress lane. It keeps one only when it
-draws exactly what was captured; everything else becomes text, with its
-styles.
+masthead with its keys, the key hints of a footer, separators, a tree
+row by row (its checkboxes, levels, badges, counts and sizes), a list
+with the cursor's band, a menu with its two-row band, big buttons, big
+digits and the progress lane. It keeps one only when it draws exactly
+what was captured; everything else becomes text, with its styles. Then
+what a component draws becomes an instance of it, with what is the
+screen's own as overrides, each only where the screen then draws exactly
+as before. The page's tests check that every capture, rebuilt from the
+shipped components and their instances, draws again as broom drew it,
+character for character.
 
 ## The design file
 
 A design file is JSON; `tools/designer/design.schema.json` is its JSON
-Schema. Version 3 (see below for the older ones):
+Schema. Version 4 (see below for the older ones):
 
 ```json
 {
  "format": "broom-design",
- "version": 3,
+ "version": 4,
  "title": "broom screens",
  "theme": "dark",
  "created": "2026-12-13T10:00:00.000Z",
  "modified": "2026-12-13T11:30:00.000Z",
+ "components": [
+  { "id": "k-titlebar", "name": "Title bar", "code": "internal/shell/frame.go: App.titleBar (Theme.BrandRule)", "w": 80, "h": 2,
+    "parts": [ { "id": "p1", "type": "header", "name": "Title bar", "x": 0, "y": 0, "w": 80, "h": 2,
+      "props": { "variant": "bar", "brand": "broom", "title": "Junk cleanup", "badge": "Sandbox", "status": "Scanned in 0.0s", "rule": true, "titleStyle": "grad" } } ],
+    "comments": [] }
+ ],
  "screens": [
   {
    "id": "s1",
@@ -178,9 +268,9 @@ Schema. Version 3 (see below for the older ones):
    "rows": 24,
    "source": "docs/screens/02-review.txt",
    "elements": [
-    { "id": "e1", "type": "header", "name": "Title bar", "x": 0, "y": 0, "w": 80, "h": 2,
+    { "id": "e1", "type": "instance", "name": "Title bar", "x": 0, "y": 0, "w": 80, "h": 2,
       "locked": false, "hidden": false, "group": null,
-      "props": { "variant": "bar", "brand": "broom", "title": "Junk cleanup", "badge": "Sandbox", "status": "scanned in 0.0s", "rule": true } }
+      "props": { "component": "k-titlebar", "overrides": { "p1": { "status": "Confirm" } } } }
    ],
    "comments": [
     { "id": "c1", "anchor": { "element": "e1" }, "resolved": false,
@@ -194,6 +284,19 @@ Schema. Version 3 (see below for the older ones):
 }
 ```
 
+- `components` are the parents. Each is a small screen of its own: `w`
+  and `h`, and `parts`, elements placed in its box (their ids are the
+  component's own: `p1`, `p2`). `code` names the Go code that draws it.
+  `role` marks the parents a tree draws its rows with (`row`, `group`,
+  `cursor`, and `badge` with the word it draws in `match`). A component
+  keeps its comments, pinned to its parts or its cells, as a screen does.
+- An element of type `instance` draws its parent: `props.component` is
+  the parent's id, `props.overrides` what it changes, by part and
+  property (`{ "p1": { "title": "Confirm" } }`); the rest is the parent's.
+  Its box may differ from the parent's: a part that reaches the right or
+  bottom edge of the parent stretches with it. A part of a parent may be
+  an instance of another (the big number of the headline); an override
+  of it goes to that parent's first part.
 - Positions and sizes are whole cells: `x` from the left and `y` from the
   top, both from 0. `elements` are drawn in order, so a later one covers an
   earlier one.
@@ -202,15 +305,19 @@ Schema. Version 3 (see below for the older ones):
 
   | type | props |
   |---|---|
-  | `header` | `variant` (`bar`, one line all in capitals, or `masthead`, under a line of air), for the bar `brand`, `title`, `badge`, `status`; for the masthead `facts` (a line each: label, tab, value) and `keys` (in columns of four at the right edge); `rule` (the brand rule under it: the bar has one, the masthead has not) |
+  | `header` | `variant` (`bar`, one line all in capitals, or `masthead`, under a line of air), for the bar `brand`, `title`, `badge`, `status` and their styles `brandStyle`, `titleStyle`, `badgeStyle`, `statusStyle`; for the masthead `facts` (a line each: label, tab, value) and `keys` (in columns of four at the right edge), and `labelStyle`, `factStyle`, `keyStyle`, `descStyle`; `rule` (the brand rule under it: the bar has one, the masthead has not) and `ruleStyle` |
   | `text` | `text`, `style`, `bold`, `underline`, `align`, `wrap` |
+  | `tree` | `items`, a row each: the checkbox (`◼`, `◻`, `◧`, or `·` for a row that cannot be picked), a blank, two blanks a level, `▾ ` or `▸ ` for a group (two blanks for a row), the label; then after tabs the badge, the count of a group and the size: `◻   ▸ Trash⇥caution⇥2 items⇥5.3 MB`. `cursor` (from 0; -1 none), `countWidth` and `sizeWidth` (the columns of `Tree.renderRow`). The styles of its rows are those of List row, Group row and Cursor band; a badge draws as the Badge of its word, or in the style it is marked with (`{bad:unreadable}`), else muted |
+  | `row` | one row of a tree, `item` as above, and the tokens a tree takes from it: `labelStyle`, `disabledStyle`, `markerStyle`, `boxAll`, `boxNone`, `boxSome`, `boxBlocked`, `countStyle`, `sizeStyle`, `bandStyle` and `pointer` (of the cursor's row, with `focused`) |
+  | `badge` | `text` (put in capitals), `style` |
+  | `instance` | `component`, `overrides` |
   | `list` | `items` (a line each: `label`, or `label⇥measures`, or `label⇥badge⇥measures`; see below), `cursor` (from 0), `cursorStyle` (`band`, a band over the row; `pill`, the two-row band of the main screen, which goes on over an indented line under the cursor's item; `none`), `style`, `rightStyle` (of the measures) |
-  | `progress` | `variant` (`lane`, the solid bar of progress that grows by eighths over a faint track, or `bar`, a thin line for a share), `fraction` (0 to 1) |
-  | `buttons` | `yesKey`, `yes`, `noKey`, `no`, `phase` |
-  | `bignum` | `value`, as broom formats it: `≈ 83 MB` |
+  | `progress` | `variant` (`lane`, the solid bar of progress that grows by eighths over a faint track, or `bar`, a thin line for a share), `fraction` (0 to 1), `fillStyle`, `trackStyle` |
+  | `buttons` | `yesKey`, `yes`, `noKey`, `no`, `phase`, `yesStyle`, `noStyle`, `frameStyle` |
+  | `bignum` | `value`, as broom formats it: `≈ 83 MB`; `digitStyle`, `unitStyle`, `signStyle` |
   | `box` | `border` (`normal`, `rounded`, `thick`, `double`, `block`, `hidden`), `borderStyle`, `title`, `titleStyle`, `text`, `style`, `align`, `wrap` |
   | `separator` | `char`, `style`, `orientation` |
-  | `keyhints` | `keys` (a line each: the key, a space, what it does), `variant` (`chips` or `column`) |
+  | `keyhints` | `keys` (a line each: the key, a space, what it does), `variant` (`chips` or `column`), `keyStyle`, `descStyle` |
   | `checkbox` | `variant` (`checkbox` or `toggle`), `state` (`on`, `off`, `some`), `label`, `value`, `labelWidth`, `focused` |
   | `capture` | `asset` (an id in `assets`), `source`, `dim` |
 
@@ -247,3 +354,11 @@ time, when the file is opened (the next save writes the new version):
   user's own is left as it was. Elements, positions and comments are not
   touched, and the title bar, the progress lane and the two-row band are
   drawn as broom draws them whatever version the file is.
+- **3 → 4**: broom's parts are components. The design gets the
+  components that ship with the designer, and its screens are made of
+  them, as an import makes a captured screen: a list that is a tree of
+  broom becomes a tree (holding the same words in the same colors, set
+  out as broom sets a tree today, so a badge may move to where broom puts
+  it), and what a component draws becomes an instance of it, each only
+  where the screen then draws exactly as before. What is not shared stays
+  as it was; comments stay on what they were pinned to.

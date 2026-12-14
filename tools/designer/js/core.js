@@ -7,7 +7,7 @@
 
   var THEME = root.BROOM_THEME;
   var FORMAT = 'broom-design';
-  var VERSION = 3;
+  var VERSION = 4;
 
   // ---------------------------------------------------------------
   // Text measure: cells per character as a terminal counts them.
@@ -310,6 +310,14 @@
     return style(el.props.style || fallback || 'text', { bold: el.props.bold, underline: el.props.underline });
   }
 
+  // paint draws plain text in one style of the theme: the gradient and
+  // the band along the ramp, as Theme.Grad and Theme.Band do, the others
+  // in their color. It returns the column after the text.
+  function paint(p, x, y, text, name, phase, light) {
+    if (name === 'grad' || name === 'band') return p.grad(x, y, text, phase || 0, name === 'band', light);
+    return p.text(x, y, escapeMarkup(text), style(name || 'text'));
+  }
+
   // drawLines draws lines of markup into the inner box, aligned and
   // wrapped as the element asks.
   function drawLines(p, el, lines, st, top) {
@@ -410,8 +418,11 @@
     header: {
       label: 'Header',
       size: [80, 2],
-      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~  {warn:SANDBOX}\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', rule: true },
-      fields: [['variant', 'select', ['bar', 'masthead']], ['brand', 'string', null, ['variant', 'bar']], ['title', 'string', null, ['variant', 'bar']], ['badge', 'string', null, ['variant', 'bar']], ['status', 'string', null, ['variant', 'bar']], ['facts', 'textarea', null, ['variant', 'masthead']], ['keys', 'textarea', null, ['variant', 'masthead']], ['rule', 'bool']],
+      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~  {warn:SANDBOX}\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', rule: true,
+        brandStyle: 'band', titleStyle: 'grad', badgeStyle: 'warn', statusStyle: 'muted', labelStyle: 'hot', factStyle: 'text', keyStyle: 'chip', descStyle: 'muted', ruleStyle: 'grad' },
+      fields: [['variant', 'select', ['bar', 'masthead']], ['brand', 'string', null, ['variant', 'bar']], ['title', 'string', null, ['variant', 'bar']], ['badge', 'string', null, ['variant', 'bar']], ['status', 'string', null, ['variant', 'bar']], ['facts', 'textarea', null, ['variant', 'masthead']], ['keys', 'textarea', null, ['variant', 'masthead']], ['rule', 'bool'],
+        ['brandStyle', 'style', null, ['variant', 'bar']], ['titleStyle', 'style', null, ['variant', 'bar']], ['badgeStyle', 'style', null, ['variant', 'bar']], ['statusStyle', 'style', null, ['variant', 'bar']],
+        ['labelStyle', 'style', null, ['variant', 'masthead']], ['factStyle', 'style', null, ['variant', 'masthead']], ['keyStyle', 'style', null, ['variant', 'masthead']], ['descStyle', 'style', null, ['variant', 'masthead']], ['ruleStyle', 'style']],
       draw: function (p, el) {
         var w = el.w, P = el.props;
         // The masthead: a line of air, then four lines.
@@ -421,8 +432,8 @@
           var widest = 0, fw = 0;
           facts.forEach(function (f) { widest = Math.max(widest, textWidth(upper(f[0]))); });
           facts.slice(0, 4).forEach(function (f, y) {
-            p.text(1, 1 + y, escapeMarkup(upper(f[0])), style('hot'));
-            fw = Math.max(fw, p.text(1 + widest + 1, 1 + y, f[1], style('text')) - 1);
+            paint(p, 1, 1 + y, upper(f[0]), P.labelStyle || 'hot');
+            fw = Math.max(fw, p.text(1 + widest + 1, 1 + y, f[1], style(P.factStyle || 'text')) - 1);
           });
           // The keys, in columns of four set against the right edge
           // (shell.mastheadLines).
@@ -441,21 +452,21 @@
           widths.forEach(function (cw, c) {
             for (var r = 0; r < 4 && c * 4 + r < keys.length; r++) {
               var it = keys[c * 4 + r];
-              var end = p.text(kx, 1 + r, escapeMarkup(' ' + it.key + ' '), style('chip'));
-              p.text(end + 1, 1 + r, escapeMarkup(it.desc), style('muted'));
+              var end = paint(p, kx, 1 + r, ' ' + it.key + ' ', P.keyStyle || 'chip');
+              paint(p, end + 1, 1 + r, it.desc, P.descStyle || 'muted');
             }
             kx += cw + 3;
           });
         } else {
           // The title bar: all of it in capitals.
-          var x = p.grad(0, 0, ' ' + upper(P.brand || 'broom') + ' ', 0, true) + 1;
-          if (P.title) x = p.grad(x + 1, 0, upper(P.title), 0, false);
+          var x = paint(p, 0, 0, ' ' + upper(P.brand || 'broom') + ' ', P.brandStyle || 'band') + 1;
+          if (P.title) x = paint(p, x + 1, 0, upper(P.title), P.titleStyle || 'grad');
           var right = [];
-          if (P.badge) right = right.concat(parseMarkup(escapeMarkup(upper(P.badge)), style('warn')), parseMarkup('  ', style('plain')));
-          right = right.concat(parseMarkup(escapeMarkup(upper(P.status || '')), style('muted')), parseMarkup(' ', style('plain')));
+          if (P.badge) right = right.concat(parseMarkup(escapeMarkup(upper(P.badge)), style(P.badgeStyle || 'warn')), parseMarkup('  ', style('plain')));
+          right = right.concat(parseMarkup(escapeMarkup(upper(P.status || '')), style(P.statusStyle || 'muted')), parseMarkup(' ', style('plain')));
           p.chars(w - charsWidth(right), 0, right);
         }
-        if (P.rule) p.grad(0, bottom, repeat('▀', w), 0, false);
+        if (P.rule) paint(p, 0, bottom, repeat('▀', w), P.ruleStyle || 'grad');
       },
     },
     text: {
@@ -506,8 +517,8 @@
     progress: {
       label: 'Progress bar',
       size: [72, 1],
-      props: { variant: 'lane', fraction: 0.4 },
-      fields: [['variant', 'select', ['lane', 'bar']], ['fraction', 'number']],
+      props: { variant: 'lane', fraction: 0.4, fillStyle: 'grad', trackStyle: 'faint' },
+      fields: [['variant', 'select', ['lane', 'bar']], ['fraction', 'number'], ['fillStyle', 'style'], ['trackStyle', 'style']],
       draw: function (p, el) {
         var ib = inner(el), f = Math.min(Math.max(+el.props.fraction || 0, 0), 1);
         var width = ib.w;
@@ -517,45 +528,51 @@
           // (ui.Theme.Lane).
           var solid = repeat('█', whole), filled = whole;
           if (part > 0 && whole < width) { solid += EIGHTHS[part]; filled++; }
-          p.grad(ib.x, ib.y, solid, 0, false);
-          p.text(ib.x + filled, ib.y, repeat('▁', width - filled), style('faint'));
+          paint(p, ib.x, ib.y, solid, el.props.fillStyle || 'grad');
+          paint(p, ib.x + filled, ib.y, repeat('▁', width - filled), el.props.trackStyle || 'faint');
           return;
         }
         var full = repeat('━', whole), used = whole;
         if (part > 0 && whole < width) { full += PARTIALS[part]; used++; }
-        p.grad(ib.x, ib.y, full, 0, false);
-        p.text(ib.x + used, ib.y, repeat('─', width - used), style('faint'));
+        paint(p, ib.x, ib.y, full, el.props.fillStyle || 'grad');
+        paint(p, ib.x + used, ib.y, repeat('─', width - used), el.props.trackStyle || 'faint');
       },
     },
     buttons: {
       label: 'Big buttons',
       size: [35, 3],
-      props: { yesKey: 'y', yes: 'Clean now', noKey: 'n', no: 'Go back', phase: 0 },
-      fields: [['yesKey', 'string'], ['yes', 'string'], ['noKey', 'string'], ['no', 'string'], ['phase', 'number']],
+      props: { yesKey: 'y', yes: 'Clean now', noKey: 'n', no: 'Go back', phase: 0, yesStyle: 'grad', noStyle: 'text', frameStyle: 'muted' },
+      fields: [['yesKey', 'string'], ['yes', 'string'], ['noKey', 'string'], ['no', 'string'], ['phase', 'number'], ['yesStyle', 'style'], ['noStyle', 'style'], ['frameStyle', 'style']],
       draw: function (p, el) {
         var P = el.props, ph = +P.phase || 0;
         var yes = ' ' + P.yesKey + '  ' + upper(P.yes) + ' ';
         var no = ' ' + P.noKey + '  ' + upper(P.no) + ' ';
         var yw = textWidth(yes), nw = textWidth(no);
-        var m = style('muted');
-        p.grad(0, 0, '┏' + repeat('━', yw) + '┓', ph);
-        p.grad(0, 1, '┃', ph);
-        p.grad(1, 1, yes, ph, true);
-        p.grad(1 + yw, 1, '┃', ph + 0.5);
-        p.grad(0, 2, '┗' + repeat('━', yw) + '┛', ph);
+        // The button that acts is in the gradient (or its style), its
+        // label a band of it; the other is framed in a quiet line.
+        var ys = P.yesStyle || 'grad', fs = P.frameStyle || 'muted';
+        var Y = function (x, y, s, phase, band) {
+          if (ys === 'grad') return p.grad(x, y, s, phase, band);
+          return p.text(x, y, escapeMarkup(s), band ? Object.assign(style(ys), { reverse: true }) : style(ys));
+        };
+        Y(0, 0, '┏' + repeat('━', yw) + '┓', ph);
+        Y(0, 1, '┃', ph);
+        Y(1, 1, yes, ph, true);
+        Y(1 + yw, 1, '┃', ph + 0.5);
+        Y(0, 2, '┗' + repeat('━', yw) + '┛', ph);
         var nx = yw + 2 + 3;
-        p.text(nx, 0, '┌' + repeat('─', nw) + '┐', m);
-        p.text(nx, 1, '│', m);
-        p.text(nx + 1, 1, escapeMarkup(no), style('text'));
-        p.text(nx + 1 + nw, 1, '│', m);
-        p.text(nx, 2, '└' + repeat('─', nw) + '┘', m);
+        paint(p, nx, 0, '┌' + repeat('─', nw) + '┐', fs);
+        paint(p, nx, 1, '│', fs);
+        paint(p, nx + 1, 1, no, P.noStyle || 'text');
+        paint(p, nx + 1 + nw, 1, '│', fs);
+        paint(p, nx, 2, '└' + repeat('─', nw) + '┘', fs);
       },
     },
     bignum: {
       label: 'Big number',
       size: [16, 3],
-      props: { value: '≈ 83 MB' },
-      fields: [['value', 'string']],
+      props: { value: '≈ 83 MB', digitStyle: 'grad', unitStyle: 'title', signStyle: 'muted' },
+      fields: [['value', 'string'], ['digitStyle', 'style'], ['unitStyle', 'style'], ['signStyle', 'style']],
       draw: function (p, el) {
         var size = el.props.value || '';
         var sign = '';
@@ -565,13 +582,13 @@
         var rows = ['', '', ''];
         for (var k = 0; k < num.length; k++) {
           var g = bigGlyph(num.charAt(k));
-          if (!g) { p.text(0, 2, escapeMarkup((sign + ' ' + size).trim()), style('title')); return; }
+          if (!g) { paint(p, 0, 2, (sign + ' ' + size).trim(), el.props.unitStyle || 'title'); return; }
           for (var r = 0; r < 3; r++) rows[r] += g[r] + ' ';
         }
         var x0 = 0;
-        if (sign) { p.text(0, 1, escapeMarkup(sign), style('muted')); x0 = textWidth(sign) + 1; }
-        for (var y = 0; y < 3; y++) p.grad(x0, y, rows[y], 0, false);
-        p.text(x0 + textWidth(rows[2]), 2, escapeMarkup(unit), style('title'));
+        if (sign) { paint(p, 0, 1, sign, el.props.signStyle || 'muted'); x0 = textWidth(sign) + 1; }
+        for (var y = 0; y < 3; y++) paint(p, x0, y, rows[y], el.props.digitStyle || 'grad');
+        paint(p, x0 + textWidth(rows[2]), 2, unit, el.props.unitStyle || 'title');
       },
     },
     box: {
@@ -625,8 +642,8 @@
     keyhints: {
       label: 'Key hints',
       size: [80, 1],
-      props: { keys: '↑/k up\n↓/j down\nenter open\n? help\nq quit', variant: 'chips', padding: [0, 0, 0, 1] },
-      fields: [['keys', 'textarea'], ['variant', 'select', ['chips', 'column']]],
+      props: { keys: '↑/k up\n↓/j down\nenter open\n? help\nq quit', variant: 'chips', padding: [0, 0, 0, 1], keyStyle: 'chip', descStyle: 'muted' },
+      fields: [['keys', 'textarea'], ['variant', 'select', ['chips', 'column']], ['keyStyle', 'style'], ['descStyle', 'style']],
       draw: function (p, el) {
         var ib = inner(el);
         var items = keyItems(el.props.keys);
@@ -634,15 +651,15 @@
           var kw = 0;
           items.forEach(function (it) { kw = Math.max(kw, textWidth(it.key) + 2); });
           items.forEach(function (it, i) {
-            p.text(ib.x, ib.y + i, escapeMarkup(' ' + it.key + ' '), style('chip'));
-            p.text(ib.x + kw + 1, ib.y + i, escapeMarkup(it.desc), style('text'));
+            paint(p, ib.x, ib.y + i, ' ' + it.key + ' ', el.props.keyStyle || 'chip');
+            paint(p, ib.x + kw + 1, ib.y + i, it.desc, 'text');
           });
           return;
         }
         var chars = [];
         items.forEach(function (it, i) {
           if (i) chars = chars.concat(parseMarkup('  ', style('plain')));
-          chars = chars.concat(parseMarkup(escapeMarkup(' ' + it.key + ' '), style('chip')), parseMarkup(' ', style('plain')), parseMarkup(escapeMarkup(it.desc), style('muted')));
+          chars = chars.concat(parseMarkup(escapeMarkup(' ' + it.key + ' '), style(el.props.keyStyle || 'chip')), parseMarkup(' ', style('plain')), parseMarkup(escapeMarkup(it.desc), style(el.props.descStyle || 'muted')));
         });
         if (charsWidth(chars) > ib.w) chars = fitChars(chars, ib.w);
         p.chars(ib.x, ib.y, chars);
@@ -673,6 +690,56 @@
         }
         p.chars(ib.x, ib.y, fitChars(parseMarkup(text, st), ib.w));
       },
+    },
+    tree: {
+      label: 'Tree',
+      size: [80, 6],
+      props: { items: '◧ ▾ System junk\t\t14 items\t42 MB\n◧   ▸ Application caches\t\t8 items\t36 MB\n◼   ▸ Application logs\t\t3 items\t680 kB\n◻   ▸ Trash\tcaution\t2 items\t5.3 MB\n◧ ▾ Browsers\t\t9 items\t14 MB\n◻   ▸ Chrome history\tcaution\t2 items\t934 kB', cursor: 0, countWidth: 11, sizeWidth: 8 },
+      fields: [['items', 'textarea'], ['cursor', 'number'], ['countWidth', 'number'], ['sizeWidth', 'number']],
+      // Each row is drawn in the tokens of its parent in the library:
+      // the cursor's row by Cursor band, a row at the top by Group row,
+      // the others by List row; a badge by the Badge of its word.
+      draw: function (p, el, ctx) {
+        var ib = inner(el);
+        var lib = ctx.lib;
+        var row = roleProps(lib, 'row'), group = roleProps(lib, 'group'), band = roleProps(lib, 'cursor');
+        var cursor = el.props.cursor === undefined ? 0 : +el.props.cursor;
+        (el.props.items || '').split('\n').forEach(function (line, i) {
+          if (i >= ib.h) return;
+          var it = treeItem(line);
+          var tok = Object.assign({}, it.depth === 0 ? group : row, { countWidth: el.props.countWidth, sizeWidth: el.props.sizeWidth });
+          if (i === cursor) tok = Object.assign(tok, { focused: true, bandStyle: band.bandStyle, pointer: band.pointer });
+          drawTreeRow(p, ib.x, ib.y + i, ib.w, it, tok, lib);
+        });
+      },
+    },
+    row: {
+      label: 'Tree row',
+      size: [80, 1],
+      props: { item: '◻   ▸ Trash\tcaution\t2 items\t5.3 MB', focused: false, labelStyle: 'text', disabledStyle: 'muted', markerStyle: 'muted', boxAll: 'good', boxNone: 'muted', boxSome: 'accent', boxBlocked: 'muted', countStyle: 'muted', sizeStyle: 'text', bandStyle: 'band', pointer: '', countWidth: 11, sizeWidth: 8, gap: 2 },
+      fields: [['item', 'string'], ['focused', 'bool'], ['labelStyle', 'style'], ['disabledStyle', 'style'], ['markerStyle', 'style'], ['boxAll', 'style'], ['boxNone', 'style'], ['boxSome', 'style'], ['boxBlocked', 'style'], ['countStyle', 'style'], ['sizeStyle', 'style'], ['bandStyle', 'style'], ['pointer', 'string'], ['countWidth', 'number'], ['sizeWidth', 'number'], ['gap', 'number']],
+      draw: function (p, el, ctx) {
+        var ib = inner(el);
+        drawTreeRow(p, ib.x, ib.y, ib.w, treeItem(el.props.item || ''), el.props, ctx.lib);
+      },
+    },
+    badge: {
+      label: 'Badge',
+      size: [12, 1],
+      props: { text: 'caution', style: 'warn' },
+      fields: [['text', 'string'], ['style', 'style']],
+      draw: function (p, el) {
+        var ib = inner(el);
+        p.chars(ib.x, ib.y, fitChars(upperChars(parseMarkup(escapeMarkup(el.props.text || ''), style(el.props.style || 'warn'))), ib.w));
+      },
+    },
+    instance: {
+      label: 'Instance',
+      size: [20, 1],
+      props: { component: '', overrides: {} },
+      fields: [],
+      // An instance draws its parent's parts: render expands it first.
+      draw: function () {},
     },
     capture: {
       label: 'Captured screen',
@@ -710,6 +777,7 @@
     { id: 'titlebar', label: 'Title bar', type: 'header', size: [80, 2], props: { variant: 'bar' } },
     { id: 'masthead', label: 'Masthead with keys', type: 'header', size: [80, 5], props: { variant: 'masthead', rule: false, keys: '↑/k up\n↓/j down\nenter open\ns settings\n? help\nq quit' } },
     { id: 'text', label: 'Text', type: 'text' },
+    { id: 'tree', label: 'Tree list', type: 'tree' },
     { id: 'list', label: 'List with badges', type: 'list' },
     { id: 'menu', label: 'Menu, two-row band', type: 'list', size: [80, 6], props: { cursorStyle: 'pill', items: '01  Junk cleanup\n    {muted:Caches, logs, Trash, browser data and developer leftovers}\n{faint:02}  Uninstall applications\n{faint:03}  Large and old files\n{faint:04}  Duplicate files' } },
     { id: 'lane', label: 'Progress lane', type: 'progress', props: { variant: 'lane' } },
@@ -748,6 +816,289 @@
   }
 
   // ---------------------------------------------------------------
+  // The rows of a tree, as Tree.renderRow draws them.
+
+  // BOXES name the token of each checkbox (tree_view.go).
+  var BOXES = { '◼': 'boxAll', '◻': 'boxNone', '◧': 'boxSome', '·': 'boxBlocked' };
+
+  // treeItem reads a row of a tree as the designer writes it: the
+  // checkbox, a blank, two cells a level, the marker of a group (▾ open,
+  // ▸ closed) or two blanks, the label; then after tabs the badge, the
+  // count of a group and the size.
+  function treeItem(line) {
+    var f = (line || '').split('\t');
+    var gs = graphemes(f[0]);
+    var box = gs[0] || ' ';
+    var rest = gs.slice(2).join('');
+    var n = /^ */.exec(rest)[0].length;
+    var mark = rest.charAt(n);
+    var it = { box: box, badge: f[1] || '', count: f[2] || '', size: f[3] || '' };
+    if ((mark === '▾' || mark === '▸') && rest.charAt(n + 1) === ' ') {
+      it.group = true;
+      it.depth = Math.floor(n / 2);
+      it.marker = mark + ' ';
+      it.label = rest.slice(n + 2);
+    } else {
+      it.group = false;
+      it.depth = Math.max(Math.floor((n - 2) / 2), 0);
+      it.marker = '  ';
+      it.label = rest.slice(Math.min(2 * it.depth + 2, n));
+    }
+    return it;
+  }
+
+  function padLeftText(s, w) { return repeat(' ', w - textWidth(s)) + s; }
+
+  // badgeLook is how a badge of a row draws: a word marked with a style
+  // ({bad:no access}) draws in it; otherwise the Badge of the library
+  // whose word it is gives its text and style; a word without one is
+  // muted, as Tree.tone has it.
+  function badgeLook(word, lib) {
+    var m = /^\{([a-z]+):(.*)\}$/.exec(word);
+    if (m && styleNames().indexOf(m[1]) >= 0) return { text: m[2], style: m[1] };
+    var c = badgeComponent(lib, word);
+    if (c) return { text: c.parts[0].props.text || word, style: c.parts[0].props.style || 'muted' };
+    return { text: word, style: 'muted' };
+  }
+
+  // treeRowChars lays out a row as Tree.renderRow does, in the tokens of
+  // its parent, as styled characters exactly width wide.
+  function treeRowChars(it, width, T, lib) {
+    var lead = ' ' + it.box + ' ' + repeat('  ', it.depth) + it.marker;
+    var count = it.count ? padLeftText(it.count, T.countWidth | 0) : '';
+    var size = it.size ? padLeftText(it.size, T.sizeWidth | 0) : '';
+    var right = count + (count && size ? '  ' : '') + size;
+    var sep = right ? 1 : 0;
+    var room = width - textWidth(lead) - textWidth(right) - sep;
+    var gap = T.gap === undefined ? 2 : T.gap | 0;
+    var labelRoom = room;
+    var badge = [];
+    if (it.badge) {
+      var b = badgeLook(it.badge, lib);
+      badge = upperChars(parseMarkup(escapeMarkup(b.text), style(b.style)));
+      var most = Math.max(room - gap, 0);
+      if (charsWidth(badge) > most) badge = most > 0 ? fitChars(badge, most) : [];
+      labelRoom = Math.max(room - charsWidth(badge) - gap, 0);
+    }
+    var plain = style('plain');
+    var labelStyle = it.depth > 0 && !it.group && it.box === '·' ? T.disabledStyle : T.labelStyle;
+    var out = parseMarkup(' ', plain)
+      .concat(parseMarkup(escapeMarkup(it.box), style(T[BOXES[it.box]] || 'muted')))
+      .concat(parseMarkup(' ' + repeat('  ', it.depth), plain))
+      .concat(parseMarkup(escapeMarkup(it.marker), style(T.markerStyle || 'muted')))
+      .concat(labelRoom > 0 ? fitChars(parseMarkup(escapeMarkup(it.label), style(labelStyle || 'text')), labelRoom) : []);
+    if (badge.length) out = out.concat(fitChars([], room - labelRoom - charsWidth(badge)), badge);
+    if (sep) out = out.concat(parseMarkup(' ', plain));
+    if (count) out = out.concat(parseMarkup(escapeMarkup(count), style(T.countStyle || 'muted')));
+    if (count && size) out = out.concat(parseMarkup('  ', plain));
+    if (size) out = out.concat(parseMarkup(escapeMarkup(size), style(T.sizeStyle || 'text')));
+    return out;
+  }
+
+  // drawTreeRow draws a row; the cursor's is one band over the width,
+  // its own colors gone (Theme.Selected), with the pointer in its first
+  // cell.
+  function drawTreeRow(p, x, y, width, it, T, lib) {
+    var chars = treeRowChars(it, width, T, lib);
+    if (!T.focused) { p.chars(x, y, fitChars(chars, width)); return; }
+    var line = fitChars(parseMarkup(escapeMarkup(chars.map(function (c) { return c.g; }).join('')), style('plain')), width).map(function (c) { return c.g; }).join('');
+    if (T.pointer && line.charAt(0) === ' ') line = T.pointer + line.slice(1);
+    paint(p, x, y, line, T.bandStyle || 'band');
+  }
+
+  // ---------------------------------------------------------------
+  // Components: the parts of broom that every screen shares, each as it
+  // is drawn by one place in the Go code. A component (a parent) is a
+  // small screen of its own: its parts are elements, placed in its box.
+  // A screen holds instances of it; an instance keeps what it changes
+  // (overrides, by part and property) and takes the rest from the
+  // parent, so that a change to the parent shows on every screen.
+
+  function part(id, type, w, h, props, over) {
+    var t = TYPES[type];
+    var el = { id: id, type: type, name: t.label, x: 0, y: 0, w: w, h: h, locked: false, hidden: false, group: null, props: Object.assign(clone(t.props), props || {}) };
+    return Object.assign(el, over || {});
+  }
+
+  function component(id, name, code, w, h, parts, extra) {
+    // The part of a parent of one part is named after it.
+    if (parts.length === 1 && parts[0].name === TYPES[parts[0].type].label) parts[0].name = name;
+    return Object.assign({ id: id, name: name, code: code, w: w, h: h, parts: parts, comments: [] }, extra || {});
+  }
+
+  // BADGES are the words broom puts on rows that its screens show, with
+  // their tones (ToneWarn, ToneBad, ToneMuted of internal/ui/tree.go), as
+  // the modules set them: internal/ui/flow.go (junk cleanup), dupes,
+  // large, startup.
+  var BADGES = [
+    ['caution', 'warn'], ['in use', 'warn'], ['check first', 'warn'], ['partly readable', 'warn'], ['no access', 'bad'],
+    ['stays', 'muted'], ['tags differ', 'warn'],
+    ['running', 'muted'], ['loaded', 'muted'], ['not loaded', 'muted'], ['disabled', 'warn'], ['broken', 'bad'], ['label clash', 'bad'], ['unreadable', 'bad'],
+  ];
+
+  // library makes the components the designer ships with, a fresh copy.
+  function library() {
+    var tree = 'internal/ui/tree_view.go';
+    var lib = [
+      component('k-titlebar', 'Title bar', 'internal/shell/frame.go: App.titleBar (Theme.BrandRule)', 80, 2,
+        [part('p1', 'header', 80, 2, { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'Sandbox', status: 'Scanned in 0.0s', rule: true })]),
+      component('k-masthead', 'Masthead', 'internal/shell/frame.go: App.masthead, mastheadLines', 80, 5,
+        [part('p1', 'header', 80, 5, { variant: 'masthead', rule: false, keys: '↑/k up\n↓/j down\nenter open\ns settings\n? help\nq quit' })]),
+      component('k-keyhints', 'Key hints', 'internal/shell/frame.go: App.footer (Theme.Chip)', 80, 1,
+        [part('p1', 'keyhints', 80, 1, { keys: 'space select\nenter expand\n/ filter\nc clean selected\n? help' })]),
+      component('k-tree', 'Tree list', tree + ': Tree.View', 80, 6, [part('p1', 'tree', 80, 6, {})]),
+      component('k-row', 'List row', tree + ': Tree.renderRow', 80, 1,
+        [part('p1', 'row', 80, 1, { item: '◻   ▸ Trash\tcaution\t2 items\t5.3 MB' })], { role: 'row' }),
+      component('k-group', 'Group row', tree + ': Tree.renderRow (a row at the top: Theme.Title)', 80, 1,
+        [part('p1', 'row', 80, 1, { item: '◧ ▾ System junk\t\t14 items\t42 MB', labelStyle: 'title' })], { role: 'group' }),
+      component('k-cursor', 'Cursor band', 'internal/ui/theme.go: Theme.Selected (Theme.Band)', 80, 1,
+        [part('p1', 'row', 80, 1, { item: '◼   ▸ Application logs\t\t3 items\t680 kB', focused: true })], { role: 'cursor' }),
+    ];
+    BADGES.forEach(function (b) {
+      lib.push(component('k-badge-' + b[0].replace(/ /g, '-'), 'Badge: ' + upper(b[0]), tree + ': Tree.tone (Theme.Upper)', Math.max(textWidth(b[0]), 4), 1,
+        [part('p1', 'badge', Math.max(textWidth(b[0]), 4), 1, { text: b[0], style: b[1] })], { role: 'badge', match: b[0] }));
+    });
+    lib.push(
+      component('k-menu', 'Module menu', 'internal/shell/home.go: App.moduleLines, App.band, App.bandUnder', 80, 8,
+        [part('p1', 'list', 80, 8, clone(presetProps('menu')))]),
+      component('k-settings', 'Settings rows', 'internal/settings/view.go: Screen.viewMain', 80, 8,
+        [part('p1', 'list', 80, 8, { cursorStyle: 'band', style: 'plain', cursor: 0, items: '    Language                               ‹ Automatic (English) ›\n    Motion                                 Automatic\n    Large files: at least                  100 MB' })]),
+      component('k-rule', 'Rule', 'internal/ui/theme.go: Theme.Line', 80, 1, [part('p1', 'separator', 80, 1, { char: '─', style: 'faint' })]),
+      component('k-totals', 'Totals', 'internal/ui/flow_view.go: Flow.totalsLines', 80, 2, [
+        part('p1', 'separator', 80, 1, { char: '▔', style: 'faint' }, { name: 'Rule' }),
+        part('p2', 'text', 79, 1, { text: '{band: ≈ 83 MB }  SELECTED 21 OF 39', style: 'title', opaque: false }, { name: 'Selection', x: 1, y: 1 }),
+      ]),
+      component('k-lane', 'Progress lane', 'internal/ui/lane.go: Theme.Lane', 72, 1, [part('p1', 'progress', 72, 1, { variant: 'lane' })]),
+      component('k-bar', 'Share bar', 'internal/ui/theme.go: Theme.Bar', 16, 1, [part('p1', 'progress', 16, 1, { variant: 'bar', fraction: 0.6 })]),
+      component('k-bignum', 'Big number', 'internal/ui/big.go: Theme.Big', 16, 3, [part('p1', 'bignum', 16, 3, {})]),
+      component('k-buttons', 'Big buttons', 'internal/ui/theme.go: Theme.Buttons', 35, 3, [part('p1', 'buttons', 35, 3, {})]),
+      component('k-headline', 'Headline with a big number', 'internal/ui/flow_view.go: Flow.viewConfirm, Flow.viewSummary, Flow.big', 76, 4, [
+        part('p1', 'text', 76, 1, { text: 'CLEAN 21 ITEMS {muted:·} {title:≈ 83 MB}', style: 'grad', opaque: false }, { name: 'Headline' }),
+        part('p2', 'instance', 76, 3, { component: 'k-bignum', overrides: {} }, { name: 'Big number', y: 1 }),
+      ])
+    );
+    return lib;
+  }
+
+  function presetProps(id) {
+    var pr = PRESETS.filter(function (x) { return x.id === id; })[0];
+    return pr ? pr.props || {} : {};
+  }
+
+  var shippedLib = null;
+  // defaultLib is the shipped library, for drawing without a design.
+  function defaultLib() { return shippedLib || (shippedLib = library()); }
+
+  function findComponent(lib, id) {
+    lib = lib || defaultLib();
+    for (var i = 0; i < lib.length; i++) if (lib[i].id === id) return lib[i];
+    return null;
+  }
+
+  // roleComponent is the parent a tree draws its rows with; a design
+  // that has lost it draws with the shipped one.
+  function roleComponent(lib, role) {
+    var libs = [lib || defaultLib(), defaultLib()];
+    for (var k = 0; k < libs.length; k++) {
+      for (var i = 0; i < libs[k].length; i++) if (libs[k][i].role === role && libs[k][i].parts.length) return libs[k][i];
+    }
+    return null;
+  }
+
+  function badgeComponent(lib, word) {
+    lib = lib || defaultLib();
+    var w = (word || '').toLowerCase();
+    for (var i = 0; i < lib.length; i++) if (lib[i].role === 'badge' && lib[i].match === w && lib[i].parts.length) return lib[i];
+    return null;
+  }
+
+  // roleProps are the tokens a tree takes from a parent of the library.
+  function roleProps(lib, role) {
+    var c = roleComponent(lib, role);
+    return Object.assign(clone(TYPES.row.props), c ? c.parts[0].props : {});
+  }
+
+  // expand replaces the instances among elements with the parts of their
+  // parents, placed in the instance's box: a part that reaches the right
+  // or the bottom edge of its parent stretches with the instance. Each
+  // part takes the parent's props with the instance's overrides on top.
+  // A part may itself be an instance (a parent inside a parent): the
+  // overrides of the outer instance for it go to its first part.
+  function expand(els, lib, depth, via) {
+    var out = [];
+    depth = depth || 0;
+    els.forEach(function (el) {
+      if (el.type !== 'instance') { out.push(via ? Object.assign({}, el, { via: via }) : el); return; }
+      var comp = findComponent(lib, el.props.component);
+      if (!comp || depth > 4) return;
+      var ov = el.props.overrides || {};
+      var dw = el.w - comp.w, dh = el.h - comp.h;
+      var path = (via || []).concat([comp.id]);
+      var parts = comp.parts.map(function (p) {
+        var r = {
+          id: el.id + '/' + p.id, type: p.type, name: p.name, part: p.id, instance: el.id,
+          x: el.x + p.x, y: el.y + p.y,
+          w: Math.max(p.w + (p.x + p.w >= comp.w ? dw : 0), 1), h: Math.max(p.h + (p.y + p.h >= comp.h ? dh : 0), 1),
+          locked: el.locked, hidden: el.hidden || p.hidden, group: null,
+          props: Object.assign({}, p.props, p.type === 'instance' ? {} : ov[p.id] || {}),
+        };
+        if (p.type === 'instance') {
+          var inner = findComponent(lib, p.props.component);
+          var innerOv = clone(p.props.overrides || {});
+          if (inner && inner.parts[0] && ov[p.id]) innerOv[inner.parts[0].id] = Object.assign(innerOv[inner.parts[0].id] || {}, ov[p.id]);
+          r.props = { component: p.props.component, overrides: innerOv };
+        }
+        return r;
+      });
+      expand(parts, lib, depth + 1, path).forEach(function (r) { out.push(r); });
+    });
+    return out;
+  }
+
+  // partProps are the props a part of an instance draws with: the
+  // parent's, the overrides over them. For a part that is an instance
+  // itself, they are those of the first part of its parent.
+  function partProps(lib, comp, p, ov) {
+    if (p.type !== 'instance') return Object.assign(clone(TYPES[p.type].props), p.props, ov || {});
+    var inner = findComponent(lib, p.props.component);
+    if (!inner || !inner.parts[0]) return {};
+    var ip = inner.parts[0];
+    return Object.assign(clone(TYPES[ip.type].props), ip.props, (p.props.overrides || {})[ip.id] || {}, ov || {});
+  }
+
+  // partType is the type a part of an instance draws as.
+  function partType(lib, p) {
+    if (p.type !== 'instance') return p.type;
+    var inner = findComponent(lib, p.props.component);
+    return inner && inner.parts[0] ? inner.parts[0].type : 'text';
+  }
+
+  // uses counts where each parent shows on a screen: its instances, the
+  // parents it is a part of, and for the parents a tree draws with (List
+  // row, Group row, Cursor band, the Badges), every tree that does.
+  function uses(screen, lib) {
+    var n = {};
+    var add = function (id) { n[id] = (n[id] || 0) + 1; };
+    expand(screen.elements, lib).forEach(function (el) {
+      (el.via || []).forEach(add);
+      if (el.type !== 'tree') return;
+      ['row', 'group', 'cursor'].forEach(function (r) { var c = roleComponent(lib, r); if (c) add(c.id); });
+      var seen = {};
+      (el.props.items || '').split('\n').forEach(function (l) {
+        var b = treeItem(l).badge;
+        var c = b && badgeComponent(lib, b);
+        if (c && !seen[c.id]) { seen[c.id] = true; add(c.id); }
+      });
+    });
+    return n;
+  }
+
+  // usage lists the screens a parent shows on.
+  function usage(doc, id) {
+    return doc.screens.filter(function (s) { return uses(s, doc.components)[id]; });
+  }
+
+  // ---------------------------------------------------------------
   // Rendering a screen.
 
   // render draws the elements of a screen into a grid, bottom first.
@@ -757,13 +1108,14 @@
     opts = opts || {};
     var mode = opts.mode || 'dark';
     var grid = makeGrid(screen.cols, screen.rows);
-    screen.elements.forEach(function (el) {
-      if (el.hidden || (opts.skip && opts.skip[el.id])) return;
+    var lib = opts.lib || defaultLib();
+    expand(screen.elements, lib).forEach(function (el) {
+      if (el.hidden || (opts.skip && (opts.skip[el.id] || opts.skip[el.instance]))) return;
       var t = TYPES[el.type];
       if (!t) return;
       var p = painter(grid, { x: el.x, y: el.y, w: el.w, h: el.h }, mode, el.type === 'capture' && el.props.dim && opts.dimCaptures !== false, el.props.opaque === false);
       if (el.props.opaque !== false && el.type !== 'capture') p.clear();
-      t.draw(p, el, { assets: opts.assets || {} });
+      t.draw(p, el, { assets: opts.assets || {}, lib: lib });
     });
     return grid;
   }
@@ -1061,7 +1413,7 @@
             var drawn = alone.cells[vy * W + vx].ch, seen = grid.cells[vy * W + vx].ch;
             // The pointer of a capture drawn for NO_COLOR is the
             // band's: the designer draws the band alone.
-            if (drawn !== seen && !(seen === THEME.pointer && drawn === ' ' && type === 'list')) return null;
+            if (drawn !== seen && !(seen === THEME.pointer && drawn === ' ' && (type === 'list' || type === 'tree'))) return null;
           }
         }
       }
@@ -1102,7 +1454,7 @@
         else if (!title && !s0) title = word;
       }
       if (!title && !badge && !status && parts.length) { title = parts[0] || ''; status = parts.slice(1).join(' '); }
-      add('header', 0, 0, W, 2, { variant: 'bar', brand: brand || 'broom', title: cap(title), badge: cap(badge), status: status, rule: true }, 'Title bar');
+      add('header', 0, 0, W, 2, { variant: 'bar', brand: (brand || 'broom').toLowerCase(), title: cap(title), badge: cap(badge), status: cap(status), rule: true }, 'Title bar');
       top = 2;
     } else if (H > 5 && blank(0) && /^ \S/.test(text(1))) {
       // A masthead: a line of air, then the facts and the keys.
@@ -1269,6 +1621,9 @@
       var y0 = ly, y1 = ly + 1;
       while (y0 - 1 >= top && !blank(y0 - 1) && !claimed[y0 - 1].some(Boolean)) y0--;
       while (y1 < bottom && !blank(y1) && !claimed[y1].some(Boolean)) y1++;
+      // A tree of broom, row by row; if it is not one, a list.
+      var tree = pill ? null : treeOf(grid, rows, y0, y1, ly, mode, opts.lib);
+      if (tree && add('tree', 0, y0, W, y1 - y0, tree, 'Tree')) { ly = y1 - 1; continue; }
       // Columns set against the right edge become the part after a
       // tab, so that they stay there when the list is resized; other
       // rows are kept as they are.
@@ -1345,6 +1700,100 @@
     var rank = { capture: 0, text: 1 };
     els.sort(function (a, b) { return (rank[a.type] === undefined ? 2 : rank[a.type]) - (rank[b.type] === undefined ? 2 : rank[b.type]); });
     return { elements: els, mode: mode };
+  }
+
+  // treeOf reads the rows y0..y1 of a captured screen as a tree of
+  // broom (Tree.renderRow), with the cursor's band on row ly. It returns
+  // the props of a tree that draws those rows again, cell for cell and
+  // in their colors, or null.
+  // Loose, the rows need only hold the same characters in the same
+  // order and colors: a file of an older designer may have set a badge
+  // apart from where broom sets it.
+  function treeOf(grid, rows, y0, y1, ly, mode, lib, loose) {
+    var W = grid.cols;
+    var parsed = [], tones = {};
+    for (var y = y0; y < y1; y++) {
+      var row = rows[y];
+      var line = rowText(row, 0, W).replace(/\s+$/, '');
+      var cursor = y === ly;
+      if (!(line.charAt(0) === ' ' || (cursor && line.charAt(0) === (THEME.pointer || ' '))) || !BOXES[line.charAt(1)] || line.charAt(2) !== ' ') return null;
+      var rest = line.slice(3);
+      var n = /^ */.exec(rest)[0].length;
+      var group = (rest.charAt(n) === '▾' || rest.charAt(n) === '▸') && rest.charAt(n + 1) === ' ';
+      var leadEnd = 3 + (group ? n + 2 : Math.min(2 * Math.max(Math.floor((n - 2) / 2), 0) + 2, n));
+      var body = line.slice(leadEnd);
+      var size = '', count = '', badge = '', tone = null;
+      var m = / +(\d[\d.,]* ?(?:B|kB|KB|MB|GB|TB|PB))$/.exec(body);
+      if (m && m.index > 0) { size = m[1]; body = body.slice(0, m.index); }
+      if (group) {
+        m = / +(\d[\d.,]* \S+)$/.exec(body);
+        if (m && m.index > 0) { count = m[1]; body = body.slice(0, m.index); }
+      }
+      // A badge: words in capitals at the end of the label's room, two
+      // blanks or more from it, in a tone (the cursor's row has none).
+      m = /^(.*?\S) {2,}((?:[^\s\da-z]+ )*[^\s\da-z]+)$/.exec(body);
+      if (m && m[2] !== m[2].toLowerCase()) {
+        var bx = leadEnd + textWidth(m[1]) + (body.length - m[1].length - m[2].length);
+        tone = cursor ? null : row[bx].st;
+        if (cursor || tone === 'warn' || tone === 'bad' || tone === 'muted' || tone === 'accent') {
+          badge = m[2].toLowerCase();
+          body = m[1];
+          if (tone) tones[badge] = tone;
+        }
+      }
+      parsed.push({ lead: line.slice(1, leadEnd) + body.replace(/\s+$/, ''), badge: badge, tone: tone, count: count, size: size });
+    }
+    var items = parsed.map(function (r) {
+      var b = r.badge;
+      if (b) {
+        var tone = r.tone || tones[b];
+        var c = badgeComponent(lib, b);
+        var plain = c ? c.parts[0].props.style : 'muted';
+        if (tone && !sameStyle(tone, plain)) b = '{' + tone + ':' + b + '}';
+      }
+      var f = [r.lead, b, r.count, r.size];
+      while (f.length > 1 && f[f.length - 1] === '') f.pop();
+      return f.join('\t');
+    }).join('\n');
+    // The column of counts is as wide as the widest count of the
+    // language: the one that draws the rows again.
+    var widths = [11, 10, 12, 9, 13, 8, 14, 7, 15, 16];
+    for (var k = 0; k < widths.length; k++) {
+      var props = { items: items, cursor: ly - y0, countWidth: widths[k], sizeWidth: 8 };
+      if (drawsRows(grid, { type: 'tree', x: 0, y: y0, w: W, h: y1 - y0, props: props }, y0, y1, ly, mode, lib, loose)) return props;
+    }
+    return null;
+  }
+
+  // drawsRows tells whether an element alone draws rows y0..y1 of a
+  // captured grid again: every character, and the color of every one
+  // that is not blank, but in the cursor's band (whose gradient a
+  // terminal may blend differently), which must only be a band.
+  function drawsRows(grid, el, y0, y1, ly, mode, lib, loose) {
+    var W = grid.cols;
+    var got = render({ cols: W, rows: grid.rows, elements: [el] }, { mode: mode, lib: lib });
+    var seq = function (g, y) {
+      var out = [];
+      for (var x = 0; x < W; x++) { var c = g.cells[y * W + x]; if (c.ch.trim()) out.push(c.ch + (y === ly ? '' : c.fg)); }
+      return out.join('|');
+    };
+    for (var y = y0; y < y1 && loose; y++) if (seq(grid, y) !== seq(got, y)) return false;
+    for (y = y0; y < y1 && !loose; y++) {
+      for (var x = 0; x < W; x++) {
+        var a = grid.cells[y * W + x], b = got.cells[y * W + x];
+        if (a.ch !== b.ch) return false;
+        if (y === ly) { if (!!a.reverse !== !!b.reverse) return false; continue; }
+        if (a.ch.trim() && (a.fg || null) !== (b.fg || null)) return false;
+      }
+    }
+    return true;
+  }
+
+  // sameStyle tells whether two styles draw alike in both themes.
+  function sameStyle(a, b) {
+    if (a === b) return true;
+    var da = styleDef(a), db = styleDef(b);
+    return da.fg === db.fg && !!da.bold === !!db.bold && !!da.reverse === !!db.reverse;
   }
 
   // A badge is what a row says about itself, in capitals, at the right
@@ -1481,7 +1930,7 @@
 
   function newDoc() {
     var now = new Date().toISOString();
-    return { format: FORMAT, version: VERSION, title: 'broom screens', theme: 'dark', created: now, modified: now, screens: [], assets: {} };
+    return { format: FORMAT, version: VERSION, title: 'broom screens', theme: 'dark', created: now, modified: now, components: library(), screens: [], assets: {} };
   }
 
   function newScreen(name, cols, rows) {
@@ -1511,14 +1960,228 @@
   function importCapture(doc, cap0) {
     var grid = parseAnsi(cap0.ansi || cap0.text || '', cap0.cols, cap0.rows);
     var screen = newScreen(cap0.name, grid.cols, grid.rows);
-    var got = importGrid(grid, { ids: function () { return uid('e'); } });
+    // The ids of a capture's elements are its name and a number, the
+    // same every time, so that a brief can tell what a design changed.
+    var used = {};
+    doc.screens.forEach(function (s) { s.elements.forEach(function (e) { used[e.id] = true; }); });
+    var base = String(cap0.name || 'screen').replace(/[^A-Za-z0-9]+/g, '-'), k = 0;
+    var ids = function () { var id; do { id = base + '-' + (++k); } while (used[id]); used[id] = true; return id; };
+    var lib = doc.components || defaultLib();
+    var got = importGrid(grid, { ids: ids, lib: lib });
     var asset = uid('a');
     doc.assets[asset] = assetOf(grid, cap0.source || cap0.name);
     var layer = newElement('capture', 0, 0, { w: grid.cols, h: grid.rows, locked: true, hidden: true, name: 'Capture: ' + (cap0.source || cap0.name) });
     layer.props = { asset: asset, source: cap0.source || cap0.name, dim: true };
     screen.elements = [layer].concat(got.elements);
     screen.source = cap0.source || cap0.name;
+    return instantiate(screen, lib);
+  }
+
+  // ---------------------------------------------------------------
+  // Instances: what a screen shares with others becomes an instance of
+  // its parent, with what is its own kept as overrides.
+
+  // matchOf says which parent of the library an element is drawn by,
+  // or null for one that is the screen's own.
+  function matchOf(el) {
+    var P = el.props;
+    switch (el.type) {
+      case 'header': return P.variant === 'masthead' ? 'k-masthead' : 'k-titlebar';
+      case 'keyhints': return P.variant !== 'column' ? 'k-keyhints' : null;
+      case 'tree': return 'k-tree';
+      case 'list':
+        if (P.cursorStyle === 'pill') return 'k-menu';
+        return P.cursorStyle === 'band' && settingsRows(P.items) ? 'k-settings' : null;
+      case 'separator': return P.orientation !== 'vertical' && P.char === '─' ? 'k-rule' : null;
+      case 'progress': return P.variant === 'bar' ? 'k-bar' : 'k-lane';
+      case 'buttons': return 'k-buttons';
+      case 'bignum': return 'k-bignum';
+    }
+    return null;
+  }
+
+  // settingsRows tells the rows of the settings: a label, then its
+  // value in a column (Screen.viewMain).
+  function settingsRows(items) {
+    var lines = (items || '').split('\n');
+    return lines.length >= 3 && lines.every(function (l) { return /^ {4}\S.*?\S {3,}\S/.test(plainOf(l)); });
+  }
+
+  // diffProps are the props of an element that are not its parent's:
+  // the overrides of an instance. Two styles that draw alike are alike.
+  function diffProps(props, base) {
+    var ov = {};
+    Object.keys(props).forEach(function (k) {
+      var a = props[k], b = base[k];
+      if (JSON.stringify(a) === JSON.stringify(b)) return;
+      if (/^style$|Style$|^box[A-Z]/.test(k) && typeof a === 'string' && typeof b === 'string' && sameStyle(a, b)) return;
+      ov[k] = clone(a);
+    });
+    return ov;
+  }
+
+  function newInstance(comp, x, y, w, h, over) {
+    var el = { id: uid('e'), type: 'instance', name: comp.name, x: x || 0, y: y || 0, w: w || comp.w, h: h || comp.h, locked: false, hidden: false, group: null, props: { component: comp.id, overrides: {} } };
+    return Object.assign(el, over || {});
+  }
+
+  // instanceOf makes an instance of comp that draws the elements given
+  // for its parts (by part id), or null.
+  function instanceOf(comp, lib, at, w, h, byPart, keep) {
+    var ov = {};
+    comp.parts.forEach(function (p) {
+      var el = byPart[p.id];
+      if (!el) return;
+      var d = diffProps(el.props, partProps(lib, comp, p, {}));
+      if (Object.keys(d).length) ov[p.id] = d;
+    });
+    return { id: keep.id, type: 'instance', name: comp.name, x: at.x, y: at.y, w: w, h: h, locked: keep.locked, hidden: keep.hidden, group: keep.group, props: { component: comp.id, overrides: ov } };
+  }
+
+  // sameGrid tells whether two grids look the same: a blank that shows
+  // no color is a blank, whatever color it would have.
+  function sameGrid(a, b) {
+    if (a.cells.length !== b.cells.length) return false;
+    var bare = function (c) { return c.ch === ' ' && !c.reverse && !c.bg && !c.underline; };
+    for (var i = 0; i < a.cells.length; i++) {
+      var x = a.cells[i], y = b.cells[i];
+      if (bare(x) && bare(y)) continue;
+      if (x.ch !== y.ch || x.fg !== y.fg || x.bg !== y.bg || x.reverse !== y.reverse || x.bold !== y.bold || x.underline !== y.underline) return false;
+    }
+    return true;
+  }
+
+  // instantiate turns the elements of a screen that its parents draw
+  // into instances of them, each one only where the screen then draws
+  // exactly as before, in both themes. Composite parents go first: a
+  // headline over its big number, the rule of the totals over their
+  // line. An instance keeps the id of the element it stands for (the
+  // first one), so that comments on it stay; comments on the others
+  // move to it.
+  function instantiate(screen, lib) {
+    var draw = function (els, mode) { return render({ cols: screen.cols, rows: screen.rows, elements: els.filter(function (e) { return e.type !== 'capture'; }) }, { mode: mode, lib: lib }); };
+    var want = { dark: draw(screen.elements, 'dark'), light: draw(screen.elements, 'light') };
+    var els = screen.elements.slice();
+    var moved = {};
+    var tryOne = function (olds, inst) {
+      var next = [];
+      var placed = false;
+      els.forEach(function (e) {
+        if (olds.indexOf(e) < 0) { next.push(e); return; }
+        if (!placed) { next.push(inst); placed = true; }
+      });
+      if (!sameGrid(draw(next, 'dark'), want.dark) || !sameGrid(draw(next, 'light'), want.light)) return false;
+      els = next;
+      olds.forEach(function (o) { if (o.id !== inst.id) moved[o.id] = inst.id; });
+      return true;
+    };
+    var comp = function (id) { return findComponent(lib, id); };
+    var plain = function (e) { return e.type !== 'instance' && e.type !== 'capture'; };
+    // The headline over its big number.
+    var head = comp('k-headline');
+    if (head) {
+      screen.elements.filter(function (e) { return e.type === 'bignum' && els.indexOf(e) >= 0; }).forEach(function (num) {
+        var text = els.filter(function (e) { return plain(e) && e.type === 'text' && e.h === 1 && e.x === num.x && e.y === num.y - 1; })[0];
+        if (!text) return;
+        var w = Math.min(head.w, screen.cols - text.x);
+        tryOne([text, num], instanceOf(head, lib, text, w, head.h, { p1: text, p2: num }, text));
+      });
+    }
+    // The totals: their rule over the line of the selection.
+    var totals = comp('k-totals');
+    if (totals) {
+      screen.elements.filter(function (e) { return e.type === 'separator' && e.props.char === '▔' && e.x === 0 && els.indexOf(e) >= 0; }).forEach(function (rule) {
+        var text = els.filter(function (e) { return plain(e) && e.type === 'text' && e.h === 1 && e.x === 1 && e.y === rule.y + 1; })[0];
+        if (!text) return;
+        tryOne([rule, text], instanceOf(totals, lib, rule, rule.w, totals.h, { p1: rule, p2: text }, rule));
+      });
+    }
+    screen.elements.forEach(function (e) {
+      if (!plain(e) || els.indexOf(e) < 0) return;
+      var c = comp(matchOf(e));
+      if (!c || c.parts.length !== 1) return;
+      var byPart = {};
+      byPart[c.parts[0].id] = e;
+      tryOne([e], instanceOf(c, lib, e, e.w, e.h, byPart, e));
+    });
+    screen.elements = els;
+    Object.keys(moved).forEach(function (from) { reanchor(screen, from, moved[from]); });
     return screen;
+  }
+
+  // listToTree reads a list of an older file as a tree of broom, where
+  // it draws as one: it returns the tree, or null.
+  function listToTree(el, screen, lib) {
+    var P = el.props;
+    var n = (P.items || '').split('\n').length;
+    var cur = P.cursor | 0;
+    if (el.x !== 0 || el.w !== screen.cols || (P.padding || []).some(Boolean) || cur < 0 || cur >= Math.min(n, el.h)) return null;
+    var grid = render({ cols: screen.cols, rows: screen.rows, elements: [el] }, { mode: 'dark', lib: lib });
+    var y1 = el.y + Math.min(n, el.h);
+    if (y1 > screen.rows) return null;
+    var props = treeOf(grid, styled(grid, 'dark'), el.y, y1, el.y + cur, 'dark', lib, true);
+    if (!props) return null;
+    return Object.assign({}, el, { type: 'tree', props: Object.assign(clone(TYPES.tree.props), props) });
+  }
+
+  // makeComponent makes a parent of elements of a screen: its parts are
+  // copies of them, placed in the box around them, and they give way to
+  // one instance of it. Instances among them stay instances inside it.
+  function makeComponent(doc, screen, ids, name) {
+    var els = screen.elements.filter(function (e) { return ids.indexOf(e.id) >= 0 && e.type !== 'capture'; });
+    if (!els.length) return null;
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    els.forEach(function (e) { x0 = Math.min(x0, e.x); y0 = Math.min(y0, e.y); x1 = Math.max(x1, e.x + e.w); y1 = Math.max(y1, e.y + e.h); });
+    var comp = component(uid('k'), name || 'Component', '', x1 - x0, y1 - y0, els.map(function (e, i) {
+      var p = clone(e);
+      p.id = 'p' + (i + 1);
+      p.x -= x0; p.y -= y0;
+      p.locked = false; p.group = null;
+      delete p.via;
+      return p;
+    }));
+    doc.components.push(comp);
+    var inst = newInstance(comp, x0, y0);
+    var first = screen.elements.indexOf(els[0]);
+    screen.elements = screen.elements.filter(function (e) { return els.indexOf(e) < 0; });
+    screen.elements.splice(Math.min(first, screen.elements.length), 0, inst);
+    els.forEach(function (e) { reanchor(screen, e.id, inst.id); });
+    return { component: comp, instance: inst };
+  }
+
+  // detach turns an instance into the elements it draws, with its
+  // overrides in them; a part that is an instance stays one. Several
+  // parts are grouped. Comments on it move to the first.
+  function detach(doc, screen, id) {
+    var inst = screen.elements.filter(function (e) { return e.id === id && e.type === 'instance'; })[0];
+    if (!inst) return [];
+    var comp = findComponent(doc.components, inst.props.component);
+    if (!comp) return [];
+    var ov = inst.props.overrides || {};
+    var dw = inst.w - comp.w, dh = inst.h - comp.h;
+    var g = comp.parts.length > 1 ? uid('g') : inst.group;
+    var made = comp.parts.map(function (p) {
+      var e = clone(p);
+      e.id = uid('e');
+      e.x = inst.x + p.x; e.y = inst.y + p.y;
+      e.w = Math.max(p.w + (p.x + p.w >= comp.w ? dw : 0), 1);
+      e.h = Math.max(p.h + (p.y + p.h >= comp.h ? dh : 0), 1);
+      e.locked = inst.locked; e.hidden = inst.hidden || p.hidden; e.group = g;
+      if (p.type === 'instance') {
+        var inner = findComponent(doc.components, p.props.component);
+        if (inner && inner.parts[0] && ov[p.id]) {
+          var k = inner.parts[0].id;
+          e.props.overrides = e.props.overrides || {};
+          e.props.overrides[k] = Object.assign(e.props.overrides[k] || {}, clone(ov[p.id]));
+        }
+      } else Object.assign(e.props, clone(ov[p.id] || {}));
+      if (comp.parts.length === 1 && inst.name) e.name = inst.name;
+      return e;
+    });
+    var at = screen.elements.indexOf(inst);
+    screen.elements.splice.apply(screen.elements, [at, 1].concat(made));
+    if (made.length) reanchor(screen, inst.id, made[0].id);
+    return made;
   }
 
   // ---------------------------------------------------------------
@@ -1535,6 +2198,25 @@
     else if (doc.version > VERSION) err('version', doc.version + ' is newer than this designer (' + VERSION + ')');
     if (!Array.isArray(doc.screens)) err('screens', 'is not a list');
     if (doc.assets && typeof doc.assets !== 'object') err('assets', 'is not an object');
+    var comps = {};
+    if (doc.components !== undefined && !Array.isArray(doc.components)) err('components', 'is not a list');
+    (Array.isArray(doc.components) ? doc.components : []).forEach(function (c, i) {
+      var p = 'components[' + i + ']';
+      if (!c || !c.id) { err(p + '.id', 'is missing'); return; }
+      if (comps[c.id]) err(p + '.id', 'is used twice: ' + c.id);
+      comps[c.id] = true;
+      if (!(c.w >= 1 && c.h >= 1)) err(p + '.w', 'is not a size in cells');
+      if (!Array.isArray(c.parts)) { err(p + '.parts', 'is not a list'); return; }
+      var pids = {};
+      c.parts.forEach(function (e, j) {
+        var q = p + '.parts[' + j + ']';
+        if (!e.id) err(q + '.id', 'is missing');
+        if (pids[e.id]) err(q + '.id', 'is used twice: ' + e.id);
+        pids[e.id] = true;
+        if (!TYPES[e.type] || e.type === 'capture') err(q + '.type', 'is not a type a component can have: ' + e.type);
+        ['x', 'y', 'w', 'h'].forEach(function (k) { if (typeof e[k] !== 'number' || Math.floor(e[k]) !== e[k]) err(q + '.' + k, 'is not a whole number of cells'); });
+      });
+    });
     var ids = {};
     (doc.screens || []).forEach(function (s, i) {
       var p = 'screens[' + i + ']';
@@ -1551,6 +2233,7 @@
         ['x', 'y', 'w', 'h'].forEach(function (k) { if (typeof e[k] !== 'number' || Math.floor(e[k]) !== e[k]) err(q + '.' + k, 'is not a whole number of cells'); });
         if (e.props && typeof e.props !== 'object') err(q + '.props', 'is not an object');
         if (e.type === 'capture' && doc.assets && !doc.assets[e.props.asset]) err(q + '.props.asset', 'names no asset');
+        if (e.type === 'instance' && !comps[(e.props || {}).component]) err(q + '.props.component', 'names no component: ' + (e.props || {}).component);
       });
       (s.comments || []).forEach(function (c, k) {
         var q = p + '.comments[' + k + ']';
@@ -1633,24 +2316,51 @@
       });
       refreshAssets(doc);
     }
+    // 4: broom's parts are components. The design gets the library, and
+    // what its screens share becomes instances of it: a list that is a
+    // tree of broom becomes a tree first. Each only where the screen
+    // still draws exactly as before; the rest stays as it was.
+    if (doc.version < 4) {
+      fillDefaults(doc);
+      doc.components = library();
+      doc.screens.forEach(function (s) {
+        s.elements = s.elements.map(function (e) { return e.type === 'list' && e.props.cursorStyle === 'band' ? listToTree(e, s, doc.components) || e : e; });
+        instantiate(s, doc.components);
+      });
+    }
     doc.version = VERSION;
     return doc;
+  }
+
+  function fillElement(e) {
+    var t = TYPES[e.type];
+    e.props = Object.assign(clone(t.props), e.props || {});
+    if (e.type === 'instance') e.props.overrides = e.props.overrides || {};
+    e.name = e.name || t.label;
+    e.locked = !!e.locked;
+    e.hidden = !!e.hidden;
+    e.group = e.group || null;
+  }
+
+  function fillDefaults(doc) {
+    doc.screens.forEach(function (s) { s.elements.forEach(fillElement); });
   }
 
   // normalize fills what a file may leave out with its defaults.
   function normalize(doc) {
     doc.assets = doc.assets || {};
     doc.theme = doc.theme === 'light' ? 'light' : 'dark';
+    doc.components = doc.components || library();
+    doc.components.forEach(function (c) {
+      c.name = c.name || c.id;
+      c.code = c.code || '';
+      c.comments = c.comments || [];
+      c.parts.forEach(fillElement);
+      c.comments.forEach(function (m) { m.resolved = !!m.resolved; });
+    });
     doc.screens.forEach(function (s) {
       s.comments = s.comments || [];
-      s.elements.forEach(function (e) {
-        var t = TYPES[e.type];
-        e.props = Object.assign(clone(t.props), e.props || {});
-        e.name = e.name || t.label;
-        e.locked = !!e.locked;
-        e.hidden = !!e.hidden;
-        e.group = e.group || null;
-      });
+      s.elements.forEach(fillElement);
       s.comments.forEach(function (c) { c.resolved = !!c.resolved; });
     });
     return doc;
@@ -1669,7 +2379,7 @@
   function save(doc) {
     var head = {
       format: FORMAT, version: VERSION, title: doc.title, theme: doc.theme,
-      created: doc.created, modified: doc.modified, screens: doc.screens,
+      created: doc.created, modified: doc.modified, components: doc.components, screens: doc.screens,
     };
     // The captures are long and never edited: one line each.
     var assets = Object.keys(doc.assets || {}).map(function (k) {
@@ -1690,24 +2400,154 @@
       if (f[3] && el.props[f[3][0]] !== f[3][1]) return;
       if (v === undefined || v === '' || v === false) return;
       if (k === 'asset') return;
-      if (typeof v === 'string' && v.indexOf('\n') >= 0) v = v.split('\n').join(' ⏎ ');
-      out.push(k + ': ' + (f[1] === 'style' ? '`' + v + '`' : (typeof v === 'string' ? '"' + v.replace(/\t/g, ' → ') + '"' : v)));
+      out.push(k + ': ' + fmtValue(k, v, f[1] === 'style'));
     });
     var p = el.props.padding;
     if (p && p.some(Boolean)) out.push('padding: ' + p.join(' '));
     return out.join('; ');
   }
 
-  function anchorText(screen, c) {
+  // fmtValue writes a value for the brief: styles in code, text in
+  // quotes on one line (a tab is →, a new line ⏎).
+  function fmtValue(k, v, isStyle) {
+    if (v === undefined || v === null) return '(none)';
+    if (isStyle || /^style$|Style$|^box[A-Z]/.test(k)) return '`' + v + '`';
+    if (typeof v === 'string') return '"' + v.split('\n').join(' ⏎ ').replace(/\t/g, ' → ') + '"';
+    return JSON.stringify(v);
+  }
+
+  // instanceSummary is what an instance changes of its parent.
+  function instanceSummary(el, lib) {
+    var comp = findComponent(lib, el.props.component);
+    var ov = el.props.overrides || {};
+    var out = [];
+    Object.keys(ov).forEach(function (pid) {
+      var p = comp && comp.parts.filter(function (x) { return x.id === pid; })[0];
+      var pre = comp && comp.parts.length > 1 ? (p ? p.name : pid) + ' ' : '';
+      Object.keys(ov[pid]).forEach(function (k) { out.push(pre + k + ': ' + fmtValue(k, ov[pid][k])); });
+    });
+    return out.length ? out.join('; ') : 'as the component';
+  }
+
+  function elementTitle(el, lib) {
+    if (el.type !== 'instance') return el.name + ' (' + el.type + ')';
+    var c = findComponent(lib, el.props.component);
+    return el.name + ' (instance of ' + (c ? c.name : el.props.component) + ')';
+  }
+
+  function anchorText(screen, c, lib) {
     if (c.anchor.element) {
       var el = screen.elements.filter(function (e) { return e.id === c.anchor.element; })[0];
-      return el ? 'on ' + el.name + ' (' + el.type + ' at ' + el.x + ',' + el.y + ')' : 'on a removed element';
+      return el ? 'on ' + elementTitle(el, lib) + ' at ' + el.x + ',' + el.y : 'on a removed element';
     }
     return 'at cell ' + c.anchor.x + ',' + c.anchor.y;
   }
 
+  // codeFile is the Go file a parent names.
+  function codeFile(c) { return (c.code || '').split(':')[0].trim(); }
+
+  // componentChanges lists what a design changed in a parent, against
+  // the one that ships (none for a parent made in the designer).
+  function componentChanges(c, base) {
+    var out = [];
+    var geom = function (p) { return p.type + ' at ' + p.x + ',' + p.y + ', ' + p.w + '×' + p.h; };
+    if (!base) {
+      out.push('A new component, made in the designer: ' + c.w + '×' + c.h + ', ' + c.parts.length + (c.parts.length === 1 ? ' part.' : ' parts.'));
+      c.parts.forEach(function (p) { out.push('part ' + p.name + ' (' + geom(p) + '): ' + (p.type === 'instance' ? 'an instance of ' + p.props.component : propSummary(p))); });
+      return out;
+    }
+    if (c.name !== base.name) out.push('name: "' + base.name + '" → "' + c.name + '"');
+    if (c.w !== base.w || c.h !== base.h) out.push('size: ' + base.w + '×' + base.h + ' → ' + c.w + '×' + c.h);
+    var many = c.parts.length > 1 || base.parts.length > 1;
+    c.parts.forEach(function (p) {
+      var b = base.parts.filter(function (x) { return x.id === p.id; })[0];
+      if (!b) { out.push('new part ' + p.name + ' (' + geom(p) + '): ' + (p.type === 'instance' ? 'an instance of ' + p.props.component : propSummary(p))); return; }
+      var pre = many ? p.name + ': ' : '';
+      if (p.type !== b.type) out.push(pre + 'type: ' + b.type + ' → ' + p.type);
+      if (p.x !== b.x || p.y !== b.y) out.push(pre + 'place: ' + b.x + ',' + b.y + ' → ' + p.x + ',' + p.y);
+      if (p.w !== b.w || p.h !== b.h) out.push(pre + 'size: ' + b.w + '×' + b.h + ' → ' + p.w + '×' + p.h);
+      if (!!p.hidden !== !!b.hidden) out.push(pre + (p.hidden ? 'hidden' : 'shown again'));
+      var keys = Object.keys(Object.assign({}, b.props, p.props));
+      keys.forEach(function (k) {
+        if (JSON.stringify(p.props[k]) === JSON.stringify(b.props[k])) return;
+        out.push(pre + '`' + k + '`: ' + fmtValue(k, b.props[k]) + ' → ' + fmtValue(k, p.props[k]));
+      });
+    });
+    base.parts.forEach(function (b) { if (!c.parts.some(function (p) { return p.id === b.id; })) out.push('part removed: ' + b.name + ' (' + geom(b) + ')'); });
+    return out;
+  }
+
+  // shippedScreen is the screen a design started from, as the designer
+  // imports it today, or null for a screen of the design's own.
+  function shippedScreen(s) {
+    var cap0 = (root.BROOM_CAPTURES || []).filter(function (c) { return (c.source || c.name) === s.source; })[0];
+    if (!cap0) return null;
+    var tmp = newDoc();
+    return importCapture(tmp, cap0);
+  }
+
+  // screenChanges lists what a design changed on a screen it imported:
+  // elements paired with the import's by what they are (an instance of
+  // the same parent, or the same type) in order.
+  function screenChanges(s, base, lib) {
+    var out = [];
+    if (s.cols !== base.cols || s.rows !== base.rows) out.push('size: ' + base.cols + '×' + base.rows + ' → ' + s.cols + '×' + s.rows);
+    var key = function (e) { return e.type === 'instance' ? 'i:' + e.props.component : 't:' + e.type; };
+    var pool = {};
+    base.elements.forEach(function (e) { if (e.type !== 'capture') (pool[key(e)] = pool[key(e)] || []).push(e); });
+    s.elements.forEach(function (e) {
+      if (e.type === 'capture') return;
+      var b = (pool[key(e)] || []).shift();
+      var name = elementTitle(e, lib);
+      if (!b) { out.push('added ' + name + ' at ' + e.x + ',' + e.y + ', ' + e.w + '×' + e.h + ': ' + (e.type === 'instance' ? instanceSummary(e, lib) : propSummary(e))); return; }
+      if (e.x !== b.x || e.y !== b.y) out.push(name + ': moved from ' + b.x + ',' + b.y + ' to ' + e.x + ',' + e.y);
+      if (e.w !== b.w || e.h !== b.h) out.push(name + ': resized from ' + b.w + '×' + b.h + ' to ' + e.w + '×' + e.h);
+      if (e.hidden !== b.hidden) out.push(name + ': ' + (e.hidden ? 'hidden' : 'shown'));
+      if (e.type === 'instance') {
+        var ov = e.props.overrides || {}, bov = b.props.overrides || {};
+        Object.keys(Object.assign({}, bov, ov)).forEach(function (pid) {
+          var a1 = ov[pid] || {}, b1 = bov[pid] || {};
+          Object.keys(Object.assign({}, b1, a1)).forEach(function (k) {
+            if (JSON.stringify(a1[k]) === JSON.stringify(b1[k])) return;
+            out.push(name + ': `' + k + '` ' + (k in b1 ? fmtValue(k, b1[k]) : '(the component’s)') + ' → ' + (k in a1 ? fmtValue(k, a1[k]) : '(the component’s)'));
+          });
+        });
+      } else {
+        Object.keys(Object.assign({}, b.props, e.props)).forEach(function (k) {
+          if (JSON.stringify(e.props[k]) === JSON.stringify(b.props[k])) return;
+          out.push(name + ': `' + k + '` ' + fmtValue(k, b.props[k]) + ' → ' + fmtValue(k, e.props[k]));
+        });
+      }
+    });
+    Object.keys(pool).forEach(function (k) { pool[k].forEach(function (b) { out.push('removed ' + elementTitle(b, defaultLib()) + ' at ' + b.x + ',' + b.y); }); });
+    return out;
+  }
+
+  function commentLines(md, comments, where) {
+    var open = comments.filter(function (c) { return !c.resolved; });
+    if (open.length) {
+      md.push('Open comments:');
+      md.push('');
+      open.forEach(function (c, k) {
+        md.push((k + 1) + '. ' + where(c) + ':');
+        c.thread.forEach(function (m) {
+          md.push('   - **' + (m.author || 'someone') + '** (' + (m.at || '').slice(0, 16).replace('T', ' ') + '): ' + m.text.replace(/\n/g, ' '));
+        });
+      });
+      md.push('');
+    }
+    var done = comments.length - open.length;
+    if (done) { md.push('Resolved comments: ' + done + '.'); md.push(''); }
+  }
+
+  // brief writes what a developer needs to build the design: the
+  // changes to the shared components first (each is one change to the
+  // Go code, which every screen that uses it follows), then screen by
+  // screen what is left.
   function brief(doc, opts) {
     opts = opts || {};
+    var lib = doc.components || defaultLib();
+    var shipped = library();
     var md = [];
     md.push('# ' + (doc.title || 'broom screens') + ': design brief');
     md.push('');
@@ -1716,45 +2556,75 @@
       'Styles are the names of the Bristle theme (internal/ui/theme.go); `grad` is Theme.Grad, `band` Theme.Band ' +
       'and `chip` Theme.Chip. In text, `{style:words}` marks words drawn in another style.');
     md.push('');
-    md.push('Theme: ' + doc.theme + '. Screens: ' + doc.screens.length + '.');
+    md.push('Theme: ' + doc.theme + '. Screens: ' + doc.screens.length + '. Components: ' + lib.length + '.');
+    md.push('');
+
+    md.push('## Shared components');
+    md.push('');
+    md.push('A change here is made once, in the Go code the component names, and shows on every screen that uses it.');
+    md.push('');
+    var shown = 0;
+    lib.forEach(function (c) {
+      var base = shipped.filter(function (b) { return b.id === c.id; })[0];
+      var changes = componentChanges(c, base);
+      var notes = (c.comments || []).length;
+      if (!changes.length && !notes) return;
+      shown++;
+      var used = usage(doc, c.id);
+      var file = codeFile(c);
+      var affects = 'affects ' + used.length + (used.length === 1 ? ' screen' : ' screens');
+      md.push('### ' + (changes.length ? 'Change ' + c.name + (file ? ' in `' + file + '`' : ' (new: no code yet)') : c.name) + ': ' + affects);
+      md.push('');
+      if (c.code) { md.push('Drawn by `' + c.code + '`.'); md.push(''); }
+      if (used.length) { md.push('Screens: ' + used.map(function (s) { return s.name; }).join(', ') + '.'); md.push(''); }
+      changes.forEach(function (l) { md.push('- ' + l); });
+      if (changes.length) md.push('');
+      commentLines(md, c.comments || [], function (cm) {
+        if (cm.anchor.element) {
+          var p = c.parts.filter(function (x) { return x.id === cm.anchor.element; })[0];
+          return p ? 'on its part ' + p.name : 'on a removed part';
+        }
+        return 'at cell ' + cm.anchor.x + ',' + cm.anchor.y + ' of it';
+      });
+    });
+    if (!shown) { md.push('No shared component is changed.'); md.push(''); }
+
+    md.push('## Screens');
     md.push('');
     doc.screens.forEach(function (s, i) {
-      md.push('## ' + (i + 1) + '. ' + s.name + ' (' + s.cols + '×' + s.rows + ')');
+      md.push('### ' + (i + 1) + '. ' + s.name + ' (' + s.cols + '×' + s.rows + ')');
       md.push('');
+      var base = s.source ? shippedScreen(s) : null;
       if (s.source) { md.push('Started from the capture `' + s.source + '`.'); md.push(''); }
-      var grid = render(s, { mode: doc.theme, assets: doc.assets, dimCaptures: false });
+      var grid = render(s, { mode: doc.theme, assets: doc.assets, dimCaptures: false, lib: lib });
       md.push('```text');
       var lines = gridText(grid).split('\n');
       while (lines.length < s.rows) lines.push('');
       md.push(lines.join('\n'));
       md.push('```');
       md.push('');
-      var shown = s.elements.filter(function (e) { return !e.hidden && e.type !== 'capture'; });
-      if (shown.length) {
-        md.push('| # | Element | Type | x,y | w×h | Properties |');
+      if (base) {
+        var ch = screenChanges(s, base, lib);
+        md.push(ch.length ? 'Changes on this screen, besides those of its components:' : 'Nothing is changed on this screen but what its components change.');
+        md.push('');
+        ch.forEach(function (l) { md.push('- ' + l); });
+        if (ch.length) md.push('');
+      }
+      var els = s.elements.filter(function (e) { return !e.hidden && e.type !== 'capture'; });
+      if (els.length) {
+        md.push('| # | Element | Component or type | x,y | w×h | Properties (of an instance: what it changes) |');
         md.push('|---|---|---|---|---|---|');
-        shown.slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; }).forEach(function (e, k) {
+        els.slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; }).forEach(function (e, k) {
           var notes = [];
           if (e.locked) notes.push('locked');
           if (e.group) notes.push('group ' + e.group.slice(-4));
-          md.push('| ' + (k + 1) + ' | ' + mdCell(e.name) + (notes.length ? ' (' + notes.join(', ') + ')' : '') + ' | ' + e.type + ' | ' + e.x + ',' + e.y + ' | ' + e.w + '×' + e.h + ' | ' + mdCell(propSummary(e)) + ' |');
+          var c = e.type === 'instance' ? findComponent(lib, e.props.component) : null;
+          var kind = c ? '◇ ' + c.name : e.type;
+          md.push('| ' + (k + 1) + ' | ' + mdCell(e.name) + (notes.length ? ' (' + notes.join(', ') + ')' : '') + ' | ' + mdCell(kind) + ' | ' + e.x + ',' + e.y + ' | ' + e.w + '×' + e.h + ' | ' + mdCell(c ? instanceSummary(e, lib) : propSummary(e)) + ' |');
         });
         md.push('');
       }
-      var open = s.comments.filter(function (c) { return !c.resolved; });
-      if (open.length) {
-        md.push('### Open comments');
-        md.push('');
-        open.forEach(function (c, k) {
-          md.push((k + 1) + '. ' + anchorText(s, c) + ':');
-          c.thread.forEach(function (m) {
-            md.push('   - **' + (m.author || 'someone') + '** (' + (m.at || '').slice(0, 16).replace('T', ' ') + '): ' + m.text.replace(/\n/g, ' '));
-          });
-        });
-        md.push('');
-      }
-      var done = s.comments.length - open.length;
-      if (done) { md.push('Resolved comments: ' + done + '.'); md.push(''); }
+      commentLines(md, s.comments, function (c) { return anchorText(s, c, lib); });
     });
     return md.join('\n');
   }
@@ -1770,6 +2640,9 @@
     parseAnsi: parseAnsi, importGrid: importGrid, guessMode: guessMode, assetOf: assetOf,
     newDoc: newDoc, newScreen: newScreen, newElement: newElement, newFromPreset: newFromPreset, importCapture: importCapture, uid: uid, clone: clone,
     validate: validate, load: load, save: save, brief: brief, keyItems: keyItems,
+    library: library, defaultLib: defaultLib, findComponent: findComponent, expand: expand, instantiate: instantiate,
+    makeComponent: makeComponent, detach: detach, usage: usage, uses: uses, newInstance: newInstance,
+    partProps: partProps, partType: partType, treeItem: treeItem, diffProps: diffProps, sameStyle: sameStyle,
   };
   root.BroomCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
