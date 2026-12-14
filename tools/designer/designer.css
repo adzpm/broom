@@ -13,6 +13,7 @@
   --lime: #c5e063;
   --select: #ffb627;
   --pin: #ff6b35;
+  --comp: #b79cff;
   --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
   --mono: Menlo, "SF Mono", Monaco, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
 }
@@ -91,6 +92,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 .tab.active { background: #2e271f; color: var(--text); box-shadow: inset 0 2px 0 var(--ember); }
 .tab .size { font-family: var(--mono); font-size: 11px; color: var(--faint); }
 .tab input { width: 140px; padding: 1px 4px; }
+.tab.uses { box-shadow: inset 0 -2px 0 var(--comp); color: #e6dcff; }
+.tab.active.uses { box-shadow: inset 0 2px 0 var(--ember), inset 0 -2px 0 var(--comp); }
+.tab.comp { color: #eee4ff; background: #2f2742; box-shadow: inset 0 2px 0 var(--comp); }
+.tab .close { border: 0; background: none; padding: 0 2px; color: var(--muted); }
 .tab.drop-before { box-shadow: inset 3px 0 0 var(--saffron); }
 .tab-actions { display: inline-flex; gap: 2px; padding: 0 10px 4px 6px; flex: none; }
 .tab-actions button { padding: 2px 8px; }
@@ -106,6 +111,19 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 .palette { display: grid; grid-template-columns: 1fr; gap: 4px; }
 .palette button { text-align: left; font-size: 12px; padding: 4px 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .palette button .glyph { font-family: var(--mono); color: var(--saffron); margin-right: 5px; }
+
+/* Components: the parents, in violet as a design tool has them. */
+.left section.comps { max-height: 38vh; overflow: auto; flex: none; }
+.components { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+.components li { display: flex; align-items: center; gap: 4px; padding: 3px 4px; border-radius: 4px; cursor: pointer; }
+.components li:hover, .components li.lit { background: #2c2536; }
+.components li.editing { background: #3a2f52; color: #eee4ff; }
+.components li.badge-comp { padding-left: 14px; }
+.components li .kind { font-family: var(--mono); color: var(--comp); width: 14px; text-align: center; }
+.components li .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.components li .uses { font-family: var(--mono); font-size: 11px; color: var(--faint); min-width: 16px; text-align: right; }
+.components li .add { border: 0; background: none; padding: 0 3px; color: var(--faint); visibility: hidden; }
+.components li:hover .add { visibility: visible; color: var(--comp); }
 
 .layers { list-style: none; margin: 0; padding: 0; font-size: 12px; }
 .layers li { display: flex; align-items: center; gap: 4px; padding: 3px 4px; border-radius: 4px; cursor: pointer; }
@@ -136,6 +154,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 .box.hover { outline: 1px dashed rgba(255, 182, 39, .55); }
 .box.sel { outline: 1.5px solid var(--select); box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
 .box.sel.locked { outline-style: dotted; }
+.box.lit { outline: 1.5px dashed var(--comp); outline-offset: -1px; }
 .box.group { outline: 1px dashed rgba(197, 224, 99, .7); outline-offset: 2px; }
 .box .label {
   position: absolute; left: -1px; top: -18px; font: 10px/16px var(--mono); padding: 0 4px; background: var(--select); color: #1b1814;
@@ -174,6 +193,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 .style-row select { flex: 1; }
 .style-note { color: var(--faint); font-size: 11px; margin-top: 2px; }
 .kind-tag { font-family: var(--mono); color: var(--saffron); }
+.kind-tag.comp { color: var(--comp); }
+.code-note { font-family: var(--mono); font-size: 11px; color: var(--comp); margin: -4px 0 8px; word-break: break-word; }
+.panel h3 { font-size: 12px; color: var(--comp); margin: 14px 0 8px; font-weight: 600; border-top: 1px solid var(--line); padding-top: 10px; }
+.field.over > label, .field.check.over label { color: var(--comp); }
+.field.over > label::before, .field.check.over label::before { content: '● '; font-size: 9px; vertical-align: 1px; }
+.field .reset { border: 0; background: none; padding: 0 4px; color: var(--comp); font-size: 12px; margin-left: 4px; }
+.used-on { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+.used-on button { font-family: var(--mono); font-size: 11px; padding: 2px 6px; }
+.inst-acts button { font-size: 12px; }
 .buttons-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 12px; }
 
 .thread { border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-bottom: 10px; background: var(--panel-2); cursor: pointer; }

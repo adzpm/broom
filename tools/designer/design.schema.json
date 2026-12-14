@@ -7,11 +7,12 @@
   "required": ["format", "version", "screens"],
   "properties": {
     "format": { "const": "broom-design" },
-    "version": { "type": "integer", "minimum": 1, "maximum": 3, "description": "3 since the masthead holds the keys and a badge stands at the right edge of its row; 2 since broom has no logo. A file of version 1 or 2 is read and brought up to 3 (see \"migrate\" in js/core.js). A newer file is refused by an older designer." },
+    "version": { "type": "integer", "minimum": 1, "maximum": 4, "description": "4 since broom's parts are components, and screens hold instances of them; 3 since the masthead holds the keys and a badge stands at the right edge of its row; 2 since broom has no logo. A file of an older version is read and brought up to 4 (see \"migrate\" in js/core.js). A newer file is refused by an older designer." },
     "title": { "type": "string" },
     "theme": { "enum": ["dark", "light"], "description": "Which of the two Bristle themes the screens are drawn in." },
     "created": { "type": "string", "format": "date-time" },
     "modified": { "type": "string", "format": "date-time" },
+    "components": { "type": "array", "description": "The parents: the parts the screens share. A screen holds instances of them (elements of type instance).", "items": { "$ref": "#/$defs/component" } },
     "screens": { "type": "array", "items": { "$ref": "#/$defs/screen" } },
     "assets": {
       "type": "object",
@@ -20,6 +21,21 @@
     }
   },
   "$defs": {
+    "component": {
+      "type": "object",
+      "required": ["id", "name", "w", "h", "parts"],
+      "properties": {
+        "id": { "type": "string", "description": "Unique among the components; the shipped ones start with k-." },
+        "name": { "type": "string" },
+        "code": { "type": "string", "description": "The Go code that draws it: a file, a colon, the functions." },
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 },
+        "role": { "enum": ["row", "group", "cursor", "badge"], "description": "For the parents a tree draws its rows with: rows, rows at the top, the cursor's row, a badge." },
+        "match": { "type": "string", "description": "For a badge: the word of a row it draws." },
+        "parts": { "type": "array", "description": "Elements placed in the component's box; ids unique in it. A part that reaches its right or bottom edge stretches with an instance.", "items": { "$ref": "#/$defs/element" } },
+        "comments": { "type": "array", "items": { "$ref": "#/$defs/comment" } }
+      }
+    },
     "screen": {
       "type": "object",
       "required": ["id", "cols", "rows", "elements"],
@@ -38,7 +54,7 @@
       "required": ["id", "type", "x", "y", "w", "h"],
       "properties": {
         "id": { "type": "string", "description": "Unique in the file." },
-        "type": { "enum": ["header", "logo", "text", "list", "progress", "buttons", "bignum", "box", "separator", "keyhints", "checkbox", "capture"], "description": "logo is only in files of version 1: broom has no logo any more, and it is dropped when the file is read." },
+        "type": { "enum": ["header", "logo", "text", "list", "tree", "row", "badge", "progress", "buttons", "bignum", "box", "separator", "keyhints", "checkbox", "capture", "instance"], "description": "logo is only in files of version 1: broom has no logo any more, and it is dropped when the file is read. An instance has props.component (a component's id) and props.overrides ({part id: {prop: value}})." },
         "name": { "type": "string" },
         "x": { "type": "integer", "description": "Column of the left edge, from 0." },
         "y": { "type": "integer", "description": "Row of the top edge, from 0." },
