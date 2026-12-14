@@ -53,6 +53,16 @@ tasks:
     cmds:
       - go test -timeout 600s -count=1 {{.ROOT_DIR}}/internal/screens -update
 
+  designer:
+    desc: "Check that the screen designer opens with what broom draws now (macOS)"
+    cmds:
+      - go test -timeout 600s -count=1 {{.ROOT_DIR}}/tools/designer
+
+  designer:update:
+    desc: "Write the designer's screens and theme again from what broom draws now (macOS)"
+    cmds:
+      - go test -timeout 600s -count=1 {{.ROOT_DIR}}/tools/designer -update
+
   cover:
     desc: Run tests with a coverage summary
     cmds:

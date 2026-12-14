@@ -7,7 +7,7 @@
 
   var THEME = root.BROOM_THEME;
   var FORMAT = 'broom-design';
-  var VERSION = 2;
+  var VERSION = 3;
 
   // ---------------------------------------------------------------
   // Text measure: cells per character as a terminal counts them.
@@ -359,16 +359,46 @@
     return i < 0 ? [item, ''] : [item.slice(0, i), item.slice(i + 1)];
   }
 
+  // upperChars puts styled characters in capitals, as Theme.Upper does
+  // for a badge; a letter that would take more cells stays as it is.
+  function upperChars(chars) {
+    return chars.map(function (c) {
+      var u = upper(c.g);
+      return u !== c.g && charWidth(u) === c.w && graphemes(u).length === 1 ? { g: u, w: c.w, st: c.st, gx: c.gx } : c;
+    });
+  }
+
+  // itemParts splits an item of a list: its text, its badge and the
+  // measures on its right, set apart by tabs. With one tab, what
+  // follows it is the measures; with two, the middle part is the badge.
+  function itemParts(item) {
+    var p = item.split('\t');
+    if (p.length === 1) return { text: p[0], badge: '', right: '' };
+    if (p.length === 2) return { text: p[0], badge: '', right: p[1] };
+    return { text: p[0], badge: p[1], right: p.slice(2).join(' ') };
+  }
+
+  // listRow lays a row out as Tree.renderRow does: the label, then the
+  // badge standing at the right edge of the room the measures leave,
+  // against them (at least two cells from the label), then the
+  // measures themselves at the edge.
   function listRow(el, item, st) {
     var ib = inner(el);
-    var parts = splitRight(item);
-    var left = parseMarkup(parts[0], st);
-    var right = parts[1] ? parseMarkup(parts[1], style(el.props.rightStyle || 'muted')) : [];
-    var room = ib.w - charsWidth(right);
-    if (right.length) {
-      left = fitChars(left, Math.max(room - 1, 0));
-      return left.concat([{ g: ' ', w: 1, st: style('plain') }], right);
+    var parts = itemParts(item);
+    var left = parseMarkup(parts.text, st);
+    var right = parts.right ? parseMarkup(parts.right, style(el.props.rightStyle || 'muted')) : [];
+    var badge = parts.badge ? upperChars(parseMarkup(parts.badge, style('warn'))) : [];
+    var sep = right.length ? 1 : 0;
+    var room = ib.w - charsWidth(right) - sep;
+    if (badge.length) {
+      badge = fitChars(badge, Math.min(charsWidth(badge), Math.max(room - 2, 0)));
+      var labelRoom = Math.max(room - charsWidth(badge) - 2, 0);
+      left = fitChars(left, labelRoom).concat(fitChars([], room - labelRoom - charsWidth(badge))).concat(badge);
+      // fitChars with no text is the blank the badge is set off by
+    } else if (right.length) {
+      left = fitChars(left, Math.max(room, 0));
     }
+    if (right.length) left = left.concat([{ g: ' ', w: 1, st: style('plain') }], right);
     return left;
   }
 
@@ -380,8 +410,8 @@
     header: {
       label: 'Header',
       size: [80, 2],
-      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', rule: true },
-      fields: [['variant', 'select', ['bar', 'masthead']], ['brand', 'string'], ['title', 'string'], ['badge', 'string'], ['status', 'string'], ['facts', 'textarea'], ['keys', 'textarea'], ['rule', 'bool']],
+      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~  {warn:SANDBOX}\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', rule: true },
+      fields: [['variant', 'select', ['bar', 'masthead']], ['brand', 'string', null, ['variant', 'bar']], ['title', 'string', null, ['variant', 'bar']], ['badge', 'string', null, ['variant', 'bar']], ['status', 'string', null, ['variant', 'bar']], ['facts', 'textarea', null, ['variant', 'masthead']], ['keys', 'textarea', null, ['variant', 'masthead']], ['rule', 'bool']],
       draw: function (p, el) {
         var w = el.w, P = el.props;
         // The masthead: a line of air, then four lines.
@@ -437,8 +467,8 @@
     },
     list: {
       label: 'List',
-      size: [80, 6],
-      props: { items: ' ◼   ▸ Application caches\t8 items     36 MB\n ◼   ▸ Application logs\t3 items    680 kB\n ◻   ▸ Trash  {warn:CAUTION}\t2 items    5.3 MB', cursor: 0, cursorStyle: 'band', style: 'text', rightStyle: 'muted' },
+      size: [80, 5],
+      props: { items: ' ◼ ▾ System junk\t\t14 items     42 MB\n ◼   ▸ Application caches\t\t 8 items     36 MB\n ◻   ▸ Trash\tcaution\t 2 items    5.3 MB\n ◻   ▸ Chrome history\t{bad:no access}\t 2 items    934 kB\n ◻   ▸ com.acme.backup\t{muted:broken}\t', cursor: 0, cursorStyle: 'band', style: 'text', rightStyle: 'muted' },
       fields: [['items', 'textarea'], ['cursor', 'number'], ['cursorStyle', 'select', ['band', 'pill', 'none']], ['style', 'style'], ['rightStyle', 'style']],
       draw: function (p, el) {
         var ib = inner(el);
@@ -478,8 +508,8 @@
     progress: {
       label: 'Progress bar',
       size: [72, 1],
-      props: { variant: 'bar', fraction: 0.4 },
-      fields: [['variant', 'select', ['bar', 'lane']], ['fraction', 'number']],
+      props: { variant: 'lane', fraction: 0.4 },
+      fields: [['variant', 'select', ['lane', 'bar']], ['fraction', 'number']],
       draw: function (p, el) {
         var ib = inner(el), f = Math.min(Math.max(+el.props.fraction || 0, 0), 1);
         var width = ib.w;
@@ -674,6 +704,26 @@
       },
     },
   };
+
+  // PRESETS are what the palette offers: broom's parts, as they stand
+  // in its screens. Several are one type in another form (a title bar
+  // and a masthead are both a header). A preset's props are put over
+  // the defaults of its type.
+  var PRESETS = [
+    { id: 'titlebar', label: 'Title bar', type: 'header', size: [80, 2], props: { variant: 'bar' } },
+    { id: 'masthead', label: 'Masthead with keys', type: 'header', size: [80, 5], props: { variant: 'masthead', rule: false, keys: '↑/k up\n↓/j down\nenter open\ns settings\n? help\nq quit' } },
+    { id: 'text', label: 'Text', type: 'text' },
+    { id: 'list', label: 'List with badges', type: 'list' },
+    { id: 'menu', label: 'Menu, two-row band', type: 'list', size: [80, 6], props: { cursorStyle: 'pill', items: '01  Junk cleanup\n    {muted:Caches, logs, Trash, browser data and developer leftovers}\n{faint:02}  Uninstall applications\n{faint:03}  Large and old files\n{faint:04}  Duplicate files' } },
+    { id: 'lane', label: 'Progress lane', type: 'progress', props: { variant: 'lane' } },
+    { id: 'share', label: 'Share bar', type: 'progress', props: { variant: 'bar', fraction: 0.6 } },
+    { id: 'buttons', label: 'Big buttons', type: 'buttons' },
+    { id: 'bignum', label: 'Big number', type: 'bignum' },
+    { id: 'box', label: 'Box', type: 'box' },
+    { id: 'separator', label: 'Separator', type: 'separator' },
+    { id: 'keyhints', label: 'Key hints (footer)', type: 'keyhints' },
+    { id: 'checkbox', label: 'Checkbox / toggle row', type: 'checkbox' },
+  ];
 
   // sub is a painter for a box inside another's.
   painter.sub = function (p, x, y, w, h) {
@@ -1226,8 +1276,20 @@
       var aligned = others > 0 && +common >= W - 3 && ends[common] >= others * 0.8;
       var lbase = commonStyle(rows, 0, W, y0, y1);
       var items = [];
+      // The tones of the badges the rows show, for the cursor's row,
+      // which has lost its colors to the band.
+      var tones = {};
+      for (var by0 = y0; by0 < y1; by0++) {
+        if (by0 === ly || pill) continue;
+        var found = badgeOf(rows[by0], 0, W, false, tones);
+        if (found) tones[found.text] = found.st;
+      }
       for (var iy = y0; iy < y1; iy++) {
         var irow = rows[iy];
+        if (!pill && aligned) {
+          var withBadge = badgeItem(irow, iy === ly, W, lbase, tones);
+          if (withBadge) { items.push(withBadge); continue; }
+        }
         if (iy === ly) {
           var plain = rowText(irow).replace(/\s+$/, '');
           if (pill) items.push(escapeMarkup(plain.slice(3)));
@@ -1280,6 +1342,57 @@
     var rank = { capture: 0, text: 1 };
     els.sort(function (a, b) { return (rank[a.type] === undefined ? 2 : rank[a.type]) - (rank[b.type] === undefined ? 2 : rank[b.type]); });
     return { elements: els, mode: mode };
+  }
+
+  // A badge is what a row says about itself, in capitals, at the right
+  // edge of the room the measures leave (Tree.renderRow). badgeOf finds
+  // one in a captured row: a run of words in capitals in the colors of
+  // a badge, not the unit of a number. It returns where the badge is,
+  // its words and its tone, or null. In the cursor's row, which the
+  // band has drawn over, only the capitals count.
+  function badgeOf(row, from, W, cursor, tones) {
+    var words = [], start = -1;
+    for (var x = from; x <= W; x++) {
+      var blank = x === W || row[x].ch === ' ' || row[x].ch === '';
+      if (!blank && start < 0) start = x;
+      if (blank && start >= 0) { words.push({ s: start, e: x, text: rowText(row, start, x) }); start = -1; }
+    }
+    var caps = function (w) { return w.text !== w.text.toLowerCase() && w.text === w.text.toUpperCase() && !/\d/.test(w.text); };
+    var number = function (w) { return /^[\d.,]+$/.test(w.text); };
+    for (var i = 1; i < words.length; i++) {
+      var w = words[i];
+      var tone = row[w.s].st;
+      if (!caps(w) || w.s < W * 0.4 || number(words[i - 1])) continue;
+      if (!cursor && tone !== 'warn' && tone !== 'bad' && tone !== 'muted') continue;
+      var j = i;
+      while (j + 1 < words.length && caps(words[j + 1]) && words[j + 1].s === words[j].e + 1 && (cursor || row[words[j + 1].s].st === tone)) j++;
+      var text = rowText(row, w.s, words[j].e);
+      if (cursor) tone = tones && tones[text.toLowerCase()] || 'warn';
+      return { s: w.s, e: words[j].e, text: text.toLowerCase(), st: tone, after: words.slice(j + 1), before: words[i - 1].e };
+    }
+    return null;
+  }
+
+  // badgeItem writes a row of a list that has a badge as an item: the
+  // label, a tab, the badge, a tab, the measures. It returns null for
+  // a row without one, or one that the item would not draw again.
+  function badgeItem(row, cursor, W, base, tones) {
+    var b = badgeOf(row, 0, W, cursor, tones);
+    if (!b) return null;
+    var label, measures = '';
+    if (cursor) label = escapeMarkup(' ' + rowText(row, 1, b.before));
+    else label = markup(row, 0, b.before, base);
+    if (b.after.length) {
+      if (b.after[0].s < b.e + 1) return null;
+      measures = cursor ? escapeMarkup(rowText(row, b.e + 1, W).replace(/\s+$/, '')) : markup(row, b.e + 1, W, 'muted');
+    } else if (b.e !== W) return null;
+    var badge = b.st === 'warn' ? escapeMarkup(b.text) : '{' + b.st + ':' + escapeMarkup(b.text) + '}';
+    var item = label + '\t' + badge + '\t' + measures;
+    // It must draw as the row was captured.
+    var drawn = listRow({ w: W, h: 1, props: { padding: [0, 0, 0, 0], rightStyle: 'muted' } }, item, style(base)).map(function (c) { return c.g; }).join('');
+    var want = rowText(row, 0, W).replace(/\s+$/, '');
+    if (cursor) want = ' ' + want.slice(1);
+    return drawn.replace(/\s+$/, '') === want ? item : null;
   }
 
   // splitItem puts a tab before the columns on the right of a row.
@@ -1379,6 +1492,16 @@
     return el;
   }
 
+  // newFromPreset makes the element a palette entry stands for.
+  function newFromPreset(id, x, y) {
+    var pr = PRESETS.filter(function (p) { return p.id === id; })[0];
+    var el = newElement(pr.type, x, y);
+    Object.assign(el.props, clone(pr.props || {}));
+    if (pr.size) { el.w = pr.size[0]; el.h = pr.size[1]; }
+    el.name = pr.label;
+    return el;
+  }
+
   // importCapture makes a screen of a captured screen: its elements,
   // and the capture itself as a locked layer under them, hidden, to
   // compare with.
@@ -1436,8 +1559,40 @@
     return errs;
   }
 
+  // reanchor moves the comments of an element to another one, or to a
+  // cell when it is gone.
+  function reanchor(screen, from, to) {
+    (screen.comments || []).forEach(function (c) {
+      if (c.anchor && c.anchor.element === from) c.anchor = typeof to === 'string' ? { element: to } : to;
+    });
+  }
+
+  // A badge written inline, as a file of an older version has it ("Trash
+  // {warn:CAUTION}" and the measures after a tab), moves to the right
+  // edge, where broom draws it: the label, a tab, the badge, a tab, the
+  // measures.
+  function badgeToEdge(item) {
+    var m = /^(.*?)\s+\{(warn|bad|muted):([^{}]+)\}\t(.*)$/.exec(item);
+    if (!m || m[3] !== m[3].toUpperCase() || m[3] === m[3].toLowerCase() || /\{/.test(m[1].replace(/\{[a-z]+:[^{}]*\}/g, ''))) return item;
+    var badge = m[2] === 'warn' ? m[3].toLowerCase() : '{' + m[2] + ':' + m[3].toLowerCase() + '}';
+    return m[1] + '\t' + badge + '\t' + m[4];
+  }
+
+  // refreshAssets draws again the captured screens a design keeps for
+  // comparison, where they are one of the screens that come with the
+  // designer: they show what broom draws now. Others are left as they were.
+  function refreshAssets(doc) {
+    var shipped = root.BROOM_CAPTURES || [];
+    Object.keys(doc.assets || {}).forEach(function (id) {
+      var a = doc.assets[id];
+      var cap0 = shipped.filter(function (c) { return (c.source || c.name) === a.source && c.cols === a.cols && c.rows === a.rows; })[0];
+      if (!cap0) return;
+      doc.assets[id] = assetOf(parseAnsi(cap0.ansi, cap0.cols, cap0.rows), a.source);
+    });
+  }
+
   // migrate brings an older file up to this version. Version 1 is the
-  // first; later versions add their steps here.
+  // first; later versions add their steps here, one after the other.
   function migrate(doc) {
     // 2: broom has no logo any more.
     if (doc.version < 2) {
@@ -1450,6 +1605,30 @@
           if (c.anchor && gone[c.anchor.element]) c.anchor = gone[c.anchor.element];
         });
       });
+    }
+    // 3: the masthead has no line under it and holds the keys, where
+    // the screen has no line of key hints at its foot; a badge stands
+    // at the right edge of its row; the progress lane is a solid bar;
+    // the captures kept for comparison are the screens of today.
+    if (doc.version < 3) {
+      doc.screens.forEach(function (s) {
+        var masthead = s.elements.filter(function (e) { return e.type === 'header' && e.props && e.props.variant === 'masthead'; })[0];
+        if (masthead) {
+          masthead.props.rule = false;
+          var foot = s.elements.filter(function (e) {
+            return e.type === 'keyhints' && e.y >= s.rows - 2 && e.w >= s.cols / 2 && (!e.props || e.props.variant !== 'column');
+          })[0];
+          if (foot && !(masthead.props.keys || '').trim() && foot.props && (foot.props.keys || '').trim()) {
+            masthead.props.keys = foot.props.keys;
+            s.elements = s.elements.filter(function (e) { return e !== foot; });
+            reanchor(s, foot.id, masthead.id);
+          }
+        }
+        s.elements.forEach(function (e) {
+          if (e.type === 'list' && e.props && typeof e.props.items === 'string') e.props.items = e.props.items.split('\n').map(badgeToEdge).join('\n');
+        });
+      });
+      refreshAssets(doc);
     }
     doc.version = VERSION;
     return doc;
@@ -1505,6 +1684,7 @@
     var out = [];
     t.fields.forEach(function (f) {
       var k = f[0], v = el.props[k];
+      if (f[3] && el.props[f[3][0]] !== f[3][1]) return;
       if (v === undefined || v === '' || v === false) return;
       if (k === 'asset') return;
       if (typeof v === 'string' && v.indexOf('\n') >= 0) v = v.split('\n').join(' ⏎ ');
@@ -1579,13 +1759,13 @@
   function mdCell(s) { return String(s).replace(/\|/g, '\\|').replace(/\n/g, ' '); }
 
   var api = {
-    FORMAT: FORMAT, VERSION: VERSION, GROUND: GROUND, TYPES: TYPES, BORDERS: BORDERS,
+    FORMAT: FORMAT, VERSION: VERSION, GROUND: GROUND, TYPES: TYPES, PRESETS: PRESETS, BORDERS: BORDERS,
     graphemes: graphemes, textWidth: textWidth, charWidth: charWidth,
     styleNames: styleNames, styleDef: styleDef, palette: palette, resolveColor: resolveColor, rampAt: rampAt,
     parseMarkup: parseMarkup, plainOf: plainOf, escapeMarkup: escapeMarkup,
     makeGrid: makeGrid, gridText: gridText, render: render,
     parseAnsi: parseAnsi, importGrid: importGrid, guessMode: guessMode, assetOf: assetOf,
-    newDoc: newDoc, newScreen: newScreen, newElement: newElement, importCapture: importCapture, uid: uid, clone: clone,
+    newDoc: newDoc, newScreen: newScreen, newElement: newElement, newFromPreset: newFromPreset, importCapture: importCapture, uid: uid, clone: clone,
     validate: validate, load: load, save: save, brief: brief, keyItems: keyItems,
   };
   root.BroomCore = api;

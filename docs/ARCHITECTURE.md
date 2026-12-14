@@ -1166,6 +1166,12 @@ has `02-review.txt`, and then has every screen; every other language has
 the 42 screens whose layout depends on its words: confirmations, wide
 screens, settings (`layout` in `internal/screens/sets_test.go`).
 
+The screen designer (`tools/designer`, [DESIGNER.md](DESIGNER.md)) opens with
+some of these screens in colors. Its test runs this one for English (`-ansi`)
+and fails when a capture in `tools/designer/captures` is not what the
+interface draws, so a change to the interface needs `task designer:update`
+after `task screens:update`.
+
 How it works (`internal/screens`, all of it `_test.go` files):
 
 - `scripts/screens.sh --list` is the one list of screens: name, window,

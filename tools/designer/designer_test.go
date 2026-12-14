@@ -2,22 +2,26 @@
 // plain HTML and JavaScript in this directory (see docs/DESIGNER.md).
 // The page reads two files these tests write: js/theme.js, the Bristle
 // theme as broom draws it, and js/captures.js, the captured screens it
-// opens with. Run `go test ./tools/designer -update` to write them
-// again after the theme or the captures change; without -update the
-// tests fail when either is out of date. When node is installed, the
-// tests also run the page's own tests (test/core.test.js) with it.
+// opens with (captures/*.ans, which the tests of internal/screens draw
+// from the interface itself). Run `go test ./tools/designer -update`
+// to write all of them again after the interface changes; without
+// -update the tests fail when the theme, a capture or the page's file
+// of captures is not what the interface draws now, so that the designer
+// cannot fall behind. When node is installed, the tests also run the
+// page's own tests (test/core.test.js) with it.
 package designer
 
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"image/color"
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -31,7 +35,7 @@ import (
 	"github.com/adzpm/broom/internal/ui"
 )
 
-var update = flag.Bool("update", false, "write js/theme.js and js/captures.js again")
+var update = flag.Bool("update", false, "write js/theme.js, captures/*.ans and js/captures.js again")
 
 // rampSteps is how many colors the gradient of broom is blended into
 // (ui.gradient uses 64).
@@ -215,12 +219,19 @@ func TestThemeFileIsBroomsTheme(t *testing.T) {
 }
 
 // order is the order the captured screens open in: the way through
-// junk cleanup first, then the settings and the other modules.
+// junk cleanup first, then the settings, then the other modules, each
+// with the screens that differ in what they draw.
 var order = []string{
 	"01-home", "18-scanning", "02-review", "03-details", "04-filter", "05-help", "08-confirm",
-	"10-summary", "16-confirm-wide", "settings-01-main", "uninstall-02-applications",
-	"uninstall-08-application", "large-03-by-type", "dupes-06-review", "startup-02-list",
-	"diskusage/02-home", "undo-02-runs",
+	"10-summary", "13-summary-with-problems", "20-nothing-to-clean", "16-confirm-wide",
+	"settings-01-main", "settings-02-motion", "settings-03-limit", "settings-05-exclusions",
+	"settings-07-rules", "settings-08-wide",
+	"uninstall-02-applications", "uninstall-08-application", "uninstall-14-confirm", "uninstall-24-orphans",
+	"large-03-by-type", "large-05-in-use", "large-08-limits",
+	"dupes-01-home", "dupes-06-review", "dupes-07-details", "dupes-17-confirm",
+	"startup-02-list", "startup-03-details-pane", "startup-05-confirm-disable",
+	"diskusage/02-home", "diskusage/04-downloads",
+	"undo-02-runs", "undo-09-confirm",
 }
 
 // capture is one screen of js/captures.js.
@@ -232,31 +243,216 @@ type capture struct {
 	ANSI   string `json:"ansi"`
 }
 
-// sizes reads from scripts/screens.sh the size each screen is taken at.
+// listed is one screen of scripts/screens.sh --list, the one list of
+// the screens: the window it is taken in, and whether only a terminal
+// can capture it (it is caught half way).
+type listed struct {
+	cols, rows int
+	terminal   bool
+}
+
+// screensList reads the list of screens from scripts/screens.sh.
+func screensList(t *testing.T) map[string]listed {
+	t.Helper()
+
+	cmd := exec.CommandContext(t.Context(), "bash", filepath.Join("..", "..", "scripts", "screens.sh"), "--list")
+
+	out, err := cmd.Output()
+	require.NoError(t, err)
+
+	list := map[string]listed{}
+
+	for line := range strings.SplitSeq(string(out), "\n") {
+		f := strings.Split(line, "\t")
+		if len(f) < 6 {
+			continue
+		}
+
+		cols, err1 := strconv.Atoi(f[1])
+		rows, err2 := strconv.Atoi(f[2])
+		require.NoError(t, errors.Join(err1, err2), line)
+
+		list[f[0]] = listed{cols: cols, rows: rows, terminal: f[5] == "1"}
+	}
+
+	require.NotEmpty(t, list)
+
+	return list
+}
+
+// sizes is the window each screen is taken at.
 func sizes(t *testing.T) map[string][2]int {
 	t.Helper()
 
-	script, err := os.ReadFile(filepath.Join("..", "..", "scripts", "screens.sh"))
-	require.NoError(t, err)
-
-	wide := regexp.MustCompile(`(?m)^W="(\d+) (\d+)"`).FindStringSubmatch(string(script))
-	require.NotNil(t, wide, "the wide size of screens.sh")
-
 	out := map[string][2]int{}
-	shot := regexp.MustCompile(`(?m)\bshot (\S+) (?:(\d+) (\d+)|\$W)\s`)
-
-	for _, m := range shot.FindAllStringSubmatch(string(script), -1) {
-		cols, rows := m[2], m[3]
-		if cols == "" {
-			cols, rows = wide[1], wide[2]
-		}
-
-		c, _ := strconv.Atoi(cols)
-		r, _ := strconv.Atoi(rows)
-		out[m[1]] = [2]int{c, r}
+	for name, l := range screensList(t) {
+		out[name] = [2]int{l.cols, l.rows}
 	}
 
 	return out
+}
+
+// drawn draws the screens with the tests of internal/screens (the real
+// interface, in the process) and returns the folder of their .ans files.
+func drawn(t *testing.T) (string, []byte) {
+	t.Helper()
+
+	if runtime.GOOS != "darwin" {
+		t.Skip("the screens are drawn over a macOS sandbox")
+	}
+
+	goBin, err := exec.LookPath("go")
+	require.NoError(t, err)
+
+	dir := t.TempDir()
+
+	cmd := exec.CommandContext(t.Context(), goBin, "test", "-count=1", "-timeout", "10m",
+		"../../internal/screens", "-lang", "en", "-ansi", dir)
+
+	cmd.Env = append(os.Environ(), "BROOM_SCREENS_UPDATE=", "BROOM_SCREENS_SCREEN=", "BROOM_SCREENS_ANSI=")
+
+	// Whether docs/screens is up to date is the business of that test;
+	// here only the colored copies it writes count.
+	log, _ := cmd.CombinedOutput()
+
+	return dir, log
+}
+
+// trimBlanks takes the blanks off the end of each row of a capture
+// where they are only the room the window leaves (they follow a reset of
+// the style, or no style at all): the interface fills the window row by
+// row, and how many blanks it adds after the number of a process in the
+// name of a run (broom's log of removals) depends on how many digits
+// that number has. Blanks in a style (a band that runs to the edge)
+// stay.
+func trimBlanks(ans []byte) []byte {
+	rows := strings.Split(string(ans), "\n")
+
+	for i, row := range rows {
+		bare := strings.TrimRight(row, " ")
+		if bare == row {
+			continue
+		}
+
+		if strings.HasSuffix(bare, "\x1b[m") || strings.HasSuffix(bare, "\x1b[0m") || !strings.Contains(bare, "\x1b") {
+			rows[i] = bare
+		}
+	}
+
+	return []byte(strings.Join(rows, "\n"))
+}
+
+// TestCapturesAreWhatBroomDraws fails when a capture in captures/ is
+// not what the interface draws now, byte for byte, with its colors:
+// the designer opens with these screens, so a change to the interface
+// that is not followed by `go test ./tools/designer -update` leaves it
+// behind. The screens only a terminal can capture (18-scanning is
+// caught half way) cannot be drawn in the process: their text must be
+// that of docs/screens, which scripts/screens.sh --terminal writes.
+func TestCapturesAreWhatBroomDraws(t *testing.T) {
+	dir, log := drawn(t)
+	list := screensList(t)
+
+	var stale []string
+
+	for _, name := range order {
+		rel := filepath.FromSlash(name) + ".ans"
+		file := filepath.Join("captures", rel)
+
+		if list[name].terminal {
+			checkTerminalCapture(t, name, file)
+
+			continue
+		}
+
+		raw, err := os.ReadFile(filepath.Join(dir, rel))
+		require.NoError(t, err, "the tests of internal/screens did not draw %s:\n%s", name, log)
+
+		want := trimBlanks(raw)
+
+		if *update {
+			require.NoError(t, os.MkdirAll(filepath.Dir(file), 0o755))
+			require.NoError(t, os.WriteFile(file, want, 0o644))
+
+			continue
+		}
+
+		got, err := os.ReadFile(file)
+		if err != nil || !bytes.Equal(got, want) {
+			stale = append(stale, name)
+		}
+	}
+
+	assert.Empty(t, stale, "these captures are not what broom draws now: go test ./tools/designer -update")
+
+	if *update {
+		removeUnlisted(t)
+	}
+}
+
+// removeUnlisted deletes the captures that are not in the list any more.
+func removeUnlisted(t *testing.T) {
+	t.Helper()
+
+	require.NoError(t, filepath.WalkDir("captures", func(path string, d os.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".ans") {
+			return err
+		}
+
+		rel, _ := filepath.Rel("captures", path)
+		if !slices.Contains(order, filepath.ToSlash(strings.TrimSuffix(rel, ".ans"))) {
+			return os.Remove(path)
+		}
+
+		return nil
+	}))
+}
+
+// checkTerminalCapture checks a capture only a terminal makes against
+// the text of docs/screens: the same screen, and its progress lane the
+// one the theme draws.
+func checkTerminalCapture(t *testing.T, name, file string) {
+	t.Helper()
+
+	raw, err := os.ReadFile(file)
+	require.NoError(t, err, "capture it with scripts/screens.sh --ansi tools/designer/captures %s", name)
+
+	text, err := os.ReadFile(filepath.Join("..", "..", "docs", "screens", filepath.FromSlash(name)+".txt"))
+	require.NoError(t, err)
+
+	plain := func(s string) []string {
+		var lines []string
+		for line := range strings.SplitSeq(ansi.Strip(s), "\n") {
+			lines = append(lines, strings.TrimRight(expandTabs(line), " "))
+		}
+
+		for len(lines) > 0 && lines[len(lines)-1] == "" {
+			lines = lines[:len(lines)-1]
+		}
+
+		return lines
+	}
+
+	assert.Equal(t, plain(string(text)), plain(string(raw)),
+		"%s is not the screen of docs/screens: scripts/screens.sh --ansi tools/designer/captures %s", name, name)
+
+	// The lane is drawn by the theme: the same glyphs for the same
+	// fraction.
+	th := ui.NewTheme(true)
+
+	for _, line := range plain(string(raw)) {
+		lane := strings.TrimSpace(line)
+		if n := len([]rune(lane)); n > 20 && strings.ContainsRune(lane, '▁') {
+			found := false
+
+			// By eighths of a cell, as the lane grows.
+			for i := 0; i <= 8*n && !found; i++ {
+				found = ansi.Strip(th.Lane(n, float64(i)/float64(8*n))) == lane
+			}
+
+			assert.True(t, found, "%s: the progress lane is not one the theme draws:\n%s", name, lane)
+		}
+	}
 }
 
 // capturesJS is js/captures.js as the captures in captures/ make it.
@@ -369,8 +565,49 @@ func expandTabs(s string) string {
 	return b.String()
 }
 
+// fixtures are what the interface draws, for the page's own tests to
+// compare with what the page draws: the progress lane and the share
+// bar of ui.Theme at some widths and fractions, as plain text.
+func fixtures(t *testing.T) string {
+	t.Helper()
+
+	th := ui.NewTheme(true)
+
+	type drawing struct {
+		Width    int     `json:"width"`
+		Fraction float64 `json:"fraction"`
+		Text     string  `json:"text"`
+	}
+
+	const total = 3 * 20
+
+	lanes, bars := make([]drawing, 0, total), make([]drawing, 0, total)
+
+	for _, width := range []int{10, 37, 72} {
+		for i := range 17 {
+			f := float64(i) / 16
+			lanes = append(lanes, drawing{width, f, ansi.Strip(th.Lane(width, f))})
+			bars = append(bars, drawing{width, f, ansi.Strip(th.Bar(width, f))})
+		}
+
+		for _, f := range []float64{0.0123, 0.3623, 0.999} {
+			lanes = append(lanes, drawing{width, f, ansi.Strip(th.Lane(width, f))})
+			bars = append(bars, drawing{width, f, ansi.Strip(th.Bar(width, f))})
+		}
+	}
+
+	body, err := json.Marshal(map[string]any{"lanes": lanes, "bars": bars})
+	require.NoError(t, err)
+
+	path := filepath.Join(t.TempDir(), "fixtures.json")
+	require.NoError(t, os.WriteFile(path, body, 0o644))
+
+	return path
+}
+
 // TestThePage runs the page's own tests (test/core.test.js) when node
-// is installed: loading and saving a design, and importing captures.
+// is installed: loading and saving a design, importing captures, and
+// drawing what the interface draws.
 func TestThePage(t *testing.T) {
 	node, err := exec.LookPath("node")
 	if err != nil {
@@ -378,6 +615,7 @@ func TestThePage(t *testing.T) {
 	}
 
 	cmd := exec.CommandContext(t.Context(), node, "--test", filepath.Join("test", "core.test.js"))
+	cmd.Env = append(os.Environ(), "BROOM_DESIGNER_FIXTURES="+fixtures(t))
 
 	out, err := cmd.CombinedOutput()
 	require.NoError(t, err, "%s", out)
