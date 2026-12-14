@@ -94,17 +94,11 @@
 
   <section class="center">
     <div class="canvas-bar">
-      <label><span data-t="screen.size"></span>
-        <select id="size-preset">
-          <option value="80x24">80 × 24</option>
-          <option value="100x30">100 × 30</option>
-          <option value="120x40">120 × 40</option>
-          <option value="custom" data-t="screen.custom"></option>
-        </select>
-      </label>
+      <label><span data-t="screen.size"></span></label>
       <input id="size-cols" type="number" min="10" max="400" class="num" aria-label="columns">
       <span class="times">×</span>
       <input id="size-rows" type="number" min="5" max="200" class="num" aria-label="rows">
+      <div class="quick" id="quick-sizes" data-title="preview.quick"></div>
       <div class="sep"></div>
       <div class="seg mode" id="mode-bar" data-title="mode.title">
         <button data-mode="master" data-t="mode.masterBar"></button>
@@ -123,6 +117,7 @@
       <button data-action="zoom-in" data-title="zoom.in">+</button>
       <button data-action="zoom-fit" data-t="zoom.fit"></button>
     </div>
+    <div class="preview-bar" id="preview-bar" hidden></div>
     <div class="scope-bar" id="scope"></div>
     <div class="viewport" id="viewport">
       <div class="stage" id="stage">
@@ -161,6 +156,7 @@
 <script src="js/library.js"></script>
 <script src="js/doc.js"></script>
 <script src="js/edit.js"></script>
+<script src="js/constraints.js"></script>
 <script src="js/clipboard.js"></script>
 <script src="js/brief.js"></script>
 <script src="js/i18n.js"></script>

@@ -264,6 +264,10 @@ shot settings-05-exclusions 80 24 "$N" "${G[@]}" Down Down Down Down Down Down E
 shot settings-06-stop-protecting 80 24 "$N" "${G[@]}" Down Down Down Down Down Down Enter a =Music Enter d
 shot settings-07-rules 80 24 "$N" "${G[@]}" Down Down Down Down Down Down Down Enter
 shot settings-08-wide $W "$N" "${G[@]}" Down
+# The screens of 80x24 in a larger terminal that keeps the same frame (a
+# title bar under 30 rows, one column of review under 118): the screen
+# designer resizes its screens to these and compares (tools/designer).
+shot settings-11-main-wider 100 28 "$N" "${G[@]}"
 BEFORE="$BROKEN" shot settings-09-home-config-not-read 80 24 "$N"
 BEFORE="$BROKEN" shot settings-10-config-not-read 80 24 "$N" "${G[@]}"
 
@@ -288,6 +292,9 @@ shot 13-summary-with-problems 80 24 "$N" "${J[@]}" n / "=profile 1" Enter G Spac
 	'!chmod 000 "$H/Library/Caches/Google/Chrome/Profile 1"' c y @
 shot 15-resized-to-80x24 120 36 "$N" "${J[@]}" / =old-installer Enter G ^80x24
 shot 18-scanning 80 24 "BROOM_DEMO_PACE=150" Enter %2
+shot 19-home-wider 120 36 "$N"
+shot 21-review-wider 100 28 "$N" "${J[@]}"
+shot 22-confirm-wider 100 28 "$N" "${J[@]}" c
 shot 20-nothing-to-clean 80 24 "$N" '!rm -rf "$H/Library" "$H/.Trash" "$H/.npm" "$H/.gradle" "$H/.m2"; chmod -R u+w "$H/go"; rm -rf "$H/go"' "${J[@]}"
 
 # The uninstaller: the list of applications, and one application.

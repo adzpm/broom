@@ -146,13 +146,61 @@ resized with the handles, given other words, another style of the theme,
 another anchor, hidden, deleted (on one instance, as an override), and a
 block can be added to any container. Undo and redo take every change back.
 
-### Anchors
+### Constraints
 
-A block in an absolute container is anchored to its left edge, its right
-edge or its center, and its offset is counted from there. The right group
-of the title bar is anchored right: on a screen of 120 columns it stays at
-the right edge, as `spread` puts it. The properties show the anchor of the
-selection; changing it keeps the block where it is.
+Every block has a constraint in each axis that says what it does when its
+parent (the screen, a container, a component) changes size, as in Figma:
+
+- horizontally **Left**, **Right** (it keeps its offset from that edge),
+  **Left and right** (it stretches and keeps both margins), **Center** (it
+  keeps its offset from the middle) or **Scale** (it keeps its share of the
+  width, rounded to cells);
+- vertically **Top**, **Bottom**, **Top and bottom**, **Center** or
+  **Scale**.
+
+The square under Constraints in the properties shows them: a toggle on each
+side pins the block to that edge, both opposite sides stretch it, the lines
+through the middle centre it; the two lists next to it say the same, with
+Scale. On several blocks a value they do not share shows as Mixed, and a
+change sets it on all of them. Changed on one instance it is an override,
+marked and reset like any other. Changing a constraint keeps the block
+where it is drawn. The selected block shows its pinned edges on the canvas:
+a dashed line from each pinned edge to its parent's, with the margin in
+cells.
+
+![The constraints of the buttons of a confirmation: pinned left and to the bottom](designer/constraints-widget.png)
+
+In a row or a column the stack places its blocks along it (fixed, fit or
+fill); across it the block's own constraint aligns it (top, bottom, center)
+or stretches it (top and bottom), as `lipgloss.JoinHorizontal` aligns the
+heights of what it joins.
+
+broom's screens come with the constraints broom's layout gives their parts,
+and the panel names the Go code each comes from: the title bar or the
+masthead stretches across the top and the keys across the bottom
+(`App.render`); the tree of a review takes the rows the bottom leaves, and
+the separator, the details and the totals stay at the bottom
+(`Flow.viewReview`); the list of a confirmation grows and the answers stay
+last (`Flow.viewConfirm`); rules, bands and the rows of the settings and
+the menu are as wide as the terminal. `test/resize.test.js` resizes screens
+of 80×24 by their constraints alone to the size of larger captures of the
+same screens (100×28, 100×24, 120×36), and checks cell by cell that the
+frame, the totals, the buttons and the separators stand and stretch where
+broom draws them; what broom fills anew at another size (more rows of a
+list, text wrapped to the width, the masthead from 30 rows on) is listed,
+not compared.
+
+### Seeing a screen at another size
+
+Drag the right edge, the bottom edge or the corner of the screen to see it
+at another size, in whole cells, with the size shown while you drag; or
+pick one of the sizes over the canvas: 80×24, 100×30, 120×36, 160×48, and
+50×12, the smallest terminal broom draws in. That is a **preview**: the
+screen keeps its own size (the size in the bar, which you can still type),
+so trying sizes never changes the design. The bar over the canvas says so,
+with **Make it the screen's size** (one step of undo) and **Back**.
+
+![08-confirm of 80×24 seen at 120×36: the title bar stretches, the answers and the keys stay at the bottom](designer/constraints-confirm-120x36-live-resize.png)
 
 ### Components of your own
 
@@ -226,10 +274,14 @@ for each changed block the Go code that draws it and the change in cells
 (*offset −3,±0 cells, anchored right*; a width, a style, words). Then each
 screen: its text as a terminal shows it, the overrides of its instances
 block by block (*this screen only*), its own blocks added, moved or
-removed, and its open comments.
+removed, a table of how its blocks follow a resize (their constraints, the
+Go code of broom's, ★ where the design changed broom's), and its open
+comments.
 
 **Export → Tree** writes every screen and component as a JSON tree: for
-each block its type, layout, place and size, style, text and slot, the Go
+each block its type, layout, place and size, its constraints in both axes
+(with their margins, the Go code that gives broom's parts theirs, how to
+draw them with lipgloss, and whether they are broom's), style, text and slot, the Go
 code that draws it, how it maps onto lipgloss, and whether it is as broom
 draws it, changed in its component, overridden on a screen, or new. It is
 meant to be complete enough to port the design to Go without the designer
@@ -286,12 +338,12 @@ To add a screen to those the designer opens with, put its name (a name of
 ## The design file
 
 A design file is JSON; `tools/designer/design.schema.json` is its JSON
-Schema. Version 5:
+Schema. Version 6:
 
 ```json
 {
  "format": "broom-design",
- "version": 5,
+ "version": 6,
  "title": "broom screens",
  "theme": "dark",
  "base": "…",
@@ -329,7 +381,7 @@ Schema. Version 5:
 
 A designer refuses a file of a newer `version` than its own, and says why
 when a file is not a design. An older file is brought forward when it is
-opened (the next save writes version 5):
+opened (the next save writes version 6):
 
 - **1 → 4**: as the designer of version 4 did (`js/legacy.js`): the logo
   goes, the masthead loses its rule, badges move to the right edge, broom's
@@ -340,3 +392,7 @@ opened (the next save writes version 5):
   comment stays, on the block of today that stands in the place of the one
   it was on (the same component, or what covers most of it), or at its
   cell; the comments of broom's components stay on them.
+- **5 → 6**: constraints in both axes. Every block keeps its horizontal
+  anchor and gets **Top**; the parts the import made of broom's screens
+  take the constraints broom's layout gives them, as an import of today
+  does. Nothing of the design's own changes.

@@ -23,9 +23,13 @@
   function describe(a, b) {
     var out = [];
     var dx = (b.x | 0) - (a.x | 0), dy = (b.y | 0) - (a.y | 0);
-    if (dx || dy || a.anchor !== b.anchor) {
+    var ah = a.anchor || 'left', bh = b.anchor || 'left', av = a.anchorV || 'top', bv = b.anchorV || 'top';
+    if (dx || dy || (b.xr | 0) !== (a.xr | 0) || (b.yb | 0) !== (a.yb | 0) || ah !== bh || av !== bv) {
       var s = 'offset ' + signed(dx) + ',' + signed(dy) + ' cells (x ' + (a.x | 0) + ' → ' + (b.x | 0) + ', y ' + (a.y | 0) + ' → ' + (b.y | 0);
-      s += b.anchor !== a.anchor ? '; anchor ' + (a.anchor || 'left') + ' → ' + (b.anchor || 'left') : '; anchored ' + (b.anchor || 'left');
+      if ((b.xr | 0) !== (a.xr | 0)) s += ', right margin ' + (a.xr | 0) + ' → ' + (b.xr | 0);
+      if ((b.yb | 0) !== (a.yb | 0)) s += ', bottom margin ' + (a.yb | 0) + ' → ' + (b.yb | 0);
+      s += ah !== bh ? '; horizontal constraint ' + ah + ' → ' + bh : '; constrained ' + bh;
+      s += av !== bv ? ', vertical ' + av + ' → ' + bv : ' and ' + bv;
       out.push(s + ')');
     }
     if (a.sizeW !== b.sizeW || (b.sizeW === 'fixed' && a.w !== b.w)) out.push('width ' + sizeText(a.sizeW, a.w) + ' → ' + sizeText(b.sizeW, b.w));
@@ -179,6 +183,7 @@
       md.push(lines.join('\n'));
       md.push('```');
       md.push('');
+      constraintTable(md, s, lib);
       var ch = screenChanges(doc, s);
       md.push(ch.length ? 'Changes on this screen only (besides its components):' : 'Nothing is changed on this screen but what its components change.');
       md.push('');
@@ -188,6 +193,33 @@
     });
     return md.join('\n');
   }
+
+  // constraintTable lists how the blocks at the top of a screen behave
+  // when the terminal is resized: their constraints in both axes, the Go
+  // code that gives broom's parts theirs, and ★ where the design changed
+  // broom's.
+  function constraintTable(md, s, lib) {
+    var base = s.source ? shippedScreen(s) : null;
+    var tops = C.layoutScreen(s, lib).filter(function (r) { return r.type !== 'capture' && !r.hidden; });
+    if (!tops.length) return;
+    md.push('When the terminal is resized (constraints in the screen: horizontal, vertical; margins in cells):');
+    md.push('');
+    md.push('| Block | Horizontal | Vertical | In Go |');
+    md.push('|---|---|---|---|');
+    tops.forEach(function (r) {
+      var n = r.instance || r.def;
+      var b = base && base.nodes.filter(function (m) { return m.id === n.id; })[0];
+      var h = r.anchor || 'left', v = r.anchorV || 'top';
+      var hm = h === 'leftRight' ? h + ' (' + (r.x | 0) + ', ' + (r.xr | 0) + ')' : h + ' (' + (r.x | 0) + ')';
+      var vm = v === 'topBottom' ? v + ' (' + (r.y | 0) + ', ' + (r.yb | 0) + ')' : v + ' (' + (r.y | 0) + ')';
+      var changed = b && ((b.anchor || 'left') !== h || (b.anchorV || 'top') !== v);
+      var go = C.constraintGo(r);
+      md.push('| ' + mdCell(r.name) + (changed ? ' ★ changed from broom (' + (b.anchor || 'left') + ', ' + (b.anchorV || 'top') + ')' : '') + ' | ' + hm + ' | ' + vm + ' | ' + mdCell((n.why ? n.why + '. ' : '') + go.h + '; ' + go.v) + ' |');
+    });
+    md.push('');
+  }
+
+  function mdCell(t) { return String(t || '').replace(/\|/g, '\\|').replace(/\n/g, ' '); }
 
   // screenChanges lists what a screen changes against the screen it was
   // imported from: the overrides of its instances, block by block, and
@@ -260,11 +292,29 @@
     (n.children || []).forEach(function (c) { treeText(c, depth + 1, md); });
   }
 
+  // constraintsOf are a block's constraints for the export: both axes,
+  // their margins, what they are in Go, whether broom does the same.
+  function constraintsOf(r) {
+    var stack = r.parent && r.parent.type === 'container' && r.parent.layout !== 'absolute';
+    var c = { h: r.anchor || 'left', v: r.anchorV || 'top', x: r.x | 0, y: r.y | 0 };
+    if (c.h === 'leftRight') c.xr = r.xr | 0;
+    if (c.v === 'topBottom') c.yb = r.yb | 0;
+    if (c.h === 'scale') c.refW = r.refW | 0;
+    if (c.v === 'scale') c.refH = r.refH | 0;
+    if (stack) c.inStack = r.parent.layout + ': along it the stack places the block (fixed, fit or fill); across it the constraint aligns or stretches it';
+    c.go = C.constraintGo(r);
+    var base = r.shippedConstraints;
+    if (base) c.asBroom = base.h === c.h && base.v === c.v;
+    if (r.why || (r.def && r.def.why) || (r.instance && r.instance.why)) c.why = r.why || (r.def && r.def.why) || r.instance.why;
+    return c;
+  }
+
   function exportNode(r, status) {
     var o = {
       path: r.path, id: r.def ? r.def.id : r.id, name: r.name, type: r.type,
       rect: r.rect ? { x: r.rect.x, y: r.rect.y, w: r.rect.w, h: r.rect.h } : null,
       place: { x: r.x | 0, y: r.y | 0, anchor: r.anchor, sizeW: r.sizeW, w: r.w, sizeH: r.sizeH, h: r.h },
+      constraints: constraintsOf(r),
     };
     if (r.hidden) o.hidden = true;
     if (r.type === 'text') { o.text = r.text; o.plain = C.plainOf(r.text); o.style = r.style; if (r.phase) o.phase = r.phase; o.align = r.align; if (r.repeat) o.repeat = true; if (r.slot) o.slot = r.slot; }
@@ -309,12 +359,23 @@
       components: lib.map(function (c) {
         var place = C.compPlace(c);
         var tops = C.layoutScreen(place, lib);
+        var sc = C.findComponent(shipped, c.id);
+        if (sc) C.flatten(tops).forEach(function (r) {
+          var b = null;
+          C.walk(sc.root, function (m) { if (!b && r.def && m.id === r.def.id) b = m; return !b; });
+          if (b) r.shippedConstraints = { h: b.anchor || 'left', v: b.anchorV || 'top' };
+        });
         return { id: c.id, name: c.name, code: c.code, builtin: !!c.builtin, status: C.findComponent(shipped, c.id) ? (componentChanges(c, C.findComponent(shipped, c.id)).length ? 'changed' : 'as broom draws it') : 'new',
           usedOn: C.usage(doc, c.id).map(function (s) { return s.name; }), slots: C.slotsOf(doc, c).map(function (n) { return n.slot; }),
           tree: tops.map(function (r) { return exportNode(r, status); }) };
       }),
       screens: doc.screens.map(function (s) {
         var tops = C.layoutScreen(s, lib);
+        var base = s.source ? shippedScreen(s) : null;
+        tops.forEach(function (r) {
+          var b = base && base.nodes.filter(function (n) { return n.id === (r.instance ? r.instance.id : r.def && r.def.id); })[0];
+          if (b) r.shippedConstraints = { h: b.anchor || 'left', v: b.anchorV || 'top' };
+        });
         return { id: s.id, name: s.name, cols: s.cols, rows: s.rows, source: s.source || null, changes: screenChanges(doc, s),
           tree: tops.filter(function (r) { return r.type !== 'capture'; }).map(function (r) { return exportNode(r, status); }) };
       }),
