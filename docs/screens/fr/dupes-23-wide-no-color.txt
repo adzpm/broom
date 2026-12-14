@@ -1,24 +1,26 @@
- DOSSIER  ~  BAC À SABLE                                                         ██ ██  ██
- VOLUME   155 Go libres sur 494 Go                                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- DERNIER  aucun                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- EN COURS Fichiers en double · cherché en 0,0 s                               ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ DOSSIER  ~  BAC À SABLE                                                                space  cocher           ?  aide
+ VOLUME   152 Go libres sur 494 Go                                                      enter  ouvrir/fermer
+ DERNIER  aucun                                                                         s  sélection smart
+ EN COURS Fichiers en double · cherché en 0,0 s                                         c  à la Corbeille
 ▶◧ ▾ trip-2024.mov · 3 copies de 25 Mo                                                              3 éléments     49 Mo
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 Mo
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 Mo
- ·     ~/Movies/trip-2024.mov  RESTE                                                                             0 octet
+ ·     ~/Movies/trip-2024.mov                                                                             RESTE  0 octet
  ◧ ▾ IMG_0412.heic · 5 copies de 3,2 Mo                                                             5 éléments     13 Mo
  ◼     ~/Documents/scans/IMG_0412.heic                                                                            3,2 Mo
  ◼     ~/Downloads/IMG_0412.heic                                                                                  3,2 Mo
- ·     ~/Pictures/2023/IMG_0412.heic  RESTE                                                                      0 octet
- ◻     ~/Pictures/favorites/IMG_0412.heic  TAGS DIFFÉRENTS                                                        3,2 Mo
+ ·     ~/Pictures/2023/IMG_0412.heic                                                                      RESTE  0 octet
+ ◻     ~/Pictures/favorites/IMG_0412.heic                                                       TAGS DIFFÉRENTS   3,2 Mo
  ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3,2 Mo
  ◧ ▾ 01 intro (hard link).flac · 2 copies de 5,3 Mo                                                 2 éléments    5,3 Mo
- ·     ~/Music/01 intro (hard link).flac  RESTE                                                                  0 octet
+ ·     ~/Music/01 intro (hard link).flac                                                                  RESTE  0 octet
  ◼     ~/Music/album (backup)/01 intro.flac                                                                       5,3 Mo
  ◧ ▾ 2025-return.pdf · 2 copies de 1,8 Mo                                                           2 éléments    1,8 Mo
- ·     ~/Documents/taxes/2025-return.pdf  RESTE                                                                  0 octet
+ ·     ~/Documents/taxes/2025-return.pdf                                                                  RESTE  0 octet
  ◼     ~/Downloads/2025-return.pdf                                                                                1,8 Mo
+
+
 
 
 
@@ -26,11 +28,9 @@
   7 copies en trop cochées dans 4 groupes.
   3 copies identiques de 25 Mo · déplacer les autres libère ≈ 49 Mo (estimation)
              créé        modifié     chemin
-    en trop  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
-    en trop  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    en trop  2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+    en trop  2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
     reste    2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 Mo   COCHÉES 7 SUR 8 COPIES EN TROP
-
-  space  cocher   enter  ouvrir/fermer   s  sélection smart   c  à la Corbeille   ?  aide

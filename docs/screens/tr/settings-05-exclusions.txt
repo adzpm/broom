@@ -1,4 +1,4 @@
- ╱╱ broom   AYARLAR                                             KORUMALI ALAN
+ BROOM   AYARLAR                                      KORUMALI ALAN  KAYDEDİLDİ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   İSTİSNALAR
@@ -7,10 +7,8 @@
   birlikte. Yalnızca koruma ekler: macOS'un ve broom'un koruduğu şeyler burada
   ne yazarsa yazsın korunur.
 
-  İstisna yok. Yol eklemek için a'ya basın.
-
-  Hariç tutulacak yol (/ veya ~/ ile başlar):
-  [~/Music                                  ]
+    ~/Music
+▶   ~/Library/Caches/pip
 
 
 
@@ -21,4 +19,6 @@
 
 
 
-  enter  kaydet   esc  vazgeç
+
+
+  a  ekle   d  kaldır   esc  geri   ?  yardım

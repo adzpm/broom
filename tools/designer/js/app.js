@@ -307,7 +307,7 @@
 
   // ---------------------------------------------------------------
   // Drawing the grid: block and box characters are drawn as shapes, so
-  // that the pixel logo, big digits and frames join up as in a terminal.
+  // that big digits, bars and frames join up as in a terminal.
 
   var QUADS = { '█': 15, '▀': 3, '▄': 12, '▌': 5, '▐': 10, '▜': 11, '▛': 7, '▙': 13, '▟': 14, '▖': 4, '▗': 8, '▘': 1, '▝': 2, '▚': 9, '▞': 6 };
   // Lines: left, right, up, down; 1 light, 2 heavy, 3 double.
@@ -332,6 +332,8 @@
       return;
     }
     if (ch === '▔') { ctx.fillRect(x, y, w, Math.max(1, Math.round(hgt / 8))); return; }
+    var left = '▏▎▍▌▋▊▉'.indexOf(ch);
+    if (left >= 0) { ctx.fillRect(x, y, Math.max(1, Math.round(w * (left + 1) / 8)), hgt); return; }
     if (ch === '▁') { var b = Math.max(1, Math.round(hgt / 8)); ctx.fillRect(x, y + hgt - b, w, b); return; }
     var light = Math.max(1, Math.round(s)), heavy = Math.max(2, Math.round(s * 2.4));
     var L = LINES[ch];
@@ -443,7 +445,6 @@
         p.tick = Math.floor(secs * 8);
       }
       if (el.type === 'buttons') p.phase = secs / 3;
-      if (el.type === 'logo') p.phase = secs * 0.05;
     });
     return copy;
   }
@@ -930,7 +931,7 @@
   // ---------------------------------------------------------------
   // The left panel: the elements to add, and the layers.
 
-  var GLYPH = { header: '╱╱', logo: '▀▄', text: 'Aa', list: '▶≡', progress: '━─', buttons: '┏┓', bignum: '█▀', box: '╭╮', separator: '──', keyhints: '⌨', checkbox: '◼', capture: '▦' };
+  var GLYPH = { header: '▀▀', text: 'Aa', list: '▶≡', progress: '━─', buttons: '┏┓', bignum: '█▀', box: '╭╮', separator: '──', keyhints: '⌨', checkbox: '◼', capture: '▦' };
 
   function renderPalette() {
     var p = $('#palette');

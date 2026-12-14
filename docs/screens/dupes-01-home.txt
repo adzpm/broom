@@ -1,8 +1,8 @@
- HOME     ~  SANDBOX                     ██ ██  ██
- VOLUME   163 GB free of 494 GB         ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LAST RUN none yet                     ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- CONFIG   none                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME     ~  SANDBOX                                     ↑/k  up        ?  help
+ VOLUME   147 GB free of 494 GB                          ↓/j  down      q  quit
+ LAST RUN none yet                                       enter  open
+ CONFIG   none                                           s  settings
 
   Sweeps what your Mac no longer needs.
   Nothing is removed before you have seen it and said yes.
@@ -11,7 +11,7 @@
   02  Uninstall applications
   03  Large and old files
  ▶ 04  Duplicate files
-      Identical files; one copy of each stays, the others go to the Trash
+       Identical files; one copy of each stays, the others go to the Trash
   05  Startup items
   06  Disk usage
   07  Undo
@@ -21,4 +21,4 @@
 
 
 
-  ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit
+

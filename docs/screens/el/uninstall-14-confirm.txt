@@ -1,4 +1,4 @@
- ╱╱ broom   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR             ΔΟΚΙΜΑΣΤΙΚΟ  επιβεβαίωση
+ BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR                ΔΟΚΙΜΑΣΤΙΚΟ  ΕΠΙΒΕΒΑΙΩΣΗ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   ΚΑΘΑΡΙΣΜΟΣ 15 ΣΤΟΙΧΕΙΩΝ · ≈ 32 MB
@@ -10,7 +10,7 @@
   ! Example Editor: Οι ρυθμίσεις, οι συνδέσεις και τα δεδομένα που
     αποθηκεύονται σε αυτούς τους φακέλους φεύγουν μαζί της.
 
-     22 MB  στον Κάδο  /private/tmp/broom-i1…s/Applications/Example Editor.app
+     22 MB  στον Κάδο  /sandbox/Applications/Example Editor.app
      41 KB  στον Κάδο  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  στον Κάδο  ~/Library/Caches/com.example.editor
     5,2 MB  στον Κάδο  ~/Library/Caches/com.example.editor.ShipIt

@@ -1,7 +1,7 @@
- ╱╱ broom   ALKALMAZÁSOK ELTÁVOLÍTÁSA                   HOMOKOZÓ  11 alkalmazás
+ BROOM   ALKALMAZÁSOK ELTÁVOLÍTÁSA                      HOMOKOZÓ  11 ALKALMAZÁS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-  ALKALMAZÁS            VERZIÓ           MÉRET  UTOLJÁRA    ÁLLAPOT
-▶ Safari                18.0                 —  —           A MACOS RÉSZE
+  ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
+▶ Safari                    18.0                 —  —              A MACOS RÉSZE
 
 
 
@@ -15,7 +15,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  /private/tmp/broom-i18n-tr-uk-…Q5/s/Applications/Safari.app · com.apple.Safari
+  /sandbox/Applications/Safari.app · com.apple.Safari
   A macOS része: a rendszerköteten van.
 
 ────────────────────────────────────────────────────────────────────────────────

@@ -1,9 +1,9 @@
- ╱╱ broom   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR          ΔΟΚΙΜΑΣΤΙΚΟ  σάρωση σε 0,0δ
+ BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR             ΔΟΚΙΜΑΣΤΙΚΟ  ΣΑΡΩΣΗ ΣΕ 0,0Δ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Example Editor                                         1 στοιχείο    3,3 MB
- ·     Application Support/Example Editor  ΜΕΝΕΙ                          3,3 MB
- ◻ ▾ Χρειάζονται δικαιώματα διαχειριστή, δεν αφαιρούνται    1 στοιχείο     16 KB
-▶·     /Library/Application Support/Example Editor  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜ…    16 KB
+ ·     Application Support/Example Editor                         ΜΕΝΕΙ   3,3 MB
+ ◻ ▾ Χρειάζονται δικαιώματα διαχειριστή, δεν αφαιρούντ…     1 στοιχείο     16 KB
+▶·     /Library/Application Support…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ    16 KB
 
 
 
@@ -14,10 +14,10 @@
 ────────────────────────────────────────────────────────────────────────────────
   Υπολείμματα σε επίπεδο συστήματος και κλειδωμένες εφαρμογές · προσοχή · δεν
   αφαιρείται
-  /sandbox/Library/Application
-  Support/Example Editor
+  /sandbox/Library/Application Support/Example Editor
   Το broom δεν χρησιμοποιεί δικαιώματα διαχειριστή: τίποτα από αυτά δεν
   αφαιρείται.
+  Φέρει το όνομα της εφαρμογής. It is in a system-wide folder, which needs
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 MB   ΕΠΙΛΕΧΘΗΚΑΝ 15 ΑΠΟ 21   φίλτρο: support/example editor (το esc καθα…
 

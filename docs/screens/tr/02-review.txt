@@ -1,16 +1,16 @@
- ╱╱ broom   ARTIK TEMİZLİĞİ                    KORUMALI ALAN  0,0 sn'de tarandı
+ BROOM   ARTIK TEMİZLİĞİ                       KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◧ ▾ Sistem artıkları                                           14 öğe     42 MB
  ◧   ▸ Uygulama önbellekleri                                     8 öğe     36 MB
  ◼   ▸ Uygulama günlükleri                                       3 öğe    680 KB
  ◼   ▸ Çökme ve tanılama raporları                               1 öğe     41 KB
- ◻   ▸ Çöp Sepeti  DİKKAT                                        2 öğe    5,3 MB
+ ◻   ▸ Çöp Sepeti                                     DİKKAT     2 öğe    5,3 MB
  ◧ ▾ Tarayıcılar                                                 9 öğe     14 MB
  ◼   ▸ Safari önbelleği                                          1 öğe    2,2 MB
  ◻   ▸ Chrome önbelleği                                          2 öğe    9,0 MB
- ◻   ▸ Chrome geçmişi  DİKKAT                                    2 öğe    934 KB
- ◻   ▸ Chrome çerezleri  DİKKAT                                  1 öğe    307 KB
- ◻   ▸ Chrome oturumları  DİKKAT                                 1 öğe    205 KB
+ ◻   ▸ Chrome geçmişi                                 DİKKAT     2 öğe    934 KB
+ ◻   ▸ Chrome çerezleri                               DİKKAT     1 öğe    307 KB
+ ◻   ▸ Chrome oturumları                              DİKKAT     1 öğe    205 KB
 ────────────────────────────────────────────────────────────────────────────────
   Sistem artıkları
   14 öğe, 42 MB, 4 kural

@@ -10,13 +10,13 @@ import (
 )
 
 // The frame: on a terminal with room for it, a masthead (what the Mac
-// looks like, the keys, the logo) over a brand rule; otherwise a title
-// bar of one line over the rule. Key hints sit at the bottom unless the
-// masthead has them.
+// looks like, and the keys) under a line of air; otherwise a
+// title bar of one line over the brand rule. Key hints sit at the
+// bottom unless the masthead has them.
 
 const (
 	// mastheadWidth and mastheadHeight are what the masthead needs: the
-	// logo and the facts side by side, and room left for the screen.
+	// facts and the keys side by side, and room left for the screen.
 	mastheadWidth  = 80
 	mastheadHeight = 30
 	// homeMastheadHeight is the height from which the main screen has
@@ -89,15 +89,16 @@ func (a *App) shimmer() float64 {
 }
 
 // titleBar is the frame's top on a small terminal: the brand, the
-// screen's title and status, over the rule.
+// screen's title and status, over the rule. All of it is in capitals,
+// as the language writes them.
 func (a *App) titleBar() []string {
 	th := a.theme
-	left := th.Band(" ╱╱ "+Name+" ", 0) + " "
+	left := th.Band(" "+th.Upper(Name)+" ", 0) + " "
 	right := ""
 
 	if a.screen != nil {
 		left += " " + th.Heading(i18n.Text(a.screen.Title()))
-		right = th.Muted.Render(a.screen.Status()) + " "
+		right = th.Muted.Render(th.Upper(a.screen.Status())) + " "
 	}
 
 	if a.deps.Env.Sandboxed {
@@ -118,12 +119,11 @@ func spread(a, b string, w int) string {
 	return a + strings.Repeat(" ", gap) + b
 }
 
-// masthead is the tall top: facts on the left, the keys in columns
-// when there is room, the logo on the right, over the rule. It reports
-// whether the keys found a place in it.
+// masthead is the tall top: a line of air, then the facts on the left
+// and the keys in columns at the right edge. It reports whether the
+// keys found a place in it; if not, they stay in the footer.
 func (a *App) masthead() ([]string, bool) {
 	th := a.theme
-	logo := th.Logo(a.drift(), a.look.greet.Progress())
 
 	var keys []string
 
@@ -133,9 +133,9 @@ func (a *App) masthead() ([]string, bool) {
 		}
 	}
 
-	lines, fits := mastheadLines(a.factLines(), keys, logo, a.width)
+	lines, fits := mastheadLines(a.factLines(), keys, a.width)
 
-	return append(lines, th.BrandRule(a.width, a.shimmer())), fits
+	return append([]string{""}, lines...), fits
 }
 
 // factLines are the facts of the masthead: labels in one column as
@@ -198,62 +198,76 @@ func (a *App) configName() string {
 	return a.deps.Env.Tilde(a.deps.Config.Path)
 }
 
-// mastheadLines lays the masthead out: facts on the left, keys in
-// columns in the middle when they fit, the logo on the right. Facts
-// that do not fit are cut; the logo never is.
-func mastheadLines(facts, keys, logo []string, width int) ([]string, bool) {
+// mastheadLines lays the masthead out: the facts on the left, the keys
+// in columns of four set against the right edge. Where both do not fit,
+// the facts give way down to minFacts cells, and then the keys go.
+func mastheadLines(facts, keys []string, width int) ([]string, bool) {
 	const gap = 3
-
-	rows := len(logo)
-	lw := 0
-
-	for _, l := range logo {
-		lw = max(lw, ui.StringWidth(l))
-	}
 
 	fw := 0
 	for _, f := range facts {
 		fw = max(fw, ui.StringWidth(f))
 	}
 
-	fw = min(fw, max(width-lw-gap-1, 0))
+	colW, used := keyColumns(keys, mastheadRows, gap)
+	kw := max(used-gap, 0) // the last column needs no gap after it
 
-	// Keys fill columns of rows entries each, between the facts and
-	// the logo.
-	colW, used := keyColumns(keys, rows, gap)
-	cols := len(colW)
-	fits := len(keys) > 0 && used <= width-1-fw-lw-gap-gap
-	out := make([]string, rows)
+	// The margins: a cell on the left, as the facts have, and one on
+	// the right.
+	const margins = 2
 
-	for r := range rows {
-		line := " "
-		if r < len(facts) {
-			line += ui.Fit(facts[r], fw)
-		} else {
-			line += strings.Repeat(" ", fw)
-		}
+	room := width - margins - gap - kw
+	fits := len(keys) > 0 && room >= min(fw, minFacts)
 
+	if fits {
+		fw = min(fw, room)
+	} else {
+		fw = min(fw, max(width-margins, 0))
+	}
+
+	out := make([]string, mastheadRows)
+
+	for r := range mastheadRows {
 		var b strings.Builder
 
-		b.WriteString(line + strings.Repeat(" ", gap))
+		b.WriteString(" ")
+
+		if r < len(facts) {
+			b.WriteString(ui.Fit(facts[r], fw))
+		} else {
+			b.WriteString(strings.Repeat(" ", fw))
+		}
 
 		if fits {
-			for c := range cols {
+			b.WriteString(strings.Repeat(" ", max(width-1-fw-kw-1, gap)))
+
+			for c := range colW {
 				entry := ""
-				if i := c*rows + r; i < len(keys) {
+				if i := c*mastheadRows + r; i < len(keys) {
 					entry = keys[i]
 				}
 
-				b.WriteString(ui.Fit(entry, colW[c]))
+				if c < len(colW)-1 {
+					entry = ui.Fit(entry, colW[c])
+				}
+
+				b.WriteString(entry)
 			}
 		}
 
-		line = b.String()
-		out[r] = line + strings.Repeat(" ", max(width-ui.StringWidth(line)-lw, 1)) + logo[r]
+		out[r] = b.String()
 	}
 
 	return out, fits
 }
+
+// mastheadRows is how many lines the masthead has under its line of
+// air: one for each fact.
+const mastheadRows = 4
+
+// minFacts is the least the facts keep beside the keys: a label and
+// the beginning of its value.
+const minFacts = 30
 
 // keyColumns lays keys out in columns of rows entries, each as wide as
 // its widest entry and a gap; it returns the widths and their sum.

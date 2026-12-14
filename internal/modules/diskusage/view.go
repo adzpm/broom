@@ -219,12 +219,14 @@ func (s *Screen) renderRow(r Row, current bool, total int64) string {
 
 	room := s.width - ui.StringWidth(left)
 
+	// The mark stands at the right edge; the name gives way to it, and
+	// a mark too long for the row keeps its beginning and its end.
 	if mark != "" {
-		mark = "  [" + mark + "]"
+		mark = "  " + ui.FitMiddle("["+mark+"]", max(room-minLabel, 1))
 		room -= ui.StringWidth(mark)
 	}
 
-	label := ui.FitMiddle(name, max(room, 1))
+	label := ui.PadRight(ui.FitMiddle(name, max(room, 1)), room)
 
 	if current {
 		return th.Selected(left+label+mark, s.width)
@@ -236,6 +238,9 @@ func (s *Screen) renderRow(r Row, current bool, total int64) string {
 
 	return left + label + mark
 }
+
+// minLabel is what the name of a row keeps beside a long mark.
+const minLabel = 8
 
 func (s *Screen) markStyle(r Row) lipgloss.Style {
 	switch {

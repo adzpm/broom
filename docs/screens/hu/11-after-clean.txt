@@ -1,16 +1,16 @@
- ╱╱ broom   SZEMÉT ELTAKARÍTÁSA              HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+ BROOM   SZEMÉT ELTAKARÍTÁSA                 HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◻ ▾ Rendszerszemét                                             6 elem     19 MB
  ◻   ▸ Alkalmazások gyorsítótárai                               4 elem     14 MB
- ◻   ▸ Kuka  ÓVATOSAN                                           2 elem    5,3 MB
+ ◻   ▸ Kuka                                        ÓVATOSAN     2 elem    5,3 MB
  ◻ ▾ Böngészők                                                  7 elem     11 MB
  ◻   ▸ Chrome gyorsítótár                                       2 elem    9,0 MB
- ◻   ▸ Chrome előzmények  ÓVATOSAN                              2 elem    934 kB
- ◻   ▸ Chrome sütik  ÓVATOSAN                                   1 elem    307 kB
- ◻   ▸ Chrome munkamenetek  ÓVATOSAN                            1 elem    205 kB
- ◻   ▸ Firefox sütik  ÓVATOSAN                                  1 elem    156 kB
+ ◻   ▸ Chrome előzmények                           ÓVATOSAN     2 elem    934 kB
+ ◻   ▸ Chrome sütik                                ÓVATOSAN     1 elem    307 kB
+ ◻   ▸ Chrome munkamenetek                         ÓVATOSAN     1 elem    205 kB
+ ◻   ▸ Firefox sütik                               ÓVATOSAN     1 elem    156 kB
  ◻ ▾ Fejlesztés                                                 3 elem    4,1 MB
- ◻   ▸ Xcode archívumok  ÓVATOSAN                               1 elem    2,6 MB
+ ◻   ▸ Xcode archívumok                            ÓVATOSAN     1 elem    2,6 MB
 ────────────────────────────────────────────────────────────────────────────────
   Rendszerszemét
   6 elem, 19 MB, 2 szabályban

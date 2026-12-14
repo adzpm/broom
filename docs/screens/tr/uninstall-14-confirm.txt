@@ -1,4 +1,4 @@
- ╱╱ broom   KALDIR › EXAMPLE EDİTOR                         KORUMALI ALAN  onay
+ BROOM   KALDIR › EXAMPLE EDİTOR                            KORUMALI ALAN  ONAY
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   15 ÖĞEYİ TEMİZLE · ≈ 32 MB
@@ -10,7 +10,7 @@
   ! Example Editor: Bu klasörlerde saklanan ayarlar, oturumlar ve veriler
     onunla birlikte gider.
 
-     22 MB  Çöp Sepeti  /private/tmp/broom-i1…/Applications/Example Editor.app
+     22 MB  Çöp Sepeti  /sandbox/Applications/Example Editor.app
      41 KB  Çöp Sepeti  ~/Library/Application…upport/com.example.editor.helper
     2,5 MB  Çöp Sepeti  ~/Library/Caches/com.example.editor
     5,2 MB  Çöp Sepeti  ~/Library/Caches/com.example.editor.ShipIt

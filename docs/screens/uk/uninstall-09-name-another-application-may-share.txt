@@ -1,9 +1,9 @@
- ╱╱ broom   ВИДАЛЕННЯ › EXAMPLE EDITOR           ПІСОЧНИЦЯ  перевірено за 0,0 с
+ BROOM   ВИДАЛЕННЯ › EXAMPLE EDITOR              ПІСОЧНИЦЯ  ПЕРЕВІРЕНО ЗА 0,0 С
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Example Editor                                          1 елемент    3,3 МБ
- ·     Application Support/Example Editor  ЛИШАЄТЬСЯ                      3,3 МБ
+ ·     Application Support/Example Editor                     ЛИШАЄТЬСЯ   3,3 МБ
  ◻ ▾ Потрібні права адміністратора, не видаляється           1 елемент     16 КБ
-▶·     /Library/Application Support/Example Editor  ПОТРІБНІ ПРАВА АДМ…    16 КБ
+▶·     /Library/Application Support/Exa…  ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА    16 КБ
 
 
 
@@ -13,11 +13,11 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Системні залишки та заблоковані програми · обережно · не видаляється
-  /sandbox/Library/Application
-  Support/Example Editor
+  /sandbox/Library/Application Support/Example Editor
   broom не використовує права адміністратора: нічого з цього не видаляється.
   Названо за програмою. It is in a system-wide folder, which needs administrator
   rights. broom does not use them.
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 МБ   ВИБРАНО 15 З 21   фільтр: support/example editor (esc скидає)
 

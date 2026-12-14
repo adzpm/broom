@@ -1,12 +1,12 @@
- ╱╱ broom   LEMEZHASZNÁLAT                                       HOMOKOZÓ  kész
+ BROOM   LEMEZHASZNÁLAT                                          HOMOKOZÓ  KÉSZ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  KÉSZ · ≈ 160 MB a Kukába
-    ▀█  █▀▀ █▀█
-  ≈  █  █▀█ █ █
-    ▀▀▀ ▀▀▀ ▀▀▀ MB
+  KÉSZ · ≈ 157 MB a Kukába
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
 
-  Kukába került  1 elem  ≈ 160 MB most a Kukában
+  Kukába került  1 elem  ≈ 157 MB most a Kukában
 
   Meggondolta magát? A broom undo visszahozza a Kukából, amit ez a futtatás
   oda tett, amíg még ott van.

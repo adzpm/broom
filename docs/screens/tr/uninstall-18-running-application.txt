@@ -1,7 +1,7 @@
- ╱╱ broom   KALDIR › GOOGLE CHROME             KORUMALI ALAN  0,0 sn'de tarandı
+ BROOM   KALDIR › GOOGLE CHROME                KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Google Chrome  ÇALIŞIYOR: ÖNCE ÇIKIN                        1 öğe    9,2 MB
- ·     Google Chrome.app  KULLANIMDA                                      9,2 MB
+▶◻ ▾ Google Chrome                     ÇALIŞIYOR: ÖNCE ÇIKIN     1 öğe    9,2 MB
+ ·     Google Chrome.app                                     KULLANIMDA   9,2 MB
 
 
 
@@ -13,9 +13,9 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Google Chrome · dikkat · Çöp Sepeti'ne taşınır
-  Google Chrome 131.0 · com.google.Chrome · /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.lAIR/s/Applications/Google Chrome.app. Google Chrome çalışıyor. Önce
-  çıkın, sonra yeniden tarayın.
+  Google Chrome 131.0 · com.google.Chrome ·
+  /sandbox/Applications/Google Chrome.app. Google Chrome
+  çalışıyor. Önce çıkın, sonra yeniden tarayın.
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔

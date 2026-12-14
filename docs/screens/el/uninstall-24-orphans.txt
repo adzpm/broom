@@ -1,8 +1,8 @@
- ╱╱ broom   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › ΥΠΟΛΕΙΜΜΑΤΑ ΔΙΑΓΡΑΜΜΕΝ… ΔΟΚΙΜΑΣΤΙΚΟ  σάρωση σε 0,0δ
+ BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › ΥΠΟΛΕΙΜΜΑΤΑ ΔΙΑΓΡΑΜΜΕΝΩΝ … ΔΟΚΙΜΑΣΤΙΚΟ  ΣΑΡΩΣΗ ΣΕ 0,0Δ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ com.spotify.client  ΕΛΕΓΞΤΕ ΠΡΩΤΑ                      1 στοιχείο     12 MB
+▶◻ ▾ com.spotify.client                   ΕΛΕΓΞΤΕ ΠΡΩΤΑ     1 στοιχείο     12 MB
  ◻     Caches/com.spotify.client                                           12 MB
- ◻ ▾ com.gone.painter  ΕΛΕΓΞΤΕ ΠΡΩΤΑ                        3 στοιχεία    6,9 MB
+ ◻ ▾ com.gone.painter                     ΕΛΕΓΞΤΕ ΠΡΩΤΑ     3 στοιχεία    6,9 MB
  ◻     Application Support/com.gone.painter                               4,9 MB
  ◻     Caches/com.gone.painter                                            1,9 MB
  ◻     Preferences/com.gone.painter.plist                                 4,1 KB

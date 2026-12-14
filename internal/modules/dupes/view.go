@@ -154,7 +154,7 @@ func (s *Screen) viewSearching() []string {
 		margin + s.spin.View() + " " + th.Heading(i18n.T("dupes.searching")) +
 			th.Muted.Render("   "+i18n.T("flow.nothing_changed")),
 		"",
-		margin + th.Bar(s.barWidth(), fraction),
+		margin + th.Lane(s.barWidth(), fraction),
 		margin + ui.Fit(step, s.textWidth()),
 		"",
 		margin + th.Muted.Render(ui.FitMiddle(s.show(p.Current), s.textWidth())),
@@ -620,7 +620,7 @@ func (s *Screen) viewMoving() []string {
 		"",
 		margin + s.spin.View() + " " + th.Heading(i18n.T("dupes.moving")),
 		"",
-		margin + th.Bar(s.barWidth(), ratio(int64(done), int64(total))),
+		margin + th.Lane(s.barWidth(), ratio(int64(done), int64(total))),
 		margin + th.Muted.Render(i18n.N("dupes.moving_progress", total, "done", done)),
 		"",
 		margin + i18n.T("dupes.moved_so_far", "size", i18n.Bytes(moved)),

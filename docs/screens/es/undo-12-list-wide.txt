@@ -1,13 +1,13 @@
- INICIO     ~  PRUEBAS                 space  elegir                             ██ ██  ██
- VOLUMEN    152 GB libres de 494 GB    enter  expandir                          ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ aún no                     u  recuperar elegidos                   ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AHORA      Deshacer · 1 ejecución     ?  ayuda                               ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◼ ▾ 2026-12-13 19:56:28 · uninstall                 1 elemento    4,1 MB│   Ejecución del 2026-12-13 19:56:28 ·
+
+ INICIO     ~  PRUEBAS                                                                            space  elegir
+ VOLUMEN    149 GB libres de 494 GB                                                               enter  expandir
+ ÚLTIMA VEZ aún no                                                                                u  recuperar elegidos
+ AHORA      Deshacer · 1 ejecución                                                                ?  ayuda
+▶◼ ▾ 2026-12-14 03:24:08 · uninstall                 1 elemento    4,1 MB│   Ejecución del 2026-12-14 03:24:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Se movieron 1 elemento a la Papelera, 4,1
                                                                          │   MB. Siguen allí: 1 elemento, 4,1 MB.
-                                                                         │   20261213T155628.237406000Z-68194
+                                                                         │   20261213T232408.414389000Z-39164
                                                                          │
                                                                          │
                                                                          │

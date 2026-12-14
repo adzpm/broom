@@ -1,13 +1,13 @@
- INÍCIO     ~  SIMULADO                space  marcar                             ██ ██  ██
- VOLUME     151 GB livres de 494 GB    enter  expandir                          ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ ainda não                  u  restaurar marcados                   ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AGORA      Desfazer · 1 execução      ?  ajuda                               ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◼ ▾ 2026-12-13 20:06:29 · uninstall                     1 item    4,1 MB│   Execução de 2026-12-13 20:06:29 ·
+
+ INÍCIO     ~  SIMULADO                                                                           space  marcar
+ VOLUME     146 GB livres de 494 GB                                                               enter  expandir
+ ÚLTIMA VEZ ainda não                                                                             u  restaurar marcados
+ AGORA      Desfazer · 1 execução                                                                 ?  ajuda
+▶◼ ▾ 2026-12-14 04:06:41 · uninstall                     1 item    4,1 MB│   Execução de 2026-12-14 04:06:41 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Movidos 1 item para o Lixo, 4,1 MB. Ainda
                                                                          │   lá: 1 item, 4,1 MB.
-                                                                         │   20261213T160629.061535000Z-57008
+                                                                         │   20261214T000641.032635000Z-70139
                                                                          │
                                                                          │
                                                                          │

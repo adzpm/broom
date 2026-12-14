@@ -1,16 +1,16 @@
- ╱╱ broom   SPAȚIU PE DISC                                    SANDBOX  confirmă
+ BROOM   SPAȚIU PE DISC                                       SANDBOX  CONFIRMĂ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  CURĂȚĂ 1 ELEMENT · ≈ 169 MB
-    ▀█  █▀▀ █▀█
-  ≈  █  █▀█ ▀▀█
-    ▀▀▀ ▀▀▀ ▀▀▀ MB
+  CURĂȚĂ 1 ELEMENT · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
 
-  Mutat în Coș  1 element  ≈ 169 MB
+  Mutat în Coș  1 element  ≈ 157 MB
   ! Mută în Coș: Merge în Coș, nu dispare: 'broom undo' îl pune la loc, iar
     spațiul se eliberează când Coșul e golit.
 
-    169 MB  în Coș  ~/Downloads/ubuntu-24.04-desktop.iso
+    157 MB  în Coș  ~/Downloads/ubuntu-24.04-desktop.iso
   Mărimile sunt estimări. Fiecare ștergere e scrisă în jurnal.
 
   ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐

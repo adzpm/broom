@@ -1,8 +1,8 @@
- HOME   ~  SANDBOX                             y  sì, pulisci                    ██ ██  ██
- VOLUME 147 GB liberi su 494 GB                n/esc  torna indietro            ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ULTIMA ancora no                              ?  aiuto                        ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ORA    Pulizia dei file inutili · conferma                                   ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME   ~  SANDBOX                                                                                y  sì, pulisci
+ VOLUME 150 GB liberi su 494 GB                                                                   n/esc  torna indietro
+ ULTIMA ancora no                                                                                 ?  aiuto
+ ORA    Pulizia dei file inutili · conferma
 
   PULISCI 21 ELEMENTI · ≈ 83 MB
     █▀█ ▀▀█
@@ -11,7 +11,7 @@
 
   Rimosso definitivamente  21 elementi  ≈ 83 MB
 
-     13 MB  ~/Library/Caches/com.spotify.client
+     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter

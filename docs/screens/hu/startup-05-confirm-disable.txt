@@ -1,4 +1,4 @@
- ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  megerősítés
+ BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   1 INDÍTÓÜGYNÖK LETILTÁSA

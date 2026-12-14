@@ -109,8 +109,8 @@ space is an estimate: APFS can share blocks between files.
 
 The interface moves where it helps: the cursor glides between rows, a
 checkbox flashes when it changes, the selected total counts to its new
-value, a scan sweeps across its lane, and freed space counts up with a burst of
-dust. Screens switch at once. Animation never slows a scan or a
+value, the bar of a scan fills smoothly, and freed space counts up with a
+burst of dust. Screens switch at once. Animation never slows a scan or a
 clean and never holds a key back; on the main screen it rests after 45
 seconds without a key, and then costs nothing.
 
@@ -126,7 +126,7 @@ a color.
 
 A terminal of 80x24 is enough. From 30 rows (and on the main screen from
 24) the top of the screen is a masthead: the volume's free space, the last
-run, what is open, the keys, and the logo.
+run, what is open, and the keys.
 
 ## Duplicate files
 
@@ -135,12 +135,12 @@ identical and moves the copies you choose to the Trash. One copy of each
 set always stays.
 
 ```
- ╱╱ broom  ›  Duplicate files                                  searched in 1.8s
+ BROOM   DUPLICATE FILES                                      SEARCHED IN 1.8S
 ────────────────────────────────────────────────────────────────────────────────
   [-] ▾ trip-2024.mov · 3 copies of 25 MB                      3 items     49 MB
   [x]     ~/Desktop/old stuff/trip-2024 copy.mov                           25 MB
 ▌ [x]     ~/Downloads/trip-2024 (1).mov                                    25 MB
-   ·      ~/Movies/trip-2024.mov  stays                                      0 B
+   ·      ~/Movies/trip-2024.mov                           STAYS             0 B
 ────────────────────────────────────────────────────────────────────────────────
   3 identical copies of 25 MB · moving the others frees ≈ 49 MB (estimate)
            created     modified    path

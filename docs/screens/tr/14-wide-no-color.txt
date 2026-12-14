@@ -1,10 +1,10 @@
- EV      ~  KORUMALI ALAN                                                        ██ ██  ██
- DİSK    494 GB içinde 146 GB boş                                               ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- SON KEZ henüz yok                                                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ŞİMDİ   Artık temizliği · 0,0 sn'de tarandı                                  ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ EV      ~  KORUMALI ALAN                                                              space  seç             ?  yardım
+ DİSK    494 GB içinde 150 GB boş                                                      enter  genişlet
+ SON KEZ henüz yok                                                                     /  filtre
+ ŞİMDİ   Artık temizliği · 0,0 sn'de tarandı                                           c  seçileni temizle
  ◻ ▾ Sistem artıkları                                     1 öğe    5,3 MB▌   Çöp Sepeti · dikkat · kalıcı olarak
- ◻   ▾ Çöp Sepeti  DİKKAT                                 1 öğe    5,3 MB▌   kaldırılır
+ ◻   ▾ Çöp Sepeti                              DİKKAT     1 öğe    5,3 MB▌   kaldırılır
 ▶◻       old-installer.dmg                                         5,3 MB▌   ~/.Trash/old-installer.dmg
                                                                          ▌   Çöp Sepeti boşaltıldıktan sonra
                                                                          ▌   içindekiler artık geri konamaz.
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   SEÇİLEN 21 / 39   filtre: old-installer (esc temizler)
-
-  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım

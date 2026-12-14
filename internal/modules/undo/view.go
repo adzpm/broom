@@ -433,7 +433,7 @@ func (s *Screen) viewRestoring() []string {
 		"",
 		margin + s.spin.View() + " " + th.Heading(i18n.T("undo.restoring")),
 		"",
-		margin + th.Bar(min(s.textWidth(), widest), fraction),
+		margin + th.Lane(min(s.textWidth(), widest), fraction),
 		margin + th.Muted.Render(i18n.N("undo.progress", p.total, "done", p.done)),
 		"",
 		margin + i18n.T("undo.put_back_so_far", "size", i18n.Bytes(p.restored)),

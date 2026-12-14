@@ -18,8 +18,10 @@ const (
 	versionColumn = 12
 	sizeColumn    = 8
 	usedColumn    = 10
-	statusColumn  = 20
-	columnGap     = 2
+	// minStatusColumn is the least width of the status column; it
+	// widens to the longest status of the language.
+	minStatusColumn = 12
+	columnGap       = 2
 	// minNameColumn is what the name keeps on a narrow terminal.
 	minNameColumn = 12
 	// detailRows is the height of the pane below the list.
@@ -186,7 +188,9 @@ func (s *screen) View(width, height int) string {
 
 // nameColumn is the width the name gets: what the other columns leave.
 func (s *screen) nameColumn() int {
-	rest := len(margin) + versionColumn + sizeColumn + usedColumn + statusColumn + 4*columnGap //nolint:mnd // four gaps
+	const gaps = 4
+
+	rest := len(margin) + versionColumn + sizeColumn + usedColumn + s.statusColumn() + gaps*columnGap
 
 	return max(s.width-rest, minNameColumn)
 }
@@ -199,7 +203,26 @@ func (s *screen) header() string {
 	return s.theme.Muted.Render(ui.Fit(margin+ui.Fit(up(i18n.T("uninstall.col_application")), s.nameColumn())+gap+
 		ui.Fit(up(i18n.T("uninstall.col_version")), versionColumn)+gap+
 		padLeft(up(i18n.T("uninstall.col_size")), sizeColumn)+gap+
-		ui.Fit(up(i18n.T("uninstall.col_last_used")), usedColumn)+gap+up(i18n.T("uninstall.col_status")), s.width))
+		ui.Fit(up(i18n.T("uninstall.col_last_used")), usedColumn)+gap+
+		padLeft(up(i18n.T("uninstall.col_status")), s.statusColumn()), s.width))
+}
+
+// statusColumn is the width of the status column, at the right edge:
+// as wide as the longest status of the language, so that none is cut.
+func (s *screen) statusColumn() int {
+	up := s.theme.Upper
+	widest := max(minStatusColumn, ui.StringWidth(up(i18n.T("uninstall.col_status"))))
+
+	for _, status := range []string{
+		up(i18n.T("uninstall.status_system")), up(i18n.T("uninstall.status_link")),
+		up(i18n.T("uninstall.status_config")), up(i18n.T("uninstall.status_running")),
+		up(i18n.T("uninstall.status_admin")), up(i18n.T("uninstall.status_locked")),
+		i18n.T("uninstall.status_unread"), i18n.T("uninstall.status_app_store"),
+	} {
+		widest = max(widest, ui.StringWidth(status))
+	}
+
+	return widest
 }
 
 // row draws one application.
@@ -225,8 +248,9 @@ func (s *screen) row(a *app, current bool) string {
 		used = t.In(s.deps.Env.Now().Location()).Format(time.DateOnly)
 	}
 
+	// The status stands at the right edge.
 	line := margin + name + gap + ui.Fit(cmp.Or(a.version, unknown), versionColumn) + gap +
-		padLeft(size, sizeColumn) + gap + ui.Fit(used, usedColumn) + gap + s.status(a)
+		padLeft(size, sizeColumn) + gap + ui.Fit(used, usedColumn) + gap + padLeft(s.status(a), s.statusColumn())
 
 	if current {
 		return th.Selected(line, s.width)

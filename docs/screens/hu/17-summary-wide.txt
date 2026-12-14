@@ -1,8 +1,8 @@
- OTTHON   ~  HOMOKOZÓ                       enter  újraellenőrzés                ██ ██  ██
- KÖTET    146 GB szabad ennyiből: 494 GB    esc  vissza                         ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LEGUTÓBB még nem volt                      ?  súgó                            ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- MOST     Szemét eltakarítása · kész                                          ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ OTTHON   ~  HOMOKOZÓ                                                                             enter  újraellenőrzés
+ KÖTET    150 GB szabad ennyiből: 494 GB                                                          esc  vissza
+ LEGUTÓBB még nem volt                                                                            ?  súgó
+ MOST     Szemét eltakarítása · kész
 
   KÉSZ · ≈ 83 MB felszabadítva
     █▀█ ▀▀█

@@ -373,7 +373,7 @@ func TestScreenLeavesAloneWhatWasOpenedSinceTheScan(t *testing.T) {
 
 	x.keys("esc")
 	view := x.view()
-	assert.Contains(t, view, "trip.mov  IN USE")
+	assert.Regexp(t, `trip\.mov\s+IN USE`, view)
 	assert.Contains(t, view, "SELECTED 0 OF 4")
 	assert.Contains(t, view, "Open in QuickTime Player")
 	assert.FileExists(t, trip)
@@ -394,7 +394,7 @@ func TestScreenMarksFilesOpenAtTheScan(t *testing.T) {
 	// Toggling the type group leaves the file in use alone.
 	x.keys("space")
 	assert.Contains(t, x.view(), "SELECTED 1 OF 4")
-	assert.Contains(t, x.view(), "trip.mov  IN USE")
+	assert.Regexp(t, `trip\.mov\s+IN USE`, x.view())
 
 	// Pointed at on its own row, it is taken.
 	x.keys("down", "space", "c")
@@ -419,7 +419,7 @@ func TestScreenShowsWhatItCouldNotRead(t *testing.T) {
 	x.keys("G")
 	view := x.view()
 	assert.Contains(t, view, "Could not be read")
-	assert.Contains(t, view, "~/Documents/private  NO ACCESS")
+	assert.Regexp(t, `~/Documents/private\s+NO ACCESS`, view)
 
 	x.keys("up") // the group
 	assert.Contains(t, x.view(), "Full Disk Access")

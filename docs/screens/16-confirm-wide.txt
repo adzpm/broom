@@ -1,8 +1,8 @@
- HOME     ~  SANDBOX                y  yes, clean                                ██ ██  ██
- VOLUME   163 GB free of 494 GB     n/esc  go back                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LAST RUN none yet                  ?  help                                    ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- NOW      Junk cleanup · confirm                                              ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME     ~  SANDBOX                                                                                     y  yes, clean
+ VOLUME   149 GB free of 494 GB                                                                          n/esc  go back
+ LAST RUN none yet                                                                                       ?  help
+ NOW      Junk cleanup · confirm
 
   CLEAN 21 ITEMS · ≈ 83 MB
     █▀█ ▀▀█

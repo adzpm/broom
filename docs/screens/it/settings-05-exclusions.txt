@@ -1,4 +1,4 @@
- ╱╱ broom   IMPOSTAZIONI                                       SANDBOX  salvato
+ BROOM   IMPOSTAZIONI                                          SANDBOX  SALVATO
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   ESCLUSIONI
@@ -7,10 +7,8 @@
   contengono. Aggiungono solo protezione: ciò che macOS e broom proteggono
   resta protetto, qualunque cosa ci sia qui.
 
-▶   ~/Music
-
-  Percorso da escludere (inizia con / o ~/):
-  [~/Library/Caches/pip                     ]
+    ~/Music
+▶   ~/Library/Caches/pip
 
 
 
@@ -21,4 +19,6 @@
 
 
 
-  enter  salva   esc  annulla
+
+
+  a  aggiungi   d  rimuovi   esc  indietro   ?  aiuto

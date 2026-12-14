@@ -1,7 +1,7 @@
- ╱╱ broom   KALDIR › EXAMPLE EDİTOR            KORUMALI ALAN  0,0 sn'de tarandı
+ BROOM   KALDIR › EXAMPLE EDİTOR               KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                       1 öğe    4,1 KB
-▶·     /Library/LaunchDaemons/com.example.editor.daemon.plist  YÖNETİC…   4,1 KB
+▶·     /Library/LaunchDaemons/com.example.ed…  YÖNETİCİ HAKLARI GEREKİR   4,1 KB
 
 
 
@@ -13,11 +13,11 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Sistem genelindeki artıklar ve kilitli uygulamalar · dikkat · kaldırılmaz
-  /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.lAIR/s/Library/LaunchDaemons/com.example.editor.daemon.plist
+  /sandbox/Library/LaunchDaemons/com.example.editor.daemon.plist
   broom yönetici haklarını kullanmaz: bunların hiçbiri kaldırılmaz.
   Adı com.example.editor. It is in a system-wide folder, which needs
   administrator rights. broom does not use them paket kimliğiyle başlıyor.
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 MB   SEÇİLEN 15 / 21   filtre: daemon (esc temizler)
 

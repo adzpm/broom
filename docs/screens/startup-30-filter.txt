@@ -1,14 +1,14 @@
- ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+ BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◻ ▾ Your launch agents                                                  5 items
- ·     com.example.cloud  LABEL CLASH
- ◻     com.example.editor.sync  RUNNING
- ◻     com.example.editor.updater  NOT LOADED
- ◻     com.example.sync  LOADED
- ◻     com.example.updater  RUNNING
+ ·     com.example.cloud                                             LABEL CLASH
+ ◻     com.example.editor.sync                                           RUNNING
+ ◻     com.example.editor.updater                                     NOT LOADED
+ ◻     com.example.sync                                                   LOADED
+ ◻     com.example.updater                                               RUNNING
  · ▾ Login items                                                         2 items
- ·     Example  ON
- ·     ExampleHelper  ON
+ ·     Example                                                                ON
+ ·     ExampleHelper                                                          ON
 ────────────────────────────────────────────────────────────────────────────────
   Your launch agents · 14 items
   Programs launchd starts for you, from ~/Library/LaunchAgents. They are yours:

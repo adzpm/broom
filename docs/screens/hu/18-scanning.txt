@@ -1,17 +1,17 @@
- ╱╱ broom   SZEMÉT ELTAKARÍTÁSA                            HOMOKOZÓ  ellenőrzés
+ BROOM   SZEMÉT ELTAKARÍTÁSA                               HOMOKOZÓ  ELLENŐRZÉS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   ELLENŐRZÉS   semmi sem változik a lemezen
 
-  ━━━━━━━━━━━━━━━━━━━━━━━━━╲╲╲ ·˙  ·∙ ˙   ˙∙ ··   •  ˙•  ∙•
+  ████████████████████████████▊▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
 
-  █ █ ▀▀█
-  ▀▀█ █▀▀
-    ▀ ▀▀▀ MB
+  █ █ █ █
+  ▀▀█ ▀▀█
+    ▀   ▀ MB
 
-  15 elem található, eddig 42 MB  ·  40%
+  15 elem található, eddig 44 MB  ·  40%
   40 elemből 16 megmérve
-  Trash
+  Safari cache
 
 
 

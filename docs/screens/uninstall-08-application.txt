@@ -1,8 +1,8 @@
- ╱╱ broom   UNINSTALL › EXAMPLE EDITOR                 SANDBOX  scanned in 0.0s
+ BROOM   UNINSTALL › EXAMPLE EDITOR                    SANDBOX  SCANNED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◧ ▾ Example Editor                                           19 items     36 MB
  ◼     Example Editor.app                                                  22 MB
- ·     Application Support/Example Editor  STAYS                          3.3 MB
+ ·     Application Support/Example Editor                         STAYS   3.3 MB
  ◼     Application Support/com.example.editor.helper                       41 kB
  ◼     Caches/com.example.editor                                          2.5 MB
  ◼     Caches/com.example.editor.ShipIt                                   5.2 MB

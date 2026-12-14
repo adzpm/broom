@@ -1,15 +1,13 @@
- ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  folyamatban
+ BROOM   INDÍTÁSI ELEMEK                                         HOMOKOZÓ  KÉSZ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  ╲   FOLYAMATBAN
+  KÉSZ · 1 indítóügynök a Kukába került
 
-  ────────────────────────────────────────────────────────────
-  1 ügynökből 0
+  ok  org.oldtool.helper  kivéve a betöltésből és moved to the Trash
+      lefutott: launchctl bootout gui/501/org.oldtool.helper
+      a Kukában: ~/.Trash/org.oldtool.helper.plist
 
-
-
-
-
+  Napló: ~/Library/Logs/broom/removals.jsonl
 
 
 
@@ -21,4 +19,6 @@
 
 
 
-  esc  leállítás   ?  súgó
+
+
+  enter  a listához   ?  súgó

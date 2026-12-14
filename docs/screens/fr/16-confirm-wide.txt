@@ -1,8 +1,8 @@
- DOSSIER  ~  BAC À SABLE                                                         ██ ██  ██
- VOLUME   145 Go libres sur 494 Go                                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- DERNIER  aucun                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- EN COURS Nettoyage des fichiers inutiles · confirmer                         ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ DOSSIER  ~  BAC À SABLE                                                                               y  oui, nettoyer
+ VOLUME   150 Go libres sur 494 Go                                                                     n/esc  revenir
+ DERNIER  aucun                                                                                        ?  aide
+ EN COURS Nettoyage des fichiers inutiles · confirmer
 
   NETTOYER 21 ÉLÉMENTS · ≈ 83 Mo
     █▀█ ▀▀█
@@ -27,10 +27,10 @@
     8,2 Mo  ~/Library/Caches/Homebrew/downloads
     3,4 Mo  ~/.npm/_cacache
      33 Ko  ~/.npm/_logs
-  Affichage de 1 à 16 sur 21. Faites défiler avec les flèches pour tout voir.
+    1,1 Mo  ~/Library/Caches/pip/http-v2
+    5,2 Mo  ~/Library/Caches/go-build
+  Affichage de 1 à 18 sur 21. Faites défiler avec les flèches pour tout voir.
 
   ┏━━━━━━━━━━━━━┓   ┌────────────┐
   ┃ y  NETTOYER ┃   │ n  REVENIR │
   ┗━━━━━━━━━━━━━┛   └────────────┘
-
-  y  oui, nettoyer   n/esc  revenir   ?  aide

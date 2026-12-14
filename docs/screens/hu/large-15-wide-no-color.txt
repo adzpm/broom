@@ -1,11 +1,11 @@
- OTTHON   ~  HOMOKOZÓ                                                            ██ ██  ██
- KÖTET    146 GB szabad ennyiből: 494 GB                                        ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LEGUTÓBB még nem volt                                                         ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- MOST     Nagy és régi fájlok · típus szerint, a legnagyobb elöl              ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ Videó                                               1 elem    253 MB▌   Holiday 2019 (same file).mov
-▶◻      6,9é  ~/Movies/Holiday 2019 (same file).mov                253 MB▌   ~/Movies
-                                                                         ▌   Videó · 253 MB · Kukába kerül
+
+ OTTHON   ~  HOMOKOZÓ                                                                   space  kijelölés       v  nézet
+ KÖTET    150 GB szabad ennyiből: 494 GB                                                /  szűrő               ?  súgó
+ LEGUTÓBB még nem volt                                                                  c  kijelölt törlése
+ MOST     Nagy és régi fájlok · típus szerint, a legnagyobb elöl                        s  rendezés
+ ◻ ▾ Videó                                               1 elem    252 MB▌   Holiday 2019 (same file).mov
+▶◻      6,9é  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
+                                                                         ▌   Videó · 252 MB · Kukába kerül
                                                                          ▌   Ennek a fájlnak 2 neve van (hard linkek).
                                                                          ▌   Ennek a Kukába helyezése nem szabadít fel
                                                                          ▌   helyet, amíg másik megmarad.
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bájt   KIJELÖLVE: 0 / 8   szűrő: holiday (esc törli)
-
-  space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet   ?  súgó

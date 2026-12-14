@@ -1,24 +1,24 @@
- ╱╱ broom   ANNULLA                                       SANDBOX  0 esecuzioni
+ BROOM   ANNULLA                                              SANDBOX  CONFERMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  NIENTE DA ANNULLARE
-  broom non ha spostato nulla nel Cestino.
+  RIPRISTINA 2 ELEMENTI · ≈ 3,5 MB
+  ! 1 elemento ha ora qualcos'altro al percorso originale e verrà messo
+    accanto con un nuovo nome. Premi b per lasciarlo nel Cestino.
+  ! 1 cartella non esiste più e verrà ricreata:
+    ~/Library/Developer/Xcode/Archives
 
-  1 esecuzione ha rimosso elementi in modo definitivo. Ciò che viene rimosso
-  in modo definitivo non si può ripristinare.
+    2,6 MB  ~/Library/Developer/Xcode/Archives/2026-01-01
+    922 KB  nuovo nome  ~/.m2/repository/org 2
+  Nulla viene sostituito. Ogni ripristino viene scritto nel registro.
 
-
-
-
-
-
-
-
-
-
+  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  RIPRISTINA ORA ┃   │ n  INDIETRO │
+  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
 
 
 
 
 
-  r  rileggi il registro   esc  indietro   ?  aiuto
+
+
+  y  sì, ripristina   n/esc  torna indietro   b  lascia nel Cestino   ?  aiuto

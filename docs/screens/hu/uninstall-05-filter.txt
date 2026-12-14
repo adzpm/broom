@@ -1,9 +1,9 @@
- ╱╱ broom   ALKALMAZÁSOK ELTÁVOLÍTÁSA                   HOMOKOZÓ  11 alkalmazás
+ BROOM   ALKALMAZÁSOK ELTÁVOLÍTÁSA                      HOMOKOZÓ  11 ALKALMAZÁS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-  ALKALMAZÁS            VERZIÓ           MÉRET  UTOLJÁRA    ÁLLAPOT
-▶ Example               —                20 kB  —
-  Example Editor        4.2.1            22 MB  2026-11-30
-  Example Viewer        1.0             4,1 MB  —
+  ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
+▶ Example                   —                20 kB  —
+  Example Editor            4.2.1            22 MB  2026-11-30
+  Example Viewer            1.0             4,1 MB  —
 
 
 

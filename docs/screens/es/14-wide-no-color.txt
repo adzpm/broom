@@ -1,10 +1,10 @@
- INICIO     ~  PRUEBAS                                                           ██ ██  ██
- VOLUMEN    153 GB libres de 494 GB                                             ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ aún no                                                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AHORA      Limpieza de basura · analizado en 0,0s                            ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ INICIO     ~  PRUEBAS                                                                  space  elegir          ?  ayuda
+ VOLUMEN    150 GB libres de 494 GB                                                     enter  expandir
+ ÚLTIMA VEZ aún no                                                                      /  filtrar
+ AHORA      Limpieza de basura · analizado en 0,0s                                      c  limpiar elegidos
  ◻ ▾ Basura del sistema                              1 elemento    5,3 MB▌   Papelera · precaución · eliminado
- ◻   ▾ Papelera  PRECAUCIÓN                          1 elemento    5,3 MB▌   definitivamente
+ ◻   ▾ Papelera                      PRECAUCIÓN      1 elemento    5,3 MB▌   definitivamente
 ▶◻       old-installer.dmg                                         5,3 MB▌   ~/.Trash/old-installer.dmg
                                                                          ▌   Cuando se vacía la Papelera, ya no se
                                                                          ▌   pueden recuperar sus elementos.
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   ELEGIDOS 21 DE 39   filtro: old-installer (esc lo quita)
-
-  space  elegir   enter  expandir   /  filtrar   c  limpiar elegidos   ?  ayuda

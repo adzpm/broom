@@ -1,4 +1,4 @@
- ╱╱ broom   DESINSTALAR › EXAMPLE EDITOR                     PRUEBAS  confirmar
+ BROOM   DESINSTALAR › EXAMPLE EDITOR                        PRUEBAS  CONFIRMAR
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   LIMPIAR 15 ELEMENTOS · ≈ 32 MB

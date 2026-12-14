@@ -1,4 +1,4 @@
- ╱╱ broom   AJUSTES                                           PRUEBAS  guardado
+ BROOM   AJUSTES                                              PRUEBAS  GUARDADO
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   EXCLUSIONES
@@ -7,10 +7,8 @@
   añaden protección: lo que macOS y broom protegen sigue protegido sea cual
   sea lo que haya aquí.
 
-▶   ~/Music
-
-  Ruta que excluir (empieza por / o ~/):
-  [~/Library/Caches/pip                     ]
+    ~/Music
+▶   ~/Library/Caches/pip
 
 
 
@@ -21,4 +19,6 @@
 
 
 
-  enter  guardar   esc  cancelar
+
+
+  a  añadir   d  quitar   esc  atrás   ?  ayuda

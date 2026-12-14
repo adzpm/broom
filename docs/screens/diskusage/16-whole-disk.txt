@@ -1,4 +1,4 @@
- ╱╱ broom   DISK USAGE                                SANDBOX  measured in 0.0s
+ BROOM   DISK USAGE                                   SANDBOX  MEASURED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  /sandbox
   1.5 GB  · 458 items · sorted by size
@@ -11,14 +11,14 @@
       8.2 kB    0.0%  ────────────────  private/
       4.1 kB    0.0%  ────────────────  bin/
       4.1 kB    0.0%  ────────────────  launchd.json
-      4.1 kB    0.0%  ────────────────  opt/
       4.1 kB    0.0%  ────────────────  processes.json
       4.1 kB    0.0%  ────────────────  uninstall.json
-         0 B    0.0%  ────────────────  Volumes/  [volume inside]
+         0 B    0.0%  ────────────────  opt/
+         0 B    0.0%  ────────────────  Volumes/                 [volume inside]
 
 ────────────────────────────────────────────────────────────────────────────────
  342 items · enter opens it
- Volume: 494 GB, 331 GB used, 163 GB available (apfs)
+ Volume: 494 GB, 345 GB used, 150 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
   enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help

@@ -1,10 +1,10 @@
- ╱╱ broom   DİSK KULLANIMI                 KORUMALI ALAN  0,7 sn içinde ölçüldü
+ BROOM   DİSK KULLANIMI                    KORUMALI ALAN  0,0 SN İÇİNDE ÖLÇÜLDÜ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ~ › Movies
   301 MB  · 5 öğe · sıralama: ad
 ────────────────────────────────────────────────────────────────────────────────
 ▶     252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holiday 2019 (same file).mov
-      252 MB   83.7%  ━━━━━━━━━━━━━╸──  H…mov  [sabit bağlantı, bir kez sayıldı]
+      252 MB   83.7%  ━━━━━━━━━━━━━╸──  Ho…mov  [sabit bağla…ı, bir kez sayıldı]
        25 MB    8.2%  ━╸──────────────  other-trip.mov
        25 MB    8.2%  ━╸──────────────  trip-2024.mov
 
@@ -18,7 +18,7 @@
 
 ────────────────────────────────────────────────────────────────────────────────
  Bir dosya · t onu Çöp Sepeti'ne taşır
- Disk: 494 GB, 342 GB kullanılan, 152 GB kullanılabilir (apfs)
+ Disk: 494 GB, 345 GB kullanılan, 149 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
 
   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

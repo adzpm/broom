@@ -1,7 +1,7 @@
- ╱╱ broom   ALKALMAZÁSOK ELTÁVOLÍTÁSA                   HOMOKOZÓ  11 alkalmazás
+ BROOM   ALKALMAZÁSOK ELTÁVOLÍTÁSA                      HOMOKOZÓ  11 ALKALMAZÁS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-  ALKALMAZÁS            VERZIÓ           MÉRET  UTOLJÁRA    ÁLLAPOT
-▶ Locked Tool           3.1             2,1 MB  —           ADMIN JOG KELL
+  ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
+▶ Locked Tool               3.1             2,1 MB  —             ADMIN JOG KELL
 
 
 
@@ -15,7 +15,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  /private/tmp/broom-i18n-tr-uk-…cations/Locked Tool.app · com.vendor.lockedtool
+  /sandbox/Applications/Locked Tool.app · com.vendor.lockedtool
   Nincs joga áthelyezni: másik felhasználóé, általában a rooté. A Finder a
   Kukába teheti, és jelszót kér.
 ────────────────────────────────────────────────────────────────────────────────

@@ -1,10 +1,10 @@
- HOME     ~  SANDBOX                        space  select        ?  help         ██ ██  ██
- VOLUME   163 GB free of 494 GB             enter  expand                       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LAST RUN none yet                          /  filter                          ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- NOW      Junk cleanup · scanned in 0.0s    c  clean selected                 ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME     ~  SANDBOX                                                                       space  select        ?  help
+ VOLUME   150 GB free of 494 GB                                                            enter  expand
+ LAST RUN none yet                                                                         /  filter
+ NOW      Junk cleanup · scanned in 0.0s                                                   c  clean selected
  ◻ ▾ System junk                                         1 item    5.3 MB▌   Trash · caution · removed permanently
- ◻   ▾ Trash  CAUTION                                    1 item    5.3 MB▌   ~/.Trash/old-installer.dmg
+ ◻   ▾ Trash                                CAUTION      1 item    5.3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5.3 MB▌   Items in the Trash can no longer be put
                                                                          ▌   back once it is emptied.
                                                                          ▌

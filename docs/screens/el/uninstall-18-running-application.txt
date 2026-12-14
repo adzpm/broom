@@ -1,7 +1,7 @@
- ╱╱ broom   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › GOOGLE CHROME           ΔΟΚΙΜΑΣΤΙΚΟ  σάρωση σε 0,0δ
+ BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › GOOGLE CHROME              ΔΟΚΙΜΑΣΤΙΚΟ  ΣΑΡΩΣΗ ΣΕ 0,0Δ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Google Chrome  ΕΚΤΕΛΕΙΤΑΙ: ΚΛΕΙΣΤΕ ΤΗΝ ΠΡΩΤΑ           1 στοιχείο    9,2 MB
- ·     Google Chrome.app  ΣΕ ΧΡΗΣΗ                                        9,2 MB
+▶◻ ▾ Google Chrome        ΕΚΤΕΛΕΙΤΑΙ: ΚΛΕΙΣΤΕ ΤΗΝ ΠΡΩΤΑ     1 στοιχείο    9,2 MB
+ ·     Google Chrome.app                                       ΣΕ ΧΡΗΣΗ   9,2 MB
 
 
 
@@ -13,8 +13,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Google Chrome · προσοχή · μετακινείται στον Κάδο
-  Η εφαρμογή Google Chrome 131.0 · com.google.Chrome · /private/tmp/broom-i18n-
-  tr-uk-el-hu/w/bs.D7YY/s/Applications/Google Chrome.app. Google Chrome
+  Η εφαρμογή Google Chrome 131.0 · com.google.Chrome ·
+  /sandbox/Applications/Google Chrome.app. Google Chrome
   εκτελείται. Κλείστε την πρώτα και σαρώστε ξανά.
   Οι ρυθμίσεις, οι συνδέσεις και τα δεδομένα που αποθηκεύονται σε αυτούς τους
   φακέλους φεύγουν μαζί της.

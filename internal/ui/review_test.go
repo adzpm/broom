@@ -54,7 +54,7 @@ func TestGroupToggleUnderAFilterTakesOnlyWhatIsShown(t *testing.T) {
 	require.NotContains(t, view, "thesis-final.docx")
 	require.NotContains(t, view, "family-photos")
 	require.NotContains(t, view, "old.dmg")
-	assert.Regexp(t, `Trash  CAUTION\s+1 item\s+900 kB`, view, "a group row counts what is on screen")
+	assert.Regexp(t, `Trash\s+CAUTION\s+1 item\s+900 kB`, view, "a group row counts what is on screen")
 
 	// ...moves to the "Trash" group row and presses space.
 	x.keys("down", "space")
@@ -214,7 +214,7 @@ func TestEntriesHeldBackByTheScanAreSolo(t *testing.T) {
 	x.scanned()
 
 	x.keys("down", "enter")
-	assert.Contains(t, x.view(), "sometool  CHECK FIRST")
+	assert.Regexp(t, `sometool\s+CHECK FIRST\s+\d`, x.view())
 
 	x.keys("space", "space") // the rule row: off, then on
 	assert.Equal(t, []string{"com.example.one", "com.example.two"}, checkedLabels(x))

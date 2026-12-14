@@ -1,9 +1,9 @@
- ╱╱ broom   GERİ AL                                 KORUMALI ALAN  2 çalıştırma
+ BROOM   GERİ AL                                    KORUMALI ALAN  2 ÇALIŞTIRMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ 2026-12-13 22:00:10 · diskusage                             1 öğe    0 bayt
+ ◻ ▾ 2026-12-14 03:58:18 · diskusage                             1 öğe    0 bayt
  ◻     ~/Movies/Project                                                   0 bayt
- ◻ ▾ 2026-12-13 22:00:01 · diskusage                             1 öğe    4,1 KB
-▶◻     ~/Movies/Project/raw.mov  KLASÖRÜYLE BİRLİKTE                      4,1 KB
+ ◻ ▾ 2026-12-14 03:58:09 · diskusage                             1 öğe    4,1 KB
+▶◻     ~/Movies/Project/raw.mov                     KLASÖRÜYLE BİRLİKTE   4,1 KB
 
 
 
@@ -16,7 +16,7 @@
   birlikte önce geri gelir.
   Önceki yeri ~/Movies/Project/raw.mov
   Gittiği yer ~/.Trash/raw.mov
-  2026-12-13 22:00:01 tarihinde diskusage (diskusage-trash) tarafından Çöp
+  2026-12-14 03:58:09 tarihinde diskusage (diskusage-trash) tarafından Çöp
   Sepeti'ne taşındı
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 bayt   GERİ ALINABİLEN 2 ÖĞEDEN 0 SEÇİLDİ

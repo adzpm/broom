@@ -1,4 +1,4 @@
- ╱╱ broom   DISK USAGE                                SANDBOX  measured in 0.0s
+ BROOM   DISK USAGE                                   SANDBOX  MEASURED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ~
   1.3 GB  · 341 items · sorted by name
@@ -18,7 +18,7 @@
       614 kB    0.0%  ────────────────  go/
 ────────────────────────────────────────────────────────────────────────────────
  Sorted by name.
- Volume: 494 GB, 331 GB used, 163 GB available (apfs)
+ Volume: 494 GB, 345 GB used, 150 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
   enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help

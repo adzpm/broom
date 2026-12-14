@@ -1,12 +1,12 @@
- EV      ~  KORUMALI ALAN                                                        ██ ██  ██
- DİSK    494 GB içinde 147 GB boş                                               ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- SON KEZ henüz yok                                                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ŞİMDİ   Başlangıç öğeleri · 24 öğe · 0,0 sn'de okundu                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ EV      ~  KORUMALI ALAN                                                             d  devre dışı bırak     ?  yardım
+ DİSK    494 GB içinde 145 GB boş                                                     e  etkinleştir
+ SON KEZ henüz yok                                                                    x  bozuk/boşu kaldır
+ ŞİMDİ   Başlangıç öğeleri · 24 öğe · 0,0 sn'de okundu                                enter  ayrıntılar
  ◻ ▾ Başlatma aracılarınız                              1 öğe│   com.example.cloud · tüm kullanıcılar için başlatma
- ·     com.example.cloud  ETİKET ÇAKIŞMASI                   │   aracısı · çalışıyor (pid 4713)
+ ·     com.example.cloud                     ETİKET ÇAKIŞMASI│   aracısı · çalışıyor (pid 4713)
  · ▾ Tüm kullanıcılar için başlatma aracıları           1 öğe│   Çalıştırır  /Library/Application Support/Example/cloud
-▶·     com.example.cloud  ÇALIŞIYOR                          │   Yapan       imzasız
+▶·     com.example.cloud                            ÇALIŞIYOR│   Yapan       imzasız
                                                              │   Ne zaman    girişte
                                                              │   Dosya       /Library/LaunchAgents/com.example.cloud.pl
                                                              │               ist
@@ -30,7 +30,7 @@
                                                              │
                                                              │
                                                              │
+                                                             │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon   filtre: example.cloud (esc temizler)
-
-  d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntılar   ?  yardım

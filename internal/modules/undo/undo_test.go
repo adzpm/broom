@@ -231,10 +231,10 @@ func TestScreenListsRunsAndWhereTheirEntriesStand(t *testing.T) {
 	assert.Regexp(t, `^▶?\s*◻ ▾ 2026-01-02 15:04:\d\d · test\s+1 item\s+4\.1 kB$`, strings.TrimRight(rows[0], " "))
 	assert.Regexp(t, `◻\s+~/Documents/project\s+4\.1 kB`, rows[1])
 	assert.Regexp(t, `◻ ▾ 2026-01-02 15:04:\d\d · test\s+2 items\s+8\.2 kB`, rows[2])
-	assert.Regexp(t, `◻\s+~/Documents/report\.pdf  PATH IS TAKEN\s+4\.1 kB`, rows[3])
-	assert.Regexp(t, ` · \s+~/Pictures/photo\.jpg  NOT IN THE TRASH\s+4\.1 kB`, rows[4],
+	assert.Regexp(t, `◻\s+~/Documents/report\.pdf\s+PATH IS TAKEN\s+4\.1 kB`, rows[3])
+	assert.Regexp(t, ` · \s+~/Pictures/photo\.jpg\s+NOT IN THE TRASH\s+4\.1 kB`, rows[4],
 		"an entry that is gone cannot be checked")
-	assert.Regexp(t, `▸ Removed permanently  CANNOT BE RESTORED\s+1 item`, rows[5])
+	assert.Regexp(t, `▸ Removed permanently\s+CANNOT BE RESTORED\s+1 item`, rows[5])
 
 	assert.Contains(t, view, "≈ 0 B   SELECTED 0 OF 2 THAT CAN BE RESTORED", "nothing is selected for the user")
 }
@@ -288,7 +288,7 @@ func TestScreenSaysWhenItCannotLookIntoTheTrash(t *testing.T) {
 	x.keys("down")
 
 	view := x.view()
-	assert.Contains(t, view, "~/Documents/project  CANNOT BE CHECKED")
+	assert.Regexp(t, `~/Documents/project\s+CANNOT BE CHECKED`, view)
 	assert.Contains(t, view, "Cannot be restored · no access")
 	assert.Contains(t, view, "Grant Full Disk Access to your terminal")
 	assert.Contains(t, view, "SELECTED 0 OF 0 THAT CAN BE RESTORED")
@@ -385,7 +385,7 @@ func TestScreenRestoresWhatWasConfirmed(t *testing.T) {
 
 	x.keys("down", "down", "enter")
 	assert.Contains(t, x.view(), "NOTHING LEFT IN THE TRASH")
-	assert.Contains(t, x.view(), "~/Documents/report.pdf  RESTORED")
+	assert.Regexp(t, `~/Documents/report\.pdf\s+RESTORED`, x.view())
 	assert.Contains(t, x.view(), "SELECTED 0 OF 1 THAT CAN BE RESTORED")
 }
 
@@ -447,7 +447,7 @@ func TestScreenBringsBackTheFolderOfAnEntryFirst(t *testing.T) {
 	x.keys("down", "down", "enter", "down") // the file of the older run
 
 	view := x.view()
-	assert.Contains(t, view, "~/Movies/Project/raw.mov  WITH ITS FOLDER")
+	assert.Regexp(t, `~/Movies/Project/raw\.mov\s+WITH ITS FOLDER`, view)
 	assert.Contains(t, view, "so is the folder it was in. That folder comes back first")
 
 	x.keys("space", "u")

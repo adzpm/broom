@@ -1,7 +1,7 @@
- ╱╱ broom   ELTÁVOLÍTÁS › GOOGLE CHROME      HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+ BROOM   ELTÁVOLÍTÁS › GOOGLE CHROME         HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Google Chrome  FUT: ELŐBB LÉPJEN KI BELŐLE                 1 elem    9,2 MB
- ·     Google Chrome.app  HASZNÁLATBAN                                    9,2 MB
+▶◻ ▾ Google Chrome              FUT: ELŐBB LÉPJEN KI BELŐLE     1 elem    9,2 MB
+ ·     Google Chrome.app                                   HASZNÁLATBAN   9,2 MB
 
 
 
@@ -13,9 +13,9 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Google Chrome · óvatosan · Kukába kerül
-  A(z) Google Chrome 131.0 · com.google.Chrome · /private/tmp/broom-i18n-tr-uk-
-  el-hu/w/bs.MHQ5/s/Applications/Google Chrome.app. Google Chrome fut. Előbb
-  lépjen ki belőle, majd ellenőrizzen újra.
+  A(z) Google Chrome 131.0 · com.google.Chrome ·
+  /sandbox/Applications/Google Chrome.app. Google Chrome fut.
+  Előbb lépjen ki belőle, majd ellenőrizzen újra.
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
   együtt eltűnnek.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔

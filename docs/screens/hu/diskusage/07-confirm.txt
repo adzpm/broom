@@ -1,16 +1,16 @@
- ╱╱ broom   LEMEZHASZNÁLAT                                HOMOKOZÓ  megerősítés
+ BROOM   LEMEZHASZNÁLAT                                   HOMOKOZÓ  MEGERŐSÍTÉS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  1 ELEM TÖRLÉSE · ≈ 169 MB
-    ▀█  █▀▀ █▀█
-  ≈  █  █▀█ ▀▀█
-    ▀▀▀ ▀▀▀ ▀▀▀ MB
+  1 ELEM TÖRLÉSE · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
 
-  Kukába kerül  1 elem  ≈ 169 MB
+  Kukába kerül  1 elem  ≈ 157 MB
   ! Áthelyezés a Kukába: A Kukába kerül, nem tűnik el: a 'broom undo'
     visszateszi, a hely pedig a Kuka kiürítése után szabadul fel.
 
-    169 MB  Kukába  ~/Downloads/ubuntu-24.04-desktop.iso
+    157 MB  Kukába  ~/Downloads/ubuntu-24.04-desktop.iso
   A méretek becslések. Minden törlés bekerül a naplóba.
 
   ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐

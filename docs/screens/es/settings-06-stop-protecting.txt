@@ -1,4 +1,4 @@
- ╱╱ broom   AJUSTES                                           PRUEBAS  guardado
+ BROOM   AJUSTES                                              PRUEBAS  GUARDADO
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   EXCLUSIONES

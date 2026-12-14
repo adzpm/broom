@@ -1,8 +1,8 @@
- HOME   ~  SANDBOX                 y  sì, ripristina                                                 ██ ██  ██
- VOLUME 144 GB liberi su 494 GB    n/esc  torna indietro                                            ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ULTIMA ancora no                  b  lascia nel Cestino                                           ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ORA    Annulla · conferma         ?  aiuto                                                       ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME   ~  SANDBOX                                                                                                    y  sì, ripristina
+ VOLUME 150 GB liberi su 494 GB                                                                                       n/esc  torna indietro
+ ULTIMA ancora no                                                                                                     b  lascia nel Cestino
+ ORA    Annulla · conferma                                                                                            ?  aiuto
 
   RIPRISTINA 2 ELEMENTI · ≈ 3,5 MB
   ! 1 elemento ha ora qualcos'altro al percorso originale e verrà messo accanto con un nuovo nome. Premi b per lasciarlo nel Cestino.

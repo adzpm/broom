@@ -1,24 +1,24 @@
- ╱╱ broom   BAŞLANGIÇ ÖĞELERİ          KORUMALI ALAN  24 öğe · 0,0 sn'de okundu
+ BROOM   BAŞLANGIÇ ÖĞELERİ                                 KORUMALI ALAN  BİTTİ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- · ▾ Giriş öğeleri                                                         4 öğe
- ·     Example  AÇIK
- ·     ExampleHelper  AÇIK
- ·     Notes Plus  AYARLAR'DA KAPALI
- ·     OldTool  BOZUK
- · ▸ Uygulamaların arka plan öğeleri                                       1 öğe
- · ▸ Tüm kullanıcılar için başlatma aracıları                              2 öğe
- · ▸ Başlatma daemon'ları                                                  3 öğe
-▶·   macOS'un kendisi  /SYSTEM ALTINDAKİ 5 ARACI VE 3 DAEMON, LİSTELENMEDİ
-────────────────────────────────────────────────────────────────────────────────
-  macOS'un kendisi
-  macOS'un parçası: /System altındaki 5 aracı ve 3 daemon, listelenmedi.
-  Değiştirilemezler ve broom onları göstermez.
+
+  BİTTİ · 1 başlatma aracısı etkinleştirildi
+
+  tamam  com.example.updater  enabled ve yüklendi
+      çalıştı: launchctl enable gui/501/com.example.updater
+      çalıştı: launchctl bootstrap gui/501 /sandbox/Users/sand
+        box/Library/LaunchAgents/com.example.updater.plist
+
+  Günlük: ~/Library/Logs/broom/removals.jsonl
 
 
 
 
 
-────────────────────────────────────────────────────────────────────────────────
- 14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon
 
-  d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntıl…
+
+
+
+
+
+
+  enter  listeye dön   ?  yardım

@@ -1,16 +1,16 @@
- ╱╱ broom   ALKALMAZÁSOK ELTÁVOLÍTÁSA                   HOMOKOZÓ  10 alkalmazás
+ BROOM   ALKALMAZÁSOK ELTÁVOLÍTÁSA                      HOMOKOZÓ  10 ALKALMAZÁS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-  ALKALMAZÁS            VERZIÓ           MÉRET  UTOLJÁRA    ÁLLAPOT
-▶ Example               —                20 kB  —
-  Example Viewer        1.0             4,1 MB  —
-  Google Chrome         131.0           9,2 MB  2026-12-12  FUT
-  Locked Tool           3.1             2,1 MB  —           ADMIN JOG KELL
-  Notes Plus            —               4,1 kB  —
-  Notes Plus            2.0             6,2 MB  2025-03-02  App Store
-  Player                —                25 MB  —
-  Safari                18.0                 —  —           A MACOS RÉSZE
-  Tool                  —                12 MB  —
-  Zed                   0.165           8,2 MB  2026-12-01
+  ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
+▶ Example                   —                20 kB  —
+  Example Viewer            1.0             4,1 MB  —
+  Google Chrome             131.0           9,2 MB  2026-12-12               FUT
+  Locked Tool               3.1             2,1 MB  —             ADMIN JOG KELL
+  Notes Plus                —               4,1 kB  —
+  Notes Plus                2.0             6,2 MB  2025-03-02         App Store
+  Player                    —                25 MB  —
+  Safari                    18.0                 —  —              A MACOS RÉSZE
+  Tool                      —                12 MB  —
+  Zed                       0.165           8,2 MB  2026-12-01
 
 
 

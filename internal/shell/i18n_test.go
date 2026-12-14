@@ -70,23 +70,23 @@ func TestTheFrameFitsWordsOfAnyLengthAndWidth(t *testing.T) {
 		assert.Contains(t, view, "▶ 01  "+names[0][0], lang)
 		assert.Contains(t, view, names[0][1], lang)
 		assert.Contains(t, view, "02  "+names[1][0], lang)
-		assert.Contains(t, view, "██", "the logo is the same in every language")
+		assert.True(t, hasMasthead(view), lang)
 	}
 }
 
 func TestTheMastheadShowsWhereThereIsRoom(t *testing.T) {
 	app, _ := newHome(t, 3, 80, 24)
-	assert.Contains(t, text(app), "██", "the main screen has the logo from 80x24")
+	assert.True(t, hasMasthead(text(app)), "the main screen has the masthead from 80x24")
 	assert.Contains(t, text(app), "HOME")
 	assert.Contains(t, text(app), "VOLUME")
 
 	press(app, "enter")
-	assert.NotContains(t, text(app), "██", "a module at 80x24 keeps its rows for itself")
-	assert.Contains(t, text(app), "╱╱ broom")
+	assert.False(t, hasMasthead(text(app)), "a module at 80x24 keeps its rows for itself")
+	assert.Contains(t, text(app), " BROOM ")
 
 	app.Update(tea.WindowSizeMsg{Width: 120, Height: 36})
 	view := text(app)
-	assert.Contains(t, view, "██", "a tall terminal has it everywhere")
+	assert.True(t, hasMasthead(view), "a tall terminal has it everywhere")
 	assert.Contains(t, view, "NOW")
 	assert.Contains(t, view, "Fake module · idle")
 
@@ -106,5 +106,4 @@ func TestWithoutMotionNothingAsksForFrames(t *testing.T) {
 	press(app, "j", "j", "enter")
 
 	assert.Equal(t, ui.Still, app.activity(), "nothing moves, so the clock stands")
-	assert.False(t, app.look.greet.Running())
 }

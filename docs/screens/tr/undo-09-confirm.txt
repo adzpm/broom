@@ -1,8 +1,14 @@
- ╱╱ broom   KALDIR › NOTES PLUS                KORUMALI ALAN  0,0 sn'de tarandı
+ BROOM   GERİ AL                                            KORUMALI ALAN  ONAY
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Notes Plus                                                  2 öğe    7,7 MB
- ◻     Notes Plus.app                                                     6,2 MB
- ◻     Containers/com.vendor.notesplus                                    1,5 MB
+
+  1 ÖĞEYİ GERİ AL · ≈ 4,1 MB
+
+    4,1 MB  /sandbox/Applications/Example Viewer.app
+  Hiçbir şeyin yerine yazılmaz. Her geri alma günlüğe yazılır.
+
+  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
+  ┃ y  ŞİMDİ GERİ AL ┃   │ n  GERİ DÖN │
+  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
 
 
 
@@ -11,14 +17,8 @@
 
 
 
-────────────────────────────────────────────────────────────────────────────────
-  Notes Plus · dikkat · Çöp Sepeti'ne taşınır
-  Notes Plus 2.0 · com.vendor.notesplus · /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.KZBD/s/Applications/Utilities/Notes Plus.app. App Store'dan; yeniden
-  kurabilir.
-  Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
-  ~/Library/Containers
-▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 bayt   SEÇİLEN 0 / 2
 
-  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+
+
+
+  y  evet, geri al   n/esc  geri dön   ?  yardım

@@ -1,4 +1,4 @@
- ╱╱ broom   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR                  ΔΟΚΙΜΑΣΤΙΚΟ  έτοιμο
+ BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR                     ΔΟΚΙΜΑΣΤΙΚΟ  ΕΤΟΙΜΟ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   ΟΛΟΚΛΗΡΩΘΗΚΕ · ≈ 32 MB στον Κάδο
@@ -12,7 +12,7 @@
   εκτέλεση, όσο βρίσκεται ακόμη μέσα.
 
   Τώρα στον Κάδο:
-    /sandbox/Applications/Example Editor…
+    /sandbox/Applications/Example Editor.app
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt

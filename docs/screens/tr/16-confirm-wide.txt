@@ -1,8 +1,8 @@
- EV      ~  KORUMALI ALAN            y  evet, temizle                            ██ ██  ██
- DİSK    494 GB içinde 151 GB boş    n/esc  geri dön                            ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- SON KEZ henüz yok                   ?  yardım                                 ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ŞİMDİ   Artık temizliği · onay                                               ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ EV      ~  KORUMALI ALAN                                                                              y  evet, temizle
+ DİSK    494 GB içinde 150 GB boş                                                                      n/esc  geri dön
+ SON KEZ henüz yok                                                                                     ?  yardım
+ ŞİMDİ   Artık temizliği · onay
 
   21 ÖĞEYİ TEMİZLE · ≈ 83 MB
     █▀█ ▀▀█

@@ -95,18 +95,6 @@ func TestBigDigits(t *testing.T) {
 	assert.Equal(t, "1٫5 GB", ansi.Strip(rows[BigRows-1]))
 }
 
-func TestTheLogoIsTheSameInEveryLanguage(t *testing.T) {
-	en, ja := NewTheme(true), NewTheme(true)
-	en.Lang, ja.Lang = "en", "ja"
-
-	assert.Equal(t, en.Logo(0, 1), ja.Logo(0, 1))
-	assert.Len(t, en.Logo(0, 1), LogoRows)
-
-	for _, row := range en.Logo(0.3, 0.5) {
-		assert.Equal(t, LogoWidth(), StringWidth(row))
-	}
-}
-
 func TestThemeLanguageFollowsTheSetting(t *testing.T) {
 	SetLanguage("tr")
 	t.Cleanup(func() { SetLanguage("en") })

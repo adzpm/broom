@@ -1,7 +1,7 @@
- ╱╱ broom   УДАЛЕНИЕ › EXAMPLE EDITOR             ПЕСОЧНИЦА  проверено за 0,0 с
+ BROOM   УДАЛЕНИЕ › EXAMPLE EDITOR                ПЕСОЧНИЦА  ПРОВЕРЕНО ЗА 0,0 С
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Example Editor                                           1 объект    717 КБ
-▶·     Group Containers/EXAMPLE123.com.example.suite  ОСТАЁТСЯ            717 КБ
+▶·     Group Containers/EXAMPLE123.com.example.suite           ОСТАЁТСЯ   717 КБ
 
 
 
@@ -15,8 +15,8 @@
   Example Editor · осторожно · в Корзину
   ~/Library/Group Containers/EXAMPLE123.com.example.suite
   Вместе с ней уйдут настройки, входы в учётные записи и данные из этих папок.
-  Группа программ EXAMPLE123.com.example.suite этого разработчика. Also belongs
-  to Example Viewer, which stays installed: not removed.
+  Группа программ EXAMPLE123.com.example.suite этого разработчика. Принадлежит
+  также Example Viewer, а та остаётся установленной: не удаляется.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 МБ   ВЫБРАНО 15 ИЗ 21   фильтр: suite (esc — сбросить)

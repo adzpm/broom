@@ -1,24 +1,26 @@
- ACASĂ  ~  SANDBOX                                                               ██ ██  ██
- VOLUM  142 GB libere din 494 GB                                                ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ULTIMA încă nu                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ACUM   Fișiere duplicate · căutat în 0,0s                                    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ ACASĂ  ~  SANDBOX                                                                 space  selectează          ?  ajutor
+ VOLUM  150 GB libere din 494 GB                                                   enter  deschide/închide
+ ULTIMA încă nu                                                                    s  selecție smart
+ ACUM   Fișiere duplicate · căutat în 0,0s                                         c  în Coș
 ▶◧ ▾ trip-2024.mov · 3 copii de 25 MB                                                               3 elemente     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
- ·     ~/Movies/trip-2024.mov  RĂMÂNE                                                                           0 octeți
+ ·     ~/Movies/trip-2024.mov                                                                            RĂMÂNE 0 octeți
  ◧ ▾ IMG_0412.heic · 5 copii de 3,2 MB                                                              5 elemente     13 MB
  ◼     ~/Documents/scans/IMG_0412.heic                                                                            3,2 MB
  ◼     ~/Downloads/IMG_0412.heic                                                                                  3,2 MB
- ·     ~/Pictures/2023/IMG_0412.heic  RĂMÂNE                                                                    0 octeți
- ◻     ~/Pictures/favorites/IMG_0412.heic  ETICHETE DIFERITE                                                      3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                                                                     RĂMÂNE 0 octeți
+ ◻     ~/Pictures/favorites/IMG_0412.heic                                                     ETICHETE DIFERITE   3,2 MB
  ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3,2 MB
  ◧ ▾ 01 intro (hard link).flac · 2 copii de 5,3 MB                                                  2 elemente    5,3 MB
- ·     ~/Music/01 intro (hard link).flac  RĂMÂNE                                                                0 octeți
+ ·     ~/Music/01 intro (hard link).flac                                                                 RĂMÂNE 0 octeți
  ◼     ~/Music/album (backup)/01 intro.flac                                                                       5,3 MB
  ◧ ▾ 2025-return.pdf · 2 copii de 1,8 MB                                                            2 elemente    1,8 MB
- ·     ~/Documents/taxes/2025-return.pdf  RĂMÂNE                                                                0 octeți
+ ·     ~/Documents/taxes/2025-return.pdf                                                                 RĂMÂNE 0 octeți
  ◼     ~/Downloads/2025-return.pdf                                                                                1,8 MB
+
+
 
 
 
@@ -26,11 +28,9 @@
   Selectate 7 copii în plus în 4 grupuri.
   3 copii identice de 25 MB · mutarea celorlalte eliberează ≈ 49 MB (o estimare: clonele APFS împart blocuri)
              creat       modificat   cale
-    în plus  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
-    în plus  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    în plus  2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+    în plus  2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
     rămâne   2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   SELECTATE 7 DIN 8 COPII ÎN PLUS
-
-  space  selectează   enter  deschide/închide   s  selecție smart   c  în Coș   ?  ajutor

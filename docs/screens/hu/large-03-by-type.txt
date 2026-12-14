@@ -1,19 +1,19 @@
- ╱╱ broom   NAGY ÉS RÉGI FÁJLOK      HOMOKOZÓ  típus szerint, a legnagyobb elöl
+ BROOM   NAGY ÉS RÉGI FÁJLOK         HOMOKOZÓ  TÍPUS SZERINT, A LEGNAGYOBB ELÖL
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Videó                                                      3 elem    403 MB
- ◻      6,9é  ~/Movies/Holiday 2019 (same file).mov                       253 MB
- ◻        ma  ~/Desktop/Screen Recording.mov                              135 MB
+▶◻ ▾ Videó                                                      3 elem    392 MB
+ ◻      6,9é  ~/Movies/Holiday 2019 (same file).mov                       252 MB
+ ◻        ma  ~/Desktop/Screen Recording.mov                              126 MB
  ◻      3,7é  ~/Downloads/[draft] cut*.mp4                                 15 MB
- ◻ ▾ Archívum                                                   1 elem    152 MB
- ◻        4é  ~/Documents/backups/photos-2022.zip                         152 MB
+ ◻ ▾ Archívum                                                   1 elem    136 MB
+ ◻        4é  ~/Documents/backups/photos-2022.zip                         136 MB
  ◻ ▾ Lemezkép                                                   1 elem    157 MB
  ◻      2,5é  ~/Downloads/ubuntu-24.04-desktop.iso                        157 MB
- ◻ ▾ Telepítő                                                   1 elem    118 MB
- ◻        ma  ~/Downloads/Zoom.pkg                                        118 MB
+ ◻ ▾ Telepítő                                                   1 elem    115 MB
+ ◻        ma  ~/Downloads/Zoom.pkg                                        115 MB
  ◻ ▾ Egyéb                                                      2 elem     39 MB
 ────────────────────────────────────────────────────────────────────────────────
   Videó
-  3 fájl, 403 MB
+  3 fájl, 392 MB
   Fájlok: legalább 100 MB, vagy 1 év óta nem nyitották meg és nem módosították,
   és legalább 10 MB. A határok módosításához nyomja meg a t billentyűt.
 

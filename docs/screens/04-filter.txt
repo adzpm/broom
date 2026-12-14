@@ -1,16 +1,16 @@
- ╱╱ broom   JUNK CLEANUP                               SANDBOX  scanned in 0.0s
+ BROOM   JUNK CLEANUP                                  SANDBOX  SCANNED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◻ ▾ Browsers                                                  6 items     10 MB
  ◻   ▾ Chrome cache                                            2 items    9.0 MB
- ◻       Default  IN USE                                                  8.2 MB
- ◻       Profile 1  IN USE                                                819 kB
- ◻   ▾ Chrome history  CAUTION                                 2 items    934 kB
- ◻       Default/History  IN USE                                          922 kB
- ◻       Default/History-journal  IN USE                                   12 kB
- ◻   ▾ Chrome cookies  CAUTION                                  1 item    307 kB
- ◻       Default/Cookies  IN USE                                          307 kB
- ◻   ▾ Chrome sessions  CAUTION                                 1 item    205 kB
- ◻       Default/Sessions/Session_1  IN USE                               205 kB
+ ◻       Default                                                 IN USE   8.2 MB
+ ◻       Profile 1                                               IN USE   819 kB
+ ◻   ▾ Chrome history                              CAUTION     2 items    934 kB
+ ◻       Default/History                                         IN USE   922 kB
+ ◻       Default/History-journal                                 IN USE    12 kB
+ ◻   ▾ Chrome cookies                              CAUTION      1 item    307 kB
+ ◻       Default/Cookies                                         IN USE   307 kB
+ ◻   ▾ Chrome sessions                             CAUTION      1 item    205 kB
+ ◻       Default/Sessions/Session_1                              IN USE   205 kB
 ────────────────────────────────────────────────────────────────────────────────
   Browsers
   9 items, 14 MB in 7 rules

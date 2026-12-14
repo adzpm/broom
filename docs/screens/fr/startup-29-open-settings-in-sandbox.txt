@@ -1,14 +1,14 @@
- ╱╱ broom   ÉLÉMENTS DE DÉMARRAGE        BAC À SABLE  24 éléments · lu en 0,0 s
+ BROOM   ÉLÉMENTS DE DÉMARRAGE           BAC À SABLE  24 ÉLÉMENTS · LU EN 0,0 S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  · ▾ Éléments d'ouverture                                             4 éléments
- ·     Example  ACTIVÉ
- ·     ExampleHelper  ACTIVÉ
- ·     Notes Plus  DÉSACTIVÉ DANS RÉGLAGES
- ·     OldTool  CASSÉ
+ ·     Example                                                            ACTIVÉ
+ ·     ExampleHelper                                                      ACTIVÉ
+ ·     Notes Plus                                        DÉSACTIVÉ DANS RÉGLAGES
+ ·     OldTool                                                             CASSÉ
  · ▸ Éléments en arrière-plan des applications                         1 élément
  · ▸ Agents de lancement pour tous les utilisateurs                   2 éléments
  · ▸ Démons de lancement                                              3 éléments
-▶·   macOS lui-même  5 AGENTS ET 3 DÉMONS SOUS /SYSTEM, NON LISTÉS
+▶·   macOS lui-même                5 AGENTS ET 3 DÉMONS SOUS /SYSTEM, NON LISTÉS
 ────────────────────────────────────────────────────────────────────────────────
   macOS lui-même
   Fait partie de macOS : 5 agents et 3 démons sous /System, non listés. Ils ne

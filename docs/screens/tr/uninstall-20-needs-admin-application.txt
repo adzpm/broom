@@ -1,9 +1,9 @@
- ╱╱ broom   KALDIR › LOCKED TOOL               KORUMALI ALAN  0,0 sn'de tarandı
+ BROOM   KALDIR › LOCKED TOOL                  KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Locked Tool  YÖNETİCİ HAKLARI GEREKİR                       1 öğe    4,1 KB
- ·     Preferences/com.vendor.lockedtool.plist  KALIR                     4,1 KB
+▶◻ ▾ Locked Tool                    YÖNETİCİ HAKLARI GEREKİR     1 öğe    4,1 KB
+ ·     Preferences/com.vendor.lockedtool.plist                    KALIR   4,1 KB
  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                       1 öğe    2,1 MB
- ·     Locked Tool.app  YÖNETİCİ HAKLARI GEREKİR                          2,1 MB
+ ·     Locked Tool.app                         YÖNETİCİ HAKLARI GEREKİR   2,1 MB
 
 
 
@@ -13,10 +13,10 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · dikkat · Çöp Sepeti'ne taşınır
-  Locked Tool 3.1 · com.vendor.lockedtool · /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.lAIR/s/Applications/Locked Tool.app. You have no right to move it: it
-  belongs to another user, usually root. Finder can move it to the Trash, and
-  asks for the password.
+  Locked Tool 3.1 · com.vendor.lockedtool ·
+  /sandbox/Applications/Locked Tool.app. You have no right to move
+  it: it belongs to another user, usually root. Finder can move it to the Trash,
+  and asks for the password.
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bayt   SEÇİLEN 0 / 2

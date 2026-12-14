@@ -1,7 +1,7 @@
- ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+ BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  · ▾ Login items                                                          1 item
-▶·     Notes Plus  OFF IN SETTINGS
+▶·     Notes Plus                                                OFF IN SETTINGS
 
 
 

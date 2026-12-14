@@ -1,4 +1,4 @@
- ╱╱ broom   DUPLICATE FILES                             SANDBOX  choose folders
+ BROOM   DUPLICATE FILES                                SANDBOX  CHOOSE FOLDERS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   Finds files that are byte for byte identical. One copy of each always stays

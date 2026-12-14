@@ -412,7 +412,7 @@ func TestReviewShowsGroupsWithTheCopyThatStays(t *testing.T) {
 	view := x.view()
 
 	assert.Contains(t, view, "report.pdf · 3 copies of 300 kB")
-	assert.Contains(t, view, " ·     ~/Documents/report.pdf  STAYS")
+	assert.Regexp(t, ` ·     ~/Documents/report\.pdf\s+STAYS`, view)
 	assert.Contains(t, view, "◻     ~/Downloads/report (1).pdf")
 	assert.Contains(t, view, "≈ 0 B   SELECTED 0 OF 5 EXTRA COPIES")
 
@@ -472,7 +472,7 @@ func TestACopyWithAnotherNameIsSelectedOnlyOnItsOwnRow(t *testing.T) {
 	x.on(x.song[1])
 
 	view := ansi.Strip(x.screen.View(140, 24))
-	assert.Contains(t, view, "~/Music/album/song.flac  HARD LINK")
+	assert.Regexp(t, `~/Music/album/song\.flac\s+HARD LINK`, view)
 	assert.Contains(t, view, "This file has 2 names (hard links), also ~/Music/song (link).flac.")
 	assert.Contains(t, view, "Moving this one frees nothing while the others exist")
 
@@ -501,7 +501,7 @@ func TestEnterMakesACopyTheOneThatStays(t *testing.T) {
 	assert.NotContains(t, x.checked(), x.report[2])
 	assert.NotContains(t, x.checked(), x.report[0])
 	assert.Contains(t, x.checked(), x.report[1])
-	assert.Contains(t, x.view(), "~/Downloads/report (1).pdf  STAYS")
+	assert.Regexp(t, `~/Downloads/report \(1\)\.pdf\s+STAYS`, x.view())
 
 	// Enter on a group opens and closes it, as everywhere.
 	x.keys("g", "enter")
@@ -892,7 +892,7 @@ func TestFoldersWithoutAccessAreShownWithTheHint(t *testing.T) {
 
 	view := x.view()
 	assert.Contains(t, view, "Not searched")
-	assert.Contains(t, view, "~/Documents/private  NO ACCESS")
+	assert.Regexp(t, `~/Documents/private\s+NO ACCESS`, view)
 	assert.Contains(t, view, "! 1 folder not searched: no access")
 	assert.Contains(t, view, "Grant Full Disk Access to your terminal")
 

@@ -1,8 +1,8 @@
- OTTHON   ~  HOMOKOZÓ                     ██ ██  ██                            …
- KÖTET    143 GB szabad ennyiből: …      ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
- LEGUTÓBB még nem volt                  ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
- BEÁLL.   nincs                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ OTTHON   ~  HOMOKOZÓ                            ↑/k  fel            ?  súgó
+ KÖTET    145 GB szabad ennyiből: 494 GB         ↓/j  le             q  kilépés
+ LEGUTÓBB még nem volt                           enter  megnyitás
+ BEÁLL.   nincs                                  s  beállítások
 
   Elsöpri, amire a Macnek már nincs szüksége.
   Semmi sem törlődik, amíg Ön meg nem nézte, és igent nem mondott.
@@ -12,7 +12,7 @@
   03  Nagy és régi fájlok
   04  Duplikált fájlok
  ▶ 05  Indítási elemek
-      Ami magától indul: indítóügynökök, démonok és indítóelemek
+       Ami magától indul: indítóügynökök, démonok és indítóelemek
   06  Lemezhasználat
   07  Visszavonás
 
@@ -21,4 +21,4 @@
 
 
 
-  ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés
+

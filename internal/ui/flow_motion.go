@@ -100,7 +100,7 @@ func (f *Flow) Activity() Activity {
 	}
 
 	if f.waiting() || f.state == stateConfirm {
-		// The dust of the lane stirs; the button breathes.
+		// The lane of a check goes to and fro; the button breathes.
 		level = max(level, Ambient)
 	}
 

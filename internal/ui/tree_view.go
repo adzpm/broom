@@ -60,9 +60,10 @@ func (t *Tree) View() string {
 	}
 
 	lines := make([]string, 0, t.height)
+	countWidth := t.countWidth()
 
 	for i := t.offset; i < len(t.rows) && len(lines) < t.height; i++ {
-		lines = append(lines, t.renderRow(t.rows[i], i-t.offset == band))
+		lines = append(lines, t.renderRow(t.rows[i], i-t.offset == band, countWidth))
 	}
 
 	if len(t.rows) == 0 {
@@ -142,7 +143,34 @@ func (t *Tree) measures(n *Node) (string, string) {
 	return count, PadLeft(i18n.Bytes(size), sizeColumn)
 }
 
-func (t *Tree) renderRow(r treeRow, current bool) string {
+// countWidth is the width of the column of counts: as wide as a count
+// of items gets in the language, when the tree has groups, so that the
+// badges of groups stand in one column whatever their counts.
+func (t *Tree) countWidth() int {
+	groups := false
+
+	for _, r := range t.rows {
+		if r.node.IsGroup() {
+			groups = true
+
+			break
+		}
+	}
+
+	if !groups {
+		return 0
+	}
+
+	// Numbers that take every plural form of the languages broom speaks.
+	widest := 0
+	for _, n := range []int{1, 2, 3, 5, 11, 21, 22, 25, 101, 1000, 9999} {
+		widest = max(widest, StringWidth(i18n.N("flow.items", n)))
+	}
+
+	return widest
+}
+
+func (t *Tree) renderRow(r treeRow, current bool, countWidth int) string {
 	n := r.node
 	th := t.theme
 
@@ -155,10 +183,18 @@ func (t *Tree) renderRow(r treeRow, current bool) string {
 	label, badge := n.Label, ""
 
 	if n.Badge != "" {
-		badge = "  " + th.Upper(i18n.Text(n.Badge))
+		badge = th.Upper(i18n.Text(n.Badge))
 	}
 
 	lead := " " + box + " " + strings.Repeat("  ", r.depth) + marker
+
+	// The measures stand at the right edge: the size in its column,
+	// and before it the count of a group in a column of its own. The
+	// badge stands against them, so that badges line up: a leaf's at
+	// the size, a group's at the count.
+	if count != "" {
+		count = PadLeft(count, countWidth)
+	}
 
 	right := count
 	if count != "" && sizeText != "" {
@@ -166,10 +202,26 @@ func (t *Tree) renderRow(r treeRow, current bool) string {
 	}
 
 	right += sizeText
-	room := t.width - StringWidth(lead) - StringWidth(right) - 1
+
+	// A space keeps the label from the measures; without them, the
+	// badge goes right to the edge.
+	sep := ""
+	if right != "" {
+		sep = " "
+	}
+
+	room := t.width - StringWidth(lead) - StringWidth(right) - len(sep)
+
+	// The badge stands at the right edge of the label's room, against
+	// the measures; a long label gives way to it.
+	labelRoom := room
+	if badge != "" {
+		badge = Truncate(badge, max(room-badgeGap, 0), "…")
+		labelRoom = max(room-StringWidth(badge)-badgeGap, 0)
+	}
 
 	if current {
-		return th.Selected(lead+Fit(label+badge, room)+" "+right, t.width)
+		return th.Selected(lead+Fit(label, labelRoom)+PadLeft(badge, room-labelRoom)+sep+right, t.width)
 	}
 
 	labelStyle := th.Text
@@ -181,20 +233,18 @@ func (t *Tree) renderRow(r treeRow, current bool) string {
 		labelStyle = th.Muted
 	}
 
-	// The badge follows the label; a long label gives way to it.
-	text := labelStyle.Render(label)
-	if StringWidth(label)+StringWidth(badge) > room {
-		text = labelStyle.Render(Fit(label, max(room-StringWidth(badge), 0)))
-	}
-
+	text := labelStyle.Render(Fit(label, labelRoom))
 	if badge != "" {
-		text += t.tone(n.Tone).Render(badge)
+		text += t.tone(n.Tone).Render(PadLeft(badge, room-labelRoom))
 	}
 
 	return " " + boxStyle.Render(box) + " " + strings.Repeat("  ", r.depth) + th.Muted.Render(marker) +
-		Fit(text, room) + " " + th.Muted.Render(count) + strings.Repeat(" ", StringWidth(right)-
+		text + sep + th.Muted.Render(count) + strings.Repeat(" ", StringWidth(right)-
 		StringWidth(count)-StringWidth(sizeText)) + th.Text.Render(sizeText)
 }
+
+// badgeGap is the least room between a label and its badge.
+const badgeGap = 2
 
 // sizeColumn is the width of the right-aligned size column.
 const sizeColumn = 8

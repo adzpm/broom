@@ -1,4 +1,4 @@
- ╱╱ broom   LEMEZHASZNÁLAT                      HOMOKOZÓ  megmérve 0,0 mp alatt
+ BROOM   LEMEZHASZNÁLAT                         HOMOKOZÓ  MEGMÉRVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ~
   1,3 GB  · 341 elem · rendezés: név
@@ -18,7 +18,7 @@
       614 kB    0.0%  ────────────────  go/
 ────────────────────────────────────────────────────────────────────────────────
  Rendezés: név.
- Kötet: 494 GB, 340 GB használt, 154 GB elérhető (apfs)
+ Kötet: 494 GB, 345 GB használt, 150 GB elérhető (apfs)
  APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek …
 
   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  …

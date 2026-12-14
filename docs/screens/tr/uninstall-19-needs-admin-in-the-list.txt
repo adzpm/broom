@@ -1,7 +1,7 @@
- ╱╱ broom   UYGULAMA KALDIRMA                        KORUMALI ALAN  11 uygulama
+ BROOM   UYGULAMA KALDIRMA                           KORUMALI ALAN  11 UYGULAMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-  UYGULAMA              SÜRÜM            BOYUT  SON KULL.   DURUM
-▶ Locked Tool           3.1             2,1 MB  —           YÖNETİCİ GEREKİR
+  UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
+▶ Locked Tool               3.1             2,1 MB  —           YÖNETİCİ GEREKİR
 
 
 
@@ -15,7 +15,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  /private/tmp/broom-i18n-tr-uk-…cations/Locked Tool.app · com.vendor.lockedtool
+  /sandbox/Applications/Locked Tool.app · com.vendor.lockedtool
   Onu taşıma hakkınız yok: başka bir kullanıcıya, genellikle root'a ait.
   Finder onu Çöp Sepeti'ne taşıyabilir ve parola ister.
 ────────────────────────────────────────────────────────────────────────────────

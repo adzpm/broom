@@ -1,4 +1,4 @@
- ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN  onay
+ BROOM   BAŞLANGIÇ ÖĞELERİ                                  KORUMALI ALAN  ONAY
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   1 BAŞLATMA ARACISINI ETKİNLEŞTİR
@@ -7,8 +7,8 @@
 
   com.example.updater
       launchctl enable gui/501/com.example.updater
-      launchctl bootstrap gui/501 /private/tmp/broom-i18n-tr-uk-el-hu/w/bs.l
-        AIR/s/Users/sandbox/Library/LaunchAgents/com.example.updater.plist
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
   Her komut çalışmadan önce günlüğe yazılır.
 
   ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐

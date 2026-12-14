@@ -1,8 +1,8 @@
- INICIO     ~  PRUEBAS                 y  sí, recuperar                                              ██ ██  ██
- VOLUMEN    153 GB libres de 494 GB    n/esc  volver                                                ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ aún no                     b  dejar en Papelera                                        ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AHORA      Deshacer · confirmar       ?  ayuda                                                   ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ INICIO     ~  PRUEBAS                                                                                                 y  sí, recuperar
+ VOLUMEN    150 GB libres de 494 GB                                                                                    n/esc  volver
+ ÚLTIMA VEZ aún no                                                                                                     b  dejar en Papelera
+ AHORA      Deshacer · confirmar                                                                                       ?  ayuda
 
   RECUPERAR 2 ELEMENTOS · ≈ 3,5 MB
   ! 1 elemento tiene ahora otra cosa en su ruta original y se pondrá al lado con un nombre nuevo. Pulsa b para dejarlo en la Papelera.

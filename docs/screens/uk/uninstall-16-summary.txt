@@ -1,4 +1,4 @@
- ╱╱ broom   ВИДАЛЕННЯ › EXAMPLE EDITOR                        ПІСОЧНИЦЯ  готово
+ BROOM   ВИДАЛЕННЯ › EXAMPLE EDITOR                           ПІСОЧНИЦЯ  ГОТОВО
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   ГОТОВО · ≈ 32 МБ до Смітника
@@ -12,7 +12,7 @@
   поки воно ще там.
 
   Тепер у Смітнику:
-    /sandbox/Applications/Example Editor…
+    /sandbox/Applications/Example Editor.app
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt

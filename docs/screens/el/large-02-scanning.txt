@@ -1,21 +1,21 @@
- ╱╱ broom   ΜΕΓΑΛΑ ΚΑΙ ΠΑΛΙΑ ΑΡΧΕΙΑ                         ΔΟΚΙΜΑΣΤΙΚΟ  σάρωση
+ BROOM   ΜΕΓΑΛΑ ΚΑΙ ΠΑΛΙΑ ΑΡΧΕΙΑ                            ΔΟΚΙΜΑΣΤΙΚΟ  ΣΑΡΩΣΗ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   ΣΑΡΩΣΗ ΤΟΥ ΠΡΟΣΩΠΙΚΟΥ ΣΑΣ ΦΑΚΕΛΟΥ   τίποτα δεν αλλάζει στον δίσκο
   Αρχεία τουλάχιστον 100 MB, ή χωρίς άνοιγμα ή αλλαγή για 1 έτος και τουλάχισ…
 
-  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╲╲╲·
+  ███████████████████████████████████████████████████████████████████████▉
 
-  14.952 από 14.964 φακέλους διαβάστηκαν · βρέθηκαν 6 αρχεία, 1,1 GB
-  ~/projects/generated/160/44
+  32.780 από 32.796 φακέλους διαβάστηκαν · βρέθηκαν 6 αρχεία, 1,0 GB
+  ~/projects/generated/25/153
 
   ΤΑ ΜΕΓΑΛΥΤΕΡΑ ΜΕΧΡΙ ΣΤΙΓΜΗΣ
-    253 MB  ~/Movies/Holiday 2019.mov
-    253 MB  ~/Movies/Holiday 2019 (same file).mov
-    169 MB  ~/Downloads/ubuntu-24.04-desktop.iso
-    152 MB  ~/Documents/backups/photos-2022.zip
-    135 MB  ~/Desktop/Screen Recording.mov
-    127 MB  ~/Downloads/Zoom.pkg
+    252 MB  ~/Movies/Holiday 2019.mov
+    252 MB  ~/Movies/Holiday 2019 (same file).mov
+    157 MB  ~/Downloads/ubuntu-24.04-desktop.iso
+    136 MB  ~/Documents/backups/photos-2022.zip
+    126 MB  ~/Desktop/Screen Recording.mov
+    115 MB  ~/Downloads/Zoom.pkg
 
 
 

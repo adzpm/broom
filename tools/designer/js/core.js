@@ -7,7 +7,7 @@
 
   var THEME = root.BROOM_THEME;
   var FORMAT = 'broom-design';
-  var VERSION = 1;
+  var VERSION = 2;
 
   // ---------------------------------------------------------------
   // Text measure: cells per character as a terminal counts them.
@@ -268,12 +268,13 @@
       text: function (x, y, text, st) {
         return this.chars(x, y, parseMarkup(text, st));
       },
-      // grad draws text along the gradient, shifted by phase.
-      grad: function (x, y, text, phase, reverse) {
+      // grad draws text along the gradient, shifted by phase; light
+      // draws it in regular weight.
+      grad: function (x, y, text, phase, reverse, light) {
         var gs = graphemes(text);
         var total = Math.max(textWidth(text), 1);
         var col = 0;
-        var st = { fg: 'gradient', bold: true, reverse: !!reverse };
+        var st = { fg: 'gradient', bold: !light, reverse: !!reverse };
         gs.forEach(function (g) {
           var w = charWidth(g);
           if (g === ' ' && !reverse) { col += w; return; }
@@ -371,76 +372,61 @@
     return left;
   }
 
-  // dust: the hash Theme.Lane stirs its dust with (MurmurHash2's
-  // finalizer), so that a still lane looks as broom draws it.
-  function mix32(h) {
-    h = (h ^ (h >>> 13)) >>> 0;
-    h = Math.imul(h, 0x5bd1e995) >>> 0;
-    h = (h ^ (h >>> 15)) >>> 0;
-    return h;
-  }
-
-  function mixColor(a, b, t) {
-    function ch(hex, i) { return parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16); }
-    var out = '#';
-    for (var i = 0; i < 3; i++) {
-      var v = Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * Math.min(Math.max(t, 0), 1));
-      out += (v < 16 ? '0' : '') + v.toString(16).toUpperCase();
-    }
-    return out;
-  }
-
   var PARTIALS = ['', '╸', '╸', '╸', '━', '━', '━', '━'];
+  // EIGHTHS are the heads of the lane between whole cells.
+  var EIGHTHS = ['', '▏', '▎', '▍', '▌', '▋', '▊', '▉'];
 
   var TYPES = {
     header: {
       label: 'Header',
       size: [80, 2],
-      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', logo: true, rule: true },
-      fields: [['variant', 'select', ['bar', 'masthead']], ['brand', 'string'], ['title', 'string'], ['badge', 'string'], ['status', 'string'], ['facts', 'textarea'], ['keys', 'textarea'], ['logo', 'bool'], ['rule', 'bool']],
+      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', rule: true },
+      fields: [['variant', 'select', ['bar', 'masthead']], ['brand', 'string'], ['title', 'string'], ['badge', 'string'], ['status', 'string'], ['facts', 'textarea'], ['keys', 'textarea'], ['rule', 'bool']],
       draw: function (p, el) {
         var w = el.w, P = el.props;
-        var bottom = P.variant === 'masthead' ? 4 : 1;
+        // The masthead: a line of air, then four lines.
+        var bottom = P.variant === 'masthead' ? 5 : 1;
         if (P.variant === 'masthead') {
           var facts = (P.facts || '').split('\n').filter(Boolean).map(function (l) { return splitRight(l); });
           var widest = 0, fw = 0;
           facts.forEach(function (f) { widest = Math.max(widest, textWidth(upper(f[0]))); });
           facts.slice(0, 4).forEach(function (f, y) {
-            p.text(1, y, escapeMarkup(upper(f[0])), style('hot'));
-            fw = Math.max(fw, p.text(1 + widest + 1, y, f[1], style('text')) - 1);
+            p.text(1, 1 + y, escapeMarkup(upper(f[0])), style('hot'));
+            fw = Math.max(fw, p.text(1 + widest + 1, 1 + y, f[1], style('text')) - 1);
           });
-          // The keys, in columns of four between the facts and the logo
+          // The keys, in columns of four set against the right edge
           // (shell.mastheadLines).
           var keys = keyItems(P.keys);
-          var kx = 1 + fw + 3;
+          var widths = [];
           for (var c = 0; c * 4 < keys.length; c++) {
-            var colW = 0;
+            var cw = 0;
             for (var r = 0; r < 4 && c * 4 + r < keys.length; r++) {
               var it = keys[c * 4 + r];
-              var end = p.text(kx, r, escapeMarkup(' ' + it.key + ' '), style('chip'));
-              end = p.text(end + 1, r, escapeMarkup(it.desc), style('muted'));
-              colW = Math.max(colW, end - kx + 3);
+              cw = Math.max(cw, textWidth(' ' + it.key + ' ') + 1 + textWidth(it.desc));
             }
-            kx += colW;
+            widths.push(cw);
           }
-          if (P.logo) drawLogo(p, w - THEME.logo[0].length, 0, 0);
+          var kw = widths.reduce(function (a, b) { return a + b; }, 0) + 3 * Math.max(widths.length - 1, 0);
+          var kx = Math.max(w - 1 - kw, 1 + fw + 3);
+          widths.forEach(function (cw, c) {
+            for (var r = 0; r < 4 && c * 4 + r < keys.length; r++) {
+              var it = keys[c * 4 + r];
+              var end = p.text(kx, 1 + r, escapeMarkup(' ' + it.key + ' '), style('chip'));
+              p.text(end + 1, 1 + r, escapeMarkup(it.desc), style('muted'));
+            }
+            kx += cw + 3;
+          });
         } else {
-          var x = p.grad(0, 0, ' ╱╱ ' + (P.brand || 'broom') + ' ', 0, true) + 1;
+          // The title bar: all of it in capitals.
+          var x = p.grad(0, 0, ' ' + upper(P.brand || 'broom') + ' ', 0, true) + 1;
           if (P.title) x = p.grad(x + 1, 0, upper(P.title), 0, false);
           var right = [];
           if (P.badge) right = right.concat(parseMarkup(escapeMarkup(upper(P.badge)), style('warn')), parseMarkup('  ', style('plain')));
-          right = right.concat(parseMarkup(escapeMarkup(P.status || ''), style('muted')), parseMarkup(' ', style('plain')));
+          right = right.concat(parseMarkup(escapeMarkup(upper(P.status || '')), style('muted')), parseMarkup(' ', style('plain')));
           p.chars(w - charsWidth(right), 0, right);
         }
         if (P.rule) p.grad(0, bottom, repeat('▀', w), 0, false);
       },
-    },
-    logo: {
-      label: 'Logo',
-      size: [42, 4],
-      props: { phase: 0 },
-      fields: [['phase', 'number']],
-      draw: function (p, el) { drawLogo(p, 0, 0, el.props.phase || 0); },
     },
     text: {
       label: 'Text',
@@ -469,6 +455,13 @@
             p.grad(ib.x + 2, y, text.map(function (c) { return c.g; }).join(''), 0, true);
             return;
           }
+          // An indented line under the cursor's item is its description:
+          // the band goes on over it, in lighter type.
+          if (i === cursor + 1 && el.props.cursorStyle === 'pill' && /^ {4}/.test(item)) {
+            var under = fitChars(parseMarkup(escapeMarkup(' ' + plain(item)), style('plain')), Math.max(ib.w - 4, 0));
+            p.grad(ib.x + 2, y, under.map(function (c) { return c.g; }).join(''), 0, true, true);
+            return;
+          }
           if (i === cursor) {
             var row = listRow(el, item, st).map(function (c) { return c.g; }).join('');
             var line = fitChars(parseMarkup(escapeMarkup(row), style('plain')), ib.w).map(function (c) { return c.g; }).join('');
@@ -490,24 +483,16 @@
       draw: function (p, el) {
         var ib = inner(el), f = Math.min(Math.max(+el.props.fraction || 0, 0), 1);
         var width = ib.w;
-        if (el.props.variant === 'lane' && width >= 4) {
-          var at = Math.floor(f * (width - 3));
-          p.grad(ib.x, ib.y, repeat('━', at), 0, false);
-          p.text(ib.x + at, ib.y, '╲╲╲', style('hot'));
-          var dust = ['·', '∙', '˙', '•'];
-          var ahead = width - at - 3;
-          var pal = palette(p.mode).colors;
-          for (var i = 0; i < ahead; i++) {
-            var near = 1 - i / Math.max(ahead, 1);
-            var h = mix32((Math.imul(i + at, 2654435761 | 0) ^ Math.imul(el.props.tick | 0, 40503)) >>> 0);
-            if (h % 100 < 18 + 50 * near * near) {
-              var mix = palette(p.mode).dust;
-              p.cell(ib.x + at + 3 + i, ib.y, dust[h % 4], { fg: mix ? mix[Math.round(near * (mix.length - 1))] : mixColor(pal.faint, pal.muted, near) });
-            }
-          }
+        var cells = f * width, whole = Math.floor(cells), part = Math.floor((cells - whole) * 8);
+        if (el.props.variant === 'lane') {
+          // A solid bar that grows by eighths over a faint track
+          // (ui.Theme.Lane).
+          var solid = repeat('█', whole), filled = whole;
+          if (part > 0 && whole < width) { solid += EIGHTHS[part]; filled++; }
+          p.grad(ib.x, ib.y, solid, 0, false);
+          p.text(ib.x + filled, ib.y, repeat('▁', width - filled), style('faint'));
           return;
         }
-        var cells = f * width, whole = Math.floor(cells), part = Math.floor((cells - whole) * 8);
         var full = repeat('━', whole), used = whole;
         if (part > 0 && whole < width) { full += PARTIALS[part]; used++; }
         p.grad(ib.x, ib.y, full, 0, false);
@@ -702,23 +687,11 @@
         return outer.chars(x + cx, y + cy, keep) - x;
       },
       text: function (cx, cy, text, st) { return this.chars(cx, cy, parseMarkup(text, st)); },
-      grad: function (cx, cy, text, phase, rev) { return cy >= 0 && cy < h ? outer.grad(x + cx, y + cy, text, phase, rev) - x : cx; },
+      grad: function (cx, cy, text, phase, rev, light) { return cy >= 0 && cy < h ? outer.grad(x + cx, y + cy, text, phase, rev, light) - x : cx; },
       cell: function (cx, cy, g, st, gx) { if (cx >= 0 && cx < w && cy >= 0 && cy < h) outer.cell(x + cx, y + cy, g, st, gx); },
     };
     return o;
   };
-
-  function drawLogo(p, x0, y0, phase) {
-    var w = THEME.logo[0].length;
-    THEME.logo.forEach(function (row, y) {
-      var gs = graphemes(row);
-      gs.forEach(function (g, x) {
-        if (g === ' ') return;
-        var v = (x / w) * 0.8 + phase + y * 0.03;
-        p.cell(x0 + x, y0 + y, g, { fg: 'gradient', bold: false }, v);
-      });
-    });
-  }
 
   function bigGlyph(ch) {
     if (THEME.bigMarks[ch]) return THEME.bigMarks[ch];
@@ -1052,13 +1025,15 @@
 
     // The frame at the top.
     var top = 0;
-    if (H > 1 && text(0).indexOf('╱╱') >= 0 && full(1, '▀')) {
+    // The title bar: the name in a band, then the title, over the rule.
+    var barAt = text(0).search(/^ \S+ /);
+    if (H > 1 && barAt === 0 && full(1, '▀') && (rows[0][1].st === 'band' || grid.cells[1].reverse || !grid.cells.some(function (c) { return c.fg; }))) {
       var r0 = rows[0];
       var line = text(0);
       var bandEnd = 0;
       while (bandEnd < W && (r0[bandEnd].st === 'band' || (grid.cells[bandEnd].reverse))) bandEnd++;
-      if (!bandEnd) bandEnd = line.indexOf('broom') + 6;
-      var brand = line.slice(0, bandEnd).replace('╱╱', '').trim();
+      if (!bandEnd) bandEnd = line.indexOf(' ', 1) + 1;
+      var brand = line.slice(0, bandEnd).trim();
       var restL = line.slice(bandEnd);
       var parts = restL.trim().split(/\s{3,}/);
       var title = '', badge = '', status = '';
@@ -1079,17 +1054,14 @@
       if (!title && !badge && !status && parts.length) { title = parts[0] || ''; status = parts.slice(1).join(' '); }
       add('header', 0, 0, W, 2, { variant: 'bar', brand: brand || 'broom', title: cap(title), badge: cap(badge), status: status, rule: true }, 'Title bar');
       top = 2;
-    } else {
-      // A masthead: facts and the logo over a brand rule.
-      for (var ry = 1; ry <= Math.min(6, H - 1); ry++) {
-        if (!full(ry, '▀')) continue;
-        var lw = THEME.logo[0].length;
-        var hasLogo = ry >= THEME.logo.length && rowText(rows[ry - 1], W - lw, W).replace(/\s+$/, '') === THEME.logo[THEME.logo.length - 1].replace(/\s+$/, '');
+    } else if (H > 5 && blank(0) && /^ \S/.test(text(1))) {
+      // A masthead: a line of air, then the facts and the keys.
+      for (var ry = 5; ry === 5; ry++) {
         var facts = [];
         var factEnd = 0;
-        for (var fy = 0; fy < ry; fy++) {
+        for (var fy = 1; fy < ry; fy++) {
           var row = rows[fy];
-          var stop = hasLogo ? W - lw : W;
+          var stop = W;
           var t = rowText(row, 0, stop);
           var m = /^ (\S+(?: \S+)*?)( +)(\S.*?)(\s{3,}|$)/.exec(t);
           if (!m) continue;
@@ -1105,11 +1077,11 @@
           facts.push(cap(label) + '\t' + markup(row, vx, vend, 'text'));
           factEnd = Math.max(factEnd, vend);
         }
-        // The keys in columns between the facts and the logo.
+        // The keys in columns at the right edge.
         var keyRows = [];
-        for (var my = 0; my < ry; my++) {
+        for (var my = 1; my < ry; my++) {
           var mrow = rows[my], entries = [];
-          var mx = factEnd, mx1 = hasLogo ? W - lw : W;
+          var mx = factEnd, mx1 = W;
           while (mx < mx1) {
             if (mrow[mx].st !== 'chip') { mx++; continue; }
             var ks = mx;
@@ -1122,8 +1094,8 @@
         }
         var mkeys = [];
         for (var kc = 0; kc < 8; kc++) for (var kr = 0; kr < keyRows.length; kr++) if (keyRows[kr][kc]) mkeys.push(keyRows[kr][kc]);
-        add('header', 0, 0, W, ry + 1, { variant: 'masthead', facts: facts.join('\n'), keys: mkeys.join('\n'), logo: hasLogo, rule: true }, 'Masthead');
-        top = ry + 1;
+        if (!facts.length) break;
+        if (add('header', 0, 0, W, ry, { variant: 'masthead', facts: facts.join('\n'), keys: mkeys.join('\n'), rule: false }, 'Masthead')) top = ry;
         break;
       }
     }
@@ -1215,11 +1187,13 @@
     for (var py = top; py < bottom; py++) {
       if (claimed[py].some(Boolean)) continue;
       var pt = text(py);
-      var head = pt.indexOf('╲╲╲');
       var px = firstCol(rows[py]);
-      if (head >= 0 && px >= 0 && (pt.charAt(px) === '━' || px === head)) {
-        var width = Math.min(W - 2 * px, 72);
-        add('progress', px, py, width, 1, { variant: 'lane', fraction: (head - px) / Math.max(width - 3, 1) }, 'Progress lane');
+      // The lane: a solid bar over a faint track.
+      var lane = px >= 0 ? /^(█*)([▏▎▍▌▋▊▉]?)(▁*)$/.exec(pt.slice(px).replace(/\s+$/, '')) : null;
+      if (lane && lane[0].length >= 10) {
+        var width = lane[0].length;
+        var head = EIGHTHS.indexOf(lane[2]);
+        add('progress', px, py, width, 1, { variant: 'lane', fraction: (lane[1].length + (Math.max(head, 0) + 0.5) / 8) / width }, 'Progress lane');
         continue;
       }
       if (px >= 0 && pt.charAt(px) === '━' && /^━+[╸━]?─+\s*$/.test(pt.slice(px))) {
@@ -1258,6 +1232,11 @@
           var plain = rowText(irow).replace(/\s+$/, '');
           if (pill) items.push(escapeMarkup(plain.slice(3)));
           else items.push(aligned ? splitItem(escapeMarkup(' ' + plain.slice(1)), W) : escapeMarkup(' ' + plain.slice(1)));
+          continue;
+        }
+        // The band of a pill goes on over the description under it.
+        if (pill && iy === ly + 1 && irow[2] && irow[2].st === 'band') {
+          items.push(escapeMarkup(rowText(irow).replace(/\s+$/, '').slice(3)));
           continue;
         }
         var from = pill ? 2 : 0;
@@ -1442,7 +1421,7 @@
         if (!e.id) err(q + '.id', 'is missing');
         if (ids[e.id]) err(q + '.id', 'is used twice: ' + e.id);
         ids[e.id] = true;
-        if (!TYPES[e.type]) err(q + '.type', 'is not a known type: ' + e.type);
+        if (!TYPES[e.type] && !(e.type === 'logo' && doc.version < 2)) err(q + '.type', 'is not a known type: ' + e.type);
         ['x', 'y', 'w', 'h'].forEach(function (k) { if (typeof e[k] !== 'number' || Math.floor(e[k]) !== e[k]) err(q + '.' + k, 'is not a whole number of cells'); });
         if (e.props && typeof e.props !== 'object') err(q + '.props', 'is not an object');
         if (e.type === 'capture' && doc.assets && !doc.assets[e.props.asset]) err(q + '.props.asset', 'names no asset');
@@ -1460,6 +1439,19 @@
   // migrate brings an older file up to this version. Version 1 is the
   // first; later versions add their steps here.
   function migrate(doc) {
+    // 2: broom has no logo any more.
+    if (doc.version < 2) {
+      doc.screens.forEach(function (s) {
+        var gone = {};
+        s.elements = s.elements.filter(function (e) { if (e.type === 'logo') gone[e.id] = { x: e.x, y: e.y }; return e.type !== 'logo'; });
+        s.elements.forEach(function (e) { if (e.type === 'header' && e.props) delete e.props.logo; });
+        // A comment on the logo stays where the logo was.
+        (s.comments || []).forEach(function (c) {
+          if (c.anchor && gone[c.anchor.element]) c.anchor = gone[c.anchor.element];
+        });
+      });
+    }
+    doc.version = VERSION;
     return doc;
   }
 

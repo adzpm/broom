@@ -1,11 +1,14 @@
- INÍCIO     ~  SIMULADO                   ██ ██  ██                            …
- VOLUME     151 GB livres de 494 GB      ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
- ÚLTIMA VEZ ainda não                   ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
- CONFIG.    ~/Library/Application …    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ INÍCIO     ~  SIMULADO                             ↑/k  para cima     ?  ajuda
+ VOLUME     147 GB livres de 494 GB                 ↓/j  para baixo    q  sair
+ ÚLTIMA VEZ ainda não                               enter  abrir
+ CONFIG.    ~/Library/Application Support/broom…    s  ajustes
+
+  Varre o que o seu Mac não precisa mais.
+  Nada é removido antes de você ver e dizer sim.
 
  ▶ 01  Limpeza de lixo
-      Caches, registros, Lixo, dados de navegadores e restos de desenvolvimento
+       Caches, registros, Lixo, dados de navegadores e restos de desenvolvime…
   02  Desinstalar aplicativos
   03  Arquivos grandes e antigos
   04  Arquivos duplicados
@@ -19,6 +22,3 @@
   ! ajuste desconhecido na configuração: "exlude"
   ! Parte da configuração não pôde ser lida: a linha de comando não remove nada…
 
-
-
-  ↑/k  para cima   ↓/j  para baixo   enter  abrir   s  ajustes   ?  ajuda   q  …

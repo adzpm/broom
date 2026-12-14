@@ -1,24 +1,24 @@
- ╱╱ broom   NAGY ÉS RÉGI FÁJLOK      HOMOKOZÓ  mappa szerint, a legrégebbi elöl
+ BROOM   NAGY ÉS RÉGI FÁJLOK         HOMOKOZÓ  TÍPUS SZERINT, A LEGNAGYOBB ELÖL
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◼ ▾ ~/Downloads                                                1 elem     15 MB
-▶◼      3,7é  videó    [draft] cut*.mp4                                    15 MB
-
-
-
-
-
-
-
-
-
+▶◻ ▾ Videó                                                      2 elem    377 MB
+ ◻      6,9é  ~/Movies/Holiday 2019 (same file).mov                       252 MB
+ ◻        ma  ~/Desktop/Screen Recording.mov                              126 MB
+ ◻ ▾ Archívum                                                   1 elem    136 MB
+ ◻        4é  ~/Documents/backups/photos-2022.zip                         136 MB
+ ◻ ▾ Lemezkép                                                   1 elem    157 MB
+ ◻      2,5é  ~/Downloads/ubuntu-24.04-desktop.iso                        157 MB
+ ◻ ▾ Telepítő                                                   1 elem    115 MB
+ ◻        ma  ~/Downloads/Zoom.pkg                                        115 MB
+ ◻ ▾ Egyéb                                                      2 elem     39 MB
+ ◻      4,3é  ~/Music/demo take 3.wav                                      26 MB
 ────────────────────────────────────────────────────────────────────────────────
-  [draft] cut*.mp4
-  ~/Downloads
-  Videó · 15 MB · Kukába kerül
-  Utoljára megnyitva: 3,7 év ezelőtt, 2023. ápr. 1., a macOS feljegyzése
-  szerint.
-  Ezért szerepel: régi: 1 év vagy hosszabb ideje nem nyitották meg. Módosítva:
+  Videó
+  2 fájl, 377 MB
+  Fájlok: legalább 100 MB, vagy 1 év óta nem nyitották meg és nem módosították,
+  és legalább 10 MB. A határok módosításához nyomja meg a t billentyűt.
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 15 MB   KIJELÖLVE: 1 / 8   szűrő: draft (esc törli)
+  ≈ 0 bájt   KIJELÖLVE: 0 / 7
 
   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet   …

@@ -1,4 +1,4 @@
- ╱╱ broom   ВИДАЛЕННЯ › EXAMPLE EDITOR                 ПІСОЧНИЦЯ  підтвердження
+ BROOM   ВИДАЛЕННЯ › EXAMPLE EDITOR                    ПІСОЧНИЦЯ  ПІДТВЕРДЖЕННЯ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   ОЧИСТИТИ 15 ЕЛЕМЕНТІВ · ≈ 32 МБ
@@ -10,7 +10,7 @@
   ! Example Editor: Налаштування, входи й дані, що зберігаються в цих папках,
     зникнуть разом із нею.
 
-     22 МБ  у Смітник  /private/tmp/broom-i1…s/Applications/Example Editor.app
+     22 МБ  у Смітник  /sandbox/Applications/Example Editor.app
      41 КБ  у Смітник  ~/Library/Application Support/com.example.editor.helper
     2,5 МБ  у Смітник  ~/Library/Caches/com.example.editor
     5,2 МБ  у Смітник  ~/Library/Caches/com.example.editor.ShipIt

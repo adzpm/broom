@@ -1,4 +1,4 @@
- ╱╱ broom   ITENS DE INICIALIZAÇÃO                          SIMULADO  confirmar
+ BROOM   ITENS DE INICIALIZAÇÃO                             SIMULADO  CONFIRMAR
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   DESATIVAR 1 AGENTE DE INICIALIZAÇÃO

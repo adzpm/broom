@@ -1,8 +1,8 @@
- DOSSIER  ~  BAC À SABLE                                                         ██ ██  ██
- VOLUME   151 Go libres sur 494 Go                                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- DERNIER  aucun                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- EN COURS Nettoyage des fichiers inutiles · terminé                           ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ DOSSIER  ~  BAC À SABLE                                                                        enter  nouvelle analyse
+ VOLUME   150 Go libres sur 494 Go                                                              esc  retour
+ DERNIER  aucun                                                                                 ?  aide
+ EN COURS Nettoyage des fichiers inutiles · terminé
 
   TERMINÉ · ≈ 83 Mo libérés
     █▀█ ▀▀█
@@ -33,4 +33,4 @@
 
 
 
-  enter  nouvelle analyse   esc  retour   ?  aide
+

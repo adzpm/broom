@@ -1,4 +1,4 @@
- ╱╱ broom   UNINSTALL › EXAMPLE EDITOR                         SANDBOX  confirm
+ BROOM   UNINSTALL › EXAMPLE EDITOR                            SANDBOX  CONFIRM
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   CLEAN 15 ITEMS · ≈ 32 MB

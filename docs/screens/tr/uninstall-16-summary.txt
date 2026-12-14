@@ -1,4 +1,4 @@
- ╱╱ broom   KALDIR › EXAMPLE EDİTOR                        KORUMALI ALAN  bitti
+ BROOM   KALDIR › EXAMPLE EDİTOR                           KORUMALI ALAN  BİTTİ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   BİTTİ · ≈ 32 MB Çöp Sepeti'ne
@@ -12,7 +12,7 @@
   koyduklarını, hâlâ orada olduğu sürece geri taşır.
 
   Şu an Çöp Sepeti'nde:
-    /sandbox/Applications/Example Editor…
+    /sandbox/Applications/Example Editor.app
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt

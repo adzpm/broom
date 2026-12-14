@@ -1,4 +1,4 @@
- ╱╱ broom   USO DEL DISCO                                    PRUEBAS  confirmar
+ BROOM   USO DEL DISCO                                       PRUEBAS  CONFIRMAR
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   LIMPIAR 1 ELEMENTO · ≈ 3,1 MB

@@ -1,20 +1,20 @@
- ╱╱ broom   DUPLIKÁLT FÁJLOK                     HOMOKOZÓ  keresve 0,0 mp alatt
+ BROOM   DUPLIKÁLT FÁJLOK                        HOMOKOZÓ  KERESVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ trip-2024.mov · 3 másolat, 25 MB                           3 elem     49 MB
  ◻     ~/Desktop/old stuff/trip-2024 copy.mov                              25 MB
 ▶◻     ~/Downloads/trip-2024 (1).mov                                       25 MB
- ·     ~/Movies/trip-2024.mov  MARAD                                      0 bájt
+ ·     ~/Movies/trip-2024.mov                                     MARAD   0 bájt
  ◻ ▾ IMG_0412.heic · 5 másolat, 3,2 MB                          5 elem     13 MB
  ◻     ~/Documents/scans/IMG_0412.heic                                    3,2 MB
  ◻     ~/Downloads/IMG_0412.heic                                          3,2 MB
- ·     ~/Pictures/2023/IMG_0412.heic  MARAD                               0 bájt
- ◻     ~/Pictures/favorites/IMG_0412.heic  CÍMKÉK ELTÉRNEK                3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                              MARAD   0 bájt
+ ◻     ~/Pictures/favorites/IMG_0412.heic               CÍMKÉK ELTÉRNEK   3,2 MB
  ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
 ────────────────────────────────────────────────────────────────────────────────
   3 azonos másolat, 25 MB · a többi áthelyezése ≈ 49 MB szabadít fel (becslés)
               létrehozva  módosítva   útvonal
-    felesleg  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
-  ▸ felesleg  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    felesleg  2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+  ▸ felesleg  2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
     marad     2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 
 

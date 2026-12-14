@@ -114,6 +114,12 @@ func (t Theme) Band(s string, phase float64) string {
 	return gradient(s, phase, true, true, t.Ramp)
 }
 
+// BandLight is a band in regular weight, for a second line under a
+// band in bold.
+func (t Theme) BandLight(s string, phase float64) string {
+	return gradient(s, phase, false, true, t.Ramp)
+}
+
 // Selected draws a whole row as the cursor's band: its own colors give
 // way to the band's, and it fills width.
 func (t Theme) Selected(line string, width int) string {
@@ -146,8 +152,9 @@ func (t Theme) BrandRule(width int, phase float64) string {
 	return t.Grad(strings.Repeat("▀", max(width, 0)), phase)
 }
 
-// Bar draws a progress bar of the given width for a fraction 0..1: a
-// gradient that grows by eighths of a cell over a faint track.
+// Bar draws a thin meter of the given width for a fraction 0..1, a
+// share rather than progress (Lane draws progress): a gradient line
+// over a faint track.
 func (t Theme) Bar(width int, fraction float64) string {
 	if width <= 0 {
 		return ""
@@ -157,74 +164,6 @@ func (t Theme) Bar(width int, fraction float64) string {
 
 	return t.Grad(full, 0) + t.Faint.Render(strings.Repeat("─", rest))
 }
-
-// Lane is the sweep: the floor swept behind the broom's head, which
-// stands at fraction, and dust ahead of it that stirs as time goes on.
-func (t Theme) Lane(width int, fraction, seconds float64) string {
-	const head = "╲╲╲"
-
-	if width < len(head)+1 {
-		return t.Bar(width, fraction)
-	}
-
-	fraction = min(max(fraction, 0), 1)
-	at := int(fraction * float64(width-len(head)))
-
-	var b strings.Builder
-
-	b.WriteString(t.Grad(strings.Repeat("━", at), 0))
-	b.WriteString(t.Hot.Render(head))
-
-	// Dust: denser near the head, stirred by a hash of the cell and the
-	// moment, so it needs no state.
-	dust := []string{"·", "∙", "˙", "•"}
-
-	tick := 0
-	if Motion() {
-		tick = int(seconds * dustRate)
-	}
-
-	ahead := width - at - len(head)
-
-	for i := range ahead {
-		near := 1 - float64(i)/float64(max(ahead, 1))
-		h := mix32(uint32(i+at)*2654435761 ^ uint32(tick)*40503) //nolint:gosec // a hash, wrapping is intended
-
-		if float64(h%percent) < dustBase+dustNear*near*near {
-			b.WriteString(lipgloss.NewStyle().Foreground(Mix(t.faint, t.muted, near)).
-				Render(dust[h%uint32(len(dust))])) //nolint:gosec // the length is four
-		} else {
-			b.WriteByte(' ')
-		}
-	}
-
-	return b.String()
-}
-
-// How the dust of a lane looks: how often it stirs, how dense it is
-// far from the head and how much denser near it, in percent.
-const (
-	dustRate = 8
-	dustBase = 18
-	dustNear = 50
-)
-
-// mix32 scrambles the bits of a hash (the finalizer of MurmurHash2).
-func mix32(h uint32) uint32 {
-	const (
-		shiftA, shiftB = 13, 15
-		multiplier     = 0x5bd1e995
-	)
-
-	h ^= h >> shiftA
-	h *= multiplier
-	h ^= h >> shiftB
-
-	return h
-}
-
-// percent is a hundred.
-const percent = 100
 
 // eighths fills a fraction of width cells with eighth blocks, and says
 // how many cells are left.

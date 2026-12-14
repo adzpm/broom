@@ -1,8 +1,8 @@
- EV      ~  KORUMALI ALAN            y  evet, geri al                                                ██ ██  ██
- DİSK    494 GB içinde 152 GB boş    n/esc  geri dön                                                ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- SON KEZ henüz yok                   b  ikisi de / çöpte                                           ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ŞİMDİ   Geri al · onay              ?  yardım                                                    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ EV      ~  KORUMALI ALAN                                                                                               y  evet, geri al
+ DİSK    494 GB içinde 148 GB boş                                                                                       n/esc  geri dön
+ SON KEZ henüz yok                                                                                                      b  ikisi de / çöpte
+ ŞİMDİ   Geri al · onay                                                                                                 ?  yardım
 
   2 ÖĞEYİ GERİ AL · ≈ 3,5 MB
   ! 1 öğenin özgün yolunda şimdi başka bir şey var; yanına yeni bir adla konacak. Bunun yerine Çöp Sepeti'nde bırakmak için b'ye basın.

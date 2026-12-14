@@ -1,7 +1,7 @@
- ╱╱ broom   SZEMÉT ELTAKARÍTÁSA              HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+ BROOM   SZEMÉT ELTAKARÍTÁSA                 HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◼ ▾ Rendszerszemét                                             2 elem    5,3 MB
-▶◼   ▾ Kuka  ÓVATOSAN                                           2 elem    5,3 MB
+▶◼   ▾ Kuka                                        ÓVATOSAN     2 elem    5,3 MB
  ◼       old-installer.dmg                                                5,3 MB
  ◼       notes.txt                                                        8,2 kB
 

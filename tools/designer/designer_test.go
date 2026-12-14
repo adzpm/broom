@@ -34,11 +34,8 @@ import (
 var update = flag.Bool("update", false, "write js/theme.js and js/captures.js again")
 
 // rampSteps is how many colors the gradient of broom is blended into
-// (ui.gradient and ui.Theme.Logo use 64).
+// (ui.gradient uses 64).
 const rampSteps = 64
-
-// mixSteps is how many colors ui.Mix blends two colors into.
-const mixSteps = 33
 
 // hex writes a color as #RRGGBB.
 func hex(c color.Color) string {
@@ -127,19 +124,12 @@ func styles(t *testing.T) map[string]style {
 	return out
 }
 
-// glyphs are the drawings broom makes of its logo and its big digits,
-// as plain text: the page colors them itself.
-func glyphs() ([]string, [ui.BigRows]string, map[string][ui.BigRows]string) {
+// glyphs are the drawings broom makes of its big digits, as plain
+// text: the page colors them itself.
+func glyphs() ([ui.BigRows]string, map[string][ui.BigRows]string) {
 	th := ui.NewTheme(true)
 
 	var digits [ui.BigRows]string
-
-	lines := th.Logo(0, 1)
-	logo := make([]string, 0, len(lines))
-
-	for _, l := range lines {
-		logo = append(logo, ansi.Strip(l))
-	}
 
 	big := th.Big("0123456789 X")
 	for i, r := range big {
@@ -161,25 +151,12 @@ func glyphs() ([]string, [ui.BigRows]string, map[string][ui.BigRows]string) {
 		marks[m] = g
 	}
 
-	return logo, digits, marks
+	return digits, marks
 }
 
 // themeJS is js/theme.js as the theme of broom makes it.
 func themeJS(t *testing.T) []byte {
 	t.Helper()
-
-	// The dust of the progress lane is a blend of faint into muted
-	// (ui.Mix blends 33 steps).
-	dust := func(dark bool) []string {
-		th := ui.NewTheme(dark)
-
-		out := make([]string, 0, mixSteps)
-		for _, c := range lipgloss.Blend1D(mixSteps, th.Faint.GetForeground(), th.Muted.GetForeground()) {
-			out = append(out, hex(c))
-		}
-
-		return out
-	}
 
 	ramp := func(dark bool) []string {
 		th := ui.NewTheme(dark)
@@ -192,13 +169,12 @@ func themeJS(t *testing.T) []byte {
 		return out
 	}
 
-	logo, digits, marks := glyphs()
+	digits, marks := glyphs()
 	theme := map[string]any{
 		"tokens":   colorTokens,
-		"dark":     map[string]any{"colors": palette(ui.NewTheme(true)), "ramp": ramp(true), "dust": dust(true)},
-		"light":    map[string]any{"colors": palette(ui.NewTheme(false)), "ramp": ramp(false), "dust": dust(false)},
+		"dark":     map[string]any{"colors": palette(ui.NewTheme(true)), "ramp": ramp(true)},
+		"light":    map[string]any{"colors": palette(ui.NewTheme(false)), "ramp": ramp(false)},
 		"styles":   styles(t),
-		"logo":     logo,
 		"big":      digits,
 		"bigMarks": marks,
 		"pointer":  ui.Pointer,
@@ -356,8 +332,9 @@ func TestCapturesFitTheirScreen(t *testing.T) {
 		raw, err := os.ReadFile(filepath.Join("captures", filepath.FromSlash(name)+".ans"))
 		require.NoError(t, err)
 
+		// Blank lines at the bottom are left out of the file.
 		lines := strings.Split(strings.TrimRight(string(raw), "\n"), "\n")
-		assert.Len(t, lines, size[name][1], name)
+		assert.LessOrEqual(t, len(lines), size[name][1], name)
 
 		for i, l := range lines {
 			plain := ansi.Strip(l)

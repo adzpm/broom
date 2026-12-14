@@ -1,10 +1,10 @@
- ╱╱ broom   UNDO                                                SANDBOX  2 runs
+ BROOM   UNDO                                                   SANDBOX  2 RUNS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ 2026-12-13 18:06:53 · junk                                2 items     25 MB
+ ◻ ▾ 2026-12-14 03:02:03 · junk                                2 items     25 MB
  ◻     ~/Library/Appl…008030-000A51DA3C22802E                              15 MB
-▶·     ~/Library/Appl…008030-001C29E82E38802E  NOT IN THE TRASH           9.2 MB
- ◻ ▸ 2026-12-13 18:06:48 · junk                                2 items    3.5 MB
- ◻ ▸ Removed permanently  CANNOT BE RESTORED                  21 items     83 MB
+▶·     ~/Library/Appl…008030-001C29E82E38802E          NOT IN THE TRASH   9.2 MB
+ ◻ ▸ 2026-12-14 03:01:58 · junk                                2 items    3.5 MB
+ ◻ ▸ Removed permanently                CANNOT BE RESTORED    21 items     83 MB
 
 
 
@@ -16,7 +16,7 @@
   Was at  ~/Library/Application Support/MobileSync/Backup/00008030-
   001C29E82E38802E
   Went to ~/.Trash/00008030-001C29E82E38802E
-  Moved to the Trash on 2026-12-13 18:06:53 by junk (ios-backups)
+  Moved to the Trash on 2026-12-14 03:02:03 by junk (ios-backups)
 
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 B   SELECTED 0 OF 3 THAT CAN BE RESTORED

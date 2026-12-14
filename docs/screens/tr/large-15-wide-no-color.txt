@@ -1,11 +1,11 @@
- EV      ~  KORUMALI ALAN                                                        ██ ██  ██
- DİSK    494 GB içinde 152 GB boş                                               ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- SON KEZ henüz yok                                                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ŞİMDİ   Büyük ve eski dosyalar · türe göre, en büyük önce                    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ Video                                                1 öğe    261 MB▌   Holiday 2019 (same file).mov
-▶◻      6,9y  ~/Movies/Holiday 2019 (same file).mov                261 MB▌   ~/Movies
-                                                                         ▌   Video · 261 MB · Çöp Sepeti'ne taşınır
+
+ EV      ~  KORUMALI ALAN                                                             space  seç             v  görünüm
+ DİSK    494 GB içinde 151 GB boş                                                     /  filtre              ?  yardım
+ SON KEZ henüz yok                                                                    c  seçileni temizle
+ ŞİMDİ   Büyük ve eski dosyalar · türe göre, en büyük önce                            s  sırala
+ ◻ ▾ Video                                                1 öğe    252 MB▌   Holiday 2019 (same file).mov
+▶◻      6,9y  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
+                                                                         ▌   Video · 252 MB · Çöp Sepeti'ne taşınır
                                                                          ▌   Bu dosyanın 2 adı var (sabit bağlantılar).
                                                                          ▌   Bir diğeri kaldığı sürece bunu Çöp
                                                                          ▌   Sepeti'ne atmak alan boşaltmaz.
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bayt   SEÇİLEN 0 / 8   filtre: holiday (esc temizler)
-
-  space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ?  yardım
