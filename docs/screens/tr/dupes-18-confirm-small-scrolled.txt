@@ -1,4 +1,4 @@
- BROOM  · YİNELENEN DOSYALAR                               KORUMALI ALAN · ONAY
+   BROOM  · YİNELENEN DOSYALAR                          ONAY ·  KORUMALI ALAN
 
   7 FAZLA KOPYAYI ÇÖP SEPETİ'NE TAŞI · ≈ 66 MB
   Her birinin bir kopyası yerinde kalır. Bir kopya taşınmadan hemen önce,
@@ -13,4 +13,4 @@
 
    y  Çöp Sepeti'ne taşı     n  /  esc  geri dön
 
-  y  evet, çöpe taşı   n/esc  geri dön   ?  yardım
+   y  evet, çöpe taşı   n/esc  geri dön   ?  yardım

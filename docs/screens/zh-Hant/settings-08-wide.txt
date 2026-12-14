@@ -1,8 +1,5 @@
 
- 個人檔案夾 ~ · 沙盒
- 卷宗       可用 163 GB，共 494 GB
- 上次執行   尚無
- 現在       設定 ·
+   BROOM  · 設定                                                                                                 沙盒
 
   設定
   已儲存到 ~/Library/Application Support/broom/config.json
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  上移   ↓/j  下移   ←/→  更改   esc  返回   ?  輔助說明
+
+
+   ↑/k  上移   ↓/j  下移   ←/→  更改   esc  返回   ?  輔助說明
+

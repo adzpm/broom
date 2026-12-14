@@ -1,9 +1,8 @@
- BROOM  · BÜYÜK VE ESKİ DOSYALAR       KORUMALI ALAN · TÜRE GÖRE, EN BÜYÜK ÖNCE
+
+   BROOM  · BÜYÜK VE ESKİ DOSYALAR  TÜRE GÖRE, EN BÜYÜK ÖNCE ·  KORUMALI ALAN
 
  ◼ ▾ Video                                                       1 öğe     15 MB
  ◼      3,7y  ~/Downloads/[draft] cut*.mp4                                 15 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 15 MB   SEÇİLEN 1 / 8   filtre: draft (esc temizler)
 
-  space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ?  ya…
+   space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ?  y…
+

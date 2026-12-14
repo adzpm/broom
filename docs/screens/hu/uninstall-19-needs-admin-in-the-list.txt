@@ -1,9 +1,8 @@
- BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA                    HOMOKOZÓ · 11 ALKALMAZÁS
+
+   BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA               11 ALKALMAZÁS ·  HOMOKOZÓ
 
   ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
   Locked Tool               3.1             2,1 MB  —             ADMIN JOG KELL
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 2,1 MB   1 ALKALMAZÁS   rendezés: név   szűrő: locked (esc törli)
 
-  enter  megnyitás   /  szűrő   s  rendezés   o  maradékok   ?  súgó
+   enter  megnyitás   /  szűrő   s  rendezés   o  maradékok   ?  súgó
+

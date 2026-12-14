@@ -1,4 +1,5 @@
- BROOM  · BEÁLLÍTÁSOK                                         HOMOKOZÓ · MENTVE
+
+   BROOM  · BEÁLLÍTÁSOK                                    MENTVE ·  HOMOKOZÓ
 
   KIVÉTELEK
 
@@ -19,6 +20,5 @@
 
 
 
+   y  védelem vége   n  megtartás
 
-
-  y  védelem vége   n  megtartás

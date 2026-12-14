@@ -1,4 +1,5 @@
- BROOM  · DESHACER                                          PRUEBAS · CONFIRMAR
+
+   BROOM  · DESHACER                                     CONFIRMAR ·  PRUEBAS
 
   RECUPERAR 2 ELEMENTOS · ≈ 3,5 MB
   ! 1 elemento tiene ahora otra cosa en su ruta original y se pondrá al lado
@@ -19,6 +20,5 @@
 
 
 
+   y  sí, recuperar   n/esc  volver   b  dejar en Papelera   ?  ayuda
 
-
-  y  sí, recuperar   n/esc  volver   b  dejar en Papelera   ?  ayuda

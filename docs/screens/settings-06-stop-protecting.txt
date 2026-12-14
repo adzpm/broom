@@ -1,4 +1,5 @@
- BROOM  · SETTINGS                                              SANDBOX · SAVED
+
+   BROOM  · SETTINGS                                         SAVED ·  SANDBOX
 
   EXCLUSIONS
 
@@ -19,6 +20,5 @@
 
 
 
+   y  stop protecting   n  keep
 
-
-  y  stop protecting   n  keep

@@ -67,7 +67,7 @@ func TestHomeFitsEightModulesAt80x24(t *testing.T) {
 
 	assert.Contains(t, view, "Does thing number 1", "the chosen one with what it does")
 	assert.Contains(t, view, "Sweeps what your Mac no longer needs.")
-	assert.Contains(t, view, "Configuration: none")
+	assert.Contains(t, view, "CONFIG   none")
 	assert.NotContains(t, view, "more", "nothing is hidden, so nothing says so")
 
 	// The cursor is on screen on every row, down to the last and back.

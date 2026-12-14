@@ -1,4 +1,5 @@
- BROOM  · UNINSTALL › EXAMPLE EDITOR                         SANDBOX · CHECKING
+
+   BROOM  · UNINSTALL › EXAMPLE EDITOR                    CHECKING ·  SANDBOX
 
   CHECKING 15 ITEMS   nothing is changed on disk
 
@@ -19,6 +20,5 @@
 
 
 
+   esc  stop   ?  help
 
-
-  esc  stop   ?  help

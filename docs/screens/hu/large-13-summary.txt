@@ -1,4 +1,5 @@
- BROOM  · NAGY ÉS RÉGI FÁJLOK                                   HOMOKOZÓ · KÉSZ
+
+   BROOM  · NAGY ÉS RÉGI FÁJLOK                              KÉSZ ·  HOMOKOZÓ
 
   KÉSZ · ≈ 15 MB a Kukába
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  újraellenőrzés   esc  vissza   ?  súgó
 
-
-  enter  újraellenőrzés   esc  vissza   ?  súgó

@@ -37,7 +37,7 @@ type Deps struct {
 }
 
 // Screen is one full view inside the shell. The shell draws the frame
-// (title bar and key hints) and gives the screen the space between.
+// (the masthead and the key hints) and gives the screen the space between.
 type Screen interface {
 	// Init returns the command to run when the screen opens.
 	Init() tea.Cmd
@@ -45,9 +45,9 @@ type Screen interface {
 	Update(msg tea.Msg) (Screen, tea.Cmd)
 	// View renders the screen into exactly width columns and height rows.
 	View(width, height int) string
-	// Title is shown in the title bar next to the application name.
+	// Title is shown in the masthead next to the application name.
 	Title() string
-	// Status is a short remark for the right side of the title bar.
+	// Status is a short remark for the right side of the masthead.
 	Status() string
 	// Keys lists the bindings available right now: the first group is
 	// shown in the footer, all groups in the help overlay.

@@ -1,4 +1,5 @@
- BROOM  · 設定                                                   サンドボックス
+
+   BROOM  · 設定                                               サンドボックス
 
   設定
   ~/Library/Application Support/broom/config.json に保存しました
@@ -19,6 +20,5 @@
 
 
 
+   enter  保存   esc  キャンセル
 
-
-  enter  保存   esc  キャンセル

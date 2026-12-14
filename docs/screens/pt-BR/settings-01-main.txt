@@ -1,4 +1,5 @@
- BROOM  · AJUSTES                                                      SIMULADO
+
+   BROOM  · AJUSTES                                                  SIMULADO
 
   AJUSTES
   Salvo em ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   ↑/k  para cima   ↓/j  para baixo   ←/→  alterar   esc  voltar   ?  ajuda
 
-
-  ↑/k  para cima   ↓/j  para baixo   ←/→  alterar   esc  voltar   ?  ajuda

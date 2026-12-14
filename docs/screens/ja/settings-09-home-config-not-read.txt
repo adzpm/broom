@@ -1,8 +1,10 @@
 
- ホーム     ~ · サンドボックス
- ボリューム 空き 163 GB / 494 GB
- 前回の実行 まだなし
- 設定       ~/Library/Application Support/broom/config.json
+   BROOM                                                       サンドボックス
+
+  ホーム     ~
+  ボリューム 空き 163 GB / 494 GB
+  前回の実行 まだなし
+  設定       ~/Library/Application Support/broom/config.json
 
   01  不要ファイルの整理
       キャッシュ、ログ、ゴミ箱、ブラウザのデータ、開発の残りファイル
@@ -13,12 +15,10 @@
   06  ディスク使用量
   07  元に戻す
 
-  設定: ~/Library/Application Support/broom/config.json（除外 0件、オフのルール
-  0件）
   ! 設定に broom が使えない値の項目があります: rules: "trash"
   ! 設定に不明な項目があります: "exlude"
   ! 設定の一部が読み取れませんでした。直すまで、コマンドラインは何も削除しませ…
 
 
+   ↑/k  上へ   ↓/j  下へ   enter  開く   s  設定   ?  ヘルプ   q  終了
 
-  ↑/k  上へ   ↓/j  下へ   enter  開く   s  設定   ?  ヘルプ   q  終了

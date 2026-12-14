@@ -1,4 +1,5 @@
- BROOM  · UNINSTALL APPLICATIONS                      SANDBOX · 10 APPLICATIONS
+
+   BROOM  · UNINSTALL APPLICATIONS                 10 APPLICATIONS ·  SANDBOX
 
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
   Example               —                20 kB  —
@@ -12,8 +13,6 @@
   Tool                  —                12 MB  —
   Zed                   0.165           8.2 MB  2026-12-01
 
-
-
 ────────────────────────────────────────────────────────────────────────────────
   /sandbox/Applications/Example.app
   Press enter to see what would go to the Trash. Nothing is removed before you
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   10 APPLICATIONS   sorted by name
 
-  enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help
+   enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help
+

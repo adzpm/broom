@@ -1,4 +1,5 @@
- BROOM  · জঞ্জাল পরিষ্কার                                   স্যান্ডবক্স · নিশ্চিত করুন
+
+   BROOM  · জঞ্জাল পরিষ্কার                              নিশ্চিত করুন ·  স্যান্ডবক্স
 
   ২১টি আইটেম মুছুন · ≈ ৮৩ MB
 
@@ -13,12 +14,11 @@
      ১২ MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     ৪.১ MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
     ৭.২ MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-    ৮.২ MB  ~/Library/Caches/Homebrew/downloads
-    ৩.৪ MB  ~/.npm/_cacache
-  ২১-এর ৯ থেকে ১৫ দেখানো হচ্ছে। সব দেখতে তীর কী দিয়ে স্ক্রল করুন।
+  ২১-এর ৯ থেকে ১৩ দেখানো হচ্ছে। সব দেখতে তীর কী দিয়ে স্ক্রল করুন।
 
   ┌─────────────┐   ┌─────────────┐
   │ y  এখনই মুছুন │   │ n  ফিরে যান │
   └─────────────┘   └─────────────┘
 
-  y  হ্যাঁ, মুছুন   n/esc  ফিরে যান   ?  সহায়তা
+   y  হ্যাঁ, মুছুন   n/esc  ফিরে যান   ?  সহায়তা
+

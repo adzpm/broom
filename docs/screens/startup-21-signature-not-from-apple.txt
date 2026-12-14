@@ -1,4 +1,5 @@
- BROOM  · STARTUP ITEMS                       SANDBOX · 24 ITEMS · READ IN 0.0S
+
+   BROOM  · STARTUP ITEMS                  24 ITEMS · READ IN 0.0S ·  SANDBOX
 
   net.homelab.lookalike · launch agent of yours · not loaded
   Runs    /Users/sandbox/bin/lookalike
@@ -19,6 +20,5 @@
 
 
 
+   esc  back   ?  help
 
-
-  esc  back   ?  help

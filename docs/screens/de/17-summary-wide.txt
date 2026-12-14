@@ -1,8 +1,5 @@
 
- ORDNER  ~ · SANDBOX
- VOLUME  163 GB frei von 494 GB
- ZULETZT noch nie
- JETZT   Müll bereinigen · fertig
+   BROOM  · MÜLL BEREINIGEN                                                                         FERTIG ·  SANDBOX
 
   FERTIG · ≈ 83 MB frei
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  neu scannen   esc  zurück   ?  Hilfe
+
+
+   enter  neu scannen   esc  zurück   ?  Hilfe
+

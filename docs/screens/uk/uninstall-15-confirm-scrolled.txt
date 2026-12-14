@@ -1,4 +1,5 @@
- BROOM  · ВИДАЛЕННЯ › EXAMPLE EDITOR                  ПІСОЧНИЦЯ · ПІДТВЕРДЖЕННЯ
+
+   BROOM  · ВИДАЛЕННЯ › EXAMPLE EDITOR             ПІДТВЕРДЖЕННЯ ·  ПІСОЧНИЦЯ
 
   ОЧИСТИТИ 15 ЕЛЕМЕНТІВ · ≈ 32 МБ
 
@@ -13,12 +14,11 @@
     614 КБ  у Смітник  ~/Library/Containers/com.example.editor
      12 КБ  у Смітник  ~/Library/Saved Appli…ate/com.example.editor.savedState
      82 КБ  у Смітник  ~/Library/HTTPStorages/com.example.editor
-    4,1 КБ  у Смітник  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 КБ  у Смітник  ~/Library/WebKit/com.example.editor
-  Показано 7–11 із 15. Прокручуйте стрілками, щоб побачити все.
+  Показано 7–9 із 15. Прокручуйте стрілками, щоб побачити все.
 
   ┌─────────────┐   ┌──────────┐
   │ y  ОЧИСТИТИ │   │ n  НАЗАД │
   └─────────────┘   └──────────┘
 
-  y  так, очистити   n/esc  повернутися   ?  довідка
+   y  так, очистити   n/esc  повернутися   ?  довідка
+

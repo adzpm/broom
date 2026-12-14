@@ -172,10 +172,12 @@ setting. With `NO_COLOR` the cursor is a
 reversed band with a `▶` in its first cell (the band alone shows it with colors), and every state is a word or a shape, not only
 a color.
 
-A terminal of 80x24 is enough. From 30 rows (and on the main screen from
-24) the top of the screen is a masthead: the volume's free space, the last
-run, what is open; elsewhere it is a title bar of one line. The keys are
-always in the line at the foot of the screen.
+A terminal of 80x24 is enough. Every screen has the masthead at the top:
+the broom chip at the left with what is open, and at the right what it is
+doing, then a `SANDBOX` chip when broom runs on a sandbox. On the main
+screen, from 80x24, the facts follow under it: home, the volume's free
+space, the last run, the configuration. The keys are always in the line
+at the foot of the screen.
 
 ## Duplicate files
 
@@ -974,8 +976,8 @@ task sandbox    # build a fixture home full of junk to try broom on
 ```
 
 `BROOM_SANDBOX=<dir> broom` runs against a fixture built by
-`scripts/sandbox.sh` instead of your home directory; the title bar says
-`sandbox`. `go test ./internal/screens` draws the screens in
+`scripts/sandbox.sh` instead of your home directory; the masthead says
+`SANDBOX`. `go test ./internal/screens` draws the screens in
 [docs/screens](docs/screens) again, from a sandbox and without a
 terminal, and fails on any difference from what is committed, for every
 language that has a folder there (`task screens:update` writes them;

@@ -1,4 +1,5 @@
- BROOM  · ELTÁVOLÍTÁS › NOTES PLUS                       HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · ELTÁVOLÍTÁS › NOTES PLUS                  MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   0 ELEM TÖRLÉSE · ≈ 0 bájt
 
@@ -19,6 +20,5 @@
 
 
 
+   y  igen, törlés   n/esc  vissza   ?  súgó
 
-
-  y  igen, törlés   n/esc  vissza   ?  súgó

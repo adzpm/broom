@@ -1,4 +1,5 @@
- BROOM  · PENGATURAN                                        SANDBOX · TERSIMPAN
+
+   BROOM  · PENGATURAN                                   TERSIMPAN ·  SANDBOX
 
   PENGECUALIAN
 
@@ -19,6 +20,5 @@
 
 
 
+   a  tambah   d  hapus   esc  kembali   ?  bantuan
 
-
-  a  tambah   d  hapus   esc  kembali   ?  bantuan

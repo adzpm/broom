@@ -1,8 +1,6 @@
 
- HEM    ~ · SANDLÅDA
- VOLYM  163 GB ledigt av 494 GB
- SENAST ännu inte
- NU     Diskanvändning · mätt på 0,0s
+   BROOM  · DISKANVÄNDNING                                                                   MÄTT PÅ 0,0S ·  SANDLÅDA
+
  ~
   1,3 GB  · 341 objekt · sorterade efter storlek
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +26,11 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 objekt · enter öppnar den
  Volym: 494 GB, 331 GB använt, 163 GB tillgängligt (apfs)
  APFS: ungefärliga summor. Rensningsbart utrymme och ögonblicksbilder visas inte.
 
-  enter  öppna mapp   ⌫  upp en mapp   t  till papperskorg   s  sortera   ?  hjälp
+   enter  öppna mapp   ⌫  upp en mapp   t  till papperskorg   s  sortera   ?  hjälp
+

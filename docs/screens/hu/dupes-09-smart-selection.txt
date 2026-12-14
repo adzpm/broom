@@ -1,4 +1,5 @@
- BROOM  · DUPLIKÁLT FÁJLOK                      HOMOKOZÓ · KERESVE 0,0 MP ALATT
+
+   BROOM  · DUPLIKÁLT FÁJLOK                 KERESVE 0,0 MP ALATT ·  HOMOKOZÓ
 
   OKOS KIJELÖLÉS
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  alkalmazás   esc  bezárás   ?  súgó
 
-
-  enter  alkalmazás   esc  bezárás   ?  súgó

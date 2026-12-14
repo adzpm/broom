@@ -1,7 +1,6 @@
- BROOM  · POLOŽKY SPOUŠTĚNÍ         PÍSKOVIŠTĚ · 24 POLOŽEK · PŘEČTENO ZA 0,0 S
 
- · ▾ Položky přihlášení                                                4 položky
- ·     Example                                                           ZAPNUTO
+   BROOM  · POLOŽKY SPOUŠTĚNÍ    24 POLOŽEK · PŘEČTENO ZA 0,0 S ·  PÍSKOVIŠTĚ
+
  ·     ExampleHelper                                                     ZAPNUTO
  ·     Notes Plus                                               VYP. V NASTAVENÍ
  ·     OldTool                                                             VADNÉ
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Pískoviště: Nastavení systému se odsud neotevírá.
 
-  d  vypnout   e  zapnout   x  odstranit vadné   enter  podrobnosti   ?  nápově…
+   d  vypnout   e  zapnout   x  odstranit vadné   enter  podrobnosti   ?  nápov…
+

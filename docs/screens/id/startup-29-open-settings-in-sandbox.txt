@@ -1,7 +1,6 @@
- BROOM  · ITEM STARTUP                 SANDBOX · 24 ITEM · DIBACA DALAM 0,0 DTK
 
- · ▾ Item masuk                                                           4 item
- ·     Example                                                             NYALA
+   BROOM  · ITEM STARTUP            24 ITEM · DIBACA DALAM 0,0 DTK ·  SANDBOX
+
  ·     ExampleHelper                                                       NYALA
  ·     Notes Plus                                             MATI DI PENGATURAN
  ·     OldTool                                                             RUSAK
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Sandbox: Pengaturan Sistem tidak dibuka dari sini.
 
-  d  nonaktif   e  aktif   x  hapus rusak/kosong   enter  detail   ?  bantuan
+   d  nonaktif   e  aktif   x  hapus rusak/kosong   enter  detail   ?  bantuan
+

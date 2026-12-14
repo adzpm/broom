@@ -1,8 +1,5 @@
 
- RUMAH    ~ · SANDBOX
- VOLUME   163 GB / 494 GB bebas
- TERAKHIR belum ada
- KINI     Pengaturan ·
+   BROOM  · PENGATURAN                                                                                        SANDBOX
 
   PENGATURAN
   Disimpan di ~/Library/Application Support/broom/config.json
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  naik   ↓/j  turun   ←/→  ubah   esc  kembali   ?  bantuan
+
+
+   ↑/k  naik   ↓/j  turun   ←/→  ubah   esc  kembali   ?  bantuan
+

@@ -1,4 +1,5 @@
- BROOM  · BAŞLANGIÇ ÖĞELERİ                                KORUMALI ALAN · ONAY
+
+   BROOM  · BAŞLANGIÇ ÖĞELERİ                           ONAY ·  KORUMALI ALAN
 
   1 PLİST DOSYASINI ÇÖP SEPETİ'NE TAŞI
   Bozuk bir aracı önce kaldırılır; boş bir dosyada kaldırılacak bir şey
@@ -19,6 +20,5 @@
 
 
 
+   y  evet, çalıştır   n/esc  geri dön   ?  yardım
 
-
-  y  evet, çalıştır   n/esc  geri dön   ?  yardım

@@ -1,8 +1,6 @@
 
- DOSSIER  ~ · BAC À SABLE
- VOLUME   163 Go libres sur 494 Go
- DERNIER  aucun
- EN COURS Nettoyage des fichiers inutiles · analysé en 0,0 s
+   BROOM  · NETTOYAGE DES FICHIERS INUTILES                                           ANALYSÉ EN 0,0 S ·  BAC À SABLE
+
  ◻ ▾ Fichiers inutiles du système                     1 élément    5,3 Mo▌   Corbeille · prudence · supprimé
  ◻   ▾ Corbeille                        PRUDENCE      1 élément    5,3 Mo▌   définitivement
 ▶◻       old-installer.dmg                                         5,3 Mo▌   ~/.Trash/old-installer.dmg
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 Mo   COCHÉS 21 SUR 39   filtre : old-installer (échap l'efface)
 
-  space  cocher   enter  déplier   /  filtrer   c  nettoyer sélection   ?  aide
+   space  cocher   enter  déplier   /  filtrer   c  nettoyer sélection   ?  aide
+

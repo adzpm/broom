@@ -1,4 +1,5 @@
- BROOM  · SPAȚIU PE DISC                                     SANDBOX · CONFIRMĂ
+
+   BROOM  · SPAȚIU PE DISC                                CONFIRMĂ ·  SANDBOX
 
   CURĂȚĂ 1 ELEMENT · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  da, curăță   n/esc  înapoi   ?  ajutor
 
-
-  y  da, curăță   n/esc  înapoi   ?  ajutor

@@ -1,4 +1,5 @@
- BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
+
+   BROOM  · DUPLICATE FILES                       SEARCHED IN 0.0S ·  SANDBOX
 
   SMART SELECTION
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  apply   esc  close   ?  help
 
-
-  enter  apply   esc  close   ?  help

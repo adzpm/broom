@@ -1,4 +1,5 @@
- BROOM  · MỤC KHỞI ĐỘNG                                      HỘP CÁT · XÁC NHẬN
+
+   BROOM  · MỤC KHỞI ĐỘNG                                 XÁC NHẬN ·  HỘP CÁT
 
   CHUYỂN 1 TỆP PLIST VÀO THÙNG RÁC
   Tác nhân hỏng được gỡ nạp trước; tệp rỗng không có gì để gỡ. Không có gì bị
@@ -19,6 +20,5 @@
 
 
 
+   y  có, chạy   n/esc  quay lại   ?  trợ giúp
 
-
-  y  có, chạy   n/esc  quay lại   ?  trợ giúp

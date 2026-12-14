@@ -1,8 +1,5 @@
 
- INICIO     ~ · PRUEBAS
- VOLUMEN    163 GB libres de 494 GB
- ÚLTIMA VEZ aún no
- AHORA      Limpieza de basura · listo
+   BROOM  · LIMPIEZA DE BASURA                                                                       LISTO ·  PRUEBAS
 
   LISTO · ≈ 83 MB liberados
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  analizar de nuevo   esc  atrás   ?  ayuda
+
+
+   enter  analizar de nuevo   esc  atrás   ?  ayuda
+

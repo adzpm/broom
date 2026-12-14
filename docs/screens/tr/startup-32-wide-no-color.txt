@@ -1,8 +1,6 @@
 
- EV      ~ · KORUMALI ALAN
- DİSK    494 GB içinde 163 GB boş
- SON KEZ henüz yok
- ŞİMDİ   Başlangıç öğeleri · 24 öğe · 0,0 sn'de okundu
+   BROOM  · BAŞLANGIÇ ÖĞELERİ                                              24 ÖĞE · 0,0 SN'DE OKUNDU ·  KORUMALI ALAN
+
  ◻ ▾ Başlatma aracılarınız                              1 öğe│   com.example.cloud · tüm kullanıcılar için başlatma
  ·     com.example.cloud                     ETİKET ÇAKIŞMASI│   aracısı · çalışıyor (pid 4713)
  · ▾ Tüm kullanıcılar için başlatma aracıları           1 öğe│   Çalıştırır  /Library/Application Support/Example/cloud
@@ -30,7 +28,9 @@
                                                              │
                                                              │
                                                              │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon   filtre: example.cloud (esc temizler)
 
-  d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntılar   ?  yardım
+   d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntılar   ?  yardım
+

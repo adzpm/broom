@@ -1,4 +1,5 @@
- BROOM  · NETTOYAGE DES FICHIERS INUTILES               BAC À SABLE · CONFIRMER
+
+   BROOM  · NETTOYAGE DES FICHIERS INUTILES          CONFIRMER ·  BAC À SABLE
 
   NETTOYER 1 ÉLÉMENT · ≈ 5,3 Mo
 
@@ -19,6 +20,5 @@
 
 
 
+   y  oui, nettoyer   n/esc  revenir   ?  aide
 
-
-  y  oui, nettoyer   n/esc  revenir   ?  aide

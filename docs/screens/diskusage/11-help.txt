@@ -1,11 +1,12 @@
- BROOM  · DISK USAGE                                 SANDBOX · MEASURED IN 0.0S
+
+   BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
   KEYS
 
    enter   open folder
-   ⌫       up a folder                    ctrl+c  quit at any time
+   ⌫       up a folder                    q       quit
    t       move to Trash
-   s       sort
+   s       sort                           ctrl+c  quit at any time
    ?       help
 
    ↑/k     up
@@ -19,6 +20,5 @@
    o       other location
    esc     back
 
-   q       quit
+   ?  or  esc  closes help
 
-  ?  or  esc  closes help

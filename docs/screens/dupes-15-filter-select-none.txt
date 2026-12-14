@@ -1,4 +1,5 @@
- BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
+
+   BROOM  · DUPLICATE FILES                       SEARCHED IN 0.0S ·  SANDBOX
 
  ◻ ▾ IMG_0412.heic · 5 copies of 3.2 MB                        5 items     13 MB
  ◻     ~/Documents/scans/IMG_0412.heic                                    3.2 MB
@@ -6,8 +7,6 @@
  ·     ~/Pictures/2023/IMG_0412.heic                              STAYS      0 B
  ◻     ~/Pictures/favorites/IMG_0412.heic                   TAGS DIFFER   3.2 MB
  ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3.2 MB
-
-
 
 
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 56 MB   SELECTED 4 OF 8 EXTRA COPIES   filter: img_0412 (esc clears)
 
-  space  select   enter  keep this   s  smart select   c  to Trash   ?  help
+   space  select   enter  keep this   s  smart select   c  to Trash   ?  help
+

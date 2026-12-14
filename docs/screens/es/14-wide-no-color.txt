@@ -1,8 +1,6 @@
 
- INICIO     ~ · PRUEBAS
- VOLUMEN    163 GB libres de 494 GB
- ÚLTIMA VEZ aún no
- AHORA      Limpieza de basura · analizado en 0,0s
+   BROOM  · LIMPIEZA DE BASURA                                                           ANALIZADO EN 0,0S ·  PRUEBAS
+
  ◻ ▾ Basura del sistema                              1 elemento    5,3 MB▌   Papelera · precaución · eliminado
  ◻   ▾ Papelera                      PRECAUCIÓN      1 elemento    5,3 MB▌   definitivamente
 ▶◻       old-installer.dmg                                         5,3 MB▌   ~/.Trash/old-installer.dmg
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   ELEGIDOS 21 DE 39   filtro: old-installer (esc lo quita)
 
-  space  elegir   enter  expandir   /  filtrar   c  limpiar elegidos   ?  ayuda
+   space  elegir   enter  expandir   /  filtrar   c  limpiar elegidos   ?  ayuda
+

@@ -1,4 +1,5 @@
- BROOM  · ITENS DE INICIALIZAÇÃO                           SIMULADO · CONFIRMAR
+
+   BROOM  · ITENS DE INICIALIZAÇÃO                      CONFIRMAR ·  SIMULADO
 
   DESATIVAR 1 AGENTE DE INICIALIZAÇÃO
   Diz ao launchd para não carregar cada agente de novo, e o descarrega desta
@@ -19,6 +20,5 @@
 
 
 
+   y  sim, executar   n/esc  voltar   ?  ajuda
 
-
-  y  sim, executar   n/esc  voltar   ?  ajuda

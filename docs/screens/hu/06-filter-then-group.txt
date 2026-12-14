@@ -1,11 +1,10 @@
- BROOM  · SZEMÉT ELTAKARÍTÁSA               HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA          ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
  ◼ ▾ Rendszerszemét                                             2 elem    5,3 MB
  ◼   ▾ Kuka                                        ÓVATOSAN     2 elem    5,3 MB
  ◼       old-installer.dmg                                                5,3 MB
  ◼       notes.txt                                                        8,2 kB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 88 MB   KIJELÖLVE: 23 / 39   szűrő: trash (esc törli)
 
-  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+

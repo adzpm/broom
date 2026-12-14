@@ -1,8 +1,6 @@
 
- EV      ~ · KORUMALI ALAN
- DİSK    494 GB içinde 163 GB boş
- SON KEZ henüz yok
- ŞİMDİ   Geri al · 1 çalıştırma
+   BROOM  · GERİ AL                                                                     1 ÇALIŞTIRMA ·  KORUMALI ALAN
+
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                      1 öğe    4,1 MB│   2026-12-14 12:00:08 çalıştırması ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   1 öğe Çöp Sepeti'ne taşındı, 4,1 MB. Hâlâ
@@ -30,7 +28,9 @@
                                                                          │
                                                                          │
                                                                          │
+                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   GERİ ALINABİLEN 1 ÖĞEDEN 1 SEÇİLDİ
 
-  space  seç   enter  genişlet   u  seçileni geri al   ?  yardım
+   space  seç   enter  genişlet   u  seçileni geri al   ?  yardım
+

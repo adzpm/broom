@@ -1,4 +1,5 @@
- BROOM  · 설정                                                         샌드박스
+
+   BROOM  · 설정                                                     샌드박스
 
   설정
   ~/Library/Application Support/broom/config.json에 저장됨
@@ -19,6 +20,5 @@
 
 
 
+   enter  저장   esc  취소
 
-
-  enter  저장   esc  취소

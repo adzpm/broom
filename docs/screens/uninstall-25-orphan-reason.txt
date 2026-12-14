@@ -1,11 +1,10 @@
- BROOM  · UNINSTALL › LEFTOVERS OF REMOVED APPS       SANDBOX · SCANNED IN 0.0S
+
+   BROOM  · UNINSTALL › LEFTOVERS OF REMOVED APPS  SCANNED IN 0.0S ·  SANDBOX
 
  ◻ ▾ com.gone.painter                          CHECK FIRST     3 items    6.9 MB
  ◻     Application Support/com.gone.painter                               4.9 MB
  ◻     Caches/com.gone.painter                                            1.9 MB
  ◻     Preferences/com.gone.painter.plist                                 4.1 kB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 B   SELECTED 0 OF 4   filter: painter (esc clears)
 
-  space  select   enter  expand   /  filter   c  clean selected   ?  help
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

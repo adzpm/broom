@@ -1,8 +1,5 @@
 
- OTTHON   ~ · HOMOKOZÓ
- KÖTET    163 GB szabad ennyiből: 494 GB
- LEGUTÓBB még nem volt
- MOST     Visszavonás · megerősítés
+   BROOM  · VISSZAVONÁS                                                                                           MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   2 ELEM VISSZAÁLLÍTÁSA · ≈ 3,5 MB
   ! 1 elem eredeti útvonalán most valami más van, ezért új néven mellé kerül. Ha inkább a Kukában hagyná, nyomja meg a b billentyűt.
@@ -31,4 +28,7 @@
 
 
 
-  y  igen, vissza   n/esc  vissza   b  mindkettő/Kukában   ?  súgó
+
+
+   y  igen, vissza   n/esc  vissza   b  mindkettő/Kukában   ?  súgó
+

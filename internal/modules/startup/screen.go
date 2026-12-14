@@ -180,7 +180,7 @@ func (s *screen) Capturing() bool { return s.filtering }
 // Busy reports whether commands are running.
 func (s *screen) Busy() bool { return s.state == stateWorking }
 
-// Status describes the state for the title bar.
+// Status describes the state for the masthead.
 func (s *screen) Status() string {
 	switch s.state {
 	case stateScanning:

@@ -1,4 +1,5 @@
- BROOM  · STORA OCH GAMLA FILER                             SANDLÅDA · BEKRÄFTA
+
+   BROOM  · STORA OCH GAMLA FILER                        BEKRÄFTA ·  SANDLÅDA
 
   RENSA 1 OBJEKT · ≈ 15 MB
 
@@ -19,6 +20,5 @@
   └─────────────┘   └────────────────┘
 
 
+   y  ja, rensa   n/esc  gå tillbaka   ?  hjälp
 
-
-  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

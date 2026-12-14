@@ -1,4 +1,5 @@
- BROOM  · ARTIK TEMİZLİĞİ                     KORUMALI ALAN · 0,0 SN'DE TARANDI
+
+   BROOM  · ARTIK TEMİZLİĞİ                0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
   TEMİZLENECEK BİR ŞEY YOK
   Burası tertemiz.
@@ -19,6 +20,5 @@
 
 
 
+   r  yeniden tara   esc  geri   ?  yardım
 
-
-  r  yeniden tara   esc  geri   ?  yardım

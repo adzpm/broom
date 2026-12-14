@@ -1,4 +1,5 @@
- BROOM  · DISK USAGE                                 SANDBOX · MEASURED IN 0.0S
+
+   BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
  ~
   1.3 GB  · 341 items · sorted by name
@@ -14,11 +15,10 @@
        14 MB    1.1%  ╸───────────────  Code/
       150 MB   11.2%  ━━──────────────  Desktop/
       189 MB   14.0%  ━━╸─────────────  Documents/
-      348 MB   25.9%  ━━━━╸───────────  Downloads/
-      614 kB    0.0%  ────────────────  go/
 ────────────────────────────────────────────────────────────────────────────────
  Sorted by name.
  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
-  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+   enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+

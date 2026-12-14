@@ -1,4 +1,5 @@
- BROOM  · MÜLL BEREINIGEN                                  SANDBOX · BESTÄTIGEN
+
+   BROOM  · MÜLL BEREINIGEN                             BESTÄTIGEN ·  SANDBOX
 
   1 OBJEKT BEREINIGEN · ≈ 5,3 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  ja, bereinigen   n/esc  zurück   ?  Hilfe
 
-
-  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

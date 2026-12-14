@@ -1,4 +1,5 @@
- BROOM  · AYARLAR                                                 KORUMALI ALAN
+
+   BROOM  · AYARLAR                                             KORUMALI ALAN
 
   KURALLAR
 
@@ -18,7 +19,6 @@
  ◼     Edge önbelleği
  ◼     Edge geçmişi
  ◼     Edge çerezleri
- ◼     Edge oturumları
- ◼     Brave önbelleği
 
-  space  açık/kapalı   enter  genişlet   esc  geri   ?  yardım
+   space  açık/kapalı   enter  genişlet   esc  geri   ?  yardım
+

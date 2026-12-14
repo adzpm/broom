@@ -1,4 +1,5 @@
- BROOM  · UTILISATION DU DISQUE                         BAC À SABLE · CONFIRMER
+
+   BROOM  · UTILISATION DU DISQUE                    CONFIRMER ·  BAC À SABLE
 
   NETTOYER 1 ÉLÉMENT · ≈ 157 Mo
 
@@ -19,6 +20,5 @@
 
 
 
+   y  oui, nettoyer   n/esc  revenir   ?  aide
 
-
-  y  oui, nettoyer   n/esc  revenir   ?  aide

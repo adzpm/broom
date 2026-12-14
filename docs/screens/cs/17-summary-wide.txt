@@ -1,8 +1,5 @@
 
- DOMOV     ~ · PÍSKOVIŠTĚ
- SVAZEK    volných 163 GB z 494 GB
- NAPOSLEDY zatím ne
- NYNÍ      Čištění odpadu · hotovo
+   BROOM  · ČIŠTĚNÍ ODPADU                                                                       HOTOVO ·  PÍSKOVIŠTĚ
 
   HOTOVO · ≈ 83 MB uvolněno
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  skenovat znovu   esc  zpět   ?  nápověda
+
+
+   enter  skenovat znovu   esc  zpět   ?  nápověda
+

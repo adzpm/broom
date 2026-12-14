@@ -1,11 +1,12 @@
- BROOM  · LEMEZHASZNÁLAT                                               HOMOKOZÓ
+
+   BROOM  · LEMEZHASZNÁLAT                                           HOMOKOZÓ
 
   VÁLASSZA KI, MIT MÉRJEN
 
-  Saját mappa  ~  ·  123 GB elérhető ennyiből: 494 GB
+  Saját mappa  ~  ·  120 GB elérhető ennyiből: 494 GB
     Minden itt: ~.
 
-  Teljes lemez  /sandbox  ·  123 GB elérhető ennyiből: 494 GB
+  Teljes lemez  /sandbox  ·  120 GB elérhető ennyiből: 494 GB
     A rendszerkötet, csak olvasható: a saját mappán kívül a broom csak mér.
 
   BroomTestVol  /sandbox/Volumes/BroomTestVol  ·  55 MB elérhető …
@@ -19,6 +20,5 @@
 
 
 
+   enter  mérés   esc  vissza   ?  súgó
 
-
-  enter  mérés   esc  vissza   ?  súgó

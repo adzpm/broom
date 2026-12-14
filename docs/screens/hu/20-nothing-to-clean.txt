@@ -1,4 +1,5 @@
- BROOM  · SZEMÉT ELTAKARÍTÁSA               HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA          ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
   NINCS MIT TISZTÍTANI
   Itt minden tiszta.
@@ -19,6 +20,5 @@
 
 
 
+   r  újraellenőrzés   esc  vissza   ?  súgó
 
-
-  r  újraellenőrzés   esc  vissza   ?  súgó

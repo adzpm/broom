@@ -1,4 +1,5 @@
- BROOM  · 设置                                                    沙盒 · 已保存
+
+   BROOM  · 设置                                               已保存 ·  沙盒
 
   设置
   已保存到 ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   ↑/k  上移   ↓/j  下移   ←/→  更改   esc  返回   ?  帮助
 
-
-  ↑/k  上移   ↓/j  下移   ←/→  更改   esc  返回   ?  帮助

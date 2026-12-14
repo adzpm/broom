@@ -1,4 +1,5 @@
- BROOM  · INSTÄLLNINGAR                                       SANDLÅDA · SPARAT
+
+   BROOM  · INSTÄLLNINGAR                                  SPARAT ·  SANDLÅDA
 
   UNDANTAG
 
@@ -19,6 +20,5 @@
 
 
 
+   y  sluta skydda   n  behåll
 
-
-  y  sluta skydda   n  behåll

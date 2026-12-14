@@ -1,8 +1,6 @@
 
- ORDNER  ~ · SANDBOX
- VOLUME  163 GB frei von 494 GB
- ZULETZT noch nie
- JETZT   Startobjekte · 24 Objekte · gelesen in 0,0 s
+   BROOM  · STARTOBJEKTE                                                     24 OBJEKTE · GELESEN IN 0,0 S ·  SANDBOX
+
  ◻ ▾ Ihre Launch-Agents                              1 Objekt│   com.example.cloud · Launch-Agent für alle Benutzer ·
  ·     com.example.cloud                       LABEL-KONFLIKT│   läuft (pid 4713)
  · ▾ Launch-Agents für alle Benutzer                 1 Objekt│   Startet    /Library/Application Support/Example/cloud
@@ -30,7 +28,9 @@
                                                              │
                                                              │
                                                              │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 eigene · 4 Anmeldungen · 1 in Programmen · 2 Agents für alle · 3 Daemons   Filter: example.cloud (esc löscht)
 
-  d  deaktivieren   e  aktivieren   x  defekt/leer weg   enter  Details   ?  Hilfe
+   d  deaktivieren   e  aktivieren   x  defekt/leer weg   enter  Details   ?  Hilfe
+

@@ -1,4 +1,5 @@
- BROOM  · MỤC KHỞI ĐỘNG                                      HỘP CÁT · XÁC NHẬN
+
+   BROOM  · MỤC KHỞI ĐỘNG                                 XÁC NHẬN ·  HỘP CÁT
 
   BẬT 1 TÁC NHÂN KHỞI CHẠY
   Cho phép launchd nạp lại từng tác nhân, và nạp nó ngay.
@@ -19,6 +20,5 @@
 
 
 
+   y  có, chạy   n/esc  quay lại   ?  trợ giúp
 
-
-  y  có, chạy   n/esc  quay lại   ?  trợ giúp

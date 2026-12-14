@@ -1,7 +1,6 @@
- BROOM  · STARTONDERDELEN             SANDBOX · 24 ONDERDELEN · GELEZEN IN 0,0S
 
- · ▾ Inlogonderdelen                                                4 onderdelen
- ·     Example                                                               AAN
+   BROOM  · STARTONDERDELEN        24 ONDERDELEN · GELEZEN IN 0,0S ·  SANDBOX
+
  ·     ExampleHelper                                                         AAN
  ·     Notes Plus                                            UIT IN INSTELLINGEN
  ·     OldTool                                                             KAPOT
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Sandbox: Systeeminstellingen wordt hier niet geopend.
 
-  d  uitschakelen   e  inschakelen   x  kapot/leeg weg   enter  details   ?  he…
+   d  uitschakelen   e  inschakelen   x  kapot/leeg weg   enter  details   ?  h…
+

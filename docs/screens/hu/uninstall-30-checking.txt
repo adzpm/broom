@@ -1,8 +1,9 @@
- BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR                    HOMOKOZÓ · ELLENŐRZÉS
+
+   BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR               ELLENŐRZÉS ·  HOMOKOZÓ
 
   15 ELEM ELLENŐRZÉSE   semmi sem változik a lemezen
 
-  ██▍█████████████████████████████████████████████████████████████████████
+  ██▎█████████████████████████████████████████████████████████████████████
 
   0 elem belsejébe nézett a program, hogy ne vigyen velük olyat, aminek maradni…
 
@@ -19,6 +20,5 @@
 
 
 
+   esc  leállítás   ?  súgó
 
-
-  esc  leállítás   ?  súgó

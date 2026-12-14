@@ -1,8 +1,5 @@
 
- HOME     ~ · SANDBOX
- VOLUME   163 GB free of 494 GB
- LAST RUN none yet
- NOW      Junk cleanup · done
+   BROOM  · JUNK CLEANUP                                                                              DONE ·  SANDBOX
 
   DONE · ≈ 83 MB freed
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  scan again   esc  back   ?  help
+
+
+   enter  scan again   esc  back   ?  help
+

@@ -1,4 +1,5 @@
- BROOM  · AJUSTES                                              SIMULADO · SALVO
+
+   BROOM  · AJUSTES                                         SALVO ·  SIMULADO
 
   EXCLUSÕES
 
@@ -19,6 +20,5 @@
 
 
 
+   a  adicionar   d  remover   esc  voltar   ?  ajuda
 
-
-  a  adicionar   d  remover   esc  voltar   ?  ajuda

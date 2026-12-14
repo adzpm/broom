@@ -1,4 +1,5 @@
- BROOM  · LARGE AND OLD FILES                 SANDBOX · BY FOLDER, OLDEST FIRST
+
+   BROOM  · LARGE AND OLD FILES            BY FOLDER, OLDEST FIRST ·  SANDBOX
 
  ◻ ▾ ~/Movies                                                   1 item    252 MB
  ◻      6.9y  video    Holiday 2019 (same file).mov                       252 MB
@@ -9,8 +10,6 @@
  ◻ ▾ ~/Documents/backups                                        1 item    136 MB
  ◻        4y  archive  photos-2022.zip                                    136 MB
  ◻ ▾ ~/Downloads                                               3 items    287 MB
- ◻      3.7y  video    [draft] cut*.mp4                                    15 MB
- ◻      2.5y  image    ubuntu-24.04-desktop.iso                           157 MB
 ────────────────────────────────────────────────────────────────────────────────
   ~/Movies
   1 file, 252 MB
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 B   SELECTED 0 OF 8
 
-  space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+   space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+

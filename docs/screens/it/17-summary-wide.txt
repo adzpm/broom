@@ -1,8 +1,5 @@
 
- HOME   ~ · SANDBOX
- VOLUME 163 GB liberi su 494 GB
- ULTIMA ancora no
- ORA    Pulizia dei file inutili · fatto
+   BROOM  · PULIZIA DEI FILE INUTILI                                                                 FATTO ·  SANDBOX
 
   FATTO · ≈ 83 MB liberati
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  nuova scansione   esc  indietro   ?  aiuto
+
+
+   enter  nuova scansione   esc  indietro   ?  aiuto
+

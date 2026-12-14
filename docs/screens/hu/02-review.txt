@@ -1,4 +1,5 @@
- BROOM  · SZEMÉT ELTAKARÍTÁSA               HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA          ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
  ◧ ▾ Rendszerszemét                                            14 elem     42 MB
  ◧   ▸ Alkalmazások gyorsítótárai                               8 elem     36 MB
@@ -9,8 +10,6 @@
  ◼   ▸ Safari gyorsítótár                                       1 elem    2,2 MB
  ◻   ▸ Chrome gyorsítótár                                       2 elem    9,0 MB
  ◻   ▸ Chrome előzmények                           ÓVATOSAN     2 elem    934 kB
- ◻   ▸ Chrome sütik                                ÓVATOSAN     1 elem    307 kB
- ◻   ▸ Chrome munkamenetek                         ÓVATOSAN     1 elem    205 kB
 ────────────────────────────────────────────────────────────────────────────────
   Rendszerszemét
   14 elem, 42 MB, 4 szabályban
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   KIJELÖLVE: 21 / 39
 
-  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+

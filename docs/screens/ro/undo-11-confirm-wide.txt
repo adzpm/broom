@@ -1,8 +1,5 @@
 
- ACASĂ  ~ · SANDBOX
- VOLUM  163 GB libere din 494 GB
- ULTIMA încă nu
- ACUM   Anulare · confirmă
+   BROOM  · ANULARE                                                                                                   CONFIRMĂ ·  SANDBOX
 
   RESTAUREAZĂ 2 ELEMENTE · ≈ 3,5 MB
   ! 1 element are acum altceva la calea originală și va fi pus alături, cu un nume nou. Apasă b ca să-l lași în Coș.
@@ -31,4 +28,7 @@
 
 
 
-  y  da, restaurează   n/esc  înapoi   b  lasă în Coș   ?  ajutor
+
+
+   y  da, restaurează   n/esc  înapoi   b  lasă în Coș   ?  ajutor
+

@@ -1,8 +1,10 @@
 
- DOMOV     ~ · PÍSKOVIŠTĚ
- SVAZEK    volných 163 GB z 494 GB
- NAPOSLEDY zatím ne
- NASTAVENÍ ~/Library/Application Support/broom/config.json
+   BROOM                                                           PÍSKOVIŠTĚ
+
+  DOMOV     ~
+  SVAZEK    volných 163 GB z 494 GB
+  NAPOSLEDY zatím ne
+  NASTAVENÍ ~/Library/Application Support/broom/config.json
 
   01  Čištění odpadu
       Mezipaměti, logy, Koš, data prohlížečů a zbytky po vývoji
@@ -13,12 +15,10 @@
   06  Využití disku
   07  Zpět
 
-  Nastavení: ~/Library/Application Support/broom/config.json (0 výjimek, 0
-  pravidel vypnuto)
   ! nastavení v konfiguraci má hodnotu, kterou broom nemůže použít: rules: "tra…
   ! neznámé nastavení v konfiguraci: "exlude"
   ! Část nastavení se nepodařilo přečíst: příkazová řádka nic neodstraní, dokud…
 
 
+   ↑/k  nahoru   ↓/j  dolů   enter  otevřít   s  nastavení   ?  nápověda   q  k…
 
-  ↑/k  nahoru   ↓/j  dolů   enter  otevřít   s  nastavení   ?  nápověda   q  ko…

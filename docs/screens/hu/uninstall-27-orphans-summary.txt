@@ -1,4 +1,5 @@
- BROOM  · ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMAZÁSOK MARADÉKAI     HOMOKOZÓ · KÉSZ
+
+   BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMAZÁSOK MARADÉKAI  KÉSZ   HOMOKOZÓ
 
   KÉSZ · ≈ 4,9 MB a Kukába
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  újraellenőrzés   esc  vissza   ?  súgó
 
-
-  enter  újraellenőrzés   esc  vissza   ?  súgó

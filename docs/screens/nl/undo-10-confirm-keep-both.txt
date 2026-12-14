@@ -1,4 +1,5 @@
- BROOM  · ONGEDAAN MAKEN                                     SANDBOX · BEVESTIG
+
+   BROOM  · ONGEDAAN MAKEN                                BEVESTIG ·  SANDBOX
 
   2 ONDERDELEN TERUGZETTEN · ≈ 3,5 MB
   ! 1 onderdeel heeft op het oorspronkelijke pad nu iets anders en wordt
@@ -19,6 +20,5 @@
 
 
 
+   y  ja, terugzetten   n/esc  terug   b  beide / laat staan   ?  help
 
-
-  y  ja, terugzetten   n/esc  terug   b  beide / laat staan   ?  help

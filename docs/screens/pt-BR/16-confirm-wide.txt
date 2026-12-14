@@ -1,8 +1,5 @@
 
- INÍCIO     ~ · SIMULADO
- VOLUME     163 GB livres de 494 GB
- ÚLTIMA VEZ ainda não
- AGORA      Limpeza de lixo · confirmar
+   BROOM  · LIMPEZA DE LIXO                                                                     CONFIRMAR ·  SIMULADO
 
   LIMPAR 21 ITENS · ≈ 83 MB
 
@@ -27,10 +24,13 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-  Mostrando de 1 a 15 de 21. Use as setas para ver todos.
+     33 KB  ~/.npm/_logs
+    1,1 MB  ~/Library/Caches/pip/http-v2
+  Mostrando de 1 a 17 de 21. Use as setas para ver todos.
 
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │
   └─────────────────┘   └───────────┘
 
-  y  sim, limpar   n/esc  voltar   ?  ajuda
+   y  sim, limpar   n/esc  voltar   ?  ajuda
+

@@ -82,36 +82,52 @@
   function runText(S, y, r) { return S.text(y, r.x0, r.x1) + C.repeat(' ', r.pad || 0); }
 
   // ---------------------------------------------------------------
-  // Title bar: internal/shell/frame.go, App.titleBar. The brand, the
-  // screen's title and, at the right, the sandbox badge and the status,
-  // set apart by dots (or by two blanks where a long title needs the
-  // room); `spread` puts the two groups at the ends of the line.
+  // Masthead: internal/shell/frame.go, App.masthead. The top of every
+  // screen, in two blocks. The top row (App.topRow): the brand chip and
+  // the screen's title at the left, its status and the sandbox chip at
+  // the right, set apart by dots (or by two blanks where a long title
+  // needs the room), inside a margin of two cells; `spread` puts the two
+  // groups at the ends of the row. Under it, on the main screen, a line
+  // of air and the facts (App.facts): a label in capitals (Theme.Hot) in
+  // a column as wide as the widest, and its value. A line of air stands
+  // over the top row where the terminal has 24 rows or more.
 
   var FRAME = 'internal/shell/frame.go';
 
   R.push({
-    id: 'k-titlebar', name: 'Title bar', from: '02-review',
-    code: FRAME + ': App.titleBar',
+    id: 'k-masthead', name: 'Masthead', from: '01-home',
+    code: FRAME + ': App.masthead',
     template: function () {
-      return box('bar', 'Title bar', { layout: 'absolute', sizeW: 'fixed', w: 80, sizeH: 'fixed', h: 1 }, [
-        box('left', 'Left group', { layout: 'row', anchor: 'left' }, [
-          text('brand', 'Brand chip', { text: ' BROOM ', style: 'band' }, FRAME + ': App.titleBar — th.Band(" "+th.Upper(Name)+" ", 0)'),
-          text('sep1', 'Separator', { text: ' · ', style: 'muted' }, FRAME + ': App.titleBar — th.Muted.Render(" "+dot+" ") (two blanks where the dots leave too little room)'),
-          text('title', 'Module name', { text: 'JUNK CLEANUP', style: 'grad', slot: 'Title' }, FRAME + ': App.titleBar — th.Heading(screen.Title())'),
-        ], FRAME + ': App.titleBar — left := brand + sep + title', 'lipgloss.JoinHorizontal(lipgloss.Top, brand, sep, title)'),
-        box('right', 'Right group', { layout: 'row', anchor: 'right', padding: [0, 1, 0, 0] }, [
-          text('badge', 'Sandbox badge', { text: 'SANDBOX', style: 'warn' }, FRAME + ': App.titleBar — th.Label(i18n.T("shell.sandbox"), th.Warn)'),
-          text('sep2', 'Separator', { text: ' · ', style: 'muted' }, FRAME + ': App.titleBar — strings.Join(rights, sep)'),
-          text('status', 'Status', { text: 'SCANNED IN 0.0S', style: 'muted', slot: 'Status' }, FRAME + ': App.titleBar — th.Muted.Render(th.Upper(screen.Status()))'),
-        ], FRAME + ': App.titleBar — right := strings.Join(rights, sep) + " "', 'lipgloss.JoinHorizontal(lipgloss.Top, badge, sep, status) + " "'),
-      ], FRAME + ': App.titleBar, spread', 'spread(left, right, width): lipgloss.PlaceHorizontal(width, lipgloss.Left, left) with right placed at the right edge');
+      return box('mast', 'Masthead', { layout: 'column', sizeW: 'fixed', w: 80, sizeH: 'fixed', h: 6 }, [
+        box('top', 'Top row', { layout: 'absolute', padding: [0, 2, 0, 2], sizeW: 'fill', sizeH: 'fixed', h: 1 }, [
+          box('left', 'Left group', { layout: 'row', anchor: 'left' }, [
+            text('brand', 'Brand chip', { text: ' BROOM ', style: 'band' }, FRAME + ': topRow — th.Band(" "+th.Upper(Name)+" ", 0)'),
+            text('sep1', 'Separator', { text: ' · ', style: 'muted' }, FRAME + ': topRow — th.Muted.Render(" "+dot+" ") (two blanks where the dots leave too little room)'),
+            text('title', 'Module name', { text: 'JUNK CLEANUP', style: 'grad', slot: 'Title' }, FRAME + ': App.topRow — th.Heading(screen.Title())'),
+          ], FRAME + ': topRow — left := brand + sep + title', 'lipgloss.JoinHorizontal(lipgloss.Top, brand, sep, title)'),
+          box('right', 'Right group', { layout: 'row', anchor: 'right' }, [
+            text('status', 'Status', { text: 'SCANNED IN 0.0S', style: 'muted', slot: 'Status' }, FRAME + ': App.topRow — th.Muted.Render(th.Upper(screen.Status()))'),
+            text('sep2', 'Separator', { text: ' · ', style: 'muted' }, FRAME + ': topRow — strings.Join(rights, sep)'),
+            text('sandbox', 'Sandbox chip', { text: ' SANDBOX ', style: 'band' }, FRAME + ': topRow — th.Band(" "+th.Upper(i18n.T("shell.sandbox"))+" ", 0)'),
+          ], FRAME + ': topRow — right := strings.Join(rights, sep)', 'lipgloss.JoinHorizontal(lipgloss.Top, status, sep, sandbox)'),
+        ], FRAME + ': topRow — margin + spread(left, right, width-2*margin) + margin; where the title does not fit, rowFits narrows the dots, the margins and the padding of the chip', 'lipgloss.NewStyle().Padding(0, 2).Render(spread(left, right, width-4)): left placed at the left edge, right at the right edge'),
+        box('facts', 'Facts', { layout: 'column', padding: [1, 0, 0, 2], repeat: true }, [
+          box('fact', 'Fact', { layout: 'row' }, [
+            text('label', 'Label', { text: 'HOME', style: 'hot', sizeW: 'fixed', w: 9 }, FRAME + ': App.facts — ui.PadRight(th.Label(label, th.Hot), widest+1)'),
+            text('value', 'Value', { text: '~', style: 'text' }, FRAME + ': App.facts — the value (th.Text, th.Muted)'),
+          ], FRAME + ': App.facts — PadRight(label, widest+1) + value', 'lipgloss.JoinHorizontal(lipgloss.Top, lipgloss.NewStyle().Width(widest+1).Render(label), value)'),
+        ], FRAME + ': App.masthead — "" then App.facts, a line each after the margin (factsOn: the main screen from 80x24)', 'lipgloss.JoinVertical(lipgloss.Left, "", facts…) with PaddingLeft(2)'),
+      ], FRAME + ': App.masthead — the top row, then "" and the facts where factsOn', 'lipgloss.JoinVertical(lipgloss.Left, topRow, "", facts…)');
     },
     find: function (S) {
-      if (S.height < 2) return [];
-      var runs = S.runs(0, 0, S.cols, true);
-      if (!runs.length || runs[0].x0 !== 0 || runs[0].style !== 'band') return [];
-      var dot = function (r) { return r && r.style === 'muted' && S.text(0, r.x0, r.x1) === '·'; };
-      var v = { brand: { text: runText(S, 0, runs[0]) }, sep1: { text: '' }, title: { text: '' }, badge: { text: '' }, sep2: { text: '' }, status: { text: '' } };
+      if (S.height < 3) return [];
+      // The line of air over the top row, from 24 rows on.
+      var y = S.blank(0) ? 1 : 0;
+      var runs = S.runs(y, 0, S.cols, true);
+      if (!runs.length || runs[0].x0 > 2 || runs[0].style !== 'band') return [];
+      var dot = function (r) { return r && r.style === 'muted' && S.text(y, r.x0, r.x1) === '·'; };
+      var v = { brand: { text: runText(S, y, runs[0]) }, sep1: { text: '' }, title: { text: '' }, status: { text: '' }, sep2: { text: '' }, sandbox: { text: '' } };
+      var left = runs[0].x0, right = 2;
       var i = 1;
       var at = runs[0].x1;
       var dotted = false;
@@ -119,52 +135,80 @@
       if (runs[i] && runs[i].style === 'grad') {
         v.sep1 = { text: dotted ? ' · ' : C.repeat(' ', runs[i].x0 - at) };
         if (dotted && runs[i].x0 !== at + 3) return [];
-        v.title = { text: S.text(0, runs[i].x0, runs[i].x1) };
+        v.title = { text: S.text(y, runs[i].x0, runs[i].x1) };
         i++;
       } else if (dotted) return [];
-      // The right group: the badge and the status, set apart as the
-      // left one is, and a blank before the edge.
+      // The right group: the status, then the sandbox chip, set apart
+      // as the left one is, and the margin before the edge.
       var rest = runs.slice(i);
       if (rest.length) {
         var end = rest[rest.length - 1].x1;
-        if (end !== S.cols - 1) return [];
-        var j = 0;
-        if (rest[0].style === 'warn') {
-          v.badge = { text: S.text(0, rest[0].x0, rest[0].x1), style: 'warn' };
-          j = 1;
-          if (rest[j] && dot(rest[j])) { if (rest[j].x0 !== rest[0].x1 + 1) return []; v.sep2 = { text: ' · ' }; j++; if (!rest[j] || rest[j].x0 !== rest[j - 1].x1 + 1) return []; }
-          else if (rest[j]) v.sep2 = { text: C.repeat(' ', rest[j].x0 - rest[0].x1) };
+        right = S.cols - end;
+        if (right > 2) return [];
+        var k = rest.length;
+        var chip = rest[k - 1];
+        if (chip.style === 'band') {
+          v.sandbox = { text: runText(S, y, chip) };
+          k--;
+          if (k && dot(rest[k - 1])) {
+            if (rest[k - 1].x1 !== chip.x0 - 1) return [];
+            v.sep2 = { text: ' · ' };
+            k--;
+            if (!k || rest[k - 1].x1 !== chip.x0 - 3) return [];
+          } else if (k) v.sep2 = { text: C.repeat(' ', chip.x0 - rest[k - 1].x1) };
         }
-        if (rest[j]) {
-          if (rest.slice(j).some(function (r) { return r.style !== 'muted'; })) return [];
-          v.status = { text: S.text(0, rest[j].x0, end) };
+        if (k) {
+          if (rest.slice(0, k).some(function (r) { return r.style !== 'muted'; })) return [];
+          v.status = { text: S.text(y, rest[0].x0, rest[k - 1].x1) };
         }
       }
-      return [{ x: 0, y: 0, w: S.cols, h: 1, values: v }];
+      if (left !== 2 || right !== 2) v.top = { padding: [0, right, 0, left] };
+      // The facts, under a line of air.
+      var items = [];
+      if (y + 2 < S.height && S.blank(y + 1)) {
+        for (var fy = y + 2; fy < S.height && items.length < 4; fy++) {
+          var fr = S.runs(fy, 0, S.cols, true);
+          if (!fr.length || fr[0].x0 !== 2 || fr[0].style !== 'hot') break;
+          var f = 0;
+          while (fr[f + 1] && fr[f + 1].style === 'hot' && fr[f + 1].x0 === fr[f].x1 + 1) f++;
+          var lend = fr[f].x1;
+          var val = fr[f + 1];
+          if (!val) break;
+          var last = fr[fr.length - 1].x1;
+          items.push({ kind: 'fact', content: { label: { text: S.text(fy, 2, lend), w: val.x0 - 2 }, value: { text: S.markup(fy, val.x0, last, 'text') } } });
+        }
+      }
+      if (items.length < 2) items = [];
+      if (!items.length) v.facts = { hidden: true };
+      var hit = { x: 0, y: y, w: S.cols, h: items.length ? items.length + 2 : 1, values: v };
+      if (items.length) hit.items = { facts: items };
+      return [hit];
     },
   });
 
   // ---------------------------------------------------------------
   // Key hints: internal/shell/frame.go, App.footer. Each key as a chip
-  // (Theme.Chip) and what it does, muted; two blanks between pairs.
+  // (Theme.Chip) and what it does, muted; two blanks between pairs,
+  // after the margin of two cells. A line of air under them from 24
+  // rows on.
 
   R.push({
     id: 'k-keyhints', name: 'Key hints', from: '02-review',
     code: FRAME + ': App.footer',
     template: function () {
-      return box('hints', 'Key hints', { layout: 'row', gap: 2, padding: [0, 0, 0, 1], sizeW: 'fixed', w: 80, sizeH: 'fixed', h: 1, repeat: true }, [
+      return box('hints', 'Key hints', { layout: 'row', gap: 2, padding: [0, 0, 0, 2], sizeW: 'fixed', w: 80, sizeH: 'fixed', h: 1, repeat: true }, [
         box('pair', 'Key and words', { layout: 'row', gap: 1 }, [
           text('key', 'Key chip', { text: ' space ', style: 'chip' }, FRAME + ': App.footer — th.Chip(b.Help().Key)'),
           text('words', 'Words', { text: 'select', style: 'muted' }, FRAME + ': App.footer — th.Muted.Render(b.Help().Desc)'),
         ], FRAME + ': App.footer — th.Chip(key) + " " + th.Muted.Render(desc)', 'lipgloss.JoinHorizontal(lipgloss.Top, chip, " ", words)'),
-      ], FRAME + ': App.footer — ui.Fit(" "+strings.Join(parts, "  "), width)', 'lipgloss.NewStyle().PaddingLeft(1).Render(strings.Join(parts, "  "))');
+      ], FRAME + ': App.footer — ui.Fit(margin+strings.Join(parts, "  "), width)', 'lipgloss.NewStyle().PaddingLeft(2).Render(strings.Join(parts, "  "))');
     },
     find: function (S) {
       for (var y = S.height - 1; y > 0; y--) {
         if (S.blank(y)) continue;
         var runs = S.runs(y);
         var items = [];
-        var at = 1;
+        var at = 2;
         for (var i = 0; i < runs.length; i++) {
           var r = runs[i];
           if (r.style !== 'chip') return [];
@@ -178,42 +222,6 @@
         return [{ x: 0, y: y, w: S.cols, h: 1, values: {}, items: { hints: items } }];
       }
       return [];
-    },
-  });
-
-  // ---------------------------------------------------------------
-  // Masthead: internal/shell/frame.go, App.masthead, factLines and
-  // mastheadLines. A line of air, then four facts: a label in capitals
-  // (Theme.Hot) in a column as wide as the widest, and its value.
-
-  R.push({
-    id: 'k-masthead', name: 'Masthead', from: '01-home',
-    code: FRAME + ': App.masthead',
-    template: function () {
-      return box('mast', 'Masthead', { layout: 'column', padding: [1, 0, 0, 1], sizeW: 'fixed', w: 80, sizeH: 'fixed', h: 5, repeat: true }, [
-        box('fact', 'Fact', { layout: 'row' }, [
-          text('label', 'Label', { text: 'HOME', style: 'hot', sizeW: 'fixed', w: 9 }, FRAME + ': App.factLines — ui.PadRight(th.Label(label, th.Hot), widest+1)'),
-          text('value', 'Value', { text: '~{muted: · }{warn:SANDBOX}', style: 'text' }, FRAME + ': App.factLines — the value (th.Text, th.Muted, th.Label(…, th.Warn))'),
-        ], FRAME + ': App.factLines — PadRight(label, widest+1) + value', 'lipgloss.JoinHorizontal(lipgloss.Top, lipgloss.NewStyle().Width(widest+1).Render(label), value)'),
-      ], FRAME + ': App.masthead — "" then mastheadLines(facts, width)', 'lipgloss.JoinVertical(lipgloss.Left, "", facts…) with PaddingLeft(1)');
-    },
-    find: function (S) {
-      if (S.height < 6 || !S.blank(0)) return [];
-      var items = [];
-      for (var y = 1; y <= 4; y++) {
-        var runs = S.runs(y, 0, S.cols, true);
-        if (!runs.length) continue;
-        if (runs[0].x0 !== 1 || runs[0].style !== 'hot') return [];
-        var k = 0;
-        while (runs[k + 1] && runs[k + 1].style === 'hot' && runs[k + 1].x0 === runs[k].x1 + 1) k++;
-        var lend = runs[k].x1;
-        var v = runs[k + 1];
-        if (!v) return [];
-        var last = runs[runs.length - 1].x1;
-        items.push({ kind: 'fact', content: { label: { text: S.text(y, 1, lend), w: v.x0 - 1 }, value: { text: S.markup(y, v.x0, last, 'text') } } });
-      }
-      if (items.length < 2) return [];
-      return [{ x: 0, y: 0, w: S.cols, h: 5, values: {}, items: { mast: items } }];
     },
   });
 

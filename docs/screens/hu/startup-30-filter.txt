@@ -1,4 +1,5 @@
- BROOM  · INDÍTÁSI ELEMEK           HOMOKOZÓ · 24 ELEM · BEOLVASVA 0,0 MP ALATT
+
+   BROOM  · INDÍTÁSI ELEMEK      24 ELEM · BEOLVASVA 0,0 MP ALATT ·  HOMOKOZÓ
 
  ◻ ▾ Saját indítóügynökök                                                 5 elem
  ·     com.example.cloud                                            CÍMKEÜTKÖZÉS
@@ -7,8 +8,6 @@
  ◻     com.example.sync                                               BETÖLTÖTTE
  ◻     com.example.updater                                                   FUT
  · ▾ Indítóelemek                                                         2 elem
- ·     Example                                                                BE
- ·     ExampleHelper                                                          BE
 ────────────────────────────────────────────────────────────────────────────────
   Saját indítóügynökök · 14 elem
   Programok, amelyeket a launchd az Ön számára indít a ~/Library/LaunchAgents
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  / example
 
-  enter  szűrő megtartása   esc  szűrő törlése
+   enter  szűrő megtartása   esc  szűrő törlése
+

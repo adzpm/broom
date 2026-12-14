@@ -1,8 +1,5 @@
 
- THUISMAP ~ · SANDBOX
- VOLUME   163 GB vrij van 494 GB
- LAATSTE  nog niet
- NU       Ongedaan maken · bevestig
+   BROOM  · ONGEDAAN MAKEN                                                                                            BEVESTIG ·  SANDBOX
 
   2 ONDERDELEN TERUGZETTEN · ≈ 3,5 MB
   ! 1 onderdeel heeft op het oorspronkelijke pad nu iets anders en wordt ernaast teruggezet onder een nieuwe naam. Druk op b om het in
@@ -31,4 +28,7 @@
 
 
 
-  y  ja, terugzetten   n/esc  terug   b  beide / laat staan   ?  help
+
+
+   y  ja, terugzetten   n/esc  terug   b  beide / laat staan   ?  help
+

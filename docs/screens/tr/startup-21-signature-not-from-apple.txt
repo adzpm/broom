@@ -1,4 +1,5 @@
- BROOM  · BAŞLANGIÇ ÖĞELERİ           KORUMALI ALAN · 24 ÖĞE · 0,0 SN'DE OKUNDU
+
+   BROOM  · BAŞLANGIÇ ÖĞELERİ      24 ÖĞE · 0,0 SN'DE OKUNDU ·  KORUMALI ALAN
 
   net.homelab.lookalike · kendi başlatma aracınız · yüklü değil
   Çalıştırır  /Users/sandbox/bin/lookalike
@@ -19,6 +20,5 @@
 
 
 
+   esc  geri   ?  yardım
 
-
-  esc  geri   ?  yardım

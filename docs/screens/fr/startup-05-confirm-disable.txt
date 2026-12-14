@@ -1,4 +1,5 @@
- BROOM  · ÉLÉMENTS DE DÉMARRAGE                         BAC À SABLE · CONFIRMER
+
+   BROOM  · ÉLÉMENTS DE DÉMARRAGE                    CONFIRMER ·  BAC À SABLE
 
   DÉSACTIVER 1 AGENT DE LANCEMENT
   Dit à launchd de ne plus charger chaque agent, et le décharge de cette
@@ -19,6 +20,5 @@
 
 
 
+   y  oui, exécuter   n/esc  revenir   ?  aide
 
-
-  y  oui, exécuter   n/esc  revenir   ?  aide

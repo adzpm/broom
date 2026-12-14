@@ -1,7 +1,6 @@
- BROOM  · YİNELENEN DOSYALAR                   KORUMALI ALAN · 0,0 SN'DE ARANDI
 
- ◻     ~/Pictures/favorites/IMG_0412.heic              ETİKETLER FARKLI   3,2 MB
- ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
+   BROOM  · YİNELENEN DOSYALAR              0,0 SN'DE ARANDI ·  KORUMALI ALAN
+
  ◻ ▾ 01 intro (hard link).flac · 5,3 MB boyutunda 2 kopya        2 öğe    5,3 MB
  ·     ~/Music/01 intro (hard link).flac                          KALIR   0 bayt
  ◻     ~/Music/album (backup)/01 intro.flac                               5,3 MB
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 bayt   7 FAZLA KOPYADAN 0 SEÇİLDİ   ! 1 klasör aranmadı: erişim yok
 
-  space  seç   enter  aç/kapat   s  akıllı seçim   c  Çöp Sepeti'ne   ?  yardım
+   space  seç   enter  aç/kapat   s  akıllı seçim   c  Çöp Sepeti'ne   ?  yardım
+

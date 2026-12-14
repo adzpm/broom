@@ -1,4 +1,5 @@
- BROOM  · NAGY ÉS RÉGI FÁJLOK               HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
+
+   BROOM  · NAGY ÉS RÉGI FÁJLOK          ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
  ◻ ▾ Videó                                                      1 elem     15 MB
  ◻      3,7é  ~/Downloads/[draft] cut*.mp4                                 15 MB
@@ -6,8 +7,6 @@
  ◻      2,5é  ~/Downloads/ubuntu-24.04-desktop.iso                        157 MB
  ◻ ▾ Telepítő                                                   1 elem    115 MB
  ◻        ma  ~/Downloads/Zoom.pkg                                        115 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
  / downloads
 
-  enter  szűrő megtartása   esc  szűrő törlése
+   enter  szűrő megtartása   esc  szűrő törlése
+

@@ -1,4 +1,5 @@
- BROOM  · ODINSTALACE › ZBYTKY PO ODSTRANĚNÝCH APLIKACÍCH PÍSKOVIŠTĚ · POTVRDIT
+
+ BROOM   ODINSTALACE › ZBYTKY PO ODSTRANĚNÝCH APLIKACÍCH POTVRDIT   PÍSKOVIŠTĚ
 
   VYČISTIT 1 POLOŽKU · ≈ 4,9 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  ano, vyčistit   n/esc  zpět   ?  nápověda
 
-
-  y  ano, vyčistit   n/esc  zpět   ?  nápověda

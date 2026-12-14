@@ -1,8 +1,6 @@
 
- INÍCIO     ~ · SIMULADO
- VOLUME     163 GB livres de 494 GB
- ÚLTIMA VEZ ainda não
- AGORA      Arquivos duplicados · buscado em 0,0s
+   BROOM  · ARQUIVOS DUPLICADOS                                                           BUSCADO EM 0,0S ·  SIMULADO
+
 ▶◧ ▾ trip-2024.mov · 3 cópias de 25 MB                                                                 3 itens     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,6 +20,7 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Marcadas 7 cópias extras em 4 grupos.
   3 cópias idênticas de 25 MB · mover as outras libera ≈ 49 MB (uma estimativa: clones do APFS compartilham blocos)
@@ -33,4 +32,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   MARCADAS 7 DE 8 CÓPIAS EXTRAS
 
-  space  marcar   enter  abrir/fechar   s  seleção smart   c  para o Lixo   ?  ajuda
+   space  marcar   enter  abrir/fechar   s  seleção smart   c  para o Lixo   ?  ajuda
+

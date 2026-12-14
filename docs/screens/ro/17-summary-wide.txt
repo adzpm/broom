@@ -1,8 +1,5 @@
 
- ACASĂ  ~ · SANDBOX
- VOLUM  163 GB libere din 494 GB
- ULTIMA încă nu
- ACUM   Curățarea gunoiului · gata
+   BROOM  · CURĂȚAREA GUNOIULUI                                                                       GATA ·  SANDBOX
 
   GATA · ≈ 83 MB eliberați
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  scanează iar   esc  înapoi   ?  ajutor
+
+
+   enter  scanează iar   esc  înapoi   ?  ajutor
+

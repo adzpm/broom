@@ -1,4 +1,5 @@
- BROOM  · FILE BESAR DAN LAMA                              SANDBOX · KONFIRMASI
+
+   BROOM  · FILE BESAR DAN LAMA                         KONFIRMASI ·  SANDBOX
 
   BERSIHKAN 1 ITEM · ≈ 15 MB
 
@@ -19,6 +20,5 @@
   └──────────────┘   └────────────┘
 
 
+   y  ya, bersihkan   n/esc  kembali   ?  bantuan
 
-
-  y  ya, bersihkan   n/esc  kembali   ?  bantuan

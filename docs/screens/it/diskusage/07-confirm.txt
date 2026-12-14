@@ -1,4 +1,5 @@
- BROOM  · USO DEL DISCO                                      SANDBOX · CONFERMA
+
+   BROOM  · USO DEL DISCO                                 CONFERMA ·  SANDBOX
 
   PULISCI 1 ELEMENTO · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  sì, pulisci   n/esc  torna indietro   ?  aiuto
 
-
-  y  sì, pulisci   n/esc  torna indietro   ?  aiuto

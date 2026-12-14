@@ -1,8 +1,6 @@
 
- DOMOV     ~ · PÍSKOVIŠTĚ
- SVAZEK    volných 163 GB z 494 GB
- NAPOSLEDY zatím ne
- NYNÍ      Využití disku · změřeno za 0,0 s
+   BROOM  · VYUŽITÍ DISKU                                                              ZMĚŘENO ZA 0,0 S ·  PÍSKOVIŠTĚ
+
  ~
   1,3 GB  · 341 položek · řazeno podle: velikosti
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +26,11 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 položek · enter ji otevře
  Svazek: 494 GB, využito 331 GB, k dispozici 163 GB (apfs)
  APFS: přibližné součty. Uvolnitelné místo a snímky se nezobrazují.
 
-  enter  otevřít složku   ⌫  složka výš   t  do Koše   s  řadit   ?  nápověda
+   enter  otevřít složku   ⌫  složka výš   t  do Koše   s  řadit   ?  nápověda
+

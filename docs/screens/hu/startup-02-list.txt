@@ -1,4 +1,5 @@
- BROOM  · INDÍTÁSI ELEMEK           HOMOKOZÓ · 24 ELEM · BEOLVASVA 0,0 MP ALATT
+
+   BROOM  · INDÍTÁSI ELEMEK      24 ELEM · BEOLVASVA 0,0 MP ALATT ·  HOMOKOZÓ
 
  ◻ ▾ Saját indítóügynökök                                                14 elem
  ◻     com.acme.backup                                                     HIBÁS
@@ -7,8 +8,6 @@
  ◻     com.example.editor.updater                                 NINCS BETÖLTVE
  ◻     com.example.sync                                               BETÖLTÖTTE
  ◻     com.example.updater                                                   FUT
- ◻     com.vendor.telemetry                                             LETILTVA
- ·     leftover                                                    NEM OLVASHATÓ
 ────────────────────────────────────────────────────────────────────────────────
   Saját indítóügynökök · 14 elem
   Programok, amelyeket a launchd az Ön számára indít a ~/Library/LaunchAgents
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon
 
-  d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ? …
+   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ?…
+

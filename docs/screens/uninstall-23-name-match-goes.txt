@@ -1,11 +1,10 @@
- BROOM  · UNINSTALL › ZED                             SANDBOX · SCANNED IN 0.0S
+
+   BROOM  · UNINSTALL › ZED                        SCANNED IN 0.0S ·  SANDBOX
 
  ◼ ▾ Zed                                                       3 items     11 MB
  ◼     Zed.app                                                            8.2 MB
  ◼     Application Support/Zed                                            2.2 MB
  ◼     Caches/Zed                                                         717 kB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 11 MB   SELECTED 3 OF 3
 
-  space  select   enter  expand   /  filter   c  clean selected   ?  help
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

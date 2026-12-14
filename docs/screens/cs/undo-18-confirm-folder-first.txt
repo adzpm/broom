@@ -1,4 +1,5 @@
- BROOM  · ZPĚT                                            PÍSKOVIŠTĚ · POTVRDIT
+
+   BROOM  · ZPĚT                                       POTVRDIT ·  PÍSKOVIŠTĚ
 
   OBNOVIT 2 POLOŽKY · ≈ 4,1 kB
   ! 1 složka je také v Koši a obsahovala, co jste vybrali. Vrátí se první, se
@@ -19,6 +20,5 @@
 
 
 
+   y  ano, obnovit   n/esc  zpět   ?  nápověda
 
-
-  y  ano, obnovit   n/esc  zpět   ?  nápověda

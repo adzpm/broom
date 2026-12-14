@@ -1,4 +1,5 @@
- BROOM  · COFNIJ                                        PIASKOWNICA · POTWIERDŹ
+
+   BROOM  · COFNIJ                                   POTWIERDŹ ·  PIASKOWNICA
 
   PRZYWRÓĆ 2 ELEMENTY · ≈ 3,5 MB
   ! 1 element ma teraz pod pierwotną ścieżką coś innego i zostanie odłożony
@@ -19,6 +20,5 @@
 
 
 
+   y  tak, przywróć   n/esc  wróć   b  oba / zostaw   ?  pomoc
 
-
-  y  tak, przywróć   n/esc  wróć   b  oba / zostaw   ?  pomoc

@@ -1,4 +1,5 @@
- BROOM  · YİNELENEN DOSYALAR                   KORUMALI ALAN · 0,0 SN'DE ARANDI
+
+   BROOM  · YİNELENEN DOSYALAR              0,0 SN'DE ARANDI ·  KORUMALI ALAN
 
  ◻ ▾ trip-2024.mov · 25 MB boyutunda 3 kopya                     3 öğe     49 MB
  ◻     ~/Desktop/old stuff/trip-2024 copy.mov                              25 MB
@@ -8,8 +9,6 @@
  ◻     ~/Documents/scans/IMG_0412.heic                                    3,2 MB
  ◻     ~/Downloads/IMG_0412.heic                                          3,2 MB
  ·     ~/Pictures/2023/IMG_0412.heic                              KALIR   0 bayt
- ◻     ~/Pictures/favorites/IMG_0412.heic              ETİKETLER FARKLI   3,2 MB
- ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
 ────────────────────────────────────────────────────────────────────────────────
   25 MB boyutunda 3 aynı kopya · diğerlerini taşımak ≈ 49 MB boşaltır (tahmin)
            oluşturma   değiştirme  yol
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Kopyalar şurada kalsın: ~/Movies
 
-  enter  kabul et   esc  vazgeç
+   enter  kabul et   esc  vazgeç
+

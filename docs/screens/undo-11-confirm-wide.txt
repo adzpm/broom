@@ -1,8 +1,5 @@
 
- HOME     ~ · SANDBOX
- VOLUME   163 GB free of 494 GB
- LAST RUN none yet
- NOW      Undo · confirm
+   BROOM  · UNDO                                                                                                       CONFIRM ·  SANDBOX
 
   RESTORE 3 ITEMS · ≈ 19 MB
   ! 1 item has something else at the original path now and will be put next to it under a new name. Press b to leave it in the Trash
@@ -31,4 +28,7 @@
 
 
 
-  y  yes, restore   n/esc  go back   b  keep both / leave in Trash   ?  help
+
+
+   y  yes, restore   n/esc  go back   b  keep both / leave in Trash   ?  help
+

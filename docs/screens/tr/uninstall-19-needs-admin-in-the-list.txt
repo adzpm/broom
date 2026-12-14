@@ -1,9 +1,8 @@
- BROOM  · UYGULAMA KALDIRMA                         KORUMALI ALAN · 11 UYGULAMA
+
+   BROOM  · UYGULAMA KALDIRMA                    11 UYGULAMA ·  KORUMALI ALAN
 
   UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
   Locked Tool               3.1             2,1 MB  —           YÖNETİCİ GEREKİR
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 2,1 MB   1 UYGULAMA   sıralama: ad   filtre: locked (esc temizler)
 
-  enter  aç   /  filtre   s  sırala   o  artık dosyalar   ?  yardım
+   enter  aç   /  filtre   s  sırala   o  artık dosyalar   ?  yardım
+

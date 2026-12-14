@@ -1,4 +1,5 @@
- BROOM  · ITEM STARTUP                                     SANDBOX · KONFIRMASI
+
+   BROOM  · ITEM STARTUP                                KONFIRMASI ·  SANDBOX
 
   PINDAHKAN 1 FILE PLIST KE TONG SAMPAH
   Agen yang rusak dilepas dulu; file kosong tidak punya apa pun untuk dilepas.
@@ -19,6 +20,5 @@
 
 
 
+   y  ya, jalankan   n/esc  kembali   ?  bantuan
 
-
-  y  ya, jalankan   n/esc  kembali   ?  bantuan

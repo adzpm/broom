@@ -1,8 +1,6 @@
 
- HEM    ~ · SANDLÅDA
- VOLYM  163 GB ledigt av 494 GB
- SENAST ännu inte
- NU     Startobjekt · 24 objekt · läst på 0,0s
+   BROOM  · STARTOBJEKT                                                          24 OBJEKT · LÄST PÅ 0,0S ·  SANDLÅDA
+
  ◻ ▾ Dina launch agents                              1 objekt│   com.example.cloud · launch agent för alla användare ·
  ·     com.example.cloud                         ETIKETTKROCK│   körs (pid 4713)
  · ▾ Launch agents för alla användare                1 objekt│   Kör       /Library/Application Support/Example/cloud
@@ -30,7 +28,9 @@
                                                              │
                                                              │
                                                              │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 dina · 4 inloggning · 1 i program · 2 agenter för alla · 3 daemons   filter: example.cloud (esc rensar)
 
-  d  inaktivera   e  aktivera   x  ta bort trasiga   enter  detaljer   ?  hjälp
+   d  inaktivera   e  aktivera   x  ta bort trasiga   enter  detaljer   ?  hjälp
+

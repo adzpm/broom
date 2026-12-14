@@ -1,4 +1,5 @@
- BROOM  · EINSTELLUNGEN                                                 SANDBOX
+
+   BROOM  · EINSTELLUNGEN                                             SANDBOX
 
   REGELN
 
@@ -18,7 +19,6 @@
  ◼     Edge-Cache
  ◼     Edge-Verlauf
  ◼     Edge-Cookies
- ◼     Edge-Sitzungen
- ◼     Brave-Cache
 
-  space  an/aus   enter  ausklappen   esc  zurück   ?  Hilfe
+   space  an/aus   enter  ausklappen   esc  zurück   ?  Hilfe
+

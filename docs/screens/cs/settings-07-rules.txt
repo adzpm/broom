@@ -1,4 +1,5 @@
- BROOM  · NASTAVENÍ                                                  PÍSKOVIŠTĚ
+
+   BROOM  · NASTAVENÍ                                              PÍSKOVIŠTĚ
 
   PRAVIDLA
 
@@ -18,7 +19,6 @@
  ◼     Mezipaměť Edge
  ◼     Historie Edge
  ◼     Soubory cookie Edge
- ◼     Relace Edge
- ◼     Mezipaměť Brave
 
-  space  zap/vyp   enter  rozbalit   esc  zpět   ?  nápověda
+   space  zap/vyp   enter  rozbalit   esc  zpět   ?  nápověda
+

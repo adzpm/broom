@@ -1,4 +1,5 @@
- BROOM  · DUPLIKÁLT FÁJLOK                               HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · DUPLIKÁLT FÁJLOK                          MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   3 FELESLEGES MÁSOLAT ÁTHELYEZÉSE A KUKÁBA · ≈ 31 MB
   Mindegyikből egy példány a helyén marad. Közvetlenül az áthelyezés előtt a
@@ -19,6 +20,5 @@
 
 
 
+   y  igen, Kukába   n/esc  vissza   ?  súgó
 
-
-  y  igen, Kukába   n/esc  vissza   ?  súgó

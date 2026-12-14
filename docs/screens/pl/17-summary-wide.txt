@@ -1,8 +1,5 @@
 
- DOM      ~ · PIASKOWNICA
- WOLUMIN  wolne 163 GB z 494 GB
- OSTATNIO jeszcze nie
- TERAZ    Czyszczenie śmieci · gotowe
+   BROOM  · CZYSZCZENIE ŚMIECI                                                                  GOTOWE ·  PIASKOWNICA
 
   GOTOWE · ≈ 83 MB zwolniono
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  skanuj ponownie   esc  wstecz   ?  pomoc
+
+
+   enter  skanuj ponownie   esc  wstecz   ?  pomoc
+

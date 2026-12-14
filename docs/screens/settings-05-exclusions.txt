@@ -1,4 +1,5 @@
- BROOM  · SETTINGS                                              SANDBOX · SAVED
+
+   BROOM  · SETTINGS                                         SAVED ·  SANDBOX
 
   EXCLUSIONS
 
@@ -19,6 +20,5 @@
 
 
 
+   a  add   d  remove   esc  back   ?  help
 
-
-  a  add   d  remove   esc  back   ?  help

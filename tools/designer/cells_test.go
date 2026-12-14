@@ -388,27 +388,19 @@ func TestDesignerDrawsWhatBroomDraws(t *testing.T) {
 	}
 }
 
-// TestTitleBarIsAComponentOfEveryScreenWithOne checks that the import
-// finds broom's parts: a screen with a title bar has it as an instance
-// of the Title bar, and so on.
-func TestTitleBarIsAComponentOfEveryScreenWithOne(t *testing.T) {
+// TestTheMastheadIsAComponentOfEveryScreen checks that the import
+// finds broom's parts: every screen has the masthead (and no Title bar,
+// which it replaced) as an instance of the Masthead, and the key hints.
+func TestTheMastheadIsAComponentOfEveryScreen(t *testing.T) {
 	d := designerCells(t)
-
-	bars := 0
 
 	for _, s := range d.Screens {
 		has := strings.Join(s.Components, " ")
-		if strings.Contains(has, "k-titlebar") {
-			bars++
-		}
-
-		assert.True(t, strings.Contains(has, "k-titlebar") || strings.Contains(has, "k-masthead"),
-			"%s has neither a title bar nor a masthead", s.Name)
+		assert.Contains(t, has, "k-masthead", "%s has no masthead", s.Name)
+		assert.NotContains(t, has, "k-titlebar", "%s has a title bar", s.Name)
 		// The help has a line of its own at its foot (App.footer, a.help).
 		if s.Name != "05-help" {
 			assert.Contains(t, has, "k-keyhints", "%s has no key hints", s.Name)
 		}
 	}
-
-	assert.Equal(t, 31, bars, "screens with a title bar")
 }

@@ -1,4 +1,5 @@
- BROOM  · UNINSTALL › NOTES PLUS                              SANDBOX · CONFIRM
+
+   BROOM  · UNINSTALL › NOTES PLUS                         CONFIRM ·  SANDBOX
 
   CLEAN 0 ITEMS · ≈ 0 B
 
@@ -19,6 +20,5 @@
 
 
 
+   y  yes, clean   n/esc  go back   ?  help
 
-
-  y  yes, clean   n/esc  go back   ?  help

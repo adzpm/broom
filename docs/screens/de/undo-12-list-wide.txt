@@ -1,8 +1,6 @@
 
- ORDNER  ~ · SANDBOX
- VOLUME  163 GB frei von 494 GB
- ZULETZT noch nie
- JETZT   Rückgängig · 1 Lauf
+   BROOM  · RÜCKGÄNGIG                                                                              1 LAUF ·  SANDBOX
+
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                   1 Objekt    4,1 MB│   Lauf vom 2026-12-14 12:00:08 · uninstall
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   1 Objekt in den Papierkorb gelegt, 4,1 MB.
                                                                          │   Noch dort: 1 Objekt, 4,1 MB.
@@ -30,7 +28,9 @@
                                                                          │
                                                                          │
                                                                          │
+                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   1 VON 1 WÄHLBAREM GEWÄHLT
 
-  space  wählen   enter  ausklappen   u  zurücklegen   ?  Hilfe
+   space  wählen   enter  ausklappen   u  zurücklegen   ?  Hilfe
+

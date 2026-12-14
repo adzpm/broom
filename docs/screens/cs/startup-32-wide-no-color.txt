@@ -1,8 +1,6 @@
 
- DOMOV     ~ · PÍSKOVIŠTĚ
- SVAZEK    volných 163 GB z 494 GB
- NAPOSLEDY zatím ne
- NYNÍ      Položky spouštění · 24 položek · přečteno za 0,0 s
+   BROOM  · POLOŽKY SPOUŠTĚNÍ                                            24 POLOŽEK · PŘEČTENO ZA 0,0 S ·  PÍSKOVIŠTĚ
+
  ◻ ▾ Vaši agenti spouštění                          1 položka│   com.example.cloud · agent spouštění pro všechny
  ·     com.example.cloud                      KONFLIKT ŠTÍTKŮ│   uživatele · běží (pid 4713)
  · ▾ Agenti spouštění pro všechny uživatele         1 položka│   Spouští    /Library/Application Support/Example/cloud
@@ -30,7 +28,9 @@
                                                              │
                                                              │
                                                              │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 vašich · 4 přihlášení · 1 v aplikacích · 2 agenti pro všechny · 3 daemony   filtr: example.cloud (esc smaže)
 
-  d  vypnout   e  zapnout   x  odstranit vadné   enter  podrobnosti   ?  nápověda
+   d  vypnout   e  zapnout   x  odstranit vadné   enter  podrobnosti   ?  nápověda
+

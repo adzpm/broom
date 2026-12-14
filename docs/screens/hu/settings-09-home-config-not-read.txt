@@ -1,8 +1,10 @@
 
- OTTHON   ~ · HOMOKOZÓ
- KÖTET    163 GB szabad ennyiből: 494 GB
- LEGUTÓBB még nem volt
- BEÁLL.   ~/Library/Application Support/broom/config.json
+   BROOM                                                             HOMOKOZÓ
+
+  OTTHON   ~
+  KÖTET    163 GB szabad ennyiből: 494 GB
+  LEGUTÓBB még nem volt
+  BEÁLL.   ~/Library/Application Support/broom/config.json
 
   01  Szemét eltakarítása
       Gyorsítótárak, naplók, Kuka, böngészőadatok és fejlesztői maradékok
@@ -13,12 +15,10 @@
   06  Lemezhasználat
   07  Visszavonás
 
-  Beállítások: ~/Library/Application Support/broom/config.json (0 kivétel, 0
-  szabály kikapcsolva)
   ! a beállítások egyikének olyan értéke van, amit a broom nem tud használni: r…
   ! ismeretlen beállítás a beállításokban: "exlude"
   ! A beállítások egy része nem olvasható: a parancssor addig nem töröl semmit,…
 
 
+   ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés
 
-  ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés

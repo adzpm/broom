@@ -1,8 +1,6 @@
 
- EV      ~ · KORUMALI ALAN
- DİSK    494 GB içinde 163 GB boş
- SON KEZ henüz yok
- ŞİMDİ   Disk kullanımı · 0,0 sn içinde ölçüldü
+   BROOM  · DİSK KULLANIMI                                                     0,0 SN İÇİNDE ÖLÇÜLDÜ ·  KORUMALI ALAN
+
  ~
   1,3 GB  · 341 öğe · sıralama: boyut
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +26,11 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 öğe · enter açar
  Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilmez.
 
-  enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?  yardım
+   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?  yardım
+

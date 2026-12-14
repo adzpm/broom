@@ -1,11 +1,10 @@
- BROOM  · UNINSTALL APPLICATIONS                      SANDBOX · 11 APPLICATIONS
+
+   BROOM  · UNINSTALL APPLICATIONS                 11 APPLICATIONS ·  SANDBOX
 
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
   Example               —                20 kB  —
   Example Editor        4.2.1            22 MB  2026-11-30
   Example Viewer        1.0             4.1 MB  —
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  / example
 
-  enter  keep filter   esc  clear filter
+   enter  keep filter   esc  clear filter
+

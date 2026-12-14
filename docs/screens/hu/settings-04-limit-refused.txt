@@ -1,4 +1,5 @@
- BROOM  · BEÁLLÍTÁSOK                                                  HOMOKOZÓ
+
+   BROOM  · BEÁLLÍTÁSOK                                              HOMOKOZÓ
 
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
   a(z) hibás beállítás: "huge" nem méret, mint a 100MB vagy az 1.5GB
 
 
+   enter  mentés   esc  mégse
 
-
-  enter  mentés   esc  mégse

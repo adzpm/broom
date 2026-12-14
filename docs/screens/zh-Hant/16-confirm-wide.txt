@@ -1,8 +1,5 @@
 
- 個人檔案夾 ~ · 沙盒
- 卷宗       可用 163 GB，共 494 GB
- 上次執行   尚無
- 現在       垃圾清理 · 確認
+   BROOM  · 垃圾清理                                                                                     確認 ·  沙盒
 
   清理 21 個項目 · ≈ 83 MB
 
@@ -27,10 +24,13 @@
     7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8.2 MB  ~/Library/Caches/Homebrew/downloads
     3.4 MB  ~/.npm/_cacache
-  顯示第 1 至 15 項，共 21 項。用方向鍵捲動可檢視全部。
+     33 KB  ~/.npm/_logs
+    1.1 MB  ~/Library/Caches/pip/http-v2
+  顯示第 1 至 17 項，共 21 項。用方向鍵捲動可檢視全部。
 
   ┌─────────────┐   ┌─────────┐
   │ y  立即清理 │   │ n  返回 │
   └─────────────┘   └─────────┘
 
-  y  是，清理   n/esc  返回   ?  輔助說明
+   y  是，清理   n/esc  返回   ?  輔助說明
+

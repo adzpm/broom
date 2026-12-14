@@ -1,4 +1,4 @@
- BROOM                                                           KORUMALI ALAN
+   BROOM                                                       KORUMALI ALAN
 
   03  Büyük ve eski dosyalar                                     ↑ 2 tane daha
   04  Yinelenen dosyalar
@@ -9,4 +9,4 @@
 
   Yapılandırma: yok
 
-  ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık
+   ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

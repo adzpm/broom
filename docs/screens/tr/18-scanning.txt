@@ -1,4 +1,5 @@
- BROOM  · ARTIK TEMİZLİĞİ                             KORUMALI ALAN · TARANIYOR
+
+   BROOM  · ARTIK TEMİZLİĞİ                        TARANIYOR ·  KORUMALI ALAN
 
   TARANIYOR   diskte hiçbir şey değişmez
 
@@ -19,6 +20,5 @@
 
 
 
+   esc  geri   ?  yardım
 
-
-  esc  geri   ?  yardım

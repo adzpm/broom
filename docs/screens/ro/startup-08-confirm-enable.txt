@@ -1,4 +1,5 @@
- BROOM  · ELEMENTE DE PORNIRE                                SANDBOX · CONFIRMĂ
+
+   BROOM  · ELEMENTE DE PORNIRE                           CONFIRMĂ ·  SANDBOX
 
   ACTIVEAZĂ 1 AGENT DE LANSARE
   Lasă launchd să încarce din nou fiecare agent și îl încarcă acum.
@@ -19,6 +20,5 @@
 
 
 
+   y  da, rulează   n/esc  înapoi   ?  ajutor
 
-
-  y  da, rulează   n/esc  înapoi   ?  ajutor

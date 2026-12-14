@@ -1,4 +1,5 @@
- BROOM  · IMPOSTAZIONI                                        SANDBOX · SALVATO
+
+   BROOM  · IMPOSTAZIONI                                   SALVATO ·  SANDBOX
 
   ESCLUSIONI
 
@@ -19,6 +20,5 @@
 
 
 
+   a  aggiungi   d  rimuovi   esc  indietro   ?  aiuto
 
-
-  a  aggiungi   d  rimuovi   esc  indietro   ?  aiuto

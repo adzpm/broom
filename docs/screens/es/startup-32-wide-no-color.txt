@@ -1,8 +1,6 @@
 
- INICIO     ~ · PRUEBAS
- VOLUMEN    163 GB libres de 494 GB
- ÚLTIMA VEZ aún no
- AHORA      Ítems de inicio · 24 elementos · leído en 0,0s
+   BROOM  · ÍTEMS DE INICIO                                                   24 ELEMENTOS · LEÍDO EN 0,0S ·  PRUEBAS
+
  ◻ ▾ Tus agentes de lanzamiento                    1 elemento│   com.example.cloud · agente de lanzamiento para todos
  ·     com.example.cloud                    ETIQUETA REPETIDA│   los usuarios · en ejecución (pid 4713)
  · ▾ Agentes de lanzamiento para todos los u…      1 elemento│   Ejecuta   /Library/Application Support/Example/cloud
@@ -30,7 +28,9 @@
                                                              │
                                                              │
                                                              │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 tuyos · 4 de inicio · 1 en apps · 2 agentes globales · 3 demonios   filtro: example.cloud (esc lo quita)
 
-  d  desactivar   e  activar   x  quitar rotos   enter  detalles   ?  ayuda
+   d  desactivar   e  activar   x  quitar rotos   enter  detalles   ?  ayuda
+

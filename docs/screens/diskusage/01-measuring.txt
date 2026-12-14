@@ -1,10 +1,11 @@
- BROOM  · DISK USAGE                                        SANDBOX · MEASURING
+
+   BROOM  · DISK USAGE                                   MEASURING ·  SANDBOX
 
   ╲   MEASURING ~
   nothing is changed on disk
 
-  23,256 entries · 1.3 GB so far · 0.6s
-  ~/projects/webapp/node_modules/pkg394/lib/56
+  13,207 entries · 1.3 GB so far · 0.9s
+  ~/projects/webapp/node_modules/pkg319/lib/13
 
    esc  stops
 
@@ -19,6 +20,5 @@
 
 
 
+   esc  stop   ?  help
 
-
-  esc  stop   ?  help

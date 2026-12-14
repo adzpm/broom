@@ -1,15 +1,16 @@
- BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
+
+   BROOM  · DUPLICATE FILES                       SEARCHED IN 0.0S ·  SANDBOX
 
   KEYS
 
-   space   select                         r       search again
-   enter   open/close                     esc     back
-   s       smart select
-   c       to Trash                       q       quit
+   space   select                         n       select none
+   enter   open/close                     /       filter
+   s       smart select                   r       search again
+   c       to Trash                       esc     back
    ?       help
-                                          ctrl+c  quit at any time
+                                          q       quit
    ↑/k     up
-   ↓/j     down
+   ↓/j     down                           ctrl+c  quit at any time
    pgup    page up
    pgdn    page down
    g       top
@@ -18,7 +19,6 @@
    ←/h     close
 
    a       select every extra copy
-   n       select none
-   /       filter
 
-  ?  or  esc  closes help
+   ?  or  esc  closes help
+

@@ -1,4 +1,5 @@
- BROOM  · USTAWIENIA                                     PIASKOWNICA · ZAPISANO
+
+   BROOM  · USTAWIENIA                                ZAPISANO ·  PIASKOWNICA
 
   WYKLUCZENIA
 
@@ -19,6 +20,5 @@
 
 
 
+   a  dodaj   d  usuń   esc  wstecz   ?  pomoc
 
-
-  a  dodaj   d  usuń   esc  wstecz   ?  pomoc

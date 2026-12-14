@@ -1,8 +1,6 @@
 
- INICIO     ~ · PRUEBAS
- VOLUMEN    163 GB libres de 494 GB
- ÚLTIMA VEZ aún no
- AHORA      Deshacer · 1 ejecución
+   BROOM  · DESHACER                                                                           1 EJECUCIÓN ·  PRUEBAS
+
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                 1 elemento    4,1 MB│   Ejecución del 2026-12-14 12:00:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Se movieron 1 elemento a la Papelera, 4,1
@@ -30,7 +28,9 @@
                                                                          │
                                                                          │
                                                                          │
+                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   ELEGIDOS 1 DE 1 RECUPERABLE
 
-  space  elegir   enter  expandir   u  recuperar elegidos   ?  ayuda
+   space  elegir   enter  expandir   u  recuperar elegidos   ?  ayuda
+

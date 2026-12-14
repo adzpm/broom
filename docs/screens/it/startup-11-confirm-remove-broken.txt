@@ -1,4 +1,5 @@
- BROOM  · ELEMENTI DI AVVIO                                  SANDBOX · CONFERMA
+
+   BROOM  · ELEMENTI DI AVVIO                             CONFERMA ·  SANDBOX
 
   SPOSTA 1 LISTA DELLE PROPRIETÀ NEL CESTINO
   Un agente rotto viene scaricato prima; un file vuoto non ha nulla da
@@ -19,6 +20,5 @@
 
 
 
+   y  sì, esegui   n/esc  torna indietro   ?  aiuto
 
-
-  y  sì, esegui   n/esc  torna indietro   ?  aiuto

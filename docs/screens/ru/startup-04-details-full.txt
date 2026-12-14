@@ -1,4 +1,5 @@
- BROOM  · ОБЪЕКТЫ АВТОЗАПУСКА       ПЕСОЧНИЦА · 24 ОБЪЕКТА · ПРОЧИТАНО ЗА 0,0 С
+
+   BROOM  · ОБЪЕКТЫ АВТОЗАПУСКА  24 ОБЪЕКТА · ПРОЧИТАНО ЗА 0,0 С ·  ПЕСОЧНИЦА
 
   com.example.updater · ваш агент запуска · работает (pid 4711)
   Запускает  /Applications/Example.app/Contents/MacOS/updater
@@ -16,9 +17,8 @@
   ФАЙЛ PLIST
   AssociatedBundleIdentifiers: com.example.app
   Label: com.example.updater
-  Program: /Applications/Example.app/Contents/MacOS/updater
-  RunAtLoad: true
 
-  Строки 1–18 из 19. Прокручивайте стрелками.
+  Строки 1–16 из 19. Прокручивайте стрелками.
 
-  esc  назад   ?  справка
+   esc  назад   ?  справка
+

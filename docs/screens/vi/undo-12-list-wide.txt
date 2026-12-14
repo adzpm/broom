@@ -1,8 +1,6 @@
 
- NHÀ      ~ · HỘP CÁT
- Ổ ĐĨA    trống 163 GB trên 494 GB
- LẦN CHẠY chưa có
- BÂY GIỜ  Hoàn tác · 1 lần chạy
+   BROOM  · HOÀN TÁC                                                                            1 LẦN CHẠY ·  HỘP CÁT
+
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                      1 mục    4,1 MB│   Lần chạy lúc 2026-12-14 12:00:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Đã chuyển 1 mục vào Thùng rác, 4,1 MB. Còn
@@ -30,7 +28,9 @@
                                                                          │
                                                                          │
                                                                          │
+                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   ĐÃ CHỌN 1/1 MỤC CÓ THỂ KHÔI PHỤC
 
-  space  chọn   enter  mở rộng   u  khôi phục   ?  trợ giúp
+   space  chọn   enter  mở rộng   u  khôi phục   ?  trợ giúp
+

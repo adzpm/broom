@@ -1,4 +1,5 @@
- BROOM  · FESTPLATTENBELEGUNG                              SANDBOX · BESTÄTIGEN
+
+   BROOM  · FESTPLATTENBELEGUNG                         BESTÄTIGEN ·  SANDBOX
 
   1 OBJEKT BEREINIGEN · ≈ 157 MB
 
@@ -19,6 +20,5 @@
   └─────────────────────┘   └───────────┘
 
 
+   y  ja, bereinigen   n/esc  zurück   ?  Hilfe
 
-
-  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

@@ -1,4 +1,5 @@
- BROOM   VERWIJDEREN › OVERBLIJFSELEN VAN VERWIJDERDE PROGRA… SANDBOX  BEVESTIG
+
+ BROOM   VERWIJDEREN › OVERBLIJFSELEN VAN VERWIJDERDE PROGRA… BEVESTIG  SANDBOX
 
   1 ONDERDEEL OPRUIMEN · ≈ 4,9 MB
 
@@ -19,6 +20,5 @@
   └────────────────┘   └──────────┘
 
 
+   y  ja, opruimen   n/esc  terug   ?  help
 
-
-  y  ja, opruimen   n/esc  terug   ?  help

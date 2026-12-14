@@ -1,4 +1,5 @@
- BROOM  · DİSK KULLANIMI                  KORUMALI ALAN · 0,0 SN İÇİNDE ÖLÇÜLDÜ
+
+   BROOM  · DİSK KULLANIMI             0,0 SN İÇİNDE ÖLÇÜLDÜ ·  KORUMALI ALAN
 
  ~ › Movies
   301 MB  · 5 öğe · sıralama: ad
@@ -14,11 +15,10 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────
  Bir dosya · t onu Çöp Sepeti'ne taşır
  Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
 
-  enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…
+   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   …
+

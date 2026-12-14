@@ -1,9 +1,8 @@
- BROOM  · STARTUP ITEMS                       SANDBOX · 24 ITEMS · READ IN 0.0S
+
+   BROOM  · STARTUP ITEMS                  24 ITEMS · READ IN 0.0S ·  SANDBOX
 
  ◻ ▾ Your launch agents                                                   1 item
  ·     zz-not-a-file                                                  UNREADABLE
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: zz-not…
 
-  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
+   d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
+

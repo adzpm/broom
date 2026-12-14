@@ -1,4 +1,5 @@
- BROOM   ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ÉĐÍŢÖŔ~~~  ŠÁÑĐɃÖẊ~~~  ŠÇÁÑÑÉĐ~~~ ÍÑ~ 0.0Š~
+
+ BROOM   ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ÉĐÍŢÖŔ~~~  ŠÇÁÑÑÉĐ~~~ ÍÑ~ 0.0Š~  ŠÁÑĐɃÖẊ~~~
 
  ◧ ▾ Example Editor                                         19 íţéɱš~~    36 ṀƁ~
  ◼     Example Editor.app                                                 22 ṀƁ~
@@ -9,8 +10,6 @@
  ◼     Preferences/com.example.editor.plist                              4.1 ķƁ~
  ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…  4.1 ķƁ~
  ◼     Containers/com.example.editor                                     614 ķƁ~
- ◼     Saved Application State/com.example.editor.savedState              12 ķƁ~
- ◼     HTTPStorages/com.example.editor                                    82 ķƁ~
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · çáüţíöñ~~~ · ɱöṽéđ~~ ţö~ Ţŕášĥ~~
   Example Editor 4.2.1 · com.example.editor ·
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 ṀƁ~   ŠÉĹÉÇŢÉĐ~~~~ 15 ÖƑ~ 21
 
-  space  šéĺéçţ~~~   enter  éẋþáñđ~~~   /  ƒíĺţéŕ~~~   c  çĺéáñ~~ šéĺéçţéđ~~~~ …
+   space  šéĺéçţ~~~   enter  éẋþáñđ~~~   /  ƒíĺţéŕ~~~   c  çĺéáñ~~ šéĺéçţéđ~~~~…
+

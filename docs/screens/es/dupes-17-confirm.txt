@@ -1,4 +1,5 @@
- BROOM  · ARCHIVOS DUPLICADOS                               PRUEBAS · CONFIRMAR
+
+   BROOM  · ARCHIVOS DUPLICADOS                          CONFIRMAR ·  PRUEBAS
 
   MOVER 7 COPIAS EXTRA A LA PAPELERA · ≈ 66 MB
   Una copia de cada uno se queda donde está. Justo antes de mover una copia,
@@ -13,12 +14,11 @@
   a Papelera    3,2 MB  ~/Downloads/IMG_0412.heic
   a Papelera    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
 
-  se queda              ~/Music/01 intro (hard link).flac
-  a Papelera    5,3 MB  ~/Music/album (backup)/01 intro.flac
-  Líneas 1 a 11 de 14. Usa las flechas para verlas todas.
+  Líneas 1 a 9 de 14. Usa las flechas para verlas todas.
 
   ┌────────────────────────┐   ┌───────────┐
   │ y  MOVER A LA PAPELERA │   │ n  VOLVER │
   └────────────────────────┘   └───────────┘
 
-  y  sí, a la Papelera   n/esc  volver   ?  ayuda
+   y  sí, a la Papelera   n/esc  volver   ?  ayuda
+

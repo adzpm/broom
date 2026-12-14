@@ -1,4 +1,5 @@
- BROOM  · SETTINGS                                                      SANDBOX
+
+   BROOM  · SETTINGS                                                  SANDBOX
 
   RULES
 
@@ -18,7 +19,6 @@
  ◼     Edge cache
  ◼     Edge history
  ◼     Edge cookies
- ◼     Edge sessions
- ◼     Brave cache
 
-  space  on/off   enter  expand   esc  back   ?  help
+   space  on/off   enter  expand   esc  back   ?  help
+

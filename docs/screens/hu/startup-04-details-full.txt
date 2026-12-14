@@ -1,4 +1,5 @@
- BROOM  · INDÍTÁSI ELEMEK           HOMOKOZÓ · 24 ELEM · BEOLVASVA 0,0 MP ALATT
+
+   BROOM  · INDÍTÁSI ELEMEK      24 ELEM · BEOLVASVA 0,0 MP ALATT ·  HOMOKOZÓ
 
   com.example.updater · saját indítóügynök · fut (pid: 4711)
   Futtatja    /Applications/Example.app/Contents/MacOS/updater
@@ -16,9 +17,8 @@
   PLIST FÁJL
   AssociatedBundleIdentifiers: com.example.app
   Label: com.example.updater
-  Program: /Applications/Example.app/Contents/MacOS/updater
-  RunAtLoad: true
 
-  19 sorból 1–18. Görgessen a nyilakkal.
+  19 sorból 1–16. Görgessen a nyilakkal.
 
-  esc  vissza   ?  súgó
+   esc  vissza   ?  súgó
+

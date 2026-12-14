@@ -1,8 +1,10 @@
 
- RUMAH    ~ · SANDBOX
- VOLUME   163 GB / 494 GB bebas
- TERAKHIR belum ada
- KONFIG   ~/Library/Application Support/broom/config.json
+   BROOM                                                              SANDBOX
+
+  RUMAH    ~
+  VOLUME   163 GB / 494 GB bebas
+  TERAKHIR belum ada
+  KONFIG   ~/Library/Application Support/broom/config.json
 
   01  Pembersihan sampah
       Cache, log, Tong Sampah, data peramban, dan sisa pengembang
@@ -13,12 +15,10 @@
   06  Penggunaan disk
   07  Urungkan
 
-  Konfigurasi: ~/Library/Application Support/broom/config.json (0 pengecualian,
-  0 aturan dinonaktifkan)
   ! pengaturan dalam konfigurasi bernilai yang tidak dapat dipakai broom: rules…
   ! pengaturan tidak dikenal dalam konfigurasi: "exlude"
   ! Sebagian konfigurasi tidak dapat dibaca: baris perintah tidak menghapus apa…
 
 
+   ↑/k  naik   ↓/j  turun   enter  buka   s  pengaturan   ?  bantuan   q  keluar
 
-  ↑/k  naik   ↓/j  turun   enter  buka   s  pengaturan   ?  bantuan   q  keluar

@@ -1,8 +1,5 @@
 
- EV      ~ · KORUMALI ALAN
- DİSK    494 GB içinde 163 GB boş
- SON KEZ henüz yok
- ŞİMDİ   Artık temizliği · bitti
+   BROOM  · ARTIK TEMİZLİĞİ                                                                    BİTTİ ·  KORUMALI ALAN
 
   BİTTİ · ≈ 83 MB boşaltıldı
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  yeniden tara   esc  geri   ?  yardım
+
+
+   enter  yeniden tara   esc  geri   ?  yardım
+

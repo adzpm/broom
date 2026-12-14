@@ -1,4 +1,5 @@
- BROOM  · AJUSTES                                            PRUEBAS · GUARDADO
+
+   BROOM  · AJUSTES                                       GUARDADO ·  PRUEBAS
 
   EXCLUSIONES
 
@@ -19,6 +20,5 @@
 
 
 
+   a  añadir   d  quitar   esc  atrás   ?  ayuda
 
-
-  a  añadir   d  quitar   esc  atrás   ?  ayuda

@@ -1,8 +1,10 @@
 
- OTTHON   ~ · HOMOKOZÓ
- KÖTET    163 GB szabad ennyiből: 494 GB
- LEGUTÓBB még nem volt
- BEÁLL.   nincs
+   BROOM                                                             HOMOKOZÓ
+
+  OTTHON   ~
+  KÖTET    163 GB szabad ennyiből: 494 GB
+  LEGUTÓBB még nem volt
+  BEÁLL.   nincs
 
   Elsöpri, amire a Macnek már nincs szüksége.
   Semmi sem törlődik, amíg Ön meg nem nézte, és igent nem mondott.
@@ -16,9 +18,7 @@
       Mi viszi el a helyet, mappánként; amit kiválaszt, a Kukába kerül
   07  Visszavonás
 
-  Beállítások: nincsenek
 
 
+   ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés
 
-
-  ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés

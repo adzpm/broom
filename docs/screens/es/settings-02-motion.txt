@@ -1,4 +1,5 @@
- BROOM  · AJUSTES                                            PRUEBAS · GUARDADO
+
+   BROOM  · AJUSTES                                       GUARDADO ·  PRUEBAS
 
   AJUSTES
   Guardado en ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   ↑/k  arriba   ↓/j  abajo   ←/→  cambiar   esc  atrás   ?  ayuda
 
-
-  ↑/k  arriba   ↓/j  abajo   ←/→  cambiar   esc  atrás   ?  ayuda

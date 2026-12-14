@@ -1,4 +1,5 @@
- BROOM  · DEZINSTALEAZĂ › EXAMPLE EDITOR                     SANDBOX · CONFIRMĂ
+
+   BROOM  · DEZINSTALEAZĂ › EXAMPLE EDITOR                CONFIRMĂ ·  SANDBOX
 
   CURĂȚĂ 15 ELEMENTE · ≈ 32 MB
 
@@ -13,12 +14,11 @@
     614 KB  în Coș  ~/Library/Containers/com.example.editor
      12 KB  în Coș  ~/Library/Saved Applic…State/com.example.editor.savedState
      82 KB  în Coș  ~/Library/HTTPStorages/com.example.editor
-    4,1 KB  în Coș  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 KB  în Coș  ~/Library/WebKit/com.example.editor
-  Se arată de la 7 la 11 din 15. Derulează cu săgețile ca să le vezi pe toate.
+  Se arată de la 7 la 9 din 15. Derulează cu săgețile ca să le vezi pe toate.
 
   ┌────────────────┐   ┌───────────┐
   │ y  CURĂȚĂ ACUM │   │ n  ÎNAPOI │
   └────────────────┘   └───────────┘
 
-  y  da, curăță   n/esc  înapoi   ?  ajutor
+   y  da, curăță   n/esc  înapoi   ?  ajutor
+

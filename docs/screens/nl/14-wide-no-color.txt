@@ -1,8 +1,6 @@
 
- THUISMAP ~ · SANDBOX
- VOLUME   163 GB vrij van 494 GB
- LAATSTE  nog niet
- NU       Rommel opruimen · gescand in 0,0s
+   BROOM  · ROMMEL OPRUIMEN                                                                GESCAND IN 0,0S ·  SANDBOX
+
  ◻ ▾ Systeemafval                                   1 onderdeel    5,3 MB▌   Prullenmand · let op · definitief
  ◻   ▾ Prullenmand                      LET OP      1 onderdeel    5,3 MB▌   verwijderd
 ▶◻       old-installer.dmg                                         5,3 MB▌   ~/.Trash/old-installer.dmg
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   21 VAN 39 GEKOZEN   filter: old-installer (esc wist)
 
-  space  kies   enter  uitklappen   /  filter   c  opruimen   ?  help
+   space  kies   enter  uitklappen   /  filter   c  opruimen   ?  help
+

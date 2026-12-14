@@ -10,19 +10,33 @@ import (
 	"github.com/adzpm/broom/internal/ui"
 )
 
-// The frame: on a terminal with room for it, a masthead (what the Mac
-// looks like) under a line of air; otherwise a title bar of one line,
-// over a line of air. Key hints sit at the bottom of every screen.
+// The frame: the masthead on top of every screen, the key hints at
+// the foot. The masthead has two parts: its top row (the brand chip at
+// the left, the sandbox chip at the right, the open screen's title and
+// status between them) and its facts (what the Mac looks like), under
+// the top row where there is room for them.
 
 const (
-	// mastheadWidth and mastheadHeight are what the masthead needs: the
-	// facts and the keys side by side, and room left for the screen.
-	mastheadWidth  = 80
-	mastheadHeight = 30
-	// homeMastheadHeight is the height from which the main screen has
-	// the masthead: it has rows to spare.
-	homeMastheadHeight = 24
+	// factsWidth is the width from which the masthead has its facts.
+	factsWidth = 80
+	// homeFactsHeight is the height from which the main screen has
+	// the facts: it has rows to spare from the usual 80 by 24.
+	homeFactsHeight = 24
+	// factsHeight is the height from which the other screens have them,
+	// where they have them at all (factsOnEveryScreen).
+	factsHeight = 30
+	// airHeight is the height from which the frame has a row of air
+	// over the masthead and under the keys.
+	airHeight = 24
+	// margin is the margin of the frame at the left and the right, in
+	// cells: the chips, the facts and the keys stand in from the edge.
+	margin = 2
 )
+
+// factsOnEveryScreen says where the masthead has its facts: on the
+// main screen only (false), or on every screen that has room for them
+// (true). Elsewhere the masthead is its top row alone.
+const factsOnEveryScreen = false
 
 func (a *App) render() string {
 	if a.width == 0 || a.height == 0 {
@@ -33,24 +47,22 @@ func (a *App) render() string {
 		return ui.Box(ui.Wrap(i18n.T("shell.too_small", "name", Name), a.width), a.width, a.height)
 	}
 
-	var top []string
+	top := a.masthead()
 
-	bar := !a.mastheadOn()
-	if bar {
-		top = a.titleBar()
-	} else {
-		top = a.masthead()
+	// The keys are at the foot, under a line of air (and over one,
+	// where there are rows enough).
+	bottom := []string{"", a.footer()}
+	if a.airy() {
+		bottom = append(bottom, "")
 	}
 
-	// The keys are always at the foot, under a line of air.
-	bottom := []string{"", a.footer()}
 	height := a.height - len(top) - len(bottom)
 
 	body := a.body(height)
 
-	// Under the title bar stands one line of air: a body that does not
+	// Under the masthead stands one line of air: a body that does not
 	// start with one gets it, and a line less to draw in.
-	if bar && len(body) > 0 && !blank(body[0]) {
+	if len(body) > 0 && !blank(body[0]) {
 		body = append([]string{""}, a.body(height-1)...)
 	}
 
@@ -80,63 +92,144 @@ func blank(line string) bool {
 	return strings.TrimSpace(ansi.Strip(line)) == ""
 }
 
-// mastheadOn tells whether the masthead fits: always on a tall
-// terminal, on the main screen from the usual 80 by 24.
-func (a *App) mastheadOn() bool {
-	if a.width < mastheadWidth {
+// airy tells whether the terminal has the rows for a line of air over
+// the masthead and under the keys: from the usual 24 rows on.
+func (a *App) airy() bool {
+	return a.height >= airHeight
+}
+
+// factsOn tells whether the masthead has its facts: on the main screen
+// from the usual 80 by 24, elsewhere on a tall terminal if at all.
+func (a *App) factsOn() bool {
+	if a.width < factsWidth {
 		return false
 	}
 
-	return a.height >= mastheadHeight || (a.screen == nil && a.height >= homeMastheadHeight)
+	if a.screen == nil {
+		return a.height >= homeFactsHeight
+	}
+
+	return factsOnEveryScreen && a.height >= factsHeight
 }
 
-// titleBar is the frame's top on a small terminal: the brand, the
-// screen's title and status, each part set apart by a dot. All of it
-// is in capitals, as the language writes them. Where the dots leave the
-// title too little room, the parts are set apart by blanks, as before.
-func (a *App) titleBar() []string {
-	th := a.theme
-	brand := th.Band(" "+th.Upper(Name)+" ", 0)
+// masthead is the top of every screen: a line of air, its top row,
+// and, where there is room, a line of air and the facts.
+func (a *App) masthead() []string {
+	var lines []string
 
-	var (
-		title  string
-		rights []string
-	)
+	if a.airy() {
+		lines = append(lines, "")
+	}
+
+	lines = append(lines, a.topRow())
+
+	if a.factsOn() {
+		lines = append(lines, "")
+		lines = append(lines, a.facts()...)
+	}
+
+	return lines
+}
+
+// topRow is the top row of the masthead: the brand chip at the left,
+// the screen's title after it; the sandbox chip at the right, the
+// screen's status before it; each part set apart by a dot. All of it
+// is in capitals, as the language writes them.
+func (a *App) topRow() string {
+	th := a.theme
+
+	var title, status string
 
 	if a.screen != nil {
 		title = th.Heading(i18n.Text(a.screen.Title()))
+
+		if s := a.screen.Status(); s != "" {
+			status = th.Muted.Render(th.Upper(s))
+		}
 	}
 
+	sandbox := ""
 	if a.deps.Env.Sandboxed {
-		rights = append(rights, th.Label(i18n.T("shell.sandbox"), th.Warn))
+		sandbox = th.Upper(i18n.T("shell.sandbox"))
 	}
 
-	if a.screen != nil && a.screen.Status() != "" {
-		rights = append(rights, th.Muted.Render(th.Upper(a.screen.Status())))
-	}
+	return topRow(th, title, status, sandbox, a.width)
+}
 
-	join := func(sep string) (string, string) {
-		left, right := brand, ""
+// rowFit is one way of setting the top row: its margins, what sets
+// its parts apart, and whether the sandbox chip has a cell of padding
+// at each side as the brand chip has.
+type rowFit struct {
+	left, right int
+	dotted      bool
+	padded      bool
+}
+
+// rowFits are the ways of setting the top row, the roomiest first:
+// where the title does not fit one way, the next way gives it more
+// room. The last is the tightest: the brand at the edge, the parts set
+// apart by blanks, the sandbox chip without padding.
+var rowFits = []rowFit{
+	{left: margin, right: margin, dotted: true, padded: true},
+	{left: margin, right: margin, padded: true},
+	{left: 1, right: 1, padded: true},
+	{left: 0, right: 1, padded: true},
+	{left: 0, right: 1},
+}
+
+// topRow sets the parts of the top row in width cells: the first of
+// rowFits that has room for all of them, or, when none has, the last,
+// where the title gives way.
+func topRow(th ui.Theme, title, status, sandbox string, width int) string {
+	brand := th.Band(" "+th.Upper(Name)+" ", 0)
+
+	var line string
+
+	for _, f := range rowFits {
+		sep := "  "
+		if f.dotted {
+			sep = th.Muted.Render(" " + dot + " ")
+		}
+
+		left := brand
 		if title != "" {
 			left += sep + title
 		}
 
-		if len(rights) > 0 {
-			right = strings.Join(rights, sep) + " "
+		var rights []string
+
+		if status != "" {
+			rights = append(rights, status)
 		}
 
-		return left, right
+		if sandbox != "" {
+			chip := sandbox
+			if f.padded {
+				chip = " " + chip + " "
+			}
+
+			rights = append(rights, th.Band(chip, 0))
+		}
+
+		// The right margin keeps the chips off the edge: with nothing
+		// at the right, the title may have it.
+		right, rightMargin := strings.Join(rights, sep), f.right
+		if right == "" {
+			rightMargin = 0
+		}
+
+		inner := width - f.left - rightMargin
+		line = strings.Repeat(" ", f.left) + spread(left, right, inner) + strings.Repeat(" ", rightMargin)
+
+		if ui.StringWidth(left)+ui.StringWidth(right) < inner {
+			break
+		}
 	}
 
-	left, right := join(th.Muted.Render(" " + dot + " "))
-	if ui.StringWidth(left)+ui.StringWidth(right) >= a.width {
-		left, right = join("  ")
-	}
-
-	return []string{spread(left, right, a.width)}
+	return line
 }
 
-// dot sets the parts of the title bar and of the masthead apart.
+// dot sets the parts of the top row and of a fact apart.
 const dot = "·"
 
 // spread puts a at the start of a line of width w and b at its end;
@@ -150,22 +243,12 @@ func spread(a, b string, w int) string {
 	return a + strings.Repeat(" ", gap) + b
 }
 
-// masthead is the tall top: a line of air, then the facts. The keys
-// are at the foot, as on every screen.
-func (a *App) masthead() []string {
-	return append([]string{""}, mastheadLines(a.factLines(), a.width)...)
-}
-
-// factLines are the facts of the masthead: labels in one column as
-// wide as the widest of them, whatever the language.
-func (a *App) factLines() []string {
+// facts are the facts of the masthead, a line each, inside the
+// margins: labels in one column as wide as the widest of them,
+// whatever the language.
+func (a *App) facts() []string {
 	th := a.theme
 	f := a.look.facts
-
-	home := th.Text.Render("~")
-	if a.deps.Env.Sandboxed {
-		home += th.Muted.Render(" "+dot+" ") + th.Label(i18n.T("shell.sandbox"), th.Warn)
-	}
 
 	volume := th.Muted.Render("…")
 	if f.loaded && f.size > 0 {
@@ -175,20 +258,14 @@ func (a *App) factLines() []string {
 
 	last := th.Text.Render(i18n.T("shell.last_run_none"))
 	if !f.lastRun.IsZero() {
-		last = th.Text.Render(ago(a.deps.Env.Now().Sub(f.lastRun)) + " · " + f.lastModules)
+		last = th.Text.Render(ago(a.deps.Env.Now().Sub(f.lastRun)) + " " + dot + " " + f.lastModules)
 	}
 
 	pairs := [][2]string{
-		{i18n.T("shell.fact_home"), home}, {i18n.T("shell.fact_volume"), volume}, {i18n.T("shell.fact_last_run"), last},
-	}
-
-	if a.screen != nil {
-		pairs = append(pairs, [2]string{
-			i18n.T("shell.fact_now"),
-			th.Text.Render(i18n.Text(a.screen.Title())) + th.Muted.Render(" · "+a.screen.Status()),
-		})
-	} else {
-		pairs = append(pairs, [2]string{i18n.T("shell.fact_config"), th.Text.Render(a.configName())})
+		{i18n.T("shell.fact_home"), th.Text.Render("~")},
+		{i18n.T("shell.fact_volume"), volume},
+		{i18n.T("shell.fact_last_run"), last},
+		{i18n.T("shell.fact_config"), th.Text.Render(a.configName())},
 	}
 
 	labels := make([]string, len(pairs))
@@ -199,9 +276,11 @@ func (a *App) factLines() []string {
 		widest = max(widest, ui.StringWidth(labels[i]))
 	}
 
+	pad := strings.Repeat(" ", margin)
 	out := make([]string, len(pairs))
+
 	for i, p := range pairs {
-		out[i] = ui.PadRight(labels[i], widest+1) + p[1]
+		out[i] = pad + ui.Fit(ui.PadRight(labels[i], widest+1)+p[1], max(a.width-2*margin, 0))
 	}
 
 	return out
@@ -215,27 +294,6 @@ func (a *App) configName() string {
 
 	return a.deps.Env.Tilde(a.deps.Config.Path)
 }
-
-// mastheadLines lays the masthead out: the facts, a line each, after a
-// margin of a cell.
-func mastheadLines(facts []string, width int) []string {
-	out := make([]string, mastheadRows)
-
-	for r := range mastheadRows {
-		line := ""
-		if r < len(facts) {
-			line = facts[r]
-		}
-
-		out[r] = " " + ui.Fit(line, max(width-2, 0)) //nolint:mnd // a margin on each side
-	}
-
-	return out
-}
-
-// mastheadRows is how many lines the masthead has under its line of
-// air: one for each fact.
-const mastheadRows = 4
 
 // bindings returns the groups of keys available right now, the
 // shell's own included.
@@ -265,7 +323,7 @@ func (a *App) footer() string {
 	th := a.theme
 
 	if a.help {
-		return " " + th.Chip("?") + th.Muted.Render(" "+i18n.T("shell.or")+" ") + th.Chip("esc") +
+		return strings.Repeat(" ", margin) + th.Chip("?") + th.Muted.Render(" "+i18n.T("shell.or")+" ") + th.Chip("esc") +
 			th.Muted.Render(" "+i18n.T("shell.closes_help"))
 	}
 
@@ -279,7 +337,7 @@ func (a *App) footer() string {
 		parts = append(parts, th.Chip(b.Help().Key)+" "+th.Muted.Render(b.Help().Desc))
 	}
 
-	return ui.Fit(" "+strings.Join(parts, "  "), a.width)
+	return ui.Fit(strings.Repeat(" ", margin)+strings.Join(parts, "  "), a.width)
 }
 
 // helpLines is the help overlay: every key of the screen, in as many

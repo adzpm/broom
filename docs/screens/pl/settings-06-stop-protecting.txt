@@ -1,4 +1,5 @@
- BROOM  · USTAWIENIA                                     PIASKOWNICA · ZAPISANO
+
+   BROOM  · USTAWIENIA                                ZAPISANO ·  PIASKOWNICA
 
   WYKLUCZENIA
 
@@ -19,6 +20,5 @@
 
 
 
+   y  nie chroń   n  zachowaj
 
-
-  y  nie chroń   n  zachowaj

@@ -1,4 +1,5 @@
- BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
+
+   BROOM  · DUPLICATE FILES                       SEARCHED IN 0.0S ·  SANDBOX
 
  ◧ ▾ trip-2024 (1).mov · 3 copies of 25 MB                     3 items     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                              25 MB
@@ -8,8 +9,6 @@
  ◼     ~/Documents/scans/IMG_0412.heic                                    3.2 MB
  ◼     ~/Downloads/IMG_0412.heic                                          3.2 MB
  ·     ~/Pictures/2023/IMG_0412.heic                              STAYS      0 B
- ◻     ~/Pictures/favorites/IMG_0412.heic                   TAGS DIFFER   3.2 MB
- ◼     ~/Pictures/unsorted/IMG_0412.heic                                  3.2 MB
 ────────────────────────────────────────────────────────────────────────────────
   3 identical copies of 25 MB · moving the others frees ≈ 49 MB (estimate)
            created     modified    path
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 41 MB   SELECTED 6 OF 8 EXTRA COPIES
 
-  space  select   enter  keep this   s  smart select   c  to Trash   ?  help
+   space  select   enter  keep this   s  smart select   c  to Trash   ?  help
+

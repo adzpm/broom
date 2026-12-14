@@ -1,4 +1,5 @@
- BROOM  · BEÁLLÍTÁSOK                                                  HOMOKOZÓ
+
+   BROOM  · BEÁLLÍTÁSOK                                              HOMOKOZÓ
 
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   ↑/k  fel   ↓/j  le   ←/→  módosítás   esc  vissza   ?  súgó
 
-
-  ↑/k  fel   ↓/j  le   ←/→  módosítás   esc  vissza   ?  súgó

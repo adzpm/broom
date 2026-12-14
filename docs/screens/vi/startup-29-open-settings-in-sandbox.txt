@@ -1,7 +1,6 @@
- BROOM  · MỤC KHỞI ĐỘNG                   HỘP CÁT · 24 MỤC · ĐỌC TRONG 0,0 GIÂY
 
- · ▾ Mục đăng nhập                                                         4 mục
- ·     Example                                                               BẬT
+   BROOM  · MỤC KHỞI ĐỘNG              24 MỤC · ĐỌC TRONG 0,0 GIÂY ·  HỘP CÁT
+
  ·     ExampleHelper                                                         BẬT
  ·     Notes Plus                                              TẮT TRONG CÀI ĐẶT
  ·     OldTool                                                              HỎNG
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Hộp cát: Cài đặt hệ thống không được mở từ đây.
 
-  d  tắt   e  bật   x  xóa hỏng/rỗng   enter  chi tiết   ?  trợ giúp
+   d  tắt   e  bật   x  xóa hỏng/rỗng   enter  chi tiết   ?  trợ giúp
+

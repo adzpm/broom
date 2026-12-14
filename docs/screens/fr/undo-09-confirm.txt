@@ -1,4 +1,5 @@
- BROOM  · ANNULER                                       BAC À SABLE · CONFIRMER
+
+   BROOM  · ANNULER                                  CONFIRMER ·  BAC À SABLE
 
   RESTAURER 1 ÉLÉMENT · ≈ 4,1 Mo
 
@@ -19,6 +20,5 @@
 
 
 
+   y  oui, restaurer   n/esc  revenir   ?  aide
 
-
-  y  oui, restaurer   n/esc  revenir   ?  aide

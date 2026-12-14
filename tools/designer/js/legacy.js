@@ -957,9 +957,9 @@
   function library() {
     var tree = 'internal/ui/tree_view.go';
     var lib = [
-      component('k-titlebar', 'Title bar', 'internal/shell/frame.go: App.titleBar', 80, 2,
+      component('k-titlebar', 'Title bar', 'internal/shell/frame.go: App.topRow', 80, 2,
         [part('p1', 'header', 80, 2, { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'Sandbox', status: 'Scanned in 0.0s', rule: false })]),
-      component('k-masthead', 'Masthead', 'internal/shell/frame.go: App.masthead, mastheadLines', 80, 5,
+      component('k-masthead', 'Masthead', 'internal/shell/frame.go: App.masthead, App.facts', 80, 5,
         [part('p1', 'header', 80, 5, { variant: 'masthead', rule: false, keys: '' })]),
       component('k-keyhints', 'Key hints', 'internal/shell/frame.go: App.footer (Theme.Chip)', 80, 1,
         [part('p1', 'keyhints', 80, 1, { keys: 'space select\nenter expand\n/ filter\nc clean selected\n? help' })]),

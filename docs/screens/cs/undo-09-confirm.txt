@@ -1,4 +1,5 @@
- BROOM  · ZPĚT                                            PÍSKOVIŠTĚ · POTVRDIT
+
+   BROOM  · ZPĚT                                       POTVRDIT ·  PÍSKOVIŠTĚ
 
   OBNOVIT 1 POLOŽKU · ≈ 4,1 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  ano, obnovit   n/esc  zpět   ?  nápověda
 
-
-  y  ano, obnovit   n/esc  zpět   ?  nápověda

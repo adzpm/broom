@@ -1,9 +1,8 @@
- BROOM  · UNINSTALL APPLICATIONS                      SANDBOX · 11 APPLICATIONS
+
+   BROOM  · UNINSTALL APPLICATIONS                 11 APPLICATIONS ·  SANDBOX
 
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
   Locked Tool           3.1             2.1 MB  —             NEEDS ADMIN RIGHTS
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 2.1 MB   1 APPLICATION   sorted by name   filter: locked (esc clears)
 
-  enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help
+   enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help
+

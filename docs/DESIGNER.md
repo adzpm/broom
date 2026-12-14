@@ -2,7 +2,7 @@
 
 `tools/designer` is a page for laying out broom's terminal screens before
 they are built: move and edit every block of a screen on a grid of terminal
-cells, down to the parts of the title bar, leave comments on them, and hand
+cells, down to the parts of the masthead, leave comments on them, and hand
 the result to whoever builds it as a design file, a Markdown brief and the
 tree of every screen. It is a separate tool. Nothing in broom reads it, and
 it changes nothing of how broom runs.
@@ -10,7 +10,7 @@ it changes nothing of how broom runs.
 It is plain HTML, CSS and JavaScript: no build step, no dependencies, no
 server.
 
-![The designer with broom's review screen: the status of the title bar selected inside it](designer/edit.png)
+![The designer with broom's review screen: the status at the top selected inside its component (a picture of the Title bar, before the Masthead took its place)](designer/edit.png)
 
 ## Opening it
 
@@ -87,8 +87,7 @@ how it maps onto lipgloss.
 
 | Component | Drawn by | Its blocks |
 |---|---|---|
-| Title bar | `internal/shell/frame.go`: `App.titleBar` | a left group (brand chip, separator, module name) and a right group, anchored right (sandbox badge, separator, status) |
-| Masthead | `internal/shell/frame.go`: `App.masthead`, `App.factLines` | a fact a row: its label and its value |
+| Masthead | `internal/shell/frame.go`: `App.masthead`, `App.topRow`, `App.facts` | the top row: a left group (brand chip, separator, module name) and a right group, anchored right (status, separator, sandbox chip), inside a margin of two cells; under it the facts, a fact a row (its label and its value), shown on the main screens and hidden on the others |
 | Key hints | `internal/shell/frame.go`: `App.footer` | a pair a key: its chip and its words |
 | Headline | `internal/ui/flow_view.go`: `Flow.viewConfirm`, `Flow.headline`, `Flow.bigUnder` | the heading, the separator, the size or remark; a line of air; a Big number inside it |
 | Big number | `internal/ui/big.go`: `Theme.Big` | the sign, the digits, the unit |
@@ -117,7 +116,7 @@ into it and picks what is under the pointer there; Esc comes out a level.
 The path of where you are is over the canvas, and the layers on the left
 show the whole tree, open where the selection is.
 
-![The Title bar edited on its own: its blocks, the sandbox badge selected](designer/components.png)
+![A component edited on its own: its blocks, one selected (a picture of the Title bar, before the Masthead took its place)](designer/components.png)
 
 ### Where an edit goes
 
@@ -179,8 +178,8 @@ or stretches it (top and bottom), as `lipgloss.JoinHorizontal` aligns the
 heights of what it joins.
 
 broom's screens come with the constraints broom's layout gives their parts,
-and the panel names the Go code each comes from: the title bar or the
-masthead stretches across the top and the keys across the bottom
+and the panel names the Go code each comes from: the masthead stretches
+across the top and the keys across the bottom
 (`App.render`); the tree of a review takes the rows the bottom leaves, and
 the separator, the details and the totals stay at the bottom
 (`Flow.viewReview`); the list of a confirmation grows and the answers stay
@@ -190,7 +189,7 @@ of 80×24 by their constraints alone to the size of larger captures of the
 same screens (100×28, 100×24, 120×36), and checks cell by cell that the
 frame, the totals, the buttons and the separators stand and stretch where
 broom draws them; what broom fills anew at another size (more rows of a
-list, text wrapped to the width, the masthead from 30 rows on) is listed,
+list, text wrapped to the width) is listed,
 not compared.
 
 ### Seeing a screen at another size
@@ -203,7 +202,7 @@ screen keeps its own size (the size in the bar, which you can still type),
 so trying sizes never changes the design. The bar over the canvas says so,
 with **Make it the screen's size** (one step of undo) and **Back**.
 
-![08-confirm of 80×24 seen at 120×36: the title bar stretches, the answers and the keys stay at the bottom](designer/constraints-confirm-120x36-live-resize.png)
+![08-confirm of 80×24 seen at 120×36: the top stretches, the answers and the keys stay at the bottom (a picture of before the masthead)](designer/constraints-confirm-120x36-live-resize.png)
 
 ### Components of your own
 
@@ -224,7 +223,7 @@ draws.
 ## Copy and paste
 
 Anything that can be selected can be copied: a block, a block inside a
-component (the status of the title bar), a container with all it holds, an
+component (the status of the masthead), a container with all it holds, an
 instance, several at once. **⌘C** copies, **⌘X** cuts, **⌘V** pastes,
 **⌘D** duplicates; the same are in **Edit** and in the menu of a right
 click on the canvas and in the layers. While a text field has focus, the
@@ -263,7 +262,7 @@ a Mac, and the Paste of the menus use the designer's own last copy, which
 every tab of the designer shares: the browser never asks for a permission
 to read the clipboard.
 
-![The menu of a right click on the title bar](designer/copy-context-menu-canvas.png)
+![The menu of a right click on the canvas](designer/copy-context-menu-canvas.png)
 
 ## Comments
 
@@ -273,7 +272,7 @@ comment and reply keeps its author. The Comments panel lists them (open,
 resolved, or all; this screen or all screens); click one to jump to its
 pin. Threads take replies, and can be resolved and opened again.
 
-![A comment pinned to the status in the title bar, with a reply](designer/comments.png)
+![A comment pinned to the status at the top of a screen, with a reply](designer/comments.png)
 
 ## Files and exports
 
@@ -285,8 +284,8 @@ the import finds broom's components in it, and keeps each only where it
 draws exactly what was captured; the rest is text.
 
 **Export → Brief** writes a Markdown file for whoever builds the screens.
-It puts the changes to the components first, block by block: *Change Title
-bar (`internal/shell/frame.go: App.titleBar`): affects 31 screens*, then
+It puts the changes to the components first, block by block: *Change
+Masthead (`internal/shell/frame.go: App.masthead`): affects 35 screens*, then
 for each changed block the Go code that draws it and the change in cells
 (*offset −3,±0 cells, anchored right*; a width, a style, words). Then each
 screen: its text as a terminal shows it, the overrides of its instances
@@ -361,30 +360,32 @@ To add a screen to those the designer opens with, put its name (a name of
 ## The design file
 
 A design file is JSON; `tools/designer/design.schema.json` is its JSON
-Schema. Version 6:
+Schema. Version 7:
 
 ```json
 {
  "format": "broom-design",
- "version": 6,
+ "version": 7,
  "title": "broom screens",
  "theme": "dark",
  "base": "…",
  "components": [
-  { "id": "k-titlebar", "name": "Title bar", "code": "internal/shell/frame.go: App.titleBar", "builtin": true,
-    "root": { "id": "bar", "type": "container", "layout": "absolute", "sizeW": "fixed", "w": 80, "h": 1, "children": [
-      { "id": "left", "type": "container", "layout": "row", "anchor": "left", "children": [
-        { "id": "brand", "type": "text", "text": " BROOM ", "style": "band", "code": "internal/shell/frame.go: App.titleBar — th.Band(…)" } ] },
-      { "id": "right", "type": "container", "layout": "row", "anchor": "right", "padding": [0, 1, 0, 0], "children": [ "…" ] } ] } }
+  { "id": "k-masthead", "name": "Masthead", "code": "internal/shell/frame.go: App.masthead", "builtin": true,
+    "root": { "id": "mast", "type": "container", "layout": "column", "sizeW": "fixed", "w": 80, "children": [
+      { "id": "top", "type": "container", "layout": "absolute", "padding": [0, 2, 0, 2], "sizeW": "fill", "h": 1, "children": [
+        { "id": "left", "type": "container", "layout": "row", "anchor": "left", "children": [
+          { "id": "brand", "type": "text", "text": " BROOM ", "style": "band", "code": "internal/shell/frame.go: topRow — th.Band(…)" } ] },
+        { "id": "right", "type": "container", "layout": "row", "anchor": "right", "children": [ "…" ] } ] },
+      { "id": "facts", "type": "container", "layout": "column", "padding": [1, 0, 0, 2], "repeat": true, "children": [ "…" ] } ] } }
  ],
  "screens": [
   { "id": "s1", "name": "uninstall-02-applications", "cols": 80, "rows": 24, "source": "docs/screens/uninstall-02-applications.txt",
     "nodes": [
-     { "id": "uninstall-02-applications-41", "type": "instance", "component": "k-titlebar", "x": 0, "y": 0, "w": 80, "h": 1,
-       "content": { "title": { "text": "UNINSTALL APPLICATIONS" }, "status": { "text": "11 APPLICATIONS" } },
+     { "id": "uninstall-02-applications-1", "type": "instance", "component": "k-masthead", "x": 0, "y": 1, "w": 80, "h": 1,
+       "content": { "title": { "text": "UNINSTALL APPLICATIONS" }, "status": { "text": "11 APPLICATIONS" }, "facts": { "hidden": true } },
        "overrides": { "status": { "x": 2 } } }
     ],
-    "comments": [ { "id": "c1", "anchor": { "node": "uninstall-02-applications-41/right/status" }, "resolved": false,
+    "comments": [ { "id": "c1", "anchor": { "node": "uninstall-02-applications-1/top/right/status" }, "resolved": false,
       "thread": [ { "id": "m1", "author": "Ann", "text": "Status further in?", "at": "2026-12-14T11:00:00.000Z" } ] } ] }
  ],
  "assets": { "a-02-review": { "cols": 80, "rows": 24, "source": "docs/screens/02-review.txt", "ansi": "…" } }
@@ -404,7 +405,7 @@ Schema. Version 6:
 
 A designer refuses a file of a newer `version` than its own, and says why
 when a file is not a design. An older file is brought forward when it is
-opened (the next save writes version 6):
+opened (the next save writes version 7):
 
 - **1 → 4**: as the designer of version 4 did (`js/legacy.js`): the logo
   goes, the masthead loses its rule, badges move to the right edge, broom's
@@ -419,3 +420,17 @@ opened (the next save writes version 6):
   anchor and gets **Top**; the parts the import made of broom's screens
   take the constraints broom's layout gives them, as an import of today
   does. Nothing of the design's own changes.
+- **6 → 7**: the Title bar is gone; the Masthead is the top of every
+  screen, its top row what the Title bar drew and its facts what the
+  Masthead of before drew. Every instance of the Title bar (on a screen,
+  in a container, in a component of the design's own, on the clipboard)
+  becomes one of the Masthead with the words it showed, its facts
+  hidden, its overrides kept (the sandbox badge is the sandbox chip);
+  every instance of the Masthead of before becomes one with its facts
+  and no top row. The comments on either, or on their blocks, stay on
+  the same blocks of the Masthead (`…/right/status` is
+  `…/top/right/status`). Update to current broom then puts the owner's
+  overrides and comments of the Title bar on today's masthead, a row
+  lower. `test/migrate.test.js` opens designs saved by the designers of
+  versions 4 and 6 (`test/fixtures`), and one of 6 made version 5, and
+  checks that nothing of their own is lost.

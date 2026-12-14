@@ -1,4 +1,5 @@
- BROOM  · ОЧИСТКА ОТ МУСОРА                                               ПЕСОЧНИЦА · ПОДТВЕРЖДЕНИЕ
+
+   BROOM  · ОЧИСТКА ОТ МУСОРА                                          ПОДТВЕРЖДЕНИЕ ·  ПЕСОЧНИЦА
 
   ОЧИСТИТЬ 21 ОБЪЕКТ · ≈ 83 МБ
 
@@ -17,12 +18,11 @@
      94 КБ  ~/Library/Logs/Example Editor
      41 КБ  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
     2,2 МБ  ~/Library/Caches/com.apple.Safari/WebKitCache
-    1,5 МБ  ~/Library/Caches/Firefox/Profiles/abc.default
-     12 МБ  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
-  Показаны 1–11 из 21. Прокручивайте стрелками, чтобы увидеть все.
+  Показаны 1–9 из 21. Прокручивайте стрелками, чтобы увидеть все.
 
   ┌─────────────┐   ┌──────────┐
   │ y  ОЧИСТИТЬ │   │ n  НАЗАД │
   └─────────────┘   └──────────┘
 
-  y  да, очистить   n/esc  назад   ?  справка
+   y  да, очистить   n/esc  назад   ?  справка
+

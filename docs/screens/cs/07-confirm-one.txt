@@ -1,4 +1,5 @@
- BROOM  · ČIŠTĚNÍ ODPADU                                  PÍSKOVIŠTĚ · POTVRDIT
+
+   BROOM  · ČIŠTĚNÍ ODPADU                             POTVRDIT ·  PÍSKOVIŠTĚ
 
   VYČISTIT 1 POLOŽKU · ≈ 5,3 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  ano, vyčistit   n/esc  zpět   ?  nápověda
 
-
-  y  ano, vyčistit   n/esc  zpět   ?  nápověda

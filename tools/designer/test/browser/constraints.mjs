@@ -45,8 +45,8 @@ await page.mouse.move(cb.x + cb.width / 2 + 40 * cell.w, cb.y + cb.height / 2 + 
 await page.mouse.up(); await sleep(300);
 const sizes = await D(() => { const B = window.BroomDesigner; const p = B.place(); const s = B.state.doc.screens.find(x => x.id === B.state.screenId); return [p.cols, p.rows, s.cols, s.rows]; });
 check('preview at 120×36, the screen stays 80×24 (' + sizes + ')', sizes.join() === '120,36,80,24');
-const where = await D(() => { const B = window.BroomDesigner; const L = B.layout(); const f = c => L.tops.find(r => r.comp === c).rect; return { bar: f('k-titlebar'), keys: f('k-keyhints'), buttons: f('k-buttons') }; });
-check('title bar stretches, keys and buttons stay at the bottom (' + JSON.stringify(where) + ')', where.bar.w === 120 && where.keys.y === 35 && where.buttons.y === 31);
+const where = await D(() => { const B = window.BroomDesigner; const L = B.layout(); const f = c => L.tops.find(r => r.comp === c).rect; return { bar: f('k-masthead'), keys: f('k-keyhints'), buttons: f('k-buttons') }; });
+check('the masthead stretches, keys and buttons stay at the bottom (' + JSON.stringify(where) + ')', where.bar.w === 120 && where.keys.y === 34 && where.buttons.y === 30);
 await page.screenshot({ path: out + '/confirm-120x36-live-resize.png' });
 
 // Pin lines of the buttons.

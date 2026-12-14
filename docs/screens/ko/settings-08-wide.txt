@@ -1,8 +1,5 @@
 
- 홈        ~ · 샌드박스
- 볼륨      494 GB 중 163 GB 사용 가능
- 최근 실행 아직 없음
- 현재      설정 ·
+   BROOM  · 설정                                                                                             샌드박스
 
   설정
   ~/Library/Application Support/broom/config.json에 저장됨
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  위로   ↓/j  아래로   ←/→  변경   esc  뒤로   ?  도움말
+
+
+   ↑/k  위로   ↓/j  아래로   ←/→  변경   esc  뒤로   ?  도움말
+

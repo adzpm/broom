@@ -1,4 +1,5 @@
- BROOM  · DİSK KULLANIMI                                  KORUMALI ALAN · BİTTİ
+
+   BROOM  · DİSK KULLANIMI                             BİTTİ ·  KORUMALI ALAN
 
   BİTTİ · ≈ 252 MB Çöp Sepeti'ne
 
@@ -19,6 +20,5 @@
 
 
 
+   esc  geri   ?  yardım
 
-
-  esc  geri   ?  yardım

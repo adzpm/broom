@@ -86,7 +86,7 @@ const newIds = (before, after) => [...after].filter((i) => !before.has(i)).map((
 test('adding one block to a component adds one, in its own view and for every kind of block', async (t) => {
   if (skip(t)) return;
   await fresh();
-  for (const name of ['Title bar', 'Masthead', 'Key hints', 'Big buttons', 'Cursor band']) {
+  for (const name of ['Masthead', 'Key hints', 'Big buttons', 'Cursor band']) {
     await clickOn('#components li .name', name);
     for (const kind of ['Text', 'Container', 'Row (stack)', 'Column (stack)']) {
       const before = allIds(await saved());
@@ -109,21 +109,22 @@ test('adding a block to a component entered on a screen: once per screen, or on 
   if (skip(t)) return;
   await fresh();
   await tab('01-home');
-  // The masthead: a click selects it, a double click goes in.
-  await clickCell(3, 2);
-  await dblCell(3, 2);
+  // The masthead: a click selects it, a double click goes in (to its
+  // top row, on every screen).
+  await clickCell(3, 1);
+  await dblCell(3, 1);
   let before = allIds(await saved());
   await clickOn('#palette button', 'Text');
   let doc = await saved();
   let made = new Set(newIds(before, allIds(doc)));
   assert.equal(made.size, 1);
-  for (const name of ['01-home', 'dupes-01-home', '16-confirm-wide', 'settings-08-wide']) {
+  for (const name of ['01-home', 'dupes-01-home', '16-confirm-wide', 'settings-08-wide', '02-review']) {
     assert.equal(drawn(doc, screen(doc, name), made), 1, name + ': the masthead has it once');
   }
   // This screen only.
   await clickOn('#mode-bar button', 'This screen only');
-  await clickCell(3, 2);
-  await dblCell(3, 2);
+  await clickCell(3, 1);
+  await dblCell(3, 1);
   before = allIds(await saved());
   await clickOn('#palette button', 'Text');
   doc = await saved();
@@ -143,13 +144,15 @@ async function paste(mod) { await pg.key('v', [mod]); await sleep(300); }
 
 for (const mod of ['Meta', 'Control']) {
   const keyName = mod === 'Meta' ? '⌘' : 'Ctrl';
-  test(`${keyName}C ${keyName}V of a block inside the title bar pastes it onto the screen, never into the component`, async (t) => {
+  test(`${keyName}C ${keyName}V of a block inside the masthead pastes it onto the screen, never into the component`, async (t) => {
     if (skip(t)) return;
     await fresh();
     await tab('02-review');
-    await clickCell(70, 0);
-    await dblCell(70, 0);
-    await dblCell(70, 0);
+    // The masthead, its top row, its right group, the status.
+    await clickCell(60, 1);
+    await dblCell(60, 1);
+    await dblCell(60, 1);
+    await dblCell(60, 1);
     assert.deepEqual(await selection(), ['Status']);
     const before = await saved();
     await copy(mod);
@@ -159,14 +162,14 @@ for (const mod of ['Meta', 'Control']) {
     const pasted = () => screen(doc, '02-review').nodes.filter((n) => n.type === 'text' && n.text === 'SCANNED IN 0.0S');
     assert.equal(pasted().length, 1, 'one copy, on the screen: ' + JSON.stringify(pasted()) + ' ' + await status());
     let rs = C.flatten(C.layoutScreen(screen(doc, '02-review'), doc.components));
-    assert.deepEqual([rs.find((r) => r.def === pasted()[0]).rect.x, rs.find((r) => r.def === pasted()[0]).rect.y], [65, 1], 'a cell right and down of the original');
-    assert.notDeepEqual(await pg.eval('BroomDesigner.state.sel'), ['02-review-1/right/status'], 'what is pasted is selected');
+    assert.deepEqual([rs.find((r) => r.def === pasted()[0]).rect.x, rs.find((r) => r.def === pasted()[0]).rect.y], [52, 2], 'a cell right and down of the original');
+    assert.notDeepEqual(await pg.eval('BroomDesigner.state.sel'), ['02-review-1/top/right/status'], 'what is pasted is selected');
     assert.equal((await selection()).length, 1);
     await paste(mod);
     doc = await saved();
     assert.equal(pasted().length, 2, 'a second paste, a second copy');
     rs = C.flatten(C.layoutScreen(screen(doc, '02-review'), doc.components));
-    assert.deepEqual(pasted().map((n) => rs.find((r) => r.def === n).rect.y).sort(), [1, 2], 'not over the first');
+    assert.deepEqual(pasted().map((n) => rs.find((r) => r.def === n).rect.y).sort(), [2, 3], 'not over the first');
     await tab('05-help');
     await paste(mod);
     doc = await saved();
@@ -188,7 +191,7 @@ test('an instance copied and pasted while selected goes next to it, linked', asy
   if (skip(t)) return;
   await fresh();
   await tab('02-review');
-  await clickCell(30, 21);
+  await clickCell(30, 20);
   assert.deepEqual(await selection(), ['Totals']);
   const before = await saved();
   await copy('Meta');
@@ -224,8 +227,8 @@ test('a multi-selection keeps its blocks where they were to each other', async (
   if (skip(t)) return;
   await fresh();
   await tab('08-confirm');
-  await clickCell(4, 8);
-  const second = await cell(6, 10);
+  await clickCell(4, 9);
+  const second = await cell(6, 11);
   await pg.click(second.x, second.y, { modifiers: 8 });
   assert.equal((await selection()).length, 2);
   await copy('Meta');
@@ -237,7 +240,7 @@ test('a multi-selection keeps its blocks where they were to each other', async (
   const made = s.nodes.filter((n) => /Removed permanently|12 MB/.test(n.text || '') && rs.find((r) => r.def === n));
   assert.equal(made.length >= 2, true);
   const pts = made.map((n) => rs.find((r) => r.def === n).rect);
-  const a = pts.find((r) => r.y === 8), b = pts.find((r) => r.y === 10);
+  const a = pts.find((r) => r.y === 9), b = pts.find((r) => r.y === 11);
   assert.ok(a && b, 'the rows of the copy: ' + JSON.stringify(pts));
 });
 
@@ -289,7 +292,7 @@ test('a click then a drag at once moves the block (not a double click)', async (
   const s = screen(doc, '02-review');
   const rs = C.flatten(C.layoutScreen(s, doc.components));
   const n = s.nodes.find((x) => /System junk/.test(x.text || ''));
-  assert.deepEqual([rs.find((r) => r.def === n).rect.x, rs.find((r) => r.def === n).rect.y], [8, 16]);
+  assert.deepEqual([rs.find((r) => r.def === n).rect.x, rs.find((r) => r.def === n).rect.y], [8, 15]);
 });
 
 test('after a list of the panel, ⌘C copies the selected block', async (t) => {
@@ -307,8 +310,8 @@ test('an instance and a block of the screen wrap in a container and unwrap, draw
   if (skip(t)) return;
   await fresh();
   await tab('08-confirm');
-  await clickCell(4, 8);
-  const head = await cell(4, 2);
+  await clickCell(4, 9);
+  const head = await cell(4, 3);
   await pg.click(head.x, head.y, { modifiers: 8 });
   assert.equal((await selection()).length, 2);
   const before = await saved();
@@ -369,13 +372,13 @@ test('Enter goes into a block, Esc comes out, Delete and undo', async (t) => {
   if (skip(t)) return;
   await fresh();
   await tab('02-review');
-  await clickCell(30, 0);
-  assert.deepEqual(await selection(), ['Title bar']);
+  await clickCell(30, 1);
+  assert.deepEqual(await selection(), ['Masthead']);
   await pg.key('Enter');
   assert.equal((await selection()).length, 1);
-  assert.notDeepEqual(await selection(), ['Title bar']);
+  assert.notDeepEqual(await selection(), ['Masthead']);
   await pg.key('Escape');
-  assert.deepEqual(await selection(), ['Title bar']);
+  assert.deepEqual(await selection(), ['Masthead']);
   await clickCell(4, 14);
   await pg.key('Backspace');
   let doc = await saved();

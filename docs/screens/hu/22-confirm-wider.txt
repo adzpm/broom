@@ -1,4 +1,5 @@
- BROOM  · SZEMÉT ELTAKARÍTÁSA                                                HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA                                           MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   21 ELEM TÖRLÉSE · ≈ 83 MB
 
@@ -17,12 +18,11 @@
      94 kB  ~/Library/Logs/Example Editor
      41 kB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
     2,2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
-    1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
-     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
-  21 közül 1–11 látható. A nyilakkal görgetve mind megnézheti.
+  21 közül 1–9 látható. A nyilakkal görgetve mind megnézheti.
 
   ┌────────────────┐   ┌───────────┐
   │ y  TÖRLÉS MOST │   │ n  VISSZA │
   └────────────────┘   └───────────┘
 
-  y  igen, törlés   n/esc  vissza   ?  súgó
+   y  igen, törlés   n/esc  vissza   ?  súgó
+

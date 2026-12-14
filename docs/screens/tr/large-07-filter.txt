@@ -1,4 +1,5 @@
- BROOM  · BÜYÜK VE ESKİ DOSYALAR              KORUMALI ALAN · 0,0 SN'DE TARANDI
+
+   BROOM  · BÜYÜK VE ESKİ DOSYALAR         0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
  ◻ ▾ Video                                                       1 öğe     15 MB
  ◻      3,7y  ~/Downloads/[draft] cut*.mp4                                 15 MB
@@ -6,8 +7,6 @@
  ◻      2,5y  ~/Downloads/ubuntu-24.04-desktop.iso                        157 MB
  ◻ ▾ Yükleyici                                                   1 öğe    115 MB
  ◻     bugün  ~/Downloads/Zoom.pkg                                        115 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
  / downloads
 
-  enter  filtreyi koru   esc  filtreyi temizle
+   enter  filtreyi koru   esc  filtreyi temizle
+

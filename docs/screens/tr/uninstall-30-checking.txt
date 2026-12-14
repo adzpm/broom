@@ -1,8 +1,9 @@
- BROOM  · KALDIR › EXAMPLE EDİTOR                  KORUMALI ALAN · DENETLENİYOR
+
+   BROOM  · KALDIR › EXAMPLE EDİTOR             DENETLENİYOR ·  KORUMALI ALAN
 
   15 ÖĞE DENETLENİYOR   diskte hiçbir şey değişmez
 
-  ██▎█████████████████████████████████████████████████████████████████████
+  ██▍█████████████████████████████████████████████████████████████████████
 
   0 öğenin içine, birlikte gitmemesi gerekenler için bakıldı
 
@@ -19,6 +20,5 @@
 
 
 
+   esc  durdur   ?  yardım
 
-
-  esc  durdur   ?  yardım

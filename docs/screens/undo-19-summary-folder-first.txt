@@ -1,4 +1,5 @@
- BROOM  · UNDO                                                   SANDBOX · DONE
+
+   BROOM  · UNDO                                              DONE ·  SANDBOX
 
   DONE · ≈ 4.1 kB put back
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  back to the list   esc  back   ?  help
 
-
-  enter  back to the list   esc  back   ?  help

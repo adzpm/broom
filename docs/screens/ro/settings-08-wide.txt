@@ -1,8 +1,5 @@
 
- ACASĂ  ~ · SANDBOX
- VOLUM  163 GB libere din 494 GB
- ULTIMA încă nu
- ACUM   Setări ·
+   BROOM  · SETĂRI                                                                                            SANDBOX
 
   SETĂRI
   Salvat în ~/Library/Application Support/broom/config.json
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  sus   ↓/j  jos   ←/→  schimbă   esc  înapoi   ?  ajutor
+
+
+   ↑/k  sus   ↓/j  jos   ←/→  schimbă   esc  înapoi   ?  ajutor
+

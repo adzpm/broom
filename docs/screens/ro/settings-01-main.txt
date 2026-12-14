@@ -1,4 +1,5 @@
- BROOM  · SETĂRI                                                        SANDBOX
+
+   BROOM  · SETĂRI                                                    SANDBOX
 
   SETĂRI
   Salvat în ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   ↑/k  sus   ↓/j  jos   ←/→  schimbă   esc  înapoi   ?  ajutor
 
-
-  ↑/k  sus   ↓/j  jos   ←/→  schimbă   esc  înapoi   ?  ajutor

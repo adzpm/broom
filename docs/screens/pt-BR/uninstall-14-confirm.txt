@@ -1,4 +1,5 @@
- BROOM  · DESINSTALAR › EXAMPLE EDITOR                     SIMULADO · CONFIRMAR
+
+   BROOM  · DESINSTALAR › EXAMPLE EDITOR                CONFIRMAR ·  SIMULADO
 
   LIMPAR 15 ITENS · ≈ 32 MB
 
@@ -13,12 +14,11 @@
      22 MB  p/ Lixo  /sandbox/Applications/Example Editor.app
      41 KB  p/ Lixo  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  p/ Lixo  ~/Library/Caches/com.example.editor
-    5,2 MB  p/ Lixo  ~/Library/Caches/com.example.editor.ShipIt
-    4,1 KB  p/ Lixo  ~/Library/Preferences/com.example.editor.plist
-  Mostrando de 1 a 5 de 15. Use as setas para ver todos.
+  Mostrando de 1 a 3 de 15. Use as setas para ver todos.
 
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │
   └─────────────────┘   └───────────┘
 
-  y  sim, limpar   n/esc  voltar   ?  ajuda
+   y  sim, limpar   n/esc  voltar   ?  ajuda
+

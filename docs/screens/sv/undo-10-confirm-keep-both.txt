@@ -1,4 +1,5 @@
- BROOM  · ÅNGRA                                             SANDLÅDA · BEKRÄFTA
+
+   BROOM  · ÅNGRA                                        BEKRÄFTA ·  SANDLÅDA
 
   LÄGG TILLBAKA 2 OBJEKT · ≈ 3,5 MB
   ! 1 objekt har något annat på den ursprungliga sökvägen nu och läggs bredvid
@@ -19,6 +20,5 @@
 
 
 
+   y  ja, lägg tillbaka   n/esc  gå tillbaka   b  båda / lämna   ?  hjälp
 
-
-  y  ja, lägg tillbaka   n/esc  gå tillbaka   b  båda / lämna   ?  hjälp

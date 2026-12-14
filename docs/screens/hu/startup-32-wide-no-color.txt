@@ -1,8 +1,6 @@
 
- OTTHON   ~ · HOMOKOZÓ
- KÖTET    163 GB szabad ennyiből: 494 GB
- LEGUTÓBB még nem volt
- MOST     Indítási elemek · 24 elem · beolvasva 0,0 mp alatt
+   BROOM  · INDÍTÁSI ELEMEK                                              24 ELEM · BEOLVASVA 0,0 MP ALATT ·  HOMOKOZÓ
+
  ◻ ▾ Saját indítóügynökök                              1 elem│   com.example.cloud · indítóügynök minden felhasználónak
  ·     com.example.cloud                         CÍMKEÜTKÖZÉS│   · fut (pid: 4713)
  · ▾ Indítóügynökök minden felhasználónak              1 elem│   Futtatja    /Library/Application Support/Example/cloud
@@ -30,7 +28,9 @@
                                                              │
                                                              │
                                                              │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   szűrő: example.cloud (esc törli)
 
-  d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ?  súgó
+   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ?  súgó
+

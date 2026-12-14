@@ -7,7 +7,7 @@
   "required": ["format", "version", "screens"],
   "properties": {
     "format": { "const": "broom-design" },
-    "version": { "type": "integer", "minimum": 1, "maximum": 6, "description": "6 since blocks have constraints in both axes (anchor, anchorV); 5 since screens and components are trees of blocks (containers, text, instances with content and overrides); 4 since broom's parts are components; 3 since the masthead held the keys and a badge stands at the right edge of its row; 2 since broom has no logo. A file of an older version is read and brought up to 6 (js/doc.js, through js/legacy.js for 1 to 4). A newer file is refused by an older designer." },
+    "version": { "type": "integer", "minimum": 1, "maximum": 7, "description": "7 since the Masthead is the top of every screen and the Title bar is gone; 6 since blocks have constraints in both axes (anchor, anchorV); 5 since screens and components are trees of blocks (containers, text, instances with content and overrides); 4 since broom's parts are components; 3 since the masthead held the keys and a badge stands at the right edge of its row; 2 since broom has no logo. A file of an older version is read and brought up to 7 (js/doc.js, through js/legacy.js for 1 to 4). A newer file is refused by an older designer." },
     "title": { "type": "string" },
     "theme": { "enum": ["dark", "light"], "description": "Which of the two Bristle themes the screens are drawn in." },
     "created": { "type": "string", "format": "date-time" },

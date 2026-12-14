@@ -1,9 +1,8 @@
- BROOM  · INDÍTÁSI ELEMEK           HOMOKOZÓ · 24 ELEM · BEOLVASVA 0,0 MP ALATT
+
+   BROOM  · INDÍTÁSI ELEMEK      24 ELEM · BEOLVASVA 0,0 MP ALATT ·  HOMOKOZÓ
 
  ◻ ▾ Saját indítóügynökök                                                 1 elem
  ◻     com.example.updater                                              LETILTVA
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…
 
-  d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ? …
+   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ?…
+

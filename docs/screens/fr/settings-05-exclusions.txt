@@ -1,4 +1,5 @@
- BROOM  · RÉGLAGES                                     BAC À SABLE · ENREGISTRÉ
+
+   BROOM  · RÉGLAGES                                ENREGISTRÉ ·  BAC À SABLE
 
   EXCLUSIONS
 
@@ -19,6 +20,5 @@
 
 
 
+   a  ajouter   d  retirer   esc  retour   ?  aide
 
-
-  a  ajouter   d  retirer   esc  retour   ?  aide

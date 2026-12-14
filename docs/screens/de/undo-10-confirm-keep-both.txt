@@ -1,4 +1,5 @@
- BROOM  · RÜCKGÄNGIG                                       SANDBOX · BESTÄTIGEN
+
+   BROOM  · RÜCKGÄNGIG                                  BESTÄTIGEN ·  SANDBOX
 
   3 OBJEKTE ZURÜCKLEGEN · ≈ 19 MB
   ! 1 Objekt hat am ursprünglichen Pfad jetzt etwas anderes und wird daneben
@@ -19,6 +20,5 @@
 
 
 
+   y  ja, zurücklegen   n/esc  zurück   b  beide / belassen   ?  Hilfe
 
-
-  y  ja, zurücklegen   n/esc  zurück   b  beide / belassen   ?  Hilfe

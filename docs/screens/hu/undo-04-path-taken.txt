@@ -1,12 +1,11 @@
- BROOM  · VISSZAVONÁS                                     HOMOKOZÓ · 1 FUTTATÁS
+
+   BROOM  · VISSZAVONÁS                                1 FUTTATÁS ·  HOMOKOZÓ
 
  ◻ ▾ 2026-12-14 12:00:15 · junk                                 2 elem    3,5 MB
  ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2,6 MB
  ◻     ~/.m2/repository/org                          AZ ÚTVONAL FOGLALT   922 kB
  ◻ ▾ Véglegesen törölve                NEM ÁLLÍTHATÓ VISSZA    21 elem     83 MB
  ◻   ▸ 2026-12-14 12:00:15 · junk                              21 elem     83 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 bájt   2 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE
 
-  space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó
+   space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó
+

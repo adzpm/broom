@@ -1,4 +1,5 @@
- BROOM  · NASTAVENÍ                                                  PÍSKOVIŠTĚ
+
+   BROOM  · NASTAVENÍ                                              PÍSKOVIŠTĚ
 
   NASTAVENÍ
   Uloženo v ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   enter  uložit   esc  zrušit
 
-
-  enter  uložit   esc  zrušit

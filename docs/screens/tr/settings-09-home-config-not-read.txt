@@ -1,8 +1,10 @@
 
- EV      ~ · KORUMALI ALAN
- DİSK    494 GB içinde 163 GB boş
- SON KEZ henüz yok
- AYAR    ~/Library/Application Support/broom/config.json
+   BROOM                                                        KORUMALI ALAN
+
+  EV      ~
+  DİSK    494 GB içinde 163 GB boş
+  SON KEZ henüz yok
+  AYAR    ~/Library/Application Support/broom/config.json
 
   01  Artık temizliği
       Önbellekler, günlükler, Çöp Sepeti, tarayıcı verileri ve geliştirici artı…
@@ -13,12 +15,10 @@
   06  Disk kullanımı
   07  Geri al
 
-  Yapılandırma: ~/Library/Application Support/broom/config.json (0 istisna, 0
-  kural kapalı)
   ! yapılandırmadaki bir ayarın değeri broom'un kullanamayacağı türden: rules: …
   ! yapılandırmada bilinmeyen ayar: "exlude"
   ! Yapılandırmanın bir kısmı okunamadı: düzelene kadar komut satırı hiçbir şey…
 
 
+   ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık
 
-  ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

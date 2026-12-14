@@ -1,8 +1,5 @@
 
- DOSSIER  ~ · BAC À SABLE
- VOLUME   163 Go libres sur 494 Go
- DERNIER  aucun
- EN COURS Annuler · confirmer
+   BROOM  · ANNULER                                                                                              CONFIRMER ·  BAC À SABLE
 
   RESTAURER 2 ÉLÉMENTS · ≈ 3,5 Mo
   ! 1 élément a maintenant autre chose à son chemin d'origine et sera mis à côté sous un nouveau nom. Appuyez sur b pour le laisser à la
@@ -31,4 +28,7 @@
 
 
 
-  y  oui, restaurer   n/esc  revenir   b  laisser Corbeille   ?  aide
+
+
+   y  oui, restaurer   n/esc  revenir   b  laisser Corbeille   ?  aide
+

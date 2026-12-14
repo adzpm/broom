@@ -1,7 +1,6 @@
- BROOM  · STARTOBJEKT                       SANDLÅDA · 24 OBJEKT · LÄST PÅ 0,0S
 
- · ▾ Startobjekt                                                        4 objekt
- ·     Example                                                                PÅ
+   BROOM  · STARTOBJEKT                  24 OBJEKT · LÄST PÅ 0,0S ·  SANDLÅDA
+
  ·     ExampleHelper                                                          PÅ
  ·     Notes Plus                                             AV I INSTÄLLNINGAR
  ·     OldTool                                                            TRASIG
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Sandlåda: Systeminställningar öppnas inte härifrån.
 
-  d  inaktivera   e  aktivera   x  ta bort trasiga   enter  detaljer   ?  hjälp
+   d  inaktivera   e  aktivera   x  ta bort trasiga   enter  detaljer   ?  hjälp
+

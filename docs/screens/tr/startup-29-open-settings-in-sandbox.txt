@@ -1,7 +1,6 @@
- BROOM  · BAŞLANGIÇ ÖĞELERİ           KORUMALI ALAN · 24 ÖĞE · 0,0 SN'DE OKUNDU
 
- · ▾ Oturum açma öğeleri                                                   4 öğe
- ·     Example                                                              AÇIK
+   BROOM  · BAŞLANGIÇ ÖĞELERİ      24 ÖĞE · 0,0 SN'DE OKUNDU ·  KORUMALI ALAN
+
  ·     ExampleHelper                                                        AÇIK
  ·     Notes Plus                                              AYARLAR'DA KAPALI
  ·     OldTool                                                             BOZUK
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Korumalı alan: Sistem Ayarları buradan açılmaz.
 
-  d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntıl…
+   d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntı…
+

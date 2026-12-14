@@ -1,4 +1,5 @@
- BROOM  · NASTAVENÍ                                        PÍSKOVIŠTĚ · ULOŽENO
+
+   BROOM  · NASTAVENÍ                                   ULOŽENO ·  PÍSKOVIŠTĚ
 
   VÝJIMKY
 
@@ -19,6 +20,5 @@
 
 
 
+   y  nechránit   n  ponechat
 
-
-  y  nechránit   n  ponechat

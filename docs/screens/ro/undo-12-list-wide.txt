@@ -1,8 +1,6 @@
 
- ACASĂ  ~ · SANDBOX
- VOLUM  163 GB libere din 494 GB
- ULTIMA încă nu
- ACUM   Anulare · 1 rulare
+   BROOM  · ANULARE                                                                               1 RULARE ·  SANDBOX
+
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                  1 element    4,1 MB│   Rularea din 2026-12-14 12:00:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Mutate 1 element în Coș, 4,1 MB. Încă
@@ -30,7 +28,9 @@
                                                                          │
                                                                          │
                                                                          │
+                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   SELECTATE 1 DIN 1 RESTAURABIL
 
-  space  selectează   enter  extinde   u  restaurează selecția   ?  ajutor
+   space  selectează   enter  extinde   u  restaurează selecția   ?  ajutor
+

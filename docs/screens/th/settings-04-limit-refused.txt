@@ -1,4 +1,5 @@
- BROOM  · การตั้งค่า                                                      แซนด์บ็อกซ์
+
+   BROOM  · การตั้งค่า                                                  แซนด์บ็อกซ์
 
   การตั้งค่า
   บันทึกใน ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   enter  บันทึก   esc  ยกเลิก
 
-
-  enter  บันทึก   esc  ยกเลิก

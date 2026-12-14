@@ -1,24 +1,24 @@
- BROOM  · STARTUP ITEMS                       SANDBOX · 24 ITEMS · READ IN 0.0S
+
+   BROOM  · STARTUP ITEMS                  24 ITEMS · READ IN 0.0S ·  SANDBOX
 
   KEYS
 
-   d       disable                        /       filter
-   e       enable                         o       open System Settings
-   x       remove broken/empty            r       scan again
-   enter   details                        esc     back
-   ?       help
-                                          q       quit
+   d       disable                        a       select all of yours
+   e       enable                         n       select none
+   x       remove broken/empty            /       filter
+   enter   details                        o       open System Settings
+   ?       help                           r       scan again
+                                          esc     back
    ↑/k     up
-   ↓/j     down                           ctrl+c  quit at any time
+   ↓/j     down                           q       quit
    pgup    page up
-   pgdn    page down
+   pgdn    page down                      ctrl+c  quit at any time
    g       top
    G       bottom
    →/l     open
    ←/h     close
 
    space   select
-   a       select all of yours
-   n       select none
 
-  ?  or  esc  closes help
+   ?  or  esc  closes help
+

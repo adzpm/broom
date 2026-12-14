@@ -1,4 +1,5 @@
- BROOM  · SZEMÉT ELTAKARÍTÁSA                                   HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA                              ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
  ◧ ▾ Rendszerszemét                                                                14 elem     42 MB
  ◧   ▸ Alkalmazások gyorsítótárai                                                   8 elem     36 MB
@@ -13,8 +14,6 @@
  ◻   ▸ Chrome munkamenetek                                             ÓVATOSAN     1 elem    205 kB
  ◼   ▸ Firefox gyorsítótár                                                          1 elem    1,5 MB
  ◻   ▸ Firefox sütik                                                   ÓVATOSAN     1 elem    156 kB
- ◧ ▾ Fejlesztés                                                                    14 elem     61 MB
- ◼   ▸ Xcode DerivedData                                                            2 elem     16 MB
 ────────────────────────────────────────────────────────────────────────────────────────────────────
   Rendszerszemét
   14 elem, 42 MB, 4 szabályban
@@ -25,4 +24,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   KIJELÖLVE: 21 / 39
 
-  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+

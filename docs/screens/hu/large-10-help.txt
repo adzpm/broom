@@ -1,24 +1,24 @@
- BROOM  · NAGY ÉS RÉGI FÁJLOK       HOMOKOZÓ · TÍPUS SZERINT, A LEGNAGYOBB ELÖL
+
+   BROOM  · NAGY ÉS RÉGI FÁJLOK  TÍPUS SZERINT, A LEGNAGYOBB ELÖL ·  HOMOKOZÓ
 
   BILLENTYŰK
 
-   space   kijelölés                      r       újraellenőrzés
-   /       szűrő                          esc     vissza
-   c       kijelölt törlése
-   s       rendezés                       enter   kibontás
-   v       nézet                          o       Finderben
-   ?       súgó                           t       határok állítása
-
-   ↑/k     fel                            q       kilépés
+   space   kijelölés                      a       javasoltak
+   /       szűrő                          n       kijelölés vége
+   c       kijelölt törlése               r       újraellenőrzés
+   s       rendezés                       esc     vissza
+   v       nézet
+   ?       súgó                           enter   kibontás
+                                          o       Finderben
+   ↑/k     fel                            t       határok állítása
    ↓/j     le
-   pgup    lap fel                        ctrl+c  kilépés bármikor
+   pgup    lap fel                        q       kilépés
    pgdn    lap le
-   g       a tetejére
+   g       a tetejére                     ctrl+c  kilépés bármikor
    G       az aljára
    →/l     megnyitás
    ←/h     bezárás
 
-   a       javasoltak
-   n       kijelölés vége
 
-  ?  vagy  esc  bezárja a súgót
+   ?  vagy  esc  bezárja a súgót
+

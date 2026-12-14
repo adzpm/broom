@@ -1,4 +1,4 @@
- BROOM                                                                HOMOKOZÓ
+   BROOM                                                            HOMOKOZÓ
 
   03  Nagy és régi fájlok                                              ↑ még 2
   04  Duplikált fájlok
@@ -9,4 +9,4 @@
 
   Beállítások: nincsenek
 
-  ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés
+   ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilép…

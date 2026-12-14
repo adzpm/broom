@@ -1,4 +1,5 @@
- BROOM  · ODINSTALOWANIE › EXAMPLE EDITOR               PIASKOWNICA · POTWIERDŹ
+
+   BROOM  · ODINSTALOWANIE › EXAMPLE EDITOR          POTWIERDŹ ·  PIASKOWNICA
 
   WYCZYŚĆ 15 ELEMENTÓW · ≈ 32 MB
 
@@ -13,12 +14,11 @@
     614 KB  do Kosza  ~/Library/Containers/com.example.editor
      12 KB  do Kosza  ~/Library/Saved Applic…ate/com.example.editor.savedState
      82 KB  do Kosza  ~/Library/HTTPStorages/com.example.editor
-    4,1 KB  do Kosza  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 KB  do Kosza  ~/Library/WebKit/com.example.editor
-  Pokazano od 7 do 11 z 15. Przewijaj strzałkami, aby zobaczyć wszystkie.
+  Pokazano od 7 do 9 z 15. Przewijaj strzałkami, aby zobaczyć wszystkie.
 
   ┌────────────────┐   ┌─────────┐
   │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │
   └────────────────┘   └─────────┘
 
-  y  tak, wyczyść   n/esc  wróć   ?  pomoc
+   y  tak, wyczyść   n/esc  wróć   ?  pomoc
+

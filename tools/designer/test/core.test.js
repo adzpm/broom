@@ -37,13 +37,16 @@ test('the screens of broom are made of the theme, not of colors of their own', (
 test('broom’s composites are components of blocks, found on the screens', () => {
   const doc = C.shippedDoc();
   const used = (id) => C.usage(doc, id).length;
-  assert.equal(used('k-titlebar'), 31);
-  assert.equal(used('k-titlebar') + used('k-masthead'), doc.screens.length);
+  assert.equal(C.findComponent(doc.components, 'k-titlebar'), null, 'the Title bar is gone');
+  assert.equal(used('k-masthead'), doc.screens.length, 'the Masthead is on every screen');
   for (const id of ['k-keyhints', 'k-tree', 'k-menu', 'k-settings', 'k-totals', 'k-rule', 'k-lane', 'k-bignum', 'k-buttons', 'k-headline', 'k-cursor']) assert.ok(used(id) >= 1, id);
-  const bar = C.findComponent(doc.components, 'k-titlebar');
+  const mast = C.findComponent(doc.components, 'k-masthead');
   const ids = [];
-  C.walk(bar.root, (n) => { ids.push(n.id); });
-  assert.deepEqual(ids, ['bar', 'left', 'brand', 'sep1', 'title', 'right', 'badge', 'sep2', 'status']);
+  C.walk(mast.root, (n) => { ids.push(n.id); });
+  assert.deepEqual(ids, ['mast', 'top', 'left', 'brand', 'sep1', 'title', 'right', 'status', 'sep2', 'sandbox', 'facts', 'fact', 'label', 'value']);
+  // The facts on the main screens only; the top row on every screen.
+  const facts = doc.screens.filter((x) => flat(doc, x).some((r) => r.def && r.def.id === 'label' && !r.hidden && r.rect && r.rect.h));
+  assert.deepEqual(facts.map((x) => x.name), ['01-home', 'dupes-01-home']);
 });
 
 test('every block of a component names Go code that exists', () => {
@@ -63,16 +66,17 @@ test('every block of a component names Go code that exists', () => {
   }
 });
 
-test('the status of the title bar stays at the right on 80 and on 120 columns', () => {
+test('the chips of the masthead stay two cells in from the edges on 80 and on 120 columns', () => {
   const doc = C.shippedDoc();
   const s = screen(doc, '02-review');
-  const st = byDef(doc, s, 'status');
-  assert.equal(st.rect.x + st.rect.w, 79);
+  const chip = byDef(doc, s, 'sandbox');
+  assert.deepEqual([chip.rect.x + chip.rect.w, chip.rect.y], [78, 1]);
+  assert.equal(byDef(doc, s, 'status').rect.x + byDef(doc, s, 'status').rect.w, 78 - 9 - 3, 'the status before it, after a dot');
   s.cols = 120;
-  s.nodes.find((n) => n.component === 'k-titlebar').w = 120;
-  const wide = byDef(doc, s, 'status');
-  assert.equal(wide.rect.x + wide.rect.w, 119);
-  assert.equal(byDef(doc, s, 'brand').rect.x, 0);
+  s.nodes.find((n) => n.component === 'k-masthead').w = 120;
+  const wide = byDef(doc, s, 'sandbox');
+  assert.equal(wide.rect.x + wide.rect.w, 118);
+  assert.deepEqual([byDef(doc, s, 'brand').rect.x, byDef(doc, s, 'brand').rect.y], [2, 1]);
 });
 
 test('a block moved in its component moves on every screen; moved on one instance, only there; reset brings it back', () => {
@@ -80,22 +84,22 @@ test('a block moved in its component moves on every screen; moved on one instanc
   const s = screen(doc, '02-review');
   const before = doc.screens.map((x) => text(doc, x));
   assert.equal(C.moveBy(byDef(doc, s, 'status'), -3, 0, 'master', s), 'master');
-  const edge = (x) => { const r = byDef(doc, x, 'status'); return r ? x.cols - r.rect.x - r.rect.w : null; };
+  const edge = (x) => { const r = byDef(doc, x, 'status'); return r && r.text ? x.cols - r.rect.x - r.rect.w : null; };
   const moved = doc.screens.map(edge).filter((v) => v !== null);
-  assert.equal(moved.length, 31);
-  assert.deepEqual([...new Set(moved)], [4]);
-  doc.screens.forEach((x, i) => { if (!C.usage({ screens: [x], components: doc.components }, 'k-titlebar').length) assert.equal(text(doc, x), before[i], x.name); });
+  assert.equal(moved.length, 29, 'every screen with a status');
+  assert.deepEqual([...new Set(moved)], [17]);
+  doc.screens.forEach((x, i) => { if (edge(x) === null) assert.equal(text(doc, x), before[i], x.name); });
 
   // An override of one instance.
   const other = screen(doc, '03-details');
   assert.equal(C.moveBy(byDef(doc, s, 'brand'), 2, 0, 'instance', s), 'override');
-  assert.equal(byDef(doc, s, 'brand').rect.x, 2);
-  assert.equal(byDef(doc, other, 'brand').rect.x, 0);
+  assert.equal(byDef(doc, s, 'brand').rect.x, 4);
+  assert.equal(byDef(doc, other, 'brand').rect.x, 2);
   const ov = C.overridden(byDef(doc, s, 'brand'));
   assert.equal(ov.length, 1);
   assert.deepEqual(ov[0].props, ['x']);
   C.resetOverride(ov[0].inst, ov[0].key);
-  assert.equal(byDef(doc, s, 'brand').rect.x, 0);
+  assert.equal(byDef(doc, s, 'brand').rect.x, 2);
   assert.equal(C.overridden(byDef(doc, s, 'brand')), null);
 });
 
@@ -148,14 +152,14 @@ test('containers in containers make a component of the owner’s own, placed on 
   assert.equal(C.usage(doc, comp.id).length, 2);
   // An edit of the master shows on both.
   const inner = C.flatten(C.layoutScreen(C.compPlace(comp), doc.components)).find((r) => r.type === 'text' && r.text === 'DISK');
-  C.setProps(inner, { text: 'VOLUME' }, 'master', C.compPlace(comp));
-  assert.match(text(doc, s), /VOLUME/);
-  assert.match(text(doc, t2), /VOLUME/);
+  C.setProps(inner, { text: 'SPACE' }, 'master', C.compPlace(comp));
+  assert.match(text(doc, s), /SPACE/);
+  assert.match(text(doc, t2), /SPACE/);
   // An override on one only.
-  const there = flat(doc, t2).find((r) => r.type === 'text' && r.text === 'VOLUME');
+  const there = flat(doc, t2).find((r) => r.type === 'text' && r.text === 'SPACE');
   C.setProps(there, { text: 'DATA' }, 'instance', t2);
   assert.match(text(doc, t2), /DATA/);
-  assert.match(text(doc, s), /VOLUME/);
+  assert.match(text(doc, s), /SPACE/);
   // The tree export has it, nested.
   const tree = C.exportTree(doc);
   const ex = tree.components.find((k) => k.id === comp.id);
@@ -199,9 +203,10 @@ test('a design of version 4 becomes version 5: broom’s screens of today, its o
   const L = window.BroomLegacy;
   const v4 = L.shippedDoc();
   const review = v4.screens.find((s) => s.name === '02-review');
-  // An element of the owner's own, a comment on the title bar, one on a cell.
+  // An element of the owner's own, a comment on the top row (which
+  // the designer of version 4 reads as text), one on a cell.
   review.elements.push(Object.assign(L.newElement('text', 5, 15), { id: 'mine', props: Object.assign(L.newElement('text').props, { text: 'MY NOTE', style: 'hot' }) }));
-  const bar = review.elements.find((e) => e.type === 'instance' && e.props.component === 'k-titlebar');
+  const bar = review.elements.find((e) => e.y === 1 && e.type === 'text');
   review.comments.push({ id: 'c-bar', anchor: { element: bar.id }, resolved: false, thread: [{ id: 'm', author: 'Алексей', text: 'Шапка', at: '2026-12-14T11:00:00.000Z' }] });
   review.comments.push({ id: 'c-cell', anchor: { x: 40, y: 18 }, resolved: true, thread: [{ id: 'm2', author: 'Ann', text: 'Air here', at: '2026-12-14T11:01:00.000Z' }] });
   v4.base = 'older';
@@ -214,12 +219,13 @@ test('a design of version 4 becomes version 5: broom’s screens of today, its o
   assert.equal(mine.type, 'legacy');
   const onBar = s.comments.find((c) => c.id === 'c-bar');
   assert.ok(onBar);
-  assert.equal(s.nodes.find((n) => n.id === onBar.anchor.node).component, 'k-titlebar');
+  assert.equal(s.nodes.find((n) => n.id === onBar.anchor.node).component, 'k-masthead', 'on the masthead that stands for the title bar');
   const onCell = s.comments.find((c) => c.id === 'c-cell');
   assert.deepEqual(onCell.anchor, { x: 40, y: 18 });
   assert.equal(onCell.resolved, true);
   // The resolved comments of the reviews are there, once each.
-  const tb = C.findComponent(doc.components, 'k-titlebar');
+  assert.equal(C.findComponent(doc.components, 'k-titlebar'), null);
+  const tb = C.findComponent(doc.components, 'k-masthead');
   assert.equal(tb.comments.filter((c) => c.thread[0].text === 'Remove the gradient stripe.').length, 1);
   // Every other screen of broom draws as broom does.
   for (const cap of window.BROOM_CAPTURES) {
@@ -248,13 +254,13 @@ test('update to current broom keeps the owner’s overrides, blocks and comments
   const s = screen(doc, '02-review');
   C.moveBy(byDef(doc, s, 'status'), -2, 0, 'instance', s);
   s.nodes.push(C.node('text', { id: 'own', text: 'OWN', x: 3, y: 16 }));
-  s.comments.push({ id: 'c9', anchor: { node: '02-review-1/right/status' }, resolved: false, thread: [{ id: 'm9', author: 'A', text: 'x', at: '2026-12-14T15:00:00.000Z' }] });
+  s.comments.push({ id: 'c9', anchor: { node: '02-review-1/top/right/status' }, resolved: false, thread: [{ id: 'm9', author: 'A', text: 'x', at: '2026-12-14T15:00:00.000Z' }] });
   doc.base = 'older';
   const res = C.update(doc);
   const u = screen(res.doc, '02-review');
   assert.match(text(res.doc, u), /OWN/);
   assert.equal(byDef(res.doc, u, 'status').rect.x, byDef(doc, s, 'status').rect.x);
-  assert.ok(u.comments.some((c) => c.id === 'c9' && c.anchor.node === '02-review-1/right/status'));
+  assert.ok(u.comments.some((c) => c.id === 'c9' && c.anchor.node === '02-review-1/top/right/status'));
   assert.equal(res.doc.base, C.shippedBase());
 });
 
@@ -262,23 +268,23 @@ test('the brief names the Go code of every changed block, with offsets and ancho
   const doc = C.shippedDoc();
   const s = screen(doc, '02-review');
   C.moveBy(byDef(doc, s, 'status'), -3, 0, 'master', s);
-  C.anchorAt(byDef(doc, s, 'badge'), 'left', 'master', s);
+  C.anchorAt(byDef(doc, s, 'sandbox'), 'left', 'master', s);
   C.moveBy(byDef(doc, s, 'brand'), 0, 0, 'instance', s);
   C.setProps(byDef(doc, s, 'brand'), { style: 'hot' }, 'instance', s);
   const md = C.brief(doc);
-  assert.match(md, /### Change Title bar \(`internal\/shell\/frame\.go: App\.titleBar`\): affects 31 screens/);
-  assert.match(md, /\*\*Status \(`status`\)\*\*, drawn by `internal\/shell\/frame\.go: App\.titleBar — th\.Muted\.Render\(th\.Upper\(screen\.Status\(\)\)\)`: offset −3,±0 cells/);
-  assert.match(md, /Title bar \(instance `02-review-1`\), \*\*Brand chip \(`brand`\)\*\*, drawn by `[^`]+Band[^`]+`: `style` `band` → `hot` \(this screen only\)/);
+  assert.match(md, /### Change Masthead \(`internal\/shell\/frame\.go: App\.masthead`\): affects 35 screens/);
+  assert.match(md, /\*\*Status \(`status`\)\*\*, drawn by `internal\/shell\/frame\.go: App\.topRow — th\.Muted\.Render\(th\.Upper\(screen\.Status\(\)\)\)`: offset −3,±0 cells/);
+  assert.match(md, /Masthead \(instance `02-review-1`\), \*\*Brand chip \(`brand`\)\*\*, drawn by `[^`]+Band[^`]+`: `style` `band` → `hot` \(this screen only\)/);
   const tree = C.exportTree(doc);
   assert.equal(tree.screens.length, doc.screens.length);
-  const bar = tree.components.find((c) => c.id === 'k-titlebar');
+  const bar = tree.components.find((c) => c.id === 'k-masthead');
   assert.equal(bar.status, 'changed');
   assert.ok(bar.tree[0].lipgloss.length > 0);
 });
 
 test('the comments of the reviews ship answered and resolved', () => {
   const doc = C.shippedDoc();
-  const bar = C.findComponent(doc.components, 'k-titlebar');
+  const bar = C.findComponent(doc.components, 'k-masthead');
   assert.ok(bar.comments.length >= 1 && bar.comments.every((c) => c.resolved && c.thread.length === 2));
   const scan = screen(doc, '18-scanning');
   assert.equal(scan.comments.length, 2);

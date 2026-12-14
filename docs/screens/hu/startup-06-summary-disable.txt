@@ -1,4 +1,5 @@
- BROOM  · INDÍTÁSI ELEMEK                                       HOMOKOZÓ · KÉSZ
+
+   BROOM  · INDÍTÁSI ELEMEK                                  KÉSZ ·  HOMOKOZÓ
 
   KÉSZ · 1 indítóügynök letiltva
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  a listához   ?  súgó
 
-
-  enter  a listához   ?  súgó

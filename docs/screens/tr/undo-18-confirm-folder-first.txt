@@ -1,4 +1,5 @@
- BROOM  · GERİ AL                                          KORUMALI ALAN · ONAY
+
+   BROOM  · GERİ AL                                     ONAY ·  KORUMALI ALAN
 
   2 ÖĞEYİ GERİ AL · ≈ 4,1 KB
   ! 1 klasör de Çöp Sepeti'nde ve seçtiğinizi içeriyordu. İçindekilerle
@@ -19,6 +20,5 @@
 
 
 
+   y  evet, geri al   n/esc  geri dön   ?  yardım
 
-
-  y  evet, geri al   n/esc  geri dön   ?  yardım

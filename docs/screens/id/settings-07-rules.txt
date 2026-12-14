@@ -1,4 +1,5 @@
- BROOM  · PENGATURAN                                                    SANDBOX
+
+   BROOM  · PENGATURAN                                                SANDBOX
 
   ATURAN
 
@@ -18,7 +19,6 @@
  ◼     Cache Edge
  ◼     Riwayat Edge
  ◼     Cookie Edge
- ◼     Sesi Edge
- ◼     Cache Brave
 
-  space  nyala/mati   enter  perluas   esc  kembali   ?  bantuan
+   space  nyala/mati   enter  perluas   esc  kembali   ?  bantuan
+

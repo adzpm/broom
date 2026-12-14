@@ -1,7 +1,6 @@
- BROOM  · DUPLIKÁLT FÁJLOK                      HOMOKOZÓ · KERESVE 0,0 MP ALATT
 
- ◻     ~/Pictures/favorites/IMG_0412.heic               CÍMKÉK ELTÉRNEK   3,2 MB
- ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
+   BROOM  · DUPLIKÁLT FÁJLOK                 KERESVE 0,0 MP ALATT ·  HOMOKOZÓ
+
  ◻ ▾ 01 intro (hard link).flac · 2 másolat, 5,3 MB              2 elem    5,3 MB
  ·     ~/Music/01 intro (hard link).flac                          MARAD   0 bájt
  ◻     ~/Music/album (backup)/01 intro.flac                               5,3 MB
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 bájt   7 FELESLEGES MÁSOLATBÓL 0 KIJELÖLVE   ! 1 mappát nem kereste át: n…
 
-  space  kijelölés   enter  nyit/zár   s  okos kijelölés   c  Kukába   ?  súgó
+   space  kijelölés   enter  nyit/zár   s  okos kijelölés   c  Kukába   ?  súgó
+

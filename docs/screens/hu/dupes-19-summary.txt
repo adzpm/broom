@@ -1,4 +1,5 @@
- BROOM  · DUPLIKÁLT FÁJLOK                                      HOMOKOZÓ · KÉSZ
+
+   BROOM  · DUPLIKÁLT FÁJLOK                                 KÉSZ ·  HOMOKOZÓ
 
   KÉSZ · 7 másolat a Kukába került, ≈ 66 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  keresés újra   esc  vissza   ?  súgó
 
-
-  enter  keresés újra   esc  vissza   ?  súgó

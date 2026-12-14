@@ -1,4 +1,5 @@
- BROOM  · DUPLIKÁLT FÁJLOK                      HOMOKOZÓ · KERESVE 0,0 MP ALATT
+
+   BROOM  · DUPLIKÁLT FÁJLOK                 KERESVE 0,0 MP ALATT ·  HOMOKOZÓ
 
   NINCS DUPLIKÁTUM
 
@@ -19,6 +20,5 @@
 
 
 
+   r  keresés újra   esc  vissza   ?  súgó
 
-
-  r  keresés újra   esc  vissza   ?  súgó

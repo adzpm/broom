@@ -1,4 +1,5 @@
- BROOM  · УДАЛЕНИЕ › EXAMPLE EDITOR                   ПЕСОЧНИЦА · ПОДТВЕРЖДЕНИЕ
+
+   BROOM  · УДАЛЕНИЕ › EXAMPLE EDITOR              ПОДТВЕРЖДЕНИЕ ·  ПЕСОЧНИЦА
 
   ОЧИСТИТЬ 15 ОБЪЕКТОВ · ≈ 32 МБ
 
@@ -13,12 +14,11 @@
     614 КБ  в Корзину  ~/Library/Containers/com.example.editor
      12 КБ  в Корзину  ~/Library/Saved Appli…ate/com.example.editor.savedState
      82 КБ  в Корзину  ~/Library/HTTPStorages/com.example.editor
-    4,1 КБ  в Корзину  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 КБ  в Корзину  ~/Library/WebKit/com.example.editor
-  Показаны 7–11 из 15. Прокручивайте стрелками, чтобы увидеть все.
+  Показаны 7–9 из 15. Прокручивайте стрелками, чтобы увидеть все.
 
   ┌─────────────┐   ┌──────────┐
   │ y  ОЧИСТИТЬ │   │ n  НАЗАД │
   └─────────────┘   └──────────┘
 
-  y  да, очистить   n/esc  назад   ?  справка
+   y  да, очистить   n/esc  назад   ?  справка
+

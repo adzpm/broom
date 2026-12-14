@@ -1,4 +1,5 @@
- BROOM  · INSTÄLLNINGAR                                                SANDLÅDA
+
+   BROOM  · INSTÄLLNINGAR                                            SANDLÅDA
 
   INSTÄLLNINGAR
   Sparat i ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   enter  spara   esc  avbryt
 
-
-  enter  spara   esc  avbryt

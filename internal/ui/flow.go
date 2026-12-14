@@ -260,7 +260,7 @@ func (f *Flow) Checking() bool { return f.state == stateChecking }
 // Busy reports whether a removal is running.
 func (f *Flow) Busy() bool { return f.state == stateCleaning }
 
-// Status describes the state for the title bar.
+// Status describes the state for the masthead.
 func (f *Flow) Status() string {
 	switch f.state {
 	case stateScanning:

@@ -1,4 +1,5 @@
- BROOM  · DESFAZER                                         SIMULADO · CONFIRMAR
+
+   BROOM  · DESFAZER                                    CONFIRMAR ·  SIMULADO
 
   RESTAURAR 3 ITENS · ≈ 19 MB
   ! 1 item tem agora outra coisa no caminho original e será colocado ao lado,
@@ -19,6 +20,5 @@
 
 
 
+   y  sim, restaurar   n/esc  voltar   b  deixar no Lixo   ?  ajuda
 
-
-  y  sim, restaurar   n/esc  voltar   b  deixar no Lixo   ?  ajuda

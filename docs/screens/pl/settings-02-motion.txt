@@ -1,4 +1,5 @@
- BROOM  · USTAWIENIA                                     PIASKOWNICA · ZAPISANO
+
+   BROOM  · USTAWIENIA                                ZAPISANO ·  PIASKOWNICA
 
   USTAWIENIA
   Zapisano w ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   ↑/k  w górę   ↓/j  w dół   ←/→  zmień   esc  wstecz   ?  pomoc
 
-
-  ↑/k  w górę   ↓/j  w dół   ←/→  zmień   esc  wstecz   ?  pomoc

@@ -1,9 +1,8 @@
- BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR      HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
+
+   BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
  ◻ ▾ Example Editor                                             1 elem    717 kB
  ·     Group Containers/EXAMPLE123.com.example.suite              MARAD   717 kB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: suite (esc törli)
 
-  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+

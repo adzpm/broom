@@ -1,9 +1,8 @@
- BROOM  · LARGE AND OLD FILES                  SANDBOX · BY TYPE, LARGEST FIRST
+
+   BROOM  · LARGE AND OLD FILES             BY TYPE, LARGEST FIRST ·  SANDBOX
 
  ◼ ▾ Video                                                      1 item     15 MB
  ◼      3.7y  ~/Downloads/[draft] cut*.mp4                                 15 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 15 MB   SELECTED 1 OF 8   filter: draft (esc clears)
 
-  space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+   space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+

@@ -1,4 +1,5 @@
- BROOM  · EINSTELLUNGEN                                     SANDBOX · GESICHERT
+
+   BROOM  · EINSTELLUNGEN                                GESICHERT ·  SANDBOX
 
   AUSSCHLÜSSE
 
@@ -19,6 +20,5 @@
 
 
 
+   a  zufügen   d  entfernen   esc  zurück   ?  Hilfe
 
-
-  a  zufügen   d  entfernen   esc  zurück   ?  Hilfe

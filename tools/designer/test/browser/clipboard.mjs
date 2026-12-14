@@ -29,7 +29,7 @@ const key = async (k, cmd, pg = page) => { await pg.keyboard.down('Meta'); await
 const info = async (pg = page) => pg.evaluate(() => { const B = window.BroomDesigner; const L = B.layout(); return { sel: B.state.sel.map(p => { const r = L.byPath[p]; return r.type + ':' + (r.text || r.name) + '@' + r.rect.x + ',' + r.rect.y; }), status: document.querySelector('#status-msg').textContent, undo: B.history.undo.length }; });
 const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (!ok) process.exitCode = 1; };
 
-// 1. A block inside the title bar: copy on 02-review, paste on 05-help.
+// 1. A block inside the masthead: copy on 02-review, paste on 05-help.
 await go('02-review');
 await select("r.def && r.def.id === 'status'");
 await key('KeyC', 'copy');
@@ -37,7 +37,7 @@ let i = await info(); console.log(i.status);
 await go('05-help');
 await key('KeyV', 'paste');
 i = await info(); console.log(JSON.stringify(i));
-check('title bar block pasted on another screen and selected', i.sel.length === 1 && /SCANNED IN 0.0S@65,1/.test(i.sel[0]));
+check('masthead block pasted on another screen and selected', i.sel.length === 1 && /SCANNED IN 0.0S@52,2/.test(i.sel[0]));
 
 // 2. Undo and redo of the paste.
 const u0 = i.undo;
@@ -77,12 +77,12 @@ await go('20-nothing-to-clean');
 await key('KeyV', 'paste');
 i = await info(); console.log(JSON.stringify(i.sel));
 const rel = await D(() => { const B = window.BroomDesigner; const L = B.layout(); const rs = B.state.sel.map(p => L.byPath[p].rect); return rs.length === 2 ? [rs[1].x - rs[0].x, rs[1].y - rs[0].y] : null; });
-check('multi-selection pasted, relative positions kept (' + JSON.stringify(rel) + ')', rel && rel[1] === 17 || rel && rel[1] === -17);
+check('multi-selection pasted, relative positions kept (' + JSON.stringify(rel) + ')', rel && rel[1] === 15 || rel && rel[1] === -15);
 
 // 6. Duplicate.
 await select("r.instance && r.comp === 'k-buttons'");
 await key('KeyD', null);
-i = await info(); check('duplicate goes a cell right and down', /Big buttons@3,20/.test(i.sel[0]) || console.log(JSON.stringify(i.sel)));
+i = await info(); check('duplicate goes a cell right and down', /Big buttons@3,19/.test(i.sel[0]) || console.log(JSON.stringify(i.sel)));
 
 // 7. While a text field has focus, the keys are the field's.
 await go('02-review');
@@ -101,10 +101,10 @@ await D(() => { const dt = new DataTransfer(); dt.setData('text/plain', 'Hello f
 await sleep(250);
 i = await info(); check('plain text pastes as a text block', /text:Hello from outside/.test(i.sel[0] || ''));
 
-// 9. The right-click menu on the canvas, over the title bar status.
+// 9. The right-click menu on the canvas, over the status in the masthead.
 await go('02-review');
 await select("r.def && r.def.id === 'right'");
-const pt = await D(() => { const B = window.BroomDesigner; const c = B.cell(); const z = B.state.zoom; const r = document.querySelector('#screen').getBoundingClientRect(); return { x: r.left + 70.5 * c.w * z, y: r.top + 0.5 * c.h * z }; });
+const pt = await D(() => { const B = window.BroomDesigner; const c = B.cell(); const z = B.state.zoom; const r = document.querySelector('#screen').getBoundingClientRect(); return { x: r.left + 60.5 * c.w * z, y: r.top + 1.5 * c.h * z }; });
 await page.mouse.click(pt.x, pt.y, { button: 'right' }); await sleep(300);
 check('right-click menu opens with Copy, Cut, Paste, Duplicate', await D(() => { const m = document.querySelector('#ctx-menu'); return !!m && ['Copy', 'Cut', 'Paste', 'Duplicate'].every(w => m.textContent.includes(w)); }));
 await page.screenshot({ path: out + '/context-menu-canvas.png' });
@@ -118,29 +118,31 @@ check('right-click menu in the layers', await D(() => !!document.querySelector('
 await page.screenshot({ path: out + '/context-menu-layers.png' });
 await page.keyboard.press('Escape'); await sleep(100);
 
-// 10. On a screen, with a container of the title bar selected and edits
+// 10. On a screen, with a container of the masthead selected and edits
 // going to the component, a paste goes onto the screen: never into the
 // component for every screen by itself. In the component's own view it
-// goes into it: all 31 title bars.
+// goes into it: the mastheads of all 35 screens.
 await select("r.def && r.def.id === 'right'");
 await D(() => window.BroomDesigner.setMode('master'));
 await D(() => { const dt = new DataTransfer(); dt.setData('text/plain', 'NEW'); document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }); await sleep(250);
 const screenCount = await D(() => { const B = window.BroomDesigner, C = window.BroomCore; const d = B.state.doc; return d.screens.filter(s => /NEW/.test(C.gridText(C.render(s, { lib: d.components }).grid))).length; });
 check('on a screen: onto this screen only (' + screenCount + ')', screenCount === 1);
 await key('KeyZ', null);
-await D(() => window.BroomDesigner.editComponent('k-titlebar')); await sleep(300);
+await D(() => window.BroomDesigner.editComponent('k-masthead')); await sleep(300);
 await select("r.def && r.def.id === 'right'");
 await D(() => { const dt = new DataTransfer(); dt.setData('text/plain', 'NEW'); document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }); await sleep(250);
-const masterCount = await D(() => { const B = window.BroomDesigner, C = window.BroomCore; const d = B.state.doc; return d.screens.filter(s => /NEW/.test(C.gridText(C.render(s, { lib: d.components }).grid).split('\n')[0])).length; });
-check('in the component: all 31 title bars (' + masterCount + ')', masterCount === 31);
+const masterCount = await D(() => { const B = window.BroomDesigner, C = window.BroomCore; const d = B.state.doc; return d.screens.filter(s => /NEW/.test(C.gridText(C.render(s, { lib: d.components }).grid).split('\n')[1])).length; });
+check('in the component: all 35 mastheads (' + masterCount + ')', masterCount === 35);
 await D(() => window.BroomDesigner.leaveComponent()); await sleep(200);
 await go('02-review');
 await key('KeyZ', null);
 await D(() => window.BroomDesigner.setMode('instance'));
-await select("r.def && r.def.id === 'right'");
+// The left group: the right one is what the menu copied, and a copy
+// still selected goes next to it.
+await select("r.def && r.def.id === 'left'");
 await D(() => { const dt = new DataTransfer(); dt.setData('text/plain', 'ONLY'); document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }); await sleep(250);
-const instCount = await D(() => { const B = window.BroomDesigner, C = window.BroomCore; const d = B.state.doc; return d.screens.filter(s => /ONLY/.test(C.gridText(C.render(s, { lib: d.components }).grid).split('\n')[0])).length; });
-check('pasted into one instance: one title bar (' + instCount + ')', instCount === 1);
+const instCount = await D(() => { const B = window.BroomDesigner, C = window.BroomCore; const d = B.state.doc; return d.screens.filter(s => /ONLY/.test(C.gridText(C.render(s, { lib: d.components }).grid).split('\n')[1])).length; });
+check('pasted into one instance: one masthead (' + instCount + ')', instCount === 1);
 i = await info(); check('the pasted block is selected and marked', i.sel.length === 1 && await D(() => !!document.querySelector('.box.sel')));
 await D(() => window.BroomDesigner.setMode('master'));
 

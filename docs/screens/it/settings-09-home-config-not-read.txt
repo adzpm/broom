@@ -1,8 +1,10 @@
 
- HOME    ~ · SANDBOX
- VOLUME  163 GB liberi su 494 GB
- ULTIMA  ancora no
- CONFIG. ~/Library/Application Support/broom/config.json
+   BROOM                                                              SANDBOX
+
+  HOME    ~
+  VOLUME  163 GB liberi su 494 GB
+  ULTIMA  ancora no
+  CONFIG. ~/Library/Application Support/broom/config.json
 
   01  Pulizia dei file inutili
       Cache, registri, Cestino, dati dei browser e resti dello sviluppo
@@ -13,12 +15,10 @@
   06  Uso del disco
   07  Annulla
 
-  Configurazione: ~/Library/Application Support/broom/config.json (0 esclusioni,
-  0 regole disattivate)
   ! un'impostazione nella configurazione ha un valore che broom non può usare: …
   ! impostazione sconosciuta nella configurazione: "exlude"
   ! Una parte della configurazione non è stata letta: la riga di comando non ri…
 
 
+   ↑/k  su   ↓/j  giù   enter  apri   s  impostazioni   ?  aiuto   q  esci
 
-  ↑/k  su   ↓/j  giù   enter  apri   s  impostazioni   ?  aiuto   q  esci

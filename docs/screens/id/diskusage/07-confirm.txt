@@ -1,4 +1,5 @@
- BROOM  · PENGGUNAAN DISK                                  SANDBOX · KONFIRMASI
+
+   BROOM  · PENGGUNAAN DISK                             KONFIRMASI ·  SANDBOX
 
   BERSIHKAN 1 ITEM · ≈ 157 MB
 
@@ -19,6 +20,5 @@
   └──────────────┘   └────────────┘
 
 
+   y  ya, bersihkan   n/esc  kembali   ?  bantuan
 
-
-  y  ya, bersihkan   n/esc  kembali   ?  bantuan

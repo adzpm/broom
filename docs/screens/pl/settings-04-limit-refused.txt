@@ -1,4 +1,5 @@
- BROOM  · USTAWIENIA                                                PIASKOWNICA
+
+   BROOM  · USTAWIENIA                                            PIASKOWNICA
 
   USTAWIENIA
   Zapisano w ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   enter  zapisz   esc  anuluj
 
-
-  enter  zapisz   esc  anuluj

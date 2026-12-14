@@ -1,4 +1,5 @@
- BROOM  · SETĂRI                                               SANDBOX · SALVAT
+
+   BROOM  · SETĂRI                                          SALVAT ·  SANDBOX
 
   EXCLUDERI
 
@@ -19,6 +20,5 @@
 
 
 
+   y  nu proteja   n  păstrează
 
-
-  y  nu proteja   n  păstrează

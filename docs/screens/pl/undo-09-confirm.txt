@@ -1,4 +1,5 @@
- BROOM  · COFNIJ                                        PIASKOWNICA · POTWIERDŹ
+
+   BROOM  · COFNIJ                                   POTWIERDŹ ·  PIASKOWNICA
 
   PRZYWRÓĆ 1 ELEMENT · ≈ 4,1 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  tak, przywróć   n/esc  wróć   ?  pomoc
 
-
-  y  tak, przywróć   n/esc  wróć   ?  pomoc

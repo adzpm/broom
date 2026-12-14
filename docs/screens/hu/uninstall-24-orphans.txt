@@ -1,4 +1,5 @@
- BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMA… HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
+
+ BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMA… ELLENŐRIZVE 0,0 MP ALATT  HOMOKOZÓ
 
  ◻ ▾ com.spotify.client                           NÉZZE MEG     1 elem     12 MB
  ◻     Caches/com.spotify.client                                           12 MB
@@ -6,8 +7,6 @@
  ◻     Application Support/com.gone.painter                               4,9 MB
  ◻     Caches/com.gone.painter                                            1,9 MB
  ◻     Preferences/com.gone.painter.plist                                 4,1 kB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bájt   KIJELÖLVE: 0 / 4
 
-  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+

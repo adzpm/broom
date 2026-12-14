@@ -1,4 +1,4 @@
- BROOM  · ARQUIVOS DUPLICADOS                              SIMULADO · CONFIRMAR
+   BROOM  · ARQUIVOS DUPLICADOS                         CONFIRMAR ·  SIMULADO
 
   MOVER 7 CÓPIAS EXTRAS PARA O LIXO · ≈ 66 MB
   Uma cópia de cada um fica onde está. Logo antes de mover uma cópia, ela é
@@ -13,4 +13,4 @@
 
    y  mover p/ o Lixo     n  /  esc  voltar
 
-  y  sim, p/ Lixo   n/esc  voltar   ?  ajuda
+   y  sim, p/ Lixo   n/esc  voltar   ?  ajuda

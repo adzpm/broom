@@ -1,8 +1,6 @@
 
- DOSSIER  ~ · BAC À SABLE
- VOLUME   163 Go libres sur 494 Go
- DERNIER  aucun
- EN COURS Fichiers volumineux et anciens · par type, du plus gros
+   BROOM  · FICHIERS VOLUMINEUX ET ANCIENS                                      PAR TYPE, DU PLUS GROS ·  BAC À SABLE
+
  ◻ ▾ Vidéo                                            1 élément    252 Mo▌   Holiday 2019 (same file).mov
 ▶◻      6,9a  ~/Movies/Holiday 2019 (same file).mov                252 Mo▌   ~/Movies
                                                                          ▌   Vidéo · 252 Mo · mis à la Corbeille
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 octet   COCHÉS 0 SUR 8   filtre : holiday (échap l'efface)
 
-  space  cocher   /  filtrer   c  nettoyer sélection   s  trier   v  vue   ?  aide
+   space  cocher   /  filtrer   c  nettoyer sélection   s  trier   v  vue   ?  aide
+

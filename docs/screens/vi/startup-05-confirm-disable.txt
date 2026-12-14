@@ -1,4 +1,5 @@
- BROOM  · MỤC KHỞI ĐỘNG                                      HỘP CÁT · XÁC NHẬN
+
+   BROOM  · MỤC KHỞI ĐỘNG                                 XÁC NHẬN ·  HỘP CÁT
 
   TẮT 1 TÁC NHÂN KHỞI CHẠY
   Bảo launchd đừng nạp lại từng tác nhân, và gỡ nạp nó khỏi phiên này. Không
@@ -19,6 +20,5 @@
 
 
 
+   y  có, chạy   n/esc  quay lại   ?  trợ giúp
 
-
-  y  có, chạy   n/esc  quay lại   ?  trợ giúp

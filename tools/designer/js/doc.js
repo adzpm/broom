@@ -76,7 +76,7 @@
     'Only without colors (NO_COLOR) does the row of the cursor keep the arrow, as no band shows there.';
   // [component, when, the comment, the answer]
   var ANSWERED = [
-    ['k-titlebar', '2026-12-14T02:04:00.000Z', 'Remove the gradient stripe.',
+    ['k-masthead', '2026-12-14T02:04:00.000Z', 'Remove the gradient stripe.',
       'Done: the brand rule under the title bar is gone; a line of air stands in its place, so the screens keep their rows.'],
     ['k-tree', '2026-12-14T02:04:00.000Z', 'Remove the arrow as the first character.', POINTER_GONE],
     ['k-cursor', '2026-12-14T02:03:00.000Z', 'No arrow as the first character here. We agreed last time to remove it.', POINTER_GONE],
@@ -100,9 +100,9 @@
   // [screen, component of the instance, author, when, the comment, the answer]
   var SCREEN_ANSWERED = [
     ['01-home', 'k-masthead', 'Aleksei', '2026-12-14T10:35:00.000Z', 'Move the hot keys down; this goes for every screen.', KEYS_DOWN],
-    ['18-scanning', 'k-titlebar', 'Aleksei', '2026-12-14T10:36:00.000Z', 'An extra blank line between the title bar and the form.', ONE_LINE],
-    ['18-scanning', 'k-titlebar', 'Aleksei', '2026-12-14T10:37:00.000Z', 'In the title bar, let us use a dot as the delimiter instead of two blanks; this goes for every screen.', DOTS],
-    ['05-help', 'k-titlebar', 'Aleksei', '2026-12-14T10:46:00.000Z', 'Here again an extra blank line between the title bar and KEYS.', ONE_LINE],
+    ['18-scanning', 'k-masthead', 'Aleksei', '2026-12-14T10:36:00.000Z', 'An extra blank line between the title bar and the form.', ONE_LINE],
+    ['18-scanning', 'k-masthead', 'Aleksei', '2026-12-14T10:37:00.000Z', 'In the title bar, let us use a dot as the delimiter instead of two blanks; this goes for every screen.', DOTS],
+    ['05-help', 'k-masthead', 'Aleksei', '2026-12-14T10:46:00.000Z', 'Here again an extra blank line between the title bar and KEYS.', ONE_LINE],
   ];
 
   // ---------------------------------------------------------------
@@ -325,7 +325,7 @@
 
     // The design's own components: parts kept as they were drawn.
     // The parents of version 4 that are parts of another component now.
-    var V4_NOW = { 'k-row': 'k-tree', 'k-group': 'k-tree', 'k-bar': 'k-lane' };
+    var V4_NOW = { 'k-row': 'k-tree', 'k-group': 'k-tree', 'k-bar': 'k-lane', 'k-titlebar': 'k-masthead' };
     (v4.components || []).forEach(function (c) {
       var shipped = C.findComponent(lib, V4_NOW[c.id] || (/^k-badge-/.test(c.id) ? 'k-tree' : c.id));
       if (shipped) {
@@ -424,7 +424,7 @@
   // of an older design drew.
   function LEGACY_KIND(e) {
     var P = e.props || {};
-    return { header: P.variant === 'masthead' ? 'k-masthead' : 'k-titlebar', progress: 'k-lane', tree: 'k-tree', row: 'k-tree', badge: 'k-tree', buttons: 'k-buttons', bignum: 'k-bignum', keyhints: 'k-keyhints',
+    return { header: 'k-masthead', progress: 'k-lane', tree: 'k-tree', row: 'k-tree', badge: 'k-tree', buttons: 'k-buttons', bignum: 'k-bignum', keyhints: 'k-keyhints',
       list: P.cursorStyle === 'pill' ? 'k-menu' : 'k-cursor', separator: 'k-rule' }[e.type] || null;
   }
 
@@ -437,7 +437,7 @@
   }
 
   // standsForToday tells an element of an older design that today's
-  // screen of broom has in its place: a part of broom (a title bar, a
+  // screen of broom has in its place: a part of broom (a masthead, a
   // tree, a lane) where today's screen draws a block over most of it,
   // or a text whose words today's screen shows. What the import of then
   // made, and broom has changed since, is not the design's own.
@@ -482,7 +482,157 @@
         mine.forEach(function (n, i) { Object.keys(saved[i]).forEach(function (k) { n[k] = saved[i][k]; }); delete n.why; });
       });
     }
+    // 7: the Title bar is gone; the Masthead is the top of every screen,
+    // its top row what the Title bar drew. Every instance of the Title
+    // bar becomes one of the Masthead, its facts hidden, with what the
+    // design put in it; the comments on the Title bar go to the
+    // Masthead, on the same block.
+    if (doc.version < 7) titleBarToMasthead(doc);
     doc.version = C.VERSION;
+    return doc;
+  }
+
+  // ---------------------------------------------------------------
+  // Version 6 and older: the Title bar becomes the Masthead's top row,
+  // and the Masthead of then (the facts alone) its facts.
+
+  var TITLEBAR = 'k-titlebar', MASTHEAD = 'k-masthead';
+  // The words of the Title bar of then (read from 02-review), for an
+  // instance that took them from it.
+  var BAR_WORDS = { sep1: ' · ', title: 'JUNK CLEANUP', sep2: ' · ', status: 'SCANNED IN 0.0S' };
+
+  // The blocks of the Title bar and of the Masthead of then, by the key
+  // an instance gives them (in content, overrides, extra, items), as
+  // today's Masthead knows them.
+  function barKey(k) {
+    var m = /^([^\/\[]+)(.*)$/.exec(k);
+    if (!m) return k;
+    return ({ bar: 'mast', badge: 'sandbox' }[m[1]] || m[1]) + m[2];
+  }
+
+  function factsKey(k) {
+    return /^mast\[/.test(k) ? 'facts' + k.slice(4) : k;
+  }
+
+  function rekey(map, fn) {
+    var out = {};
+    Object.keys(map || {}).forEach(function (k) { out[fn(k)] = map[k]; });
+    return out;
+  }
+
+  // barPath is a path into a Title bar (what follows the instance or
+  // the root) as a path into the Masthead.
+  function barPath(rest) {
+    var segs = rest ? rest.split('/') : [];
+    if (segs.length && (segs[0] === 'left' || segs[0] === 'right')) segs.unshift('top');
+    return segs.map(function (seg) { return seg === 'badge' ? 'sandbox' : seg; }).join('/');
+  }
+
+  // repath rewrites a path that runs through a block made over: an
+  // instance of the Title bar (its id, then its blocks) or of the
+  // Masthead of then (its id with the row, then the blocks of the row),
+  // or the root of either.
+  function repath(node, kinds) {
+    var segs = node.split('/');
+    for (var i = 0; i < segs.length; i++) {
+      var m = /^(.*?)(\[\d+\])?$/.exec(segs[i]);
+      var kind = kinds[m[1]];
+      if (!kind) continue;
+      var head = segs.slice(0, i).concat([m[1]]).join('/');
+      var rest = segs.slice(i + 1).join('/');
+      if (kind === TITLEBAR) rest = barPath(rest);
+      else if (m[2]) rest = 'facts' + m[2] + (rest ? '/' + rest : '');
+      return head + (rest ? '/' + rest : '');
+    }
+    return node;
+  }
+
+  // barInstance makes an instance of the Title bar one of the Masthead:
+  // its top row with the words it showed, its facts hidden.
+  function barInstance(n, words) {
+    var content = rekey(n.content, barKey);
+    Object.keys(BAR_WORDS).forEach(function (k) {
+      if (!content[k] || content[k].text === undefined) content[k] = Object.assign({ text: words[k] }, content[k] || {});
+    });
+    // The badge of then is a chip now: padded, in the band.
+    var chip = content.sandbox;
+    if (chip) {
+      delete chip.style;
+      if (chip.text) chip.text = ' ' + chip.text.trim() + ' ';
+    }
+    content.facts = Object.assign({ hidden: true }, content.facts || {});
+    n.component = MASTHEAD;
+    n.content = content;
+    n.overrides = rekey(n.overrides, barKey);
+    n.extra = rekey(n.extra, barKey);
+    n.items = rekey(n.items, barKey);
+    if (n.name === 'Title bar') n.name = 'Masthead';
+  }
+
+  // factsInstance makes an instance of the Masthead of then one of
+  // today's: its facts, without a top row.
+  function factsInstance(n) {
+    var items = {};
+    Object.keys(n.items || {}).forEach(function (k) { items[k === 'mast' ? 'facts' : factsKey(k)] = n.items[k]; });
+    n.items = items;
+    n.content = rekey(n.content, factsKey);
+    n.content.top = Object.assign({ hidden: true }, n.content.top || {});
+    n.overrides = rekey(n.overrides, factsKey);
+    n.extra = rekey(n.extra, function (k) { return k === 'mast' ? 'facts' : factsKey(k); });
+  }
+
+  // titleBarToMasthead makes over a design of an older designer (or
+  // blocks on its clipboard: no screens, no components): every
+  // instance of the Title bar, on a screen, in a container, in a
+  // component of the design's own, becomes one of the Masthead, and so
+  // does every instance of the Masthead of then; the Masthead is
+  // today's. The comments follow, to the same blocks.
+  function titleBarToMasthead(doc) {
+    var comps = doc.components || [];
+    var bar = C.findComponent(comps, TITLEBAR);
+    var words = Object.assign({}, BAR_WORDS);
+    if (bar && bar.root) C.walk(bar.root, function (n) { if (n.type === 'text' && words[n.id] !== undefined) words[n.id] = n.text; return true; });
+    var kinds = {};
+    var over = function (n) {
+      C.walk(n, function (m) {
+        if (m.type !== 'instance') return true;
+        if (m.component === TITLEBAR) { barInstance(m, words); kinds[m.id] = TITLEBAR; }
+        else if (m.component === MASTHEAD) { factsInstance(m); kinds[m.id] = MASTHEAD; }
+        return true;
+      });
+    };
+    comps.forEach(function (c) { if (c.root && c.id !== TITLEBAR && c.id !== MASTHEAD) over(c.root); });
+    (doc.screens || []).forEach(function (s) { (s.nodes || []).forEach(over); });
+    (doc.blocks || []).forEach(function (b) { if (b.node) over(b.node); });
+    var move = function (m) { if (m.anchor && typeof m.anchor.node === 'string') m.anchor.node = repath(m.anchor.node, kinds); };
+    comps.forEach(function (c) { if (c.id !== TITLEBAR && c.id !== MASTHEAD) (c.comments || []).forEach(move); });
+    (doc.screens || []).forEach(function (s) { (s.comments || []).forEach(move); });
+    if (!doc.components) return doc;
+    // Today's Masthead, with the comments of both of then on its blocks.
+    var mast = C.findComponent(C.library(), MASTHEAD);
+    var old = C.findComponent(comps, MASTHEAD);
+    var moved = [];
+    [[bar, TITLEBAR], [old, MASTHEAD]].forEach(function (p) {
+      if (!p[0]) return;
+      var roots = {};
+      roots[p[0].root ? p[0].root.id : ''] = p[1];
+      (p[0].comments || []).forEach(function (m) {
+        var k = clone(m);
+        if (k.anchor && typeof k.anchor.node === 'string') {
+          var at = repath(k.anchor.node, roots);
+          k.anchor = { node: mast.root.id + at.slice(at.indexOf('/') < 0 ? at.length : at.indexOf('/')) };
+        }
+        moved.push(k);
+      });
+    });
+    mast.comments = mergeComments(moved, mast.comments || [], null);
+    var out = [];
+    comps.forEach(function (c) {
+      if (c.id === TITLEBAR) return;
+      out.push(c.id === MASTHEAD ? mast : c);
+    });
+    if (!old) out.unshift(mast);
+    doc.components = out;
     return doc;
   }
 
@@ -549,15 +699,20 @@
       used.push(now);
       report.screens++;
       // What the owner changed on an instance goes to the instance of
-      // the same component that stands in its place today.
+      // the same component that stands in its place today, or nearest
+      // to it (the top of a screen moved a row down); so do the
+      // comments on its blocks.
       var rects = rectsOf(now, lib);
+      var instances = {};
       s.nodes.forEach(function (n) {
         if (importedId(s, n)) {
-          if (n.type !== 'instance' || (!Object.keys(n.overrides || {}).length && !Object.keys(n.extra || {}).length)) return;
+          if (n.type !== 'instance') return;
           var oldRect = rectsOf({ cols: s.cols, rows: s.rows, nodes: [n] }, doc.components)[0];
-          var id = oldRect && standIn(rects, oldRect.rect, n.component);
+          var id = oldRect && (standIn(rects, oldRect.rect, n.component) || nearest(rects, oldRect.rect, n.component));
           var to = id && now.nodes.filter(function (m) { return m.id === id && m.type === 'instance' && m.component === n.component; })[0];
-          if (to) { to.overrides = clone(n.overrides || {}); to.extra = clone(n.extra || {}); }
+          if (!to) return;
+          instances[n.id] = to.id;
+          if (Object.keys(n.overrides || {}).length || Object.keys(n.extra || {}).length) { to.overrides = clone(n.overrides || {}); to.extra = clone(n.extra || {}); }
           return;
         }
         var c = clone(n);
@@ -573,6 +728,13 @@
         report.comments++;
         var k = clone(c);
         if (c.anchor && c.anchor.node !== undefined && !ids[c.anchor.node]) {
+          var segs = String(c.anchor.node).split('/');
+          var inst = instances[segs[0]];
+          if (inst) {
+            var same = [inst].concat(segs.slice(1)).join('/');
+            k.anchor = { node: ids[same] ? same : inst };
+            return k;
+          }
           var was = oldRects[c.anchor.node];
           var id = was ? standIn(rects, was, null) : null;
           k.anchor = id ? { node: id } : { x: was ? was.x : 0, y: was ? was.y : 0 };
@@ -596,6 +758,6 @@
   Object.assign(C, {
     newScreen: newScreen, importCapture: importCapture, gridAnsi: gridAnsi, newDoc: newDoc, shippedDoc: shippedDoc, shippedBase: shippedBase,
     validate: validate, normalize: normalize, migrate: migrate, fromV4: fromV4, load: load, save: save, outdated: outdated, update: update,
-    shippedSource: shippedSource, mergeComments: mergeComments, importedId: importedId,
+    shippedSource: shippedSource, mergeComments: mergeComments, importedId: importedId, titleBarToMasthead: titleBarToMasthead,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

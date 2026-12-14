@@ -1,11 +1,10 @@
- BROOM  · GERİ AL                                  KORUMALI ALAN · 2 ÇALIŞTIRMA
+
+   BROOM  · GERİ AL                             2 ÇALIŞTIRMA ·  KORUMALI ALAN
 
  ◻ ▾ 2026-12-14 12:00:39 · diskusage                             1 öğe    0 bayt
  ◻     ~/Movies/Project                                                   0 bayt
  ◻ ▾ 2026-12-14 12:00:30 · diskusage                             1 öğe    4,1 KB
  ◻     ~/Movies/Project/raw.mov                     KLASÖRÜYLE BİRLİKTE   4,1 KB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 bayt   GERİ ALINABİLEN 2 ÖĞEDEN 0 SEÇİLDİ
 
-  space  seç   enter  genişlet   u  seçileni geri al   ?  yardım
+   space  seç   enter  genişlet   u  seçileni geri al   ?  yardım
+

@@ -1,4 +1,5 @@
- BROOM  · DİSK KULLANIMI                  KORUMALI ALAN · 0,0 SN İÇİNDE ÖLÇÜLDÜ
+
+   BROOM  · DİSK KULLANIMI             0,0 SN İÇİNDE ÖLÇÜLDÜ ·  KORUMALI ALAN
 
  ~
   1,3 GB  · 341 öğe · sıralama: ad
@@ -14,11 +15,10 @@
        14 MB    1.1%  ╸───────────────  Code/
       150 MB   11.2%  ━━──────────────  Desktop/
       189 MB   14.0%  ━━╸─────────────  Documents/
-      348 MB   25.9%  ━━━━╸───────────  Downloads/
-      614 KB    0.0%  ────────────────  go/
 ────────────────────────────────────────────────────────────────────────────────
  Taşınmadı: broom ana klasörünüzün en üstündeki gizli öğeleri taşımaz: bunlar
  ayardır; artık temizliği onların önbelleklerini halleder.
  Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
 
-  enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…
+   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   …
+
