@@ -144,7 +144,10 @@ wrapped, unwrapped.
 Every block can be selected, moved (drag or arrows, Shift for five cells),
 resized with the handles, given other words, another style of the theme,
 another anchor, hidden, deleted (on one instance, as an override), and a
-block can be added to any container. Undo and redo take every change back.
+block can be added to any container. A block added to a component whose
+rows repeat (the facts of the masthead, the keys, the rows of a tree)
+goes into it once, after its rows, not into every row. Undo and redo take
+every change back.
 
 ### Constraints
 
@@ -227,14 +230,25 @@ instance, several at once. **⌘C** copies, **⌘X** cuts, **⌘V** pastes,
 click on the canvas and in the layers. While a text field has focus, the
 keys are the field's.
 
-A paste goes into the selected container, else into the container or the
-component you are in, else onto the screen, in the cells where it was
-drawn; several blocks keep their places to each other. Where the same thing
-already stands there (the original, or what was just pasted), it goes a
-cell right and down, and again. Pasted inside an instance, it goes where
-the switch over the canvas says: into the component (every screen) or into
-this instance only (an override, marked, that Reset takes away). What is
-pasted is selected.
+Where a paste goes:
+
+- in a component's own view: into the selected container, else into the
+  one you are in, else into the component (every screen that uses it has
+  it);
+- on a screen: into the selected container or the one you are in when it
+  is the screen's own, else onto the screen. A paste never goes into a
+  component for every screen by itself: inside an instance it goes onto
+  the screen, unless a container of the instance is selected and the
+  switch over the canvas says **This screen only**, where it is an override
+  of that instance (marked, and Reset takes it away);
+- what was copied and is still selected (an instance, a container) gets
+  the copy next to it, not inside it.
+
+It goes in the cells where the copy was drawn; several blocks keep their
+places to each other. Where the same thing already stands there (the
+original, or what was just pasted), it goes a cell right and down, and
+again. What is pasted is selected. Duplicate (⌘D) follows the same rules,
+next to the original.
 
 A pasted instance stays an instance of its component; a pasted block gets
 new ids and keeps its overrides; comments are not copied. Cut and paste are
@@ -244,7 +258,10 @@ The clipboard is the system's: what is copied is JSON marked
 `broom-designer` with the version of the file, so it pastes into another
 tab or window of the designer, and a component of your own that the other
 design does not have comes with it. Text copied from elsewhere pastes as a
-text block.
+text block (with ⌘V). Ctrl+C and Ctrl+V, which send no clipboard event on
+a Mac, and the Paste of the menus use the designer's own last copy, which
+every tab of the designer shares: the browser never asks for a permission
+to read the clipboard.
 
 ![The menu of a right click on the title bar](designer/copy-context-menu-canvas.png)
 
@@ -321,7 +338,13 @@ drive the real interface in the process (see
 - a screen the designer opens with, or a component it ships, does not draw
   what broom drew, cell for cell (`cells_test.go`, which runs
   `test/export.js` with node: on CI node must be there);
-- the page's own tests fail (`node --test tools/designer/test/`).
+- the page's own tests fail (`node --test tools/designer/test/`);
+- the page, opened from file:// in a headless Chrome and used with the
+  mouse and the keys only (`test/browser/use.test.js`, run by
+  `TestThePageByHand` when node and Chrome are installed, as on CI),
+  does not do what a person asks: one block added is one block, ⌘C ⌘V
+  and Ctrl+C Ctrl+V paste once where they should, the menus, wrapping,
+  the layers, a component of one's own.
 
 After a change to `internal/ui`, `internal/shell`, a module's screens or
 the words:

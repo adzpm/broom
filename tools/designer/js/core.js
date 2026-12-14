@@ -474,8 +474,9 @@
       if (n.repeat) {
         var items = ctx.items[rel] || n.items || [];
         r.itemsFrom = ctx.items[rel] ? 'content' : 'component';
+        var kinds = n.children.filter(function (c) { return !c.once; });
         items.forEach(function (item, i) {
-          var kind = n.children.filter(function (c) { return c.id === item.kind; })[0] || n.children[0];
+          var kind = kinds.filter(function (c) { return c.id === item.kind; })[0] || kinds[0];
           if (!kind) return;
           var ibase = rel + '[' + i + ']/';
           var sub = Object.assign({}, ctx, {
@@ -485,6 +486,9 @@
           var k = resolveNode(kind, sub, path, path + '[' + i + ']');
           if (k) { k.item = i; k.kindOf = n; r.kids.push(k); }
         });
+        // Blocks added to a repeating container itself are drawn once,
+        // after its rows: they are not kinds of row.
+        n.children.forEach(function (c) { if (!c.once) return; var k = resolveNode(c, ctx, path); if (k) r.kids.push(k); });
       } else {
         n.children.forEach(function (c) { var k = resolveNode(c, ctx, path); if (k) r.kids.push(k); });
       }
