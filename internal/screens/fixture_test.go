@@ -298,12 +298,12 @@ func fingerprint(root string) (uint64, error) {
 			return err
 		}
 
-		links := uint64(0)
+		var links any
 		if st, ok := info.Sys().(*syscall.Stat_t); ok {
-			links = uint64(st.Nlink)
+			links = st.Nlink // its type is that of the system's
 		}
 
-		fmt.Fprintf(h, "%s\x00%o\x00%d\x00%d\x00%d\n", path, info.Mode(), info.Size(), info.ModTime().UnixNano(), links)
+		fmt.Fprintf(h, "%s\x00%o\x00%d\x00%d\x00%v\n", path, info.Mode(), info.Size(), info.ModTime().UnixNano(), links)
 
 		return nil
 	})
