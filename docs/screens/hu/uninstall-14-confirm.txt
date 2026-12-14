@@ -1,7 +1,8 @@
  BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR                     HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   15 ELEM TÖRLÉSE · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      41 kB  Kukába  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  Kukába  ~/Library/Caches/com.example.editor
     5,2 MB  Kukába  ~/Library/Caches/com.example.editor.ShipIt
-    4,1 kB  Kukába  ~/Library/Preferences/com.example.editor.plist
-  15 közül 1–5 látható. A nyilakkal görgetve mind megnézheti.
+  15 közül 1–4 látható. A nyilakkal görgetve mind megnézheti.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  TÖRLÉS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────┐   ┌───────────┐
+  │ y  TÖRLÉS MOST │   │ n  VISSZA │
+  └────────────────┘   └───────────┘
 
   y  igen, törlés   n/esc  vissza   ?  súgó

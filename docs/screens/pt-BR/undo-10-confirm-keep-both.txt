@@ -1,5 +1,5 @@
  BROOM   DESFAZER                                           SIMULADO  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RESTAURAR 3 ITENS · ≈ 19 MB
   ! 1 item tem agora outra coisa no caminho original e será colocado ao lado,
@@ -12,9 +12,9 @@
     922 KB  novo nome  ~/.m2/repository/org 2
   Nada é substituído. Cada restauração é gravada no registro.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  RESTAURAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────┐   ┌───────────┐
+  │ y  RESTAURAR AGORA │   │ n  VOLTAR │
+  └────────────────────┘   └───────────┘
 
 
 

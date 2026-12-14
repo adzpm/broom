@@ -1,7 +1,8 @@
  BROOM   DISK USAGE                                            SANDBOX  CONFIRM
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   CLEAN 1 ITEM · ≈ 3.1 MB
+
     ▀▀█   ▀█
   ≈  ▀█    █
     ▀▀▀ ▀ ▀▀▀ MB
@@ -13,10 +14,9 @@
     3.1 MB  to Trash  /sandbox/Volumes/BroomTestVol/old.zip
   Sizes are estimates. Every removal is written to the log.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌──────────────┐   ┌────────────┐
+  │ y  CLEAN NOW │   │ n  GO BACK │
+  └──────────────┘   └────────────┘
 
 
 

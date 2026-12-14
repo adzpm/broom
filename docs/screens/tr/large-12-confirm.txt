@@ -1,7 +1,8 @@
  BROOM   BÜYÜK VE ESKİ DOSYALAR                             KORUMALI ALAN  ONAY
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 ÖĞEYİ TEMİZLE · ≈ 15 MB
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,10 +15,9 @@
      15 MB  Çöp Sepeti  ~/Downloads/[draft] cut*.mp4
   Boyutlar tahminidir. Her kaldırma günlüğe yazılır.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ŞİMDİ TEMİZLE ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
-
+  ┌──────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
+  └──────────────────┘   └─────────────┘
 
 
 

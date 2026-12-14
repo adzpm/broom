@@ -1,7 +1,8 @@
  BROOM   VYUŽITÍ DISKU                                     PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   VYČISTIT 1 POLOŽKU · ≈ 157 MB
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
@@ -13,10 +14,9 @@
     157 MB  do Koše  ~/Downloads/ubuntu-24.04-desktop.iso
   Velikosti jsou odhady. Každé odstranění se zapisuje do logu.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
-
+  ┌─────────────────┐   ┌─────────┐
+  │ y  VYČISTIT TEĎ │   │ n  ZPĚT │
+  └─────────────────┘   └─────────┘
 
 
 

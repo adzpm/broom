@@ -5,6 +5,7 @@
  NU       Rommel opruimen · klaar
 
   KLAAR · ≈ 83 MB vrijgemaakt
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Verwijderd  21 onderdelen
 
   Vrijgemaakte ruimte is een schatting. Log: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

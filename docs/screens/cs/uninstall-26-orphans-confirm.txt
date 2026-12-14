@@ -1,7 +1,8 @@
  BROOM   ODINSTALACE › ZBYTKY PO ODSTRANĚNÝCH APLIKACÍCH   PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   VYČISTIT 1 POLOŽKU · ≈ 4,9 MB
+
     █ █   █▀█
   ≈ ▀▀█   ▀▀█
       ▀ ▜ ▀▀▀ MB
@@ -13,10 +14,9 @@
     4,9 MB  do Koše  ~/Library/Application Support/com.gone.painter
   Velikosti jsou odhady. Každé odstranění se zapisuje do logu.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
-
+  ┌─────────────────┐   ┌─────────┐
+  │ y  VYČISTIT TEĎ │   │ n  ZPĚT │
+  └─────────────────┘   └─────────┘
 
 
 

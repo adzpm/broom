@@ -5,6 +5,7 @@
  NU     Skräprensning · bekräfta
 
   RENSA 21 OBJEKT · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 kB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  Visar 1 till 18 av 21. Rulla med piltangenterna för att se alla.
+  Visar 1 till 17 av 21. Rulla med piltangenterna för att se alla.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  RENSA NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━━━┛   └────────────────┘
+  ┌─────────────┐   ┌────────────────┐
+  │ y  RENSA NU │   │ n  GÅ TILLBAKA │
+  └─────────────┘   └────────────────┘

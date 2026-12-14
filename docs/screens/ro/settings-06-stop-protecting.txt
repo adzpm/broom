@@ -1,5 +1,5 @@
  BROOM   SETĂRI                                                 SANDBOX  SALVAT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   EXCLUDERI
 
@@ -12,9 +12,9 @@
   Nu mai protejezi ~/Music? broom îl va putea scana și va putea oferi ce
   conține pentru curățare.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌──────────────┐
-  ┃ y  NU MAI PROTEJA ┃   │ n  PĂSTREAZĂ │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └──────────────┘
+  ┌───────────────────┐   ┌──────────────┐
+  │ y  NU MAI PROTEJA │   │ n  PĂSTREAZĂ │
+  └───────────────────┘   └──────────────┘
 
 
 

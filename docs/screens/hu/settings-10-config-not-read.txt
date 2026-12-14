@@ -1,5 +1,5 @@
  BROOM   BEÁLLÍTÁSOK                                                 HOMOKOZÓ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json

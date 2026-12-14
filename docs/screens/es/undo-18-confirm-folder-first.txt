@@ -1,5 +1,5 @@
  BROOM   DESHACER                                            PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RECUPERAR 2 ELEMENTOS · ≈ 4,1 KB
   ! 1 carpeta también está en la Papelera y contenía lo que elegiste. Vuelve
@@ -9,9 +9,9 @@
     4,1 KB  ~/Movies/Project/raw.mov
   No se reemplaza nada. Cada recuperación se anota en el registro.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  RECUPERAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────┐   ┌───────────┐
+  │ y  RECUPERAR AHORA │   │ n  VOLVER │
+  └────────────────────┘   └───────────┘
 
 
 

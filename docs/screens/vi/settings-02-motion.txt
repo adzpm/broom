@@ -1,5 +1,5 @@
  BROOM   CÀI ĐẶT                                                HỘP CÁT  ĐÃ LƯU
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   CÀI ĐẶT
   Đã lưu trong ~/Library/Application Support/broom/config.json

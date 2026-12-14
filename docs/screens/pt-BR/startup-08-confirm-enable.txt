@@ -1,5 +1,5 @@
  BROOM   ITENS DE INICIALIZAÇÃO                             SIMULADO  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   ATIVAR 1 AGENTE DE INICIALIZAÇÃO
   Deixa o launchd carregar cada agente de novo, e o carrega agora.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Cada comando é gravado no registro antes de ser executado.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  EXECUTAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌───────────────────┐   ┌───────────┐
+  │ y  EXECUTAR AGORA │   │ n  VOLTAR │
+  └───────────────────┘   └───────────┘
 
 
 

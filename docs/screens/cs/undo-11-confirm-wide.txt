@@ -12,9 +12,9 @@
     922 kB  nový název  ~/.m2/repository/org 2
   Nic se nenahrazuje. Každé obnovení se zapisuje do logu.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  OBNOVIT TEĎ ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌────────────────┐   ┌─────────┐
+  │ y  OBNOVIT TEĎ │   │ n  ZPĚT │
+  └────────────────┘   └─────────┘
 
 
 

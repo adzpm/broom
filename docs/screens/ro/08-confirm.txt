@@ -1,7 +1,8 @@
  BROOM   CURĂȚAREA GUNOIULUI                                  SANDBOX  CONFIRMĂ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   CURĂȚĂ 21 DE ELEMENTE · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
     123 KB  ~/Library/Logs/zoom.us
-     94 KB  ~/Library/Logs/Example Editor
-  Se arată de la 1 la 7 din 21. Derulează cu săgețile ca să le vezi pe toate.
+  Se arată de la 1 la 6 din 21. Derulează cu săgețile ca să le vezi pe toate.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  CURĂȚĂ ACUM ┃   │ n  ÎNAPOI │
-  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────┐   ┌───────────┐
+  │ y  CURĂȚĂ ACUM │   │ n  ÎNAPOI │
+  └────────────────┘   └───────────┘
 
   y  da, curăță   n/esc  înapoi   ?  ajutor

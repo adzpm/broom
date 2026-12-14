@@ -12,9 +12,9 @@
     922 KB  nuovo nome  ~/.m2/repository/org 2
   Nulla viene sostituito. Ogni ripristino viene scritto nel registro.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  RIPRISTINA ORA ┃   │ n  INDIETRO │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────────┐   ┌─────────────┐
+  │ y  RIPRISTINA ORA │   │ n  INDIETRO │
+  └───────────────────┘   └─────────────┘
 
 
 

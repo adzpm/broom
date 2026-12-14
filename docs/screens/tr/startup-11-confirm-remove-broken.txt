@@ -1,5 +1,5 @@
  BROOM   BAŞLANGIÇ ÖĞELERİ                                  KORUMALI ALAN  ONAY
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 PLİST DOSYASINI ÇÖP SEPETİ'NE TAŞI
   Bozuk bir aracı önce kaldırılır; boş bir dosyada kaldırılacak bir şey
@@ -11,9 +11,9 @@
       Çöp Sepeti'ne taşı: ~/Library/LaunchAgents/org.oldtool.helper.plist
   Her komut çalışmadan önce günlüğe yazılır.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ŞİMDİ ÇALIŞTIR ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ ÇALIŞTIR │   │ n  GERİ DÖN │
+  └───────────────────┘   └─────────────┘
 
 
 

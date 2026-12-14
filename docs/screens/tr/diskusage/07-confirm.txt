@@ -1,7 +1,8 @@
  BROOM   DİSK KULLANIMI                                     KORUMALI ALAN  ONAY
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 ÖĞEYİ TEMİZLE · ≈ 157 MB
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
@@ -13,10 +14,9 @@
     157 MB  Çöp Sepeti  ~/Downloads/ubuntu-24.04-desktop.iso
   Boyutlar tahminidir. Her kaldırma günlüğe yazılır.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ŞİMDİ TEMİZLE ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
-
+  ┌──────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
+  └──────────────────┘   └─────────────┘
 
 
 

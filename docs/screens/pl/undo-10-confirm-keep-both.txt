@@ -1,5 +1,5 @@
  BROOM   COFNIJ                                          PIASKOWNICA  POTWIERDŹ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PRZYWRÓĆ 2 ELEMENTY · ≈ 3,5 MB
   ! 1 element ma teraz pod pierwotną ścieżką coś innego i zostanie odłożony
@@ -11,9 +11,9 @@
     922 KB  nowa nazwa  ~/.m2/repository/org 2
   Nic nie jest zastępowane. Każde przywrócenie jest zapisywane w logu.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  PRZYWRÓĆ TERAZ ┃   │ n  WRÓĆ │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌───────────────────┐   ┌─────────┐
+  │ y  PRZYWRÓĆ TERAZ │   │ n  WRÓĆ │
+  └───────────────────┘   └─────────┘
 
 
 

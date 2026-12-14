@@ -1,5 +1,5 @@
  BROOM   ALKALMAZÁSOK ELTÁVOLÍTÁSA                      HOMOKOZÓ  11 ALKALMAZÁS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
   ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
   Player                    —                25 MB  —
   Example Editor            4.2.1            22 MB  2026-11-30

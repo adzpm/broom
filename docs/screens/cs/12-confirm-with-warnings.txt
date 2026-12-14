@@ -1,7 +1,8 @@
  BROOM   ČIŠTĚNÍ ODPADU                                    PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   VYČISTIT 23 POLOŽEK · ≈ 88 MB
+
     █▀█ █▀█
   ≈ █▀█ █▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 kB  ~/Library/Logs/Example App
-    123 kB  ~/Library/Logs/zoom.us
-  Zobrazeno 1 až 6 z 23. Šipkami rolujte, abyste viděli všechny.
+  Zobrazeno 1 až 5 z 23. Šipkami rolujte, abyste viděli všechny.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌─────────────────┐   ┌─────────┐
+  │ y  VYČISTIT TEĎ │   │ n  ZPĚT │
+  └─────────────────┘   └─────────┘
 
   y  ano, vyčistit   n/esc  zpět   ?  nápověda

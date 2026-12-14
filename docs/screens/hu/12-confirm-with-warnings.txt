@@ -1,7 +1,8 @@
  BROOM   SZEMÉT ELTAKARÍTÁSA                              HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   23 ELEM TÖRLÉSE · ≈ 88 MB
+
     █▀█ █▀█
   ≈ █▀█ █▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 kB  ~/Library/Logs/Example App
-    123 kB  ~/Library/Logs/zoom.us
-  23 közül 1–6 látható. A nyilakkal görgetve mind megnézheti.
+  23 közül 1–5 látható. A nyilakkal görgetve mind megnézheti.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  TÖRLÉS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────┐   ┌───────────┐
+  │ y  TÖRLÉS MOST │   │ n  VISSZA │
+  └────────────────┘   └───────────┘
 
   y  igen, törlés   n/esc  vissza   ?  súgó

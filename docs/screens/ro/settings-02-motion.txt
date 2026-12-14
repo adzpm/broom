@@ -1,5 +1,5 @@
  BROOM   SETĂRI                                                 SANDBOX  SALVAT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   SETĂRI
   Salvat în ~/Library/Application Support/broom/config.json

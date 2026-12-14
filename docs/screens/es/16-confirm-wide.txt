@@ -5,6 +5,7 @@
  AHORA      Limpieza de basura · confirmar
 
   LIMPIAR 21 ELEMENTOS · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  Mostrando del 1 al 18 de 21. Usa las flechas para verlos todos.
+  Mostrando del 1 al 17 de 21. Usa las flechas para verlos todos.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────┐   ┌───────────┐
+  │ y  LIMPIAR AHORA │   │ n  VOLVER │
+  └──────────────────┘   └───────────┘

@@ -1,5 +1,5 @@
  BROOM   DUPLIKÁLT FÁJLOK                                 HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   7 FELESLEGES MÁSOLAT ÁTHELYEZÉSE A KUKÁBA · ≈ 66 MB
   Mindegyikből egy példány a helyén marad. Közvetlenül az áthelyezés előtt a
@@ -17,8 +17,8 @@
   marad             ~/Music/01 intro (hard link).flac
   14 sorból 1–10. A nyilakkal görgetve mind megnézheti.
 
-  ┏━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  KUKÁBA ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━┛   └───────────┘
+  ┌───────────┐   ┌───────────┐
+  │ y  KUKÁBA │   │ n  VISSZA │
+  └───────────┘   └───────────┘
 
   y  igen, Kukába   n/esc  vissza   ?  súgó

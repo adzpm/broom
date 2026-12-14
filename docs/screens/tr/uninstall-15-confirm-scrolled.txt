@@ -1,7 +1,8 @@
  BROOM   KALDIR › EXAMPLE EDİTOR                            KORUMALI ALAN  ONAY
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   15 ÖĞEYİ TEMİZLE · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      12 KB  Çöp Sepeti  ~/Library/Saved Appli…te/com.example.editor.savedState
      82 KB  Çöp Sepeti  ~/Library/HTTPStorages/com.example.editor
     4,1 KB  Çöp Sepeti  ~/Library/HTTPStorage…com.example.editor.binarycookies
-    258 KB  Çöp Sepeti  ~/Library/WebKit/com.example.editor
-  15 öğeden 7–11 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+  15 öğeden 7–10 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ŞİMDİ TEMİZLE ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌──────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
+  └──────────────────┘   └─────────────┘
 
   y  evet, temizle   n/esc  geri dön   ?  yardım

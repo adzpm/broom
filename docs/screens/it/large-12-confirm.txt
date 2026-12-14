@@ -1,7 +1,8 @@
  BROOM   FILE GRANDI E VECCHI                                 SANDBOX  CONFERMA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PULISCI 1 ELEMENTO · ≈ 15 MB
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,10 +15,9 @@
      15 MB  nel Cestino  ~/Downloads/[draft] cut*.mp4
   Le dimensioni sono stime. Ogni rimozione viene scritta nel registro.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  PULISCI ORA ┃   │ n  INDIETRO │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────────┘
-
+  ┌────────────────┐   ┌─────────────┐
+  │ y  PULISCI ORA │   │ n  INDIETRO │
+  └────────────────┘   └─────────────┘
 
 
 

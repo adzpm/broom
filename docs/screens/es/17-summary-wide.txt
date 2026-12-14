@@ -5,6 +5,7 @@
  AHORA      Limpieza de basura · listo
 
   LISTO · ≈ 83 MB liberados
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Eliminados  21 elementos
 
   El espacio liberado es una estimación. Registro: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

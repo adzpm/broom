@@ -1,7 +1,8 @@
  BROOM   FESTPLATTENBELEGUNG                                SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 OBJEKT BEREINIGEN · ≈ 157 MB
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
@@ -14,10 +15,9 @@
     157 MB  Papierkorb  ~/Downloads/ubuntu-24.04-desktop.iso
   Größen sind Schätzungen. Jede Entfernung wird ins Log geschrieben.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  JETZT BEREINIGEN ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌─────────────────────┐   ┌───────────┐
+  │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │
+  └─────────────────────┘   └───────────┘
 
 
 

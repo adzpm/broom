@@ -1,5 +1,5 @@
  BROOM   AJUSTES                                              PRUEBAS  GUARDADO
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   EXCLUSIONES
 
@@ -12,9 +12,9 @@
   ¿Dejar de proteger ~/Music? Entonces broom podrá analizarla y ofrecer su
   contenido para limpiar.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  DEJAR DE PROTEGER ┃   │ n  MANTENER │
-  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌──────────────────────┐   ┌─────────────┐
+  │ y  DEJAR DE PROTEGER │   │ n  MANTENER │
+  └──────────────────────┘   └─────────────┘
 
 
 

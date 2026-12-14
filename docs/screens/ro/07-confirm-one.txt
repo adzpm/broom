@@ -1,7 +1,8 @@
  BROOM   CURĂȚAREA GUNOIULUI                                  SANDBOX  CONFIRMĂ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   CURĂȚĂ 1 ELEMENT · ≈ 5,3 MB
+
     █▀▀   ▀▀█
   ≈ ▀▀█    ▀█
     ▀▀▀ ▜ ▀▀▀ MB
@@ -13,10 +14,9 @@
     5,3 MB  ~/.Trash/old-installer.dmg
   Mărimile sunt estimări. Fiecare ștergere e scrisă în jurnal.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  CURĂȚĂ ACUM ┃   │ n  ÎNAPOI │
-  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌────────────────┐   ┌───────────┐
+  │ y  CURĂȚĂ ACUM │   │ n  ÎNAPOI │
+  └────────────────┘   └───────────┘
 
 
 

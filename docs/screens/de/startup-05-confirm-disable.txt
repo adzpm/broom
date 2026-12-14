@@ -1,5 +1,5 @@
  BROOM   STARTOBJEKTE                                       SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 LAUNCH-AGENT DEAKTIVIEREN
   Sagt launchd, jeden Agent nicht erneut zu laden, und entlädt ihn aus dieser
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Jeder Befehl wird ins Log geschrieben, bevor er läuft.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  JETZT AUSFÜHREN ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────┐   ┌───────────┐
+  │ y  JETZT AUSFÜHREN │   │ n  ZURÜCK │
+  └────────────────────┘   └───────────┘
 
 
 

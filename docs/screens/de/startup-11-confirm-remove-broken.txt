@@ -1,5 +1,5 @@
  BROOM   STARTOBJEKTE                                       SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 PROPERTY-LISTE IN DEN PAPIERKORB LEGEN
   Ein defekter Agent wird zuerst entladen; eine leere Datei hat nichts zu
@@ -13,9 +13,9 @@
         st
   Jeder Befehl wird ins Log geschrieben, bevor er läuft.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  JETZT AUSFÜHREN ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────┐   ┌───────────┐
+  │ y  JETZT AUSFÜHREN │   │ n  ZURÜCK │
+  └────────────────────┘   └───────────┘
 
 
 

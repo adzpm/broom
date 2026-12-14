@@ -1,7 +1,8 @@
  BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMAZÁSOK MARADÉK… HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 ELEM TÖRLÉSE · ≈ 4,9 MB
+
     █ █   █▀█
   ≈ ▀▀█   ▀▀█
       ▀ ▜ ▀▀▀ MB
@@ -14,10 +15,9 @@
     4,9 MB  Kukába  ~/Library/Application Support/com.gone.painter
   A méretek becslések. Minden törlés bekerül a naplóba.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  TÖRLÉS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌────────────────┐   ┌───────────┐
+  │ y  TÖRLÉS MOST │   │ n  VISSZA │
+  └────────────────┘   └───────────┘
 
 
 

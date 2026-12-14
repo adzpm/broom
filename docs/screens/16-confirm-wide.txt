@@ -5,6 +5,7 @@
  NOW      Junk cleanup · confirm
 
   CLEAN 21 ITEMS · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3.4 MB  ~/.npm/_cacache
      33 kB  ~/.npm/_logs
     1.1 MB  ~/Library/Caches/pip/http-v2
-    5.2 MB  ~/Library/Caches/go-build
-  Showing 1 to 18 of 21. Scroll with the arrow keys to see all of them.
+  Showing 1 to 17 of 21. Scroll with the arrow keys to see all of them.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────┐   ┌────────────┐
+  │ y  CLEAN NOW │   │ n  GO BACK │
+  └──────────────┘   └────────────┘

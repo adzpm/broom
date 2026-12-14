@@ -1,5 +1,5 @@
  BROOM   ELEMENTI DI AVVIO                                    SANDBOX  CONFERMA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   SPOSTA 1 LISTA DELLE PROPRIETÀ NEL CESTINO
   Un agente rotto viene scaricato prima; un file vuoto non ha nulla da
@@ -11,9 +11,9 @@
       sposta nel Cestino: ~/Library/LaunchAgents/org.updatetool.agent.plist
   Ogni comando viene scritto nel registro prima di essere eseguito.
 
-  ┏━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ESEGUI ORA ┃   │ n  INDIETRO │
-  ┗━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────┐   ┌─────────────┐
+  │ y  ESEGUI ORA │   │ n  INDIETRO │
+  └───────────────┘   └─────────────┘
 
 
 

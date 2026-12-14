@@ -1,5 +1,5 @@
  BROOM   UNINSTALL › GOOGLE CHROME                     SANDBOX  SCANNED IN 0.0S
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ Google Chrome                  RUNNING: QUIT IT FIRST      1 item    9.2 MB
  ·     Google Chrome.app                                         IN USE   9.2 MB
 

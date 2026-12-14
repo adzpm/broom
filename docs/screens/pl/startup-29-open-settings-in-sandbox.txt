@@ -1,5 +1,5 @@
  BROOM   ELEMENTY URUCHAMIANE PRZY… PIASKOWNICA  24 ELEMENTY · ODCZYTANO W 0,0S
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  · ▾ Rzeczy otwierane podczas logowania                               4 elementy
  ·     Example                                                          WŁĄCZONY
  ·     ExampleHelper                                                    WŁĄCZONY

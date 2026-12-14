@@ -1,7 +1,8 @@
  BROOM   SZEMÉT ELTAKARÍTÁSA                                     HOMOKOZÓ  KÉSZ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PROBLÉMÁKKAL FEJEZŐDÖTT BE · ≈ 0 bájt felszabadítva
+
     █▀█
   ≈ █ █
     ▀▀▀ bájt
@@ -14,7 +15,6 @@
   újra.
 
   A felszabadított hely becslés. Napló: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

@@ -5,6 +5,7 @@
  NOW      Junk cleanup · done
 
   DONE · ≈ 83 MB freed
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Removed  21 items
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

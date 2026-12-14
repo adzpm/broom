@@ -1,7 +1,8 @@
  BROOM   VELKÉ A STARÉ SOUBORY                             PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   VYČISTIT 1 POLOŽKU · ≈ 15 MB
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ MB
@@ -13,10 +14,9 @@
      15 MB  do Koše  ~/Downloads/[draft] cut*.mp4
   Velikosti jsou odhady. Každé odstranění se zapisuje do logu.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
-
+  ┌─────────────────┐   ┌─────────┐
+  │ y  VYČISTIT TEĎ │   │ n  ZPĚT │
+  └─────────────────┘   └─────────┘
 
 
 

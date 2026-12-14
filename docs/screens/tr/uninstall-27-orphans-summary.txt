@@ -1,7 +1,8 @@
  BROOM   KALDIR › KALDIRILAN UYGULAMALARIN ARTIKLARI       KORUMALI ALAN  BİTTİ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   BİTTİ · ≈ 4,9 MB Çöp Sepeti'ne
+
     █ █   █▀█
   ≈ ▀▀█   ▀▀█
       ▀ ▜ ▀▀▀ MB
@@ -15,7 +16,6 @@
     ~/Library/Application Support/com.gone.painter
 
   Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

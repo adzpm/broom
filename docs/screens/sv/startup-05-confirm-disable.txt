@@ -1,5 +1,5 @@
  BROOM   STARTOBJEKT                                         SANDLÅDA  BEKRÄFTA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   INAKTIVERA 1 LAUNCH AGENT
   Säger åt launchd att inte ladda varje agent igen, och laddar ur den ur den
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Varje kommando skrivs i loggen innan det körs.
 
-  ┏━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  KÖR NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━┛   └────────────────┘
+  ┌───────────┐   ┌────────────────┐
+  │ y  KÖR NU │   │ n  GÅ TILLBAKA │
+  └───────────┘   └────────────────┘
 
 
 

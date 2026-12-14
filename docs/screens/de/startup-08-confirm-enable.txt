@@ -1,5 +1,5 @@
  BROOM   STARTOBJEKTE                                       SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 LAUNCH-AGENT AKTIVIEREN
   Lässt launchd jeden Agent wieder laden und lädt ihn jetzt.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Jeder Befehl wird ins Log geschrieben, bevor er läuft.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  JETZT AUSFÜHREN ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────┐   ┌───────────┐
+  │ y  JETZT AUSFÜHREN │   │ n  ZURÜCK │
+  └────────────────────┘   └───────────┘
 
 
 

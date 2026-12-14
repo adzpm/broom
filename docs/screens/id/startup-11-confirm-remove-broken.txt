@@ -1,5 +1,5 @@
  BROOM   ITEM STARTUP                                       SANDBOX  KONFIRMASI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PINDAHKAN 1 FILE PLIST KE TONG SAMPAH
   Agen yang rusak dilepas dulu; file kosong tidak punya apa pun untuk dilepas.
@@ -11,9 +11,9 @@
       pindah ke Tong Sampah: ~/Library/LaunchAgents/org.oldtool.helper.plist
   Setiap perintah dicatat di log sebelum dijalankan.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  JALANKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────┐   ┌────────────┐
+  │ y  JALANKAN │   │ n  KEMBALI │
+  └─────────────┘   └────────────┘
 
 
 

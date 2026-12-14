@@ -1,5 +1,5 @@
  BROOM   ÉLÉMENTS DE DÉMARRAGE                           BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   DÉSACTIVER 1 AGENT DE LANCEMENT
   Dit à launchd de ne plus charger chaque agent, et le décharge de cette
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Chaque commande est écrite dans le journal avant d'être exécutée.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  EXÉCUTER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────┐   ┌────────────┐
+  │ y  EXÉCUTER │   │ n  REVENIR │
+  └─────────────┘   └────────────┘
 
 
 

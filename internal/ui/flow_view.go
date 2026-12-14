@@ -80,6 +80,16 @@ func (f *Flow) big(size string) []string {
 	return []string{margin + rows[0], margin + rows[1], margin + rows[2]}
 }
 
+// bigUnder draws a size in big digits under a headline, a line of air
+// between them; on a low screen the bold line follows the headline.
+func (f *Flow) bigUnder(size string) []string {
+	if !f.roomy() {
+		return f.big(size)
+	}
+
+	return append([]string{""}, f.big(size)...)
+}
+
 func (f *Flow) viewScanning() []string {
 	p := f.progress.snapshot()
 	th := f.theme
@@ -362,7 +372,7 @@ func (f *Flow) viewConfirm() []string {
 	// aloud or copies it; the big digits are for the eye.
 	head := []string{"", margin + th.Heading(i18n.N("flow.clean_heading", total)) + th.Muted.Render(" · ") +
 		th.Title.Render("≈ "+size)}
-	head = append(head, f.big("≈ "+size)...)
+	head = append(head, f.bigUnder("≈ "+size)...)
 	head = append(head, "")
 
 	// The label column is as wide as its widest label, as it is seen.
@@ -611,7 +621,7 @@ func (f *Flow) viewSummary() []string {
 	// for the eye; dust bursts out of them.
 	freed := th.Title.Render(freedWords(o))
 	lines := []string{"", margin + head + th.Muted.Render(" · ") + freed}
-	digits := f.big("≈ " + i18n.Bytes(int64(math.Round(f.anim.freed.Pos))))
+	digits := f.bigUnder("≈ " + i18n.Bytes(int64(math.Round(f.anim.freed.Pos))))
 	origin := len(lines) + len(digits)/2 //nolint:mnd // the middle of the digits
 	lines = append(append(lines, digits...), "")
 

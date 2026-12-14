@@ -1,5 +1,5 @@
  BROOM   ÅNGRA                                               SANDLÅDA  BEKRÄFTA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LÄGG TILLBAKA 2 OBJEKT · ≈ 3,5 MB
   ! 1 objekt har något annat på den ursprungliga sökvägen nu och läggs bredvid
@@ -11,9 +11,9 @@
     922 kB  nytt namn  ~/.m2/repository/org 2
   Inget ersätts. Varje återläggning skrivs i loggen.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  LÄGG TILLBAKA NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └────────────────┘
+  ┌─────────────────────┐   ┌────────────────┐
+  │ y  LÄGG TILLBAKA NU │   │ n  GÅ TILLBAKA │
+  └─────────────────────┘   └────────────────┘
 
 
 

@@ -5,6 +5,7 @@
  ACUM   Curățarea gunoiului · confirmă
 
   CURĂȚĂ 21 DE ELEMENTE · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  Se arată de la 1 la 18 din 21. Derulează cu săgețile ca să le vezi pe toate.
+  Se arată de la 1 la 17 din 21. Derulează cu săgețile ca să le vezi pe toate.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  CURĂȚĂ ACUM ┃   │ n  ÎNAPOI │
-  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────┐   ┌───────────┐
+  │ y  CURĂȚĂ ACUM │   │ n  ÎNAPOI │
+  └────────────────┘   └───────────┘

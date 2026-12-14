@@ -11,7 +11,7 @@ import (
 
 // The frame: on a terminal with room for it, a masthead (what the Mac
 // looks like, and the keys) under a line of air; otherwise a
-// title bar of one line over the brand rule. Key hints sit at the
+// title bar of one line over a line of air. Key hints sit at the
 // bottom unless the masthead has them.
 
 const (
@@ -78,18 +78,8 @@ func (a *App) mastheadOn() bool {
 	return a.height >= mastheadHeight || (a.screen == nil && a.height >= homeMastheadHeight)
 }
 
-// shimmer is the phase of the brand rule: it runs while the screen
-// works.
-func (a *App) shimmer() float64 {
-	if !a.busy() || !ui.Motion() {
-		return 0
-	}
-
-	return a.look.seconds() * shimmerRate
-}
-
 // titleBar is the frame's top on a small terminal: the brand, the
-// screen's title and status, over the rule. All of it is in capitals,
+// screen's title and status, over a line of air. All of it is in capitals,
 // as the language writes them.
 func (a *App) titleBar() []string {
 	th := a.theme
@@ -105,7 +95,7 @@ func (a *App) titleBar() []string {
 		right = th.Label(i18n.T("shell.sandbox"), th.Warn) + "  " + right
 	}
 
-	return []string{spread(left, right, a.width), th.BrandRule(a.width, a.shimmer())}
+	return []string{spread(left, right, a.width), ""}
 }
 
 // spread puts a at the start of a line of width w and b at its end;

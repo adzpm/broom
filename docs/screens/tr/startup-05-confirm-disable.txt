@@ -1,5 +1,5 @@
  BROOM   BAŞLANGIÇ ÖĞELERİ                                  KORUMALI ALAN  ONAY
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 BAŞLATMA ARACISINI DEVRE DIŞI BIRAK
   launchd'ye her aracıyı yeniden yüklememesini söyler ve bu oturumdan
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Her komut çalışmadan önce günlüğe yazılır.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ŞİMDİ ÇALIŞTIR ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ ÇALIŞTIR │   │ n  GERİ DÖN │
+  └───────────────────┘   └─────────────┘
 
 
 

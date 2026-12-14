@@ -1,14 +1,14 @@
  BROOM   ONGEDAAN MAKEN                                       SANDBOX  BEVESTIG
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 ONDERDEEL TERUGZETTEN · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
   Er wordt niets vervangen. Elke terugzetting wordt in het log vastgelegd.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU TERUGZETTEN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └──────────┘
+  ┌───────────────────┐   ┌──────────┐
+  │ y  NU TERUGZETTEN │   │ n  TERUG │
+  └───────────────────┘   └──────────┘
 
 
 

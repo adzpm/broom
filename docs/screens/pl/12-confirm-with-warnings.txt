@@ -1,7 +1,8 @@
  BROOM   CZYSZCZENIE ŚMIECI                              PIASKOWNICA  POTWIERDŹ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   WYCZYŚĆ 23 ELEMENTY · ≈ 88 MB
+
     █▀█ █▀█
   ≈ █▀█ █▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
-    463 KB  ~/Library/Logs/Example App
-  Pokazano od 1 do 5 z 23. Przewijaj strzałkami, aby zobaczyć wszystkie.
+  Pokazano od 1 do 4 z 23. Przewijaj strzałkami, aby zobaczyć wszystkie.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  CZYŚĆ TERAZ ┃   │ n  WRÓĆ │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌────────────────┐   ┌─────────┐
+  │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │
+  └────────────────┘   └─────────┘
 
   y  tak, wyczyść   n/esc  wróć   ?  pomoc

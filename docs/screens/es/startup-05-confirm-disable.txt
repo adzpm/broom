@@ -1,5 +1,5 @@
  BROOM   ÍTEMS DE INICIO                                     PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   DESACTIVAR 1 AGENTE DE LANZAMIENTO
   Le dice a launchd que no cargue de nuevo cada agente, y lo descarga de esta
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Cada comando se anota en el registro antes de ejecutarse.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  EJECUTAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌───────────────────┐   ┌───────────┐
+  │ y  EJECUTAR AHORA │   │ n  VOLVER │
+  └───────────────────┘   └───────────┘
 
 
 

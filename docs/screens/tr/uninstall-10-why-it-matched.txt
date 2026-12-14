@@ -1,5 +1,5 @@
  BROOM   KALDIR › EXAMPLE EDİTOR               KORUMALI ALAN  0,0 SN'DE TARANDI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◼ ▾ Example Editor                                              1 öğe    5,2 MB
  ◼     Caches/com.example.editor.ShipIt                                   5,2 MB
 

@@ -1,5 +1,5 @@
  BROOM   BAŞLANGIÇ ÖĞELERİ                                  KORUMALI ALAN  ONAY
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 BAŞLATMA ARACISINI ETKİNLEŞTİR
   launchd'nin her aracıyı yeniden yüklemesine izin verir ve şimdi yükler.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Her komut çalışmadan önce günlüğe yazılır.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ŞİMDİ ÇALIŞTIR ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ ÇALIŞTIR │   │ n  GERİ DÖN │
+  └───────────────────┘   └─────────────┘
 
 
 

@@ -1,5 +1,5 @@
  BROOM   JUNK CLEANUP                                  SANDBOX  SCANNED IN 0.0S
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ Browsers                                                  6 items     10 MB
  ◻   ▾ Chrome cache                                            2 items    9.0 MB
  ◻       Default                                                 IN USE   8.2 MB

@@ -222,6 +222,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 .notice { background: #3a2a14; border: 1px solid #6b4a1a; border-radius: 6px; padding: 8px; margin-bottom: 10px; color: #ffd9a0; }
 
 /* Status bar */
+.notice { position: fixed; z-index: 30; top: 92px; left: 50%; transform: translateX(-50%); width: min(640px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: var(--panel-2); border: 1px solid var(--saffron); border-radius: 8px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); }
+.notice[hidden] { display: none; }
+.notice strong { color: var(--saffron); }
+.notice-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.notice button.primary { background: var(--saffron); border-color: var(--saffron); color: #1b1814; font-weight: 600; }
 .status { display: flex; overflow: hidden; white-space: nowrap; gap: 14px; align-items: center; padding: 4px 10px; background: var(--panel); border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 #status-cell { font-family: var(--mono); min-width: 110px; }
 #status-msg { color: var(--saffron); }

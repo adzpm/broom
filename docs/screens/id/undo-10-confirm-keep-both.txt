@@ -1,5 +1,5 @@
  BROOM   URUNGKAN                                           SANDBOX  KONFIRMASI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PULIHKAN 2 ITEM · ≈ 3,5 MB
   ! 1 item kini punya sesuatu yang lain di path aslinya dan akan ditaruh di
@@ -11,9 +11,9 @@
     922 KB  nama baru  ~/.m2/repository/org 2
   Tidak ada yang diganti. Setiap pemulihan dicatat di log.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  PULIHKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────┐   ┌────────────┐
+  │ y  PULIHKAN │   │ n  KEMBALI │
+  └─────────────┘   └────────────┘
 
 
 

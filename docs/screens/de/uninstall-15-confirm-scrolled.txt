@@ -1,7 +1,8 @@
  BROOM   DEINSTALLIEREN › EXAMPLE EDITOR                    SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   15 OBJEKTE BEREINIGEN · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      12 KB  Papierkorb  ~/Library/Saved Appli…te/com.example.editor.savedState
      82 KB  Papierkorb  ~/Library/HTTPStorages/com.example.editor
     4,1 KB  Papierkorb  ~/Library/HTTPStorage…com.example.editor.binarycookies
-    258 KB  Papierkorb  ~/Library/WebKit/com.example.editor
-  Zeige 7 bis 11 von 15. Mit den Pfeiltasten blättern, um alle zu sehen.
+  Zeige 7 bis 10 von 15. Mit den Pfeiltasten blättern, um alle zu sehen.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  JETZT BEREINIGEN ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────────┐   ┌───────────┐
+  │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │
+  └─────────────────────┘   └───────────┘
 
   y  ja, bereinigen   n/esc  zurück   ?  Hilfe

@@ -1,5 +1,5 @@
  BROOM   NASTAVENÍ                                          PÍSKOVIŠTĚ  ULOŽENO
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   VÝJIMKY
 
@@ -12,9 +12,9 @@
   Přestat chránit ~/Music? broom ji pak smí skenovat a nabízet k vyčištění to,
   co je uvnitř.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  PŘESTAT CHRÁNIT ┃   │ n  PONECHAT │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌────────────────────┐   ┌─────────────┐
+  │ y  PŘESTAT CHRÁNIT │   │ n  PONECHAT │
+  └────────────────────┘   └─────────────┘
 
 
 

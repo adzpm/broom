@@ -1,5 +1,5 @@
  BROOM   USTAWIENIA                                       PIASKOWNICA  ZAPISANO
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   USTAWIENIA
   Zapisano w ~/Library/Application Support/broom/config.json

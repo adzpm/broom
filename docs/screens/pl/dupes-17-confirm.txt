@@ -1,5 +1,5 @@
  BROOM   DUPLIKATY PLIKÓW                                PIASKOWNICA  POTWIERDŹ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PRZENIEŚ 7 DODATKOWYCH KOPII DO KOSZA · ≈ 66 MB
   Jedna kopia każdego zostaje tam, gdzie jest. Tuż przed przeniesieniem kopia
@@ -17,8 +17,8 @@
   zostaje             ~/Music/01 intro (hard link).flac
   Wiersze od 1 do 10 z 14. Przewijaj strzałkami, aby zobaczyć wszystkie.
 
-  ┏━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  DO KOSZA ┃   │ n  WRÓĆ │
-  ┗━━━━━━━━━━━━━┛   └─────────┘
+  ┌─────────────┐   ┌─────────┐
+  │ y  DO KOSZA │   │ n  WRÓĆ │
+  └─────────────┘   └─────────┘
 
   y  tak, do Kosza   n/esc  wróć   ?  pomoc

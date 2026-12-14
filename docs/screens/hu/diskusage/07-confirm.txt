@@ -1,7 +1,8 @@
  BROOM   LEMEZHASZNÁLAT                                   HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 ELEM TÖRLÉSE · ≈ 157 MB
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
@@ -13,10 +14,9 @@
     157 MB  Kukába  ~/Downloads/ubuntu-24.04-desktop.iso
   A méretek becslések. Minden törlés bekerül a naplóba.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  TÖRLÉS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌────────────────┐   ┌───────────┐
+  │ y  TÖRLÉS MOST │   │ n  VISSZA │
+  └────────────────┘   └───────────┘
 
 
 

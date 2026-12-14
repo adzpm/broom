@@ -1,7 +1,8 @@
  BROOM   ČIŠTĚNÍ ODPADU                                    PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   VYČISTIT 1 POLOŽKU · ≈ 5,3 MB
+
     █▀▀   ▀▀█
   ≈ ▀▀█    ▀█
     ▀▀▀ ▜ ▀▀▀ MB
@@ -12,10 +13,9 @@
     5,3 MB  ~/.Trash/old-installer.dmg
   Velikosti jsou odhady. Každé odstranění se zapisuje do logu.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  VYČISTIT TEĎ ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━━━━━━┛   └─────────┘
-
+  ┌─────────────────┐   ┌─────────┐
+  │ y  VYČISTIT TEĎ │   │ n  ZPĚT │
+  └─────────────────┘   └─────────┘
 
 
 

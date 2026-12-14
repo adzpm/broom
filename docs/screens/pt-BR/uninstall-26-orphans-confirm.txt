@@ -1,7 +1,8 @@
  BROOM   DESINSTALAR › RESTOS DE APPS REMOVIDOS             SIMULADO  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LIMPAR 1 ITEM · ≈ 4,9 MB
+
     █ █   █▀█
   ≈ ▀▀█   ▀▀█
       ▀ ▜ ▀▀▀ MB
@@ -13,10 +14,9 @@
     4,9 MB  p/ Lixo  ~/Library/Application Support/com.gone.painter
   Os tamanhos são estimativas. Cada remoção é gravada no registro.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌─────────────────┐   ┌───────────┐
+  │ y  LIMPAR AGORA │   │ n  VOLTAR │
+  └─────────────────┘   └───────────┘
 
 
 

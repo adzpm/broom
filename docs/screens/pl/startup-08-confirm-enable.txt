@@ -1,5 +1,5 @@
  BROOM   ELEMENTY URUCHAMIANE PRZY STARCIE               PIASKOWNICA  POTWIERDŹ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   WŁĄCZ 1 AGENTA URUCHAMIANIA
   Pozwala launchd ładować każdego agenta ponownie i ładuje go teraz.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Każde polecenie jest zapisywane w logu, zanim zostanie uruchomione.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  URUCHOM TERAZ ┃   │ n  WRÓĆ │
-  ┗━━━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌──────────────────┐   ┌─────────┐
+  │ y  URUCHOM TERAZ │   │ n  WRÓĆ │
+  └──────────────────┘   └─────────┘
 
 
 

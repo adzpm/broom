@@ -1,5 +1,5 @@
  BROOM   EINSTELLUNGEN                                       SANDBOX  GESICHERT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   AUSSCHLÜSSE
 
@@ -12,9 +12,9 @@
   ~/Music nicht mehr schützen? broom darf den Pfad dann scannen und den Inhalt
   zum Bereinigen anbieten.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  NICHT MEHR SCHÜTZEN ┃   │ n  BEHALTEN │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌────────────────────────┐   ┌─────────────┐
+  │ y  NICHT MEHR SCHÜTZEN │   │ n  BEHALTEN │
+  └────────────────────────┘   └─────────────┘
 
 
 

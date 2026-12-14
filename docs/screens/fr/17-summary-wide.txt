@@ -5,6 +5,7 @@
  EN COURS Nettoyage des fichiers inutiles · terminé
 
   TERMINÉ · ≈ 83 Mo libérés
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ Mo
@@ -12,7 +13,6 @@
   Supprimés  21 éléments
 
   L'espace libéré est une estimation. Journal : ~/Library/Logs/broom/removals.jsonl
-
 
 
 

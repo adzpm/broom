@@ -1,7 +1,8 @@
  BROOM   SCHIJFGEBRUIK                                        SANDBOX  BEVESTIG
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 ONDERDEEL OPRUIMEN · ≈ 157 MB
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
@@ -14,10 +15,9 @@
     157 MB  Prullenm.  ~/Downloads/ubuntu-24.04-desktop.iso
   Groottes zijn schattingen. Elke verwijdering wordt in het log vastgelegd.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
-
+  ┌────────────────┐   ┌──────────┐
+  │ y  NU OPRUIMEN │   │ n  TERUG │
+  └────────────────┘   └──────────┘
 
 
 

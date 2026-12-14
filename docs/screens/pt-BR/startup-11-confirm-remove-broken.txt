@@ -1,5 +1,5 @@
  BROOM   ITENS DE INICIALIZAÇÃO                             SIMULADO  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   MOVER 1 LISTA DE PROPRIEDADES PARA O LIXO
   Um agente quebrado é descarregado antes; um arquivo vazio não tem nada para
@@ -12,9 +12,9 @@
       mover para o Lixo: ~/Library/LaunchAgents/org.oldtool.helper.plist
   Cada comando é gravado no registro antes de ser executado.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  EXECUTAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌───────────────────┐   ┌───────────┐
+  │ y  EXECUTAR AGORA │   │ n  VOLTAR │
+  └───────────────────┘   └───────────┘
 
 
 

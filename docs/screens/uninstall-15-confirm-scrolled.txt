@@ -1,7 +1,8 @@
  BROOM   UNINSTALL › EXAMPLE EDITOR                            SANDBOX  CONFIRM
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   CLEAN 15 ITEMS · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      12 kB  to Trash  ~/Library/Saved Applic…ate/com.example.editor.savedState
      82 kB  to Trash  ~/Library/HTTPStorages/com.example.editor
     4.1 kB  to Trash  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 kB  to Trash  ~/Library/WebKit/com.example.editor
-  Showing 7 to 11 of 15. Scroll with the arrow keys to see all of them.
+  Showing 7 to 10 of 15. Scroll with the arrow keys to see all of them.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────┐   ┌────────────┐
+  │ y  CLEAN NOW │   │ n  GO BACK │
+  └──────────────┘   └────────────┘
 
   y  yes, clean   n/esc  go back   ?  help

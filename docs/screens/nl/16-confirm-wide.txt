@@ -5,6 +5,7 @@
  NU       Rommel opruimen · bevestig
 
   21 ONDERDELEN OPRUIMEN · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 kB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  1 tot 18 van 21 getoond. Scroll met de pijltoetsen om alles te zien.
+  1 tot 17 van 21 getoond. Scroll met de pijltoetsen om alles te zien.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
+  ┌────────────────┐   ┌──────────┐
+  │ y  NU OPRUIMEN │   │ n  TERUG │
+  └────────────────┘   └──────────┘

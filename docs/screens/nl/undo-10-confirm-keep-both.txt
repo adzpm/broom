@@ -1,5 +1,5 @@
  BROOM   ONGEDAAN MAKEN                                       SANDBOX  BEVESTIG
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   2 ONDERDELEN TERUGZETTEN · ≈ 3,5 MB
   ! 1 onderdeel heeft op het oorspronkelijke pad nu iets anders en wordt
@@ -12,9 +12,9 @@
     922 kB  nieuwe naam  ~/.m2/repository/org 2
   Er wordt niets vervangen. Elke terugzetting wordt in het log vastgelegd.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU TERUGZETTEN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └──────────┘
+  ┌───────────────────┐   ┌──────────┐
+  │ y  NU TERUGZETTEN │   │ n  TERUG │
+  └───────────────────┘   └──────────┘
 
 
 

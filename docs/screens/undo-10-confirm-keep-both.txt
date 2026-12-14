@@ -1,5 +1,5 @@
  BROOM   UNDO                                                  SANDBOX  CONFIRM
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RESTORE 3 ITEMS · ≈ 19 MB
   ! 1 item has something else at the original path now and will be put next to
@@ -12,9 +12,9 @@
     922 kB  new name  ~/.m2/repository/org 2
   Nothing is replaced. Every restore is written to the log.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  RESTORE NOW ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━━━━━┛   └────────────┘
+  ┌────────────────┐   ┌────────────┐
+  │ y  RESTORE NOW │   │ n  GO BACK │
+  └────────────────┘   └────────────┘
 
 
 

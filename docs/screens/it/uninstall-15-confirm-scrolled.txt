@@ -1,7 +1,8 @@
  BROOM   DISINSTALLA › EXAMPLE EDITOR                         SANDBOX  CONFERMA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PULISCI 15 ELEMENTI · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      12 KB  nel Cestino  ~/Library/Saved Appl…te/com.example.editor.savedState
      82 KB  nel Cestino  ~/Library/HTTPStorages/com.example.editor
     4,1 KB  nel Cestino  ~/Library/HTTPStorag…com.example.editor.binarycookies
-    258 KB  nel Cestino  ~/Library/WebKit/com.example.editor
-  Mostrati da 7 a 11 di 15. Scorri con le frecce per vederli tutti.
+  Mostrati da 7 a 10 di 15. Scorri con le frecce per vederli tutti.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  PULISCI ORA ┃   │ n  INDIETRO │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌────────────────┐   ┌─────────────┐
+  │ y  PULISCI ORA │   │ n  INDIETRO │
+  └────────────────┘   └─────────────┘
 
   y  sì, pulisci   n/esc  torna indietro   ?  aiuto

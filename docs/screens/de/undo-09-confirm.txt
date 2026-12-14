@@ -1,14 +1,14 @@
  BROOM   RÜCKGÄNGIG                                         SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 OBJEKT ZURÜCKLEGEN · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
   Nichts wird ersetzt. Jedes Zurücklegen wird ins Log geschrieben.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  JETZT ZURÜCKLEGEN ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────────┐   ┌───────────┐
+  │ y  JETZT ZURÜCKLEGEN │   │ n  ZURÜCK │
+  └──────────────────────┘   └───────────┘
 
 
 

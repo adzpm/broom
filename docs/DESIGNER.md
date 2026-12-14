@@ -39,7 +39,7 @@ the functions are there):
 
 | Component | Drawn by | Where |
 |---|---|---|
-| Title bar | `internal/shell/frame.go`: `App.titleBar` (`Theme.BrandRule`) | every screen but the home screens and the wide ones |
+| Title bar | `internal/shell/frame.go`: `App.titleBar` | every screen but the home screens and the wide ones |
 | Masthead | `internal/shell/frame.go`: `App.masthead`, `mastheadLines` | the home screens and the wide ones |
 | Key hints | `internal/shell/frame.go`: `App.footer` (`Theme.Chip`) | the foot of a screen without a masthead |
 | Tree list | `internal/ui/tree_view.go`: `Tree.View` | junk cleanup, uninstall, large files, duplicates, startup, undo, the rules |
@@ -55,7 +55,7 @@ the functions are there):
 | Share bar | `internal/ui/theme.go`: `Theme.Bar` | (none yet: disk usage draws its bars in its rows) |
 | Big number | `internal/ui/big.go`: `Theme.Big` | scanning, and in the headline |
 | Big buttons | `internal/ui/theme.go`: `Theme.Buttons` | every confirmation |
-| Headline with a big number | `internal/ui/flow_view.go`: `Flow.viewConfirm`, `Flow.viewSummary`, `Flow.big` | the confirmation and the summary of a clean-up |
+| Headline with a big number | `internal/ui/flow_view.go`: `Flow.viewConfirm`, `Flow.viewSummary`, `Flow.bigUnder` | the confirmation and the summary of a clean-up |
 
 A tree is drawn row by row with the parents of its rows: the row under
 the cursor by **Cursor band**, a row at the top by **Group row**, the
@@ -101,7 +101,7 @@ that says it.
 - **Elements** are on the left, under the components: click one to add
   it where there is room, or drag it onto the screen. They are plain
   elements, not shared: broom's own parts, drawn as broom draws them now:
-  - the **title bar**, one line in capitals over the brand rule, and the
+  - the **title bar**, one line in capitals over a line of air, and the
     **masthead**, the tall top with a line of air, the facts on the left
     and the keys in columns at the right edge (broom has no logo and no
     mascot, and a screen whose masthead holds the keys has no line of key
@@ -111,8 +111,8 @@ that says it.
     of the row against the count and the size, and a **menu with a
     two-row band**, as on the main screen, where the band spans the item
     and its description under it;
-  - the **progress lane**, a solid bar that grows by eighths over a faint
-    track, and the thin **share bar**;
+  - the **progress lane**, a solid bar that grows by eighths over a
+    track of grey blocks, and the thin **share bar**;
   - big buttons, a big number, a box with a border, a separator, the key
     hints of the footer, and a checkbox or toggle row.
 - **Select** with a click; a click on a grouped element selects its group,
@@ -180,6 +180,42 @@ added or removed), every element with its place, size and properties (of
 an instance, what it overrides), and the open comments with their
 replies.
 **Export → Screen** writes a PNG of the current screen.
+
+## Updating to current broom
+
+The page keeps the design of last time, and a file keeps what it was
+made of: the screens and the components as broom drew them then. When
+broom has changed since (the designer ships other captures or other
+components), the page says so over the canvas, with **Update to current
+broom** and **Not now**:
+
+![A design of an older broom: the page offers today's screens](designer/update.png)
+
+The update takes the screens and the components the designer ships now
+in place of the ones it shipped before, and keeps what is the design's
+own:
+
+- its own screens, as they are, and the screens that come with the
+  designer and that it did not have are added after them;
+- its own elements on a screen of broom (what the import did not make:
+  an element that draws something the capture did not show, and that
+  today's screen has nothing of the same kind in the place of), over
+  today's screen;
+- its comments: on the element of today that stands for the one they
+  were on (the same part of broom, or what covers most of it), or, when
+  there is none, at the cell where it was; on a parent, on the same part
+  of today's parent;
+- its own components.
+
+Changes made to broom's own screens and parents are not kept: they are
+what the update replaces. Undo takes the update back; **Not now** hides
+the notice for this design until broom changes again.
+
+A comment that a change to broom has answered ships in the designer,
+resolved, with its answer, on the parent it was on: when a design holds
+the same comment (the same author, the same minute, on the same
+parent), the update gives it the answer and resolves it. The comments
+of the review of the components of December 14, 2026 ship so.
 
 ## Captures
 
@@ -254,10 +290,11 @@ Schema. Version 4 (see below for the older ones):
  "theme": "dark",
  "created": "2026-12-13T10:00:00.000Z",
  "modified": "2026-12-13T11:30:00.000Z",
+ "base": "ea575b486522796b",
  "components": [
-  { "id": "k-titlebar", "name": "Title bar", "code": "internal/shell/frame.go: App.titleBar (Theme.BrandRule)", "w": 80, "h": 2,
+  { "id": "k-titlebar", "name": "Title bar", "code": "internal/shell/frame.go: App.titleBar", "w": 80, "h": 2,
     "parts": [ { "id": "p1", "type": "header", "name": "Title bar", "x": 0, "y": 0, "w": 80, "h": 2,
-      "props": { "variant": "bar", "brand": "broom", "title": "Junk cleanup", "badge": "Sandbox", "status": "Scanned in 0.0s", "rule": true, "titleStyle": "grad" } } ],
+      "props": { "variant": "bar", "brand": "broom", "title": "Junk cleanup", "badge": "Sandbox", "status": "Scanned in 0.0s", "rule": false, "titleStyle": "grad" } } ],
     "comments": [] }
  ],
  "screens": [
@@ -284,6 +321,9 @@ Schema. Version 4 (see below for the older ones):
 }
 ```
 
+- `base` is a stamp of what the designer shipped when the design was
+  made (its captures and its components); see *Updating to current
+  broom*. A file without it is taken for one made before.
 - `components` are the parents. Each is a small screen of its own: `w`
   and `h`, and `parts`, elements placed in its box (their ids are the
   component's own: `p1`, `p2`). `code` names the Go code that draws it.
@@ -305,15 +345,15 @@ Schema. Version 4 (see below for the older ones):
 
   | type | props |
   |---|---|
-  | `header` | `variant` (`bar`, one line all in capitals, or `masthead`, under a line of air), for the bar `brand`, `title`, `badge`, `status` and their styles `brandStyle`, `titleStyle`, `badgeStyle`, `statusStyle`; for the masthead `facts` (a line each: label, tab, value) and `keys` (in columns of four at the right edge), and `labelStyle`, `factStyle`, `keyStyle`, `descStyle`; `rule` (the brand rule under it: the bar has one, the masthead has not) and `ruleStyle` |
+  | `header` | `variant` (`bar`, one line all in capitals, or `masthead`, under a line of air), for the bar `brand`, `title`, `badge`, `status` and their styles `brandStyle`, `titleStyle`, `badgeStyle`, `statusStyle`; for the masthead `facts` (a line each: label, tab, value) and `keys` (in columns of four at the right edge), and `labelStyle`, `factStyle`, `keyStyle`, `descStyle`; `rule` (a brand rule under it, as an older broom drew under the bar; broom has none now) and `ruleStyle` |
   | `text` | `text`, `style`, `bold`, `underline`, `align`, `wrap` |
   | `tree` | `items`, a row each: the checkbox (`◼`, `◻`, `◧`, or `·` for a row that cannot be picked), a blank, two blanks a level, `▾ ` or `▸ ` for a group (two blanks for a row), the label; then after tabs the badge, the count of a group and the size: `◻   ▸ Trash⇥caution⇥2 items⇥5.3 MB`. `cursor` (from 0; -1 none), `countWidth` and `sizeWidth` (the columns of `Tree.renderRow`). The styles of its rows are those of List row, Group row and Cursor band; a badge draws as the Badge of its word, or in the style it is marked with (`{bad:unreadable}`), else muted |
   | `row` | one row of a tree, `item` as above, and the tokens a tree takes from it: `labelStyle`, `disabledStyle`, `markerStyle`, `boxAll`, `boxNone`, `boxSome`, `boxBlocked`, `countStyle`, `sizeStyle`, `bandStyle` and `pointer` (of the cursor's row, with `focused`) |
   | `badge` | `text` (put in capitals), `style` |
   | `instance` | `component`, `overrides` |
   | `list` | `items` (a line each: `label`, or `label⇥measures`, or `label⇥badge⇥measures`; see below), `cursor` (from 0), `cursorStyle` (`band`, a band over the row; `pill`, the two-row band of the main screen, which goes on over an indented line under the cursor's item; `none`), `style`, `rightStyle` (of the measures) |
-  | `progress` | `variant` (`lane`, the solid bar of progress that grows by eighths over a faint track, or `bar`, a thin line for a share), `fraction` (0 to 1), `fillStyle`, `trackStyle` |
-  | `buttons` | `yesKey`, `yes`, `noKey`, `no`, `phase`, `yesStyle`, `noStyle`, `frameStyle` |
+  | `progress` | `variant` (`lane`, the solid bar of progress that grows by eighths over a track of grey blocks, or `bar`, a thin line for a share), `fraction` (0 to 1), `fillStyle`, `trackStyle` |
+  | `buttons` | `yesKey`, `yes`, `noKey`, `no`, `phase`, `yesStyle` (the frame of the button that acts), `yesLabelStyle`, `noStyle`, `frameStyle` (the frame of the other); both are framed in the same thin line |
   | `bignum` | `value`, as broom formats it: `≈ 83 MB`; `digitStyle`, `unitStyle`, `signStyle` |
   | `box` | `border` (`normal`, `rounded`, `thick`, `double`, `block`, `hidden`), `borderStyle`, `title`, `titleStyle`, `text`, `style`, `align`, `wrap` |
   | `separator` | `char`, `style`, `orientation` |

@@ -1,5 +1,5 @@
  BROOM   ANULARE                                              SANDBOX  CONFIRMĂ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RESTAUREAZĂ 2 ELEMENTE · ≈ 4,1 KB
   ! 1 dosar e și el în Coș și conținea ce ai selectat. Revine întâi, cu tot ce
@@ -9,9 +9,9 @@
     4,1 KB  ~/Movies/Project/raw.mov
   Nimic nu e înlocuit. Fiecare restaurare e scrisă în jurnal.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  RESTAUREAZĂ ACUM ┃   │ n  ÎNAPOI │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────────┐   ┌───────────┐
+  │ y  RESTAUREAZĂ ACUM │   │ n  ÎNAPOI │
+  └─────────────────────┘   └───────────┘
 
 
 

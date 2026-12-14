@@ -1,5 +1,5 @@
  BROOM   HOÀN TÁC                                             HỘP CÁT  XÁC NHẬN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   KHÔI PHỤC 2 MỤC · ≈ 4,1 KB
   ! 1 thư mục cũng ở trong Thùng rác và chứa những gì bạn đã chọn. Chúng được
@@ -9,9 +9,9 @@
     4,1 KB  ~/Movies/Project/raw.mov
   Không có gì bị thay thế. Mọi lần khôi phục đều được ghi vào nhật ký.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  KHÔI PHỤC NGAY ┃   │ n  QUAY LẠI │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────────┐   ┌─────────────┐
+  │ y  KHÔI PHỤC NGAY │   │ n  QUAY LẠI │
+  └───────────────────┘   └─────────────┘
 
 
 

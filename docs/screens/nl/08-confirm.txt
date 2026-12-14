@@ -1,7 +1,8 @@
  BROOM   ROMMEL OPRUIMEN                                      SANDBOX  BEVESTIG
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   21 ONDERDELEN OPRUIMEN · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 kB  ~/Library/Logs/Example App
     123 kB  ~/Library/Logs/zoom.us
-     94 kB  ~/Library/Logs/Example Editor
-  1 tot 7 van 21 getoond. Scroll met de pijltoetsen om alles te zien.
+  1 tot 6 van 21 getoond. Scroll met de pijltoetsen om alles te zien.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
+  ┌────────────────┐   ┌──────────┐
+  │ y  NU OPRUIMEN │   │ n  TERUG │
+  └────────────────┘   └──────────┘
 
   y  ja, opruimen   n/esc  terug   ?  help

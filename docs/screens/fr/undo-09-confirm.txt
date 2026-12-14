@@ -1,14 +1,14 @@
  BROOM   ANNULER                                         BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RESTAURER 1 ÉLÉMENT · ≈ 4,1 Mo
 
     4,1 Mo  /sandbox/Applications/Example Viewer.app
   Rien n'est remplacé. Chaque restauration est écrite dans le journal.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  RESTAURER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────┐   ┌────────────┐
+  │ y  RESTAURER │   │ n  REVENIR │
+  └──────────────┘   └────────────┘
 
 
 

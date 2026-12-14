@@ -1,5 +1,5 @@
  BROOM   ARCHIVOS DUPLICADOS                                 PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   MOVER 3 COPIAS EXTRA A LA PAPELERA · ≈ 31 MB
   Una copia de cada uno se queda donde está. Justo antes de mover una copia,
@@ -14,9 +14,9 @@
   Los tamaños son estimaciones: los clones de APFS comparten bloques. Para
   deshacer: broom undo
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  MOVER A LA PAPELERA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────────┐   ┌───────────┐
+  │ y  MOVER A LA PAPELERA │   │ n  VOLVER │
+  └────────────────────────┘   └───────────┘
 
 
 

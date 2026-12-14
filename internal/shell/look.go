@@ -27,9 +27,6 @@ const (
 	// driftPeriod is how many seconds the gradient of the chosen
 	// module's band takes to drift once across.
 	driftPeriod = 7.0
-	// shimmerRate is how fast the rule under the title runs while
-	// work is going on.
-	shimmerRate = 0.8
 )
 
 // look is what moves in the frame and on the main screen.
@@ -83,10 +80,6 @@ func (a *App) activity() ui.Activity {
 	case a.screen != nil:
 		if an, ok := a.screen.(ui.Animator); ok {
 			level = max(level, an.Activity())
-		}
-
-		if a.busy() {
-			level = max(level, ui.Ambient) // the rule shimmers
 		}
 	case !a.help && time.Since(l.lastKey) < restAfter:
 		level = max(level, ui.Ambient) // the band drifts

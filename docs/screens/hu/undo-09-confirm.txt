@@ -1,14 +1,14 @@
  BROOM   VISSZAVONÁS                                      HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 ELEM VISSZAÁLLÍTÁSA · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
   Semmi sem íródik felül. Minden visszaállítás bekerül a naplóba.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  VISSZAÁLLÍTÁS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌───────────────────────┐   ┌───────────┐
+  │ y  VISSZAÁLLÍTÁS MOST │   │ n  VISSZA │
+  └───────────────────────┘   └───────────┘
 
 
 

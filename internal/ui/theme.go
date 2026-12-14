@@ -188,11 +188,6 @@ func (t Theme) Line(width int) string {
 	return t.Rule.Render(strings.Repeat("─", max(width, 0)))
 }
 
-// BrandRule draws the rule under the title bar; it shimmers with phase.
-func (t Theme) BrandRule(width int, phase float64) string {
-	return t.Grad(strings.Repeat("▀", max(width, 0)), phase)
-}
-
 // Bar draws a thin meter of the given width for a fraction 0..1, a
 // share rather than progress (Lane draws progress): a gradient line
 // over a faint track.
@@ -338,8 +333,9 @@ func Box(lines []string, width, height int) string {
 }
 
 // Buttons draws the two answers of a confirmation as buttons, three
-// lines high: the one that acts is framed in the brand gradient, which
-// breathes as seconds go by; the other is quiet.
+// lines high and framed alike: the one that acts is framed in the brand
+// gradient, which breathes as seconds go by, its label in bold; the
+// other is quiet.
 func (t Theme) Buttons(yesKey, yes, noKey, no string, seconds float64) []string {
 	phase := 0.0
 	if Motion() {
@@ -351,10 +347,10 @@ func (t Theme) Buttons(yesKey, yes, noKey, no string, seconds float64) []string 
 	yw, nw := StringWidth(yes), StringWidth(no)
 
 	return []string{
-		t.Grad("┏"+strings.Repeat("━", yw)+"┓", phase) + "   " + t.Muted.Render("┌"+strings.Repeat("─", nw)+"┐"),
-		t.Grad("┃", phase) + t.Band(yes, phase) + t.Grad("┃", phase+half) + "   " +
+		t.Grad("┌"+strings.Repeat("─", yw)+"┐", phase) + "   " + t.Muted.Render("┌"+strings.Repeat("─", nw)+"┐"),
+		t.Grad("│", phase) + t.Title.Render(yes) + t.Grad("│", phase+half) + "   " +
 			t.Muted.Render("│") + t.Text.Render(no) + t.Muted.Render("│"),
-		t.Grad("┗"+strings.Repeat("━", yw)+"┛", phase) + "   " + t.Muted.Render("└"+strings.Repeat("─", nw)+"┘"),
+		t.Grad("└"+strings.Repeat("─", yw)+"┘", phase) + "   " + t.Muted.Render("└"+strings.Repeat("─", nw)+"┘"),
 	}
 }
 

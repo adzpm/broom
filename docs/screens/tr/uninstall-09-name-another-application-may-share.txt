@@ -1,5 +1,5 @@
  BROOM   KALDIR › EXAMPLE EDİTOR               KORUMALI ALAN  0,0 SN'DE TARANDI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ Example Editor                                              1 öğe    3,3 MB
  ·     Application Support/Example Editor                         KALIR   3,3 MB
  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                       1 öğe     16 KB

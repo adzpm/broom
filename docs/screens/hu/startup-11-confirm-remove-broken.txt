@@ -1,5 +1,5 @@
  BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 PLIST FÁJL ÁTHELYEZÉSE A KUKÁBA
   A hibás ügynök előbb kikerül a betöltésből; üres fájlnál nincs mit kivenni.
@@ -11,9 +11,9 @@
       áthelyezés a Kukába: ~/Library/LaunchAgents/org.oldtool.helper.plist
   Minden parancs bekerül a naplóba, mielőtt lefut.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  FUTTATÁS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────┐   ┌───────────┐
+  │ y  FUTTATÁS MOST │   │ n  VISSZA │
+  └──────────────────┘   └───────────┘
 
 
 

@@ -1,5 +1,5 @@
  BROOM   UNINSTALL APPLICATIONS                        SANDBOX  10 APPLICATIONS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
   Example               —                20 kB  —
   Example Viewer        1.0             4.1 MB  —

@@ -5,6 +5,7 @@
  ACUM   Curățarea gunoiului · gata
 
   GATA · ≈ 83 MB eliberați
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Șterse  21 de elemente
 
   Spațiul eliberat e o estimare. Jurnal: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

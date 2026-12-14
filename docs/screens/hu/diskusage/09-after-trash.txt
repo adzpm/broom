@@ -1,7 +1,8 @@
  BROOM   LEMEZHASZNÁLAT                                          HOMOKOZÓ  KÉSZ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   KÉSZ · ≈ 252 MB a Kukába
+
     ▀▀█ █▀▀ ▀▀█
   ≈ █▀▀ ▀▀█ █▀▀
     ▀▀▀ ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   oda tett, amíg még ott van.
 
   A felszabadított hely becslés. Napló: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

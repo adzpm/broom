@@ -1,5 +1,5 @@
  BROOM   UYGULAMA KALDIRMA                           KORUMALI ALAN  10 UYGULAMA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
   UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
   Example                   —                20 KB  —
   Example Viewer            1.0             4,1 MB  —

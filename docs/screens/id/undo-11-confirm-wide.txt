@@ -13,9 +13,9 @@
     922 KB  nama baru  ~/.m2/repository/org 2
   Tidak ada yang diganti. Setiap pemulihan dicatat di log.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  PULIHKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────┐   ┌────────────┐
+  │ y  PULIHKAN │   │ n  KEMBALI │
+  └─────────────┘   └────────────┘
 
 
 

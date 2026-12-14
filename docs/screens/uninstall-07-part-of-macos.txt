@@ -1,5 +1,5 @@
  BROOM   UNINSTALL APPLICATIONS                        SANDBOX  11 APPLICATIONS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
   Safari                18.0                 —  —                  PART OF MACOS
 

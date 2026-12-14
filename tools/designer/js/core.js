@@ -418,7 +418,7 @@
     header: {
       label: 'Header',
       size: [80, 2],
-      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~  {warn:SANDBOX}\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', rule: true,
+      props: { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'sandbox', status: 'scanned in 0.0s', facts: 'Home\t~  {warn:SANDBOX}\nVolume\t163 GB free of 494 GB\nLast run\tnone yet\nConfig\tnone', keys: '', rule: false,
         brandStyle: 'band', titleStyle: 'grad', badgeStyle: 'warn', statusStyle: 'muted', labelStyle: 'hot', factStyle: 'text', keyStyle: 'chip', descStyle: 'muted', ruleStyle: 'grad' },
       fields: [['variant', 'select', ['bar', 'masthead']], ['brand', 'string', null, ['variant', 'bar']], ['title', 'string', null, ['variant', 'bar']], ['badge', 'string', null, ['variant', 'bar']], ['status', 'string', null, ['variant', 'bar']], ['facts', 'textarea', null, ['variant', 'masthead']], ['keys', 'textarea', null, ['variant', 'masthead']], ['rule', 'bool'],
         ['brandStyle', 'style', null, ['variant', 'bar']], ['titleStyle', 'style', null, ['variant', 'bar']], ['badgeStyle', 'style', null, ['variant', 'bar']], ['statusStyle', 'style', null, ['variant', 'bar']],
@@ -524,12 +524,12 @@
         var width = ib.w;
         var cells = f * width, whole = Math.floor(cells), part = Math.floor((cells - whole) * 8);
         if (el.props.variant === 'lane') {
-          // A solid bar that grows by eighths over a faint track
-          // (ui.Theme.Lane).
+          // A solid bar that grows by eighths over a track of grey
+          // blocks (ui.Theme.Lane).
           var solid = repeat('█', whole), filled = whole;
           if (part > 0 && whole < width) { solid += EIGHTHS[part]; filled++; }
           paint(p, ib.x, ib.y, solid, el.props.fillStyle || 'grad');
-          paint(p, ib.x + filled, ib.y, repeat('▁', width - filled), el.props.trackStyle || 'faint');
+          paint(p, ib.x + filled, ib.y, repeat('█', width - filled), el.props.trackStyle || 'faint');
           return;
         }
         var full = repeat('━', whole), used = whole;
@@ -541,25 +541,26 @@
     buttons: {
       label: 'Big buttons',
       size: [35, 3],
-      props: { yesKey: 'y', yes: 'Clean now', noKey: 'n', no: 'Go back', phase: 0, yesStyle: 'grad', noStyle: 'text', frameStyle: 'muted' },
-      fields: [['yesKey', 'string'], ['yes', 'string'], ['noKey', 'string'], ['no', 'string'], ['phase', 'number'], ['yesStyle', 'style'], ['noStyle', 'style'], ['frameStyle', 'style']],
+      props: { yesKey: 'y', yes: 'Clean now', noKey: 'n', no: 'Go back', phase: 0, yesStyle: 'grad', yesLabelStyle: 'title', noStyle: 'text', frameStyle: 'muted' },
+      fields: [['yesKey', 'string'], ['yes', 'string'], ['noKey', 'string'], ['no', 'string'], ['phase', 'number'], ['yesStyle', 'style'], ['yesLabelStyle', 'style'], ['noStyle', 'style'], ['frameStyle', 'style']],
       draw: function (p, el) {
         var P = el.props, ph = +P.phase || 0;
         var yes = ' ' + P.yesKey + '  ' + upper(P.yes) + ' ';
         var no = ' ' + P.noKey + '  ' + upper(P.no) + ' ';
         var yw = textWidth(yes), nw = textWidth(no);
-        // The button that acts is in the gradient (or its style), its
-        // label a band of it; the other is framed in a quiet line.
+        // Both buttons are framed alike: the one that acts in the
+        // gradient (or its style), its label in bold; the other in a
+        // quiet line.
         var ys = P.yesStyle || 'grad', fs = P.frameStyle || 'muted';
-        var Y = function (x, y, s, phase, band) {
-          if (ys === 'grad') return p.grad(x, y, s, phase, band);
-          return p.text(x, y, escapeMarkup(s), band ? Object.assign(style(ys), { reverse: true }) : style(ys));
+        var Y = function (x, y, s, phase) {
+          if (ys === 'grad') return p.grad(x, y, s, phase);
+          return p.text(x, y, escapeMarkup(s), style(ys));
         };
-        Y(0, 0, '┏' + repeat('━', yw) + '┓', ph);
-        Y(0, 1, '┃', ph);
-        Y(1, 1, yes, ph, true);
-        Y(1 + yw, 1, '┃', ph + 0.5);
-        Y(0, 2, '┗' + repeat('━', yw) + '┛', ph);
+        Y(0, 0, '┌' + repeat('─', yw) + '┐', ph);
+        Y(0, 1, '│', ph);
+        paint(p, 1, 1, yes, P.yesLabelStyle || 'title');
+        Y(1 + yw, 1, '│', ph + 0.5);
+        Y(0, 2, '└' + repeat('─', yw) + '┘', ph);
         var nx = yw + 2 + 3;
         paint(p, nx, 0, '┌' + repeat('─', nw) + '┐', fs);
         paint(p, nx, 1, '│', fs);
@@ -940,8 +941,8 @@
   function library() {
     var tree = 'internal/ui/tree_view.go';
     var lib = [
-      component('k-titlebar', 'Title bar', 'internal/shell/frame.go: App.titleBar (Theme.BrandRule)', 80, 2,
-        [part('p1', 'header', 80, 2, { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'Sandbox', status: 'Scanned in 0.0s', rule: true })]),
+      component('k-titlebar', 'Title bar', 'internal/shell/frame.go: App.titleBar', 80, 2,
+        [part('p1', 'header', 80, 2, { variant: 'bar', brand: 'broom', title: 'Junk cleanup', badge: 'Sandbox', status: 'Scanned in 0.0s', rule: false })]),
       component('k-masthead', 'Masthead', 'internal/shell/frame.go: App.masthead, mastheadLines', 80, 5,
         [part('p1', 'header', 80, 5, { variant: 'masthead', rule: false, keys: '↑/k up\n↓/j down\nenter open\ns settings\n? help\nq quit' })]),
       component('k-keyhints', 'Key hints', 'internal/shell/frame.go: App.footer (Theme.Chip)', 80, 1,
@@ -972,13 +973,49 @@
       component('k-bar', 'Share bar', 'internal/ui/theme.go: Theme.Bar', 16, 1, [part('p1', 'progress', 16, 1, { variant: 'bar', fraction: 0.6 })]),
       component('k-bignum', 'Big number', 'internal/ui/big.go: Theme.Big', 16, 3, [part('p1', 'bignum', 16, 3, {})]),
       component('k-buttons', 'Big buttons', 'internal/ui/theme.go: Theme.Buttons', 35, 3, [part('p1', 'buttons', 35, 3, {})]),
-      component('k-headline', 'Headline with a big number', 'internal/ui/flow_view.go: Flow.viewConfirm, Flow.viewSummary, Flow.big', 76, 4, [
+      component('k-headline', 'Headline with a big number', 'internal/ui/flow_view.go: Flow.viewConfirm, Flow.viewSummary, Flow.bigUnder', 76, 5, [
         part('p1', 'text', 76, 1, { text: 'CLEAN 21 ITEMS {muted:·} {title:≈ 83 MB}', style: 'grad', opaque: false }, { name: 'Headline' }),
-        part('p2', 'instance', 76, 3, { component: 'k-bignum', overrides: {} }, { name: 'Big number', y: 1 }),
+        part('p2', 'instance', 76, 3, { component: 'k-bignum', overrides: {} }, { name: 'Big number', y: 2 }),
       ])
     );
+    ANSWERED.forEach(function (a) {
+      var c = lib.filter(function (k) { return k.id === a[0]; })[0];
+      c.comments.push({ id: 'c-' + a[0], anchor: { element: a[1] }, resolved: true, thread: [
+        { id: 'm-' + a[0] + '-1', author: REVIEWER, text: a[3], at: a[2] },
+        { id: 'm-' + a[0] + '-2', author: 'broom', text: a[4], at: ANSWERED_AT },
+      ] });
+    });
     return lib;
   }
+
+  // ANSWERED are the comments of a review of the components that a
+  // change to broom has answered: they ship resolved, each with its
+  // answer, so that a design that holds them (Update to current broom)
+  // shows them resolved. A comment of a design is the shipped one when
+  // it is on the same parent, by the same author, of the same minute.
+  // [parent, part, when, the comment, the answer]
+  var REVIEWER = 'Designer check';
+  var ANSWERED_AT = '2026-12-14T12:00:00.000Z';
+  var POINTER_GONE = 'Done since #27: in color the band alone shows the cursor, there is no arrow in the first cell. ' +
+    'The arrow was in an old design the page kept (Update to current broom brings today’s screens). ' +
+    'Only without colors (NO_COLOR) does the row of the cursor keep the arrow, as no band shows there.';
+  var ANSWERED = [
+    ['k-titlebar', 'p1', '2026-12-14T02:04:00.000Z', 'Remove the gradient stripe.',
+      'Done: the brand rule under the title bar is gone; a line of air stands in its place, so the screens keep their rows.'],
+    ['k-tree', 'p1', '2026-12-14T02:04:00.000Z', 'Remove the arrow as the first character.', POINTER_GONE],
+    ['k-cursor', 'p1', '2026-12-14T02:03:00.000Z', 'No arrow as the first character here. We agreed last time to remove it.', POINTER_GONE],
+    ['k-menu', 'p1', '2026-12-14T02:06:00.000Z', 'When an item is selected its text must not move one cell to the right (move the items that are not selected one cell to the right). Remove the arrow at the start.',
+      'Done since #27: the chosen module stands in the same column as the others (its number at the third cell, as theirs), and there is no arrow. ' +
+      'The shift and the arrow were in an old design the page kept.'],
+    ['k-settings', 'p1', '2026-12-14T02:06:00.000Z', 'Remove the arrow as the first character.', POINTER_GONE],
+    ['k-lane', 'p1', '2026-12-14T02:07:00.000Z', 'Not underscores: grey blocks for the part not loaded yet.',
+      'Done: the part still to come is a track of grey blocks. Without colors it is shaded (░), so the bar and the track still differ.'],
+    ['k-buttons', 'p1', '2026-12-14T02:08:00.000Z', 'Draw both buttons alike. No fill on CLEAN NOW. CLEAN NOW is primary (only its frame in the gradient), GO BACK secondary (as now). The same thickness of frame.',
+      'Done: both buttons have the same thin frame. The one that acts has no fill: its frame is in the gradient, which breathes, and its label is bold; GO BACK is as it was. ' +
+      'Every confirmation draws them so: junk cleanup, uninstall, duplicates, startup, undo, the settings and the wide screens.'],
+    ['k-headline', 'p2', '2026-12-14T02:09:00.000Z', 'Leave space between the digits and CLEAN 21 ITEMS...',
+      'Done: a line of air between the headline and the big digits, on the confirmation and on the summary.'],
+  ];
 
   function presetProps(id) {
     var pr = PRESETS.filter(function (x) { return x.id === id; })[0];
@@ -1427,9 +1464,11 @@
 
     // The frame at the top.
     var top = 0;
-    // The title bar: the name in a band, then the title, over the rule.
+    // The title bar: the name in a band, then the title, over a line
+    // of air (a capture of an older broom has the brand rule there).
     var barAt = text(0).search(/^ \S+ /);
-    if (H > 1 && barAt === 0 && full(1, '▀') && (rows[0][1].st === 'band' || grid.cells[1].reverse || !grid.cells.some(function (c) { return c.fg; }))) {
+    var ruled = H > 1 && full(1, '▀');
+    if (H > 1 && barAt === 0 && (ruled || blank(1)) && (rows[0][1].st === 'band' || grid.cells[1].reverse || !grid.cells.some(function (c) { return c.fg; }))) {
       var r0 = rows[0];
       var line = text(0);
       var bandEnd = 0;
@@ -1454,7 +1493,7 @@
         else if (!title && !s0) title = word;
       }
       if (!title && !badge && !status && parts.length) { title = parts[0] || ''; status = parts.slice(1).join(' '); }
-      add('header', 0, 0, W, 2, { variant: 'bar', brand: (brand || 'broom').toLowerCase(), title: cap(title), badge: cap(badge), status: cap(status), rule: true }, 'Title bar');
+      add('header', 0, 0, W, 2, { variant: 'bar', brand: (brand || 'broom').toLowerCase(), title: cap(title), badge: cap(badge), status: cap(status), rule: ruled }, 'Title bar');
       top = 2;
     } else if (H > 5 && blank(0) && /^ \S/.test(text(1))) {
       // A masthead: a line of air, then the facts and the keys.
@@ -1549,12 +1588,13 @@
       }
     }
 
-    // Buttons.
+    // Buttons, framed alike (in a heavy line, the one that acts, in an
+    // older broom).
     for (var uy = top; uy + 2 < bottom; uy++) {
-      var ux = text(uy).indexOf('┏');
-      if (ux < 0 || text(uy + 1).charAt(ux) !== '┃' || text(uy + 2).charAt(ux) !== '┗') continue;
+      var ux = text(uy).search(/[┌┏]/);
+      if (ux < 0 || '│┃'.indexOf(text(uy + 1).charAt(ux)) < 0 || '└┗'.indexOf(text(uy + 2).charAt(ux)) < 0) continue;
       var mid = text(uy + 1);
-      var m2 = /┃ (\S+) {2}(.*?) ┃ {3}│ (\S+) {2}(.*?) │/.exec(mid.slice(ux));
+      var m2 = /^[│┃] (\S+) {2}(.*?) [│┃] {3}│ (\S+) {2}(.*?) │/.exec(mid.slice(ux));
       if (!m2) continue;
       var bend = text(uy).replace(/\s+$/, '').length;
       add('buttons', ux, uy, bend - ux, 3, { yesKey: m2[1], yes: cap(m2[2]), noKey: m2[3], no: cap(m2[4]) }, 'Buttons');
@@ -1590,12 +1630,17 @@
       if (claimed[py].some(Boolean)) continue;
       var pt = text(py);
       var px = firstCol(rows[py]);
-      // The lane: a solid bar over a faint track.
-      var lane = px >= 0 ? /^(█*)([▏▎▍▌▋▊▉]?)(▁*)$/.exec(pt.slice(px).replace(/\s+$/, '')) : null;
+      // The lane: a solid bar over a track of faint blocks (of
+      // shaded ones without colors, of low ones in an older broom).
+      var lane = px >= 0 ? /^(█*)([▏▎▍▌▋▊▉]?)(█*|░*|▁*)$/.exec(pt.slice(px).replace(/\s+$/, '')) : null;
       if (lane && lane[0].length >= 10) {
         var width = lane[0].length;
+        // Where the track is blocks too, the bar is what is not faint.
+        var whole = 0;
+        while (whole < width && rows[py][px + whole].ch === '█' && (rows[py][px + whole].st !== 'faint' || !hasColor)) whole++;
+        if (lane[2] || lane[3]) whole = lane[1].length;
         var head = EIGHTHS.indexOf(lane[2]);
-        add('progress', px, py, width, 1, { variant: 'lane', fraction: (lane[1].length + (Math.max(head, 0) + 0.5) / 8) / width }, 'Progress lane');
+        add('progress', px, py, width, 1, { variant: 'lane', fraction: (whole + (Math.max(head, 0) + 0.5) / 8) / width }, 'Progress lane');
         continue;
       }
       if (px >= 0 && pt.charAt(px) === '━' && /^━+[╸━]?─+\s*$/.test(pt.slice(px))) {
@@ -1930,7 +1975,14 @@
 
   function newDoc() {
     var now = new Date().toISOString();
-    return { format: FORMAT, version: VERSION, title: 'broom screens', theme: 'dark', created: now, modified: now, components: library(), screens: [], assets: {} };
+    return { format: FORMAT, version: VERSION, title: 'broom screens', theme: 'dark', created: now, modified: now, base: shippedBase(), components: library(), screens: [], assets: {} };
+  }
+
+  // shippedDoc is a design of broom's own screens, as File → New makes it.
+  function shippedDoc() {
+    var d = newDoc();
+    (root.BROOM_CAPTURES || []).forEach(function (cap) { d.screens.push(importCapture(d, cap)); });
+    return d;
   }
 
   function newScreen(name, cols, rows) {
@@ -2077,11 +2129,12 @@
     };
     var comp = function (id) { return findComponent(lib, id); };
     var plain = function (e) { return e.type !== 'instance' && e.type !== 'capture'; };
-    // The headline over its big number.
+    // The headline over its big number, a line of air between them.
     var head = comp('k-headline');
     if (head) {
+      var gap = head.parts.filter(function (p) { return p.id === 'p2'; }).map(function (p) { return p.y; })[0] || 1;
       screen.elements.filter(function (e) { return e.type === 'bignum' && els.indexOf(e) >= 0; }).forEach(function (num) {
-        var text = els.filter(function (e) { return plain(e) && e.type === 'text' && e.h === 1 && e.x === num.x && e.y === num.y - 1; })[0];
+        var text = els.filter(function (e) { return plain(e) && e.type === 'text' && e.h === 1 && e.x === num.x && e.y === num.y - gap; })[0];
         if (!text) return;
         var w = Math.min(head.w, screen.cols - text.x);
         tryOne([text, num], instanceOf(head, lib, text, w, head.h, { p1: text, p2: num }, text));
@@ -2379,7 +2432,7 @@
   function save(doc) {
     var head = {
       format: FORMAT, version: VERSION, title: doc.title, theme: doc.theme,
-      created: doc.created, modified: doc.modified, components: doc.components, screens: doc.screens,
+      created: doc.created, modified: doc.modified, base: doc.base, components: doc.components, screens: doc.screens,
     };
     // The captures are long and never edited: one line each.
     var assets = Object.keys(doc.assets || {}).map(function (k) {
@@ -2387,6 +2440,231 @@
     });
     var text = JSON.stringify(head, null, 1);
     return text.slice(0, -2) + ',\n "assets": {' + (assets.length ? '\n' + assets.join(',\n') + '\n ' : '') + '}\n}\n';
+  }
+
+  // ---------------------------------------------------------------
+  // Updating a design to the broom of today. A design keeps in `base`
+  // what the designer shipped when it was made: the screens and the
+  // components. When they have changed since, the design can take the
+  // ones of today and keep what is its own.
+
+  var baseStamp = null;
+  // shippedBase is a short stamp of what the designer ships now: its
+  // captures and its components.
+  function shippedBase() {
+    if (baseStamp) return baseStamp;
+    var text = JSON.stringify(library()) + (root.BROOM_CAPTURES || []).map(function (c) { return c.name + '\n' + c.ansi; }).join('\n');
+    // FNV-1a, twice over, with two offsets: 16 hex digits.
+    var h1 = 0x811c9dc5, h2 = 0x01000193 ^ 0x5bd1e995;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ ch, 0x01000193) >>> 0;
+    }
+    var hex = function (n) { return ('0000000' + n.toString(16)).slice(-8); };
+    baseStamp = hex(h1) + hex(h2);
+    return baseStamp;
+  }
+
+  function shippedSource(s) {
+    return !!s.source && (root.BROOM_CAPTURES || []).some(function (c) { return (c.source || c.name) === s.source; });
+  }
+
+  // outdated tells a design made from what the designer shipped before:
+  // its screens or its components are not today's.
+  function outdated(doc) {
+    if (doc.base === shippedBase()) return false;
+    return doc.screens.some(shippedSource) || (doc.components || []).some(function (c) { return !!findComponent(defaultLib(), c.id); });
+  }
+
+  // fromCapture tells an element of an imported screen that the import
+  // made: the captured screen itself, one with an id of the import, or
+  // one that draws just what the capture shows. The rest is the
+  // design's own.
+  function fromCapture(doc, screen, el) {
+    if (el.type === 'capture') return true;
+    var prefix = String(screen.name || 'screen').replace(/[^A-Za-z0-9]+/g, '-') + '-';
+    if (el.id.indexOf(prefix) === 0 && /^\d+$/.test(el.id.slice(prefix.length))) return true;
+    var layer = screen.elements.filter(function (e) { return e.type === 'capture' && doc.assets && doc.assets[e.props.asset]; })[0];
+    if (!layer) return false;
+    var dims = { cols: screen.cols, rows: screen.rows };
+    var shot = render(Object.assign({}, dims, { elements: [Object.assign({}, layer, { hidden: false })] }), { assets: doc.assets, dimCaptures: false });
+    var alone = render(Object.assign({}, dims, { elements: [Object.assign({}, el, { hidden: false })] }), { lib: doc.components });
+    var drawn = 0;
+    for (var i = 0; i < alone.cells.length; i++) {
+      var c = alone.cells[i].ch;
+      if (c === ' ' || c === '') continue;
+      if (c !== shot.cells[i].ch) return false;
+      drawn++;
+    }
+    return drawn > 0;
+  }
+
+  // kindOf is what an element is, to find it again among today's.
+  function kindOf(e) { return e.type === 'instance' ? 'i:' + e.props.component : 't:' + e.type; }
+
+  function overlap(a, b) {
+    var w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+
+  // successor is the element of today's screen that stands for one of
+  // an older design: the one with its id, else the most overlapping one
+  // of the same kind, else the one that covers most of it; or null.
+  function successor(el, els) {
+    els = els.filter(function (e) { return e.type !== 'capture'; });
+    var same = els.filter(function (e) { return e.id === el.id && kindOf(e) === kindOf(el); })[0];
+    if (same) return same;
+    var best = null, most = 0;
+    els.forEach(function (e) { var o = overlap(e, el); if (kindOf(e) === kindOf(el) && o > most) { best = e; most = o; } });
+    if (best) return best;
+    els.forEach(function (e) { var o = overlap(e, el); if (o > most) { best = e; most = o; } });
+    return most * 2 >= el.w * el.h ? best : null;
+  }
+
+  // standsFor tells an element of an older design that today's screen
+  // has in its place: one of the same kind over most of it, or, for a
+  // part of broom (not text, a box, a checkbox or an instance of a
+  // parent of the design's own, which a design adds),
+  // anything over most of it. An older import drew it otherwise (the
+  // screens of broom change), so it is not the design's own.
+  function standsFor(el, els) {
+    var own = { text: true, box: true, checkbox: true };
+    var part = !own[el.type] && !(el.type === 'instance' && !findComponent(defaultLib(), el.props.component));
+    return els.some(function (e) {
+      if (e.type === 'capture' || overlap(e, el) * 2 < el.w * el.h) return false;
+      return part || kindOf(e) === kindOf(el);
+    });
+  }
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  // moveComment pins a comment of an older design on today's screen
+  // (or parent): on the element that stands for the one it was on, or
+  // where that one was.
+  function moveComment(c, oldEls, newEls, cols, rows) {
+    c = clone(c);
+    if (c.anchor && c.anchor.element !== undefined) {
+      var was = oldEls.filter(function (e) { return e.id === c.anchor.element; })[0];
+      if (!was) return c;
+      var now = successor(was, newEls);
+      c.anchor = now ? { element: now.id } : { x: clamp(was.x, 0, cols - 1), y: clamp(was.y, 0, rows - 1) };
+    } else if (c.anchor) {
+      c.anchor = { x: clamp(c.anchor.x | 0, 0, cols - 1), y: clamp(c.anchor.y | 0, 0, rows - 1) };
+    }
+    return c;
+  }
+
+  var squeeze = function (t) { return String(t || '').replace(/\s+/g, ' ').trim(); };
+
+  // sameComment tells a comment of a design that is a shipped one: the
+  // same id, or the same author in the same minute.
+  function sameComment(a, b) {
+    if (a.id === b.id) return true;
+    var x = a.thread[0], y = b.thread[0];
+    return !!x && !!y && x.author === y.author && (x.at || '').slice(0, 16) === (y.at || '').slice(0, 16);
+  }
+
+  // mergeComments puts the comments of a design on a shipped parent
+  // together with those it ships: a design's comment that is a shipped
+  // one takes its answers and whether it is resolved.
+  function mergeComments(mine, shipped, report) {
+    var out = [];
+    var left = shipped.slice();
+    mine.forEach(function (c) {
+      var k = -1;
+      left.forEach(function (sc, i) { if (k < 0 && sameComment(c, sc)) k = i; });
+      if (k < 0) { out.push(c); return; }
+      var sc = left.splice(k, 1)[0];
+      if (sc.resolved && !c.resolved) report.resolved++;
+      var have = c.thread.map(function (m) { return m.author + '\n' + squeeze(m.text); });
+      sc.thread.slice(1).forEach(function (m) {
+        if (have.indexOf(m.author + '\n' + squeeze(m.text)) < 0) c.thread.push(clone(m));
+      });
+      c.resolved = c.resolved || sc.resolved;
+      out.push(c);
+    });
+    return out.concat(left);
+  }
+
+  // update brings a design to the broom of today: the screens and the
+  // components the designer ships now take the place of those it
+  // shipped before. What is the design's own stays: its screens, its
+  // elements on the shipped screens, its components, its comments
+  // (on the element that stands for the one they were on, or where it
+  // was). It returns a new design, and what it did.
+  function update(doc) {
+    var fresh = shippedDoc();
+    var out = clone(doc);
+    var report = { screens: 0, kept: 0, added: 0, comments: 0, resolved: 0 };
+    out.base = fresh.base;
+    out.version = VERSION;
+
+    // The components: today's, with the comments the design has on
+    // them; the design's own after them.
+    var oldLib = doc.components || [];
+    var lib = fresh.components.map(function (c) {
+      var mine = oldLib.filter(function (k) { return k.id === c.id; })[0];
+      if (!mine) return c;
+      var moved = (mine.comments || []).map(function (m) { report.comments++; return moveComment(m, mine.parts, c.parts, c.w, c.h); });
+      c.comments = mergeComments(moved, c.comments || [], report);
+      return c;
+    });
+    oldLib.forEach(function (c) { if (!findComponent(lib, c.id)) lib.push(clone(c)); });
+    out.components = lib;
+
+    // The screens: a shipped one is today's, with the design's own
+    // elements over it; the design's own screens stay as they are.
+    var hasShipped = doc.screens.some(shippedSource);
+    var assets = {};
+    var keepAsset = function (from, id) { if (from[id]) assets[id] = from[id]; };
+    var used = [];
+    var screens = [];
+    doc.screens.forEach(function (s) {
+      var now = hasShipped && shippedSource(s) ? fresh.screens.filter(function (f) { return f.source === s.source && used.indexOf(f) < 0; })[0] : null;
+      if (!now) {
+        var own = clone(s);
+        own.elements.forEach(function (e) { if (e.type === 'capture') keepAsset(doc.assets || {}, e.props.asset); });
+        screens.push(own);
+        return;
+      }
+      used.push(now);
+      report.screens++;
+      // The design's own elements go over today's screen, as they were
+      // (a group of them stays a group).
+      var mine = s.elements.filter(function (e) { return !fromCapture(doc, s, e) && !standsFor(e, now.elements); });
+      var taken = {}, kept = {};
+      now.elements.forEach(function (e) { taken[e.id] = true; });
+      mine.forEach(function (e) {
+        var c = clone(e);
+        if (taken[c.id]) c.id = uid('e');
+        taken[c.id] = true;
+        kept[e.id] = c.id;
+        now.elements.push(c);
+        report.kept++;
+      });
+      now.elements.forEach(function (e) { if (e.type === 'capture') keepAsset(fresh.assets, e.props.asset); });
+      now.comments = (s.comments || []).map(function (c) {
+        report.comments++;
+        if (c.anchor && kept[c.anchor.element]) { var k = clone(c); k.anchor = { element: kept[c.anchor.element] }; return k; }
+        return moveComment(c, s.elements, now.elements, now.cols, now.rows);
+      });
+      now.id = s.id;
+      now.name = s.name;
+      screens.push(now);
+    });
+    if (hasShipped) {
+      fresh.screens.forEach(function (f) {
+        if (used.indexOf(f) >= 0) return;
+        f.elements.forEach(function (e) { if (e.type === 'capture') keepAsset(fresh.assets, e.props.asset); });
+        screens.push(f);
+        report.added++;
+      });
+    }
+    out.screens = screens;
+    out.assets = assets;
+    out.modified = new Date().toISOString();
+    return { doc: normalize(out), report: report };
   }
 
   // ---------------------------------------------------------------
@@ -2638,7 +2916,7 @@
     parseMarkup: parseMarkup, plainOf: plainOf, escapeMarkup: escapeMarkup,
     makeGrid: makeGrid, gridText: gridText, render: render,
     parseAnsi: parseAnsi, importGrid: importGrid, guessMode: guessMode, assetOf: assetOf,
-    newDoc: newDoc, newScreen: newScreen, newElement: newElement, newFromPreset: newFromPreset, importCapture: importCapture, uid: uid, clone: clone,
+    newDoc: newDoc, shippedDoc: shippedDoc, shippedBase: shippedBase, outdated: outdated, update: update, fromCapture: fromCapture, newScreen: newScreen, newElement: newElement, newFromPreset: newFromPreset, importCapture: importCapture, uid: uid, clone: clone,
     validate: validate, load: load, save: save, brief: brief, keyItems: keyItems,
     library: library, defaultLib: defaultLib, findComponent: findComponent, expand: expand, instantiate: instantiate,
     makeComponent: makeComponent, detach: detach, usage: usage, uses: uses, newInstance: newInstance,

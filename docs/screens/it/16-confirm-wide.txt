@@ -5,6 +5,7 @@
  ORA    Pulizia dei file inutili · conferma
 
   PULISCI 21 ELEMENTI · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  Mostrati da 1 a 18 di 21. Scorri con le frecce per vederli tutti.
+  Mostrati da 1 a 17 di 21. Scorri con le frecce per vederli tutti.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  PULISCI ORA ┃   │ n  INDIETRO │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌────────────────┐   ┌─────────────┐
+  │ y  PULISCI ORA │   │ n  INDIETRO │
+  └────────────────┘   └─────────────┘

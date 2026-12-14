@@ -1,7 +1,8 @@
  BROOM   ВИДАЛЕННЯ › EXAMPLE EDITOR                           ПІСОЧНИЦЯ  ГОТОВО
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   ГОТОВО · ≈ 32 МБ до Смітника
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ МБ
@@ -16,8 +17,7 @@
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt
-    ~/Library/Preferences/com.example.editor.plist
-    і ще 10, див. журнал
+    і ще 11, див. журнал
 
   Звільнене місце приблизне. Журнал: ~/Library/Logs/broom/removals.jsonl
 

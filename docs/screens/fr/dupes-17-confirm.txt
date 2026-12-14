@@ -1,5 +1,5 @@
  BROOM   FICHIERS EN DOUBLE                              BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   METTRE 7 COPIES EN TROP À LA CORBEILLE · ≈ 66 Mo
   Une copie de chacun reste où elle est. Juste avant qu'une copie soit
@@ -17,8 +17,8 @@
 
   Lignes 1 à 9 sur 14. Faites défiler avec les flèches pour tout voir.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  METTRE À LA CORBEILLE ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────────────────┐   ┌────────────┐
+  │ y  METTRE À LA CORBEILLE │   │ n  REVENIR │
+  └──────────────────────────┘   └────────────┘
 
   y  oui, à la Corbeille   n/esc  revenir   ?  aide

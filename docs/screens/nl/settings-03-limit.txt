@@ -1,5 +1,5 @@
  BROOM   INSTELLINGEN                                                 SANDBOX
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   INSTELLINGEN
   Bewaard in ~/Library/Application Support/broom/config.json

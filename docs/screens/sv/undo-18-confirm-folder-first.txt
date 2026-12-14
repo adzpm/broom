@@ -1,5 +1,5 @@
  BROOM   ÅNGRA                                               SANDLÅDA  BEKRÄFTA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LÄGG TILLBAKA 2 OBJEKT · ≈ 4,1 kB
   ! 1 mapp ligger också i Papperskorgen och innehöll det du valde. Den kommer
@@ -9,9 +9,9 @@
     4,1 kB  ~/Movies/Project/raw.mov
   Inget ersätts. Varje återläggning skrivs i loggen.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  LÄGG TILLBAKA NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └────────────────┘
+  ┌─────────────────────┐   ┌────────────────┐
+  │ y  LÄGG TILLBAKA NU │   │ n  GÅ TILLBAKA │
+  └─────────────────────┘   └────────────────┘
 
 
 

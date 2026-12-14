@@ -1,5 +1,5 @@
  BROOM   HOÀN TÁC                                             HỘP CÁT  XÁC NHẬN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   KHÔI PHỤC 2 MỤC · ≈ 3,5 MB
   ! 1 mục hiện có thứ khác ở đường dẫn gốc và sẽ được đặt cạnh đó với tên mới.
@@ -10,9 +10,9 @@
     922 KB  tên mới  ~/.m2/repository/org 2
   Không có gì bị thay thế. Mọi lần khôi phục đều được ghi vào nhật ký.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  KHÔI PHỤC NGAY ┃   │ n  QUAY LẠI │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────────┐   ┌─────────────┐
+  │ y  KHÔI PHỤC NGAY │   │ n  QUAY LẠI │
+  └───────────────────┘   └─────────────┘
 
 
 

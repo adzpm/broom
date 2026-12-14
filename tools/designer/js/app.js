@@ -10,6 +10,7 @@
   var STORE = 'broom-designer.doc';
   var AUTHOR = 'broom-designer.author';
   var SCREEN = 'broom-designer.screen';
+  var LATER = 'broom-designer.update-later';
   // The size of a cell at 100%: a terminal's, about twice as high as wide.
   var CW = 9, CH = 18, FONT = 14;
   var FONTS = 'Menlo, "SF Mono", Monaco, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace';
@@ -101,13 +102,13 @@
 
   function snapshot() {
     var d = doc();
-    return JSON.stringify({ title: d.title, theme: d.theme, created: d.created, modified: d.modified, components: d.components, screens: d.screens });
+    return JSON.stringify({ title: d.title, theme: d.theme, created: d.created, modified: d.modified, base: d.base, components: d.components, screens: d.screens });
   }
 
   function restore(snap) {
     var o = JSON.parse(snap);
     var d = doc();
-    d.title = o.title; d.theme = o.theme; d.created = o.created; d.modified = o.modified; d.screens = o.screens; d.components = o.components;
+    d.title = o.title; d.theme = o.theme; d.created = o.created; d.modified = o.modified; d.base = o.base; d.screens = o.screens; d.components = o.components;
     if (state.comp && !compById(state.comp)) state.comp = null;
     if (!d.screens.some(function (s) { return s.id === state.screenId; })) state.screenId = d.screens[0].id;
     state.sel = state.sel.filter(function (id) { return byId(id); });
@@ -295,8 +296,7 @@
   }
 
   function fromBroom() {
-    var d = C.newDoc();
-    (window.BROOM_CAPTURES || []).forEach(function (cap) { d.screens.push(C.importCapture(d, cap)); });
+    var d = C.shippedDoc();
     if (!d.screens.length) d.screens.push(C.newScreen(t('screen.new'), 80, 24));
     return d;
   }
@@ -1697,6 +1697,7 @@
     $('#theme-button').textContent = t(doc().theme === 'light' ? 'theme.light' : 'theme.dark');
     $$('.tool').forEach(function (b) { b.classList.toggle('on', b.dataset.tool === state.tool); });
     $('#stage').classList.toggle('commenting', state.tool === 'comment');
+    if (all) renderNotice();
     setSaveStatus();
   }
 
@@ -1746,9 +1747,45 @@
   // ---------------------------------------------------------------
   // Commands and keys.
 
+  // ---------------------------------------------------------------
+  // A design made from what the designer shipped before: it says so,
+  // and offers today's screens and components.
+
+  function laterKey() { return C.shippedBase() + '|' + (doc().created || ''); }
+
+  function renderNotice() {
+    var later = null;
+    try { later = localStorage.getItem(LATER); } catch (e) { /* private mode */ }
+    $('#update-notice').hidden = !C.outdated(doc()) || later === laterKey();
+  }
+
+  function updateToBroom() {
+    var res = C.update(doc());
+    change(function () {
+      var d = doc(), u = res.doc;
+      d.base = u.base;
+      d.components = u.components;
+      d.screens = u.screens;
+      // The captures of before stay while undo may bring them back.
+      d.assets = Object.assign({}, d.assets, u.assets);
+      state.comp = null;
+      state.sel = [];
+      state.draft = null;
+      state.activeComment = null;
+      if (!d.screens.some(function (s) { return s.id === state.screenId; })) state.screenId = d.screens[0].id;
+    });
+    zoomFit();
+    status(t('status.updated', res.report));
+  }
+
   function act(action) {
     closeMenus();
     switch (action) {
+      case 'update-broom': updateToBroom(); break;
+      case 'update-later':
+        try { localStorage.setItem(LATER, laterKey()); } catch (e) { /* private mode */ }
+        renderNotice();
+        break;
       case 'new-broom': setDoc(fromBroom()); state.fileHandle = null; state.fileName = null; touched(); break;
       case 'new-blank': setDoc(blankDoc()); state.fileHandle = null; state.fileName = null; touched(); break;
       case 'open': open(); break;
@@ -1908,7 +1945,7 @@
     else autosave();
     // For tests and the curious: the page's state.
     window.BroomDesigner = { state: state, history: history, change: change, refresh: refresh, act: act, importText: importText, loadText: loadText, fileText: fileText,
-      editComponent: editComponent, leaveComponent: leaveComponent, addInstance: addInstance, switchScreen: switchScreen, screen: screen, undo: undo, redo: redo, brief: function () { return C.brief(doc()); } };
+      updateToBroom: updateToBroom, editComponent: editComponent, leaveComponent: leaveComponent, addInstance: addInstance, switchScreen: switchScreen, screen: screen, undo: undo, redo: redo, brief: function () { return C.brief(doc()); } };
   }
 
   start();

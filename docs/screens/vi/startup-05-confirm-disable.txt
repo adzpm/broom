@@ -1,5 +1,5 @@
  BROOM   MỤC KHỞI ĐỘNG                                        HỘP CÁT  XÁC NHẬN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   TẮT 1 TÁC NHÂN KHỞI CHẠY
   Bảo launchd đừng nạp lại từng tác nhân, và gỡ nạp nó khỏi phiên này. Không
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Mỗi lệnh được ghi vào nhật ký trước khi chạy.
 
-  ┏━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  CHẠY NGAY ┃   │ n  QUAY LẠI │
-  ┗━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌──────────────┐   ┌─────────────┐
+  │ y  CHẠY NGAY │   │ n  QUAY LẠI │
+  └──────────────┘   └─────────────┘
 
 
 

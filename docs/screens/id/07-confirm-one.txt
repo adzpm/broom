@@ -1,7 +1,8 @@
  BROOM   PEMBERSIHAN SAMPAH                                 SANDBOX  KONFIRMASI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   BERSIHKAN 1 ITEM · ≈ 5,3 MB
+
     █▀▀   ▀▀█
   ≈ ▀▀█    ▀█
     ▀▀▀ ▜ ▀▀▀ MB
@@ -13,10 +14,9 @@
     5,3 MB  ~/.Trash/old-installer.dmg
   Ukuran hanya perkiraan. Setiap penghapusan dicatat di log.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  BERSIHKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌──────────────┐   ┌────────────┐
+  │ y  BERSIHKAN │   │ n  KEMBALI │
+  └──────────────┘   └────────────┘
 
 
 

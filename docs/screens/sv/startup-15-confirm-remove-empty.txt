@@ -1,5 +1,5 @@
  BROOM   STARTOBJEKT                                         SANDLÅDA  BEKRÄFTA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   FLYTTA 1 PLIST TILL PAPPERSKORGEN
   En trasig agent laddas ur först; en tom fil har inget att ladda ur. Inget
@@ -11,9 +11,9 @@
         .plist
   Varje kommando skrivs i loggen innan det körs.
 
-  ┏━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  KÖR NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━┛   └────────────────┘
+  ┌───────────┐   ┌────────────────┐
+  │ y  KÖR NU │   │ n  GÅ TILLBAKA │
+  └───────────┘   └────────────────┘
 
 
 

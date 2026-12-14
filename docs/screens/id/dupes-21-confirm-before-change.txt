@@ -1,5 +1,5 @@
  BROOM   FILE DUPLIKAT                                      SANDBOX  KONFIRMASI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PINDAHKAN 3 SALINAN EKSTRA KE TONG SAMPAH · ≈ 31 MB
   Satu salinan dari tiap file tetap di tempatnya. Tepat sebelum sebuah salinan
@@ -13,9 +13,9 @@
   ke Sampah    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
   Ukuran hanya perkiraan: klon APFS berbagi blok. Urungkan dengan: broom undo
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  PINDAH KE SAMPAH ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────────────┐   ┌────────────┐
+  │ y  PINDAH KE SAMPAH │   │ n  KEMBALI │
+  └─────────────────────┘   └────────────┘
 
 
 

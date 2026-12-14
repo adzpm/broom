@@ -5,6 +5,7 @@
  TERAZ    Czyszczenie śmieci · potwierdź
 
   WYCZYŚĆ 21 ELEMENTÓW · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  Pokazano od 1 do 18 z 21. Przewijaj strzałkami, aby zobaczyć wszystkie.
+  Pokazano od 1 do 17 z 21. Przewijaj strzałkami, aby zobaczyć wszystkie.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  CZYŚĆ TERAZ ┃   │ n  WRÓĆ │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌────────────────┐   ┌─────────┐
+  │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │
+  └────────────────┘   └─────────┘

@@ -1,5 +1,5 @@
  BROOM   ÍTEMS DE INICIO                                     PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   MOVER 1 LISTA DE PROPIEDADES A LA PAPELERA
   Un agente roto se descarga primero; un archivo vacío no tiene nada que
@@ -10,9 +10,9 @@
       mover a la Papelera: ~/Library/LaunchAgents/org.updatetool.agent.plist
   Cada comando se anota en el registro antes de ejecutarse.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  EJECUTAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌───────────────────┐   ┌───────────┐
+  │ y  EJECUTAR AHORA │   │ n  VOLVER │
+  └───────────────────┘   └───────────┘
 
 
 

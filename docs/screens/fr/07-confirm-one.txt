@@ -1,7 +1,8 @@
  BROOM   NETTOYAGE DES FICHIERS INUTILES                 BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   NETTOYER 1 ÉLÉMENT · ≈ 5,3 Mo
+
     █▀▀   ▀▀█
   ≈ ▀▀█    ▀█
     ▀▀▀ ▜ ▀▀▀ Mo
@@ -13,10 +14,9 @@
     5,3 Mo  ~/.Trash/old-installer.dmg
   Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  NETTOYER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌─────────────┐   ┌────────────┐
+  │ y  NETTOYER │   │ n  REVENIR │
+  └─────────────┘   └────────────┘
 
 
 

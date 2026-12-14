@@ -1,5 +1,5 @@
  BROOM   DUPLICATE FILES                              SANDBOX  SEARCHED IN 0.0S
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻     ~/Pictures/favorites/IMG_0412.heic                   TAGS DIFFER   3.2 MB
  ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3.2 MB
  ◻ ▾ 01 intro (hard link).flac · 2 copies of 5.3 MB            2 items    5.3 MB

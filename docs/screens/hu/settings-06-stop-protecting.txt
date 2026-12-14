@@ -1,5 +1,5 @@
  BROOM   BEÁLLÍTÁSOK                                           HOMOKOZÓ  MENTVE
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   KIVÉTELEK
 
@@ -12,9 +12,9 @@
   Megszünteti a védelmet itt: ~/Music? A broom ezután ellenőrizheti, és a
   benne lévőket tisztításra ajánlhatja.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌──────────────┐
-  ┃ y  VÉDELEM VÉGE ┃   │ n  MEGTARTÁS │
-  ┗━━━━━━━━━━━━━━━━━┛   └──────────────┘
+  ┌─────────────────┐   ┌──────────────┐
+  │ y  VÉDELEM VÉGE │   │ n  MEGTARTÁS │
+  └─────────────────┘   └──────────────┘
 
 
 

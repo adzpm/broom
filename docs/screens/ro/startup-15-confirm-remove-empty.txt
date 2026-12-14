@@ -1,5 +1,5 @@
  BROOM   ELEMENTE DE PORNIRE                                  SANDBOX  CONFIRMĂ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   MUTĂ 1 LISTĂ DE PROPRIETĂȚI ÎN COȘ
   Un agent stricat e descărcat întâi; un fișier gol nu are ce descărca. Nu se
@@ -10,9 +10,9 @@
       mută în Coș: ~/Library/LaunchAgents/org.updatetool.agent.plist
   Fiecare comandă e scrisă în jurnal înainte să ruleze.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  RULEAZĂ ACUM ┃   │ n  ÎNAPOI │
-  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────┐   ┌───────────┐
+  │ y  RULEAZĂ ACUM │   │ n  ÎNAPOI │
+  └─────────────────┘   └───────────┘
 
 
 

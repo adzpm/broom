@@ -1,5 +1,5 @@
  BROOM   DOPPELTE DATEIEN                                   SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   3 ZUSATZKOPIEN IN DEN PAPIERKORB LEGEN · ≈ 31 MB
   Eine Kopie jeder Datei bleibt an ihrem Platz. Direkt bevor eine Kopie
@@ -15,9 +15,9 @@
   Größen sind Schätzungen: APFS-Klone teilen Blöcke. Rückgängig mit: broom
   undo
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  IN DEN PAPIERKORB ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────────┐   ┌───────────┐
+  │ y  IN DEN PAPIERKORB │   │ n  ZURÜCK │
+  └──────────────────────┘   └───────────┘
 
 
 

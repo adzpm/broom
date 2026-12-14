@@ -1,5 +1,5 @@
  BROOM   RÉGLAGES                                       BAC À SABLE  ENREGISTRÉ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RÉGLAGES
   Enregistré dans ~/Library/Application Support/broom/config.json

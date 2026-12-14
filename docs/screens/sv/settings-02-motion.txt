@@ -1,5 +1,5 @@
  BROOM   INSTÄLLNINGAR                                         SANDLÅDA  SPARAT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   INSTÄLLNINGAR
   Sparat i ~/Library/Application Support/broom/config.json
