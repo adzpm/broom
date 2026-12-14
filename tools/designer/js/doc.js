@@ -60,6 +60,8 @@
     var layer = C.node('capture', { id: base + '-capture', name: 'Capture: ' + (cap.source || cap.name), x: 0, y: 0, w: grid.cols, h: grid.rows, sizeW: 'fixed', sizeH: 'fixed', hidden: true, locked: true, asset: asset, dim: true });
     screen.nodes = [layer].concat(got.nodes);
     screen.source = cap.source || cap.name;
+    // The constraints broom's layout gives each part (constraints.js).
+    if (C.broomDefaults) C.broomDefaults(screen, doc.components);
     return screen;
   }
 
@@ -464,6 +466,22 @@
   // migrate brings a file of any older version to this one.
   function migrate(doc) {
     if (doc.version < 5) return fromV4(doc);
+    // 6: constraints in both axes. A block keeps its anchor (left, right,
+    // center); it gets top. The blocks the import made of broom's
+    // screens take the constraints broom's layout gives them (a title
+    // bar stretches, the keys stay at the bottom), as an import of today
+    // gives them; nothing else changes.
+    if (doc.version < 6) {
+      (doc.components || []).forEach(function (c) { if (c.root) C.fillNode(c.root); });
+      doc.screens.forEach(function (s) {
+        (s.nodes || []).forEach(C.fillNode);
+        if (!shippedSource(s)) return;
+        var mine = s.nodes.filter(function (n) { return !importedId(s, n); });
+        var saved = mine.map(function (n) { return clone(n); });
+        C.broomDefaults(s, doc.components || C.library());
+        mine.forEach(function (n, i) { Object.keys(saved[i]).forEach(function (k) { n[k] = saved[i][k]; }); delete n.why; });
+      });
+    }
     doc.version = C.VERSION;
     return doc;
   }

@@ -235,6 +235,34 @@ var order = []string{
 	"undo-02-runs", "undo-09-confirm",
 }
 
+// resized are captures of screens of order in a larger terminal that
+// keeps the same frame: the designer resizes the screen of 80x24 to them
+// by the constraints of its blocks alone and compares
+// (test/resize.test.js). They are captured with the others, not opened
+// by the page.
+var resized = map[string]string{
+	"19-home-wider":          "01-home",
+	"21-review-wider":        "02-review",
+	"22-confirm-wider":       "08-confirm",
+	"settings-11-main-wider": "settings-01-main",
+	"dupes-24-wide-confirm":  "dupes-17-confirm",
+}
+
+// captured is every screen captured in captures/: those the page opens
+// with, then the larger ones.
+func captured() []string {
+	out := slices.Clone(order)
+	more := make([]string, 0, len(resized))
+
+	for name := range resized {
+		more = append(more, name)
+	}
+
+	slices.Sort(more)
+
+	return append(out, more...)
+}
+
 // capture is one screen of js/captures.js.
 type capture struct {
 	Name   string `json:"name"`
@@ -356,7 +384,7 @@ func TestCapturesAreWhatBroomDraws(t *testing.T) {
 
 	var stale []string
 
-	for _, name := range order {
+	for _, name := range captured() {
 		rel := filepath.FromSlash(name) + ".ans"
 		file := filepath.Join("captures", rel)
 
@@ -401,7 +429,7 @@ func removeUnlisted(t *testing.T) {
 		}
 
 		rel, _ := filepath.Rel("captures", path)
-		if !slices.Contains(order, filepath.ToSlash(strings.TrimSuffix(rel, ".ans"))) {
+		if !slices.Contains(captured(), filepath.ToSlash(strings.TrimSuffix(rel, ".ans"))) {
 			return os.Remove(path)
 		}
 
@@ -518,14 +546,14 @@ func TestEveryCaptureIsInTheList(t *testing.T) {
 	}))
 
 	for _, name := range found {
-		assert.True(t, slices.Contains(order, name), "%s is captured but not in the list the designer opens", name)
+		assert.True(t, slices.Contains(captured(), name), "%s is captured but not in the lists of the designer", name)
 	}
 }
 
 func TestCapturesFitTheirScreen(t *testing.T) {
 	size := sizes(t)
 
-	for _, name := range order {
+	for _, name := range captured() {
 		raw, err := os.ReadFile(filepath.Join("captures", filepath.FromSlash(name)+".ans"))
 		require.NoError(t, err)
 
@@ -609,7 +637,9 @@ func fixtures(t *testing.T) string {
 // TestThePage runs the page's own tests when node is installed: the
 // model of version 5 (test/core.test.js: the import, components and
 // overrides, files, migration, the brief; test/clipboard.test.js: copy
-// and paste) and the designer of version 4
+// and paste; test/constraints.test.js and test/resize.test.js: how blocks
+// follow a resize, against broom's larger captures) and the designer of
+// version 4
 // that opens older files (test/legacy.test.js).
 func TestThePage(t *testing.T) {
 	node, err := exec.LookPath("node")
@@ -619,6 +649,7 @@ func TestThePage(t *testing.T) {
 
 	cmd := exec.CommandContext(t.Context(), node, "--test",
 		filepath.Join("test", "core.test.js"), filepath.Join("test", "clipboard.test.js"),
+		filepath.Join("test", "constraints.test.js"), filepath.Join("test", "resize.test.js"),
 		filepath.Join("test", "legacy.test.js"))
 	cmd.Env = append(os.Environ(), "BROOM_DESIGNER_FIXTURES="+fixtures(t))
 

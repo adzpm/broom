@@ -95,6 +95,20 @@
       }
       state.comp = null;
     }
+    var s = realScreen();
+    if (state.previewSize && s) {
+      // A preview of another size: the same screen, drawn larger or
+      // smaller; its own size does not change.
+      var v = Object.create(s);
+      v.cols = state.previewSize.cols;
+      v.rows = state.previewSize.rows;
+      v.isPreview = true;
+      return v;
+    }
+    return s;
+  }
+
+  function realScreen() {
     var d = doc();
     return d.screens.filter(function (s) { return s.id === state.screenId; })[0] || d.screens[0];
   }
@@ -588,6 +602,16 @@
       });
     }
     if (state.gesture && state.gesture.kind === 'marquee' && state.gesture.rect) ov.appendChild(boxDiv(state.gesture.rect, 'marquee'));
+    if (sel.length === 1 && !state.gesture) pinLines(ov, sel[0]);
+    // The edges of the screen: drag them to see it at another size.
+    if (!lay.place.isComponent) {
+      var cp = cellPx();
+      var W = lay.place.cols * cp.w, Hh = lay.place.rows * cp.h;
+      [['e', W, Hh / 2], ['s', W / 2, Hh], ['se', W, Hh]].forEach(function (f) {
+        ov.appendChild(h('div', { class: 'frame-handle fh-' + f[0], 'data-frame': f[0], title: t('preview.drag'), style: 'left:' + f[1] + 'px;top:' + f[2] + 'px' }));
+      });
+      if (state.gesture && state.gesture.kind === 'frame') ov.appendChild(h('div', { class: 'frame-size', style: 'left:' + (W + 8) + 'px;top:' + (Hh + 8) + 'px', text: lay.place.cols + ' × ' + lay.place.rows }));
+    }
     var comments = placeComments(lay.place);
     comments.forEach(function (cm, i) {
       if (cm.resolved && state.commentFilter === 'open' && state.activeComment !== cm.id) return;
@@ -601,6 +625,31 @@
       var dat = pinAt({ anchor: state.draft.anchor });
       ov.appendChild(h('div', { class: 'pin draft', style: 'left:' + dat.x + 'px;top:' + dat.y + 'px', text: '+' }));
     }
+  }
+
+  // pinLines shows how the selected block is held in its parent: a dashed
+  // line from each edge it is pinned to (to its distance in cells), a
+  // line through the middle where it is centred, dotted where it scales.
+  function pinLines(ov, r) {
+    if (!r.rect || C.inStack(r)) return;
+    var inn = C.constraintInner(r, L().place);
+    var c = cellPx();
+    var R = r.rect;
+    var my = (R.y + R.h / 2) * c.h, mx = (R.x + R.w / 2) * c.w;
+    var line = function (x0, y0, x1, y1, cls, n) {
+      var horiz = y0 === y1;
+      var el = h('div', { class: 'pin-line ' + (horiz ? 'ph ' : 'pv ') + cls, style: 'left:' + Math.min(x0, x1) + 'px;top:' + Math.min(y0, y1) + 'px;' + (horiz ? 'width:' + Math.abs(x1 - x0) + 'px' : 'height:' + Math.abs(y1 - y0) + 'px') });
+      if (n !== undefined && n !== null) el.appendChild(h('span', { class: 'pin-n', text: String(n) }));
+      ov.appendChild(el);
+    };
+    var hm = r.anchor || 'left', vm = r.anchorV || 'top';
+    var sc = function (m) { return m === 'scale' ? 'scale' : ''; };
+    if (hm === 'left' || hm === 'leftRight' || hm === 'scale') line(inn.x * c.w, my, R.x * c.w, my, sc(hm), R.x - inn.x);
+    if (hm === 'right' || hm === 'leftRight' || hm === 'scale') line((R.x + R.w) * c.w, my, (inn.x + inn.w) * c.w, my, sc(hm), inn.x + inn.w - R.x - R.w);
+    if (hm === 'center') line((inn.x + inn.w / 2) * c.w, R.y * c.h - 6, (inn.x + inn.w / 2) * c.w, (R.y + R.h) * c.h + 6, 'center', null);
+    if (vm === 'top' || vm === 'topBottom' || vm === 'scale') line(mx, inn.y * c.h, mx, R.y * c.h, sc(vm), R.y - inn.y);
+    if (vm === 'bottom' || vm === 'topBottom' || vm === 'scale') line(mx, (R.y + R.h) * c.h, mx, (inn.y + inn.h) * c.h, sc(vm), inn.y + inn.h - R.y - R.h);
+    if (vm === 'center') line(R.x * c.w - 6, (inn.y + inn.h / 2) * c.h, (R.x + R.w) * c.w + 6, (inn.y + inn.h / 2) * c.h, 'center', null);
   }
 
   function pinAt(cm) {
@@ -620,6 +669,14 @@
     var target = evt.target;
     if (target.dataset.comment) { openComment(target.dataset.comment, false); evt.stopPropagation(); return; }
     var cell = cellAt(evt);
+    if (target.dataset.frame) {
+      var real = realScreen();
+      // The canvas moves as it grows: the size follows the pointer's own way.
+      state.gesture = { kind: 'frame', dir: target.dataset.frame, px: { x: evt.clientX, y: evt.clientY }, orig: { cols: place().cols, rows: place().rows }, own: { cols: real.cols, rows: real.rows } };
+      $('#overlay').setPointerCapture(evt.pointerId);
+      evt.preventDefault();
+      return;
+    }
     if (target.dataset.handle) {
       var r0 = selected()[0];
       state.gesture = { kind: 'resize', dir: target.dataset.handle, start: cell, path: r0.path, orig: { x: r0.rect.x, y: r0.rect.y, w: r0.rect.w, h: r0.rect.h }, applied: { x: 0, y: 0, w: 0, h: 0 }, before: snapshot() };
@@ -689,6 +746,14 @@
       g.moved = true;
       state.L = null;
       refresh(['canvas', 'overlay']);
+    } else if (g.kind === 'frame') {
+      // Whole cells, at least the smallest terminal broom draws in.
+      var cpx = cellPx();
+      var ncols = g.orig.cols + (g.dir.indexOf('e') >= 0 ? Math.round((evt.clientX - g.px.x) / cpx.w) : 0);
+      var nrows = g.orig.rows + (g.dir.indexOf('s') >= 0 ? Math.round((evt.clientY - g.px.y) / cpx.h) : 0);
+      ncols = Math.max(10, Math.min(400, ncols));
+      nrows = Math.max(5, Math.min(200, nrows));
+      if (!state.previewSize || state.previewSize.cols !== ncols || state.previewSize.rows !== nrows) preview(ncols, nrows);
     } else if (g.kind === 'marquee') {
       var x0 = Math.min(g.start.x, cell.x), y0 = Math.min(g.start.y, cell.y);
       var rect = { x: x0, y: y0, w: Math.abs(cell.x - g.start.x) + 1, h: Math.abs(cell.y - g.start.y) + 1 };
@@ -713,6 +778,7 @@
       if (g.kind === 'move') reportEdit(selected()[0]);
     }
     state.L = null;
+    if (g.kind === 'frame') { zoomFit(); return; }
     refresh(['canvas', 'overlay', 'layers', 'panel']);
   }
 
@@ -1085,7 +1151,7 @@
   // Screens.
 
   function addScreen() {
-    var cur = state.comp ? null : place();
+    var cur = state.comp ? null : realScreen();
     state.comp = null;
     change(function () {
       var s = C.newScreen(t('screen.new'), cur ? cur.cols : 80, cur ? cur.rows : 24);
@@ -1099,7 +1165,7 @@
 
   function duplicateScreen() {
     if (state.comp) return;
-    var cur = place();
+    var cur = realScreen();
     change(function () {
       var s = C.clone(cur);
       s.id = C.uid('s');
@@ -1118,7 +1184,7 @@
     if (state.comp) return;
     var d = doc();
     if (d.screens.length < 2) { status(t('status.lastScreen')); return; }
-    var cur = place();
+    var cur = realScreen();
     change(function () {
       var i = d.screens.indexOf(cur);
       d.screens.splice(i, 1);
@@ -1133,6 +1199,7 @@
     if (state.screenId === id && !state.comp) return;
     state.comp = null;
     state.screenId = id;
+    state.previewSize = null;
     try { localStorage.setItem(SCREEN, id); } catch (e) { /* private mode */ }
     state.sel = [];
     state.scope = '';
@@ -1383,6 +1450,7 @@
       panel.appendChild(h('h2', { text: t('props.many', { n: sel.length }) }));
       if (sel.some(inInstance)) panel.appendChild(modeSwitch(sel[0]));
       panel.appendChild(h('p', { class: 'hint', text: t('props.manyHint') }));
+      panel.appendChild(constraintWidget(sel));
       panel.appendChild(actionsRow(sel));
       return;
     }
@@ -1423,14 +1491,19 @@
     // Place and size.
     panel.appendChild(h('h2', { text: t('props.place') }));
     var stack = r.parent && r.parent.type === 'container' && r.parent.layout !== 'absolute';
-    if (stack) panel.appendChild(h('p', { class: 'hint', text: t('props.inStack', { layout: optLabel(r.parent.layout), parent: r.parent.name, anchor: optLabel(anchorOfGroup(r)) }) }));
-    else panel.appendChild(field(t('props.anchor'), h('div', { class: 'seg anchors' }, ['left', 'center', 'right'].map(function (a) {
-      return h('button', { class: (r.anchor || 'left') === a ? 'on' : '', text: t('anchor.' + a), onclick: function () { change(function () { C.anchorAt(r, a, mode, p); }); } });
-    })), '', 'anchor', r));
+    panel.appendChild(constraintWidget([r]));
     panel.appendChild(field(stack ? t('props.nudge') : t('props.offset'), h('div', { class: 'row' }, [
       h('span', { class: 'axis', text: 'x' }), numberInput(r.x | 0, function (v) { set({ x: Math.round(v) }); }),
       h('span', { class: 'axis', text: 'y' }), numberInput(r.y | 0, function (v) { set({ y: Math.round(v) }); }),
     ]), '', 'x', r));
+    if (!stack && (r.anchor === 'leftRight' || r.anchorV === 'topBottom')) {
+      panel.appendChild(field(t('props.margins'), h('div', { class: 'row' }, [
+        r.anchor === 'leftRight' ? h('span', { class: 'axis', text: t('props.right') }) : null,
+        r.anchor === 'leftRight' ? numberInput(r.xr | 0, function (v) { set({ xr: Math.round(v) }); }) : null,
+        r.anchorV === 'topBottom' ? h('span', { class: 'axis', text: t('props.bottom') }) : null,
+        r.anchorV === 'topBottom' ? numberInput(r.yb | 0, function (v) { set({ yb: Math.round(v) }); }) : null,
+      ]), '', 'xr', r));
+    }
     panel.appendChild(h('div', { class: 'style-note', text: t('props.drawnAt', { x: r.rect.x, y: r.rect.y, w: r.rect.w, h: r.rect.h }) }));
     panel.appendChild(field(t('props.width'), h('div', { class: 'row' }, [
       select(r.sizeW || 'fit', ['fit', 'fixed', 'fill'], function (v) { set({ sizeW: v, w: r.rect.w }); }),
@@ -1480,6 +1553,79 @@
     }
     if (r.type === 'legacy') panel.appendChild(h('p', { class: 'hint', text: t('props.legacy', { type: r.el && r.el.type }) }));
     panel.appendChild(actionsRow([r]));
+  }
+
+  // constraintWidget is the square of the constraints: a toggle on each
+  // side pins the selection to that edge of its parent, both opposite
+  // sides stretch it, the lines through the middle centre it; the two
+  // lists say the same, with scale. A value the selection does not share
+  // shows as mixed.
+  function constraintWidget(rs) {
+    var p = L().place;
+    var stacks = rs.map(function (r) { return C.inStack(r) ? r.parent.layout : ''; });
+    var hv = C.mixedValue(rs.map(function (r) { return r.anchor || 'left'; }));
+    var vv = C.mixedValue(rs.map(function (r) { return r.anchorV || 'top'; }));
+    // In a row the stack places blocks along it: only the vertical is
+    // theirs; in a column only the horizontal.
+    var hOff = stacks.some(function (x) { return x === 'row'; });
+    var vOff = stacks.some(function (x) { return x === 'column'; });
+    var apply = function (h0, v0) {
+      change(function () {
+        rs.map(function (r) { return r.path; }).forEach(function (path) {
+          var r = rOf(path);
+          if (!r) return;
+          C.setConstraints(r, h0 || r.anchor || 'left', v0 || r.anchorV || 'top', modeFor(r), p);
+          state.L = null;
+        });
+      }, { parts: ['canvas', 'overlay', 'panel', 'layers'] });
+    };
+    var hp = hv === 'mixed' ? { start: false, end: false } : C.pins(hv, 'h');
+    var vp = vv === 'mixed' ? { start: false, end: false } : C.pins(vv, 'v');
+    var side = function (name, on, off, mixed) {
+      return h('button', { class: 'cw-side cw-' + name + (on ? ' on' : '') + (mixed ? ' mixed' : ''), disabled: off, title: t('cw.' + name), 'aria-label': t('cw.' + name), 'aria-pressed': on ? 'true' : 'false',
+        onclick: function () {
+          var axisH = name === 'left' || name === 'right';
+          var cur = axisH ? (hv === 'mixed' ? 'left' : hv) : (vv === 'mixed' ? 'top' : vv);
+          var next = C.toggleSide(cur, name);
+          apply(axisH ? next : null, axisH ? null : next);
+        } });
+    };
+    var mid = function (axis, on, off) {
+      return h('button', { class: 'cw-mid cw-mid-' + axis + (on ? ' on' : ''), disabled: off, title: t('cw.center' + axis), 'aria-label': t('cw.center' + axis),
+        onclick: function () { apply(axis === 'h' ? 'center' : null, axis === 'v' ? 'center' : null); } });
+    };
+    var square = h('div', { class: 'cw-box' }, [
+      h('div', { class: 'cw-inner' }),
+      mid('h', hv === 'center', hOff), mid('v', vv === 'center', vOff),
+      side('top', vp.start, vOff, vv === 'mixed'), side('bottom', vp.end, vOff, vv === 'mixed'),
+      side('left', hp.start, hOff, hv === 'mixed'), side('right', hp.end, hOff, hv === 'mixed'),
+    ]);
+    var list = function (axis, value, off) {
+      var opts = (axis === 'h' ? C.H_CONSTRAINTS : C.V_CONSTRAINTS).slice();
+      var sel = h('select', { disabled: off });
+      if (value === 'mixed') sel.appendChild(h('option', { value: 'mixed', text: t('cw.mixed'), selected: true }));
+      opts.forEach(function (o) { sel.appendChild(h('option', { value: o, text: t('cw.opt.' + o), selected: o === value })); });
+      sel.addEventListener('change', function () { if (sel.value !== 'mixed') apply(axis === 'h' ? sel.value : null, axis === 'v' ? sel.value : null); });
+      return sel;
+    };
+    var one = rs.length === 1 ? rs[0] : null;
+    var notes = [];
+    if (hOff) notes.push(t('cw.inRow'));
+    if (vOff) notes.push(t('cw.inColumn'));
+    if (one && !one.parent && !p.isComponent) notes.push(t('cw.inScreen'));
+    var why = one && ((one.instance && one.instance.why) || (one.def && one.def.why));
+    return h('div', { class: 'cwidget' }, [
+      h('h2', { text: t('cw.title') }),
+      h('div', { class: 'cw-row' }, [
+        square,
+        h('div', { class: 'cw-lists' }, [
+          field(t('cw.h'), list('h', hv, hOff), '', 'anchor', one),
+          field(t('cw.v'), list('v', vv, vOff), '', 'anchorV', one),
+        ]),
+      ]),
+      notes.length ? h('p', { class: 'hint', text: notes.join(' ') }) : null,
+      why ? h('p', { class: 'hint why', text: t('cw.broom', { why: why }) }) : null,
+    ]);
   }
 
   function anchorOfGroup(r) {
@@ -1554,7 +1700,7 @@
   }
 
   function renderScreenProps(panel) {
-    var s = place(), d = doc();
+    var s = realScreen(), d = doc();
     panel.appendChild(h('p', { class: 'hint', text: t('props.none') }));
     panel.appendChild(h('h2', { text: t('props.screen') }));
     var name = h('input', { type: 'text', value: s.name });
@@ -1573,30 +1719,62 @@
     panel.appendChild(h('ul', { class: 'howto' }, ['howto.1', 'howto.2', 'howto.3', 'howto.4', 'howto.5'].map(function (k) { return h('li', { text: t(k) }); })));
   }
 
-  // resize changes the size of the screen; the instances that ran from
-  // edge to edge follow it, as broom's frame fills the terminal.
+  // resize changes the size of the screen itself; every block follows its
+  // constraints.
   function resize(cols, rows) {
     if (state.comp) return;
     cols = Math.max(10, Math.min(400, Math.round(cols)));
     rows = Math.max(5, Math.min(200, Math.round(rows)));
-    var s = place();
-    change(function () {
-      s.nodes.forEach(function (n) {
-        if (n.type === 'instance' && n.x === 0 && n.sizeW === 'fixed' && n.w === s.cols) n.w = cols;
-        if (n.type === 'instance' && n.y + n.h === s.rows && n.h === 1) n.y = rows - 1;
-      });
-      s.cols = cols; s.rows = rows;
-    }, { coalesce: 'size:' + s.id, parts: null });
+    var s = realScreen();
+    state.previewSize = null;
+    change(function () { s.cols = cols; s.rows = rows; }, { coalesce: 'size:' + s.id, parts: null });
+  }
+
+  // QUICK are the sizes to preview a screen at: broom's usual ones, and
+  // the smallest it draws (internal/shell/shell.go: minWidth, minHeight).
+  var QUICK = [[80, 24], [100, 30], [120, 36], [160, 48], [50, 12]];
+
+  // preview draws the screen at another size without changing it: every
+  // block follows its constraints. Keep makes it the screen's size.
+  function preview(cols, rows) {
+    var s = realScreen();
+    if (!s || state.comp) return;
+    cols = Math.max(10, Math.min(400, Math.round(cols)));
+    rows = Math.max(5, Math.min(200, Math.round(rows)));
+    state.previewSize = cols === s.cols && rows === s.rows ? null : { cols: cols, rows: rows };
+    state.L = null;
+    refresh(['canvas', 'overlay', 'panel']);
+  }
+
+  function keepPreview() {
+    if (!state.previewSize) return;
+    var ps = state.previewSize;
+    resize(ps.cols, ps.rows);
+    zoomFit();
   }
 
   function renderCanvasBar() {
     var s = place();
-    var key = s.cols + 'x' + s.rows;
-    var preset = $('#size-preset');
-    preset.value = ['80x24', '100x30', '120x40'].indexOf(key) >= 0 ? key : 'custom';
-    preset.disabled = !!state.comp;
-    if (document.activeElement !== $('#size-cols')) $('#size-cols').value = s.cols;
-    if (document.activeElement !== $('#size-rows')) $('#size-rows').value = s.rows;
+    var real = state.comp ? s : realScreen();
+    if (document.activeElement !== $('#size-cols')) $('#size-cols').value = real.cols;
+    if (document.activeElement !== $('#size-rows')) $('#size-rows').value = real.rows;
+    $('#size-cols').disabled = $('#size-rows').disabled = !!state.comp;
+    var quick = $('#quick-sizes');
+    quick.innerHTML = '';
+    if (!state.comp) {
+      QUICK.forEach(function (q) {
+        var on = s.cols === q[0] && s.rows === q[1];
+        quick.appendChild(h('button', { class: on ? 'on' : '', text: q[0] + '×' + q[1], title: q[0] === 50 ? t('preview.smallest') : t('preview.at', { size: q[0] + '×' + q[1] }), onclick: function () { preview(q[0], q[1]); zoomFit(); } }));
+      });
+    }
+    var bar = $('#preview-bar');
+    bar.hidden = !state.previewSize || !!state.comp;
+    if (!bar.hidden) {
+      bar.innerHTML = '';
+      bar.appendChild(h('span', { text: t('preview.showing', { size: state.previewSize.cols + '×' + state.previewSize.rows, own: real.cols + '×' + real.rows }) }));
+      bar.appendChild(h('button', { text: t('preview.keep'), onclick: keepPreview }));
+      bar.appendChild(h('button', { text: t('preview.back', { own: real.cols + '×' + real.rows }), onclick: function () { preview(real.cols, real.rows); zoomFit(); } }));
+    }
     $$('#mode-bar button').forEach(function (b) { b.classList.toggle('on', b.dataset.mode === state.mode); });
     var sc = state.scope ? rOf(state.scope) : null;
     var crumbs = $('#scope');
@@ -2003,9 +2181,8 @@
     $('#author').addEventListener('input', function () { try { localStorage.setItem(AUTHOR, author()); } catch (e) { /* private mode */ } renderComments(); });
     $('#file-open').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; f.text().then(function (text) { loadText(text, f.name, null); }); e.target.value = ''; });
     $('#file-import').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; f.text().then(function (text) { importText(text, f.name); }); e.target.value = ''; });
-    $('#size-preset').addEventListener('change', function () { var v = $('#size-preset').value; if (v === 'custom') { $('#size-cols').focus(); return; } var p = v.split('x'); resize(+p[0], +p[1]); zoomFit(); });
-    $('#size-cols').addEventListener('change', function () { resize(+$('#size-cols').value, place().rows); });
-    $('#size-rows').addEventListener('change', function () { resize(place().cols, +$('#size-rows').value); });
+    $('#size-cols').addEventListener('change', function () { resize(+$('#size-cols').value, realScreen().rows); });
+    $('#size-rows').addEventListener('change', function () { resize(realScreen().cols, +$('#size-rows').value); });
     window.addEventListener('resize', function () { zoomFit(); });
     window.addEventListener('beforeunload', function () { clearTimeout(autosaveTimer); autosave(); });
   }

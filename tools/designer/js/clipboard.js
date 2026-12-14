@@ -184,7 +184,11 @@
       else {
         var ox = fits ? b.rect.x - area.x : b.rect.x - x0;
         var oy = fits ? b.rect.y - area.y : b.rect.y - y0;
+        // Placed from the top left first; its own constraints come back
+        // once it is in (below), counted from where it now stands.
+        n.keep = [n.anchor || 'left', n.anchorV || 'top'];
         n.anchor = 'left';
+        n.anchorV = 'top';
         n.x = ox + shift;
         n.y = oy + shift;
       }
@@ -196,6 +200,18 @@
       made.push(n);
     });
     if (!made.length && refused) return { error: refused };
+    var keeps = made.filter(function (n) { return n.keep; });
+    if (keeps.length) {
+      var rs = C.flatten(C.layoutScreen(place, doc.components));
+      keeps.forEach(function (n) {
+        var keep = n.keep;
+        delete n.keep;
+        var r = rs.filter(function (q) { return q.def === n || q.instance === n; })[0];
+        if (!r || !r.rect || (keep[0] === 'left' && keep[1] === 'top')) return;
+        var p = C.placeProps(r, r.rect, keep[0], keep[1], place);
+        Object.keys(p).forEach(function (k) { n[k] = p[k]; });
+      });
+    }
     return { made: made };
   }
 

@@ -1,0 +1,28 @@
+ BROOM  · SZEMÉT ELTAKARÍTÁSA                                                HOMOKOZÓ · MEGERŐSÍTÉS
+
+  21 ELEM TÖRLÉSE · ≈ 83 MB
+
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Véglegesen törlődik  21 elem  ≈ 83 MB
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 MB  ~/Library/Caches/com.example.editor
+    1,9 MB  ~/Library/Caches/com.gone.painter
+    463 kB  ~/Library/Logs/Example App
+    123 kB  ~/Library/Logs/zoom.us
+     94 kB  ~/Library/Logs/Example Editor
+     41 kB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+    2,2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+  21 közül 1–11 látható. A nyilakkal görgetve mind megnézheti.
+
+  ┌────────────────┐   ┌───────────┐
+  │ y  TÖRLÉS MOST │   │ n  VISSZA │
+  └────────────────┘   └───────────┘
+
+  y  igen, törlés   n/esc  vissza   ?  súgó

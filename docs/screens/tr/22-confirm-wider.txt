@@ -1,0 +1,28 @@
+ BROOM  · ARTIK TEMİZLİĞİ                                                      KORUMALI ALAN · ONAY
+
+  21 ÖĞEYİ TEMİZLE · ≈ 83 MB
+
+    █▀█ ▀▀█
+  ≈ █▀█  ▀█
+    ▀▀▀ ▀▀▀ MB
+
+  Kalıcı olarak kaldırılır  21 öğe  ≈ 83 MB
+
+     12 MB  ~/Library/Caches/com.spotify.client
+    5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
+    2,5 MB  ~/Library/Caches/com.example.editor
+    1,9 MB  ~/Library/Caches/com.gone.painter
+    463 KB  ~/Library/Logs/Example App
+    123 KB  ~/Library/Logs/zoom.us
+     94 KB  ~/Library/Logs/Example Editor
+     41 KB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
+    2,2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
+    1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
+  21 öğeden 1–11 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+
+  ┌──────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
+  └──────────────────┘   └─────────────┘
+
+  y  evet, temizle   n/esc  geri dön   ?  yardım

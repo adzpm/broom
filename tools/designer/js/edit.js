@@ -66,7 +66,7 @@
     return { kind: 'master', node: r.def, comp: r.owner, inst: chain[0].inst, key: overrideKey(r) };
   }
 
-  var GEOM = { x: 1, y: 1, w: 1, h: 1, sizeW: 1, sizeH: 1, anchor: 1, hidden: 1, locked: 1, name: 1, deleted: 1 };
+  var GEOM = { x: 1, y: 1, w: 1, h: 1, sizeW: 1, sizeH: 1, anchor: 1, anchorV: 1, xr: 1, yb: 1, refW: 1, refH: 1, hidden: 1, locked: 1, name: 1, deleted: 1 };
 
   function isRootPlace(props) { return Object.keys(props).every(function (k) { return GEOM[k]; }); }
 
@@ -143,22 +143,14 @@
   function parentLayout(r) { return r.parent && r.parent.type === 'container' ? r.parent.layout : 'absolute'; }
 
   function moveBy(r, dx, dy, mode, place) {
-    var x = r.x | 0, y = r.y | 0;
-    var nx = x + (parentLayout(r) === 'absolute' && r.anchor === 'right' ? -dx : dx);
-    var props = {};
-    if (dx) props.x = nx;
-    if (dy) props.y = y + dy;
-    return Object.keys(props).length ? setProps(r, props, mode, place) : null;
+    if (!dx && !dy) return null;
+    return C.moveToRect(r, { x: r.rect.x + dx, y: r.rect.y + dy, w: r.rect.w, h: r.rect.h }, mode, place, false);
   }
 
-  // anchorAt changes the edge a block is anchored to, keeping it where
-  // it is now.
+  // anchorAt changes the horizontal constraint, keeping the block where
+  // it is now (constraints.js has both axes).
   function anchorAt(r, anchor, mode, place) {
-    var p = r.parent;
-    var inner = p && p.rect ? innerRect(p) : { x: 0, y: 0, w: place ? place.cols : 80, h: 0 };
-    var w = r.rect.w;
-    var x = anchor === 'right' ? inner.x + inner.w - (r.rect.x + w) : anchor === 'center' ? r.rect.x - (inner.x + Math.floor((inner.w - w) / 2)) : r.rect.x - inner.x;
-    return setProps(r, { anchor: anchor, x: x }, mode, place);
+    return C.setConstraints(r, anchor, null, mode, place);
   }
 
   function innerRect(p) {
@@ -168,11 +160,9 @@
   }
 
   function resizeTo(r, w, h, mode, place) {
-    var props = {};
-    if (w !== undefined && w !== r.rect.w) { props.w = Math.max(w, 1); props.sizeW = 'fixed'; }
-    if (h !== undefined && h !== r.rect.h) { props.h = Math.max(h, 1); props.sizeH = 'fixed'; }
-    if (!Object.keys(props).length) return null;
-    return setProps(r, props, mode, place);
+    var rect = { x: r.rect.x, y: r.rect.y, w: w === undefined ? r.rect.w : Math.max(w, 1), h: h === undefined ? r.rect.h : Math.max(h, 1) };
+    if (rect.w === r.rect.w && rect.h === r.rect.h) return null;
+    return C.moveToRect(r, rect, mode, place, true);
   }
 
   // ---------------------------------------------------------------

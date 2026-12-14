@@ -25,7 +25,7 @@
 
   var THEME = root.BROOM_THEME;
   var FORMAT = 'broom-design';
-  var VERSION = 5;
+  var VERSION = 6;
 
   // ---------------------------------------------------------------
   // Text measure: cells per character as a terminal counts them.
@@ -342,7 +342,15 @@
   // the cells from the edge it is anchored to (left, right or centre)
   // and from the top; in a stack, a nudge from where the stack puts it.
 
-  var COMMON_DEFAULTS = { name: '', x: 0, y: 0, w: 1, h: 1, sizeW: 'fit', sizeH: 'fit', anchor: 'left', hidden: false, locked: false };
+  // anchor and anchorV are the block's constraints in its parent, as
+  // Figma has them: horizontally left, right, center, leftRight (it
+  // stretches and keeps both margins, x and xr) or scale (it keeps its
+  // share of refW, the parent's width it was set in); vertically top,
+  // bottom, center, topBottom (margins y and yb) or scale (of refH).
+  var COMMON_DEFAULTS = { name: '', x: 0, y: 0, w: 1, h: 1, sizeW: 'fit', sizeH: 'fit', anchor: 'left', anchorV: 'top', xr: 0, yb: 0, refW: 0, refH: 0, hidden: false, locked: false };
+
+  var H_CONSTRAINTS = ['left', 'right', 'leftRight', 'center', 'scale'];
+  var V_CONSTRAINTS = ['top', 'bottom', 'topBottom', 'center', 'scale'];
 
   var TYPE_DEFAULTS = {
     text: { text: '', style: 'text', phase: 0, align: 'left', repeat: false, collapse: true, slot: '' },
@@ -356,7 +364,7 @@
 
   // The props the panel edits and an override may change, by type.
   var EDITABLE = {
-    common: ['name', 'x', 'y', 'w', 'h', 'sizeW', 'sizeH', 'anchor', 'hidden', 'locked', 'deleted'],
+    common: ['name', 'x', 'y', 'w', 'h', 'sizeW', 'sizeH', 'anchor', 'anchorV', 'xr', 'yb', 'refW', 'refH', 'hidden', 'locked', 'deleted'],
     text: ['text', 'style', 'phase', 'align', 'repeat', 'collapse', 'slot'],
     container: ['layout', 'gap', 'padding', 'justify', 'align', 'border', 'borderStyle', 'fill', 'fillPhase'],
     instance: [],
@@ -518,7 +526,7 @@
     // own content and overrides are under the key of the root's id.
     var root = resolveNode(comp.root, inner, parentPath, r.path);
     if (!root) return null;
-    ['x', 'y', 'w', 'h', 'sizeW', 'sizeH', 'anchor', 'hidden', 'locked'].forEach(function (k) { root[k] = r[k]; });
+    ['x', 'y', 'w', 'h', 'sizeW', 'sizeH', 'anchor', 'anchorV', 'xr', 'yb', 'refW', 'refH', 'hidden', 'locked'].forEach(function (k) { root[k] = r[k]; });
     root.name = n.name || comp.name;
     root.instance = n;
     root.instRel = rel;
@@ -616,10 +624,15 @@
         var m = measure(k);
         var fill = row ? k.sizeW === 'fill' : k.sizeH === 'fill';
         var main = fill ? share + (spare-- > 0 ? 1 : 0) : row ? m.w : m.h;
-        var crossFill = row ? k.sizeH === 'fill' : k.sizeW === 'fill';
+        // Across the stack the child's constraint aligns or stretches
+        // it; top or left (the default) leaves it to the stack's align.
+        var cmode = row ? k.anchorV || 'top' : k.anchor || 'left';
+        var stretch = cmode === 'topBottom' || cmode === 'leftRight' || cmode === 'scale';
+        var calign = cmode === 'bottom' || cmode === 'right' ? 'end' : cmode === 'center' ? 'center' : r.align;
+        var crossFill = (row ? k.sizeH === 'fill' : k.sizeW === 'fill') || stretch;
         var crossRoom = row ? ih : iw;
         var cross = crossFill ? crossRoom : row ? m.h : m.w;
-        var off = r.align === 'end' ? crossRoom - cross : r.align === 'center' ? Math.floor((crossRoom - cross) / 2) : 0;
+        var off = calign === 'end' ? crossRoom - cross : calign === 'center' ? Math.floor((crossRoom - cross) / 2) : 0;
         if (i) at += gap + between + (i === kids.length - 1 ? extra : 0);
         if (row) arrange(k, ix + at + (k.x | 0), iy + off + (k.y | 0), main, cross);
         else arrange(k, ix + off + (k.x | 0), iy + at + (k.y | 0), cross, main);
@@ -632,9 +645,27 @@
       var kx = k.x | 0, ky = k.y | 0;
       var kw = k.sizeW === 'fill' ? iw - Math.abs(kx) : m.w;
       var kh = k.sizeH === 'fill' ? ih - ky : m.h;
-      var ax = k.anchor === 'right' ? ix + iw - kw - kx : k.anchor === 'center' ? ix + Math.floor((iw - kw) / 2) + kx : ix + kx;
-      arrange(k, ax, iy + ky, kw, kh);
+      var hx = constrain(k.anchor, kx, k.xr | 0, kw, ix, iw, k.refW | 0);
+      var vy = constrain(k.anchorV, ky, k.yb | 0, kh, iy, ih, k.refH | 0);
+      arrange(k, hx[0], vy[0], hx[1], vy[1]);
     });
+  }
+
+  // constrain places a block along one axis of an absolute parent whose
+  // inner box starts at start and is room cells long: where it starts and
+  // how long it is, by its constraint (anchor or anchorV), its offset
+  // from the edge it keeps, its far margin (when it stretches), its size,
+  // and for scale the parent's length it was set in.
+  function constrain(mode, off, far, size, start, room, ref) {
+    switch (mode) {
+      case 'right': case 'bottom': return [start + room - size - off, size];
+      case 'center': return [start + Math.floor((room - size) / 2) + off, size];
+      case 'leftRight': case 'topBottom': return [start + off, Math.max(room - off - far, 0)];
+      case 'scale':
+        if (!(ref > 0)) return [start + off, size];
+        return [start + Math.round(off * room / ref), Math.max(Math.round(size * room / ref), 1)];
+      default: return [start + off, size];
+    }
   }
 
   // ---------------------------------------------------------------
@@ -824,7 +855,7 @@
 
   var api = {
     FORMAT: FORMAT, VERSION: VERSION, GROUND: GROUND, BORDERS: BORDERS, EXTRA_STYLES: EXTRA_STYLES,
-    TYPE_DEFAULTS: TYPE_DEFAULTS, TYPE_LABELS: TYPE_LABELS, EDITABLE: EDITABLE,
+    TYPE_DEFAULTS: TYPE_DEFAULTS, TYPE_LABELS: TYPE_LABELS, EDITABLE: EDITABLE, H_CONSTRAINTS: H_CONSTRAINTS, V_CONSTRAINTS: V_CONSTRAINTS, constrain: constrain,
     graphemes: graphemes, textWidth: textWidth, charWidth: charWidth, repeat: repeat, clone: clone, clamp: clamp, uid: uid,
     styleNames: styleNames, styleDef: styleDef, style: style, knownStyle: knownStyle, isGradient: isGradient, palette: palette,
     resolveColor: resolveColor, gradientColor: gradientColor,

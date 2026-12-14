@@ -187,7 +187,7 @@ test('a design survives saving and loading', () => {
   C.moveBy(byDef(doc, s, 'status'), -1, 0, 'instance', s);
   s.comments.push({ id: 'c1', anchor: { node: '02-review-1/right/status' }, resolved: false, thread: [{ id: 'm1', author: 'Ann', text: 'Here', at: '2026-12-14T10:00:00.000Z' }] });
   const again = C.load(C.save(doc));
-  assert.equal(again.version, 5);
+  assert.equal(again.version, C.VERSION);
   const s2 = screen(again, '02-review');
   assert.equal(text(again, s2), text(doc, s));
   assert.deepEqual(s2.comments, s.comments);
@@ -206,7 +206,7 @@ test('a design of version 4 becomes version 5: broom’s screens of today, its o
   review.comments.push({ id: 'c-cell', anchor: { x: 40, y: 18 }, resolved: true, thread: [{ id: 'm2', author: 'Ann', text: 'Air here', at: '2026-12-14T11:01:00.000Z' }] });
   v4.base = 'older';
   const doc = C.load(JSON.parse(L.save(v4)));
-  assert.equal(doc.version, 5);
+  assert.equal(doc.version, C.VERSION);
   assert.equal(doc.screens.length, v4.screens.length);
   const s = screen(doc, '02-review');
   assert.match(text(doc, s), /MY NOTE/);
