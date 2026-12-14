@@ -1226,6 +1226,16 @@ The command line captures (`*-cli-*`, `uninstall-29-command-line`,
 Every screen draws with `ui.Theme` (`ui.NewTheme(deps.Dark)`, rebuilt on
 `tea.BackgroundColorMsg`). Use its pieces rather than styles of your own:
 
+- Everything stands between two margins of two cells, at the left and at
+  the right, as the masthead and the keys do: text, the rows of a list, a
+  chip, a field, a pane. Start a row with the margin and give text the
+  width less both (`textWidth`); a pane beside another has margins of its
+  own, and nothing else is drawn between the two. Only what runs across
+  goes from edge to edge: a rule (`Line`) and the band of the cursor
+  (`Selected`), whose text still starts and ends at the margins.
+  `ui.Box` and `Selected` cut a row that is too long before the right
+  margin (`ui.FitRow`). `TestNothingStandsInTheMargins`
+  (`internal/screens`) reads every capture for it.
 - `Heading` for a heading and `Label` for a badge or a column head: they
   put text in capitals through `Theme.Upper`, the one place that changes
   case. Never call `strings.ToUpper` in a view: Chinese, Japanese,
@@ -1236,9 +1246,9 @@ Every screen draws with `ui.Theme` (`ui.NewTheme(deps.Dark)`, rebuilt on
   its first cell too, since a band is not seen there; `Theme.Point` does
   that for a row you draw yourself. The pointer takes the margin, never a
   column of its own. A `ui.Tree` draws its cursor so itself.
-- A badge (`IN USE`, `CAUTION`, a status) stands at the right edge of its
-  row, against the sizes and counts when the row has them; the name gives
-  way to it. A `ui.Tree` places a `Node.Badge` so itself.
+- A badge (`IN USE`, `CAUTION`, a status) stands at the right margin of
+  its row, against the sizes and counts when the row has them; the name
+  gives way to it. A `ui.Tree` places a `Node.Badge` so itself.
 - `Bar` and `Lane` for progress, `Big` for a size that matters, `Chip`,
   `KeyLine` and `Buttons` for keys and answers.
 - Measure text as it is seen, never with `len` or `%-10s`: `ui.Fit`,

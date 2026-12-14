@@ -1,22 +1,22 @@
 
    BROOM  · ARCHIVOS DUPLICADOS                                                            BUSCADO EN 0,0S ·  PRUEBAS
 
-▶◧ ▾ trip-2024.mov · 3 copias de 25 MB                                                             3 elementos     49 MB
- ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
- ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
- ·     ~/Movies/trip-2024.mov                                                                          SE QUEDA  0 bytes
- ◧ ▾ IMG_0412.heic · 5 copias de 3,2 MB                                                            5 elementos     13 MB
- ◼     ~/Documents/scans/IMG_0412.heic                                                                            3,2 MB
- ◼     ~/Downloads/IMG_0412.heic                                                                                  3,2 MB
- ·     ~/Pictures/2023/IMG_0412.heic                                                                   SE QUEDA  0 bytes
- ◻     ~/Pictures/favorites/IMG_0412.heic                                                       ETIQ. DISTINTAS   3,2 MB
- ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3,2 MB
- ◧ ▾ 01 intro (hard link).flac · 2 copias de 5,3 MB                                                2 elementos    5,3 MB
- ·     ~/Music/01 intro (hard link).flac                                                               SE QUEDA  0 bytes
- ◼     ~/Music/album (backup)/01 intro.flac                                                                       5,3 MB
- ◧ ▾ 2025-return.pdf · 2 copias de 1,8 MB                                                          2 elementos    1,8 MB
- ·     ~/Documents/taxes/2025-return.pdf                                                               SE QUEDA  0 bytes
- ◼     ~/Downloads/2025-return.pdf                                                                                1,8 MB
+▶ ◧ ▾ trip-2024.mov · 3 copias de 25 MB                                                          3 elementos     49 MB
+  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                   25 MB
+  ◼     ~/Downloads/trip-2024 (1).mov                                                                            25 MB
+  ·     ~/Movies/trip-2024.mov                                                                       SE QUEDA  0 bytes
+  ◧ ▾ IMG_0412.heic · 5 copias de 3,2 MB                                                         5 elementos     13 MB
+  ◼     ~/Documents/scans/IMG_0412.heic                                                                         3,2 MB
+  ◼     ~/Downloads/IMG_0412.heic                                                                               3,2 MB
+  ·     ~/Pictures/2023/IMG_0412.heic                                                                SE QUEDA  0 bytes
+  ◻     ~/Pictures/favorites/IMG_0412.heic                                                    ETIQ. DISTINTAS   3,2 MB
+  ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                       3,2 MB
+  ◧ ▾ 01 intro (hard link).flac · 2 copias de 5,3 MB                                             2 elementos    5,3 MB
+  ·     ~/Music/01 intro (hard link).flac                                                            SE QUEDA  0 bytes
+  ◼     ~/Music/album (backup)/01 intro.flac                                                                    5,3 MB
+  ◧ ▾ 2025-return.pdf · 2 copias de 1,8 MB                                                       2 elementos    1,8 MB
+  ·     ~/Documents/taxes/2025-return.pdf                                                            SE QUEDA  0 bytes
+  ◼     ~/Downloads/2025-return.pdf                                                                             1,8 MB
 
 
 
@@ -30,7 +30,7 @@
     se queda  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ≈ 66 MB   ELEGIDAS 7 DE 8 COPIAS EXTRA
+   ≈ 66 MB   ELEGIDAS 7 DE 8 COPIAS EXTRA
 
    space  elegir   enter  abrir/cerrar   s  selección smart   c  a la Papelera   ?  ayuda
 

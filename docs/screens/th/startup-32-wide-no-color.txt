@@ -1,36 +1,36 @@
 
    BROOM  · รายการเริ่มต้นระบบ                                                       24 รายการ · อ่านใน 0.0 วิ ·  แซนด์บ็อกซ์
 
- ◻ ▾ launch agent ของคุณ                              1 รายการ│   com.example.cloud · launch agent สำหรับผู้ใช้ทุกคน ·
- ·     com.example.cloud                              ป้ายชื่อซ้ำ│   กำลังทำงาน (pid 4713)
- · ▾ launch agent สำหรับผู้ใช้ทุกคน                       1 รายการ│   รัน      /Library/Application Support/Example/cloud
-▶·     com.example.cloud                            กำลังทำงาน│   โดย     ไม่ได้ลงนาม
-                                                             │   เมื่อ     ตอนเข้าสู่ระบบ
-                                                             │   ไฟล์     /Library/LaunchAgents/com.example.cloud.plist
-                                                             │   ลายเซ็น  ไม่ได้ลงนาม
-                                                             │   broom ไม่เปลี่ยนแปลงรายการนี้ สลับได้ใน การตั้งค่าระบบ > ทั่วไป >
-                                                             │   รายการเข้าสู่ระบบและส่วนขยาย (o เพื่อเปิด)
-                                                             │
-                                                             │   ไฟล์ PLIST
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ launch agent ของคุณ                            1 รายการ    com.example.cloud · launch agent สำหรับผู้ใช้ทุกคน ·
+  ·     com.example.cloud                            ป้ายชื่อซ้ำ    กำลังทำงาน (pid 4713)
+  · ▾ launch agent สำหรับผู้ใช้ทุกคน                     1 รายการ    รัน      /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                          กำลังทำงาน    โดย     ไม่ได้ลงนาม
+                                                                เมื่อ     ตอนเข้าสู่ระบบ
+                                                                ไฟล์     /Library/LaunchAgents/com.example.cloud.plist
+                                                                ลายเซ็น  ไม่ได้ลงนาม
+                                                                broom ไม่เปลี่ยนแปลงรายการนี้ สลับได้ใน การตั้งค่าระบบ > ทั่วไป >
+                                                                รายการเข้าสู่ระบบและส่วนขยาย (o เพื่อเปิด)
+
+                                                                ไฟล์ PLIST
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ของคุณ 14 · เข้าสู่ระบบ 4 · ในแอป 1 · agent ของทุกคน 2 · daemon 3   กรอง: example.cloud (esc เพื่อล้าง)
+  ของคุณ 14 · เข้าสู่ระบบ 4 · ในแอป 1 · agent ของทุกคน 2 · daemon 3   กรอง: example.cloud (esc เพื่อล้าง)
 
    d  ปิดใช้งาน   e  เปิดใช้งาน   x  ลบที่เสีย/ว่าง   enter  รายละเอียด   ?  ช่วยเหลือ
 

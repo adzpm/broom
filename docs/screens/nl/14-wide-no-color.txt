@@ -1,36 +1,36 @@
 
    BROOM  · ROMMEL OPRUIMEN                                                                GESCAND IN 0,0S ·  SANDBOX
 
- ◻ ▾ Systeemafval                                   1 onderdeel    5,3 MB▌   Prullenmand · let op · definitief
- ◻   ▾ Prullenmand                      LET OP      1 onderdeel    5,3 MB▌   verwijderd
-▶◻       old-installer.dmg                                         5,3 MB▌   ~/.Trash/old-installer.dmg
-                                                                         ▌   Onderdelen in de Prullenmand kunnen niet
-                                                                         ▌   meer worden teruggezet als die is geleegd.
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◻ ▾ Systeemafval                                 1 onderdeel    5,3 MB    Prullenmand · let op · definitief
+  ◻   ▾ Prullenmand                    LET OP      1 onderdeel    5,3 MB    verwijderd
+▶ ◻       old-installer.dmg                                       5,3 MB    ~/.Trash/old-installer.dmg
+                                                                            Onderdelen in de Prullenmand kunnen niet
+                                                                            meer worden teruggezet als die is geleegd.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 83 MB   21 VAN 39 GEKOZEN   filter: old-installer (esc wist)
+   ≈ 83 MB   21 VAN 39 GEKOZEN   filter: old-installer (esc wist)
 
    space  kies   enter  uitklappen   /  filter   c  opruimen   ?  help
 

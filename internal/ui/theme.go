@@ -130,9 +130,10 @@ func (t Theme) BandLight(s string, phase float64) string {
 }
 
 // Selected draws a whole row as the cursor's band: its own colors give
-// way to the band's, and it fills width.
+// way to the band's, and it fills width. The band runs from edge to
+// edge; a row too long for it is cut before the right margin.
 func (t Theme) Selected(line string, width int) string {
-	plain := Fit(ansi.Strip(line), width)
+	plain := FitRow(ansi.Strip(line), width)
 
 	if t.Mono {
 		plain = t.Point(plain)
@@ -280,6 +281,20 @@ func Fit(s string, width int) string {
 	return s + strings.Repeat(" ", width-w)
 }
 
+// FitRow cuts or pads a single line of a screen to exactly width
+// columns, as Fit does, and keeps what it cuts out of the right margin:
+// a line too long for the width ends two cells before the edge, where
+// text between the margins ends. A line that fits is left as it is:
+// what fills the width to the cell (a rule, a band) goes from edge to
+// edge.
+func FitRow(s string, width int) string {
+	if StringWidth(s) > width {
+		return Fit(Fit(s, width-len(margin)), width)
+	}
+
+	return Fit(s, width)
+}
+
 // PadRight pads a line with spaces to width columns as they are seen,
 // not as they are counted in bytes or runes: a CJK character takes two,
 // a letter with its combining marks one. A longer line is left as it is.
@@ -316,7 +331,8 @@ func FitMiddle(s string, width int) string {
 	return Truncate(s, head, "") + ellipsis + TruncateLeft(s, total-tail, "")
 }
 
-// Box cuts or pads a block of lines to exactly width by height.
+// Box cuts or pads a block of lines to exactly width by height. A line
+// too long for the width is cut before the right margin (FitRow).
 func Box(lines []string, width, height int) string {
 	out := make([]string, 0, max(height, 0))
 
@@ -326,7 +342,7 @@ func Box(lines []string, width, height int) string {
 			line = lines[i]
 		}
 
-		out = append(out, Fit(line, width))
+		out = append(out, FitRow(line, width))
 	}
 
 	return strings.Join(out, "\n")

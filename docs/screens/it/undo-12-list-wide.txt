@@ -1,36 +1,36 @@
 
    BROOM  · ANNULLA                                                                           1 ESECUZIONE ·  SANDBOX
 
- ◼ ▾ 2026-12-14 12:00:08 · uninstall                 1 elemento    4,1 MB│   Esecuzione del 2026-12-14 12:00:08 ·
- ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
-                                                                         │   Spostati 1 elemento nel Cestino, 4,1 MB.
-                                                                         │   Ancora lì: 1 elemento, 4,1 MB.
-                                                                         │   20261214T120008.000000000Z-12345
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall               1 elemento    4,1 MB    Esecuzione del 2026-12-14 12:00:08 ·
+  ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    uninstall
+                                                                            Spostati 1 elemento nel Cestino, 4,1 MB.
+                                                                            Ancora lì: 1 elemento, 4,1 MB.
+                                                                            20261214T120008.000000000Z-12345
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ≈ 4,1 MB   SELEZIONATI 1 DI 1 RIPRISTINABILE
+   ≈ 4,1 MB   SELEZIONATI 1 DI 1 RIPRISTINABILE
 
    space  seleziona   enter  espandi   u  ripristina selezione   ?  aiuto
 

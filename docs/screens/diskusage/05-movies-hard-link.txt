@@ -1,11 +1,11 @@
 
    BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
- ~ › Movies
-  301 MB  · 5 items · sorted by name
+  ~ › Movies
+   301 MB  · 5 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
       252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holiday 2019 (same file).mov
-      252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holi…2019.mov  [hard link, counted once]
+      252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holi…19.mov  [hard link, counted once]
        25 MB    8.2%  ━╸──────────────  other-trip.mov
        25 MB    8.2%  ━╸──────────────  trip-2024.mov
 
@@ -16,9 +16,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- A file · t moves it to the Trash
- Volume: 494 GB, 331 GB used, 163 GB available (apfs)
- APFS: approximate totals. Purgeable space and snapshots are not shown.
+  A file · t moves it to the Trash
+  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
+  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
    enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
 

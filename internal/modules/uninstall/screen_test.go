@@ -422,9 +422,11 @@ func TestOrphansAreNeverSelectedForTheUser(t *testing.T) {
 	d.keys("a")
 	assert.Contains(t, d.view(), "SELECTED 0 OF 3", "select suggested suggests none of them")
 
-	// The reason is on screen with the entry.
+	// The reason is on screen with the entry: as much of it as the six
+	// rows of the pane hold between the margins.
 	d.keys("down")
-	assert.Contains(t, d.view(), "and Spotlight knows nothing with it anywhere on this Mac.")
+	assert.Contains(t, d.view(), "No installed application, and none of their helpers, has the bundle")
+	assert.Contains(t, d.view(), "and Spotlight knows nothing with it anywhere on")
 
 	// Pointing at an identifier takes what is named after it.
 	d.keys("up", "space")

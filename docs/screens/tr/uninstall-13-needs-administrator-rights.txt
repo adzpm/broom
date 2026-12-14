@@ -1,8 +1,8 @@
 
    BROOM  · KALDIR › EXAMPLE EDİTOR        0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
- ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                       1 öğe    4,1 KB
- ·     /Library/LaunchDaemons/com.example.ed…  YÖNETİCİ HAKLARI GEREKİR   4,1 KB
+  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                    1 öğe    4,1 KB
+  ·     /Library/LaunchDaemons/com.example…  YÖNETİCİ HAKLARI GEREKİR   4,1 KB
 
 
 
@@ -18,7 +18,7 @@
   administrator rights. broom does not use them paket kimliğiyle başlıyor.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   SEÇİLEN 15 / 21   filtre: daemon (esc temizler)
+   ≈ 32 MB   SEÇİLEN 15 / 21   filtre: daemon (esc temizler)
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

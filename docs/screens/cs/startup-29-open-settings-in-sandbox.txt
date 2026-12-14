@@ -1,13 +1,13 @@
 
    BROOM  · POLOŽKY SPOUŠTĚNÍ    24 POLOŽEK · PŘEČTENO ZA 0,0 S ·  PÍSKOVIŠTĚ
 
- ·     ExampleHelper                                                     ZAPNUTO
- ·     Notes Plus                                               VYP. V NASTAVENÍ
- ·     OldTool                                                             VADNÉ
- · ▸ Položky aplikací na pozadí                                        1 položka
- · ▸ Agenti spouštění pro všechny uživatele                            2 položky
- · ▸ Daemony spouštění                                                 3 položky
- ·   samotný macOS                     5 AGENTŮ A 3 DAEMONY V /SYSTEM, NEVYPSÁNO
+  ·     ExampleHelper                                                  ZAPNUTO
+  ·     Notes Plus                                            VYP. V NASTAVENÍ
+  ·     OldTool                                                          VADNÉ
+  · ▸ Položky aplikací na pozadí                                     1 položka
+  · ▸ Agenti spouštění pro všechny uživatele                         2 položky
+  · ▸ Daemony spouštění                                              3 položky
+  ·   samotný macOS                  5 AGENTŮ A 3 DAEMONY V /SYSTEM, NEVYPSÁNO
 ────────────────────────────────────────────────────────────────────────────────
   samotný macOS
   Součást macOS: 5 agentů a 3 daemony v /System, nevypsáno. Nelze je měnit a
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Pískoviště: Nastavení systému se odsud neotevírá.
+  Pískoviště: Nastavení systému se odsud neotevírá.
 
-   d  vypnout   e  zapnout   x  odstranit vadné   enter  podrobnosti   ?  nápov…
+   d  vypnout   e  zapnout   x  odstranit vadné   enter  podrobnosti   ?  náp…
 

@@ -1,8 +1,8 @@
 
    BROOM  · UTILISATION DU DISQUE                                                      MESURÉ EN 0,0 S ·  BAC À SABLE
 
- ~
-  1,3 Go  · 341 éléments · triés par taille
+  ~
+   1,3 Go  · 341 éléments · triés par taille
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       348 Mo   25.9%  ━━━━━━╸─────────────────  Downloads/
       301 Mo   22.4%  ━━━━━╸──────────────────  Movies/
@@ -28,9 +28,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 8 éléments · entrée l'ouvre
- Volume : 494 Go, 331 Go utilisés, 163 Go disponibles (apfs)
- APFS : totaux approximatifs. L'espace purgeable et les snapshots ne sont pas affichés.
+  8 éléments · entrée l'ouvre
+  Volume : 494 Go, 331 Go utilisés, 163 Go disponibles (apfs)
+  APFS : totaux approximatifs. L'espace purgeable et les snapshots ne sont pas affichés.
 
    enter  ouvrir dossier   ⌫  dossier parent   t  à la Corbeille   s  trier   ?  aide
 

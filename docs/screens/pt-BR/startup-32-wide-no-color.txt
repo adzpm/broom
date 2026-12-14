@@ -1,36 +1,36 @@
 
    BROOM  · ITENS DE INICIALIZAÇÃO                                                24 ITENS · LIDO EM 0,0S ·  SIMULADO
 
- ◻ ▾ Seus agentes de inicialização                     1 item│   com.example.cloud · agente de inicialização para todos
- ·     com.example.cloud                      RÓTULO REPETIDO│   os usuários · em execução (pid 4713)
- · ▾ Agentes de inicialização para todos os usuá…      1 item│   Executa     /Library/Application Support/Example/cloud
-▶·     com.example.cloud                          EM EXECUÇÃO│   De          sem assinatura
-                                                             │   Quando      no login
-                                                             │   Arquivo     /Library/LaunchAgents/com.example.cloud.pl
-                                                             │               ist
-                                                             │   Assinatura  sem assinatura
-                                                             │   O broom não altera este. Ligue ou desligue em Ajustes
-                                                             │   do Sistema > Geral > Itens de Início de Sessão e
-                                                             │   Extensões (o abre).
-                                                             │
-                                                             │   LISTA DE PROPRIEDADES
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ Seus agentes de inicialização                   1 item    com.example.cloud · agente de inicialização para todos
+  ·     com.example.cloud                    RÓTULO REPETIDO    os usuários · em execução (pid 4713)
+  · ▾ Agentes de inicialização para todos os us…      1 item    Executa     /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                        EM EXECUÇÃO    De          sem assinatura
+                                                                Quando      no login
+                                                                Arquivo     /Library/LaunchAgents/com.example.cloud.pl
+                                                                            ist
+                                                                Assinatura  sem assinatura
+                                                                O broom não altera este. Ligue ou desligue em Ajustes
+                                                                do Sistema > Geral > Itens de Início de Sessão e
+                                                                Extensões (o abre).
+
+                                                                LISTA DE PROPRIEDADES
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 seus · 4 de início · 1 em apps · 2 agentes globais · 3 daemons   filtro: example.cloud (esc limpa)
+  14 seus · 4 de início · 1 em apps · 2 agentes globais · 3 daemons   filtro: example.cloud (esc limpa)
 
    d  desativar   e  ativar   x  remover quebrados   enter  detalhes   ?  ajuda
 

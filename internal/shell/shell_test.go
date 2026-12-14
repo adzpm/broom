@@ -346,7 +346,8 @@ func TestHomeShowsTheConfigurationInForce(t *testing.T) {
 	// Without the facts, the line under the menu names it.
 	app.Update(tea.WindowSizeMsg{Width: 79, Height: 24})
 	view = text(app)
-	assert.Contains(t, view, "Configuration: ~/Library/Application Support/broom/config.json (1 exclusion,")
-	assert.Contains(t, view, "  1 rule switched off)", "the line wraps rather than loses its end")
+	assert.Contains(t, view, "  Configuration: ~/Library/Application Support/broom/config.json (1  ",
+		"the line ends before the right margin")
+	assert.Contains(t, view, "  exclusion, 1 rule switched off)", "the line wraps rather than loses its end")
 	assert.Contains(t, view, "! The exclusion ~/Library/Cache/typo does not exist; check its spelling.")
 }

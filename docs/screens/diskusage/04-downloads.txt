@@ -1,8 +1,8 @@
 
    BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
- ~ › Downloads
-  348 MB  · 8 items · sorted by size
+  ~ › Downloads
+   348 MB  · 8 items · sorted by size
 ────────────────────────────────────────────────────────────────────────────────
       157 MB   45.2%  ━━━━━━━╸────────  ubuntu-24.04-desktop.iso
       115 MB   33.1%  ━━━━━╸──────────  Zoom.pkg
@@ -16,9 +16,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- A file · t moves it to the Trash
- Volume: 494 GB, 331 GB used, 163 GB available (apfs)
- APFS: approximate totals. Purgeable space and snapshots are not shown.
+  A file · t moves it to the Trash
+  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
+  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
    enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
 

@@ -1,8 +1,8 @@
 
    BROOM  · DİSK KULLANIMI             0,0 SN İÇİNDE ÖLÇÜLDÜ ·  KORUMALI ALAN
 
- ~ › Downloads
-  348 MB  · 8 öğe · sıralama: boyut
+  ~ › Downloads
+   348 MB  · 8 öğe · sıralama: boyut
 ────────────────────────────────────────────────────────────────────────────────
       157 MB   45.2%  ━━━━━━━╸────────  ubuntu-24.04-desktop.iso
       115 MB   33.1%  ━━━━━╸──────────  Zoom.pkg
@@ -16,9 +16,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Bir dosya · t onu Çöp Sepeti'ne taşır
- Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
- APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
+  Bir dosya · t onu Çöp Sepeti'ne taşır
+  Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
+  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler göster…
 
-   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   …
+   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala …
 

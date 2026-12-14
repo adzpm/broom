@@ -1,8 +1,8 @@
 
    BROOM  · UNINSTALL › EXAMPLE EDITOR             SCANNED IN 0.0S ·  SANDBOX
 
- ◼ ▾ Example Editor                                             1 item    5.2 MB
- ◼     Caches/com.example.editor.ShipIt                                   5.2 MB
+  ◼ ▾ Example Editor                                          1 item    5.2 MB
+  ◼     Caches/com.example.editor.ShipIt                                5.2 MB
 
 
 
@@ -18,7 +18,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   SELECTED 15 OF 21   filter: shipit (esc clears)
+   ≈ 32 MB   SELECTED 15 OF 21   filter: shipit (esc clears)
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

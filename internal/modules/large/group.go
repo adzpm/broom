@@ -207,7 +207,7 @@ func (s *Screen) details(n *ui.Node, width int) []string {
 	var lines []string
 
 	add := func(text string) {
-		for _, l := range ui.Wrap(text, width-len(margin)) {
+		for _, l := range ui.Wrap(text, width-len(margin)-len(margin)) {
 			lines = append(lines, margin+l)
 		}
 	}

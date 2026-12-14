@@ -1,13 +1,13 @@
 
  BROOM   ELEMENTY URUCHAMIANE PRZY… 24 ELEMENTY · ODCZYTANO W 0,0S  PIASKOWNICA
 
- ·     ExampleHelper                                                    WŁĄCZONY
- ·     Notes Plus                                            WYŁ. W USTAWIENIACH
- ·     OldTool                                                           ZEPSUTY
- · ▸ Rzeczy programów działające w tle                                 1 element
- · ▸ Agenty uruchamiania dla wszystkich użytkowników                  2 elementy
- · ▸ Demony uruchamiania                                              3 elementy
- ·   sam macOS                     5 AGENTÓW I 3 DEMONY W /SYSTEM, NIEWYMIENIONE
+  ·     ExampleHelper                                                 WŁĄCZONY
+  ·     Notes Plus                                         WYŁ. W USTAWIENIACH
+  ·     OldTool                                                        ZEPSUTY
+  · ▸ Rzeczy programów działające w tle                              1 element
+  · ▸ Agenty uruchamiania dla wszystkich użytkowników               2 elementy
+  · ▸ Demony uruchamiania                                           3 elementy
+  ·   sam macOS                  5 AGENTÓW I 3 DEMONY W /SYSTEM, NIEWYMIENIONE
 ────────────────────────────────────────────────────────────────────────────────
   sam macOS
   Część macOS: 5 agentów i 3 demony w /System, niewymienione. Nie można ich
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Piaskownica: Ustawienia systemowe nie są stąd otwierane.
+  Piaskownica: Ustawienia systemowe nie są stąd otwierane.
 
    d  wyłącz   e  włącz   x  usuń zepsute   enter  szczegóły   ?  pomoc
 

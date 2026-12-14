@@ -15,10 +15,10 @@
   06  Schijfgebruik
   07  Herstel
 
-  ! een instelling heeft een waarde die broom niet kan gebruiken: rules: "trash"
+  ! een instelling heeft een waarde die broom niet kan gebruiken: rules: "tra…
   ! onbekende instelling in de instellingen: "exlude"
-  ! Een deel van de instellingen kon niet worden gelezen: de opdrachtregel verw…
+  ! Een deel van de instellingen kon niet worden gelezen: de opdrachtregel ve…
 
 
-   ↑/k  omhoog   ↓/j  omlaag   enter  open   s  instellingen   ?  help   q  stop
+   ↑/k  omhoog   ↓/j  omlaag   enter  open   s  instellingen   ?  help   q  s…
 

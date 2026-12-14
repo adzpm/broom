@@ -1,8 +1,8 @@
 
    BROOM  · LEMEZHASZNÁLAT                  MEGMÉRVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ~ › Library
-  ≥ 172 MB  · 195 elem · rendezés: név
+  ~ › Library
+   ≥ 172 MB  · 195 elem · rendezés: név
 ────────────────────────────────────────────────────────────────────────────────
       4,1 kB    0.0%  ────────────────  Application Scripts/
        62 MB   35.8%  ━━━━━━──────────  Application Support/
@@ -14,11 +14,11 @@
       127 kB    0.1%  ────────────────  HTTPStorages/
        61 kB    0.0%  ────────────────  Keychains/
        53 kB    0.0%  ────────────────  LaunchAgents/
-  ismeretlen          ────────────────  Locked/               [nincs hozzáférés]
+  ismeretlen          ────────────────  Locked/             [nincs hozzáférés]
 ────────────────────────────────────────────────────────────────────────────────
- 3 elem · az enter megnyitja
- Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
- APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek …
+  3 elem · az enter megnyitja
+  Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
+  APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatkép…
 
-   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ? …
+   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   …
 

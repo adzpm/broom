@@ -1,9 +1,9 @@
 
    BROOM  · KALDIR › NOTES PLUS            0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
- ◼ ▾ Notes Plus                                                  2 öğe    7,7 MB
- ◼     Notes Plus.app                                                     6,2 MB
- ◼     Containers/com.vendor.notesplus                                    1,5 MB
+  ◼ ▾ Notes Plus                                               2 öğe    7,7 MB
+  ◼     Notes Plus.app                                                  6,2 MB
+  ◼     Containers/com.vendor.notesplus                                 1,5 MB
 
 
 
@@ -18,7 +18,7 @@
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
   ~/Library/Containers
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 7,7 MB   SEÇİLEN 2 / 2
+   ≈ 7,7 MB   SEÇİLEN 2 / 2
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

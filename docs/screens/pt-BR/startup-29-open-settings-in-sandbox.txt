@@ -1,24 +1,24 @@
 
    BROOM  · ITENS DE INICIALIZAÇÃO        24 ITENS · LIDO EM 0,0S ·  SIMULADO
 
- ·     ExampleHelper                                                      LIGADO
- ·     Notes Plus                                          DESLIGADO NOS AJUSTES
- ·     OldTool                                                          QUEBRADO
- · ▸ Itens em segundo plano de aplicativos                                1 item
- · ▸ Agentes de inicialização para todos os usuários                     2 itens
- · ▸ Daemons de inicialização                                            3 itens
- ·   O próprio macOS              5 AGENTES E 3 DAEMONS EM /SYSTEM, NÃO LISTADOS
+  ·     ExampleHelper                                                   LIGADO
+  ·     Notes Plus                                       DESLIGADO NOS AJUSTES
+  ·     OldTool                                                       QUEBRADO
+  · ▸ Itens em segundo plano de aplicativos                             1 item
+  · ▸ Agentes de inicialização para todos os usuários                  2 itens
+  · ▸ Daemons de inicialização                                         3 itens
+  ·   O próprio macOS           5 AGENTES E 3 DAEMONS EM /SYSTEM, NÃO LISTADOS
 ────────────────────────────────────────────────────────────────────────────────
   O próprio macOS
-  Parte do macOS: 5 agentes e 3 daemons em /System, não listados. Não podem ser
-  alterados e o broom não os mostra.
+  Parte do macOS: 5 agentes e 3 daemons em /System, não listados. Não podem
+  ser alterados e o broom não os mostra.
 
 
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Ambiente simulado: os Ajustes do Sistema não são abertos daqui.
+  Ambiente simulado: os Ajustes do Sistema não são abertos daqui.
 
-   d  desativar   e  ativar   x  remover quebrados   enter  detalhes   ?  ajuda
+   d  desativar   e  ativar   x  remover quebrados   enter  detalhes   ?  aju…
 

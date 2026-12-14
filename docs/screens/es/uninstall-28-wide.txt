@@ -1,36 +1,36 @@
 
    BROOM  · DESINSTALAR › EXAMPLE VIEWER                                                 ANALIZADO EN 0,0S ·  PRUEBAS
 
- ◧ ▾ Example Viewer                                 2 elementos    4,8 MB▌   Example Viewer · precaución · a la
- ◼     Example Viewer.app                                          4,1 MB▌   Papelera
- ·     Group Containers/EXAMPLE123.com.example.suite    SE QUEDA   717 KB▌   Example Viewer 1.0 · com.example.viewer ·
-                                                                         ▌   /sandbox/Applications/Exampl
-                                                                         ▌   e Viewer.app.
-                                                                         ▌   Los ajustes, las sesiones iniciadas y los
-                                                                         ▌   datos guardados en estas carpetas se van
-                                                                         ▌   con ella.
-                                                                         ▌   /sandbox/Applications
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◧ ▾ Example Viewer                               2 elementos    4,8 MB    Example Viewer · precaución · a la
+  ◼     Example Viewer.app                                        4,1 MB    Papelera
+  ·     Group Containers/EXAMPLE123.com.example.suite  SE QUEDA   717 KB    Example Viewer 1.0 · com.example.viewer ·
+                                                                            /sandbox/Applications/Exampl
+                                                                            e Viewer.app.
+                                                                            Los ajustes, las sesiones iniciadas y los
+                                                                            datos guardados en estas carpetas se van
+                                                                            con ella.
+                                                                            /sandbox/Applications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 4,1 MB   ELEGIDOS 1 DE 2
+   ≈ 4,1 MB   ELEGIDOS 1 DE 2
 
    space  elegir   enter  expandir   /  filtrar   c  limpiar elegidos   ?  ayuda
 

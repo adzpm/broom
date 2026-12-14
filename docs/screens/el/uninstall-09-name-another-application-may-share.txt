@@ -1,10 +1,10 @@
 
    BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR      ΣΑΡΩΣΗ ΣΕ 0,0Δ ·  ΔΟΚΙΜΑΣΤΙΚΟ
 
- ◻ ▾ Example Editor                                         1 στοιχείο    3,3 MB
- ·     Application Support/Example Editor                         ΜΕΝΕΙ   3,3 MB
- ◻ ▾ Χρειάζονται δικαιώματα διαχειριστή, δεν αφαιρούντ…     1 στοιχείο     16 KB
- ·     /Library/Application Support…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ    16 KB
+  ◻ ▾ Example Editor                                      1 στοιχείο    3,3 MB
+  ·     Application Support/Example Editor                      ΜΕΝΕΙ   3,3 MB
+  ◻ ▾ Χρειάζονται δικαιώματα διαχειριστή, δεν αφαιρο…     1 στοιχείο     16 KB
+  ·     /Library/Application Supp…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ    16 KB
 
 
 
@@ -18,7 +18,7 @@
   αφαιρείται.
   Φέρει το όνομα της εφαρμογής. It is in a system-wide folder, which needs
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   ΕΠΙΛΕΧΘΗΚΑΝ 15 ΑΠΟ 21   φίλτρο: support/example editor (το esc καθα…
+   ≈ 32 MB   ΕΠΙΛΕΧΘΗΚΑΝ 15 ΑΠΟ 21   φίλτρο: support/example editor (το esc κ…
 
-   space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθεια
+   space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθ…
 

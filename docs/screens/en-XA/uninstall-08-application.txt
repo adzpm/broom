@@ -1,15 +1,15 @@
 
  BROOM   ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ÉĐÍŢÖŔ~~~  ŠÇÁÑÑÉĐ~~~ ÍÑ~ 0.0Š~  ŠÁÑĐɃÖẊ~~~
 
- ◧ ▾ Example Editor                                         19 íţéɱš~~    36 ṀƁ~
- ◼     Example Editor.app                                                 22 ṀƁ~
- ·     Application Support/Example Editor                       ŠŢÁÝŠ~~  3.3 ṀƁ~
- ◼     Application Support/com.example.editor.helper                      41 ķƁ~
- ◼     Caches/com.example.editor                                         2.5 ṀƁ~
- ◼     Caches/com.example.editor.ShipIt                                  5.2 ṀƁ~
- ◼     Preferences/com.example.editor.plist                              4.1 ķƁ~
- ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…  4.1 ķƁ~
- ◼     Containers/com.example.editor                                     614 ķƁ~
+  ◧ ▾ Example Editor                                      19 íţéɱš~~    36 ṀƁ~
+  ◼     Example Editor.app                                              22 ṀƁ~
+  ·     Application Support/Example Editor                    ŠŢÁÝŠ~~  3.3 ṀƁ~
+  ◼     Application Support/com.example.editor.helper                   41 ķƁ~
+  ◼     Caches/com.example.editor                                      2.5 ṀƁ~
+  ◼     Caches/com.example.editor.ShipIt                               5.2 ṀƁ~
+  ◼     Preferences/com.example.editor.plist                           4.1 ķƁ~
+  ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-800…  4.1 ķƁ~
+  ◼     Containers/com.example.editor                                  614 ķƁ~
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · çáüţíöñ~~~ · ɱöṽéđ~~ ţö~ Ţŕášĥ~~
   Example Editor 4.2.1 · com.example.editor ·
@@ -18,7 +18,7 @@
   ŵíţĥ~~ íţ~.
   ~/Library/Preferences/ByHost
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 ṀƁ~   ŠÉĹÉÇŢÉĐ~~~~ 15 ÖƑ~ 21
+   ≈ 32 ṀƁ~   ŠÉĹÉÇŢÉĐ~~~~ 15 ÖƑ~ 21
 
-   space  šéĺéçţ~~~   enter  éẋþáñđ~~~   /  ƒíĺţéŕ~~~   c  çĺéáñ~~ šéĺéçţéđ~~~~…
+   space  šéĺéçţ~~~   enter  éẋþáñđ~~~   /  ƒíĺţéŕ~~~   c  çĺéáñ~~ šéĺéçţéđ~~…
 

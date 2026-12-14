@@ -1,10 +1,10 @@
 
    BROOM  · ELTÁVOLÍTÁS › ZED            ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◼ ▾ Zed                                                        3 elem     11 MB
- ◼     Zed.app                                                            8,2 MB
- ◼     Application Support/Zed                                            2,2 MB
- ◼     Caches/Zed                                                         717 kB
+  ◼ ▾ Zed                                                     3 elem     11 MB
+  ◼     Zed.app                                                         8,2 MB
+  ◼     Application Support/Zed                                         2,2 MB
+  ◼     Caches/Zed                                                      717 kB
 
 
 
@@ -18,7 +18,7 @@
   ~/Library/Application Support
   ~/Library/Caches
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 11 MB   KIJELÖLVE: 3 / 3
+   ≈ 11 MB   KIJELÖLVE: 3 / 3
 
-   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

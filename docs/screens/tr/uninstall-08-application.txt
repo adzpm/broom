@@ -1,15 +1,15 @@
 
    BROOM  · KALDIR › EXAMPLE EDİTOR        0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
- ◧ ▾ Example Editor                                             19 öğe     36 MB
- ◼     Example Editor.app                                                  22 MB
- ·     Application Support/Example Editor                         KALIR   3,3 MB
- ◼     Application Support/com.example.editor.helper                       41 KB
- ◼     Caches/com.example.editor                                          2,5 MB
- ◼     Caches/com.example.editor.ShipIt                                   5,2 MB
- ◼     Preferences/com.example.editor.plist                               4,1 KB
- ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…   4,1 KB
- ◼     Containers/com.example.editor                                      614 KB
+  ◧ ▾ Example Editor                                          19 öğe     36 MB
+  ◼     Example Editor.app                                               22 MB
+  ·     Application Support/Example Editor                      KALIR   3,3 MB
+  ◼     Application Support/com.example.editor.helper                    41 KB
+  ◼     Caches/com.example.editor                                       2,5 MB
+  ◼     Caches/com.example.editor.ShipIt                                5,2 MB
+  ◼     Preferences/com.example.editor.plist                            4,1 KB
+  ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-800…   4,1 KB
+  ◼     Containers/com.example.editor                                   614 KB
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · dikkat · Çöp Sepeti'ne taşınır
   Example Editor 4.2.1 · com.example.editor ·
@@ -18,7 +18,7 @@
   ~/Library/Preferences/ByHost
   ~/Library/Application Support
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   SEÇİLEN 15 / 21
+   ≈ 32 MB   SEÇİLEN 15 / 21
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

@@ -1,6 +1,6 @@
    BROOM                                                       KORUMALI ALAN
 
-  03  Büyük ve eski dosyalar                                     ↑ 2 tane daha
+  03  Büyük ve eski dosyalar                                    ↑ 2 tane daha
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri
   06  Disk kullanımı

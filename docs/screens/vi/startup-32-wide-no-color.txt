@@ -1,36 +1,36 @@
 
    BROOM  · MỤC KHỞI ĐỘNG                                                      24 MỤC · ĐỌC TRONG 0,0 GIÂY ·  HỘP CÁT
 
- ◻ ▾ Tác nhân khởi chạy của bạn                         1 mục│   com.example.cloud · tác nhân khởi chạy cho mọi người
- ·     com.example.cloud                           TRÙNG NHÃN│   dùng · đang chạy (pid 4713)
- · ▾ Tác nhân khởi chạy cho mọi người dùng              1 mục│   Chạy      /Library/Application Support/Example/cloud
-▶·     com.example.cloud                            ĐANG CHẠY│   Bởi       không có chữ ký
-                                                             │   Khi nào   khi đăng nhập
-                                                             │   Tệp       /Library/LaunchAgents/com.example.cloud.plis
-                                                             │             t
-                                                             │   Chữ ký    không có chữ ký
-                                                             │   broom không thay đổi mục này. Hãy bật/tắt trong Cài
-                                                             │   đặt hệ thống > Cài đặt chung > Mục đăng nhập & Phần mở
-                                                             │   rộng (o để mở).
-                                                             │
-                                                             │   TỆP PLIST
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ Tác nhân khởi chạy của bạn                       1 mục    com.example.cloud · tác nhân khởi chạy cho mọi người
+  ·     com.example.cloud                         TRÙNG NHÃN    dùng · đang chạy (pid 4713)
+  · ▾ Tác nhân khởi chạy cho mọi người dùng            1 mục    Chạy      /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                          ĐANG CHẠY    Bởi       không có chữ ký
+                                                                Khi nào   khi đăng nhập
+                                                                Tệp       /Library/LaunchAgents/com.example.cloud.plis
+                                                                          t
+                                                                Chữ ký    không có chữ ký
+                                                                broom không thay đổi mục này. Hãy bật/tắt trong Cài
+                                                                đặt hệ thống > Cài đặt chung > Mục đăng nhập & Phần mở
+                                                                rộng (o để mở).
+
+                                                                TỆP PLIST
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 của bạn · 4 đăng nhập · 1 trong ứng dụng · 2 tác nhân chung · 3 daemon   lọc: example.cloud (esc để xóa)
+  14 của bạn · 4 đăng nhập · 1 trong ứng dụng · 2 tác nhân chung · 3 daemon   lọc: example.cloud (esc để xóa)
 
    d  tắt   e  bật   x  xóa hỏng/rỗng   enter  chi tiết   ?  trợ giúp
 

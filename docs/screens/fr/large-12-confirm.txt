@@ -13,7 +13,7 @@
     y sont.
 
      15 Mo  Corbeille  ~/Downloads/[draft] cut*.mp4
-  Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
+  Les tailles sont des estimations. Chaque suppression est écrite dans le jou…
 
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │

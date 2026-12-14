@@ -1,13 +1,13 @@
 
    BROOM  · ÍTEMS DE INICIO           24 ELEMENTOS · LEÍDO EN 0,0S ·  PRUEBAS
 
- ·     ExampleHelper                                                    ACTIVADO
- ·     Notes Plus                                         DESACTIVADO EN AJUSTES
- ·     OldTool                                                              ROTO
- · ▸ Ítems en segundo plano de aplicaciones                           1 elemento
- · ▸ Agentes de lanzamiento para todos los usuarios                  2 elementos
- · ▸ Demonios de lanzamiento                                         3 elementos
- ·   El propio macOS           5 AGENTES Y 3 DEMONIOS DE /SYSTEM, NO SE MUESTRAN
+  ·     ExampleHelper                                                 ACTIVADO
+  ·     Notes Plus                                      DESACTIVADO EN AJUSTES
+  ·     OldTool                                                           ROTO
+  · ▸ Ítems en segundo plano de aplicaciones                        1 elemento
+  · ▸ Agentes de lanzamiento para todos los usuarios               2 elementos
+  · ▸ Demonios de lanzamiento                                      3 elementos
+  ·   El propio macOS        5 AGENTES Y 3 DEMONIOS DE /SYSTEM, NO SE MUESTRAN
 ────────────────────────────────────────────────────────────────────────────────
   El propio macOS
   Parte de macOS: 5 agentes y 3 demonios de /System, no se muestran. No se
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Entorno de pruebas: Ajustes del Sistema no se abre desde aquí.
+  Entorno de pruebas: Ajustes del Sistema no se abre desde aquí.
 
    d  desactivar   e  activar   x  quitar rotos   enter  detalles   ?  ayuda
 

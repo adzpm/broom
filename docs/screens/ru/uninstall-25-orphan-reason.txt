@@ -1,10 +1,10 @@
 
   BROOM   УДАЛЕНИЕ › ОСТАТКИ УДАЛЁННЫХ ПРОГРАММ ПРОВЕРЕНО ЗА 0,0 С   ПЕСОЧНИЦА
 
- ◻ ▾ com.gone.painter                 СНАЧАЛА ПРОВЕРЬТЕ      3 объекта    6,9 МБ
- ◻     Application Support/com.gone.painter                               4,9 МБ
- ◻     Caches/com.gone.painter                                            1,9 МБ
- ◻     Preferences/com.gone.painter.plist                                 4,1 КБ
+  ◻ ▾ com.gone.painter              СНАЧАЛА ПРОВЕРЬТЕ      3 объекта    6,9 МБ
+  ◻     Application Support/com.gone.painter                            4,9 МБ
+  ◻     Caches/com.gone.painter                                         1,9 МБ
+  ◻     Preferences/com.gone.painter.plist                              4,1 КБ
 
 
 
@@ -18,7 +18,7 @@
   Ни у одной установленной программы и ни у одного их помощника нет
   идентификатора пакета com.gone.painter, и Spotlight ничего с ним на этом Mac
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 байт   ВЫБРАНО 0 ИЗ 4   фильтр: painter (esc — сбросить)
+   ≈ 0 байт   ВЫБРАНО 0 ИЗ 4   фильтр: painter (esc — сбросить)
 
-   space  выбрать   enter  развернуть   /  фильтр   c  очистить выбранное   ?  …
+   space  выбрать   enter  развернуть   /  фильтр   c  очистить выбранное   ?…
 

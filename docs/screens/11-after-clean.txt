@@ -1,15 +1,15 @@
 
    BROOM  · JUNK CLEANUP                           SCANNED IN 0.0S ·  SANDBOX
 
- ◻ ▾ System junk                                               6 items     19 MB
- ◻   ▸ Application caches                                      4 items     14 MB
- ◻   ▸ Trash                                       CAUTION     2 items    5.3 MB
- ◻ ▾ Browsers                                                  7 items     11 MB
- ◻   ▸ Chrome cache                                            2 items    9.0 MB
- ◻   ▸ Chrome history                              CAUTION     2 items    934 kB
- ◻   ▸ Chrome cookies                              CAUTION      1 item    307 kB
- ◻   ▸ Chrome sessions                             CAUTION      1 item    205 kB
- ◻   ▸ Firefox cookies                             CAUTION      1 item    156 kB
+  ◻ ▾ System junk                                            6 items     19 MB
+  ◻   ▸ Application caches                                   4 items     14 MB
+  ◻   ▸ Trash                                    CAUTION     2 items    5.3 MB
+  ◻ ▾ Browsers                                               7 items     11 MB
+  ◻   ▸ Chrome cache                                         2 items    9.0 MB
+  ◻   ▸ Chrome history                           CAUTION     2 items    934 kB
+  ◻   ▸ Chrome cookies                           CAUTION      1 item    307 kB
+  ◻   ▸ Chrome sessions                          CAUTION      1 item    205 kB
+  ◻   ▸ Firefox cookies                          CAUTION      1 item    156 kB
 ────────────────────────────────────────────────────────────────────────────────
   System junk
   6 items, 19 MB in 2 rules
@@ -18,7 +18,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 B   SELECTED 0 OF 18
+   ≈ 0 B   SELECTED 0 OF 18
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

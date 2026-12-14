@@ -1,36 +1,36 @@
 
    BROOM  · JUNK CLEANUP                                                                   SCANNED IN 0.0S ·  SANDBOX
 
- ◻ ▾ System junk                                         1 item    5.3 MB▌   Trash · caution · removed permanently
- ◻   ▾ Trash                                CAUTION      1 item    5.3 MB▌   ~/.Trash/old-installer.dmg
-▶◻       old-installer.dmg                                         5.3 MB▌   Items in the Trash can no longer be put
-                                                                         ▌   back once it is emptied.
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◻ ▾ System junk                                       1 item    5.3 MB    Trash · caution · removed permanently
+  ◻   ▾ Trash                              CAUTION      1 item    5.3 MB    ~/.Trash/old-installer.dmg
+▶ ◻       old-installer.dmg                                       5.3 MB    Items in the Trash can no longer be put
+                                                                            back once it is emptied.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 83 MB   SELECTED 21 OF 39   filter: old-installer (esc clears)
+   ≈ 83 MB   SELECTED 21 OF 39   filter: old-installer (esc clears)
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

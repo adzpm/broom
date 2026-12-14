@@ -1,10 +1,10 @@
 
    BROOM  · KALDIR › EXAMPLE EDİTOR        0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
- ◻ ▾ Example Editor                                              1 öğe    3,3 MB
- ·     Application Support/Example Editor                         KALIR   3,3 MB
- ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                       1 öğe     16 KB
- ·     /Library/Application Support/Example …  YÖNETİCİ HAKLARI GEREKİR    16 KB
+  ◻ ▾ Example Editor                                           1 öğe    3,3 MB
+  ·     Application Support/Example Editor                      KALIR   3,3 MB
+  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                    1 öğe     16 KB
+  ·     /Library/Application Support/Examp…  YÖNETİCİ HAKLARI GEREKİR    16 KB
 
 
 
@@ -18,7 +18,7 @@
   administrator rights. broom does not use them.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   SEÇİLEN 15 / 21   filtre: support/example editor (esc temizler)
+   ≈ 32 MB   SEÇİLEN 15 / 21   filtre: support/example editor (esc temizler)
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

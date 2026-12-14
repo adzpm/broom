@@ -422,7 +422,8 @@
 
   // ---------------------------------------------------------------
   // Totals: internal/ui/flow_view.go, Flow.totalsLines. A faint rule of
-  // upper eighths, then the size chosen as a band and the count.
+  // upper eighths, then, after the margin of two cells, the size chosen
+  // as a band and the count.
 
   R.push({
     id: 'k-totals', name: 'Totals', from: '02-review',
@@ -430,12 +431,12 @@
     template: function () {
       return box('totals', 'Totals', { layout: 'column', sizeW: 'fixed', w: 80 }, [
         text('rule', 'Rule', { text: '▔', style: 'faint', repeat: true, sizeW: 'fill' }, FLOW + ': Flow.totalsLines — th.Faint.Render(strings.Repeat("▔", width))'),
-        box('line', 'Selection', { layout: 'row', padding: [0, 0, 0, 1] }, [
+        box('line', 'Selection', { layout: 'row', padding: [0, 0, 0, 2] }, [
           text('chip', 'Size chip', { text: ' ≈ 83 MB ', style: 'band' }, FLOW + ': Flow.totalsLines — th.Band(" ≈ "+i18n.Bytes(size)+" ", bump*bumpShift)'),
           text('gap', 'Gap', { text: '  ' }, FLOW + ': Flow.totalsLines — "  "'),
           text('count', 'Count', { text: 'SELECTED 21 OF 39', style: 'title', slot: 'Count' }, FLOW + ': Flow.totalsLines — th.Label(i18n.T("flow.selected_of", …), th.Title)'),
           text('filter', 'Filter', { text: '' }, FLOW + ': Flow.totalsLines — th.Muted.Render("   filter ") + filter + th.Muted.Render(" esc clears")'),
-        ], FLOW + ': Flow.totalsLines — " " + chip + "  " + count', 'lipgloss.JoinHorizontal(lipgloss.Top, " ", chip, "  ", count)'),
+        ], FLOW + ': Flow.totalsLines — margin + Fit(chip + "  " + count, textWidth)', 'lipgloss.NewStyle().PaddingLeft(2).Render(lipgloss.JoinHorizontal(lipgloss.Top, chip, "  ", count))'),
       ], FLOW + ': Flow.totalsLines — []string{rule, line}', 'lipgloss.JoinVertical(lipgloss.Left, rule, line)');
     },
     find: function (S) {
@@ -444,7 +445,7 @@
         var t = S.text(y);
         if (!/^▔+$/.test(t)) continue;
         var runs = S.runs(y + 1, 0, S.cols, true);
-        if (!runs.length || runs[0].style !== 'band' || runs[0].x0 !== 1) continue;
+        if (!runs.length || runs[0].style !== 'band' || runs[0].x0 !== 2) continue;
         var chip = runs[0];
         var cnt = runs[1];
         if (!cnt || cnt.style !== 'title' || cnt.x0 !== chip.x1 + 2) continue;
@@ -485,10 +486,10 @@
 
   // ---------------------------------------------------------------
   // Tree list: internal/ui/tree_view.go, Tree.View and Tree.renderRow.
-  // Each row: a margin, the checkbox, two cells a level, the marker of
-  // a group, the label; at the right edge the badge, the count of a
-  // group and the size, in columns. The row under the cursor is one
-  // band over all of it (Theme.Selected).
+  // Each row: the margin of two cells, the checkbox, two cells a level,
+  // the marker of a group, the label; at the right margin the badge,
+  // the count of a group and the size, in columns. The row under the
+  // cursor is one band over all of it, the margins too (Theme.Selected).
 
   var TREE = 'internal/ui/tree_view.go';
   var BOXES = { '◼': 1, '◻': 1, '◧': 1, '·': 1 };
@@ -497,42 +498,52 @@
     var p = kind.charAt(0) + '-';
     return box(kind, label, { layout: 'absolute', sizeW: 'fill', sizeH: 'fixed', h: 1, fill: band ? 'band' : '' }, [
       box(p + 'lead', 'Lead', { layout: 'row', anchor: 'left' }, [
-        text(p + 'margin', 'Margin', { text: ' ' }, TREE + ': Tree.renderRow — " "'),
+        text(p + 'margin', 'Margin', { text: '  ' }, TREE + ': Tree.renderRow — margin'),
         text(p + 'box', 'Checkbox', { text: '◧', style: 'accent' }, TREE + ': Tree.renderRow — boxStyle.Render(box) (Tree.flashedBox)'),
         text(p + 'space', 'Space', { text: ' ' }, TREE + ': Tree.renderRow — " "'),
         text(p + 'indent', 'Indent', { text: '' }, TREE + ': Tree.renderRow — strings.Repeat("  ", r.depth)'),
         text(p + 'marker', 'Marker', { text: marker, style: 'muted' }, TREE + ': Tree.renderRow — th.Muted.Render(Tree.marker(n))'),
         text(p + 'label', 'Label', { text: 'System junk', style: labelStyle, slot: 'Label' }, TREE + ': Tree.renderRow — labelStyle.Render(Fit(label, labelRoom))'),
-      ], TREE + ': Tree.renderRow — lead + label', 'lipgloss.JoinHorizontal(lipgloss.Top, " ", box, " ", indent, marker, label)'),
+      ], TREE + ': Tree.renderRow — lead + label', 'lipgloss.JoinHorizontal(lipgloss.Top, "  ", box, " ", indent, marker, label)'),
       box(p + 'right', 'Measures', { layout: 'row', anchor: 'right' }, [
         text(p + 'badge', 'Badge', { text: '', style: 'warn' }, TREE + ': Tree.renderRow — t.tone(n.Tone).Render(PadLeft(th.Upper(badge), room-labelRoom))'),
         text(p + 'sep', 'Space', { text: ' ' }, TREE + ': Tree.renderRow — sep'),
         text(p + 'count', 'Count', { text: '14 items', style: 'muted', sizeW: 'fixed', w: 10, align: 'right' }, TREE + ': Tree.renderRow — th.Muted.Render(PadLeft(count, countWidth))'),
         text(p + 'gap', 'Gap', { text: '  ' }, TREE + ': Tree.renderRow — "  "'),
         text(p + 'size', 'Size', { text: '42 MB', style: 'text', sizeW: 'fixed', w: 8, align: 'right' }, TREE + ': Tree.renderRow — th.Text.Render(PadLeft(size, sizeColumn))'),
-      ], TREE + ': Tree.renderRow — badge + sep + right', 'lipgloss.JoinHorizontal(lipgloss.Top, badge, " ", count, "  ", size), placed at the right edge'),
+        text(p + 'edge', 'Margin', { text: '  ' }, TREE + ': Tree.renderRow — the margin at the right: room is t.width less len(margin)'),
+      ], TREE + ': Tree.renderRow — badge + sep + right', 'lipgloss.JoinHorizontal(lipgloss.Top, badge, " ", count, "  ", size, "  "), placed at the right edge'),
     ], TREE + ': Tree.renderRow' + (band ? ' — th.Selected(lead+…, t.width)' : ''), band ? 'Theme.Selected: the row in a band of the gradient, its own colors gone' : 'lipgloss.PlaceHorizontal: lead at the left, measures at the right');
   }
 
-  // treeRow reads a row of a tree, or null.
+  // MARGIN is the margin of a row at each side, in cells; BOX_AT is
+  // where its checkbox stands, after the one at the left.
+  var MARGIN = 2;
+  var BOX_AT = MARGIN;
+
+  // treeRow reads a row of a tree, or null. E is where its measures
+  // end: the right margin starts there.
   function treeRow(S, y, W, band) {
     var t = S.text(y, 0, W);
-    if (t.charAt(0) !== ' ' || !BOXES[t.charAt(1)] || t.charAt(2) !== ' ') return null;
+    var E = W - MARGIN;
+    if (t.slice(0, MARGIN) !== C.repeat(' ', MARGIN) || !BOXES[t.charAt(BOX_AT)] || t.charAt(BOX_AT + 1) !== ' ') return null;
+    if (t.slice(E).replace(/\s+$/, '') !== '') return null;
+    var from = BOX_AT + 2;
     var n = 0;
-    while (t.charAt(3 + n) === ' ') n++;
-    var mk = t.charAt(3 + n);
+    while (t.charAt(from + n) === ' ') n++;
+    var mk = t.charAt(from + n);
     var depth, marker, at;
-    if ((mk === '▾' || mk === '▸') && t.charAt(4 + n) === ' ') { if (n % 2) return null; depth = n / 2; marker = mk + ' '; at = 5 + n; }
-    else { if (n < 2 || n % 2) return null; depth = (n - 2) / 2; marker = '  '; at = 3 + n; }
+    if ((mk === '▾' || mk === '▸') && t.charAt(from + 1 + n) === ' ') { if (n % 2) return null; depth = n / 2; marker = mk + ' '; at = from + 2 + n; }
+    else { if (n < 2 || n % 2) return null; depth = (n - 2) / 2; marker = '  '; at = from + n; }
     var trimmed = t.replace(/\s+$/, '');
-    var r = { depth: depth, marker: marker, box: t.charAt(1), size: '', count: '', badge: '', at: at };
+    var r = { depth: depth, marker: marker, box: t.charAt(BOX_AT), size: '', count: '', badge: '', at: at };
     var tail = trimmed;
     var sizeRe = /\s(\d[\d.,]*\s?(?:B|kB|KB|MB|GB|TB))$/;
-    var m = trimmed.length === W ? sizeRe.exec(tail) : null;
+    var m = trimmed.length === E ? sizeRe.exec(tail) : null;
     var rightW = 0;
-    if (m && W - m[1].length >= W - 8 - 8) { r.size = m[1]; tail = tail.slice(0, tail.length - m[1].length); rightW = Math.max(8, m[1].length); }
+    if (m && E - m[1].length >= E - 8 - 8) { r.size = m[1]; tail = tail.slice(0, tail.length - m[1].length); rightW = Math.max(8, m[1].length); }
     var cm = /\s(\d+ \S+)$/.exec(tail.replace(/\s+$/, ''));
-    var countEnd = r.size ? W - rightW - 2 : W;
+    var countEnd = r.size ? E - rightW - 2 : E;
     if (marker !== '  ' && cm && tail.replace(/\s+$/, '').length === countEnd) { r.count = cm[1]; tail = tail.replace(/\s+$/, ''); tail = tail.slice(0, tail.length - cm[1].length); }
     var body = tail.replace(/\s+$/, '');
     var bm = /^(.*?\S)( {2,})((?:[^\sa-zа-я\d]+ )*[^\sa-zа-я\d]*[A-ZА-Я][^\sa-zа-я\d]*)$/.exec(body.slice(at));
@@ -567,14 +578,14 @@
         // The column of counts: as wide as a row with a badge and a
         // count says.
         var countW = null;
-        rows.forEach(function (r) { if (r.badge && r.count) countW = W - (r.size ? Math.max(8, r.size.length) + 2 : 0) - (r.badgeAt + r.badge.length + 1); });
+        rows.forEach(function (r) { if (r.badge && r.count) countW = W - MARGIN - (r.size ? Math.max(8, r.size.length) + 2 : 0) - (r.badgeAt + r.badge.length + 1); });
         var items = rows.map(function (r, i) {
           var yy = y0 + i;
           var kind = r.band ? 'cursor' : r.depth === 0 ? 'group' : 'row';
           var p = kind.charAt(0) + '-';
           var c = {};
           var cellStyle = function (x) { return r.band ? undefined : C.styleOf(S.rows[yy][x], S.mode); };
-          c[p + 'box'] = { text: r.box, style: cellStyle(1) };
+          c[p + 'box'] = { text: r.box, style: cellStyle(BOX_AT) };
           c[p + 'indent'] = { text: C.repeat('  ', r.depth) };
           c[p + 'marker'] = { text: r.marker };
           c[p + 'label'] = { text: r.label, style: r.label ? cellStyle(r.at) : undefined };

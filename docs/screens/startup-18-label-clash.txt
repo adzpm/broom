@@ -1,10 +1,10 @@
 
    BROOM  · STARTUP ITEMS                  24 ITEMS · READ IN 0.0S ·  SANDBOX
 
- ◻ ▾ Your launch agents                                                   1 item
- ·     com.example.cloud                                             LABEL CLASH
- · ▾ Launch agents for all users                                          1 item
- ·     com.example.cloud                                                 RUNNING
+  ◻ ▾ Your launch agents                                                1 item
+  ·     com.example.cloud                                          LABEL CLASH
+  · ▾ Launch agents for all users                                       1 item
+  ·     com.example.cloud                                              RUNNING
 
 
 
@@ -14,11 +14,11 @@
   By      unsigned
   When    at login
   File    /Library/LaunchAgents/com.example.cloud.plist
-  broom does not change this one. Switch it in System Settings > General > Login
-  Items & Extensions (o opens it).
+  broom does not change this one. Switch it in System Settings > General >
+  Login Items & Extensions (o opens it).
 
 ────────────────────────────────────────────────────────────────────────────────
- 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: exampl…
+  14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: exa…
 
    d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
 

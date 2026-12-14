@@ -18,7 +18,7 @@
     ~/Library/Caches/com.example.editor
     и ещё 12, см. журнал
 
-  Освобождённое место — приблизительно. Журнал: ~/Library/Logs/broom/removals.j…
+  Освобождённое место — приблизительно. Журнал: ~/Library/Logs/broom/removals…
 
    enter  проверить заново   esc  назад   ?  справка
 

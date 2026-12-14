@@ -1,8 +1,8 @@
 
    BROOM  · DİSK KULLANIMI             0,0 SN İÇİNDE ÖLÇÜLDÜ ·  KORUMALI ALAN
 
- ~
-  1,3 GB  · 341 öğe · sıralama: ad
+  ~
+   1,3 GB  · 341 öğe · sıralama: ad
 ────────────────────────────────────────────────────────────────────────────────
        13 MB    1.0%  ╸───────────────  .cache/
       4,5 MB    0.3%  ────────────────  .gradle/
@@ -16,9 +16,9 @@
       150 MB   11.2%  ━━──────────────  Desktop/
       189 MB   14.0%  ━━╸─────────────  Documents/
 ────────────────────────────────────────────────────────────────────────────────
- Sıralama: ad.
- Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
- APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
+  Sıralama: ad.
+  Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
+  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler göster…
 
-   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   …
+   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala …
 

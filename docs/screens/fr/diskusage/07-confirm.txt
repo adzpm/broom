@@ -12,7 +12,7 @@
     undo' le remet, et l'espace est libéré quand la Corbeille est vidée.
 
     157 Mo  Corbeille  ~/Downloads/ubuntu-24.04-desktop.iso
-  Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
+  Les tailles sont des estimations. Chaque suppression est écrite dans le jou…
 
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │

@@ -146,7 +146,7 @@ func TestScreenMeasuresTheHomeFolderWhenOpened(t *testing.T) {
 	view := x.view()
 	assert.Equal(t, stateBrowse, x.s.state)
 	assert.True(t, strings.HasPrefix(x.s.Status(), "measured in "))
-	assert.True(t, strings.HasPrefix(view, " ~ "), "the breadcrumb")
+	assert.True(t, strings.HasPrefix(view, "  ~ "), "the breadcrumb, after the margin")
 	assert.Contains(t, view, "sorted by size")
 	assert.Equal(t, "Movies", x.s.list[0].Name, "largest first")
 	assert.Contains(t, view, "Movies/")
@@ -251,7 +251,8 @@ func TestScreenShowsRefusalsWithTheirReason(t *testing.T) {
 	x.at(".ssh")
 	x.run(x.keys("t"))
 	assert.Nil(t, x.s.child, "no confirmation for what is refused")
-	assert.Contains(t, x.view(), "Not moved: broom does not move hidden entries at the top of your home folder")
+	assert.Regexp(t, `\n  Not moved: broom does not move hidden entries at the top of your home +\n  folder:`, x.view(),
+		"the message stands after the margin, and wraps before the one at the right")
 
 	x.at("Library")
 	x.run(x.keys("t"))
@@ -281,7 +282,7 @@ func TestScreenHonorsTheConfiguration(t *testing.T) {
 	})}
 	x.open()
 
-	assert.Regexp(t, `notes\.txt\s+\[excluded\]\n`, x.view())
+	assert.Regexp(t, `notes\.txt\s+\[excluded\]  \n`, x.view(), "the mark stands at the right margin")
 
 	x.at("notes.txt")
 	x.run(x.keys("t"))
@@ -383,7 +384,7 @@ func TestScreenShowsWhatItCouldNotRead(t *testing.T) {
 
 	view := x.view()
 	assert.Contains(t, view, "unknown")
-	assert.Regexp(t, `Locked/\s+\[no access\]\n`, view)
+	assert.Regexp(t, `Locked/\s+\[no access\]  \n`, view)
 	assert.Contains(t, view, "≥ ", "the total is a lower bound")
 
 	x.at("Locked")

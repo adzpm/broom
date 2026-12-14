@@ -1,36 +1,36 @@
 
    BROOM  · ELEMENTE DE PORNIRE                                             24 DE ELEMENTE · CITIT ÎN 0,0S ·  SANDBOX
 
- ◻ ▾ Agenții tăi de lansare                         1 element│   com.example.cloud · agent de lansare pentru toți
- ·     com.example.cloud                       ETICHETĂ DUBLĂ│   utilizatorii · în rulare (pid 4713)
- · ▾ Agenți de lansare pentru toți utiliza…         1 element│   Rulează  /Library/Application Support/Example/cloud
-▶·     com.example.cloud                            ÎN RULARE│   De la    nesemnat
-                                                             │   Când     la conectare
-                                                             │   Fișier   /Library/LaunchAgents/com.example.cloud.plist
-                                                             │   Semnat   nesemnat
-                                                             │   broom nu modifică acesta. Pornește-l sau oprește-l în
-                                                             │   Configurări sistem > General > Lansare la login și
-                                                             │   extensii (o îl deschide).
-                                                             │
-                                                             │   LISTĂ DE PROPRIETĂȚI
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ Agenții tăi de lansare                       1 element    com.example.cloud · agent de lansare pentru toți
+  ·     com.example.cloud                     ETICHETĂ DUBLĂ    utilizatorii · în rulare (pid 4713)
+  · ▾ Agenți de lansare pentru toți utili…         1 element    Rulează  /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                          ÎN RULARE    De la    nesemnat
+                                                                Când     la conectare
+                                                                Fișier   /Library/LaunchAgents/com.example.cloud.plist
+                                                                Semnat   nesemnat
+                                                                broom nu modifică acesta. Pornește-l sau oprește-l în
+                                                                Configurări sistem > General > Lansare la login și
+                                                                extensii (o îl deschide).
+
+                                                                LISTĂ DE PROPRIETĂȚI
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 ale tale · 4 la login · 1 în aplicații · 2 agenți globali · 3 daemoni   filtru: example.cloud (esc îl șterge)
+  14 ale tale · 4 la login · 1 în aplicații · 2 agenți globali · 3 daemoni   filtru: example.cloud (esc îl șterge)
 
    d  dezactivează   e  activează   x  scoate stricate   enter  detalii   ?  ajutor
 

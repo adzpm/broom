@@ -1,12 +1,12 @@
 
  BROOM   KALDIR › KALDIRILAN UYGULAMALARIN AR… 0,0 SN'DE TARANDI  KORUMALI ALAN
 
- ◻ ▾ com.spotify.client                           ÖNCE BAKIN     1 öğe     12 MB
- ◻     Caches/com.spotify.client                                           12 MB
- ◻ ▾ com.gone.painter                             ÖNCE BAKIN     3 öğe    6,9 MB
- ◻     Application Support/com.gone.painter                               4,9 MB
- ◻     Caches/com.gone.painter                                            1,9 MB
- ◻     Preferences/com.gone.painter.plist                                 4,1 KB
+  ◻ ▾ com.spotify.client                        ÖNCE BAKIN     1 öğe     12 MB
+  ◻     Caches/com.spotify.client                                        12 MB
+  ◻ ▾ com.gone.painter                          ÖNCE BAKIN     3 öğe    6,9 MB
+  ◻     Application Support/com.gone.painter                            4,9 MB
+  ◻     Caches/com.gone.painter                                         1,9 MB
+  ◻     Preferences/com.gone.painter.plist                              4,1 KB
 
 
 
@@ -14,11 +14,11 @@
   Kaldırılan uygulamaların artıkları · dikkat · Çöp Sepeti'ne taşınır
   Yüklü hiçbir uygulamanın, yardımcılarının, Spotlight'ın bildiği hiçbir şeyin
   ve hiçbir komut satırı aracının sahip olmadığı bir paket kimliğinin adını
-  taşıyan ayarlar, önbellekler ve veriler. Tek tek alınır: arayüzde veya --path
-  ile yola göre.
+  taşıyan ayarlar, önbellekler ve veriler. Tek tek alınır: arayüzde veya --
+  path ile yola göre.
   Bu uygulamalardan biri yalnızca broom'un bakmadığı bir yere kuruluysa
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 bayt   SEÇİLEN 0 / 4
+   ≈ 0 bayt   SEÇİLEN 0 / 4
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

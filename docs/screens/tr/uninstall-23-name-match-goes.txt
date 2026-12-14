@@ -1,10 +1,10 @@
 
    BROOM  · KALDIR › ZED                   0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
- ◼ ▾ Zed                                                         3 öğe     11 MB
- ◼     Zed.app                                                            8,2 MB
- ◼     Application Support/Zed                                            2,2 MB
- ◼     Caches/Zed                                                         717 KB
+  ◼ ▾ Zed                                                      3 öğe     11 MB
+  ◼     Zed.app                                                         8,2 MB
+  ◼     Application Support/Zed                                         2,2 MB
+  ◼     Caches/Zed                                                      717 KB
 
 
 
@@ -18,7 +18,7 @@
   ~/Library/Caches
   ~/Applications
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 11 MB   SEÇİLEN 3 / 3
+   ≈ 11 MB   SEÇİLEN 3 / 3
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

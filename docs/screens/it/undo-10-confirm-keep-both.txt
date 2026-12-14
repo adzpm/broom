@@ -20,5 +20,5 @@
 
 
 
-   y  sì, ripristina   n/esc  torna indietro   b  lascia nel Cestino   ?  aiuto
+   y  sì, ripristina   n/esc  torna indietro   b  lascia nel Cestino   ?  aiu…
 

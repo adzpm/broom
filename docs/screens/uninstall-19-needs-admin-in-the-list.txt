@@ -1,8 +1,8 @@
 
    BROOM  · UNINSTALL APPLICATIONS                 11 APPLICATIONS ·  SANDBOX
 
-  APPLICATION           VERSION           SIZE  LAST USED                 STATUS
-  Locked Tool           3.1             2.1 MB  —             NEEDS ADMIN RIGHTS
+  APPLICATION         VERSION           SIZE  LAST USED                 STATUS
+  Locked Tool         3.1             2.1 MB  —             NEEDS ADMIN RIGHTS
 
 
 
@@ -18,7 +18,7 @@
   You have no right to move it: it belongs to another user, usually root.
   Finder can move it to the Trash, and asks for the password.
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 2.1 MB   1 APPLICATION   sorted by name   filter: locked (esc clears)
+   ≈ 2.1 MB   1 APPLICATION   sorted by name   filter: locked (esc clears)
 
    enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help
 

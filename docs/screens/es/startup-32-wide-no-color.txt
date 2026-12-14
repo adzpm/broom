@@ -1,36 +1,36 @@
 
    BROOM  · ÍTEMS DE INICIO                                                   24 ELEMENTOS · LEÍDO EN 0,0S ·  PRUEBAS
 
- ◻ ▾ Tus agentes de lanzamiento                    1 elemento│   com.example.cloud · agente de lanzamiento para todos
- ·     com.example.cloud                    ETIQUETA REPETIDA│   los usuarios · en ejecución (pid 4713)
- · ▾ Agentes de lanzamiento para todos los u…      1 elemento│   Ejecuta   /Library/Application Support/Example/cloud
-▶·     com.example.cloud                         EN EJECUCIÓN│   De        sin firmar
-                                                             │   Cuándo    al iniciar sesión
-                                                             │   Archivo   /Library/LaunchAgents/com.example.cloud.plis
-                                                             │             t
-                                                             │   Firma     sin firmar
-                                                             │   broom no cambia este. Actívalo o desactívalo en
-                                                             │   Ajustes del Sistema > General > Ítems de inicio y
-                                                             │   extensiones (o lo abre).
-                                                             │
-                                                             │   LISTA DE PROPIEDADES
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ Tus agentes de lanzamiento                  1 elemento    com.example.cloud · agente de lanzamiento para todos
+  ·     com.example.cloud                  ETIQUETA REPETIDA    los usuarios · en ejecución (pid 4713)
+  · ▾ Agentes de lanzamiento para todos los…      1 elemento    Ejecuta   /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                       EN EJECUCIÓN    De        sin firmar
+                                                                Cuándo    al iniciar sesión
+                                                                Archivo   /Library/LaunchAgents/com.example.cloud.plis
+                                                                          t
+                                                                Firma     sin firmar
+                                                                broom no cambia este. Actívalo o desactívalo en
+                                                                Ajustes del Sistema > General > Ítems de inicio y
+                                                                extensiones (o lo abre).
+
+                                                                LISTA DE PROPIEDADES
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 tuyos · 4 de inicio · 1 en apps · 2 agentes globales · 3 demonios   filtro: example.cloud (esc lo quita)
+  14 tuyos · 4 de inicio · 1 en apps · 2 agentes globales · 3 demonios   filtro: example.cloud (esc lo quita)
 
    d  desactivar   e  activar   x  quitar rotos   enter  detalles   ?  ayuda
 

@@ -1,36 +1,36 @@
 
    BROOM  · ÉLÉMENTS DE DÉMARRAGE                                            24 ÉLÉMENTS · LU EN 0,0 S ·  BAC À SABLE
 
- ◻ ▾ Vos agents de lancement                        1 élément│   com.example.cloud · agent de lancement pour tous les
- ·     com.example.cloud                  ÉTIQUETTE EN DOUBLE│   utilisateurs · en cours d'exécution (pid 4713)
- · ▾ Agents de lancement pour tous les utilis…      1 élément│   Exécute    /Library/Application Support/Example/cloud
-▶·     com.example.cloud                 EN COURS D'EXÉCUTION│   Par        non signé
-                                                             │   Quand      à la connexion
-                                                             │   Fichier    /Library/LaunchAgents/com.example.cloud.pli
-                                                             │              st
-                                                             │   Signature  non signé
-                                                             │   broom ne modifie pas celui-ci. Activez-le ou
-                                                             │   désactivez-le dans Réglages Système > Général >
-                                                             │   Ouverture et extensions (o l'ouvre).
-                                                             │
-                                                             │   LISTE DE PROPRIÉTÉS
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ Vos agents de lancement                      1 élément    com.example.cloud · agent de lancement pour tous les
+  ·     com.example.cloud                ÉTIQUETTE EN DOUBLE    utilisateurs · en cours d'exécution (pid 4713)
+  · ▾ Agents de lancement pour tous les util…      1 élément    Exécute    /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud               EN COURS D'EXÉCUTION    Par        non signé
+                                                                Quand      à la connexion
+                                                                Fichier    /Library/LaunchAgents/com.example.cloud.pli
+                                                                           st
+                                                                Signature  non signé
+                                                                broom ne modifie pas celui-ci. Activez-le ou
+                                                                désactivez-le dans Réglages Système > Général >
+                                                                Ouverture et extensions (o l'ouvre).
+
+                                                                LISTE DE PROPRIÉTÉS
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 à vous · 4 d'ouverture · 1 dans des apps · 2 agents globaux · 3 démons   filtre : example.cloud (échap l'efface)
+  14 à vous · 4 d'ouverture · 1 dans des apps · 2 agents globaux · 3 démons   filtre : example.cloud (échap l'efface)
 
    d  désactiver   e  activer   x  retirer cassés   enter  détails   ?  aide
 

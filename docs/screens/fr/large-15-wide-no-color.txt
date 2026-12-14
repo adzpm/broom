@@ -1,36 +1,36 @@
 
    BROOM  · FICHIERS VOLUMINEUX ET ANCIENS                                      PAR TYPE, DU PLUS GROS ·  BAC À SABLE
 
- ◻ ▾ Vidéo                                            1 élément    252 Mo▌   Holiday 2019 (same file).mov
-▶◻      6,9a  ~/Movies/Holiday 2019 (same file).mov                252 Mo▌   ~/Movies
-                                                                         ▌   Vidéo · 252 Mo · mis à la Corbeille
-                                                                         ▌   Ce fichier a 2 noms (liens physiques).
-                                                                         ▌   Mettre celui-ci à la Corbeille ne libère
-                                                                         ▌   pas d'espace tant qu'un autre reste.
-                                                                         ▌   Dernière ouverture il y a 6,9 ans, 15
-                                                                         ▌   janv. 2020, selon l'enregistrement de
-                                                                         ▌   macOS.
-                                                                         ▌   Listé comme volumineux : au moins 100 Mo,
-                                                                         ▌   et ancien : pas ouvert depuis 1 an ou
-                                                                         ▌   plus. Modifié le 15 janv. 2020.
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◻ ▾ Vidéo                                          1 élément    252 Mo    Holiday 2019 (same file).mov
+▶ ◻      6,9a  ~/Movies/Holiday 2019 (same file).mov              252 Mo    ~/Movies
+                                                                            Vidéo · 252 Mo · mis à la Corbeille
+                                                                            Ce fichier a 2 noms (liens physiques).
+                                                                            Mettre celui-ci à la Corbeille ne libère
+                                                                            pas d'espace tant qu'un autre reste.
+                                                                            Dernière ouverture il y a 6,9 ans, 15
+                                                                            janv. 2020, selon l'enregistrement de
+                                                                            macOS.
+                                                                            Listé comme volumineux : au moins 100 Mo,
+                                                                            et ancien : pas ouvert depuis 1 an ou
+                                                                            plus. Modifié le 15 janv. 2020.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 octet   COCHÉS 0 SUR 8   filtre : holiday (échap l'efface)
+   ≈ 0 octet   COCHÉS 0 SUR 8   filtre : holiday (échap l'efface)
 
    space  cocher   /  filtrer   c  nettoyer sélection   s  trier   v  vue   ?  aide
 

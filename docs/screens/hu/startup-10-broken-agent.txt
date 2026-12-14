@@ -1,8 +1,8 @@
 
    BROOM  · INDÍTÁSI ELEMEK      24 ELEM · BEOLVASVA 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◻ ▾ Saját indítóügynökök                                                 1 elem
- ◻     org.oldtool.helper                                                  HIBÁS
+  ◻ ▾ Saját indítóügynökök                                              1 elem
+  ◻     org.oldtool.helper                                               HIBÁS
 
 
 
@@ -18,7 +18,7 @@
   Fájl        ~/Library/LaunchAgents/org.oldtool.helper.plist
   Az x kiveszi a betöltésből, és a plist fájlját a Kukába helyezi. A d csak
 ────────────────────────────────────────────────────────────────────────────────
- 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…
+  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon …
 
-   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ?…
+   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek  …
 

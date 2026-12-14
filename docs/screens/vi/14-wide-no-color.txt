@@ -1,36 +1,36 @@
 
    BROOM  · DỌN RÁC                                                                 ĐÃ QUÉT TRONG 0,0 GIÂY ·  HỘP CÁT
 
- ◻ ▾ Rác hệ thống                                         1 mục    5,3 MB▌   Thùng rác · cẩn thận · xóa vĩnh viễn
- ◻   ▾ Thùng rác                             CẨN THẬN     1 mục    5,3 MB▌   ~/.Trash/old-installer.dmg
-▶◻       old-installer.dmg                                         5,3 MB▌   Các mục trong Thùng rác không thể đặt về
-                                                                         ▌   chỗ cũ nữa sau khi dọn sạch.
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◻ ▾ Rác hệ thống                                       1 mục    5,3 MB    Thùng rác · cẩn thận · xóa vĩnh viễn
+  ◻   ▾ Thùng rác                           CẨN THẬN     1 mục    5,3 MB    ~/.Trash/old-installer.dmg
+▶ ◻       old-installer.dmg                                       5,3 MB    Các mục trong Thùng rác không thể đặt về
+                                                                            chỗ cũ nữa sau khi dọn sạch.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 83 MB   ĐÃ CHỌN 21/39   lọc: old-installer (esc để xóa)
+   ≈ 83 MB   ĐÃ CHỌN 21/39   lọc: old-installer (esc để xóa)
 
    space  chọn   enter  mở rộng   /  lọc   c  dọn mục chọn   ?  trợ giúp
 

@@ -4,7 +4,8 @@
 #
 # The build carries the "demo" tag: it slows the scan and the clean of
 # the sandbox down (BROOM_DEMO_PACE), which would be over in a blink
-# otherwise. Nothing outside the sandbox is read or changed.
+# otherwise. Nothing outside the sandbox is read or changed. The
+# recording is in English, whatever language the Mac speaks (BROOM_LANG).
 
 Output docs/broom.gif
 
@@ -16,6 +17,7 @@ Set Padding 16
 Set Framerate 24
 Set TypingSpeed 0
 Env COLORTERM truecolor
+Env BROOM_LANG en
 
 Hide
 Type "export D=$(mktemp -d) && go build -tags demo -o $D/broom ./cmd/broom && sh scripts/sandbox.sh $D/sandbox >/dev/null && clear"

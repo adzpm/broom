@@ -1,8 +1,8 @@
 
    BROOM  · FESTPLATTENBELEGUNG                                                          GEMESSEN IN 0,0 S ·  SANDBOX
 
- ~
-  1,3 GB  · 341 Objekte · sortiert nach Größe
+  ~
+   1,3 GB  · 341 Objekte · sortiert nach Größe
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       348 MB   25.9%  ━━━━━━╸─────────────────  Downloads/
       301 MB   22.4%  ━━━━━╸──────────────────  Movies/
@@ -28,9 +28,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 8 Objekte · Eingabe öffnet ihn
- Volume: 494 GB, 331 GB belegt, 163 GB verfügbar (apfs)
- APFS: ungefähre Summen. Löschbarer Speicher und Schnappschüsse werden nicht gezeigt.
+  8 Objekte · Eingabe öffnet ihn
+  Volume: 494 GB, 331 GB belegt, 163 GB verfügbar (apfs)
+  APFS: ungefähre Summen. Löschbarer Speicher und Schnappschüsse werden nicht gezeigt.
 
    enter  Ordner öffnen   ⌫  Ordner hoch   t  in Papierkorb   s  sortieren   ?  Hilfe
 

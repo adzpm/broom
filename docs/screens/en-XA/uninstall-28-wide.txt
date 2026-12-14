@@ -1,36 +1,36 @@
 
    BROOM  · ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ṼÍÉŴÉŔ~~~                                   ŠÇÁÑÑÉĐ~~~ ÍÑ~ 0.0Š~ ·  ŠÁÑĐɃÖẊ~~~
 
- ◧ ▾ Example Viewer                                   2 íţéɱš~~   4.8 ṀƁ~▌   Example Viewer · çáüţíöñ~~~ · ɱöṽéđ~~ ţö~
- ◼     Example Viewer.app                                         4.1 ṀƁ~▌   Ţŕášĥ~~
- ·     Group Containers/EXAMPLE123.com.example.suite     ŠŢÁÝŠ~~  717 ķƁ~▌   Example Viewer 1.0 · com.example.viewer ·
-                                                                         ▌   /sandbox/Applications/Exampl
-                                                                         ▌   e Viewer.app.
-                                                                         ▌   Šéţţíñĝš~~~~, šíĝñ~~-íñš~~ áñđ~~ đáţá~~
-                                                                         ▌   šţöŕéđ~~~ íñ~ ţĥéšé~~ ƒöĺđéŕš~~~ ĝö~
-                                                                         ▌   ŵíţĥ~~ íţ~.
-                                                                         ▌   /sandbox/Applications
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◧ ▾ Example Viewer                                 2 íţéɱš~~   4.8 ṀƁ~    Example Viewer · çáüţíöñ~~~ · ɱöṽéđ~~ ţö~
+  ◼     Example Viewer.app                                       4.1 ṀƁ~    Ţŕášĥ~~
+  ·     Group Containers/EXAMPLE123.com.example.suite   ŠŢÁÝŠ~~  717 ķƁ~    Example Viewer 1.0 · com.example.viewer ·
+                                                                            /sandbox/Applications/Exampl
+                                                                            e Viewer.app.
+                                                                            Šéţţíñĝš~~~~, šíĝñ~~-íñš~~ áñđ~~ đáţá~~
+                                                                            šţöŕéđ~~~ íñ~ ţĥéšé~~ ƒöĺđéŕš~~~ ĝö~
+                                                                            ŵíţĥ~~ íţ~.
+                                                                            /sandbox/Applications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 4.1 ṀƁ~   ŠÉĹÉÇŢÉĐ~~~~ 1 ÖƑ~ 2
+   ≈ 4.1 ṀƁ~   ŠÉĹÉÇŢÉĐ~~~~ 1 ÖƑ~ 2
 
    space  šéĺéçţ~~~   enter  éẋþáñđ~~~   /  ƒíĺţéŕ~~~   c  çĺéáñ~~ šéĺéçţéđ~~~~   ?  ĥéĺþ~~
 

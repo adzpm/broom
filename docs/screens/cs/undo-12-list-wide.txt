@@ -1,36 +1,36 @@
 
    BROOM  · ZPĚT                                                                                  1 BĚH ·  PÍSKOVIŠTĚ
 
- ◼ ▾ 2026-12-14 12:00:08 · uninstall                  1 položka    4,1 MB│   Běh z 2026-12-14 12:00:08 · uninstall
- ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   Do Koše přesunuto 1 položka, 4,1 MB. Stále
-                                                                         │   tam: 1 položka, 4,1 MB.
-                                                                         │   20261214T120008.000000000Z-12345
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall                1 položka    4,1 MB    Běh z 2026-12-14 12:00:08 · uninstall
+  ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    Do Koše přesunuto 1 položka, 4,1 MB. Stále
+                                                                            tam: 1 položka, 4,1 MB.
+                                                                            20261214T120008.000000000Z-12345
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ≈ 4,1 MB   VYBRÁNA 1 Z 1 K OBNOVENÍ
+   ≈ 4,1 MB   VYBRÁNA 1 Z 1 K OBNOVENÍ
 
    space  vybrat   enter  rozbalit   u  obnovit vybrané   ?  nápověda
 

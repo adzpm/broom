@@ -1,8 +1,8 @@
 
    BROOM  · UYGULAMA KALDIRMA                    11 UYGULAMA ·  KORUMALI ALAN
 
-  UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
-  Locked Tool               3.1             2,1 MB  —           YÖNETİCİ GEREKİR
+  UYGULAMA                SÜRÜM            BOYUT  SON KULL.              DURUM
+  Locked Tool             3.1             2,1 MB  —           YÖNETİCİ GEREKİR
 
 
 
@@ -18,7 +18,7 @@
   Onu taşıma hakkınız yok: başka bir kullanıcıya, genellikle root'a ait.
   Finder onu Çöp Sepeti'ne taşıyabilir ve parola ister.
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 2,1 MB   1 UYGULAMA   sıralama: ad   filtre: locked (esc temizler)
+   ≈ 2,1 MB   1 UYGULAMA   sıralama: ad   filtre: locked (esc temizler)
 
    enter  aç   /  filtre   s  sırala   o  artık dosyalar   ?  yardım
 

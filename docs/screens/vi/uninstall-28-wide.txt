@@ -1,36 +1,36 @@
 
    BROOM  · GỠ › EXAMPLE VIEWER                                                     ĐÃ QUÉT TRONG 0,0 GIÂY ·  HỘP CÁT
 
- ◧ ▾ Example Viewer                                       2 mục    4,8 MB▌   Example Viewer · cẩn thận · vào Thùng rác
- ◼     Example Viewer.app                                          4,1 MB▌   Example Viewer 1.0 · com.example.viewer ·
- ·     Group Containers/EXAMPLE123.com.example.suite         GIỮ   717 KB▌   /sandbox/Applications/Exampl
-                                                                         ▌   e Viewer.app.
-                                                                         ▌   Cài đặt, thông tin đăng nhập và dữ liệu
-                                                                         ▌   lưu trong các thư mục này sẽ mất cùng nó.
-                                                                         ▌   /sandbox/Applications
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◧ ▾ Example Viewer                                     2 mục    4,8 MB    Example Viewer · cẩn thận · vào Thùng rác
+  ◼     Example Viewer.app                                        4,1 MB    Example Viewer 1.0 · com.example.viewer ·
+  ·     Group Containers/EXAMPLE123.com.example.suite       GIỮ   717 KB    /sandbox/Applications/Exampl
+                                                                            e Viewer.app.
+                                                                            Cài đặt, thông tin đăng nhập và dữ liệu
+                                                                            lưu trong các thư mục này sẽ mất cùng nó.
+                                                                            /sandbox/Applications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 4,1 MB   ĐÃ CHỌN 1/2
+   ≈ 4,1 MB   ĐÃ CHỌN 1/2
 
    space  chọn   enter  mở rộng   /  lọc   c  dọn mục chọn   ?  trợ giúp
 

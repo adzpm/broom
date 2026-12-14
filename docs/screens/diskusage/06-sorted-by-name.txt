@@ -1,8 +1,8 @@
 
    BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
- ~
-  1.3 GB  · 341 items · sorted by name
+  ~
+   1.3 GB  · 341 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
        13 MB    1.0%  ╸───────────────  .cache/
       4.5 MB    0.3%  ────────────────  .gradle/
@@ -16,9 +16,9 @@
       150 MB   11.2%  ━━──────────────  Desktop/
       189 MB   14.0%  ━━╸─────────────  Documents/
 ────────────────────────────────────────────────────────────────────────────────
- Sorted by name.
- Volume: 494 GB, 331 GB used, 163 GB available (apfs)
- APFS: approximate totals. Purgeable space and snapshots are not shown.
+  Sorted by name.
+  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
+  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
    enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
 

@@ -1,24 +1,24 @@
 
    BROOM  · STARTUP ITEMS                  24 ITEMS · READ IN 0.0S ·  SANDBOX
 
- ◻ ▾ Your launch agents                                                 14 items
- ◻     com.acme.backup                                                    BROKEN
- ·     com.example.cloud                                             LABEL CLASH
- ◻     com.example.editor.sync                                           RUNNING
- ◻     com.example.editor.updater                                     NOT LOADED
- ◻     com.example.sync                                                   LOADED
- ◻     com.example.updater                                               RUNNING
+  ◻ ▾ Your launch agents                                              14 items
+  ◻     com.acme.backup                                                 BROKEN
+  ·     com.example.cloud                                          LABEL CLASH
+  ◻     com.example.editor.sync                                        RUNNING
+  ◻     com.example.editor.updater                                  NOT LOADED
+  ◻     com.example.sync                                                LOADED
+  ◻     com.example.updater                                            RUNNING
 ────────────────────────────────────────────────────────────────────────────────
   Your launch agents · 14 items
-  Programs launchd starts for you, from ~/Library/LaunchAgents. They are yours:
-  d switches one off, e on again, x removes one that is broken or empty.
-
+  Programs launchd starts for you, from ~/Library/LaunchAgents. They are
+  yours: d switches one off, e on again, x removes one that is broken or
+  empty.
 
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
- 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
+  14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons
 
    d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
 

@@ -1,36 +1,36 @@
 
    BROOM  · FILE BESAR DAN LAMA                                                   PER JENIS, TERBESAR DULU ·  SANDBOX
 
- ◻ ▾ Video                                               1 item    252 MB▌   Holiday 2019 (same file).mov
-▶◻     6,9th  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
-                                                                         ▌   Video · 252 MB · dipindah ke Tong Sampah
-                                                                         ▌   File ini punya 2 nama (hard link).
-                                                                         ▌   Memindahkan yang ini ke Tong Sampah tidak
-                                                                         ▌   membebaskan ruang selama yang lain masih
-                                                                         ▌   ada.
-                                                                         ▌   Terakhir dibuka 6,9 tahun lalu, 15 Jan
-                                                                         ▌   2020, menurut catatan macOS.
-                                                                         ▌   Didaftar sebagai besar: minimal 100 MB,
-                                                                         ▌   dan lama: tidak dibuka selama 1 tahun atau
-                                                                         ▌   lebih. Diubah 15 Jan 2020.
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◻ ▾ Video                                             1 item    252 MB    Holiday 2019 (same file).mov
+▶ ◻     6,9th  ~/Movies/Holiday 2019 (same file).mov              252 MB    ~/Movies
+                                                                            Video · 252 MB · dipindah ke Tong Sampah
+                                                                            File ini punya 2 nama (hard link).
+                                                                            Memindahkan yang ini ke Tong Sampah tidak
+                                                                            membebaskan ruang selama yang lain masih
+                                                                            ada.
+                                                                            Terakhir dibuka 6,9 tahun lalu, 15 Jan
+                                                                            2020, menurut catatan macOS.
+                                                                            Didaftar sebagai besar: minimal 100 MB,
+                                                                            dan lama: tidak dibuka selama 1 tahun atau
+                                                                            lebih. Diubah 15 Jan 2020.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 byte   DIPILIH 0 DARI 8   filter: holiday (esc hapus)
+   ≈ 0 byte   DIPILIH 0 DARI 8   filter: holiday (esc hapus)
 
    space  pilih   /  filter   c  bersihkan   s  urut   v  tampil   ?  bantuan
 

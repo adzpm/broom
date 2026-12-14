@@ -7,7 +7,7 @@
   AYAR    ~/Library/Application Support/broom/config.json
 
   01  Artık temizliği
-      Önbellekler, günlükler, Çöp Sepeti, tarayıcı verileri ve geliştirici artı…
+      Önbellekler, günlükler, Çöp Sepeti, tarayıcı verileri ve geliştirici ar…
   02  Uygulama kaldırma
   03  Büyük ve eski dosyalar
   04  Yinelenen dosyalar
@@ -15,9 +15,9 @@
   06  Disk kullanımı
   07  Geri al
 
-  ! yapılandırmadaki bir ayarın değeri broom'un kullanamayacağı türden: rules: …
+  ! yapılandırmadaki bir ayarın değeri broom'un kullanamayacağı türden: rules…
   ! yapılandırmada bilinmeyen ayar: "exlude"
-  ! Yapılandırmanın bir kısmı okunamadı: düzelene kadar komut satırı hiçbir şey…
+  ! Yapılandırmanın bir kısmı okunamadı: düzelene kadar komut satırı hiçbir ş…
 
 
    ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

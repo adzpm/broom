@@ -1,9 +1,9 @@
 
    BROOM  · ELTÁVOLÍTÁS › NOTES PLUS     ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◼ ▾ Notes Plus                                                 2 elem    7,7 MB
- ◼     Notes Plus.app                                                     6,2 MB
- ◼     Containers/com.vendor.notesplus                                    1,5 MB
+  ◼ ▾ Notes Plus                                              2 elem    7,7 MB
+  ◼     Notes Plus.app                                                  6,2 MB
+  ◼     Containers/com.vendor.notesplus                                 1,5 MB
 
 
 
@@ -18,7 +18,7 @@
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
   együtt eltűnnek.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 7,7 MB   KIJELÖLVE: 2 / 2
+   ≈ 7,7 MB   KIJELÖLVE: 2 / 2
 
-   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

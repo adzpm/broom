@@ -1,36 +1,36 @@
 
    BROOM  · 启动项                                                                    24 项 · 读取用时 0.0 秒 ·  沙盒
 
- ◻ ▾ 你的启动代理                                        1 项│   com.example.cloud · 面向所有用户的启动代理 ·
- ·     com.example.cloud                             标签冲突│   运行中（pid 4713）
- · ▾ 面向所有用户的启动代理                              1 项│   运行  /Library/Application Support/Example/cloud
-▶·     com.example.cloud                               运行中│   来自  未签名
-                                                             │   时机  登录时
-                                                             │   文件  /Library/LaunchAgents/com.example.cloud.plist
-                                                             │   签名  未签名
-                                                             │   broom 不会更改此项。请在系统设置 > 通用 >
-                                                             │   登录项与扩展中开关（按 o 打开）。
-                                                             │
-                                                             │   属性列表
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ 你的启动代理                                      1 项    com.example.cloud · 面向所有用户的启动代理 ·
+  ·     com.example.cloud                           标签冲突    运行中（pid 4713）
+  · ▾ 面向所有用户的启动代理                            1 项    运行  /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                             运行中    来自  未签名
+                                                                时机  登录时
+                                                                文件  /Library/LaunchAgents/com.example.cloud.plist
+                                                                签名  未签名
+                                                                broom 不会更改此项。请在系统设置 > 通用 >
+                                                                登录项与扩展中开关（按 o 打开）。
+
+                                                                属性列表
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 自有 14 · 登录项 4 · 应用内 1 · 全用户代理 2 · 守护进程 3   筛选： example.cloud （esc 清除）
+  自有 14 · 登录项 4 · 应用内 1 · 全用户代理 2 · 守护进程 3   筛选： example.cloud （esc 清除）
 
    d  停用   e  启用   x  移除损坏/空项   enter  详情   ?  帮助
 

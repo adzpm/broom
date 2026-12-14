@@ -1,11 +1,11 @@
 
    BROOM  · DİSK KULLANIMI             0,0 SN İÇİNDE ÖLÇÜLDÜ ·  KORUMALI ALAN
 
- ~ › Movies
-  301 MB  · 5 öğe · sıralama: ad
+  ~ › Movies
+   301 MB  · 5 öğe · sıralama: ad
 ────────────────────────────────────────────────────────────────────────────────
       252 MB   83.7%  ━━━━━━━━━━━━━╸──  Holiday 2019 (same file).mov
-      252 MB   83.7%  ━━━━━━━━━━━━━╸──  Ho…mov  [sabit bağla…ı, bir kez sayıldı]
+      252 MB   83.7%  ━━━━━━━━━━━━━╸──  Ho…mov  [sabit bağl…, bir kez sayıldı]
        25 MB    8.2%  ━╸──────────────  other-trip.mov
        25 MB    8.2%  ━╸──────────────  trip-2024.mov
 
@@ -16,9 +16,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Bir dosya · t onu Çöp Sepeti'ne taşır
- Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
- APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
+  Bir dosya · t onu Çöp Sepeti'ne taşır
+  Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
+  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler göster…
 
-   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   …
+   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala …
 

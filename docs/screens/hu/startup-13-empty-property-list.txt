@@ -1,8 +1,8 @@
 
    BROOM  · INDÍTÁSI ELEMEK      24 ELEM · BEOLVASVA 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◻ ▾ Saját indítóügynökök                                                 1 elem
- ◻     org.updatetool.agent                                                 ÜRES
+  ◻ ▾ Saját indítóügynökök                                              1 elem
+  ◻     org.updatetool.agent                                              ÜRES
 
 
 
@@ -12,13 +12,13 @@
   org.updatetool.agent · saját indítóügynök · üres
   ! Üres: a fájl semmit sem határoz meg, és a launchd figyelmen kívül hagyja.
   Fájl        ~/Library/LaunchAgents/org.updatetool.agent.plist
-  Az x a Kukába helyezi. Egyes alkalmazások szándékosan üres fájlt hagynak, hogy
-  egy régi ügynök ne települjön újra.
+  Az x a Kukába helyezi. Egyes alkalmazások szándékosan üres fájlt hagynak,
+  hogy egy régi ügynök ne települjön újra.
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
- 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…
+  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon …
 
-   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ?…
+   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek  …
 

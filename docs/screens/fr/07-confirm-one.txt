@@ -12,7 +12,7 @@
     place une fois celle-ci vidée.
 
     5,3 Mo  ~/.Trash/old-installer.dmg
-  Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
+  Les tailles sont des estimations. Chaque suppression est écrite dans le jou…
 
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │

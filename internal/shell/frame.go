@@ -337,7 +337,7 @@ func (a *App) footer() string {
 		parts = append(parts, th.Chip(b.Help().Key)+" "+th.Muted.Render(b.Help().Desc))
 	}
 
-	return ui.Fit(strings.Repeat(" ", margin)+strings.Join(parts, "  "), a.width)
+	return strings.Repeat(" ", margin) + ui.Fit(strings.Join(parts, "  "), max(a.width-2*margin, 0))
 }
 
 // helpLines is the help overlay: every key of the screen, in as many

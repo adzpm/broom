@@ -67,7 +67,7 @@ func (t *Tree) View() string {
 	}
 
 	if len(t.rows) == 0 {
-		lines = append(lines, t.theme.Muted.Render("  "+i18n.T("tree.nothing_matches")))
+		lines = append(lines, margin+t.theme.Muted.Render(i18n.T("tree.nothing_matches")))
 	}
 
 	return Box(lines, t.width, t.height)
@@ -186,9 +186,13 @@ func (t *Tree) renderRow(r treeRow, current bool, countWidth int) string {
 		badge = th.Upper(i18n.Text(n.Badge))
 	}
 
-	lead := " " + box + " " + strings.Repeat("  ", r.depth) + marker
+	// A row stands between the margins of the screen, as every block
+	// does: the checkbox after the margin at the left, the measures
+	// before the one at the right. Only the cursor's band runs through
+	// them, over the whole width.
+	lead := margin + box + " " + strings.Repeat("  ", r.depth) + marker
 
-	// The measures stand at the right edge: the size in its column,
+	// The measures stand at the right margin: the size in its column,
 	// and before it the count of a group in a column of its own. The
 	// badge stands against them, so that badges line up: a leaf's at
 	// the size, a group's at the count.
@@ -204,13 +208,13 @@ func (t *Tree) renderRow(r treeRow, current bool, countWidth int) string {
 	right += sizeText
 
 	// A space keeps the label from the measures; without them, the
-	// badge goes right to the edge.
+	// badge goes right to the margin.
 	sep := ""
 	if right != "" {
 		sep = " "
 	}
 
-	room := t.width - StringWidth(lead) - StringWidth(right) - len(sep)
+	room := t.width - StringWidth(lead) - StringWidth(right) - len(sep) - len(margin)
 
 	// The badge stands at the right edge of the label's room, against
 	// the measures; a long label gives way to it.
@@ -238,7 +242,7 @@ func (t *Tree) renderRow(r treeRow, current bool, countWidth int) string {
 		text += t.tone(n.Tone).Render(PadLeft(badge, room-labelRoom))
 	}
 
-	return " " + boxStyle.Render(box) + " " + strings.Repeat("  ", r.depth) + th.Muted.Render(marker) +
+	return margin + boxStyle.Render(box) + " " + strings.Repeat("  ", r.depth) + th.Muted.Render(marker) +
 		text + sep + th.Muted.Render(count) + strings.Repeat(" ", StringWidth(right)-
 		StringWidth(count)-StringWidth(sizeText)) + th.Text.Render(sizeText)
 }

@@ -1,12 +1,12 @@
 
    BROOM  · ΔΙΠΛΟΤΥΠΑ ΑΡΧΕΙΑ                 ΑΝΑΖΗΤΗΣΗ ΣΕ 0,0Δ ·  ΔΟΚΙΜΑΣΤΙΚΟ
 
- ◧ ▾ IMG_0412.heic · 5 αντίγραφα των 3,2 MB                 5 στοιχεία     13 MB
- ◼     ~/Documents/scans/IMG_0412.heic                                    3,2 MB
- ◼     ~/Downloads/IMG_0412.heic                                          3,2 MB
- ·     ~/Pictures/2023/IMG_0412.heic                              ΜΕΝΕΙ   0 byte
- ◻     ~/Pictures/favorites/IMG_0412.heic              ΔΙΑΦΟΡ. ΕΤΙΚΕΤΕΣ   3,2 MB
- ◼     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
+  ◧ ▾ IMG_0412.heic · 5 αντίγραφα των 3,2 MB              5 στοιχεία     13 MB
+  ◼     ~/Documents/scans/IMG_0412.heic                                 3,2 MB
+  ◼     ~/Downloads/IMG_0412.heic                                       3,2 MB
+  ·     ~/Pictures/2023/IMG_0412.heic                           ΜΕΝΕΙ   0 byte
+  ◻     ~/Pictures/favorites/IMG_0412.heic           ΔΙΑΦΟΡ. ΕΤΙΚΕΤΕΣ   3,2 MB
+  ◼     ~/Pictures/unsorted/IMG_0412.heic                               3,2 MB
 
 
 ────────────────────────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@
     περιττό  2026-12-14  2026-12-14  ~/Pictures/favorites/IMG_0412.heic
     περιττό  2026-12-14  2026-12-14  ~/Pictures/unsorted/IMG_0412.heic
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 66 MB   ΕΠΙΛΕΧΘΗΚΑΝ 7 ΑΠΟ 8 ΠΕΡΙΤΤΑ ΑΝΤΙΓΡΑΦΑ   φίλτρο: img_0412 (το esc κα…
+   ≈ 66 MB   ΕΠΙΛΕΧΘΗΚΑΝ 7 ΑΠΟ 8 ΠΕΡΙΤΤΑ ΑΝΤΙΓΡΑΦΑ   φίλτρο: img_0412 (το esc…
 
-   space  επιλογή   enter  κράτα αυτό   s  έξυπνη επιλογή   c  στον Κάδο   ?  β…
+   space  επιλογή   enter  κράτα αυτό   s  έξυπνη επιλογή   c  στον Κάδο   ? …
 
