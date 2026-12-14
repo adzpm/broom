@@ -1,22 +1,22 @@
 
    BROOM  · 重複檔案                                                                          搜尋用時 0.0 秒 ·  沙盒
 
-▶◧ ▾ trip-2024.mov · 3 個拷貝，每個 25 MB                                                             3 個項目     49 MB
- ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
- ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
- ·     ~/Movies/trip-2024.mov                                                                              保留 0 位元組
- ◧ ▾ IMG_0412.heic · 5 個拷貝，每個 3.2 MB                                                            5 個項目     13 MB
- ◼     ~/Documents/scans/IMG_0412.heic                                                                            3.2 MB
- ◼     ~/Downloads/IMG_0412.heic                                                                                  3.2 MB
- ·     ~/Pictures/2023/IMG_0412.heic                                                                       保留 0 位元組
- ◻     ~/Pictures/favorites/IMG_0412.heic                                                              標籤不同   3.2 MB
- ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3.2 MB
- ◧ ▾ 01 intro (hard link).flac · 2 個拷貝，每個 5.3 MB                                                2 個項目    5.3 MB
- ·     ~/Music/01 intro (hard link).flac                                                                   保留 0 位元組
- ◼     ~/Music/album (backup)/01 intro.flac                                                                       5.3 MB
- ◧ ▾ 2025-return.pdf · 2 個拷貝，每個 1.8 MB                                                          2 個項目    1.8 MB
- ·     ~/Documents/taxes/2025-return.pdf                                                                   保留 0 位元組
- ◼     ~/Downloads/2025-return.pdf                                                                                1.8 MB
+▶ ◧ ▾ trip-2024.mov · 3 個拷貝，每個 25 MB                                                          3 個項目     49 MB
+  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                   25 MB
+  ◼     ~/Downloads/trip-2024 (1).mov                                                                            25 MB
+  ·     ~/Movies/trip-2024.mov                                                                           保留 0 位元組
+  ◧ ▾ IMG_0412.heic · 5 個拷貝，每個 3.2 MB                                                         5 個項目     13 MB
+  ◼     ~/Documents/scans/IMG_0412.heic                                                                         3.2 MB
+  ◼     ~/Downloads/IMG_0412.heic                                                                               3.2 MB
+  ·     ~/Pictures/2023/IMG_0412.heic                                                                    保留 0 位元組
+  ◻     ~/Pictures/favorites/IMG_0412.heic                                                           標籤不同   3.2 MB
+  ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                       3.2 MB
+  ◧ ▾ 01 intro (hard link).flac · 2 個拷貝，每個 5.3 MB                                             2 個項目    5.3 MB
+  ·     ~/Music/01 intro (hard link).flac                                                                保留 0 位元組
+  ◼     ~/Music/album (backup)/01 intro.flac                                                                    5.3 MB
+  ◧ ▾ 2025-return.pdf · 2 個拷貝，每個 1.8 MB                                                       2 個項目    1.8 MB
+  ·     ~/Documents/taxes/2025-return.pdf                                                                保留 0 位元組
+  ◼     ~/Downloads/2025-return.pdf                                                                             1.8 MB
 
 
 
@@ -30,7 +30,7 @@
     保留  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ≈ 66 MB   已選 7/8 個多餘拷貝
+   ≈ 66 MB   已選 7/8 個多餘拷貝
 
    space  選擇   enter  展開/收合   s  智慧選擇   c  移到垃圾桶   ?  輔助說明
 

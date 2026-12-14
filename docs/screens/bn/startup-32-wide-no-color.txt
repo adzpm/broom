@@ -1,36 +1,36 @@
 
    BROOM  · স্টার্টআপ আইটেম                                                    ২৪টি আইটেম · ০.০ সেকেন্ডে পড়া ·  স্যান্ডবক্স
 
- ◻ ▾ আপনার লঞ্চ এজেন্ট                                ১টি আইটেম│   com.example.cloud · সব ব্যবহারকারীর জন্য লঞ্চ এজেন্ট ·
- ·     com.example.cloud                          লেবেল সংঘাত│   চলছে (pid 4713)
- · ▾ সব ব্যবহারকারীর জন্য লঞ্চ এজেন্ট                   ১টি আইটেম│   চালায়      /Library/Application Support/Example/cloud
-▶·     com.example.cloud                                 চলছে│   দ্বারা      স্বাক্ষরহীন
-                                                             │   কখন        লগইনের সময়
-                                                             │   ফাইল       /Library/LaunchAgents/com.example.cloud.pli
-                                                             │              st
-                                                             │   স্বাক্ষর     স্বাক্ষরহীন
-                                                             │   broom এটি বদলায় না। সিস্টেম সেটিংস > সাধারণ > লগইন
-                                                             │   আইটেম ও এক্সটেনশন-এ এটি বদলান (o এটি খোলে)।
-                                                             │
-                                                             │   PLIST ফাইল
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ আপনার লঞ্চ এজেন্ট                              ১টি আইটেম    com.example.cloud · সব ব্যবহারকারীর জন্য লঞ্চ এজেন্ট ·
+  ·     com.example.cloud                        লেবেল সংঘাত    চলছে (pid 4713)
+  · ▾ সব ব্যবহারকারীর জন্য লঞ্চ এজেন্ট                 ১টি আইটেম    চালায়      /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                               চলছে    দ্বারা      স্বাক্ষরহীন
+                                                                কখন        লগইনের সময়
+                                                                ফাইল       /Library/LaunchAgents/com.example.cloud.pli
+                                                                           st
+                                                                স্বাক্ষর     স্বাক্ষরহীন
+                                                                broom এটি বদলায় না। সিস্টেম সেটিংস > সাধারণ > লগইন
+                                                                আইটেম ও এক্সটেনশন-এ এটি বদলান (o এটি খোলে)।
+
+                                                                PLIST ফাইল
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ১৪টি আপনার · ৪টি লগইন · ১টি অ্যাপে · ২টি সবার এজেন্ট · ৩টি ডিমন   ফিল্টার: example.cloud (esc সরায়)
+  ১৪টি আপনার · ৪টি লগইন · ১টি অ্যাপে · ২টি সবার এজেন্ট · ৩টি ডিমন   ফিল্টার: example.cloud (esc সরায়)
 
    d  বন্ধ করুন   e  চালু করুন   x  ভাঙা/খালি সরান   enter  বিবরণ   ?  সহায়তা
 

@@ -6,19 +6,19 @@
   Una regola disattivata non viene mai analizzata e nulla di ciò che le
   appartiene viene rimosso. Disattivare una regola aggiunge solo protezione.
 
- ◼ ▾ Pulizia dei file inutili                                        50 elementi
- ◼     Cache delle applicazioni
- ◼     Registri delle applicazioni
- ◼     Rapporti di arresto anomalo e di diagnostica
- ◼     Cestino
- ◼     Cache di Safari
- ◼     Cache di Chrome
- ◼     Cronologia di Chrome
- ◼     Cookie di Chrome
- ◼     Sessioni di Chrome
- ◼     Cache di Edge
- ◼     Cronologia di Edge
- ◼     Cookie di Edge
+  ◼ ▾ Pulizia dei file inutili                                     50 elementi
+  ◼     Cache delle applicazioni
+  ◼     Registri delle applicazioni
+  ◼     Rapporti di arresto anomalo e di diagnostica
+  ◼     Cestino
+  ◼     Cache di Safari
+  ◼     Cache di Chrome
+  ◼     Cronologia di Chrome
+  ◼     Cookie di Chrome
+  ◼     Sessioni di Chrome
+  ◼     Cache di Edge
+  ◼     Cronologia di Edge
+  ◼     Cookie di Edge
 
    space  sì/no   enter  espandi   esc  indietro   ?  aiuto
 

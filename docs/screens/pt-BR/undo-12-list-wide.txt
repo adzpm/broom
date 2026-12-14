@@ -1,36 +1,36 @@
 
    BROOM  · DESFAZER                                                                           1 EXECUÇÃO ·  SIMULADO
 
- ◼ ▾ 2026-12-14 12:00:08 · uninstall                     1 item    4,1 MB│   Execução de 2026-12-14 12:00:08 ·
- ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
-                                                                         │   Movidos 1 item para o Lixo, 4,1 MB. Ainda
-                                                                         │   lá: 1 item, 4,1 MB.
-                                                                         │   20261214T120008.000000000Z-12345
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall                   1 item    4,1 MB    Execução de 2026-12-14 12:00:08 ·
+  ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    uninstall
+                                                                            Movidos 1 item para o Lixo, 4,1 MB. Ainda
+                                                                            lá: 1 item, 4,1 MB.
+                                                                            20261214T120008.000000000Z-12345
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ≈ 4,1 MB   MARCADOS 1 DE 1 RESTAURÁVEL
+   ≈ 4,1 MB   MARCADOS 1 DE 1 RESTAURÁVEL
 
    space  marcar   enter  expandir   u  restaurar marcados   ?  ajuda
 

@@ -1,8 +1,8 @@
 
    BROOM  · LEMEZHASZNÁLAT                  MEGMÉRVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ~
-  1,3 GB  · 341 elem · rendezés: név
+  ~
+   1,3 GB  · 341 elem · rendezés: név
 ────────────────────────────────────────────────────────────────────────────────
        13 MB    1.0%  ╸───────────────  .cache/
       4,5 MB    0.3%  ────────────────  .gradle/
@@ -16,9 +16,9 @@
       150 MB   11.2%  ━━──────────────  Desktop/
       189 MB   14.0%  ━━╸─────────────  Documents/
 ────────────────────────────────────────────────────────────────────────────────
- Nem lett áthelyezve: a broom nem mozgatja a saját mappa legfelső szintjén lévő
- rejtett elemeket: ezek beállítások; a gyorsítótáraikat a szemét eltakarítása k…
- Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
+  Nem lett áthelyezve: a broom nem mozgatja a saját mappa legfelső szintjén
+  lévő rejtett elemeket: ezek beállítások; a gyorsítótáraikat a szemét eltaka…
+  Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
 
-   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ? …
+   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   …
 

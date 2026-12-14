@@ -1,8 +1,8 @@
 
    BROOM  · BAŞLANGIÇ ÖĞELERİ      24 ÖĞE · 0,0 SN'DE OKUNDU ·  KORUMALI ALAN
 
- ◻ ▾ Başlatma aracılarınız                                                 1 öğe
- ·     net.homelab.mirror                                         SABİT BAĞLANTI
+  ◻ ▾ Başlatma aracılarınız                                              1 öğe
+  ·     net.homelab.mirror                                      SABİT BAĞLANTI
 
 
 
@@ -18,7 +18,7 @@
   Dosya       ~/Library/LaunchAgents/net.homelab.mirror.plist
   broom buna dokunmaz.
 ────────────────────────────────────────────────────────────────────────────────
- 14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon   filtre…
+  14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon   fil…
 
-   d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntı…
+   d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrın…
 

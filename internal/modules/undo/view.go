@@ -17,11 +17,12 @@ import (
 const (
 	// wideLayout is the width from which details sit beside the tree.
 	wideLayout = 118
-	// sideWidth is the width of the details pane in the wide layout.
+	// sideWidth is the width of the details pane in the wide layout,
+	// its margins included.
 	sideWidth = 46
 	// detailRows is the height of the details pane below the tree.
 	detailRows = 6
-	// margin is the left indent of text blocks.
+	// margin is the margin of the screen, at the left and the right.
 	margin = "  "
 	// sizeColumn is the width of the right-aligned size column.
 	sizeColumn = 8
@@ -105,19 +106,13 @@ func (s *Screen) viewReview() string {
 	bottom := s.totalsLine()
 
 	if s.width >= wideLayout {
-		// One column for the separator, one for the gap after it; one
-		// row each for the line and the totals below.
-		const sideText = sideWidth - 2
-
-		treeWidth := s.width - sideWidth - 1
+		// The tree and the details stand side by side, each inside its
+		// own margins; one row each for the line and the totals below.
 		bodyHeight := s.height - 1 - 1
 
-		s.tree.SetSize(treeWidth, bodyHeight)
+		s.tree.SetSize(s.width-sideWidth, bodyHeight)
 
-		side := ui.Box(s.details(sideText), sideText, bodyHeight)
-		sep := strings.TrimSuffix(strings.Repeat(th.Rule.Render("│")+"\n", bodyHeight), "\n")
-
-		body := ui.JoinHorizontal(s.tree.View(), sep, " ", side)
+		body := ui.JoinHorizontal(s.tree.View(), ui.Box(s.details(sideWidth), sideWidth, bodyHeight))
 		lines := append(strings.Split(body, "\n"), th.Line(s.width), bottom)
 
 		return ui.Box(lines, s.width, s.height)
@@ -166,12 +161,12 @@ func (s *Screen) totalsLine() string {
 		size += entry.Size
 	}
 
-	return " " + th.Band(" ≈ "+i18n.Bytes(size)+" ", 0) + "  " +
-		th.Label(i18n.N("undo.selected_of", offered, "checked", len(chosen)), th.Title)
+	return margin + ui.Fit(th.Band(" ≈ "+i18n.Bytes(size)+" ", 0)+"  "+
+		th.Label(i18n.N("undo.selected_of", offered, "checked", len(chosen)), th.Title), s.textWidth())
 }
 
 // details describes the node under the cursor, for a pane of the
-// given width.
+// given width: its lines stand inside the pane's margins.
 func (s *Screen) details(width int) []string {
 	th := s.theme
 
@@ -183,7 +178,7 @@ func (s *Screen) details(width int) []string {
 	var lines []string
 
 	add := func(text string) {
-		for _, l := range ui.Wrap(text, width-len(margin)) {
+		for _, l := range ui.Wrap(text, width-len(margin)-len(margin)) {
 			lines = append(lines, margin+l)
 		}
 	}

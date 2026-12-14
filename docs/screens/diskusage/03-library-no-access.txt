@@ -1,8 +1,8 @@
 
    BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
- ~ › Library
-  ≥ 172 MB  · 195 items · sorted by name
+  ~ › Library
+   ≥ 172 MB  · 195 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
       4.1 kB    0.0%  ────────────────  Application Scripts/
        62 MB   35.8%  ━━━━━━──────────  Application Support/
@@ -14,11 +14,11 @@
       127 kB    0.1%  ────────────────  HTTPStorages/
        61 kB    0.0%  ────────────────  Keychains/
        53 kB    0.0%  ────────────────  LaunchAgents/
-     unknown          ────────────────  Locked/                      [no access]
+     unknown          ────────────────  Locked/                    [no access]
 ────────────────────────────────────────────────────────────────────────────────
- 3 items · enter opens it
- Volume: 494 GB, 331 GB used, 163 GB available (apfs)
- APFS: approximate totals. Purgeable space and snapshots are not shown.
+  3 items · enter opens it
+  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
+  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
    enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
 

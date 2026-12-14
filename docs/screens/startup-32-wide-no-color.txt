@@ -1,36 +1,36 @@
 
    BROOM  · STARTUP ITEMS                                                          24 ITEMS · READ IN 0.0S ·  SANDBOX
 
- ◻ ▾ Your launch agents                                1 item│   com.example.cloud · launch agent for all users ·
- ·     com.example.cloud                          LABEL CLASH│   running (pid 4713)
- · ▾ Launch agents for all users                       1 item│   Runs    /Library/Application Support/Example/cloud
-▶·     com.example.cloud                              RUNNING│   By      unsigned
-                                                             │   When    at login
-                                                             │   File    /Library/LaunchAgents/com.example.cloud.plist
-                                                             │   Signed  not signed
-                                                             │   broom does not change this one. Switch it in System
-                                                             │   Settings > General > Login Items & Extensions (o opens
-                                                             │   it).
-                                                             │
-                                                             │   PROPERTY LIST
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ Your launch agents                              1 item    com.example.cloud · launch agent for all users ·
+  ·     com.example.cloud                        LABEL CLASH    running (pid 4713)
+  · ▾ Launch agents for all users                     1 item    Runs    /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                            RUNNING    By      unsigned
+                                                                When    at login
+                                                                File    /Library/LaunchAgents/com.example.cloud.plist
+                                                                Signed  not signed
+                                                                broom does not change this one. Switch it in System
+                                                                Settings > General > Login Items & Extensions (o opens
+                                                                it).
+
+                                                                PROPERTY LIST
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: example.cloud (esc clears)
+  14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: example.cloud (esc clears)
 
    d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
 

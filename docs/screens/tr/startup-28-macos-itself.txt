@@ -1,13 +1,13 @@
 
    BROOM  · BAŞLANGIÇ ÖĞELERİ      24 ÖĞE · 0,0 SN'DE OKUNDU ·  KORUMALI ALAN
 
- ·     ExampleHelper                                                        AÇIK
- ·     Notes Plus                                              AYARLAR'DA KAPALI
- ·     OldTool                                                             BOZUK
- · ▸ Uygulamaların arka plan öğeleri                                       1 öğe
- · ▸ Tüm kullanıcılar için başlatma aracıları                              2 öğe
- · ▸ Başlatma daemon'ları                                                  3 öğe
- ·   macOS'un kendisi        /SYSTEM ALTINDAKİ 5 ARACI VE 3 DAEMON, LİSTELENMEDİ
+  ·     ExampleHelper                                                     AÇIK
+  ·     Notes Plus                                           AYARLAR'DA KAPALI
+  ·     OldTool                                                          BOZUK
+  · ▸ Uygulamaların arka plan öğeleri                                    1 öğe
+  · ▸ Tüm kullanıcılar için başlatma aracıları                           2 öğe
+  · ▸ Başlatma daemon'ları                                               3 öğe
+  ·   macOS'un kendisi     /SYSTEM ALTINDAKİ 5 ARACI VE 3 DAEMON, LİSTELENMEDİ
 ────────────────────────────────────────────────────────────────────────────────
   macOS'un kendisi
   macOS'un parçası: /System altındaki 5 aracı ve 3 daemon, listelenmedi.
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- 14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon
+  14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon
 
-   d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntı…
+   d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrın…
 

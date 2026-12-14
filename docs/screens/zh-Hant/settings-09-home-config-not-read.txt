@@ -15,8 +15,8 @@
   06  磁碟使用量
   07  還原
 
-  ! ~/Library/Application Support/broom/config.json：設定中有一個設定的值 broom…
-  ! ~/Library/Application Support/broom/config.json：設定中有未知設定："exlude"
+  ! ~/Library/Application Support/broom/config.json：設定中有一個設定的值 bro…
+  ! ~/Library/Application Support/broom/config.json：設定中有未知設定："exlud…
   ！設定有一部分無法讀取：在修復之前，指令列不會刪除任何項目（s：設定）。
 
 

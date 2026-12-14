@@ -3,13 +3,13 @@
 
   NEYİN ÖLÇÜLECEĞİNİ SEÇİN
 
-  Ana klasör  ~  ·  494 GB içinde 120 GB kullanılabilir
+  Ana klasör  ~  ·  494 GB içinde 114 GB kullanılabilir
     ~ içindeki her şey.
 
-  Tüm disk  /sandbox  ·  494 GB içinde 120 GB kullanılabilir
+  Tüm disk  /sandbox  ·  494 GB içinde 114 GB kullanılabilir
     Sistem diski, salt okunur: ana klasörünüzün dışında broom yalnızca ölçer.
 
-  BroomTestVol  /sandbox/Volumes/BroomTestVol  ·  67 MB içinde 55…
+  BroomTestVol  /sandbox/Volumes/BroomTestVol  ·  67 MB içinde …
     Başka bir disk, ayrıca ölçülür.
 
 

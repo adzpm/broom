@@ -1,24 +1,24 @@
 
    BROOM  · NAGY ÉS RÉGI FÁJLOK  MAPPA SZERINT, A LEGRÉGEBBI ELÖL ·  HOMOKOZÓ
 
- ◻ ▾ ~/Movies                                                   1 elem    252 MB
- ◻      6,9é  videó    Holiday 2019 (same file).mov                       252 MB
- ◻ ▾ ~/Documents/old                                            1 elem     13 MB
- ◻      5,8é  egyéb    report-2021.pdf                                     13 MB
- ◻ ▾ ~/Music                                                    1 elem     26 MB
- ◻      4,3é  egyéb    demo take 3.wav                                     26 MB
- ◻ ▾ ~/Documents/backups                                        1 elem    136 MB
- ◻        4é  archív   photos-2022.zip                                    136 MB
- ◻ ▾ ~/Downloads                                                3 elem    287 MB
+  ◻ ▾ ~/Movies                                                1 elem    252 MB
+  ◻      6,9é  videó    Holiday 2019 (same file).mov                    252 MB
+  ◻ ▾ ~/Documents/old                                         1 elem     13 MB
+  ◻      5,8é  egyéb    report-2021.pdf                                  13 MB
+  ◻ ▾ ~/Music                                                 1 elem     26 MB
+  ◻      4,3é  egyéb    demo take 3.wav                                  26 MB
+  ◻ ▾ ~/Documents/backups                                     1 elem    136 MB
+  ◻        4é  archív   photos-2022.zip                                 136 MB
+  ◻ ▾ ~/Downloads                                             3 elem    287 MB
 ────────────────────────────────────────────────────────────────────────────────
   ~/Movies
   1 fájl, 252 MB
-  Fájlok: legalább 100 MB, vagy 1 év óta nem nyitották meg és nem módosították,
-  és legalább 10 MB. A határok módosításához nyomja meg a t billentyűt.
-
+  Fájlok: legalább 100 MB, vagy 1 év óta nem nyitották meg és nem
+  módosították, és legalább 10 MB. A határok módosításához nyomja meg a t
+  billentyűt.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 bájt   KIJELÖLVE: 0 / 8
+   ≈ 0 bájt   KIJELÖLVE: 0 / 8
 
-   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet  …
+   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet…
 

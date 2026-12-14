@@ -13,7 +13,7 @@
     ses données.
 
     4,9 Mo  Corbeille  ~/Library/Application Support/com.gone.painter
-  Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
+  Les tailles sont des estimations. Chaque suppression est écrite dans le jou…
 
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │

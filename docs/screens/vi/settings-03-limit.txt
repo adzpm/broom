@@ -6,7 +6,7 @@
 
     Ngôn ngữ                                Tự động (Tiếng Việt)
     Chuyển động                             Tự động
-    Tệp lớn: tối thiểu                      [100 MB                            …
+    Tệp lớn: tối thiểu                      [100 MB                          ]
     Tệp cũ: không mở hoặc không sửa trong   1y
     Tệp cũ: tối thiểu                       10 MB
     Bản trùng: tối thiểu                    1,0 MB

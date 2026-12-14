@@ -1,8 +1,8 @@
 
    BROOM  · UNINSTALL › EXAMPLE EDITOR             SCANNED IN 0.0S ·  SANDBOX
 
- ◻ ▾ Example Editor                                             1 item    4.1 kB
- ·     LaunchAgents/com.example.editor.sync.plist                IN USE   4.1 kB
+  ◻ ▾ Example Editor                                          1 item    4.1 kB
+  ·     LaunchAgents/com.example.editor.sync.plist             IN USE   4.1 kB
 
 
 
@@ -14,11 +14,11 @@
   Example Editor · caution · moved to Trash
   ~/Library/LaunchAgents/com.example.editor.sync.plist
   Settings, sign-ins and data stored in these folders go with it.
-  Its name starts with the bundle identifier com.example.editor. launchd has the
-  agent com.example.editor.sync running (process 4714). Quit the application or
-  switch it off in the startup items first, then scan again.
+  Its name starts with the bundle identifier com.example.editor. launchd has
+  the agent com.example.editor.sync running (process 4714). Quit the
+  application or switch it off in the startup items first, then scan again.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   SELECTED 15 OF 21   filter: editor.sync (esc clears)
+   ≈ 32 MB   SELECTED 15 OF 21   filter: editor.sync (esc clears)
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

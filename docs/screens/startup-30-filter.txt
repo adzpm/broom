@@ -1,24 +1,24 @@
 
    BROOM  · STARTUP ITEMS                  24 ITEMS · READ IN 0.0S ·  SANDBOX
 
- ◻ ▾ Your launch agents                                                  5 items
- ·     com.example.cloud                                             LABEL CLASH
- ◻     com.example.editor.sync                                           RUNNING
- ◻     com.example.editor.updater                                     NOT LOADED
- ◻     com.example.sync                                                   LOADED
- ◻     com.example.updater                                               RUNNING
- · ▾ Login items                                                         2 items
+  ◻ ▾ Your launch agents                                               5 items
+  ·     com.example.cloud                                          LABEL CLASH
+  ◻     com.example.editor.sync                                        RUNNING
+  ◻     com.example.editor.updater                                  NOT LOADED
+  ◻     com.example.sync                                                LOADED
+  ◻     com.example.updater                                            RUNNING
+  · ▾ Login items                                                      2 items
 ────────────────────────────────────────────────────────────────────────────────
   Your launch agents · 14 items
-  Programs launchd starts for you, from ~/Library/LaunchAgents. They are yours:
-  d switches one off, e on again, x removes one that is broken or empty.
-
+  Programs launchd starts for you, from ~/Library/LaunchAgents. They are
+  yours: d switches one off, e on again, x removes one that is broken or
+  empty.
 
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
- / example
+  / example
 
    enter  keep filter   esc  clear filter
 

@@ -41,8 +41,10 @@ type FlowConfig struct {
 	// marked now, unchecked and left out, so it is never taken
 	// silently. Nil skips the check.
 	InUse func(ctx context.Context, findings []core.Finding) (map[string]string, error)
-	// Details describes a node for the details pane, in lines of at
-	// most width columns. Nil, or a nil result, gives the standard pane.
+	// Details describes a node for the details pane, a pane of width
+	// columns: each line starts after the margin of two cells and ends
+	// before the one at the right. Nil, or a nil result, gives the
+	// standard pane.
 	Details func(n *Node, width int) []string
 
 	// ScanRules, when set, is asked after every scan for the rules the

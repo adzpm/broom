@@ -1,36 +1,36 @@
 
    BROOM  · STARTONDERDELEN                                                24 ONDERDELEN · GELEZEN IN 0,0S ·  SANDBOX
 
- ◻ ▾ Je launch agents                             1 onderdeel│   com.example.cloud · launch agent voor alle gebruikers
- ·     com.example.cloud                        LABELCONFLICT│   · actief (pid 4713)
- · ▾ Launch agents voor alle gebruikers           1 onderdeel│   Draait    /Library/Application Support/Example/cloud
-▶·     com.example.cloud                               ACTIEF│   Door      niet ondertekend
-                                                             │   Wanneer   bij het inloggen
-                                                             │   Bestand   /Library/LaunchAgents/com.example.cloud.plis
-                                                             │             t
-                                                             │   Getekend  niet ondertekend
-                                                             │   broom wijzigt deze niet. Schakel hem in
-                                                             │   Systeeminstellingen > Algemeen > Inlogonderdelen en
-                                                             │   extensies (o opent het).
-                                                             │
-                                                             │   PLIST
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ Je launch agents                           1 onderdeel    com.example.cloud · launch agent voor alle gebruikers
+  ·     com.example.cloud                      LABELCONFLICT    · actief (pid 4713)
+  · ▾ Launch agents voor alle gebruikers         1 onderdeel    Draait    /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                             ACTIEF    Door      niet ondertekend
+                                                                Wanneer   bij het inloggen
+                                                                Bestand   /Library/LaunchAgents/com.example.cloud.plis
+                                                                          t
+                                                                Getekend  niet ondertekend
+                                                                broom wijzigt deze niet. Schakel hem in
+                                                                Systeeminstellingen > Algemeen > Inlogonderdelen en
+                                                                extensies (o opent het).
+
+                                                                PLIST
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 van jou · 4 inlog · 1 in programma's · 2 agents voor allen · 3 daemons   filter: example.cloud (esc wist)
+  14 van jou · 4 inlog · 1 in programma's · 2 agents voor allen · 3 daemons   filter: example.cloud (esc wist)
 
    d  uitschakelen   e  inschakelen   x  kapot/leeg weg   enter  details   ?  help
 

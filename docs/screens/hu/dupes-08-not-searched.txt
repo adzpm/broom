@@ -1,14 +1,14 @@
 
    BROOM  · DUPLIKÁLT FÁJLOK                 KERESVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◻ ▾ 01 intro (hard link).flac · 2 másolat, 5,3 MB              2 elem    5,3 MB
- ·     ~/Music/01 intro (hard link).flac                          MARAD   0 bájt
- ◻     ~/Music/album (backup)/01 intro.flac                               5,3 MB
- ◻ ▾ 2025-return.pdf · 2 másolat, 1,8 MB                        2 elem    1,8 MB
- ·     ~/Documents/taxes/2025-return.pdf                          MARAD   0 bájt
- ◻     ~/Downloads/2025-return.pdf                                        1,8 MB
- ◻ ▾ Nem kereste                                                1 elem    0 bájt
- ·     ~/Documents/scans                               NINCS HOZZÁFÉRÉS   0 bájt
+  ◻ ▾ 01 intro (hard link).flac · 2 másolat, 5,3 MB           2 elem    5,3 MB
+  ·     ~/Music/01 intro (hard link).flac                       MARAD   0 bájt
+  ◻     ~/Music/album (backup)/01 intro.flac                            5,3 MB
+  ◻ ▾ 2025-return.pdf · 2 másolat, 1,8 MB                     2 elem    1,8 MB
+  ·     ~/Documents/taxes/2025-return.pdf                       MARAD   0 bájt
+  ◻     ~/Downloads/2025-return.pdf                                     1,8 MB
+  ◻ ▾ Nem kereste                                             1 elem    0 bájt
+  ·     ~/Documents/scans                            NINCS HOZZÁFÉRÉS   0 bájt
 ────────────────────────────────────────────────────────────────────────────────
   ~/Documents/scans
   Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 0 bájt   7 FELESLEGES MÁSOLATBÓL 0 KIJELÖLVE   ! 1 mappát nem kereste át: n…
+   ≈ 0 bájt   7 FELESLEGES MÁSOLATBÓL 0 KIJELÖLVE   ! 1 mappát nem kereste át…
 
-   space  kijelölés   enter  nyit/zár   s  okos kijelölés   c  Kukába   ?  súgó
+   space  kijelölés   enter  nyit/zár   s  okos kijelölés   c  Kukába   ?  sú…
 

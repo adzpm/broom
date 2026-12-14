@@ -1,36 +1,36 @@
 
    BROOM  · VERWIJDEREN › EXAMPLE VIEWER                                                   GESCAND IN 0,0S ·  SANDBOX
 
- ◧ ▾ Example Viewer                                2 onderdelen    4,8 MB▌   Example Viewer · let op · naar Prullenmand
- ◼     Example Viewer.app                                          4,1 MB▌   Example Viewer 1.0 · com.example.viewer ·
- ·     Group Containers/EXAMPLE123.com.example.suite      BLIJFT   717 kB▌   /sandbox/Applications/Exampl
-                                                                         ▌   e Viewer.app.
-                                                                         ▌   Instellingen, aanmeldingen en gegevens in
-                                                                         ▌   deze mappen gaan ermee mee.
-                                                                         ▌   /sandbox/Applications
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◧ ▾ Example Viewer                              2 onderdelen    4,8 MB    Example Viewer · let op · naar Prullenmand
+  ◼     Example Viewer.app                                        4,1 MB    Example Viewer 1.0 · com.example.viewer ·
+  ·     Group Containers/EXAMPLE123.com.example.suite    BLIJFT   717 kB    /sandbox/Applications/Exampl
+                                                                            e Viewer.app.
+                                                                            Instellingen, aanmeldingen en gegevens in
+                                                                            deze mappen gaan ermee mee.
+                                                                            /sandbox/Applications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 4,1 MB   1 VAN 2 GEKOZEN
+   ≈ 4,1 MB   1 VAN 2 GEKOZEN
 
    space  kies   enter  uitklappen   /  filter   c  opruimen   ?  help
 

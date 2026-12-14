@@ -1,14 +1,14 @@
 
    BROOM  · DUPLICATE FILES                       SEARCHED IN 0.0S ·  SANDBOX
 
- ◻ ▾ 01 intro (hard link).flac · 2 copies of 5.3 MB            2 items    5.3 MB
- ·     ~/Music/01 intro (hard link).flac                          STAYS      0 B
- ◻     ~/Music/album (backup)/01 intro.flac                               5.3 MB
- ◻ ▾ 2025-return.pdf · 2 copies of 1.8 MB                      2 items    1.8 MB
- ·     ~/Documents/taxes/2025-return.pdf                          STAYS      0 B
- ◻     ~/Downloads/2025-return.pdf                                        1.8 MB
- ◻ ▾ Not searched                                               1 item       0 B
- ·     ~/Documents/scans                                      NO ACCESS      0 B
+  ◻ ▾ 01 intro (hard link).flac · 2 copies of 5.3 MB         2 items    5.3 MB
+  ·     ~/Music/01 intro (hard link).flac                       STAYS      0 B
+  ◻     ~/Music/album (backup)/01 intro.flac                            5.3 MB
+  ◻ ▾ 2025-return.pdf · 2 copies of 1.8 MB                   2 items    1.8 MB
+  ·     ~/Documents/taxes/2025-return.pdf                       STAYS      0 B
+  ◻     ~/Downloads/2025-return.pdf                                     1.8 MB
+  ◻ ▾ Not searched                                            1 item       0 B
+  ·     ~/Documents/scans                                   NO ACCESS      0 B
 ────────────────────────────────────────────────────────────────────────────────
   ~/Documents/scans
   No access. Grant Full Disk Access to your terminal in System Settings >
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 0 B   SELECTED 0 OF 7 EXTRA COPIES   ! 1 folder not searched: no access
+   ≈ 0 B   SELECTED 0 OF 7 EXTRA COPIES   ! 1 folder not searched: no access
 
    space  select   enter  open/close   s  smart select   c  to Trash   ?  help
 

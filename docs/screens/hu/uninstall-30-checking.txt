@@ -3,9 +3,9 @@
 
   15 ELEM ELLENŐRZÉSE   semmi sem változik a lemezen
 
-  ██▎█████████████████████████████████████████████████████████████████████
+  ██▍█████████████████████████████████████████████████████████████████████
 
-  0 elem belsejébe nézett a program, hogy ne vigyen velük olyat, aminek maradni…
+  0 elem belsejébe nézett a program, hogy ne vigyen velük olyat, aminek marad…
 
    esc  leállít
 

@@ -13,7 +13,7 @@
   02  Uygulama kaldırma
   03  Büyük ve eski dosyalar
   04  Yinelenen dosyalar
-      Birebir aynı dosyalar; her birinin bir kopyası kalır, diğerleri Çöp Sepet…
+      Birebir aynı dosyalar; her birinin bir kopyası kalır, diğerleri Çöp Sep…
   05  Başlangıç öğeleri
   06  Disk kullanımı
   07  Geri al

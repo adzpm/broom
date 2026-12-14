@@ -1,11 +1,11 @@
 
    BROOM  · UNDO                                            2 RUNS ·  SANDBOX
 
- ◻ ▾ 2026-12-14 12:00:26 · junk  NOTHING LEFT IN THE TRASH     2 items     25 MB
- ·     ~/Library/Appl…008030-000A51DA3C22802E                  RESTORED    15 MB
- ·     ~/Library/Appl…008030-001C29E82E38802E          NOT IN THE TRASH   9.2 MB
- ◻ ▸ 2026-12-14 12:00:15 · junk  NOTHING LEFT IN THE TRASH     2 items    3.5 MB
- ◻ ▸ Removed permanently                CANNOT BE RESTORED    21 items     83 MB
+  ◻ ▾ 2026-12-14 12:00:26 · …  NOTHING LEFT IN THE TRASH     2 items     25 MB
+  ·     ~/Library/Appl…008030-000A51DA3C22802E               RESTORED    15 MB
+  ·     ~/Library/Appl…008030-001C29E82E38802E       NOT IN THE TRASH   9.2 MB
+  ◻ ▸ 2026-12-14 12:00:15 · …  NOTHING LEFT IN THE TRASH     2 items    3.5 MB
+  ◻ ▸ Removed permanently             CANNOT BE RESTORED    21 items     83 MB
 
 
 
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 0 B   SELECTED 0 OF 0 THAT CAN BE RESTORED
+   ≈ 0 B   SELECTED 0 OF 0 THAT CAN BE RESTORED
 
    space  select   enter  expand   u  restore selected   ?  help
 

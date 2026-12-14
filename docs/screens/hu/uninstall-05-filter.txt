@@ -1,10 +1,10 @@
 
    BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA               11 ALKALMAZÁS ·  HOMOKOZÓ
 
-  ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
-  Example                   —                20 kB  —
-  Example Editor            4.2.1            22 MB  2026-11-30
-  Example Viewer            1.0             4,1 MB  —
+  ALKALMAZÁS              VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
+  Example                 —                20 kB  —
+  Example Editor          4.2.1            22 MB  2026-11-30
+  Example Viewer          1.0             4,1 MB  —
 
 
 
@@ -18,7 +18,7 @@
   Az enter megmutatja, mi kerülne a Kukába. Semmi sem törlődik, amíg meg nem
   erősíti.
 ────────────────────────────────────────────────────────────────────────────────
- / example
+  / example
 
    enter  szűrő megtartása   esc  szűrő törlése
 

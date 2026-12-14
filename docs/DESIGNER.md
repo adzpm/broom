@@ -93,9 +93,9 @@ how it maps onto lipgloss.
 | Big number | `internal/ui/big.go`: `Theme.Big` | the sign, the digits, the unit |
 | Progress lane | `internal/ui/lane.go`: `Theme.Lane` | the bar and the track |
 | Big buttons | `internal/ui/theme.go`: `Theme.Buttons` | each button, framed, and its label |
-| Totals | `internal/ui/flow_view.go`: `Flow.totalsLines` | the rule, the size chip, the count, the filter |
+| Totals | `internal/ui/flow_view.go`: `Flow.totalsLines` | the rule; after the margin the size chip, the count, the filter |
 | Rule | `internal/ui/theme.go`: `Theme.Line` | the line |
-| Tree list | `internal/ui/tree_view.go`: `Tree.View`, `Tree.renderRow` | a row each, of three kinds (group row, list row, cursor row in the band): margin, checkbox, indent, marker, label; badge, count and size at the right edge |
+| Tree list | `internal/ui/tree_view.go`: `Tree.View`, `Tree.renderRow` | a row each, of three kinds (group row, list row, cursor row in the band): the margin of two cells, checkbox, indent, marker, label; badge, count and size at the right margin |
 | Module menu | `internal/shell/home.go`: `App.moduleLines`, `App.band`, `App.bandUnder` | a module a row: number and title; the chosen one a band of two rows |
 | Settings rows | `internal/settings/view.go`: `Screen.viewMain` | a setting a row: label and value; the chosen one in the band |
 | Cursor band | `internal/ui/theme.go`: `Theme.Selected` | the row under the cursor of a list that is not a tree |

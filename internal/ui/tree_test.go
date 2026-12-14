@@ -281,13 +281,14 @@ func TestTreeViewReadsWithoutColor(t *testing.T) {
 
 	lines := strings.Split(stripANSI(tree.View()), "\n")
 
-	assert.Contains(t, lines[0], " ◧ ▾ Alpha")
-	assert.Contains(t, lines[1], "▶◧   ▾ Caches", "the cursor is a mark, a mixed group a half box")
-	assert.Contains(t, lines[2], " ◼       a1")
-	assert.Contains(t, lines[3], " ◻       a2")
+	assert.True(t, strings.HasPrefix(lines[0], "  ◧ ▾ Alpha"), "a row starts after the margin of two cells: %q", lines[0])
+	assert.True(t, strings.HasPrefix(lines[1], "▶ ◧   ▾ Caches"),
+		"the cursor is a mark in the margin, a mixed group a half box: %q", lines[1])
+	assert.True(t, strings.HasPrefix(lines[2], "  ◼       a1"), lines[2])
+	assert.True(t, strings.HasPrefix(lines[3], "  ◻       a2"), lines[3])
 	assert.Regexp(t, `a3\s+IN USE    300 B$`, strings.TrimRight(lines[4], " "), "a badge stands against the size")
-	assert.Regexp(t, `^ ·       a4\s+NO ACCESS    400 B$`, strings.TrimRight(lines[5], " "), "a disabled leaf has no box")
-	assert.Contains(t, lines[6], " ◼   ▸ Logs")
+	assert.Regexp(t, `^  ·       a4\s+NO ACCESS    400 B$`, strings.TrimRight(lines[5], " "), "a disabled leaf has no box")
+	assert.True(t, strings.HasPrefix(lines[6], "  ◼   ▸ Logs"), lines[6])
 	assert.Regexp(t, `Caches\s+4 items\s+1\.0 kB$`, strings.TrimRight(lines[1], " "))
 	assert.Regexp(t, `a1\s+100 B$`, strings.TrimRight(lines[2], " "))
 }

@@ -1,12 +1,12 @@
 
    BROOM  · DUPLIKÁLT FÁJLOK                 KERESVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◻ ▾ IMG_0412.heic · 5 másolat, 3,2 MB                          5 elem     13 MB
- ◻     ~/Documents/scans/IMG_0412.heic                                    3,2 MB
- ◻     ~/Downloads/IMG_0412.heic                                          3,2 MB
- ·     ~/Pictures/2023/IMG_0412.heic                              MARAD   0 bájt
- ◻     ~/Pictures/favorites/IMG_0412.heic               CÍMKÉK ELTÉRNEK   3,2 MB
- ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
+  ◻ ▾ IMG_0412.heic · 5 másolat, 3,2 MB                       5 elem     13 MB
+  ◻     ~/Documents/scans/IMG_0412.heic                                 3,2 MB
+  ◻     ~/Downloads/IMG_0412.heic                                       3,2 MB
+  ·     ~/Pictures/2023/IMG_0412.heic                           MARAD   0 bájt
+  ◻     ~/Pictures/favorites/IMG_0412.heic            CÍMKÉK ELTÉRNEK   3,2 MB
+  ◻     ~/Pictures/unsorted/IMG_0412.heic                               3,2 MB
 
 
 ────────────────────────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@
     felesleg  2026-12-14  2026-12-14  ~/Pictures/favorites/IMG_0412.heic
     felesleg  2026-12-14  2026-12-14  ~/Pictures/unsorted/IMG_0412.heic
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 56 MB   8 FELESLEGES MÁSOLATBÓL 4 KIJELÖLVE   szűrő: img_0412 (esc törli)
+   ≈ 56 MB   8 FELESLEGES MÁSOLATBÓL 4 KIJELÖLVE   szűrő: img_0412 (esc törli)
 
-   space  kijelölés   enter  ezt megtartani   s  okos kijelölés   c  Kukába   ?…
+   space  kijelölés   enter  ezt megtartani   s  okos kijelölés   c  Kukába  …
 

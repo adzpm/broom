@@ -1,8 +1,8 @@
 
    BROOM  · NAGY ÉS RÉGI FÁJLOK  TÍPUS SZERINT, A LEGNAGYOBB ELÖL ·  HOMOKOZÓ
 
- ◻ ▾ Videó                                                      1 elem    126 MB
- ◻        ma  ~/Desktop/Screen Recording.mov                              126 MB
+  ◻ ▾ Videó                                                   1 elem    126 MB
+  ◻        ma  ~/Desktop/Screen Recording.mov                           126 MB
 
 
 
@@ -14,11 +14,11 @@
   Screen Recording.mov
   ~/Desktop
   Videó · 126 MB · Kukába kerül
-  Utoljára módosítva: ma, 2026. dec. 14.. A macOS-nek nincs későbbi feljegyzése
-  a megnyitásáról, ezért a kort a módosítás adja.
+  Utoljára módosítva: ma, 2026. dec. 14.. A macOS-nek nincs későbbi
+  feljegyzése a megnyitásáról, ezért a kort a módosítás adja.
   Ezért szerepel: nagy: legalább 100 MB. Módosítva: 2026. dec. 14..
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 bájt   KIJELÖLVE: 0 / 8   szűrő: screen rec (esc törli)
+   ≈ 0 bájt   KIJELÖLVE: 0 / 8   szűrő: screen rec (esc törli)
 
-   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet  …
+   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet…
 

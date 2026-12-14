@@ -14,7 +14,7 @@
   03  Büyük ve eski dosyalar
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri
-      Kendiliğinden başlayanlar: başlatma aracıları, daemon'lar ve oturum açma …
+      Kendiliğinden başlayanlar: başlatma aracıları, daemon'lar ve oturum açm…
   06  Disk kullanımı
   07  Geri al
 

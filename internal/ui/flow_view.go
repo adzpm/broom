@@ -18,11 +18,15 @@ import (
 const (
 	// wideLayout is the width from which details sit beside the tree.
 	wideLayout = 118
-	// sideWidth is the width of the details pane in the wide layout.
+	// sideWidth is the width of the details pane in the wide layout,
+	// its margins included.
 	sideWidth = 46
 	// detailRows is the height of the details pane below the tree.
 	detailRows = 6
-	// margin is the left indent of text blocks.
+	// margin is the margin of every screen, at the left and at the
+	// right: text, rows, chips and panes stand two cells in from the
+	// edge. Only what runs across (a rule, the cursor's band) goes
+	// from edge to edge.
 	margin = "  "
 )
 
@@ -136,24 +140,15 @@ func (f *Flow) viewReview() string {
 	bottom := f.totalsLines()
 
 	if f.width >= wideLayout {
-		// One column for the brand stripe and one for the gap after it.
-		const sideText = sideWidth - 2
-
-		treeWidth := f.width - sideWidth - 1
+		// The tree and the details stand side by side, each inside its
+		// own margins: those are all that sets them apart.
 		bodyHeight := f.height - len(bottom)
 
-		f.tree.SetSize(treeWidth, bodyHeight)
+		f.tree.SetSize(f.width-sideWidth, bodyHeight)
 
-		side := strings.Split(Box(f.paneLines(sideText), sideText, bodyHeight), "\n")
-		tree := strings.Split(f.tree.View(), "\n")
-		lines := make([]string, 0, f.height)
+		body := JoinHorizontal(f.tree.View(), Box(f.paneLines(sideWidth), sideWidth, bodyHeight))
 
-		for i := range bodyHeight {
-			stripe := th.Grad("▌", float64(i)/float64(max(bodyHeight, 1))*stripeSpan)
-			lines = append(lines, tree[i]+stripe+" "+side[i])
-		}
-
-		return Box(append(lines, bottom...), f.width, f.height)
+		return Box(append(strings.Split(body, "\n"), bottom...), f.width, f.height)
 	}
 
 	// The separator and the totals are fixed; the tree and the details
@@ -176,10 +171,6 @@ func (f *Flow) viewReview() string {
 	return Box(append(lines, bottom...), f.width, f.height)
 }
 
-// stripeSpan is how much of the ramp the stripe beside the tree runs
-// through, top to bottom.
-const stripeSpan = 0.5
-
 // wrapped wraps text into lines after the margin, in one style.
 func wrapped(text string, width int, style lipgloss.Style) []string {
 	lines := Wrap(text, width)
@@ -200,7 +191,7 @@ func (f *Flow) totalsLines() []string {
 	rule := th.Faint.Render(strings.Repeat("▔", max(f.width, 0)))
 
 	if f.filtering {
-		return []string{rule, " " + f.filter.View()}
+		return []string{rule, margin + f.filter.View()}
 	}
 
 	checked, total, _, _ := f.tree.Totals()
@@ -215,13 +206,13 @@ func (f *Flow) totalsLines() []string {
 		chip += th.Hot.Render(strings.Repeat("◂", int(math.Ceil(bump*bumpKicks))))
 	}
 
-	line := " " + chip + "  " + th.Label(i18n.T("flow.selected_of", "checked", checked, "total", total), th.Title)
+	line := chip + "  " + th.Label(i18n.T("flow.selected_of", "checked", checked, "total", total), th.Title)
 
 	if filter := f.tree.Filter(); filter != "" {
 		line += th.Muted.Render("   "+i18n.T("flow.filter")+" ") + filter + th.Muted.Render(" "+i18n.T("flow.esc_clears"))
 	}
 
-	return []string{rule, line}
+	return []string{rule, margin + Fit(line, f.textWidth())}
 }
 
 // How the chip of the total kicks when the selection changes: its
@@ -232,7 +223,7 @@ const (
 )
 
 // details describes the node under the cursor, for a pane of the
-// given width.
+// given width: its lines stand inside the pane's margins.
 func (f *Flow) details(width int) []string {
 	th := f.theme
 
@@ -244,7 +235,7 @@ func (f *Flow) details(width int) []string {
 	var lines []string
 
 	add := func(text string) {
-		for _, l := range Wrap(text, width-len(margin)) {
+		for _, l := range Wrap(text, width-len(margin)-len(margin)) {
 			lines = append(lines, margin+l)
 		}
 	}

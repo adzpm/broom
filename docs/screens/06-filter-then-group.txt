@@ -1,10 +1,10 @@
 
    BROOM  · JUNK CLEANUP                           SCANNED IN 0.0S ·  SANDBOX
 
- ◼ ▾ System junk                                               2 items    5.3 MB
- ◼   ▾ Trash                                       CAUTION     2 items    5.3 MB
- ◼       old-installer.dmg                                                5.3 MB
- ◼       notes.txt                                                        8.2 kB
+  ◼ ▾ System junk                                            2 items    5.3 MB
+  ◼   ▾ Trash                                    CAUTION     2 items    5.3 MB
+  ◼       old-installer.dmg                                             5.3 MB
+  ◼       notes.txt                                                     8.2 kB
 
 
 
@@ -18,7 +18,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 88 MB   SELECTED 23 OF 39   filter: trash (esc clears)
+   ≈ 88 MB   SELECTED 23 OF 39   filter: trash (esc clears)
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

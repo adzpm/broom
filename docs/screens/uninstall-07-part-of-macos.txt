@@ -1,8 +1,8 @@
 
    BROOM  · UNINSTALL APPLICATIONS                 11 APPLICATIONS ·  SANDBOX
 
-  APPLICATION           VERSION           SIZE  LAST USED                 STATUS
-  Safari                18.0                 —  —                  PART OF MACOS
+  APPLICATION         VERSION           SIZE  LAST USED                 STATUS
+  Safari              18.0                 —  —                  PART OF MACOS
 
 
 
@@ -18,7 +18,7 @@
   Part of macOS: it lives on the system volume.
 
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 0 B   1 APPLICATION   sorted by name   filter: safari (esc clears)
+   ≈ 0 B   1 APPLICATION   sorted by name   filter: safari (esc clears)
 
    enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help
 

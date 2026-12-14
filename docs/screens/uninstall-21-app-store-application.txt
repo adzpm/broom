@@ -1,9 +1,9 @@
 
    BROOM  · UNINSTALL › NOTES PLUS                 SCANNED IN 0.0S ·  SANDBOX
 
- ◼ ▾ Notes Plus                                                2 items    7.7 MB
- ◼     Notes Plus.app                                                     6.2 MB
- ◼     Containers/com.vendor.notesplus                                    1.5 MB
+  ◼ ▾ Notes Plus                                             2 items    7.7 MB
+  ◼     Notes Plus.app                                                  6.2 MB
+  ◼     Containers/com.vendor.notesplus                                 1.5 MB
 
 
 
@@ -18,7 +18,7 @@
   Settings, sign-ins and data stored in these folders go with it.
   ~/Library/Containers
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 7.7 MB   SELECTED 2 OF 2
+   ≈ 7.7 MB   SELECTED 2 OF 2
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

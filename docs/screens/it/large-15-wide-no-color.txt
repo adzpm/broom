@@ -1,36 +1,36 @@
 
    BROOM  · FILE GRANDI E VECCHI                                                  PER TIPO, DAL PIÙ GRANDE ·  SANDBOX
 
- ◻ ▾ Video                                           1 elemento    252 MB▌   Holiday 2019 (same file).mov
-▶◻      6,9a  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
-                                                                         ▌   Video · 252 MB · va nel Cestino
-                                                                         ▌   Questo file ha 2 nomi (hard link).
-                                                                         ▌   Spostare questo nel Cestino non libera
-                                                                         ▌   spazio finché ne resta un altro.
-                                                                         ▌   Aperto l'ultima volta 6,9 anni fa, 15 gen
-                                                                         ▌   2020, secondo quanto registrato da macOS.
-                                                                         ▌   Elencato come grande: almeno 100 MB, e
-                                                                         ▌   vecchio: non aperto da 1 anno o più.
-                                                                         ▌   Modificato il 15 gen 2020.
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◻ ▾ Video                                         1 elemento    252 MB    Holiday 2019 (same file).mov
+▶ ◻      6,9a  ~/Movies/Holiday 2019 (same file).mov              252 MB    ~/Movies
+                                                                            Video · 252 MB · va nel Cestino
+                                                                            Questo file ha 2 nomi (hard link).
+                                                                            Spostare questo nel Cestino non libera
+                                                                            spazio finché ne resta un altro.
+                                                                            Aperto l'ultima volta 6,9 anni fa, 15 gen
+                                                                            2020, secondo quanto registrato da macOS.
+                                                                            Elencato come grande: almeno 100 MB, e
+                                                                            vecchio: non aperto da 1 anno o più.
+                                                                            Modificato il 15 gen 2020.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 byte   SELEZIONATI 0 DI 8   filtro: holiday (esc lo azzera)
+   ≈ 0 byte   SELEZIONATI 0 DI 8   filtro: holiday (esc lo azzera)
 
    space  seleziona   /  filtra   c  pulisci selezione   s  ordina   v  vista   ?  aiuto
 

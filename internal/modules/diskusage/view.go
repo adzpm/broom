@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	// margin is the left indent of text blocks.
+	// margin is the margin of the screen, at the left and the right.
 	margin = "  "
 	// sizeColumn fits "≥ 999.9 GB".
 	sizeColumn = 10
@@ -75,16 +75,20 @@ func (s *Screen) viewPick() []string {
 				"capacity", i18n.Bytes(vol.Capacity))
 		}
 
-		title := margin + th.Title.Render(i18n.Text(p.Title)) + th.Muted.Render("  "+where)
+		// A place's own lines end before the right margin; only the
+		// band of the chosen one runs to the edge.
+		title := margin + ui.Fit(th.Title.Render(i18n.Text(p.Title))+th.Muted.Render("  "+where), s.textWidth())
 		if i == band {
 			title = th.Selected(title, s.width)
 		}
 
-		lines = append(lines,
-			title,
-			margin+margin+th.Muted.Render(i18n.Text(p.Note)),
-			"",
-		)
+		lines = append(lines, title)
+
+		for _, l := range ui.Wrap(i18n.Text(p.Note), max(s.textWidth()-len(margin), 1)) {
+			lines = append(lines, margin+margin+th.Muted.Render(l))
+		}
+
+		lines = append(lines, "")
 	}
 
 	return lines
@@ -121,9 +125,10 @@ func (s *Screen) viewBrowse() []string {
 	d := s.dir
 
 	lines := []string{
-		" " + s.breadcrumb(s.width-len(margin)),
-		" " + th.Band(" "+sizeText(d.Size, d.Unread > 0)+" ", 0) +
+		margin + s.breadcrumb(s.textWidth()),
+		margin + ui.Fit(th.Band(" "+sizeText(d.Size, d.Unread > 0)+" ", 0)+
 			th.Muted.Render(" · "+i18n.T("diskusage.sorted_by", "items", items(d.Items), "order", s.order.String())),
+			s.textWidth()),
 		th.Line(s.width),
 	}
 
@@ -189,8 +194,6 @@ func (s *Screen) barWidth() int {
 func (s *Screen) renderRow(r Row, current bool, total int64) string {
 	th := s.theme
 
-	cursor := "  "
-
 	size := rowSize(r)
 	bar := th.Bar(s.barWidth(), 0)
 
@@ -215,12 +218,12 @@ func (s *Screen) renderRow(r Row, current bool, total int64) string {
 		mark = i18n.T("diskusage.excluded")
 	}
 
-	left := cursor + padLeft(size, sizeColumn) + "  " + padLeft(pct, percentColumn) + "  " + bar + "  "
+	left := margin + padLeft(size, sizeColumn) + "  " + padLeft(pct, percentColumn) + "  " + bar + "  "
 
-	room := s.width - ui.StringWidth(left)
+	room := s.width - ui.StringWidth(left) - len(margin)
 
-	// The mark stands at the right edge; the name gives way to it, and
-	// a mark too long for the row keeps its beginning and its end.
+	// The mark stands at the right margin; the name gives way to it,
+	// and a mark too long for the row keeps its beginning and its end.
 	if mark != "" {
 		mark = "  " + ui.FitMiddle("["+mark+"]", max(room-minLabel, 1))
 		room -= ui.StringWidth(mark)
@@ -284,7 +287,7 @@ func (s *Screen) messageLines() []string {
 		style = th.Bad
 	}
 
-	wrapped := ui.Wrap(text, s.width-1)
+	wrapped := ui.Wrap(text, s.textWidth())
 	out := make([]string, 0, messageRows)
 
 	for i, l := range wrapped[:min(len(wrapped), messageRows)] {
@@ -292,7 +295,7 @@ func (s *Screen) messageLines() []string {
 			l = strings.Join(wrapped[i:], " ")
 		}
 
-		out = append(out, " "+style.Render(ui.Fit(l, s.width-1)))
+		out = append(out, margin+style.Render(ui.Fit(l, s.textWidth())))
 	}
 
 	return out
@@ -339,7 +342,7 @@ func (s *Screen) volumeLine() string {
 		return ""
 	}
 
-	return " " + s.theme.Muted.Render(ui.Fit(volumeLine(s.vol), s.width-1))
+	return margin + s.theme.Muted.Render(ui.Fit(volumeLine(s.vol), s.textWidth()))
 }
 
 func (s *Screen) noteLine() string {
@@ -347,8 +350,8 @@ func (s *Screen) noteLine() string {
 		return ""
 	}
 
-	return " " + s.theme.Muted.Render(ui.Fit(
-		i18n.T("diskusage.apfs_short"), s.width-1))
+	return margin + s.theme.Muted.Render(ui.Fit(
+		i18n.T("diskusage.apfs_short"), s.textWidth()))
 }
 
 func padLeft(text string, width int) string {

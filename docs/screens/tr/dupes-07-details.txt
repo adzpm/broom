@@ -1,14 +1,14 @@
 
    BROOM  · YİNELENEN DOSYALAR              0,0 SN'DE ARANDI ·  KORUMALI ALAN
 
- ◻ ▾ trip-2024.mov · 25 MB boyutunda 3 kopya                     3 öğe     49 MB
- ◻     ~/Desktop/old stuff/trip-2024 copy.mov                              25 MB
- ◻     ~/Downloads/trip-2024 (1).mov                                       25 MB
- ·     ~/Movies/trip-2024.mov                                     KALIR   0 bayt
- ◻ ▾ IMG_0412.heic · 3,2 MB boyutunda 5 kopya                    5 öğe     13 MB
- ◻     ~/Documents/scans/IMG_0412.heic                                    3,2 MB
- ◻     ~/Downloads/IMG_0412.heic                                          3,2 MB
- ·     ~/Pictures/2023/IMG_0412.heic                              KALIR   0 bayt
+  ◻ ▾ trip-2024.mov · 25 MB boyutunda 3 kopya                  3 öğe     49 MB
+  ◻     ~/Desktop/old stuff/trip-2024 copy.mov                           25 MB
+  ◻     ~/Downloads/trip-2024 (1).mov                                    25 MB
+  ·     ~/Movies/trip-2024.mov                                  KALIR   0 bayt
+  ◻ ▾ IMG_0412.heic · 3,2 MB boyutunda 5 kopya                 5 öğe     13 MB
+  ◻     ~/Documents/scans/IMG_0412.heic                                 3,2 MB
+  ◻     ~/Downloads/IMG_0412.heic                                       3,2 MB
+  ·     ~/Pictures/2023/IMG_0412.heic                           KALIR   0 bayt
 ────────────────────────────────────────────────────────────────────────────────
   25 MB boyutunda 3 aynı kopya · diğerlerini taşımak ≈ 49 MB boşaltır (tahmin)
            oluşturma   değiştirme  yol
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 0 bayt   8 FAZLA KOPYADAN 0 SEÇİLDİ
+   ≈ 0 bayt   8 FAZLA KOPYADAN 0 SEÇİLDİ
 
-   space  seç   enter  bunu koru   s  akıllı seçim   c  Çöp Sepeti'ne   ?  yard…
+   space  seç   enter  bunu koru   s  akıllı seçim   c  Çöp Sepeti'ne   ?  ya…
 

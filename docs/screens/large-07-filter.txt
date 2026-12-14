@@ -1,24 +1,24 @@
 
    BROOM  · LARGE AND OLD FILES                    SCANNED IN 0.0S ·  SANDBOX
 
- ◻ ▾ Video                                                      1 item     15 MB
- ◻      3.7y  ~/Downloads/[draft] cut*.mp4                                 15 MB
- ◻ ▾ Disk image                                                 1 item    157 MB
- ◻      2.5y  ~/Downloads/ubuntu-24.04-desktop.iso                        157 MB
- ◻ ▾ Installer                                                  1 item    115 MB
- ◻     today  ~/Downloads/Zoom.pkg                                        115 MB
+  ◻ ▾ Video                                                   1 item     15 MB
+  ◻      3.7y  ~/Downloads/[draft] cut*.mp4                              15 MB
+  ◻ ▾ Disk image                                              1 item    157 MB
+  ◻      2.5y  ~/Downloads/ubuntu-24.04-desktop.iso                     157 MB
+  ◻ ▾ Installer                                               1 item    115 MB
+  ◻     today  ~/Downloads/Zoom.pkg                                     115 MB
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
   Video
   3 files, 392 MB
-  Files at least 100 MB, or not opened or changed for 1 year and at least 10 MB.
-  Press t to change the limits.
+  Files at least 100 MB, or not opened or changed for 1 year and at least 10
+  MB. Press t to change the limits.
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
- / downloads
+  / downloads
 
    enter  keep filter   esc  clear filter
 

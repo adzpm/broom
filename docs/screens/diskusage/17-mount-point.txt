@@ -1,10 +1,10 @@
 
    BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
- /sandbox › Volumes
-  0 B  · 2 items · sorted by name
+  /sandbox › Volumes
+   0 B  · 2 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
-           -          ────────────────  BroomTestVol/             [other volume]
+           -          ────────────────  BroomTestVol/           [other volume]
 
 
 
@@ -16,9 +16,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Another volume is mounted here; it is not counted. Press o to measure it.
- Volume: 494 GB, 373 GB used, 122 GB available (apfs)
- APFS: approximate totals. Purgeable space and snapshots are not shown.
+  Another volume is mounted here; it is not counted. Press o to measure it.
+  Volume: 494 GB, 377 GB used, 117 GB available (apfs)
+  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
    enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
 

@@ -1,8 +1,8 @@
 
    BROOM  · LEMEZHASZNÁLAT                                                          MEGMÉRVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ~
-  1,3 GB  · 341 elem · rendezés: méret
+  ~
+   1,3 GB  · 341 elem · rendezés: méret
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       348 MB   25.9%  ━━━━━━╸─────────────────  Downloads/
       301 MB   22.4%  ━━━━━╸──────────────────  Movies/
@@ -28,9 +28,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 8 elem · az enter megnyitja
- Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
- APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek nem látszanak.
+  8 elem · az enter megnyitja
+  Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
+  APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek nem látszanak.
 
    enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  súgó
 

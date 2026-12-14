@@ -1,36 +1,36 @@
 
    BROOM  · LIMPEZA DE LIXO                                                            VERIFICADO EM 0,0S ·  SIMULADO
 
- ◻ ▾ Lixo do sistema                                     1 item    5,3 MB▌   Lixo · cuidado · removido definitivamente
- ◻   ▾ Lixo                                 CUIDADO      1 item    5,3 MB▌   ~/.Trash/old-installer.dmg
-▶◻       old-installer.dmg                                         5,3 MB▌   Depois que o Lixo é esvaziado, os itens
-                                                                         ▌   não podem mais ser recolocados.
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◻ ▾ Lixo do sistema                                   1 item    5,3 MB    Lixo · cuidado · removido definitivamente
+  ◻   ▾ Lixo                               CUIDADO      1 item    5,3 MB    ~/.Trash/old-installer.dmg
+▶ ◻       old-installer.dmg                                       5,3 MB    Depois que o Lixo é esvaziado, os itens
+                                                                            não podem mais ser recolocados.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 83 MB   MARCADOS 21 DE 39   filtro: old-installer (esc limpa)
+   ≈ 83 MB   MARCADOS 21 DE 39   filtro: old-installer (esc limpa)
 
    space  marcar   enter  expandir   /  filtrar   c  limpar marcados   ?  ajuda
 

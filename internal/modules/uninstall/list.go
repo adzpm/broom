@@ -190,7 +190,8 @@ func (s *screen) View(width, height int) string {
 func (s *screen) nameColumn() int {
 	const gaps = 4
 
-	rest := len(margin) + versionColumn + sizeColumn + usedColumn + s.statusColumn() + gaps*columnGap
+	// A margin at each side: the status ends where the right one starts.
+	rest := len(margin) + versionColumn + sizeColumn + usedColumn + s.statusColumn() + gaps*columnGap + len(margin)
 
 	return max(s.width-rest, minNameColumn)
 }
@@ -200,14 +201,14 @@ func (s *screen) header() string {
 
 	up := s.theme.Upper
 
-	return s.theme.Muted.Render(ui.Fit(margin+ui.Fit(up(i18n.T("uninstall.col_application")), s.nameColumn())+gap+
+	return s.theme.Muted.Render(ui.FitRow(margin+ui.Fit(up(i18n.T("uninstall.col_application")), s.nameColumn())+gap+
 		ui.Fit(up(i18n.T("uninstall.col_version")), versionColumn)+gap+
 		padLeft(up(i18n.T("uninstall.col_size")), sizeColumn)+gap+
 		ui.Fit(up(i18n.T("uninstall.col_last_used")), usedColumn)+gap+
 		padLeft(up(i18n.T("uninstall.col_status")), s.statusColumn()), s.width))
 }
 
-// statusColumn is the width of the status column, at the right edge:
+// statusColumn is the width of the status column, at the right margin:
 // as wide as the longest status of the language, so that none is cut.
 func (s *screen) statusColumn() int {
 	up := s.theme.Upper
@@ -248,7 +249,7 @@ func (s *screen) row(a *app, current bool) string {
 		used = t.In(s.deps.Env.Now().Location()).Format(time.DateOnly)
 	}
 
-	// The status stands at the right edge.
+	// The status stands at the right margin.
 	line := margin + name + gap + ui.Fit(cmp.Or(a.version, unknown), versionColumn) + gap +
 		padLeft(size, sizeColumn) + gap + ui.Fit(used, usedColumn) + gap + padLeft(s.status(a), s.statusColumn())
 
@@ -256,7 +257,7 @@ func (s *screen) row(a *app, current bool) string {
 		return th.Selected(line, s.width)
 	}
 
-	return ui.Fit(line, s.width)
+	return ui.FitRow(line, s.width)
 }
 
 // status is the short remark at the end of a row. A word says it; the
@@ -314,7 +315,7 @@ func (s *screen) details() []string {
 		remark = i18n.T("uninstall.remark_app_store")
 	}
 
-	lines := []string{margin + ui.FitMiddle(where, s.width-len(margin))}
+	lines := []string{margin + ui.FitMiddle(where, s.width-len(margin)-len(margin))}
 
 	for _, l := range ui.Wrap(remark, s.width-len(margin)-len(margin)) {
 		lines = append(lines, margin+l)
@@ -329,7 +330,7 @@ func (s *screen) totals() string {
 	th := s.theme
 
 	if s.filtering {
-		return " " + s.filter.View()
+		return margin + s.filter.View()
 	}
 
 	var total int64
@@ -339,7 +340,7 @@ func (s *screen) totals() string {
 		total += n
 	}
 
-	line := " " + th.Band(" ≈ "+i18n.Bytes(total)+" ", 0) + "  " +
+	line := th.Band(" ≈ "+i18n.Bytes(total)+" ", 0) + "  " +
 		th.Label(i18n.N("uninstall.applications", len(s.rows)), th.Title)
 
 	if s.measuring {
@@ -352,7 +353,7 @@ func (s *screen) totals() string {
 		line += th.Muted.Render("   "+i18n.T("flow.filter")+" ") + filter + th.Muted.Render(" "+i18n.T("flow.esc_clears"))
 	}
 
-	return line
+	return margin + ui.Fit(line, s.width-len(margin)-len(margin))
 }
 
 // padLeft right-aligns s in a column of the given width.

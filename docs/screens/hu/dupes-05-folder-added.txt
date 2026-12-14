@@ -20,5 +20,5 @@
   ~/Library/Application Support: mappa, amelyből a broom egy másik része
   elemeket visz a Kukába (az eltávolító, amit egy alkalmazás ott hagyott; a
 
-   enter  keresés   a  mappa hozzáadása   d  mappa elvétele   -/+  méret   ?  s…
+   enter  keresés   a  mappa hozzáadása   d  mappa elvétele   -/+  méret   ? …
 

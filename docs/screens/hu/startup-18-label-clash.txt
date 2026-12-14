@@ -1,10 +1,10 @@
 
    BROOM  · INDÍTÁSI ELEMEK      24 ELEM · BEOLVASVA 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◻ ▾ Saját indítóügynökök                                                 1 elem
- ·     com.example.cloud                                            CÍMKEÜTKÖZÉS
- · ▾ Indítóügynökök minden felhasználónak                                 1 elem
- ·     com.example.cloud                                                     FUT
+  ◻ ▾ Saját indítóügynökök                                              1 elem
+  ·     com.example.cloud                                         CÍMKEÜTKÖZÉS
+  · ▾ Indítóügynökök minden felhasználónak                              1 elem
+  ·     com.example.cloud                                                  FUT
 
 
 
@@ -18,7 +18,7 @@
   Indítóelemek és bővítmények (az o megnyitja).
 
 ────────────────────────────────────────────────────────────────────────────────
- 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon   s…
+  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon …
 
-   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ?…
+   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek  …
 

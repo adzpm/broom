@@ -1,36 +1,36 @@
 
    BROOM  · अनइंस्टॉल › EXAMPLE VIEWER                                                       0.0 सेकंड में स्कैन हुआ ·  सैंडबॉक्स
 
- ◧ ▾ Example Viewer                                      2 आइटम    4.8 MB▌   Example Viewer · सावधानी · रद्दी में जाएगा
- ◼     Example Viewer.app                                          4.1 MB▌   Example Viewer 1.0 · com.example.viewer ·
- ·     Group Containers/EXAMPLE123.com.example.suite        रहेगा   717 KB▌   /sandbox/Applications/Exampl
-                                                                         ▌   e Viewer.app.
-                                                                         ▌   इन फ़ोल्डरों में रखी सेटिंग, साइन-इन और डेटा इसके
-                                                                         ▌   साथ चले जाते हैं।
-                                                                         ▌   /sandbox/Applications
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◧ ▾ Example Viewer                                    2 आइटम    4.8 MB    Example Viewer · सावधानी · रद्दी में जाएगा
+  ◼     Example Viewer.app                                        4.1 MB    Example Viewer 1.0 · com.example.viewer ·
+  ·     Group Containers/EXAMPLE123.com.example.suite      रहेगा   717 KB    /sandbox/Applications/Exampl
+                                                                            e Viewer.app.
+                                                                            इन फ़ोल्डरों में रखी सेटिंग, साइन-इन और डेटा इसके
+                                                                            साथ चले जाते हैं।
+                                                                            /sandbox/Applications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 4.1 MB   2 में से 1 चुने गए
+   ≈ 4.1 MB   2 में से 1 चुने गए
 
    space  चुनें   enter  फैलाएँ   /  फ़िल्टर   c  चुने साफ़ करें   ?  सहायता
 

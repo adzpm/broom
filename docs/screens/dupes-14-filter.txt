@@ -1,12 +1,12 @@
 
    BROOM  · DUPLICATE FILES                       SEARCHED IN 0.0S ·  SANDBOX
 
- ◧ ▾ IMG_0412.heic · 5 copies of 3.2 MB                        5 items     13 MB
- ◼     ~/Documents/scans/IMG_0412.heic                                    3.2 MB
- ◼     ~/Downloads/IMG_0412.heic                                          3.2 MB
- ·     ~/Pictures/2023/IMG_0412.heic                              STAYS      0 B
- ◻     ~/Pictures/favorites/IMG_0412.heic                   TAGS DIFFER   3.2 MB
- ◼     ~/Pictures/unsorted/IMG_0412.heic                                  3.2 MB
+  ◧ ▾ IMG_0412.heic · 5 copies of 3.2 MB                     5 items     13 MB
+  ◼     ~/Documents/scans/IMG_0412.heic                                 3.2 MB
+  ◼     ~/Downloads/IMG_0412.heic                                       3.2 MB
+  ·     ~/Pictures/2023/IMG_0412.heic                           STAYS      0 B
+  ◻     ~/Pictures/favorites/IMG_0412.heic                TAGS DIFFER   3.2 MB
+  ◼     ~/Pictures/unsorted/IMG_0412.heic                               3.2 MB
 
 
 ────────────────────────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@
     extra  2026-12-14  2026-12-14  ~/Pictures/favorites/IMG_0412.heic
     extra  2026-12-14  2026-12-14  ~/Pictures/unsorted/IMG_0412.heic
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 66 MB   SELECTED 7 OF 8 EXTRA COPIES   filter: img_0412 (esc clears)
+   ≈ 66 MB   SELECTED 7 OF 8 EXTRA COPIES   filter: img_0412 (esc clears)
 
    space  select   enter  keep this   s  smart select   c  to Trash   ?  help
 

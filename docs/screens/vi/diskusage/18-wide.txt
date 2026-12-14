@@ -1,8 +1,8 @@
 
    BROOM  · DUNG LƯỢNG ĐĨA                                                            ĐÃ ĐO TRONG 0,0 GIÂY ·  HỘP CÁT
 
- ~
-  1,3 GB  · 341 mục · xếp theo dung lượng
+  ~
+   1,3 GB  · 341 mục · xếp theo dung lượng
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       348 MB   25.9%  ━━━━━━╸─────────────────  Downloads/
       301 MB   22.4%  ━━━━━╸──────────────────  Movies/
@@ -28,9 +28,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 8 mục · enter để mở
- Ổ đĩa: 494 GB, đã dùng 331 GB, còn trống 163 GB (apfs)
- APFS: tổng số xấp xỉ, không gồm dung lượng có thể xóa và ảnh chụp nhanh.
+  8 mục · enter để mở
+  Ổ đĩa: 494 GB, đã dùng 331 GB, còn trống 163 GB (apfs)
+  APFS: tổng số xấp xỉ, không gồm dung lượng có thể xóa và ảnh chụp nhanh.
 
    enter  mở mục   ⌫  lên một cấp   t  vào Thùng rác   s  sắp xếp   ?  trợ giúp
 

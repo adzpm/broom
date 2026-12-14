@@ -197,6 +197,10 @@ func (s *Screen) viewMain(width int) []string {
 		value := s.value(r)
 
 		if i == s.cursor && s.editing != nil {
+			// The field ends before the right margin: on a narrow
+			// screen it is as wide as the row leaves it.
+			s.editing.SetWidth(max(min(inputWidth, textWidth(width)-len(margin)-labelWidth-fieldFrame), 1))
+
 			value = "[" + s.editing.View() + "]"
 		} else if (r.kind == rowLanguage || r.kind == rowMotion) && i == s.cursor {
 			value = "‹ " + value + " ›"
@@ -221,6 +225,10 @@ func (s *Screen) viewMain(width int) []string {
 
 	return append(lines, s.feedback(width)...)
 }
+
+// fieldFrame is what a field takes besides its text: its two brackets
+// and the cell of the cursor after the text.
+const fieldFrame = 3
 
 // feedback is the line under the screen: why a change was not made.
 func (s *Screen) feedback(width int) []string {

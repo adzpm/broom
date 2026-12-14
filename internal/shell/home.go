@@ -9,8 +9,14 @@ import (
 	"github.com/adzpm/broom/internal/ui"
 )
 
-// indent is the left margin of text on the main and help screens.
+// indent is the margin of text on the main and help screens, at the
+// left and at the right.
 const indent = "  "
+
+// textWidth is the width left for text between the margins.
+func (a *App) textWidth() int {
+	return max(a.width-len(indent)-len(indent), 1)
+}
 
 // homeLines draws the main screen into height rows: the introduction,
 // the modules, and the configuration in force (what the facts of the
@@ -26,15 +32,15 @@ func (a *App) homeLines(height int) []string {
 	intro := make([]string, 0, len(a.modules)+1)
 	intro = append(intro, "", indent+th.Title.Render(lead)+" "+th.Muted.Render(note), "")
 
-	// The introduction wraps rather than runs off a narrow terminal.
-	if ui.StringWidth(intro[1]) > a.width {
+	// The introduction wraps rather than runs into the right margin.
+	if ui.StringWidth(intro[1]) > a.width-len(indent) {
 		intro = intro[:1]
 
-		for _, l := range ui.Wrap(lead, a.width-len(indent)) {
+		for _, l := range ui.Wrap(lead, a.textWidth()) {
 			intro = append(intro, indent+th.Title.Render(l))
 		}
 
-		for _, l := range ui.Wrap(note, a.width-len(indent)) {
+		for _, l := range ui.Wrap(note, a.textWidth()) {
 			intro = append(intro, indent+th.Muted.Render(l))
 		}
 
@@ -88,7 +94,7 @@ func (a *App) moduleLines(rows int) []string {
 		}
 
 		if more := a.more(i, end); more != "" {
-			line = ui.Fit(line, a.width-ui.StringWidth(more)-len(indent)) + " " + th.Muted.Render(more)
+			line = ui.Fit(line, a.width-ui.StringWidth(more)-len(indent)-1) + " " + th.Muted.Render(more)
 		}
 
 		lines = append(lines, line)
@@ -105,9 +111,12 @@ func (a *App) moduleLines(rows int) []string {
 // wipes in from the left when the cursor arrives, with a small
 // overshoot, and drifts slowly. The band goes on over the description
 // under it (bandUnder). Where colors are off the first cell, the
-// margin, is a pointer.
+// margin, is a pointer. A title or a description too long for the band
+// is cut before the right margin (ui.FitRow); one that fits the band to
+// the cell stays whole: a description written for the usual 80 columns
+// is not cut for two blank cells.
 func (a *App) band(num, title string) string {
-	text := a.theme.Point(ui.Fit(indent+num+"  "+title+"  ", a.bandWidth()))
+	text := a.theme.Point(ui.FitRow(indent+num+"  "+title, a.bandWidth()))
 
 	return a.theme.Band(ui.Truncate(text, a.bandReach(), ""), a.drift())
 }
@@ -115,7 +124,7 @@ func (a *App) band(num, title string) string {
 // bandUnder is the second row of the chosen module's band: its
 // description, under the title, in lighter type.
 func (a *App) bandUnder(description string) string {
-	text := ui.Fit(bandTitleAt+description, a.bandWidth())
+	text := ui.FitRow(bandTitleAt+description, a.bandWidth())
 
 	return a.theme.BandLight(ui.Truncate(text, a.bandReach(), ""), a.drift())
 }
@@ -180,17 +189,18 @@ func (a *App) configLines() []string {
 			"exclusions", i18n.N("home.config_exclusions", len(cfg.Exclude)),
 			"rules", i18n.N("home.config_rules_off", cfg.Off()))
 
-		for _, l := range ui.Wrap(text, max(a.width-len(indent), 1)) {
+		for _, l := range ui.Wrap(text, a.textWidth()) {
 			lines = append(lines, indent+th.Muted.Render(l))
 		}
 	}
 
 	for _, path := range cfg.Missing() {
-		lines = append(lines, indent+th.Warn.Render("! "+i18n.T("home.exclusion_missing", "path", a.deps.Env.Tilde(path))))
+		lines = append(lines, indent+th.Warn.Render(ui.Fit("! "+i18n.T("home.exclusion_missing", "path",
+			a.deps.Env.Tilde(path)), a.textWidth())))
 	}
 
 	for _, id := range cfg.Absent {
-		lines = append(lines, indent+th.Warn.Render("! "+i18n.T("home.rule_absent", "rule", id)))
+		lines = append(lines, indent+th.Warn.Render(ui.Fit("! "+i18n.T("home.rule_absent", "rule", id), a.textWidth())))
 	}
 
 	// What could not be read of the configuration, in plain sight:
@@ -200,11 +210,11 @@ func (a *App) configLines() []string {
 	for _, w := range cfg.Warnings() {
 		text := strings.TrimPrefix(i18n.Text(w), cfg.Path+": ")
 		text = strings.ReplaceAll(text, a.deps.Env.Home+"/", "~/")
-		lines = append(lines, indent+th.Warn.Render(ui.Fit("! "+text, max(a.width-len(indent), 1))))
+		lines = append(lines, indent+th.Warn.Render(ui.Fit("! "+text, a.textWidth())))
 	}
 
 	if cfg.Degraded() {
-		lines = append(lines, indent+th.Warn.Render(ui.Fit(i18n.T("home.config_degraded"), max(a.width-len(indent), 1))))
+		lines = append(lines, indent+th.Warn.Render(ui.Fit(i18n.T("home.config_degraded"), a.textWidth())))
 	}
 
 	return lines

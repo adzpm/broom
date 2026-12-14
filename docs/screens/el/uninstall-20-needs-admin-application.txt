@@ -1,10 +1,10 @@
 
    BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › LOCKED TOOL         ΣΑΡΩΣΗ ΣΕ 0,0Δ ·  ΔΟΚΙΜΑΣΤΙΚΟ
 
- ◻ ▾ Locked Tool      ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ     1 στοιχείο    4,1 KB
- ·     Preferences/com.vendor.lockedtool.plist                    ΜΕΝΕΙ   4,1 KB
- ◻ ▾ Χρειάζονται δικαιώματα διαχειριστή, δεν αφαιρούντ…     1 στοιχείο    2,1 MB
- ·     Locked Tool.app                ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ   2,1 MB
+  ◻ ▾ Locked Tool   ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ     1 στοιχείο    4,1 KB
+  ·     Preferences/com.vendor.lockedtool.plist                 ΜΕΝΕΙ   4,1 KB
+  ◻ ▾ Χρειάζονται δικαιώματα διαχειριστή, δεν αφαιρο…     1 στοιχείο    2,1 MB
+  ·     Locked Tool.app             ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ   2,1 MB
 
 
 
@@ -13,12 +13,12 @@
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · προσοχή · μετακινείται στον Κάδο
   Locked Tool 3.1 · com.vendor.lockedtool ·
-  /sandbox/Applications/Locked Tool.app. You have no right to move
-  it: it belongs to another user, usually root. Finder can move it to the Trash,
-  and asks for the password.
+  /sandbox/Applications/Locked Tool.app. You have no right to
+  move it: it belongs to another user, usually root. Finder can move it to the
+  Trash, and asks for the password.
   Οι ρυθμίσεις, οι συνδέσεις και τα δεδομένα που αποθηκεύονται σε αυτούς τους
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 byte   ΕΠΙΛΕΧΘΗΚΑΝ 0 ΑΠΟ 2
+   ≈ 0 byte   ΕΠΙΛΕΧΘΗΚΑΝ 0 ΑΠΟ 2
 
-   space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθεια
+   space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθ…
 

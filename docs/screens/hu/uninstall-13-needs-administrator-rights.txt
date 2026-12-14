@@ -1,8 +1,8 @@
 
    BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◻ ▾ Rendszergazdai jog kell, nem törlődik                      1 elem    4,1 kB
- ·     /Library/LaunchDaemons/com.example.edi…  RENDSZERGAZDAI JOG KELL   4,1 kB
+  ◻ ▾ Rendszergazdai jog kell, nem törlődik                   1 elem    4,1 kB
+  ·     /Library/LaunchDaemons/com.example.…  RENDSZERGAZDAI JOG KELL   4,1 kB
 
 
 
@@ -18,7 +18,7 @@
   administrator rights. broom does not use them csomagazonosítóval kezdődik.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: daemon (esc törli)
+   ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: daemon (esc törli)
 
-   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

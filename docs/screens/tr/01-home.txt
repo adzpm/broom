@@ -10,7 +10,7 @@
   Siz görüp onay vermeden hiçbir şey kaldırılmaz.
 
   01  Artık temizliği
-      Önbellekler, günlükler, Çöp Sepeti, tarayıcı verileri ve geliştirici artı…
+      Önbellekler, günlükler, Çöp Sepeti, tarayıcı verileri ve geliştirici ar…
   02  Uygulama kaldırma
   03  Büyük ve eski dosyalar
   04  Yinelenen dosyalar

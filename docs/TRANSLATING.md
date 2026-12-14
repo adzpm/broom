@@ -129,7 +129,7 @@ accents one):
 |---|---|
 | `keys.*` (the key hints of the footer) | about 16 cells; the footer of 80 columns shows five or six |
 | `shell.fact_*` (the labels of the masthead) | 10 |
-| `data.badge.*`, `uninstall.status_*` (badges in capitals, at the right edge of a row) | 16 |
+| `data.badge.*`, `uninstall.status_*` (badges in capitals, at the right margin of a row) | 16 |
 | `flow.answer_*`, `dupes.answer_move`, `undo.answer_restore`, `startup.answer_run`, `settings.answer_*` (buttons, in capitals) | 18 |
 | `flow.to_trash`, `flow.in_use`, `undo.new_name` (marks before a path) | 10 |
 | `cli.outcome.*`, `cli.clean.*` words of the first column | 13 |

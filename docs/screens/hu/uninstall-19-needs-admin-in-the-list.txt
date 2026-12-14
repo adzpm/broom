@@ -1,8 +1,8 @@
 
    BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA               11 ALKALMAZÁS ·  HOMOKOZÓ
 
-  ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
-  Locked Tool               3.1             2,1 MB  —             ADMIN JOG KELL
+  ALKALMAZÁS              VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
+  Locked Tool             3.1             2,1 MB  —             ADMIN JOG KELL
 
 
 
@@ -18,7 +18,7 @@
   Nincs joga áthelyezni: másik felhasználóé, általában a rooté. A Finder a
   Kukába teheti, és jelszót kér.
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 2,1 MB   1 ALKALMAZÁS   rendezés: név   szűrő: locked (esc törli)
+   ≈ 2,1 MB   1 ALKALMAZÁS   rendezés: név   szűrő: locked (esc törli)
 
    enter  megnyitás   /  szűrő   s  rendezés   o  maradékok   ?  súgó
 

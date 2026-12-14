@@ -6,19 +6,19 @@
   A kikapcsolt szabályt a broom soha nem ellenőrzi, és semmit sem töröl
   általa. Egy szabály kikapcsolása csak védelmet ad.
 
- ◼ ▾ Szemét eltakarítása                                                 50 elem
- ◼     Alkalmazások gyorsítótárai
- ◼     Alkalmazásnaplók
- ◼     Összeomlási és diagnosztikai jelentések
- ◼     Kuka
- ◼     Safari gyorsítótár
- ◼     Chrome gyorsítótár
- ◼     Chrome előzmények
- ◼     Chrome sütik
- ◼     Chrome munkamenetek
- ◼     Edge gyorsítótár
- ◼     Edge előzmények
- ◼     Edge sütik
+  ◼ ▾ Szemét eltakarítása                                              50 elem
+  ◼     Alkalmazások gyorsítótárai
+  ◼     Alkalmazásnaplók
+  ◼     Összeomlási és diagnosztikai jelentések
+  ◼     Kuka
+  ◼     Safari gyorsítótár
+  ◼     Chrome gyorsítótár
+  ◼     Chrome előzmények
+  ◼     Chrome sütik
+  ◼     Chrome munkamenetek
+  ◼     Edge gyorsítótár
+  ◼     Edge előzmények
+  ◼     Edge sütik
 
    space  be/ki   enter  kibontás   esc  vissza   ?  súgó
 

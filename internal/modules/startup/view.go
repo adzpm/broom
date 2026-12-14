@@ -19,13 +19,13 @@ const (
 	// wideLayout is the width from which details sit beside the tree.
 	wideLayout = 118
 	// sideWidth is the least width of the details pane in the wide
-	// layout, and sideMax the most: it takes nine twentieths of the
-	// screen between the two, paths being long.
+	// layout, its margins included, and sideMax the most: it takes
+	// nine twentieths of the screen between the two, paths being long.
 	sideWidth = 58
 	sideMax   = 96
 	// paneRows is the height of the details pane below the tree.
 	paneRows = 8
-	// margin is the left indent of text blocks.
+	// margin is the margin of the screen, at the left and the right.
 	margin = "  "
 )
 
@@ -109,22 +109,16 @@ func (s *screen) viewReview() string {
 	bottom := s.bottomLine()
 
 	if s.width >= wideLayout {
-		// One column for the separator, one for the gap after it; one
-		// row each for the line and the totals below.
+		// The tree and the details stand side by side, each inside its
+		// own margins; one row each for the line and the totals below.
 		side := min(max(s.width*9/20, sideWidth), sideMax) //nolint:mnd // nine twentieths
-		sideText := side - 2                               //nolint:mnd // the separator and the gap
-
-		treeWidth := s.width - side - 1
 		bodyHeight := s.height - 1 - 1
 
-		s.tree.SetSize(treeWidth, bodyHeight)
+		s.tree.SetSize(s.width-side, bodyHeight)
 
 		// The side pane is tall: it shows everything, the property
 		// list included, as far as it fits.
-		pane := ui.Box(s.pane(sideText, true), sideText, bodyHeight)
-		sep := strings.TrimSuffix(strings.Repeat(th.Rule.Render("│")+"\n", bodyHeight), "\n")
-
-		body := ui.JoinHorizontal(s.tree.View(), sep, " ", pane)
+		body := ui.JoinHorizontal(s.tree.View(), ui.Box(s.pane(side, true), side, bodyHeight))
 		lines := append(strings.Split(body, "\n"), th.Line(s.width), bottom)
 
 		return ui.Box(lines, s.width, s.height)
@@ -162,9 +156,9 @@ func (s *screen) bottomLine() string {
 
 	switch {
 	case s.filtering:
-		return " " + s.filter.View()
+		return margin + s.filter.View()
 	case s.remark != "":
-		return " " + th.Warn.Render(s.remark)
+		return margin + th.Warn.Render(ui.Fit(s.remark, s.textWidth()))
 	}
 
 	var parts []string
@@ -175,7 +169,7 @@ func (s *screen) bottomLine() string {
 		}
 	}
 
-	line := " " + th.Title.Render(strings.Join(parts, th.Muted.Render(" · ")))
+	line := th.Title.Render(strings.Join(parts, th.Muted.Render(" · ")))
 
 	if checked, _, _, _ := s.tree.Totals(); checked > 0 {
 		line += th.Muted.Render("   ") + th.Accent.Render(i18n.N("startup.selected", checked))
@@ -185,7 +179,7 @@ func (s *screen) bottomLine() string {
 		line += th.Muted.Render("   "+i18n.T("flow.filter")+" ") + filter + th.Muted.Render(" "+i18n.T("flow.esc_clears"))
 	}
 
-	return line
+	return margin + ui.Fit(line, s.textWidth())
 }
 
 // short counts the items of a kind in the bottom line.
@@ -245,10 +239,11 @@ func (k Kind) about() string {
 }
 
 // pane describes the node under the cursor, for a pane of the given
-// width: in a few lines, or in full when the pane is tall.
+// width, inside its margins: in a few lines, or in full when the pane
+// is tall.
 func (s *screen) pane(width int, full bool) []string {
 	th := s.theme
-	inner := width - len(margin)
+	inner := width - len(margin) - len(margin)
 
 	n := s.tree.Current()
 	if n == nil {

@@ -1,10 +1,10 @@
 
    BROOM  · VISSZAVONÁS                                2 FUTTATÁS ·  HOMOKOZÓ
 
- ◻ ▾ 2026-12-14 12:00:39 · diskusage                            1 elem    0 bájt
- ◻     ~/Movies/Project                                                   0 bájt
- ◻ ▾ 2026-12-14 12:00:30 · diskusage                            1 elem    4,1 kB
- ◻     ~/Movies/Project/raw.mov                     A MAPPÁJÁVAL EGYÜTT   4,1 kB
+  ◻ ▾ 2026-12-14 12:00:39 · diskusage                         1 elem    0 bájt
+  ◻     ~/Movies/Project                                                0 bájt
+  ◻ ▾ 2026-12-14 12:00:30 · diskusage                         1 elem    4,1 kB
+  ◻     ~/Movies/Project/raw.mov                  A MAPPÁJÁVAL EGYÜTT   4,1 kB
 
 
 
@@ -18,7 +18,7 @@
   A Kukába került: 2026-12-14 12:00:30, ezzel: diskusage (diskusage-trash)
 
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 0 bájt   2 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE
+   ≈ 0 bájt   2 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE
 
    space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó
 

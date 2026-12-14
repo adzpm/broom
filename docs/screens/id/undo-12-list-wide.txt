@@ -1,36 +1,36 @@
 
    BROOM  · URUNGKAN                                                                              1 PROSES ·  SANDBOX
 
- ◼ ▾ 2026-12-14 12:00:08 · uninstall                     1 item    4,1 MB│   Proses 2026-12-14 12:00:08 · uninstall
- ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   Memindahkan 1 item ke Tong Sampah, 4,1 MB.
-                                                                         │   Masih di sana: 1 item, 4,1 MB.
-                                                                         │   20261214T120008.000000000Z-12345
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
-                                                                         │
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall                   1 item    4,1 MB    Proses 2026-12-14 12:00:08 · uninstall
+  ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    Memindahkan 1 item ke Tong Sampah, 4,1 MB.
+                                                                            Masih di sana: 1 item, 4,1 MB.
+                                                                            20261214T120008.000000000Z-12345
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ≈ 4,1 MB   DIPILIH 1 DARI 1 YANG DAPAT DIPULIHKAN
+   ≈ 4,1 MB   DIPILIH 1 DARI 1 YANG DAPAT DIPULIHKAN
 
    space  pilih   enter  perluas   u  pulihkan   ?  bantuan
 

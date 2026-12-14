@@ -1,36 +1,36 @@
 
    BROOM  · 제거 › EXAMPLE VIEWER                                                       0.0초 만에 검사함 ·  샌드박스
 
- ◧ ▾ Example Viewer                                    항목 2개    4.8 MB▌   Example Viewer · 주의 · 휴지통으로
- ◼     Example Viewer.app                                          4.1 MB▌   Example Viewer 1.0 · com.example.viewer ·
- ·     Group Containers/EXAMPLE123.com.example.suite        유지   717 KB▌   /sandbox/Applications/Exampl
-                                                                         ▌   e Viewer.app.
-                                                                         ▌   이 폴더에 저장된 설정, 로그인 정보,
-                                                                         ▌   데이터도 함께 사라집니다.
-                                                                         ▌   /sandbox/Applications
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
-                                                                         ▌
+  ◧ ▾ Example Viewer                                  항목 2개    4.8 MB    Example Viewer · 주의 · 휴지통으로
+  ◼     Example Viewer.app                                        4.1 MB    Example Viewer 1.0 · com.example.viewer ·
+  ·     Group Containers/EXAMPLE123.com.example.suite      유지   717 KB    /sandbox/Applications/Exampl
+                                                                            e Viewer.app.
+                                                                            이 폴더에 저장된 설정, 로그인 정보,
+                                                                            데이터도 함께 사라집니다.
+                                                                            /sandbox/Applications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 4.1 MB   2개 중 1개 선택됨
+   ≈ 4.1 MB   2개 중 1개 선택됨
 
    space  선택   enter  펼치기   /  필터   c  선택 항목 정리   ?  도움말
 

@@ -1,10 +1,10 @@
 
    BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◻ ▾ Example Editor                                             1 elem    3,3 MB
- ·     Application Support/Example Editor                         MARAD   3,3 MB
- ◻ ▾ Rendszergazdai jog kell, nem törlődik                      1 elem     16 kB
- ·     /Library/Application Support/Example E…  RENDSZERGAZDAI JOG KELL    16 kB
+  ◻ ▾ Example Editor                                          1 elem    3,3 MB
+  ·     Application Support/Example Editor                      MARAD   3,3 MB
+  ◻ ▾ Rendszergazdai jog kell, nem törlődik                   1 elem     16 kB
+  ·     /Library/Application Support/Exampl…  RENDSZERGAZDAI JOG KELL    16 kB
 
 
 
@@ -18,7 +18,7 @@
   administrator rights. broom does not use them.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: support/example editor (esc törli)
+   ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: support/example editor (esc törli)
 
-   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

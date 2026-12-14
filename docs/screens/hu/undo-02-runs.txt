@@ -1,8 +1,8 @@
 
    BROOM  · VISSZAVONÁS                                1 FUTTATÁS ·  HOMOKOZÓ
 
- ◻ ▾ 2026-12-14 12:00:08 · uninstall                            1 elem    4,1 MB
- ◻     /private/tmp/b…ions/Example Viewer.app                             4,1 MB
+  ◻ ▾ 2026-12-14 12:00:08 · uninstall                         1 elem    4,1 MB
+  ◻     /private/tmp/b…ions/Example Viewer.app                          4,1 MB
 
 
 
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 0 bájt   1 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE
+   ≈ 0 bájt   1 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE
 
    space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó
 

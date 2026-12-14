@@ -1,15 +1,15 @@
 
    BROOM  · УДАЛЕНИЕ › EXAMPLE EDITOR         ПРОВЕРЕНО ЗА 0,0 С ·  ПЕСОЧНИЦА
 
- ◧ ▾ Example Editor                                        19 объектов     36 МБ
- ◼     Example Editor.app                                                  22 МБ
- ·     Application Support/Example Editor                      ОСТАЁТСЯ   3,3 МБ
- ◼     Application Support/com.example.editor.helper                       41 КБ
- ◼     Caches/com.example.editor                                          2,5 МБ
- ◼     Caches/com.example.editor.ShipIt                                   5,2 МБ
- ◼     Preferences/com.example.editor.plist                               4,1 КБ
- ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…   4,1 КБ
- ◼     Containers/com.example.editor                                      614 КБ
+  ◧ ▾ Example Editor                                     19 объектов     36 МБ
+  ◼     Example Editor.app                                               22 МБ
+  ·     Application Support/Example Editor                   ОСТАЁТСЯ   3,3 МБ
+  ◼     Application Support/com.example.editor.helper                    41 КБ
+  ◼     Caches/com.example.editor                                       2,5 МБ
+  ◼     Caches/com.example.editor.ShipIt                                5,2 МБ
+  ◼     Preferences/com.example.editor.plist                            4,1 КБ
+  ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-800…   4,1 КБ
+  ◼     Containers/com.example.editor                                   614 КБ
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · осторожно · в Корзину
   Example Editor 4.2.1 · com.example.editor ·
@@ -18,7 +18,7 @@
   ~/Library/Preferences/ByHost
   ~/Library/Application Support
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 МБ   ВЫБРАНО 15 ИЗ 21
+   ≈ 32 МБ   ВЫБРАНО 15 ИЗ 21
 
-   space  выбрать   enter  развернуть   /  фильтр   c  очистить выбранное   ?  …
+   space  выбрать   enter  развернуть   /  фильтр   c  очистить выбранное   ?…
 

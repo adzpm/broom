@@ -79,6 +79,21 @@ func TestTheCursorIsOnlyABandWithColor(t *testing.T) {
 	assert.Equal(t, "  Junk cleanup      ", line, "the band alone shows the cursor, and no pointer is drawn")
 }
 
+func TestARowTooLongIsCutBeforeTheRightMargin(t *testing.T) {
+	SetMonochrome(false)
+
+	assert.Equal(t, "  a row that fits   ", FitRow("  a row that fits", 20), "a row that fits is padded, as Fit pads it")
+	assert.Equal(t, "  fills its width ok", FitRow("  fills its width ok", 20),
+		"what fills the width to the cell (a rule, a band) goes from edge to edge")
+	assert.Equal(t, "  a row too long …  ", FitRow("  a row too long for it", 20),
+		"what is cut ends two cells before the edge, where text between the margins ends")
+
+	assert.Equal(t, "  a row too long …  \n                    ", Box([]string{"  a row too long for it"}, 20, 2),
+		"a box cuts its lines so")
+	assert.Equal(t, "  a row too long …  ", ansi.Strip(NewTheme(true).Selected("  a row too long for it", 20)),
+		"and so does the band of the cursor, which still fills the width")
+}
+
 func TestBigDigits(t *testing.T) {
 	th := NewTheme(true)
 

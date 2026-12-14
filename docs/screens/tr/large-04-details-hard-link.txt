@@ -1,8 +1,8 @@
 
    BROOM  · BÜYÜK VE ESKİ DOSYALAR  TÜRE GÖRE, EN BÜYÜK ÖNCE ·  KORUMALI ALAN
 
- ◻ ▾ Video                                                       1 öğe    252 MB
- ◻      6,9y  ~/Movies/Holiday 2019 (same file).mov                       252 MB
+  ◻ ▾ Video                                                    1 öğe    252 MB
+  ◻      6,9y  ~/Movies/Holiday 2019 (same file).mov                    252 MB
 
 
 
@@ -14,11 +14,11 @@
   Holiday 2019 (same file).mov
   ~/Movies
   Video · 252 MB · Çöp Sepeti'ne taşınır
-  Bu dosyanın 2 adı var (sabit bağlantılar). Bir diğeri kaldığı sürece bunu Çöp
-  Sepeti'ne atmak alan boşaltmaz.
+  Bu dosyanın 2 adı var (sabit bağlantılar). Bir diğeri kaldığı sürece bunu
+  Çöp Sepeti'ne atmak alan boşaltmaz.
   Son açılış: 6,9 yıl önce, 15 Oca 2020, macOS'un kaydettiği gibi.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 bayt   SEÇİLEN 0 / 8   filtre: same file (esc temizler)
+   ≈ 0 bayt   SEÇİLEN 0 / 8   filtre: same file (esc temizler)
 
-   space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ?  y…
+   space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ? …
 

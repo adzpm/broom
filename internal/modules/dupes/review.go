@@ -158,9 +158,9 @@ func (s *Screen) keep(c *Copy) {
 // relabel cuts the path of every copy to the width of its row, in the
 // middle: the end of a path is what tells two copies apart.
 func (s *Screen) relabel(width int) {
-	// The cursor, the box, the indent and the marker on the left; the
-	// size on the right; room for the longest badge.
-	const taken = 10 + 9 + 12
+	// The margin, the box, the indent and the marker on the left; the
+	// size and the margin on the right; room for the longest badge.
+	const taken = 11 + 11 + 12
 
 	room := max(width-taken, 8) //nolint:mnd // a few characters at least
 	if room == s.labelWidth {

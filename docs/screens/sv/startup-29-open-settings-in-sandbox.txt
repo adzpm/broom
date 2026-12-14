@@ -1,24 +1,24 @@
 
    BROOM  · STARTOBJEKT                  24 OBJEKT · LÄST PÅ 0,0S ·  SANDLÅDA
 
- ·     ExampleHelper                                                          PÅ
- ·     Notes Plus                                             AV I INSTÄLLNINGAR
- ·     OldTool                                                            TRASIG
- · ▸ Bakgrundsobjekt för program                                        1 objekt
- · ▸ Launch agents för alla användare                                   2 objekt
- · ▸ Launch daemons                                                     3 objekt
- ·   macOS självt             5 AGENTER OCH 3 DAEMONS UNDER /SYSTEM, LISTAS INTE
+  ·     ExampleHelper                                                       PÅ
+  ·     Notes Plus                                          AV I INSTÄLLNINGAR
+  ·     OldTool                                                         TRASIG
+  · ▸ Bakgrundsobjekt för program                                     1 objekt
+  · ▸ Launch agents för alla användare                                2 objekt
+  · ▸ Launch daemons                                                  3 objekt
+  ·   macOS självt          5 AGENTER OCH 3 DAEMONS UNDER /SYSTEM, LISTAS INTE
 ────────────────────────────────────────────────────────────────────────────────
   macOS självt
-  Del av macOS: 5 agenter och 3 daemons under /System, listas inte. De kan inte
-  ändras och broom visar dem inte.
+  Del av macOS: 5 agenter och 3 daemons under /System, listas inte. De kan
+  inte ändras och broom visar dem inte.
 
 
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
- Sandlåda: Systeminställningar öppnas inte härifrån.
+  Sandlåda: Systeminställningar öppnas inte härifrån.
 
-   d  inaktivera   e  aktivera   x  ta bort trasiga   enter  detaljer   ?  hjälp
+   d  inaktivera   e  aktivera   x  ta bort trasiga   enter  detaljer   ?  hj…
 

@@ -6,7 +6,7 @@
 
     Language                               Automatic (English)
     Motion                                 Automatic
-    Large files: at least                  [100 MB                             …
+    Large files: at least                  [100 MB                           ]
     Old files: not opened or changed for   1y
     Old files: at least                    10 MB
     Duplicates: at least                   1.0 MB

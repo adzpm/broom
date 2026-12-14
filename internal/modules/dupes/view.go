@@ -256,13 +256,13 @@ func (s *Screen) totalsLine() string {
 	th := s.theme
 
 	if s.typing != typingNothing {
-		return " " + s.input.View()
+		return margin + s.input.View()
 	}
 
 	count, frees := s.selection()
 	extras, _ := s.result.Totals()
 
-	line := " " + th.Band(" ≈ "+i18n.Bytes(frees)+" ", 0) + "  " +
+	line := th.Band(" ≈ "+i18n.Bytes(frees)+" ", 0) + "  " +
 		th.Label(i18n.N("dupes.selected_of", extras, "checked", count), th.Title)
 
 	// One remark fits beside the total: the filter while there is one,
@@ -273,7 +273,7 @@ func (s *Screen) totalsLine() string {
 		line += th.Bad.Render("   ! " + i18n.N("dupes.folders_no_access", n))
 	}
 
-	return line
+	return margin + ui.Fit(line, s.textWidth())
 }
 
 // details describes the row under the cursor in at most rows lines.
@@ -404,7 +404,7 @@ func (s *Screen) copyLine(g *Group, c *Copy, current bool) string {
 	}
 
 	prefix := margin + mark + role + "  " + date(c.Born) + "  " + date(c.Modified) + "  "
-	path := ui.FitMiddle(s.show(c.Path), s.width-ui.StringWidth(prefix)-1)
+	path := ui.FitMiddle(s.show(c.Path), s.width-ui.StringWidth(prefix)-len(margin))
 
 	if current {
 		path = th.Current.Render(path)
@@ -575,11 +575,11 @@ func (s *Screen) confirmList(rows int) []string {
 		case l.stays:
 			prefix := margin + th.Good.Render(ui.PadRight(i18n.Text(badgeStays), markWidth())) +
 				strings.Repeat(" ", sizeColumn) + "  "
-			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-ui.StringWidth(prefix)-1))
+			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-ui.StringWidth(prefix)-len(margin)))
 		default:
 			prefix := margin + th.Warn.Render(ui.PadRight(i18n.T("flow.to_trash"), markWidth())) +
 				padLeft(i18n.Bytes(l.size), sizeColumn) + "  "
-			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-ui.StringWidth(prefix)-1))
+			lines = append(lines, prefix+ui.FitMiddle(s.show(l.path), s.width-ui.StringWidth(prefix)-len(margin)))
 		}
 	}
 

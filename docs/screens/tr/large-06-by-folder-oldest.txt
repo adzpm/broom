@@ -1,15 +1,15 @@
 
    BROOM   BÜYÜK VE ESKİ DOSYALAR  KLASÖRE GÖRE, EN ESKİ ÖNCE   KORUMALI ALAN
 
- ◻ ▾ ~/Movies                                                    1 öğe    252 MB
- ◻      6,9y  video    Holiday 2019 (same file).mov                       252 MB
- ◻ ▾ ~/Documents/old                                             1 öğe     13 MB
- ◻      5,8y  diğer    report-2021.pdf                                     13 MB
- ◻ ▾ ~/Music                                                     1 öğe     26 MB
- ◻      4,3y  diğer    demo take 3.wav                                     26 MB
- ◻ ▾ ~/Documents/backups                                         1 öğe    136 MB
- ◻        4y  arşiv    photos-2022.zip                                    136 MB
- ◻ ▾ ~/Downloads                                                 3 öğe    287 MB
+  ◻ ▾ ~/Movies                                                 1 öğe    252 MB
+  ◻      6,9y  video    Holiday 2019 (same file).mov                    252 MB
+  ◻ ▾ ~/Documents/old                                          1 öğe     13 MB
+  ◻      5,8y  diğer    report-2021.pdf                                  13 MB
+  ◻ ▾ ~/Music                                                  1 öğe     26 MB
+  ◻      4,3y  diğer    demo take 3.wav                                  26 MB
+  ◻ ▾ ~/Documents/backups                                      1 öğe    136 MB
+  ◻        4y  arşiv    photos-2022.zip                                 136 MB
+  ◻ ▾ ~/Downloads                                              3 öğe    287 MB
 ────────────────────────────────────────────────────────────────────────────────
   ~/Movies
   1 dosya, 252 MB
@@ -18,7 +18,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 bayt   SEÇİLEN 0 / 8
+   ≈ 0 bayt   SEÇİLEN 0 / 8
 
-   space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ?  y…
+   space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ? …
 

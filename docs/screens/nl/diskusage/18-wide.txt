@@ -1,8 +1,8 @@
 
    BROOM  · SCHIJFGEBRUIK                                                                  GEMETEN IN 0,0S ·  SANDBOX
 
- ~
-  1,3 GB  · 341 onderdelen · gesorteerd op grootte
+  ~
+   1,3 GB  · 341 onderdelen · gesorteerd op grootte
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       348 MB   25.9%  ━━━━━━╸─────────────────  Downloads/
       301 MB   22.4%  ━━━━━╸──────────────────  Movies/
@@ -28,9 +28,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 8 onderdelen · enter opent hem
- Volume: 494 GB, 331 GB gebruikt, 163 GB beschikbaar (apfs)
- APFS: bij benadering. Wisbare ruimte en snapshots worden niet getoond.
+  8 onderdelen · enter opent hem
+  Volume: 494 GB, 331 GB gebruikt, 163 GB beschikbaar (apfs)
+  APFS: bij benadering. Wisbare ruimte en snapshots worden niet getoond.
 
    enter  open map   ⌫  map omhoog   t  naar Prullenmand   s  sorteer   ?  help
 

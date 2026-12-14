@@ -1,13 +1,13 @@
 
    BROOM  · INDÍTÁSI ELEMEK      24 ELEM · BEOLVASVA 0,0 MP ALATT ·  HOMOKOZÓ
 
- ·     ExampleHelper                                                          BE
- ·     Notes Plus                                   KIKAPCSOLVA A BEÁLLÍTÁSOKBAN
- ·     OldTool                                                             HIBÁS
- · ▸ Alkalmazások háttérelemei                                            1 elem
- · ▸ Indítóügynökök minden felhasználónak                                 2 elem
- · ▸ Indítási démonok                                                     3 elem
- ·   maga a macOS          5 ÜGYNÖK ÉS 3 DÉMON A /SYSTEM ALATT, NINCS FELSOROLVA
+  ·     ExampleHelper                                                       BE
+  ·     Notes Plus                                KIKAPCSOLVA A BEÁLLÍTÁSOKBAN
+  ·     OldTool                                                          HIBÁS
+  · ▸ Alkalmazások háttérelemei                                         1 elem
+  · ▸ Indítóügynökök minden felhasználónak                              2 elem
+  · ▸ Indítási démonok                                                  3 elem
+  ·   maga a macOS       5 ÜGYNÖK ÉS 3 DÉMON A /SYSTEM ALATT, NINCS FELSOROLVA
 ────────────────────────────────────────────────────────────────────────────────
   maga a macOS
   A macOS része: 5 ügynök és 3 démon a /System alatt, nincs felsorolva. Nem
@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
- 14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon
+  14 saját · 4 bejelentk. · 1 alkalmazásban · 2 ügynök mindenkinek · 3 démon
 
-   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek   ?…
+   d  kikapcsolás   e  bekapcsolás   x  hibás/üres törl.   enter  részletek  …
 

@@ -1,15 +1,15 @@
 
    BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR      ΣΑΡΩΣΗ ΣΕ 0,0Δ ·  ΔΟΚΙΜΑΣΤΙΚΟ
 
- ◧ ▾ Example Editor                                        19 στοιχεία     36 MB
- ◼     Example Editor.app                                                  22 MB
- ·     Application Support/Example Editor                         ΜΕΝΕΙ   3,3 MB
- ◼     Application Support/com.example.editor.helper                       41 KB
- ◼     Caches/com.example.editor                                          2,5 MB
- ◼     Caches/com.example.editor.ShipIt                                   5,2 MB
- ◼     Preferences/com.example.editor.plist                               4,1 KB
- ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…   4,1 KB
- ◼     Containers/com.example.editor                                      614 KB
+  ◧ ▾ Example Editor                                     19 στοιχεία     36 MB
+  ◼     Example Editor.app                                               22 MB
+  ·     Application Support/Example Editor                      ΜΕΝΕΙ   3,3 MB
+  ◼     Application Support/com.example.editor.helper                    41 KB
+  ◼     Caches/com.example.editor                                       2,5 MB
+  ◼     Caches/com.example.editor.ShipIt                                5,2 MB
+  ◼     Preferences/com.example.editor.plist                            4,1 KB
+  ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-800…   4,1 KB
+  ◼     Containers/com.example.editor                                   614 KB
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · προσοχή · μετακινείται στον Κάδο
   Example Editor 4.2.1 · com.example.editor ·
@@ -18,7 +18,7 @@
   φακέλους φεύγουν μαζί της.
   ~/Library/Preferences/ByHost
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   ΕΠΙΛΕΧΘΗΚΑΝ 15 ΑΠΟ 21
+   ≈ 32 MB   ΕΠΙΛΕΧΘΗΚΑΝ 15 ΑΠΟ 21
 
-   space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθεια
+   space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθ…
 

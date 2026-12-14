@@ -15,7 +15,7 @@
   Теперь в Корзине:
     ~/Library/Application Support/com.gone.painter
 
-  Освобождённое место — приблизительно. Журнал: ~/Library/Logs/broom/removals.j…
+  Освобождённое место — приблизительно. Журнал: ~/Library/Logs/broom/removals…
 
 
 

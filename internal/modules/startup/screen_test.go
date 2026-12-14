@@ -731,7 +731,9 @@ func TestWideLayoutPutsTheDetailsBesideTheList(t *testing.T) {
 		}
 	}
 
-	assert.Contains(t, row, "│", "the list and the details share the rows")
+	assert.Regexp(t, `^  ◻     com\.example\.sync\s+LOADED    \S`, row,
+		"the list and the details share the rows, each inside its margins of two cells")
+	assert.NotContains(t, strings.Join(lines, "\n"), "│", "no line is drawn between them")
 
 	wide := strings.Join(lines, "\n")
 	assert.Contains(t, wide, "Runs    /Applications/Example.app/Contents/MacOS/updater")

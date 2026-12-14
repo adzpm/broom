@@ -6,19 +6,19 @@
   Aturan yang nonaktif tidak pernah dipindai dan tidak ada yang di bawahnya
   dihapus. Menonaktifkan aturan hanya menambah perlindungan.
 
- ◼ ▾ Pembersihan sampah                                                  50 item
- ◼     Cache aplikasi
- ◼     Log aplikasi
- ◼     Laporan crash dan diagnostik
- ◼     Tong Sampah
- ◼     Cache Safari
- ◼     Cache Chrome
- ◼     Riwayat Chrome
- ◼     Cookie Chrome
- ◼     Sesi Chrome
- ◼     Cache Edge
- ◼     Riwayat Edge
- ◼     Cookie Edge
+  ◼ ▾ Pembersihan sampah                                               50 item
+  ◼     Cache aplikasi
+  ◼     Log aplikasi
+  ◼     Laporan crash dan diagnostik
+  ◼     Tong Sampah
+  ◼     Cache Safari
+  ◼     Cache Chrome
+  ◼     Riwayat Chrome
+  ◼     Cookie Chrome
+  ◼     Sesi Chrome
+  ◼     Cache Edge
+  ◼     Riwayat Edge
+  ◼     Cookie Edge
 
    space  nyala/mati   enter  perluas   esc  kembali   ?  bantuan
 

@@ -1,24 +1,24 @@
 
    BROOM  · LARGE AND OLD FILES             BY TYPE, LARGEST FIRST ·  SANDBOX
 
- ◻ ▾ Video                                                     3 items    392 MB
- ◻      6.9y  ~/Movies/Holiday 2019 (same file).mov                       252 MB
- ◻     today  ~/Desktop/Screen Recording.mov                              126 MB
- ◻      3.7y  ~/Downloads/[draft] cut*.mp4                                 15 MB
- ◻ ▾ Archive                                                    1 item    136 MB
- ◻        4y  ~/Documents/backups/photos-2022.zip                         136 MB
- ◻ ▾ Disk image                                                 1 item    157 MB
- ◻      2.5y  ~/Downloads/ubuntu-24.04-desktop.iso                        157 MB
- ◻ ▾ Installer                                                  1 item    115 MB
+  ◻ ▾ Video                                                  3 items    392 MB
+  ◻      6.9y  ~/Movies/Holiday 2019 (same file).mov                    252 MB
+  ◻     today  ~/Desktop/Screen Recording.mov                           126 MB
+  ◻      3.7y  ~/Downloads/[draft] cut*.mp4                              15 MB
+  ◻ ▾ Archive                                                 1 item    136 MB
+  ◻        4y  ~/Documents/backups/photos-2022.zip                      136 MB
+  ◻ ▾ Disk image                                              1 item    157 MB
+  ◻      2.5y  ~/Downloads/ubuntu-24.04-desktop.iso                     157 MB
+  ◻ ▾ Installer                                               1 item    115 MB
 ────────────────────────────────────────────────────────────────────────────────
   Video
   3 files, 392 MB
-  Files at least 100 MB, or not opened or changed for 1 year and at least 10 MB.
-  Press t to change the limits.
+  Files at least 100 MB, or not opened or changed for 1 year and at least 10
+  MB. Press t to change the limits.
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 B   SELECTED 0 OF 8
+   ≈ 0 B   SELECTED 0 OF 8
 
    space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
 

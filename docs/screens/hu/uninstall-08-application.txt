@@ -1,15 +1,15 @@
 
    BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
- ◧ ▾ Example Editor                                            19 elem     36 MB
- ◼     Example Editor.app                                                  22 MB
- ·     Application Support/Example Editor                         MARAD   3,3 MB
- ◼     Application Support/com.example.editor.helper                       41 kB
- ◼     Caches/com.example.editor                                          2,5 MB
- ◼     Caches/com.example.editor.ShipIt                                   5,2 MB
- ◼     Preferences/com.example.editor.plist                               4,1 kB
- ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…   4,1 kB
- ◼     Containers/com.example.editor                                      614 kB
+  ◧ ▾ Example Editor                                         19 elem     36 MB
+  ◼     Example Editor.app                                               22 MB
+  ·     Application Support/Example Editor                      MARAD   3,3 MB
+  ◼     Application Support/com.example.editor.helper                    41 kB
+  ◼     Caches/com.example.editor                                       2,5 MB
+  ◼     Caches/com.example.editor.ShipIt                                5,2 MB
+  ◼     Preferences/com.example.editor.plist                            4,1 kB
+  ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-800…   4,1 kB
+  ◼     Containers/com.example.editor                                   614 kB
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · óvatosan · Kukába kerül
   Example Editor 4.2.1 · com.example.editor ·
@@ -18,7 +18,7 @@
   együtt eltűnnek.
   ~/Library/Preferences/ByHost
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 32 MB   KIJELÖLVE: 15 / 21
+   ≈ 32 MB   KIJELÖLVE: 15 / 21
 
-   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

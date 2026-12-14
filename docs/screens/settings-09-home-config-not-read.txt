@@ -15,9 +15,9 @@
   06  Disk usage
   07  Undo
 
-  ! a setting in the configuration has a value broom cannot use: rules: "trash"
+  ! a setting in the configuration has a value broom cannot use: rules: "tras…
   ! unknown setting in the configuration: "exlude"
-  ! Part of the configuration could not be read: the command line removes nothi…
+  ! Part of the configuration could not be read: the command line removes not…
 
 
    ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit

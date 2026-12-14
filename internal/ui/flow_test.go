@@ -527,9 +527,16 @@ func TestFlowWideLayoutPutsDetailsBesideTheTree(t *testing.T) {
 	view := stripANSI(x.flow.View(140, 30))
 	first, _, _ := strings.Cut(view, "\n")
 
-	assert.Contains(t, first, "System junk")
-	assert.Contains(t, first, "▌")
 	assert.Contains(t, first, "Application caches · safe", "details share the first row with the tree")
+	assert.Regexp(t, `^  ◧ ▾ System junk\s+3 items    1\.0 MB    Application caches · safe`, first,
+		"each stands inside its own margins of two cells, and nothing else sets them apart")
+	assert.NotRegexp(t, `[▌│]`, view, "no line is drawn between the tree and the details")
+
+	for line := range strings.SplitSeq(view, "\n") {
+		if strings.Trim(line, "▔") != "" {
+			assert.True(t, strings.HasSuffix(line, "  "), "the right margin stays free: %q", line)
+		}
+	}
 }
 
 func TestFlowFollowsTheTerminalBackground(t *testing.T) {

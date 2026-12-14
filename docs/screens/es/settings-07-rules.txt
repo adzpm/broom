@@ -6,19 +6,19 @@
   Una regla desactivada nunca se analiza y no se elimina nada de lo que le
   corresponde. Desactivar una regla solo añade protección.
 
- ◼ ▾ Limpieza de basura                                             50 elementos
- ◼     Cachés de aplicaciones
- ◼     Registros de aplicaciones
- ◼     Informes de fallos y de diagnóstico
- ◼     Papelera
- ◼     Caché de Safari
- ◼     Caché de Chrome
- ◼     Historial de Chrome
- ◼     Cookies de Chrome
- ◼     Sesiones de Chrome
- ◼     Caché de Edge
- ◼     Historial de Edge
- ◼     Cookies de Edge
+  ◼ ▾ Limpieza de basura                                          50 elementos
+  ◼     Cachés de aplicaciones
+  ◼     Registros de aplicaciones
+  ◼     Informes de fallos y de diagnóstico
+  ◼     Papelera
+  ◼     Caché de Safari
+  ◼     Caché de Chrome
+  ◼     Historial de Chrome
+  ◼     Cookies de Chrome
+  ◼     Sesiones de Chrome
+  ◼     Caché de Edge
+  ◼     Historial de Edge
+  ◼     Cookies de Edge
 
    space  sí/no   enter  expandir   esc  atrás   ?  ayuda
 

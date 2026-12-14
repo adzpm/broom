@@ -20,5 +20,5 @@
   ~/.Trash: a Kuka: az ottani másolat nem megtartandó
 
 
-   enter  keresés   a  mappa hozzáadása   d  mappa elvétele   -/+  méret   ?  s…
+   enter  keresés   a  mappa hozzáadása   d  mappa elvétele   -/+  méret   ? …
 

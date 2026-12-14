@@ -1,10 +1,10 @@
 
  BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMA… ELLENŐRIZVE 0,0 MP ALATT  HOMOKOZÓ
 
- ◻ ▾ com.gone.painter                             NÉZZE MEG     3 elem    6,9 MB
- ◻     Application Support/com.gone.painter                               4,9 MB
- ◻     Caches/com.gone.painter                                            1,9 MB
- ◻     Preferences/com.gone.painter.plist                                 4,1 kB
+  ◻ ▾ com.gone.painter                          NÉZZE MEG     3 elem    6,9 MB
+  ◻     Application Support/com.gone.painter                            4,9 MB
+  ◻     Caches/com.gone.painter                                         1,9 MB
+  ◻     Preferences/com.gone.painter.plist                              4,1 kB
 
 
 
@@ -15,10 +15,10 @@
   ~/Library/Caches/com.gone.painter
   Ha egy ilyen alkalmazás csak olyan helyen van telepítve, ahol a broom nem
   keres, elveszíti a beállításait és az adatait.
-  Egyetlen telepített alkalmazásnak és segédprogramjának sincs com.gone.painter
-  csomagazonosítója, és a Spotlight sem tud róla semmit ezen a Macen.
+  Egyetlen telepített alkalmazásnak és segédprogramjának sincs
+  com.gone.painter csomagazonosítója, és a Spotlight sem tud róla semmit ezen
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-  ≈ 0 bájt   KIJELÖLVE: 0 / 4   szűrő: painter (esc törli)
+   ≈ 0 bájt   KIJELÖLVE: 0 / 4   szűrő: painter (esc törli)
 
-   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

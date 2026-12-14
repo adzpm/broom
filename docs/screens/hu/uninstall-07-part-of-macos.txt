@@ -1,8 +1,8 @@
 
    BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA               11 ALKALMAZÁS ·  HOMOKOZÓ
 
-  ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
-  Safari                    18.0                 —  —              A MACOS RÉSZE
+  ALKALMAZÁS              VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
+  Safari                  18.0                 —  —              A MACOS RÉSZE
 
 
 
@@ -18,7 +18,7 @@
   A macOS része: a rendszerköteten van.
 
 ────────────────────────────────────────────────────────────────────────────────
-  ≈ 0 bájt   1 ALKALMAZÁS   rendezés: név   szűrő: safari (esc törli)
+   ≈ 0 bájt   1 ALKALMAZÁS   rendezés: név   szűrő: safari (esc törli)
 
    enter  megnyitás   /  szűrő   s  rendezés   o  maradékok   ?  súgó
 

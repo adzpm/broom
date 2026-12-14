@@ -1,36 +1,36 @@
 
    BROOM  · ELEMENTY URUCHAMIANE PRZY STARCIE                           24 ELEMENTY · ODCZYTANO W 0,0S ·  PIASKOWNICA
 
- ◻ ▾ Twoje agenty uruchamiania                      1 element│   com.example.cloud · agent uruchamiania dla wszystkich
- ·     com.example.cloud                     KONFLIKT ETYKIET│   użytkowników · działa (pid 4713)
- · ▾ Agenty uruchamiania dla wszystkich użyt…       1 element│   Uruchamia  /Library/Application Support/Example/cloud
-▶·     com.example.cloud                               DZIAŁA│   Przez      niepodpisany
-                                                             │   Kiedy      przy logowaniu
-                                                             │   Plik       /Library/LaunchAgents/com.example.cloud.pli
-                                                             │              st
-                                                             │   Podpisany  niepodpisany
-                                                             │   broom nie zmienia tego. Przełącz go w: Ustawienia
-                                                             │   systemowe > Ogólne > Rzeczy i rozszerzenia otwierane
-                                                             │   podczas logowania (o to otwiera).
-                                                             │
-                                                             │   PLIK PLIST
-                                                             │   Label: com.example.cloud
-                                                             │   Program: /Library/Application Support/Example/cloud
-                                                             │   RunAtLoad: true
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
-                                                             │
+  ◻ ▾ Twoje agenty uruchamiania                    1 element    com.example.cloud · agent uruchamiania dla wszystkich
+  ·     com.example.cloud                   KONFLIKT ETYKIET    użytkowników · działa (pid 4713)
+  · ▾ Agenty uruchamiania dla wszystkich uż…       1 element    Uruchamia  /Library/Application Support/Example/cloud
+▶ ·     com.example.cloud                             DZIAŁA    Przez      niepodpisany
+                                                                Kiedy      przy logowaniu
+                                                                Plik       /Library/LaunchAgents/com.example.cloud.pli
+                                                                           st
+                                                                Podpisany  niepodpisany
+                                                                broom nie zmienia tego. Przełącz go w: Ustawienia
+                                                                systemowe > Ogólne > Rzeczy i rozszerzenia otwierane
+                                                                podczas logowania (o to otwiera).
+
+                                                                PLIK PLIST
+                                                                Label: com.example.cloud
+                                                                Program: /Library/Application Support/Example/cloud
+                                                                RunAtLoad: true
+
+
+
+
+
+
+
+
+
+
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- 14 twoich · 4 logowania · 1 w programach · 2 agenty dla wszystkich · 3 demony   filtr: example.cloud (esc czyści)
+  14 twoich · 4 logowania · 1 w programach · 2 agenty dla wszystkich · 3 demony   filtr: example.cloud (esc czyści)
 
    d  wyłącz   e  włącz   x  usuń zepsute   enter  szczegóły   ?  pomoc
 

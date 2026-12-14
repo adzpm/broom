@@ -596,7 +596,7 @@ func TestTheInterfaceDoesNotMoveAFolderWithAVolumeInside(t *testing.T) {
 		}
 	}
 
-	assert.Regexp(t, `work/\s+\[volume inside\]\n`, x.view(), "the listing says a volume is inside")
+	assert.Regexp(t, `work/\s+\[volume inside\]  \n`, x.view(), "the listing says a volume is inside")
 
 	x.run(x.keys("t"))
 

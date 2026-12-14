@@ -114,8 +114,12 @@ async function launch() {
     },
     async close() {
       proc.kill();
+      // Chrome's helpers still write to the profile for a moment after
+      // it is told to go: wait for it to exit, and remove the folder
+      // again while something is put into it (ENOTEMPTY).
+      for (let i = 0; i < 50 && exited === null; i++) await sleep(100);
       await sleep(300);
-      fs.rmSync(dir, { recursive: true, force: true });
+      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
     },
   };
 }
