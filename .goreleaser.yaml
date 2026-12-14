@@ -21,6 +21,11 @@ builds:
     ldflags:
       - -s -w -X main.version={{ .Version }}
 
+# One binary for Apple silicon and Intel; the cask then has one URL.
+universal_binaries:
+  - id: broom
+    replace: true
+
 archives:
   - formats: [tar.gz]
     name_template: >-
@@ -32,7 +37,24 @@ archives:
 checksum:
   name_template: checksums.txt
 
-# No Homebrew cask yet: publishing to the tap is a separate decision.
+homebrew_casks:
+  - name: broom
+    repository:
+      owner: adzpm
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    directory: Casks
+    homepage: https://github.com/adzpm/broom
+    description: Terminal cleaner for macOS that asks before it removes anything
+    license: MIT
+    # The binary is not signed/notarized: strip the quarantine flag so
+    # macOS Gatekeeper does not block it after install.
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/broom"]
+          end
 
 changelog:
   sort: asc

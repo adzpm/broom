@@ -9,15 +9,29 @@ with sizes, and removes only what you confirmed.
 
 ![broom: the main screen, a scan, the review, the confirmation and what was freed](docs/broom.gif)
 
-Work in progress: junk cleanup, the application uninstaller, the large
-file and duplicate finders, the disk usage view, startup items and undo
-are here.
+What it does:
+
+- **Junk cleanup**: caches, logs, crash reports, the Trash, browser data,
+  leftovers of developer tools.
+- **Uninstall applications**, with what they left in `~/Library`.
+- **Large and old files**, and **duplicate files**.
+- **Disk usage**: where the space went, folder by folder.
+- **Startup items**: launch agents and login items, disabled or removed.
+- **Undo**: put back what broom moved to the Trash.
+
+It runs in a terminal on macOS (Apple silicon and Intel), needs no
+administrator rights, and speaks [25 languages](#languages).
+
+```sh
+brew install adzpm/tap/broom
+broom
+```
 
 ---
 
 ## Table of contents
 
-- [What it will not do](#what-it-will-not-do)
+- [Safety](#safety)
 - [Installation](#installation)
 - [The interface](#the-interface)
 - [Duplicate files](#duplicate-files)
@@ -35,10 +49,24 @@ are here.
 
 ---
 
-## What it will not do
+## Safety
 
-- Remove anything you have not seen and confirmed. A dry run lists exactly
-  what a real run acts on.
+- **Nothing goes before you have seen it and said yes.** The confirmation
+  names every entry, and a dry run (`--dry-run`) lists exactly what a real
+  run acts on.
+- **What does not come back goes to the Trash.** Only data that
+  regenerates by itself (caches, logs) is removed for good; everything
+  else, from duplicates to applications and their leftovers, is moved to
+  the Trash.
+- **Undo.** `broom undo` puts back what broom moved to the Trash, to the
+  path it came from (Finder's "Put Back" does not know it). See
+  [Undo](#undo).
+- **Every removal is logged** in `~/Library/Logs/broom/removals.jsonl`
+  before and after it happens.
+
+What it will not do:
+
+- Remove anything you have not seen and confirmed.
 - Follow a symbolic link, leave the directories a rule declares, or cross
   onto another volume.
 - Touch your documents, photos, keys, keychains or iCloud Drive, whatever a
@@ -50,7 +78,35 @@ are here.
 
 ## Installation
 
-broom is built from source, with Go 1.27 or newer. From a checkout:
+### Homebrew
+
+```sh
+brew install adzpm/tap/broom
+broom --version
+```
+
+To update, `brew upgrade broom`; to remove it, `brew uninstall broom`.
+The binary is universal (Apple silicon and Intel). It is not notarized by
+Apple; the cask removes the quarantine flag on install, so Gatekeeper
+does not block it.
+
+### Prebuilt binary
+
+Every [release](https://github.com/adzpm/broom/releases) has a
+`broom_<version>_darwin_all.tar.gz` archive and `checksums.txt`. Unpack it
+and put `broom` somewhere on your `PATH`. A binary downloaded with a
+browser is quarantined by macOS; `xattr -d com.apple.quarantine broom`
+lets it run.
+
+### From source
+
+With Go 1.27 or newer:
+
+```sh
+go install github.com/adzpm/broom/cmd/broom@latest
+```
+
+or from a checkout:
 
 ```sh
 git clone https://github.com/adzpm/broom.git
@@ -64,19 +120,11 @@ broom --version
 binary with the commit it was built from; `task build` only builds
 `./broom` inside the checkout and installs nothing.
 
-Without a checkout:
+### What broom leaves behind
 
-```sh
-GOPRIVATE='github.com/adzpm/*' go install github.com/adzpm/broom/cmd/broom@latest
-```
-
-`GOPRIVATE` is needed while the repository is private: without it Go asks
-the public module proxy, which does not have broom, and the install fails.
-With it Go fetches from GitHub directly, with your git credentials.
-
-To update, pull and install again. To remove broom, delete the binary; what
-it leaves is its log in `~/Library/Logs/broom` and, if you changed any, its
-settings in `~/Library/Application Support/broom`.
+Its log in `~/Library/Logs/broom` and, if you changed any, its settings in
+`~/Library/Application Support/broom`. Delete those two folders after
+uninstalling to remove every trace.
 
 ## The interface
 
