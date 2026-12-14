@@ -1,7 +1,8 @@
  BROOM   DISK USAGE                                            SANDBOX  CONFIRM
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   CLEAN 1 ITEM · ≈ 157 MB
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
@@ -13,10 +14,9 @@
     157 MB  to Trash  ~/Downloads/ubuntu-24.04-desktop.iso
   Sizes are estimates. Every removal is written to the log.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌──────────────┐   ┌────────────┐
+  │ y  CLEAN NOW │   │ n  GO BACK │
+  └──────────────┘   └────────────┘
 
 
 

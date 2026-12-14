@@ -1,7 +1,8 @@
  BROOM   JUNK CLEANUP                                          SANDBOX  CONFIRM
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   CLEAN 21 ITEMS · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
     1.9 MB  ~/Library/Caches/com.gone.painter
     463 kB  ~/Library/Logs/Example App
     123 kB  ~/Library/Logs/zoom.us
-     94 kB  ~/Library/Logs/Example Editor
-  Showing 1 to 7 of 21. Scroll with the arrow keys to see all of them.
+  Showing 1 to 6 of 21. Scroll with the arrow keys to see all of them.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────┐   ┌────────────┐
+  │ y  CLEAN NOW │   │ n  GO BACK │
+  └──────────────┘   └────────────┘
 
   y  yes, clean   n/esc  go back   ?  help

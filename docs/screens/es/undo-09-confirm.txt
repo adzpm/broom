@@ -1,14 +1,14 @@
  BROOM   DESHACER                                            PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RECUPERAR 1 ELEMENTO · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
   No se reemplaza nada. Cada recuperación se anota en el registro.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  RECUPERAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────┐   ┌───────────┐
+  │ y  RECUPERAR AHORA │   │ n  VOLVER │
+  └────────────────────┘   └───────────┘
 
 
 

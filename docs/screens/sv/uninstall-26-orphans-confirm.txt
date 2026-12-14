@@ -1,7 +1,8 @@
  BROOM   AVINSTALLERA › KVARLEVOR EFTER BORTTAGNA PROGRAM    SANDLÅDA  BEKRÄFTA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RENSA 1 OBJEKT · ≈ 4,9 MB
+
     █ █   █▀█
   ≈ ▀▀█   ▀▀█
       ▀ ▜ ▀▀▀ MB
@@ -14,10 +15,9 @@
     4,9 MB  korgen  ~/Library/Application Support/com.gone.painter
   Storlekarna är uppskattningar. Varje borttagning skrivs i loggen.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  RENSA NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━━━┛   └────────────────┘
-
+  ┌─────────────┐   ┌────────────────┐
+  │ y  RENSA NU │   │ n  GÅ TILLBAKA │
+  └─────────────┘   └────────────────┘
 
 
 

@@ -5,6 +5,7 @@
  NU     Skräprensning · klart
 
   KLART · ≈ 83 MB frigjort
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Borttaget  21 objekt
 
   Frigjort utrymme är en uppskattning. Logg: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

@@ -1,5 +1,5 @@
  BROOM   ANNULER                                         BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RESTAURER 2 ÉLÉMENTS · ≈ 4,1 Ko
   ! 1 dossier est aussi à la Corbeille et contenait ce que vous avez coché. Il
@@ -9,9 +9,9 @@
     4,1 Ko  ~/Movies/Project/raw.mov
   Rien n'est remplacé. Chaque restauration est écrite dans le journal.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  RESTAURER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────┐   ┌────────────┐
+  │ y  RESTAURER │   │ n  REVENIR │
+  └──────────────┘   └────────────┘
 
 
 

@@ -1,5 +1,5 @@
  BROOM   DUPLICATE FILES                                       SANDBOX  CONFIRM
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   MOVE 3 EXTRA COPIES TO THE TRASH · ≈ 31 MB
   One copy of each stays where it is. Right before a copy moves, it is
@@ -13,9 +13,9 @@
   to Trash    3.2 MB  ~/Pictures/unsorted/IMG_0412.heic
   Sizes are estimates: APFS clones share blocks. Undo with: broom undo
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  MOVE TO THE TRASH ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────────────┐   ┌────────────┐
+  │ y  MOVE TO THE TRASH │   │ n  GO BACK │
+  └──────────────────────┘   └────────────┘
 
 
 

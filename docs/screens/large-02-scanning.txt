@@ -1,13 +1,13 @@
  BROOM   LARGE AND OLD FILES                                  SANDBOX  SCANNING
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   SCANNING YOUR HOME FOLDER   nothing is changed on disk
   Files at least 100 MB, or not opened or changed for 1 year and at least 10 …
 
   ███████████████████████████████████████████████████████████████████████▉
 
-  40,213 of 40,220 folders read · found 6 files, 1.0 GB
-  ~/projects/generated/275/89
+  10,252 of 10,267 folders read · found 6 files, 1.0 GB
+  ~/projects/generated/137/93
 
   LARGEST SO FAR
     252 MB  ~/Movies/Holiday 2019.mov

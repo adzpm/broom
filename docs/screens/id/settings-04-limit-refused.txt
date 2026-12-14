@@ -1,5 +1,5 @@
  BROOM   PENGATURAN                                                   SANDBOX
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PENGATURAN
   Disimpan di ~/Library/Application Support/broom/config.json

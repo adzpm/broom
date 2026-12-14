@@ -1,5 +1,5 @@
  BROOM   VISSZAVONÁS                                       HOMOKOZÓ  2 FUTTATÁS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ 2026-12-14 12:00:39 · diskusage                            1 elem    0 bájt
  ◻     ~/Movies/Project                                                   0 bájt
  ◻ ▾ 2026-12-14 12:00:30 · diskusage                            1 elem    4,1 kB

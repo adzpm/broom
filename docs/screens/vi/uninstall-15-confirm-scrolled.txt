@@ -1,7 +1,8 @@
  BROOM   GỠ › EXAMPLE EDITOR                                  HỘP CÁT  XÁC NHẬN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   DỌN 15 MỤC · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      12 KB  vào rác  ~/Library/Saved Applic…tate/com.example.editor.savedState
      82 KB  vào rác  ~/Library/HTTPStorages/com.example.editor
     4,1 KB  vào rác  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 KB  vào rác  ~/Library/WebKit/com.example.editor
-  Hiển thị 7 đến 11 trên 15. Dùng phím mũi tên để cuộn xem tất cả.
+  Hiển thị 7 đến 10 trên 15. Dùng phím mũi tên để cuộn xem tất cả.
 
-  ┏━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  DỌN NGAY ┃   │ n  QUAY LẠI │
-  ┗━━━━━━━━━━━━━┛   └─────────────┘
+  ┌─────────────┐   ┌─────────────┐
+  │ y  DỌN NGAY │   │ n  QUAY LẠI │
+  └─────────────┘   └─────────────┘
 
   y  có, dọn   n/esc  quay lại   ?  trợ giúp

@@ -1,7 +1,8 @@
  BROOM   BÜYÜK VE ESKİ DOSYALAR                            KORUMALI ALAN  BİTTİ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   BİTTİ · ≈ 15 MB Çöp Sepeti'ne
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   koyduklarını, hâlâ orada olduğu sürece geri taşır.
 
   Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

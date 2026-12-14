@@ -1,5 +1,5 @@
  BROOM   DUPLICITNÍ SOUBORY                                PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PŘESUNOUT 7 KOPIÍ NAVÍC DO KOŠE · ≈ 66 MB
   Jedna kopie každého zůstává, kde je. Těsně před přesunem se kopie ještě
@@ -17,8 +17,8 @@
   zůstává            ~/Music/01 intro (hard link).flac
   Řádky 1 až 10 z 14. Šipkami rolujte, abyste viděli všechny.
 
-  ┏━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  DO KOŠE ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━┛   └─────────┘
+  ┌────────────┐   ┌─────────┐
+  │ y  DO KOŠE │   │ n  ZPĚT │
+  └────────────┘   └─────────┘
 
   y  ano, do Koše   n/esc  zpět   ?  nápověda

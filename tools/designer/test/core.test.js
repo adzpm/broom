@@ -319,7 +319,7 @@ test('every preset of the palette draws what broom draws, and a menu has its two
   const [top, rule] = C.gridText(C.render(bar)).split('\n');
   assert.match(top, /^ BROOM {3}JUNK CLEANUP +SANDBOX {2}SCANNED IN 0\.0S$/);
   assert.ok(!top.includes('/'), 'no slashes in the title bar');
-  assert.equal(rule, '▀'.repeat(80));
+  assert.equal(rule, undefined, 'no brand rule under it: a line of air');
   const mast = C.newScreen('t', 80, 24);
   mast.elements.push(C.newFromPreset('masthead', 0, 0));
   const rows = C.gridText(C.render(mast)).split('\n');
@@ -335,7 +335,21 @@ test('every preset of the palette draws what broom draws, and a menu has its two
   assert.ok(!g.cells[2 * 80 + 10].reverse);
   const lane = C.newScreen('t', 80, 3);
   lane.elements.push(C.newFromPreset('lane', 0, 0));
-  assert.match(C.gridText(C.render(lane)), /^█+[▏▎▍▌▋▊▉]?▁+$/, 'a solid bar over a faint track');
+  const lg = C.render(lane);
+  assert.match(C.gridText(lg), /^█+[▏▎▍▌▋▊▉]?█+$/, 'a solid bar over a track of blocks');
+  assert.notEqual(lg.cells[0].fg, C.palette('dark').colors.faint, 'the bar is in the gradient');
+  assert.equal(lg.cells[71].fg, C.palette('dark').colors.faint, 'the track is grey');
+  const buttons = C.newScreen('t', 80, 5);
+  buttons.elements.push(C.newFromPreset('buttons', 0, 0));
+  const bg = C.render(buttons);
+  assert.deepEqual(C.gridText(bg).split('\n'), [
+    '┌──────────────┐   ┌────────────┐',
+    '│ y  CLEAN NOW │   │ n  GO BACK │',
+    '└──────────────┘   └────────────┘',
+  ], 'the two buttons are framed alike');
+  assert.ok(!bg.cells.some((c) => c.reverse), 'the one that acts is not filled');
+  assert.notEqual(bg.cells[0].fg, bg.cells[19].fg, 'its frame is in the gradient, the other quiet');
+  assert.ok(bg.cells[80 + 4].bold, 'its label in bold');
 });
 
 test('what the interface draws is what the page draws (fixtures of the Go tests)', (t) => {
@@ -517,4 +531,77 @@ test('the brief puts the changes to the components first, then each screen', () 
   assert.match(md, /- `descStyle`: `muted` → `text`/);
   assert.match(md, /Title bar \(instance of Title bar\): `title` \(the component’s\) → "Sweep"/);
   assert.match(md, /Nothing is changed on this screen but what its components change\./);
+});
+
+test('a design of an older broom is offered today’s screens, and keeps what is its own', () => {
+  const doc = broomDesign();
+  assert.equal(C.outdated(doc), false, 'a design of today is not outdated');
+  const old = C.load(C.save(doc));
+  delete old.base;
+  assert.ok(C.outdated(old), 'a design without the stamp of today is');
+  // What the designer shipped before: a parent that drew otherwise,
+  // and a screen as an older import made it (ids of its own).
+  const bar = old.components.find((c) => c.id === 'k-titlebar');
+  bar.parts[0].props.rule = true;
+  bar.comments = [{ id: 'mine-bar', anchor: { element: 'p1' }, resolved: false, thread: [{ id: 'q1', author: 'Designer check', text: 'Remove the stripe', at: '2026-12-14T02:04:11.000Z' }] }];
+  const buttons = old.components.find((c) => c.id === 'k-buttons');
+  buttons.comments = [{ id: 'mine-buttons', anchor: { element: 'p1' }, resolved: false, thread: [{ id: 'q2', author: 'Designer check', text: 'Same frames', at: '2026-12-14T02:08:30.000Z' }] }];
+  const review = old.screens.find((s) => s.name === '02-review');
+  const tree = review.elements.find((e) => e.props.component === 'k-tree');
+  review.comments.push({ id: 'on-tree', anchor: { element: tree.id }, resolved: false, thread: [{ id: 'q3', author: 'Ann', text: 'Shorter rows?', at: '2026-12-14T03:00:00Z' }] });
+  tree.id = 'eolder1';
+  review.comments[review.comments.length - 1].anchor.element = 'eolder1';
+  // What is the design's own: an element, a comment on it, a screen.
+  const note = C.newElement('text', 40, 20, { id: 'emine', w: 12, h: 1 });
+  note.props.text = 'my own note';
+  review.elements.push(note);
+  review.comments.push({ id: 'on-note', anchor: { element: 'emine' }, resolved: false, thread: [{ id: 'q4', author: 'Ann', text: 'Mine', at: '2026-12-14T03:01:00Z' }] });
+  const mine = C.newScreen('My screen', 80, 24);
+  mine.elements.push(C.newElement('text', 2, 2, { id: 'eminescreen' }));
+  old.screens.push(mine);
+
+  const { doc: up, report } = C.update(old);
+  assert.equal(C.outdated(up), false, 'updated, it is today’s');
+  assert.equal(up.components.find((c) => c.id === 'k-titlebar').parts[0].props.rule, false, 'the parents are today’s');
+  const barComments = up.components.find((c) => c.id === 'k-titlebar').comments;
+  assert.equal(barComments.length, 1, 'a comment the designer ships answered is the design’s own, once');
+  assert.equal(barComments[0].id, 'mine-bar');
+  assert.equal(barComments[0].thread[0].text, 'Remove the stripe', 'its words stay');
+  assert.ok(barComments[0].resolved, 'and it is resolved');
+  assert.equal(barComments[0].thread[1].author, 'broom', 'with the answer');
+  assert.ok(up.components.find((c) => c.id === 'k-buttons').comments[0].resolved);
+  assert.equal(report.resolved, 2);
+  assert.equal(report.kept, 1);
+
+  const r2 = up.screens.find((s) => s.name === '02-review');
+  assert.equal(r2.id, review.id, 'a screen keeps its id');
+  assert.ok(r2.elements.some((e) => e.id === 'emine' && e.props.text === 'my own note'), 'the design’s own element stays');
+  assert.equal(r2.comments.find((c) => c.id === 'on-note').anchor.element, 'emine', 'with its comment');
+  const onTree = r2.comments.find((c) => c.id === 'on-tree').anchor.element;
+  assert.equal(r2.elements.find((e) => e.id === onTree).props.component, 'k-tree', 'a comment on a part of broom goes to the same part of today');
+  assert.ok(up.screens.some((s) => s.name === 'My screen' && s.elements.some((e) => e.id === 'eminescreen')), 'the design’s own screen stays');
+  assert.equal(up.screens.length, doc.screens.length + 1);
+  const fresh = broomDesign();
+  for (const s of up.screens) {
+    const f = fresh.screens.find((x) => x.source === s.source && s.source);
+    if (!f || s === r2) continue;
+    assert.equal(draw(up, s), draw(fresh, f), s.name + ' is today’s');
+  }
+  const back = C.load(C.save(up));
+  assert.equal(C.outdated(back), false, 'the stamp is saved');
+});
+
+test('the comments of the review of the components ship answered and resolved', () => {
+  const lib = C.library();
+  const answered = lib.filter((c) => c.comments.length);
+  assert.deepEqual(answered.map((c) => c.id).sort(), ['k-buttons', 'k-cursor', 'k-headline', 'k-lane', 'k-menu', 'k-settings', 'k-titlebar', 'k-tree']);
+  for (const c of answered) {
+    const m = c.comments[0];
+    assert.ok(m.resolved, c.id);
+    assert.equal(m.thread.length, 2, c.id + ': the comment and its answer');
+    assert.ok(c.parts.some((p) => p.id === m.anchor.element), c.id + ': on a part of it');
+  }
+  // The brief lists open comments only.
+  const doc = C.newDoc();
+  assert.doesNotMatch(C.brief(doc), /Open comments/);
 });

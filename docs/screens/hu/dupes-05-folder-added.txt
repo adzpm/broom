@@ -1,5 +1,5 @@
  BROOM   DUPLIKÁLT FÁJLOK                         HOMOKOZÓ  MAPPÁK KIVÁLASZTÁSA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   Megkeresi a bájtról bájtra azonos fájlokat. Mindegyikből egy példány mindig
   a helyén marad; a többit a Kukába lehet helyezni.

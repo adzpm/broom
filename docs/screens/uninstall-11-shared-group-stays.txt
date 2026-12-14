@@ -1,5 +1,5 @@
  BROOM   UNINSTALL › EXAMPLE EDITOR                    SANDBOX  SCANNED IN 0.0S
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ Example Editor                                             1 item    717 kB
  ·     Group Containers/EXAMPLE123.com.example.suite              STAYS   717 kB
 

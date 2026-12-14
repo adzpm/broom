@@ -1,5 +1,5 @@
  BROOM   DISK USAGE                                   SANDBOX  MEASURED IN 0.0S
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  /sandbox › Volumes
   0 B  · 2 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@
 
 ────────────────────────────────────────────────────────────────────────────────
  Another volume is mounted here; it is not counted. Press o to measure it.
- Volume: 494 GB, 345 GB used, 150 GB available (apfs)
+ Volume: 494 GB, 353 GB used, 142 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
   enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help

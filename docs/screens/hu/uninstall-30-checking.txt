@@ -1,9 +1,9 @@
  BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR                      HOMOKOZÓ  ELLENŐRZÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   15 ELEM ELLENŐRZÉSE   semmi sem változik a lemezen
 
-  ██▌▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+  ████████████████████████████████████████████████████████████████████████
 
   0 elem belsejébe nézett a program, hogy ne vigyen velük olyat, aminek maradni…
 

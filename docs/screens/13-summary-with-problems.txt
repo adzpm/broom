@@ -1,7 +1,8 @@
  BROOM   JUNK CLEANUP                                             SANDBOX  DONE
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   FINISHED WITH PROBLEMS · ≈ 0 B freed
+
     █▀█
   ≈ █ █
     ▀▀▀ B
@@ -13,7 +14,6 @@
   Privacy & Security, then scan again.
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

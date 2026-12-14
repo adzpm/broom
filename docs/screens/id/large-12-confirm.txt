@@ -1,7 +1,8 @@
  BROOM   FILE BESAR DAN LAMA                                SANDBOX  KONFIRMASI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   BERSIHKAN 1 ITEM · ≈ 15 MB
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,10 +15,9 @@
      15 MB  ke Sampah  ~/Downloads/[draft] cut*.mp4
   Ukuran hanya perkiraan. Setiap penghapusan dicatat di log.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  BERSIHKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌──────────────┐   ┌────────────┐
+  │ y  BERSIHKAN │   │ n  KEMBALI │
+  └──────────────┘   └────────────┘
 
 
 

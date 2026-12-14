@@ -1,7 +1,8 @@
  BROOM   PENGGUNAAN DISK                                    SANDBOX  KONFIRMASI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   BERSIHKAN 1 ITEM · ≈ 157 MB
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
@@ -14,10 +15,9 @@
     157 MB  ke Sampah  ~/Downloads/ubuntu-24.04-desktop.iso
   Ukuran hanya perkiraan. Setiap penghapusan dicatat di log.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  BERSIHKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌──────────────┐   ┌────────────┐
+  │ y  BERSIHKAN │   │ n  KEMBALI │
+  └──────────────┘   └────────────┘
 
 
 

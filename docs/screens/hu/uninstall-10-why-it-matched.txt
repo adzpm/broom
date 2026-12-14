@@ -1,5 +1,5 @@
  BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR        HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◼ ▾ Example Editor                                             1 elem    5,2 MB
  ◼     Caches/com.example.editor.ShipIt                                   5,2 MB
 

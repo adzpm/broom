@@ -12,6 +12,7 @@
     "theme": { "enum": ["dark", "light"], "description": "Which of the two Bristle themes the screens are drawn in." },
     "created": { "type": "string", "format": "date-time" },
     "modified": { "type": "string", "format": "date-time" },
+    "base": { "type": "string", "description": "A stamp of what the designer shipped when the design was made: its captures and its components. A design whose stamp is not the designer's is offered today's screens (Update to current broom)." },
     "components": { "type": "array", "description": "The parents: the parts the screens share. A screen holds instances of them (elements of type instance).", "items": { "$ref": "#/$defs/component" } },
     "screens": { "type": "array", "items": { "$ref": "#/$defs/screen" } },
     "assets": {

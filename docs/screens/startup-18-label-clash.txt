@@ -1,5 +1,5 @@
  BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ Your launch agents                                                   1 item
  ·     com.example.cloud                                             LABEL CLASH
  · ▾ Launch agents for all users                                          1 item

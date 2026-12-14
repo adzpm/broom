@@ -1,7 +1,8 @@
  BROOM   JUNK CLEANUP                                          SANDBOX  CONFIRM
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   CLEAN 1 ITEM · ≈ 5.3 MB
+
     █▀▀   ▀▀█
   ≈ ▀▀█    ▀█
     ▀▀▀ ▀ ▀▀▀ MB
@@ -12,10 +13,9 @@
     5.3 MB  ~/.Trash/old-installer.dmg
   Sizes are estimates. Every removal is written to the log.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  CLEAN NOW ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌──────────────┐   ┌────────────┐
+  │ y  CLEAN NOW │   │ n  GO BACK │
+  └──────────────┘   └────────────┘
 
 
 

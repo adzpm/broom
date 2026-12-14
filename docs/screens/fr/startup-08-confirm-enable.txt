@@ -1,5 +1,5 @@
  BROOM   ÉLÉMENTS DE DÉMARRAGE                           BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   ACTIVER 1 AGENT DE LANCEMENT
   Laisse launchd charger à nouveau chaque agent, et le charge maintenant.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Chaque commande est écrite dans le journal avant d'être exécutée.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  EXÉCUTER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────┐   ┌────────────┐
+  │ y  EXÉCUTER │   │ n  REVENIR │
+  └─────────────┘   └────────────┘
 
 
 

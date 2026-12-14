@@ -1,5 +1,5 @@
  BROOM   FICHIERS EN DOUBLE                              BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   METTRE 3 COPIES EN TROP À LA CORBEILLE · ≈ 31 Mo
   Une copie de chacun reste où elle est. Juste avant qu'une copie soit
@@ -15,9 +15,9 @@
   Les tailles sont des estimations : les clones APFS partagent des blocs. Pour
   annuler : broom undo
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  METTRE À LA CORBEILLE ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────────────────┐   ┌────────────┐
+  │ y  METTRE À LA CORBEILLE │   │ n  REVENIR │
+  └──────────────────────────┘   └────────────┘
 
 
 

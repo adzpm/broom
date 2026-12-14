@@ -1,5 +1,5 @@
  BROOM   UNINSTALL › EXAMPLE EDITOR                    SANDBOX  SCANNED IN 0.0S
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ Needs administrator rights, not removed                    1 item    4.1 kB
  ·     /Library/LaunchDaemons/com.example.editor.d…  NEEDS ADMIN RIGHTS   4.1 kB
 

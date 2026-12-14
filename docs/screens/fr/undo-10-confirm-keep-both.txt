@@ -1,5 +1,5 @@
  BROOM   ANNULER                                         BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RESTAURER 2 ÉLÉMENTS · ≈ 3,5 Mo
   ! 1 élément a maintenant autre chose à son chemin d'origine et sera mis à
@@ -11,9 +11,9 @@
     922 Ko  nouveau nom  ~/.m2/repository/org 2
   Rien n'est remplacé. Chaque restauration est écrite dans le journal.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  RESTAURER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────┐   ┌────────────┐
+  │ y  RESTAURER │   │ n  REVENIR │
+  └──────────────┘   └────────────┘
 
 
 

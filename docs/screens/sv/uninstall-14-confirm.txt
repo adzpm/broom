@@ -1,7 +1,8 @@
  BROOM   AVINSTALLERA › EXAMPLE EDITOR                       SANDLÅDA  BEKRÄFTA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RENSA 15 OBJEKT · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      41 kB  korgen  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  korgen  ~/Library/Caches/com.example.editor
     5,2 MB  korgen  ~/Library/Caches/com.example.editor.ShipIt
-    4,1 kB  korgen  ~/Library/Preferences/com.example.editor.plist
-  Visar 1 till 5 av 15. Rulla med piltangenterna för att se alla.
+  Visar 1 till 4 av 15. Rulla med piltangenterna för att se alla.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  RENSA NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━━━┛   └────────────────┘
+  ┌─────────────┐   ┌────────────────┐
+  │ y  RENSA NU │   │ n  GÅ TILLBAKA │
+  └─────────────┘   └────────────────┘
 
   y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

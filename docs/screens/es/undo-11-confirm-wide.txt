@@ -12,9 +12,9 @@
     922 KB  nombre nuevo  ~/.m2/repository/org 2
   No se reemplaza nada. Cada recuperación se anota en el registro.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  RECUPERAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────┐   ┌───────────┐
+  │ y  RECUPERAR AHORA │   │ n  VOLVER │
+  └────────────────────┘   └───────────┘
 
 
 

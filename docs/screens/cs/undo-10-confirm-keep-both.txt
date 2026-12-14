@@ -1,5 +1,5 @@
  BROOM   ZPĚT                                              PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   OBNOVIT 2 POLOŽKY · ≈ 3,5 MB
   ! 1 položka má na původní cestě teď něco jiného a bude vrácena vedle pod
@@ -11,9 +11,9 @@
     922 kB  nový název  ~/.m2/repository/org 2
   Nic se nenahrazuje. Každé obnovení se zapisuje do logu.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  OBNOVIT TEĎ ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌────────────────┐   ┌─────────┐
+  │ y  OBNOVIT TEĎ │   │ n  ZPĚT │
+  └────────────────┘   └─────────┘
 
 
 

@@ -1,5 +1,5 @@
  BROOM   ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR             ΔΟΚΙΜΑΣΤΙΚΟ  ΣΑΡΩΣΗ ΣΕ 0,0Δ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◧ ▾ Example Editor                                        19 στοιχεία     36 MB
  ◼     Example Editor.app                                                  22 MB
  ·     Application Support/Example Editor                         ΜΕΝΕΙ   3,3 MB

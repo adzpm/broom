@@ -1,7 +1,8 @@
  BROOM   VERWIJDEREN › EXAMPLE EDITOR                         SANDBOX  BEVESTIG
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   15 ONDERDELEN OPRUIMEN · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      41 kB  Prullenm.  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  Prullenm.  ~/Library/Caches/com.example.editor
     5,2 MB  Prullenm.  ~/Library/Caches/com.example.editor.ShipIt
-    4,1 kB  Prullenm.  ~/Library/Preferences/com.example.editor.plist
-  1 tot 5 van 15 getoond. Scroll met de pijltoetsen om alles te zien.
+  1 tot 4 van 15 getoond. Scroll met de pijltoetsen om alles te zien.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
+  ┌────────────────┐   ┌──────────┐
+  │ y  NU OPRUIMEN │   │ n  TERUG │
+  └────────────────┘   └──────────┘
 
   y  ja, opruimen   n/esc  terug   ?  help

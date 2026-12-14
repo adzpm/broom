@@ -1,5 +1,5 @@
  BROOM   FILE DUPLICATI                                       SANDBOX  CONFERMA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   SPOSTA 3 COPIE EXTRA NEL CESTINO · ≈ 31 MB
   Una copia di ciascuno resta dov'è. Subito prima di spostare una copia, viene
@@ -14,9 +14,9 @@
   Le dimensioni sono stime: i cloni APFS condividono blocchi. Per annullare:
   broom undo
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  SPOSTA NEL CESTINO ┃   │ n  INDIETRO │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────────────┐   ┌─────────────┐
+  │ y  SPOSTA NEL CESTINO │   │ n  INDIETRO │
+  └───────────────────────┘   └─────────────┘
 
 
 

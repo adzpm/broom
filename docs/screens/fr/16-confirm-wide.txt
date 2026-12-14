@@ -5,6 +5,7 @@
  EN COURS Nettoyage des fichiers inutiles · confirmer
 
   NETTOYER 21 ÉLÉMENTS · ≈ 83 Mo
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ Mo
@@ -28,9 +29,8 @@
     3,4 Mo  ~/.npm/_cacache
      33 Ko  ~/.npm/_logs
     1,1 Mo  ~/Library/Caches/pip/http-v2
-    5,2 Mo  ~/Library/Caches/go-build
-  Affichage de 1 à 18 sur 21. Faites défiler avec les flèches pour tout voir.
+  Affichage de 1 à 17 sur 21. Faites défiler avec les flèches pour tout voir.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  NETTOYER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────┐   ┌────────────┐
+  │ y  NETTOYER │   │ n  REVENIR │
+  └─────────────┘   └────────────┘

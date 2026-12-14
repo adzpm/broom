@@ -1,5 +1,5 @@
  BROOM   ARCHIVOS DUPLICADOS                                                     PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   MOVER 7 COPIAS EXTRA A LA PAPELERA · ≈ 66 MB
   Una copia de cada uno se queda donde está. Justo antes de mover una copia, se vuelve a comparar
@@ -17,8 +17,8 @@
   se queda              ~/Music/01 intro (hard link).flac
   Líneas 1 a 10 de 14. Usa las flechas para verlas todas.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  MOVER A LA PAPELERA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────────┐   ┌───────────┐
+  │ y  MOVER A LA PAPELERA │   │ n  VOLVER │
+  └────────────────────────┘   └───────────┘
 
   y  sí, a la Papelera   n/esc  volver   ?  ayuda

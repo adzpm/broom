@@ -1,5 +1,5 @@
  BROOM   KALDIR › KALDIRILAN UYGULAMALARIN AR… KORUMALI ALAN  0,0 SN'DE TARANDI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ com.gone.painter                             ÖNCE BAKIN     3 öğe    6,9 MB
  ◻     Application Support/com.gone.painter                               4,9 MB
  ◻     Caches/com.gone.painter                                            1,9 MB

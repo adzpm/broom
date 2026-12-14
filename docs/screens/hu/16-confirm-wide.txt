@@ -5,6 +5,7 @@
  MOST     Szemét eltakarítása · megerősítés
 
   21 ELEM TÖRLÉSE · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 kB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  21 közül 1–18 látható. A nyilakkal görgetve mind megnézheti.
+  21 közül 1–17 látható. A nyilakkal görgetve mind megnézheti.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  TÖRLÉS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────┐   ┌───────────┐
+  │ y  TÖRLÉS MOST │   │ n  VISSZA │
+  └────────────────┘   └───────────┘

@@ -1,5 +1,5 @@
  BROOM   POLOŽKY SPOUŠTĚNÍ                                 PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PŘESUNOUT 1 SOUBOR PLIST DO KOŠE
   Vadný agent se nejdřív uvolní; prázdný soubor nemá co uvolňovat. Nic se
@@ -11,9 +11,9 @@
       přesunout do Koše: ~/Library/LaunchAgents/org.oldtool.helper.plist
   Každý příkaz se zapíše do logu dřív, než se spustí.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  SPUSTIT TEĎ ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌────────────────┐   ┌─────────┐
+  │ y  SPUSTIT TEĎ │   │ n  ZPĚT │
+  └────────────────┘   └─────────┘
 
 
 

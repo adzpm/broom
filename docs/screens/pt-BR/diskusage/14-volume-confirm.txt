@@ -1,7 +1,8 @@
  BROOM   USO DO DISCO                                       SIMULADO  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LIMPAR 1 ITEM · ≈ 3,1 MB
+
     ▀▀█   ▀█
   ≈  ▀█    █
     ▀▀▀ ▜ ▀▀▀ MB
@@ -13,10 +14,9 @@
     3,1 MB  p/ Lixo  /sandbox/Volumes/BroomTestVol/old.zip
   Os tamanhos são estimativas. Cada remoção é gravada no registro.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌─────────────────┐   ┌───────────┐
+  │ y  LIMPAR AGORA │   │ n  VOLTAR │
+  └─────────────────┘   └───────────┘
 
 
 

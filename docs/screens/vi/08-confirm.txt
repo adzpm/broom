@@ -1,7 +1,8 @@
  BROOM   DỌN RÁC                                              HỘP CÁT  XÁC NHẬN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   DỌN 21 MỤC · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
     123 KB  ~/Library/Logs/zoom.us
-     94 KB  ~/Library/Logs/Example Editor
-  Hiển thị 1 đến 7 trên 21. Dùng phím mũi tên để cuộn xem tất cả.
+  Hiển thị 1 đến 6 trên 21. Dùng phím mũi tên để cuộn xem tất cả.
 
-  ┏━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  DỌN NGAY ┃   │ n  QUAY LẠI │
-  ┗━━━━━━━━━━━━━┛   └─────────────┘
+  ┌─────────────┐   ┌─────────────┐
+  │ y  DỌN NGAY │   │ n  QUAY LẠI │
+  └─────────────┘   └─────────────┘
 
   y  có, dọn   n/esc  quay lại   ?  trợ giúp

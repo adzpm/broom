@@ -1,5 +1,5 @@
  BROOM   DUBBLETTFILER                                       SANDLÅDA  BEKRÄFTA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   FLYTTA 3 EXTRAKOPIOR TILL PAPPERSKORGEN · ≈ 31 MB
   En kopia av varje blir kvar där den är. Strax innan en kopia flyttas jämförs
@@ -14,9 +14,9 @@
   Storlekarna är uppskattningar: APFS-kloner delar block. Ångra med: broom
   undo
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  TILL PAPPERSKORGEN ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └────────────────┘
+  ┌───────────────────────┐   ┌────────────────┐
+  │ y  TILL PAPPERSKORGEN │   │ n  GÅ TILLBAKA │
+  └───────────────────────┘   └────────────────┘
 
 
 

@@ -5,6 +5,7 @@
  AGORA      Limpeza de lixo · confirmar
 
   LIMPAR 21 ITENS · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  Mostrando de 1 a 18 de 21. Use as setas para ver todos.
+  Mostrando de 1 a 17 de 21. Use as setas para ver todos.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────┐   ┌───────────┐
+  │ y  LIMPAR AGORA │   │ n  VOLTAR │
+  └─────────────────┘   └───────────┘

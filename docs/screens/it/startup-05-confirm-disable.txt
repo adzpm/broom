@@ -1,5 +1,5 @@
  BROOM   ELEMENTI DI AVVIO                                    SANDBOX  CONFERMA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   DISATTIVA 1 AGENTE DI AVVIO
   Dice a launchd di non caricare più ogni agente, e lo scarica da questa
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Ogni comando viene scritto nel registro prima di essere eseguito.
 
-  ┏━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ESEGUI ORA ┃   │ n  INDIETRO │
-  ┗━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────┐   ┌─────────────┐
+  │ y  ESEGUI ORA │   │ n  INDIETRO │
+  └───────────────┘   └─────────────┘
 
 
 

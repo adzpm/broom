@@ -3,8 +3,9 @@ package ui
 import "strings"
 
 // Lane draws the progress of a scan, a check or a clean: a solid bar in
-// the brand gradient that grows by eighths of a cell over a faint
-// track. Without colors the bar and the track are still two shapes.
+// the brand gradient that grows by eighths of a cell over a track of
+// grey blocks. Without colors
+// the track is shaded, so the bar and the track are still two shapes.
 func (t Theme) Lane(width int, fraction float64) string {
 	if width <= 0 {
 		return ""
@@ -23,7 +24,12 @@ func (t Theme) Lane(width int, fraction float64) string {
 		used++
 	}
 
-	return t.Grad(full, 0) + t.Faint.Render(strings.Repeat("▁", width-used))
+	track := "█"
+	if t.Mono {
+		track = "░"
+	}
+
+	return t.Grad(full, 0) + t.Faint.Render(strings.Repeat(track, width-used))
 }
 
 // blockEighths are the heads of a lane between whole cells.

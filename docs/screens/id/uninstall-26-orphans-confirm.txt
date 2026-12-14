@@ -1,7 +1,8 @@
  BROOM   HAPUS › SISA APLIKASI YANG DIHAPUS                 SANDBOX  KONFIRMASI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   BERSIHKAN 1 ITEM · ≈ 4,9 MB
+
     █ █   █▀█
   ≈ ▀▀█   ▀▀█
       ▀ ▜ ▀▀▀ MB
@@ -14,10 +15,9 @@
     4,9 MB  ke Sampah  ~/Library/Application Support/com.gone.painter
   Ukuran hanya perkiraan. Setiap penghapusan dicatat di log.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  BERSIHKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌──────────────┐   ┌────────────┐
+  │ y  BERSIHKAN │   │ n  KEMBALI │
+  └──────────────┘   └────────────┘
 
 
 

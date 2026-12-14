@@ -5,6 +5,7 @@
  BÂY GIỜ  Dọn rác · xác nhận
 
   DỌN 21 MỤC · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  Hiển thị 1 đến 18 trên 21. Dùng phím mũi tên để cuộn xem tất cả.
+  Hiển thị 1 đến 17 trên 21. Dùng phím mũi tên để cuộn xem tất cả.
 
-  ┏━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  DỌN NGAY ┃   │ n  QUAY LẠI │
-  ┗━━━━━━━━━━━━━┛   └─────────────┘
+  ┌─────────────┐   ┌─────────────┐
+  │ y  DỌN NGAY │   │ n  QUAY LẠI │
+  └─────────────┘   └─────────────┘

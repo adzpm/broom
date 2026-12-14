@@ -1,5 +1,5 @@
  BROOM   IMPOSTAZIONI                                          SANDBOX  SALVATO
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   ESCLUSIONI
 
@@ -12,9 +12,9 @@
   Smettere di proteggere ~/Music? broom potrà allora analizzarlo e proporre
   ciò che contiene per la pulizia.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  NON PROTEGGERE PIÙ ┃   │ n  MANTIENI │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────────────┐   ┌─────────────┐
+  │ y  NON PROTEGGERE PIÙ │   │ n  MANTIENI │
+  └───────────────────────┘   └─────────────┘
 
 
 

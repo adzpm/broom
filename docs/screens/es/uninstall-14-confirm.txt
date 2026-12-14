@@ -1,7 +1,8 @@
  BROOM   DESINSTALAR › EXAMPLE EDITOR                        PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LIMPIAR 15 ELEMENTOS · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      41 KB  a Papelera  ~/Library/Application…upport/com.example.editor.helper
     2,5 MB  a Papelera  ~/Library/Caches/com.example.editor
     5,2 MB  a Papelera  ~/Library/Caches/com.example.editor.ShipIt
-    4,1 KB  a Papelera  ~/Library/Preferences/com.example.editor.plist
-  Mostrando del 1 al 5 de 15. Usa las flechas para verlos todos.
+  Mostrando del 1 al 4 de 15. Usa las flechas para verlos todos.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────┐   ┌───────────┐
+  │ y  LIMPIAR AHORA │   │ n  VOLVER │
+  └──────────────────┘   └───────────┘
 
   y  sí, limpiar   n/esc  volver   ?  ayuda

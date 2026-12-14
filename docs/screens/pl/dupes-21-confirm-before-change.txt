@@ -1,5 +1,5 @@
  BROOM   DUPLIKATY PLIKÓW                                PIASKOWNICA  POTWIERDŹ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PRZENIEŚ 3 DODATKOWE KOPIE DO KOSZA · ≈ 31 MB
   Jedna kopia każdego zostaje tam, gdzie jest. Tuż przed przeniesieniem kopia
@@ -14,9 +14,9 @@
   Rozmiary są szacunkowe: klony APFS współdzielą bloki. Cofnij przez: broom
   undo
 
-  ┏━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  DO KOSZA ┃   │ n  WRÓĆ │
-  ┗━━━━━━━━━━━━━┛   └─────────┘
+  ┌─────────────┐   ┌─────────┐
+  │ y  DO KOSZA │   │ n  WRÓĆ │
+  └─────────────┘   └─────────┘
 
 
 

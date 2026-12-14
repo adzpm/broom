@@ -1,7 +1,8 @@
  BROOM   ROMMEL OPRUIMEN                                      SANDBOX  BEVESTIG
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 ONDERDEEL OPRUIMEN · ≈ 5,3 MB
+
     █▀▀   ▀▀█
   ≈ ▀▀█    ▀█
     ▀▀▀ ▜ ▀▀▀ MB
@@ -13,10 +14,9 @@
     5,3 MB  ~/.Trash/old-installer.dmg
   Groottes zijn schattingen. Elke verwijdering wordt in het log vastgelegd.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
-
+  ┌────────────────┐   ┌──────────┐
+  │ y  NU OPRUIMEN │   │ n  TERUG │
+  └────────────────┘   └──────────┘
 
 
 

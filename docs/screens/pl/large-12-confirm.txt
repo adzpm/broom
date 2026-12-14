@@ -1,7 +1,8 @@
  BROOM   DUŻE I STARE PLIKI                              PIASKOWNICA  POTWIERDŹ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   WYCZYŚĆ 1 ELEMENT · ≈ 15 MB
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ MB
@@ -13,10 +14,9 @@
      15 MB  do Kosza  ~/Downloads/[draft] cut*.mp4
   Rozmiary są szacunkowe. Każde usunięcie jest zapisywane w logu.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  CZYŚĆ TERAZ ┃   │ n  WRÓĆ │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
-
+  ┌────────────────┐   ┌─────────┐
+  │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │
+  └────────────────┘   └─────────┘
 
 
 

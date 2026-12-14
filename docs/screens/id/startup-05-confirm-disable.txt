@@ -1,5 +1,5 @@
  BROOM   ITEM STARTUP                                       SANDBOX  KONFIRMASI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   NONAKTIFKAN 1 AGEN PELUNCURAN
   Memberi tahu launchd agar tidak memuat tiap agen lagi, dan melepasnya dari
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Setiap perintah dicatat di log sebelum dijalankan.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  JALANKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────┐   ┌────────────┐
+  │ y  JALANKAN │   │ n  KEMBALI │
+  └─────────────┘   └────────────┘
 
 
 

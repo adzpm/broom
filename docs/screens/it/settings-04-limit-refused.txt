@@ -1,5 +1,5 @@
  BROOM   IMPOSTAZIONI                                                 SANDBOX
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   IMPOSTAZIONI
   Salvato in ~/Library/Application Support/broom/config.json

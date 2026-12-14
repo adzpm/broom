@@ -1,7 +1,8 @@
  BROOM   UTILISATION DU DISQUE                           BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   NETTOYER 1 ÉLÉMENT · ≈ 3,1 Mo
+
     ▀▀█   ▀█
   ≈  ▀█    █
     ▀▀▀ ▜ ▀▀▀ Mo
@@ -13,10 +14,9 @@
     3,1 Mo  Corbeille  /sandbox/Volumes/BroomTestVol/old.zip
   Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  NETTOYER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌─────────────┐   ┌────────────┐
+  │ y  NETTOYER │   │ n  REVENIR │
+  └─────────────┘   └────────────┘
 
 
 

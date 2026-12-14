@@ -5,6 +5,7 @@
  BÂY GIỜ  Dọn rác · xong
 
   XONG · ≈ 83 MB đã giải phóng
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Đã xóa  21 mục
 
   Dung lượng thu hồi: ước tính. Nhật ký: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

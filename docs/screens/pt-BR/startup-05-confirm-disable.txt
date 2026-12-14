@@ -1,5 +1,5 @@
  BROOM   ITENS DE INICIALIZAÇÃO                             SIMULADO  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   DESATIVAR 1 AGENTE DE INICIALIZAÇÃO
   Diz ao launchd para não carregar cada agente de novo, e o descarrega desta
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Cada comando é gravado no registro antes de ser executado.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  EXECUTAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌───────────────────┐   ┌───────────┐
+  │ y  EXECUTAR AGORA │   │ n  VOLTAR │
+  └───────────────────┘   └───────────┘
 
 
 

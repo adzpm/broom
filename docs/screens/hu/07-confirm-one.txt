@@ -1,7 +1,8 @@
  BROOM   SZEMÉT ELTAKARÍTÁSA                              HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 ELEM TÖRLÉSE · ≈ 5,3 MB
+
     █▀▀   ▀▀█
   ≈ ▀▀█    ▀█
     ▀▀▀ ▜ ▀▀▀ MB
@@ -12,10 +13,9 @@
     5,3 MB  ~/.Trash/old-installer.dmg
   A méretek becslések. Minden törlés bekerül a naplóba.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  TÖRLÉS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌────────────────┐   ┌───────────┐
+  │ y  TÖRLÉS MOST │   │ n  VISSZA │
+  └────────────────┘   └───────────┘
 
 
 

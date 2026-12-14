@@ -1,7 +1,8 @@
  BROOM   ARQUIVOS GRANDES E ANTIGOS                         SIMULADO  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LIMPAR 1 ITEM · ≈ 15 MB
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,10 +15,9 @@
      15 MB  p/ Lixo  ~/Downloads/[draft] cut*.mp4
   Os tamanhos são estimativas. Cada remoção é gravada no registro.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌─────────────────┐   ┌───────────┐
+  │ y  LIMPAR AGORA │   │ n  VOLTAR │
+  └─────────────────┘   └───────────┘
 
 
 

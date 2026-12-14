@@ -1,5 +1,5 @@
  BROOM   DUPLICITNÍ SOUBORY                                PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PŘESUNOUT 3 KOPIE NAVÍC DO KOŠE · ≈ 31 MB
   Jedna kopie každého zůstává, kde je. Těsně před přesunem se kopie ještě
@@ -13,9 +13,9 @@
   do Koše    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
   Velikosti jsou odhady: klony APFS sdílejí bloky. Vrátíte přes: broom undo
 
-  ┏━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  DO KOŠE ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━┛   └─────────┘
+  ┌────────────┐   ┌─────────┐
+  │ y  DO KOŠE │   │ n  ZPĚT │
+  └────────────┘   └─────────┘
 
 
 

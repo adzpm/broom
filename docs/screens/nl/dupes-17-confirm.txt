@@ -1,5 +1,5 @@
  BROOM   DUBBELE BESTANDEN                                    SANDBOX  BEVESTIG
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   7 EXTRA KOPIEËN NAAR DE PRULLENMAND VERPLAATSEN · ≈ 66 MB
   Van elk blijft één kopie staan waar ze staat. Vlak voordat een kopie wordt
@@ -17,8 +17,8 @@
 
   Regels 1 tot 9 van 14. Scroll met de pijltoetsen om alles te zien.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NAAR DE PRULLENMAND ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━━┛   └──────────┘
+  ┌────────────────────────┐   ┌──────────┐
+  │ y  NAAR DE PRULLENMAND │   │ n  TERUG │
+  └────────────────────────┘   └──────────┘
 
   y  ja, Prullenmand   n/esc  terug   ?  help

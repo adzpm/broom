@@ -1,5 +1,5 @@
  BROOM   ELEMENTI DI AVVIO                                    SANDBOX  CONFERMA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   ATTIVA 1 AGENTE DI AVVIO
   Lascia che launchd carichi di nuovo ogni agente, e lo carica ora.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Ogni comando viene scritto nel registro prima di essere eseguito.
 
-  ┏━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ESEGUI ORA ┃   │ n  INDIETRO │
-  ┗━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────┐   ┌─────────────┐
+  │ y  ESEGUI ORA │   │ n  INDIETRO │
+  └───────────────┘   └─────────────┘
 
 
 

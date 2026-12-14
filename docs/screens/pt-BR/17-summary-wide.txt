@@ -5,6 +5,7 @@
  AGORA      Limpeza de lixo · concluído
 
   CONCLUÍDO · ≈ 83 MB liberados
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Removidos  21 itens
 
   O espaço liberado é uma estimativa. Registro: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

@@ -1,7 +1,8 @@
  BROOM   ODINSTALOWANIE › POZOSTAŁOŚCI PO USUNIĘTYCH PR… PIASKOWNICA  POTWIERDŹ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   WYCZYŚĆ 1 ELEMENT · ≈ 4,9 MB
+
     █ █   █▀█
   ≈ ▀▀█   ▀▀█
       ▀ ▜ ▀▀▀ MB
@@ -14,10 +15,9 @@
     4,9 MB  do Kosza  ~/Library/Application Support/com.gone.painter
   Rozmiary są szacunkowe. Każde usunięcie jest zapisywane w logu.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  CZYŚĆ TERAZ ┃   │ n  WRÓĆ │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
-
+  ┌────────────────┐   ┌─────────┐
+  │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │
+  └────────────────┘   └─────────┘
 
 
 

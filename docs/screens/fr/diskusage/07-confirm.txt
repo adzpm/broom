@@ -1,7 +1,8 @@
  BROOM   UTILISATION DU DISQUE                           BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   NETTOYER 1 ÉLÉMENT · ≈ 157 Mo
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ Mo
@@ -13,10 +14,9 @@
     157 Mo  Corbeille  ~/Downloads/ubuntu-24.04-desktop.iso
   Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  NETTOYER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌─────────────┐   ┌────────────┐
+  │ y  NETTOYER │   │ n  REVENIR │
+  └─────────────┘   └────────────┘
 
 
 

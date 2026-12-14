@@ -1,5 +1,5 @@
  BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 INDÍTÓÜGYNÖK ENGEDÉLYEZÉSE
   Engedi a launchd-nek az ügynökök újratöltését, és most be is tölti őket.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Minden parancs bekerül a naplóba, mielőtt lefut.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  FUTTATÁS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────┐   ┌───────────┐
+  │ y  FUTTATÁS MOST │   │ n  VISSZA │
+  └──────────────────┘   └───────────┘
 
 
 

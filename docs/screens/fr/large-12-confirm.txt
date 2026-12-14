@@ -1,7 +1,8 @@
  BROOM   FICHIERS VOLUMINEUX ET ANCIENS                  BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   NETTOYER 1 ÉLÉMENT · ≈ 15 Mo
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ Mo
@@ -14,10 +15,9 @@
      15 Mo  Corbeille  ~/Downloads/[draft] cut*.mp4
   Les tailles sont des estimations. Chaque suppression est écrite dans le journ…
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  NETTOYER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
-
+  ┌─────────────┐   ┌────────────┐
+  │ y  NETTOYER │   │ n  REVENIR │
+  └─────────────┘   └────────────┘
 
 
 

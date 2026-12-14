@@ -1,5 +1,5 @@
  BROOM   ITEM STARTUP                                       SANDBOX  KONFIRMASI
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   AKTIFKAN 1 AGEN PELUNCURAN
   Mengizinkan launchd memuat tiap agen lagi, dan memuatnya sekarang.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Setiap perintah dicatat di log sebelum dijalankan.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  JALANKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────┐   ┌────────────┐
+  │ y  JALANKAN │   │ n  KEMBALI │
+  └─────────────┘   └────────────┘
 
 
 

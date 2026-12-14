@@ -1,7 +1,8 @@
  BROOM   PULIZIA DEI FILE INUTILI                             SANDBOX  CONFERMA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   PULISCI 21 ELEMENTI · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
     123 KB  ~/Library/Logs/zoom.us
-     94 KB  ~/Library/Logs/Example Editor
-  Mostrati da 1 a 7 di 21. Scorri con le frecce per vederli tutti.
+  Mostrati da 1 a 6 di 21. Scorri con le frecce per vederli tutti.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  PULISCI ORA ┃   │ n  INDIETRO │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌────────────────┐   ┌─────────────┐
+  │ y  PULISCI ORA │   │ n  INDIETRO │
+  └────────────────┘   └─────────────┘
 
   y  sì, pulisci   n/esc  torna indietro   ?  aiuto

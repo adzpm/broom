@@ -5,6 +5,7 @@
  TERAZ    Czyszczenie śmieci · gotowe
 
   GOTOWE · ≈ 83 MB zwolniono
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Usunięto  21 elementów
 
   Zwolnione miejsce jest szacunkowe. Log: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

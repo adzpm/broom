@@ -1,7 +1,8 @@
  BROOM   DISK USAGE                                               SANDBOX  DONE
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   DONE · ≈ 157 MB to the Trash
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
@@ -12,7 +13,6 @@
   there, while it is still in it.
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

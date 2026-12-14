@@ -1,5 +1,5 @@
  BROOM   RÜCKGÄNGIG                                         SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   3 OBJEKTE ZURÜCKLEGEN · ≈ 19 MB
   ! 1 Objekt hat am ursprünglichen Pfad jetzt etwas anderes und wird daneben
@@ -11,9 +11,9 @@
     922 KB  neuer Name  ~/.m2/repository/org 2
   Nichts wird ersetzt. Jedes Zurücklegen wird ins Log geschrieben.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  JETZT ZURÜCKLEGEN ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────────┐   ┌───────────┐
+  │ y  JETZT ZURÜCKLEGEN │   │ n  ZURÜCK │
+  └──────────────────────┘   └───────────┘
 
 
 

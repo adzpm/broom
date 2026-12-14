@@ -5,6 +5,7 @@
  JETZT   Müll bereinigen · bestätigen
 
   21 OBJEKTE BEREINIGEN · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  Zeige 1 bis 18 von 21. Mit den Pfeiltasten blättern, um alle zu sehen.
+  Zeige 1 bis 17 von 21. Mit den Pfeiltasten blättern, um alle zu sehen.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  JETZT BEREINIGEN ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────────┐   ┌───────────┐
+  │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │
+  └─────────────────────┘   └───────────┘

@@ -1,7 +1,8 @@
  BROOM   LARGE AND OLD FILES                                      SANDBOX  DONE
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   DONE · ≈ 15 MB to the Trash
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   there, while it is still in it.
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

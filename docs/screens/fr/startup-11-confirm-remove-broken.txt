@@ -1,5 +1,5 @@
  BROOM   ÉLÉMENTS DE DÉMARRAGE                           BAC À SABLE  CONFIRMER
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   METTRE 1 LISTE DE PROPRIÉTÉS À LA CORBEILLE
   Un agent cassé est d'abord déchargé ; un fichier vide n'a rien à décharger.
@@ -12,9 +12,9 @@
         t
   Chaque commande est écrite dans le journal avant d'être exécutée.
 
-  ┏━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  EXÉCUTER ┃   │ n  REVENIR │
-  ┗━━━━━━━━━━━━━┛   └────────────┘
+  ┌─────────────┐   ┌────────────┐
+  │ y  EXÉCUTER │   │ n  REVENIR │
+  └─────────────┘   └────────────┘
 
 
 

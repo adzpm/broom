@@ -1,14 +1,14 @@
  BROOM   ÅNGRA                                               SANDLÅDA  BEKRÄFTA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LÄGG TILLBAKA 1 OBJEKT · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
   Inget ersätts. Varje återläggning skrivs i loggen.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  LÄGG TILLBAKA NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └────────────────┘
+  ┌─────────────────────┐   ┌────────────────┐
+  │ y  LÄGG TILLBAKA NU │   │ n  GÅ TILLBAKA │
+  └─────────────────────┘   └────────────────┘
 
 
 

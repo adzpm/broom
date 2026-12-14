@@ -1,5 +1,5 @@
  BROOM   STARTUP ITEMS                                         SANDBOX  CONFIRM
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   MOVE 1 PROPERTY LIST TO THE TRASH
   A broken agent is unloaded first; an empty file has nothing to unload.
@@ -11,9 +11,9 @@
       move to the Trash: ~/Library/LaunchAgents/org.oldtool.helper.plist
   Every command is written to the log before it runs.
 
-  ┏━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  RUN NOW ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━┛   └────────────┘
+  ┌────────────┐   ┌────────────┐
+  │ y  RUN NOW │   │ n  GO BACK │
+  └────────────┘   └────────────┘
 
 
 

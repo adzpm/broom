@@ -5,6 +5,7 @@
  NYNÍ      Čištění odpadu · hotovo
 
   HOTOVO · ≈ 83 MB uvolněno
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Odstraněno  21 položek
 
   Uvolněné místo je odhad. Log: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

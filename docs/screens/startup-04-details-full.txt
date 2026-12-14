@@ -1,5 +1,5 @@
  BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   com.example.updater · launch agent of yours · running (pid 4711)
   Runs    /Applications/Example.app/Contents/MacOS/updater

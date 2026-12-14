@@ -442,7 +442,7 @@ func checkTerminalCapture(t *testing.T, name, file string) {
 
 	for _, line := range plain(string(raw)) {
 		lane := strings.TrimSpace(line)
-		if n := len([]rune(lane)); n > 20 && strings.ContainsRune(lane, '▁') {
+		if n := len([]rune(lane)); n > 20 && strings.Trim(lane, "█▏▎▍▌▋▊▉░") == "" {
 			found := false
 
 			// By eighths of a cell, as the lane grows.

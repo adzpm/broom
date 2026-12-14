@@ -1,5 +1,5 @@
  BROOM   INSTELLINGEN                                          SANDBOX  BEWAARD
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   UITSLUITINGEN
 
@@ -12,9 +12,9 @@
   ~/Music niet meer beschermen? broom mag het dan scannen en wat erin zit
   aanbieden om op te ruimen.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  NIET MEER BESCHERMEN ┃   │ n  HOUDEN │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────────────┐   ┌───────────┐
+  │ y  NIET MEER BESCHERMEN │   │ n  HOUDEN │
+  └─────────────────────────┘   └───────────┘
 
 
 

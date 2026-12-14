@@ -5,6 +5,7 @@
  KINI     Pembersihan sampah · konfirmasi
 
   BERSIHKAN 21 ITEM · ≈ 83 MB
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -28,9 +29,8 @@
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-    5,2 MB  ~/Library/Caches/go-build
-  Tampil 1–18 dari 21. Gulir dengan panah untuk melihat semua.
+  Tampil 1–17 dari 21. Gulir dengan panah untuk melihat semua.
 
-  ┏━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  BERSIHKAN ┃   │ n  KEMBALI │
-  ┗━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────┐   ┌────────────┐
+  │ y  BERSIHKAN │   │ n  KEMBALI │
+  └──────────────┘   └────────────┘

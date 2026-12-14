@@ -1,5 +1,5 @@
  BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 INDÍTÓÜGYNÖK LETILTÁSA
   Megmondja a launchd-nek, hogy ne töltse be újra az ügynököket, és kiveszi
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Minden parancs bekerül a naplóba, mielőtt lefut.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  FUTTATÁS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────┐   ┌───────────┐
+  │ y  FUTTATÁS MOST │   │ n  VISSZA │
+  └──────────────────┘   └───────────┘
 
 
 

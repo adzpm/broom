@@ -1,11 +1,11 @@
  BROOM   LEMEZHASZNÁLAT                                         HOMOKOZÓ  MÉRÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   ╲   MÉRÉS ~
   semmi sem változik a lemezen
 
-  22 250 elem · eddig 1,3 GB · 0,6 mp
-  ~/projects/webapp/node_modules/pkg380/lib/198
+  23 858 elem · eddig 1,3 GB · 0,6 mp
+  ~/projects/webapp/node_modules/pkg146/lib/21
 
    esc  leállít
 

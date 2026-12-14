@@ -1,5 +1,5 @@
  BROOM   DESFAZER                                           SIMULADO  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   RESTAURAR 2 ITENS · ≈ 4,1 KB
   ! 1 pasta também está no Lixo e continha o que você marcou. Ela volta
@@ -9,9 +9,9 @@
     4,1 KB  ~/Movies/Project/raw.mov
   Nada é substituído. Cada restauração é gravada no registro.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  RESTAURAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌────────────────────┐   ┌───────────┐
+  │ y  RESTAURAR AGORA │   │ n  VOLTAR │
+  └────────────────────┘   └───────────┘
 
 
 

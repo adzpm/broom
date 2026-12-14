@@ -1,5 +1,5 @@
  BROOM   BAŞLANGIÇ ÖĞELERİ             KORUMALI ALAN  24 ÖĞE · 0,0 SN'DE OKUNDU
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ Başlatma aracılarınız                                                 1 öğe
  ·     com.example.cloud                                        ETİKET ÇAKIŞMASI
  · ▾ Tüm kullanıcılar için başlatma aracıları                              1 öğe

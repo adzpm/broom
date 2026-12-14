@@ -1,5 +1,5 @@
  BROOM   GERİ AL                                            KORUMALI ALAN  ONAY
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   2 ÖĞEYİ GERİ AL · ≈ 3,5 MB
   ! 1 öğenin özgün yolunda şimdi başka bir şey var; yanına yeni bir adla
@@ -10,9 +10,9 @@
     922 KB  yeni ad  ~/.m2/repository/org 2
   Hiçbir şeyin yerine yazılmaz. Her geri alma günlüğe yazılır.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ŞİMDİ GERİ AL ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌──────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ GERİ AL │   │ n  GERİ DÖN │
+  └──────────────────┘   └─────────────┘
 
 
 

@@ -1,5 +1,5 @@
  BROOM   YİNELENEN DOSYALAR                                                     KORUMALI ALAN  ONAY
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   7 FAZLA KOPYAYI ÇÖP SEPETİ'NE TAŞI · ≈ 66 MB
   Her birinin bir kopyası yerinde kalır. Bir kopya taşınmadan hemen önce, kalan kopyayla bir kez
@@ -17,8 +17,8 @@
   kalır                 ~/Music/01 intro (hard link).flac
   14 satırdan 1–10. Hepsini görmek için ok tuşlarıyla kaydırın.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  ÇÖP SEPETİ'NE TAŞI ┃   │ n  GERİ DÖN │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌───────────────────────┐   ┌─────────────┐
+  │ y  ÇÖP SEPETİ'NE TAŞI │   │ n  GERİ DÖN │
+  └───────────────────────┘   └─────────────┘
 
   y  evet, çöpe taşı   n/esc  geri dön   ?  yardım

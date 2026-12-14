@@ -13,9 +13,9 @@
     922 kB  nytt namn  ~/.m2/repository/org 2
   Inget ersätts. Varje återläggning skrivs i loggen.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  LÄGG TILLBAKA NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └────────────────┘
+  ┌─────────────────────┐   ┌────────────────┐
+  │ y  LÄGG TILLBAKA NU │   │ n  GÅ TILLBAKA │
+  └─────────────────────┘   └────────────────┘
 
 
 

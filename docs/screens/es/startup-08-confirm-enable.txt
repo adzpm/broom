@@ -1,5 +1,5 @@
  BROOM   ÍTEMS DE INICIO                                     PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   ACTIVAR 1 AGENTE DE LANZAMIENTO
   Deja que launchd cargue de nuevo cada agente, y lo carga ahora.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Cada comando se anota en el registro antes de ejecutarse.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  EJECUTAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌───────────────────┐   ┌───────────┐
+  │ y  EJECUTAR AHORA │   │ n  VOLVER │
+  └───────────────────┘   └───────────┘
 
 
 

@@ -5,6 +5,7 @@
  KINI     Pembersihan sampah · selesai
 
   SELESAI · ≈ 83 MB dibebaskan
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Dihapus  21 item
 
   Ruang yang dibebaskan: perkiraan. Log: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

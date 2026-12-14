@@ -13,9 +13,9 @@
     922 kB  nieuwe naam  ~/.m2/repository/org 2
   Er wordt niets vervangen. Elke terugzetting wordt in het log vastgelegd.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU TERUGZETTEN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └──────────┘
+  ┌───────────────────┐   ┌──────────┐
+  │ y  NU TERUGZETTEN │   │ n  TERUG │
+  └───────────────────┘   └──────────┘
 
 
 

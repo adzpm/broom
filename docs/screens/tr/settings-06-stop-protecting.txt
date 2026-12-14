@@ -1,5 +1,5 @@
  BROOM   AYARLAR                                      KORUMALI ALAN  KAYDEDİLDİ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   İSTİSNALAR
 
@@ -12,9 +12,9 @@
   ~/Music artık korunmasın mı? broom o zaman onu tarayabilir ve içindekileri
   temizlik için önerebilir.
 
-  ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  KORUMAYI BIRAK ┃   │ n  KORU │
-  ┗━━━━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌───────────────────┐   ┌─────────┐
+  │ y  KORUMAYI BIRAK │   │ n  KORU │
+  └───────────────────┘   └─────────┘
 
 
 

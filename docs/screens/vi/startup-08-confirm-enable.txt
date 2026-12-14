@@ -1,5 +1,5 @@
  BROOM   MỤC KHỞI ĐỘNG                                        HỘP CÁT  XÁC NHẬN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   BẬT 1 TÁC NHÂN KHỞI CHẠY
   Cho phép launchd nạp lại từng tác nhân, và nạp nó ngay.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Mỗi lệnh được ghi vào nhật ký trước khi chạy.
 
-  ┏━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  CHẠY NGAY ┃   │ n  QUAY LẠI │
-  ┗━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌──────────────┐   ┌─────────────┐
+  │ y  CHẠY NGAY │   │ n  QUAY LẠI │
+  └──────────────┘   └─────────────┘
 
 
 

@@ -16,7 +16,12 @@ func TestTheLaneFillsItsWidth(t *testing.T) {
 		}
 	}
 
-	assert.Equal(t, "█████▁▁▁▁▁", ansi.Strip(th.Lane(10, 0.5)), "a solid bar over a faint track")
-	assert.Equal(t, "██▌▁▁▁▁▁▁▁", ansi.Strip(th.Lane(10, 0.25)), "it grows by eighths of a cell")
+	assert.Equal(t, "██████████", ansi.Strip(th.Lane(10, 0.5)), "a solid bar over a track of grey blocks")
+	assert.Equal(t, "██▌███████", ansi.Strip(th.Lane(10, 0.25)), "it grows by eighths of a cell")
 	assert.Equal(t, "██████████", ansi.Strip(th.Lane(10, 1)))
+
+	SetMonochrome(true)
+	t.Cleanup(func() { SetMonochrome(false) })
+
+	assert.Equal(t, "█████░░░░░", ansi.Strip(NewTheme(true).Lane(10, 0.5)), "without colors the track is shaded")
 }

@@ -1,5 +1,5 @@
  BROOM   STARTONDERDELEN                                      SANDBOX  BEVESTIG
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 LAUNCH AGENT UITSCHAKELEN
   Zegt launchd elke agent niet opnieuw te laden, en laadt hem uit deze sessie.
@@ -11,9 +11,9 @@
       launchctl bootout gui/501/com.example.updater
   Elke opdracht wordt in het log vastgelegd voordat ze wordt uitgevoerd.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU UITVOEREN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━━┛   └──────────┘
+  ┌─────────────────┐   ┌──────────┐
+  │ y  NU UITVOEREN │   │ n  TERUG │
+  └─────────────────┘   └──────────┘
 
 
 

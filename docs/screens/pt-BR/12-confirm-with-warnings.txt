@@ -1,7 +1,8 @@
  BROOM   LIMPEZA DE LIXO                                    SIMULADO  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LIMPAR 23 ITENS · ≈ 88 MB
+
     █▀█ █▀█
   ≈ █▀█ █▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
-    463 KB  ~/Library/Logs/Example App
-  Mostrando de 1 a 5 de 23. Use as setas para ver todos.
+  Mostrando de 1 a 4 de 23. Use as setas para ver todos.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPAR AGORA ┃   │ n  VOLTAR │
-  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────┐   ┌───────────┐
+  │ y  LIMPAR AGORA │   │ n  VOLTAR │
+  └─────────────────┘   └───────────┘
 
   y  sim, limpar   n/esc  voltar   ?  ajuda

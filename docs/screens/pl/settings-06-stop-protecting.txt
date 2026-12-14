@@ -1,5 +1,5 @@
  BROOM   USTAWIENIA                                       PIASKOWNICA  ZAPISANO
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   WYKLUCZENIA
 
@@ -12,9 +12,9 @@
   Przestać chronić ~/Music? broom będzie mógł to zeskanować i zaproponować do
   wyczyszczenia to, co jest w środku.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  PRZESTAŃ CHRONIĆ ┃   │ n  ZACHOWAJ │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌─────────────────────┐   ┌─────────────┐
+  │ y  PRZESTAŃ CHRONIĆ │   │ n  ZACHOWAJ │
+  └─────────────────────┘   └─────────────┘
 
 
 

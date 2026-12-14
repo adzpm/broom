@@ -1,14 +1,14 @@
  BROOM   ZPĚT                                              PÍSKOVIŠTĚ  POTVRDIT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   OBNOVIT 1 POLOŽKU · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
   Nic se nenahrazuje. Každé obnovení se zapisuje do logu.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  OBNOVIT TEĎ ┃   │ n  ZPĚT │
-  ┗━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌────────────────┐   ┌─────────┐
+  │ y  OBNOVIT TEĎ │   │ n  ZPĚT │
+  └────────────────┘   └─────────┘
 
 
 

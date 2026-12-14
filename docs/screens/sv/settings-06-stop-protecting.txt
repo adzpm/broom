@@ -1,5 +1,5 @@
  BROOM   INSTÄLLNINGAR                                         SANDLÅDA  SPARAT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   UNDANTAG
 
@@ -12,9 +12,9 @@
   Sluta skydda ~/Music? broom får då söka igenom den och erbjuda det som finns
   i den för rensning.
 
-  ┏━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  SLUTA SKYDDA ┃   │ n  BEHÅLL │
-  ┗━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────┐   ┌───────────┐
+  │ y  SLUTA SKYDDA │   │ n  BEHÅLL │
+  └─────────────────┘   └───────────┘
 
 
 

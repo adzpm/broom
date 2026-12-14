@@ -1,7 +1,8 @@
  BROOM   USO DEL DISCO                                       PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LIMPIAR 1 ELEMENTO · ≈ 157 MB
+
     ▀█  █▀▀ ▀▀█
   ≈  █  ▀▀█   █
     ▀▀▀ ▀▀▀   ▀ MB
@@ -13,10 +14,9 @@
     157 MB  a Papelera  ~/Downloads/ubuntu-24.04-desktop.iso
   Los tamaños son estimaciones. Cada eliminación se anota en el registro.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌──────────────────┐   ┌───────────┐
+  │ y  LIMPIAR AHORA │   │ n  VOLVER │
+  └──────────────────┘   └───────────┘
 
 
 

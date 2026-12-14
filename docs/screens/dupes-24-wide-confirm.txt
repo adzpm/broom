@@ -1,5 +1,5 @@
  BROOM   DUPLICATE FILES                                                           SANDBOX  CONFIRM
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   MOVE 7 EXTRA COPIES TO THE TRASH · ≈ 66 MB
   One copy of each stays where it is. Right before a copy moves, it is compared with the one that
@@ -17,8 +17,8 @@
   stays               ~/Music/01 intro (hard link).flac
   Lines 1 to 10 of 14. Scroll with the arrow keys to see all of them.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌────────────┐
-  ┃ y  MOVE TO THE TRASH ┃   │ n  GO BACK │
-  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └────────────┘
+  ┌──────────────────────┐   ┌────────────┐
+  │ y  MOVE TO THE TRASH │   │ n  GO BACK │
+  └──────────────────────┘   └────────────┘
 
   y  yes, move to Trash   n/esc  go back   ?  help

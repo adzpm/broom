@@ -1,5 +1,5 @@
  BROOM   AJUSTES                                                SIMULADO  SALVO
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   EXCLUSÕES
 
@@ -12,9 +12,9 @@
   Parar de proteger ~/Music? O broom poderá então verificá-lo e oferecer o que
   há dentro para limpeza.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  PARAR DE PROTEGER ┃   │ n  MANTER │
-  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────────┐   ┌───────────┐
+  │ y  PARAR DE PROTEGER │   │ n  MANTER │
+  └──────────────────────┘   └───────────┘
 
 
 

@@ -1,7 +1,8 @@
  BROOM   MÜLL BEREINIGEN                                    SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   1 OBJEKT BEREINIGEN · ≈ 5,3 MB
+
     █▀▀   ▀▀█
   ≈ ▀▀█    ▀█
     ▀▀▀ ▜ ▀▀▀ MB
@@ -13,10 +14,9 @@
     5,3 MB  ~/.Trash/old-installer.dmg
   Größen sind Schätzungen. Jede Entfernung wird ins Log geschrieben.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  JETZT BEREINIGEN ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌─────────────────────┐   ┌───────────┐
+  │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │
+  └─────────────────────┘   └───────────┘
 
 
 

@@ -1,7 +1,8 @@
  BROOM   ARCHIVOS GRANDES Y ANTIGUOS                         PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LIMPIAR 1 ELEMENTO · ≈ 15 MB
+
     ▀█  █▀▀
   ≈  █  ▀▀█
     ▀▀▀ ▀▀▀ MB
@@ -14,10 +15,9 @@
      15 MB  a Papelera  ~/Downloads/[draft] cut*.mp4
   Los tamaños son estimaciones. Cada eliminación se anota en el registro.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌──────────────────┐   ┌───────────┐
+  │ y  LIMPIAR AHORA │   │ n  VOLVER │
+  └──────────────────┘   └───────────┘
 
 
 

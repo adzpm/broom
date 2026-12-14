@@ -1,7 +1,8 @@
  BROOM   VERWIJDEREN › EXAMPLE EDITOR                         SANDBOX  BEVESTIG
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   15 ONDERDELEN OPRUIMEN · ≈ 32 MB
+
     ▀▀█ ▀▀█
   ≈  ▀█ █▀▀
     ▀▀▀ ▀▀▀ MB
@@ -14,11 +15,10 @@
      12 kB  Prullenm.  ~/Library/Saved Appli…ate/com.example.editor.savedState
      82 kB  Prullenm.  ~/Library/HTTPStorages/com.example.editor
     4,1 kB  Prullenm.  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 kB  Prullenm.  ~/Library/WebKit/com.example.editor
-  7 tot 11 van 15 getoond. Scroll met de pijltoetsen om alles te zien.
+  7 tot 10 van 15 getoond. Scroll met de pijltoetsen om alles te zien.
 
-  ┏━━━━━━━━━━━━━━━━┓   ┌──────────┐
-  ┃ y  NU OPRUIMEN ┃   │ n  TERUG │
-  ┗━━━━━━━━━━━━━━━━┛   └──────────┘
+  ┌────────────────┐   ┌──────────┐
+  │ y  NU OPRUIMEN │   │ n  TERUG │
+  └────────────────┘   └──────────┘
 
   y  ja, opruimen   n/esc  terug   ?  help

@@ -1,5 +1,5 @@
  BROOM   VISSZAVONÁS                                      HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   2 ELEM VISSZAÁLLÍTÁSA · ≈ 3,5 MB
   ! 1 elem eredeti útvonalán most valami más van, ezért új néven mellé kerül.
@@ -10,9 +10,9 @@
     922 kB  új név  ~/.m2/repository/org 2
   Semmi sem íródik felül. Minden visszaállítás bekerül a naplóba.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  VISSZAÁLLÍTÁS MOST ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌───────────────────────┐   ┌───────────┐
+  │ y  VISSZAÁLLÍTÁS MOST │   │ n  VISSZA │
+  └───────────────────────┘   └───────────┘
 
 
 

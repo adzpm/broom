@@ -1,5 +1,5 @@
  BROOM   TỆP TRÙNG LẶP                                                            HỘP CÁT  XÁC NHẬN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   CHUYỂN 7 BẢN THỪA VÀO THÙNG RÁC · ≈ 66 MB
   Một bản của mỗi tệp được giữ nguyên chỗ. Ngay trước khi một bản được chuyển, nó được so sánh lần
@@ -17,8 +17,8 @@
   giữ                ~/Music/01 intro (hard link).flac
   Dòng 1 đến 10 trên 14. Dùng phím mũi tên để cuộn xem tất cả.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
-  ┃ y  VÀO THÙNG RÁC ┃   │ n  QUAY LẠI │
-  ┗━━━━━━━━━━━━━━━━━━┛   └─────────────┘
+  ┌──────────────────┐   ┌─────────────┐
+  │ y  VÀO THÙNG RÁC │   │ n  QUAY LẠI │
+  └──────────────────┘   └─────────────┘
 
   y  có, vào Thùng rác   n/esc  quay lại   ?  trợ giúp

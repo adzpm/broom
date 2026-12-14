@@ -1,5 +1,5 @@
  BROOM   SETTINGS                                                SANDBOX  SAVED
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   EXCLUSIONS
 
@@ -12,9 +12,9 @@
   Stop protecting ~/Music? broom may then scan it and offer what is inside for
   cleaning.
 
-  ┏━━━━━━━━━━━━━━━━━━━━┓   ┌─────────┐
-  ┃ y  STOP PROTECTING ┃   │ n  KEEP │
-  ┗━━━━━━━━━━━━━━━━━━━━┛   └─────────┘
+  ┌────────────────────┐   ┌─────────┐
+  │ y  STOP PROTECTING │   │ n  KEEP │
+  └────────────────────┘   └─────────┘
 
 
 

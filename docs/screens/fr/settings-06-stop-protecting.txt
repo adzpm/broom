@@ -1,5 +1,5 @@
  BROOM   RÉGLAGES                                       BAC À SABLE  ENREGISTRÉ
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   EXCLUSIONS
 
@@ -12,9 +12,9 @@
   Ne plus protéger ~/Music ? broom pourra alors l'analyser et proposer son
   contenu au nettoyage.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  NE PLUS PROTÉGER ┃   │ n  GARDER │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────────┐   ┌───────────┐
+  │ y  NE PLUS PROTÉGER │   │ n  GARDER │
+  └─────────────────────┘   └───────────┘
 
 
 

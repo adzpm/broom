@@ -12,9 +12,9 @@
     922 KB  nume nou  ~/.m2/repository/org 2
   Nimic nu e înlocuit. Fiecare restaurare e scrisă în jurnal.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  RESTAUREAZĂ ACUM ┃   │ n  ÎNAPOI │
-  ┗━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌─────────────────────┐   ┌───────────┐
+  │ y  RESTAUREAZĂ ACUM │   │ n  ÎNAPOI │
+  └─────────────────────┘   └───────────┘
 
 
 

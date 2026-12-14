@@ -1,7 +1,8 @@
  BROOM   USO DEL DISCO                                       PRUEBAS  CONFIRMAR
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   LIMPIAR 1 ELEMENTO · ≈ 3,1 MB
+
     ▀▀█   ▀█
   ≈  ▀█    █
     ▀▀▀ ▜ ▀▀▀ MB
@@ -13,10 +14,9 @@
     3,1 MB  a Papelera  /sandbox/Volumes/BroomTestVol/old.zip
   Los tamaños son estimaciones. Cada eliminación se anota en el registro.
 
-  ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  LIMPIAR AHORA ┃   │ n  VOLVER │
-  ┗━━━━━━━━━━━━━━━━━━┛   └───────────┘
-
+  ┌──────────────────┐   ┌───────────┐
+  │ y  LIMPIAR AHORA │   │ n  VOLVER │
+  └──────────────────┘   └───────────┘
 
 
 

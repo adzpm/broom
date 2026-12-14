@@ -5,6 +5,7 @@
  ORA    Pulizia dei file inutili · fatto
 
   FATTO · ≈ 83 MB liberati
+
     █▀█ ▀▀█
   ≈ █▀█  ▀█
     ▀▀▀ ▀▀▀ MB
@@ -12,7 +13,6 @@
   Rimossi  21 elementi
 
   Lo spazio liberato è una stima. Registro: ~/Library/Logs/broom/removals.jsonl
-
 
 
 

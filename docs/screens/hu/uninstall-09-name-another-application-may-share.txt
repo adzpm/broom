@@ -1,5 +1,5 @@
  BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR        HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◻ ▾ Example Editor                                             1 elem    3,3 MB
  ·     Application Support/Example Editor                         MARAD   3,3 MB
  ◻ ▾ Rendszergazdai jog kell, nem törlődik                      1 elem     16 kB

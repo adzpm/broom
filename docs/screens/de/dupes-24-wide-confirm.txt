@@ -1,5 +1,5 @@
  BROOM   DOPPELTE DATEIEN                                                       SANDBOX  BESTÄTIGEN
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   7 ZUSATZKOPIEN IN DEN PAPIERKORB LEGEN · ≈ 66 MB
   Eine Kopie jeder Datei bleibt an ihrem Platz. Direkt bevor eine Kopie verschoben wird, wird sie
@@ -17,8 +17,8 @@
   bleibt                ~/Music/01 intro (hard link).flac
   Zeilen 1 bis 10 von 14. Mit den Pfeiltasten blättern, um alle zu sehen.
 
-  ┏━━━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  IN DEN PAPIERKORB ┃   │ n  ZURÜCK │
-  ┗━━━━━━━━━━━━━━━━━━━━━━┛   └───────────┘
+  ┌──────────────────────┐   ┌───────────┐
+  │ y  IN DEN PAPIERKORB │   │ n  ZURÜCK │
+  └──────────────────────┘   └───────────┘
 
   y  ja, Papierkorb   n/esc  zurück   ?  Hilfe

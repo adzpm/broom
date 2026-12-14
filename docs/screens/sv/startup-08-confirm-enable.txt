@@ -1,5 +1,5 @@
  BROOM   STARTOBJEKT                                         SANDLÅDA  BEKRÄFTA
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   AKTIVERA 1 LAUNCH AGENT
   Låter launchd ladda varje agent igen, och laddar den nu.
@@ -11,9 +11,9 @@
         ry/LaunchAgents/com.example.updater.plist
   Varje kommando skrivs i loggen innan det körs.
 
-  ┏━━━━━━━━━━━┓   ┌────────────────┐
-  ┃ y  KÖR NU ┃   │ n  GÅ TILLBAKA │
-  ┗━━━━━━━━━━━┛   └────────────────┘
+  ┌───────────┐   ┌────────────────┐
+  │ y  KÖR NU │   │ n  GÅ TILLBAKA │
+  └───────────┘   └────────────────┘
 
 
 

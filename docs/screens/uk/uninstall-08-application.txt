@@ -1,5 +1,5 @@
  BROOM   ВИДАЛЕННЯ › EXAMPLE EDITOR              ПІСОЧНИЦЯ  ПЕРЕВІРЕНО ЗА 0,0 С
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
  ◧ ▾ Example Editor                                       19 елементів     36 МБ
  ◼     Example Editor.app                                                  22 МБ
  ·     Application Support/Example Editor                     ЛИШАЄТЬСЯ   3,3 МБ

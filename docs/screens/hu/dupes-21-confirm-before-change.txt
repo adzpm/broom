@@ -1,5 +1,5 @@
  BROOM   DUPLIKÁLT FÁJLOK                                 HOMOKOZÓ  MEGERŐSÍTÉS
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
 
   3 FELESLEGES MÁSOLAT ÁTHELYEZÉSE A KUKÁBA · ≈ 31 MB
   Mindegyikből egy példány a helyén marad. Közvetlenül az áthelyezés előtt a
@@ -14,9 +14,9 @@
   A méretek becslések: az APFS-klónok osztoznak a blokkokon. Visszavonás:
   broom undo
 
-  ┏━━━━━━━━━━━┓   ┌───────────┐
-  ┃ y  KUKÁBA ┃   │ n  VISSZA │
-  ┗━━━━━━━━━━━┛   └───────────┘
+  ┌───────────┐   ┌───────────┐
+  │ y  KUKÁBA │   │ n  VISSZA │
+  └───────────┘   └───────────┘
 
 
 
