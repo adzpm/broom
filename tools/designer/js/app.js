@@ -41,18 +41,27 @@
     return el;
   }
 
-  // measureCell finds the cell of the terminal font: the advance of a
-  // character and the height of a line (ascent and descent, as a
-  // terminal sets lines with no gap between them).
+  // measureCell finds the cell of the terminal font as Terminal.app
+  // makes it: the advance of a character and the height of a line
+  // (ascent and descent, no gap), each rounded up to a whole point. SF
+  // Mono at 11 points gives 7 by 14 there. The browser rounds the
+  // ascent and descent it reports, so for the fonts a terminal on a Mac
+  // uses the line comes from their own tables (units of the ascender
+  // and the descender per em).
+  var LINE = { sfmono: (1950 + 494) / 2048, menlo: (1901 + 483) / 2048 };
   function measureCell() {
     var ctx = document.createElement('canvas').getContext('2d');
     ctx.font = FONT + 'px ' + FONTS;
     var m = ctx.measureText('M');
-    CW = m.width || FONT * 0.6;
+    var adv = m.width || FONT * 0.6;
     var asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
     if (!(asc > 0)) { asc = FONT * 0.95; desc = FONT * 0.25; }
-    CH = Math.ceil(asc + desc);
-    ASCENT = asc;
+    var per = adv / FONT;
+    var line = Math.abs(per - 1254 / 2048) < 0.002 ? LINE.sfmono : Math.abs(per - 1233 / 2048) < 0.002 ? LINE.menlo : (asc + desc) / FONT;
+    CW = Math.ceil(adv - 0.001);
+    CH = Math.ceil(FONT * line - 0.001);
+    // The line's room beyond the font's own goes half above, half below.
+    ASCENT = asc + (CH - asc - desc) / 2;
   }
 
   // ---------------------------------------------------------------

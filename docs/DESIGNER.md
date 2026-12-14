@@ -31,10 +31,19 @@ top right switches.
 The canvas is broom's screen, cell for cell: the designer draws the grid of
 cells its model makes, each character in its cell, each background over the
 whole cell, in the terminal's font (SF Mono where the browser has it, else
-Menlo) at its own advance and line height, with no space added between
-characters or lines. Block characters (`█ ▀ ▄ ▌`, the eighths of the lane)
+Menlo), in cells as Terminal.app makes them: the font's advance and its
+line height (ascent and descent), each rounded up to a whole point (SF Mono
+at 11 points gives 7 by 14). Block characters (`█ ▀ ▄ ▌`, the eighths of the lane)
 and box lines are drawn as shapes that fill their cell, so that big digits,
-bands and frames join without seams, as in a terminal.
+bands and frames join without seams, as a terminal that draws them itself does (Terminal.app draws them
+from the font, and shows thin seams between them).
+
+Each screen side by side with Terminal.app, showing the same capture:
+[01-home](designer/terminal/01-home.png), [18-scanning](designer/terminal/18-scanning.png),
+[05-help](designer/terminal/05-help.png), [02-review](designer/terminal/02-review.png),
+[08-confirm](designer/terminal/08-confirm.png), [16-confirm-wide](designer/terminal/16-confirm-wide.png),
+[settings-01-main](designer/terminal/settings-01-main.png), [dupes-06-review](designer/terminal/dupes-06-review.png).
+The terminal's ground is its profile's (broom draws none).
 
 The screens it opens with are broom's own: each is imported from a capture
 of the real interface, and every block of it holds the words, colors and
