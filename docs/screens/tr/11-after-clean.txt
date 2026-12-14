@@ -1,4 +1,5 @@
- BROOM  · ARTIK TEMİZLİĞİ                     KORUMALI ALAN · 0,0 SN'DE TARANDI
+
+   BROOM  · ARTIK TEMİZLİĞİ                0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
  ◻ ▾ Sistem artıkları                                            6 öğe     19 MB
  ◻   ▸ Uygulama önbellekleri                                     4 öğe     14 MB
@@ -9,8 +10,6 @@
  ◻   ▸ Chrome çerezleri                               DİKKAT     1 öğe    307 KB
  ◻   ▸ Chrome oturumları                              DİKKAT     1 öğe    205 KB
  ◻   ▸ Firefox çerezleri                              DİKKAT     1 öğe    156 KB
- ◻ ▾ Geliştirici                                                 3 öğe    4,1 MB
- ◻   ▸ Xcode arşivleri                                DİKKAT     1 öğe    2,6 MB
 ────────────────────────────────────────────────────────────────────────────────
   Sistem artıkları
   6 öğe, 19 MB, 2 kural
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bayt   SEÇİLEN 0 / 18
 
-  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+   space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+

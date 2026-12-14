@@ -1,8 +1,6 @@
 
- DOSSIER  ~ · BAC À SABLE
- VOLUME   163 Go libres sur 494 Go
- DERNIER  aucun
- EN COURS Annuler · 1 exécution
+   BROOM  · ANNULER                                                                        1 EXÉCUTION ·  BAC À SABLE
+
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                  1 élément    4,1 Mo│   Exécution du 2026-12-14 12:00:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 Mo│   uninstall
                                                                          │   1 élément mis à la Corbeille, 4,1 Mo.
@@ -30,7 +28,9 @@
                                                                          │
                                                                          │
                                                                          │
+                                                                         │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 Mo   COCHÉS 1 SUR 1 RESTAURABLE
 
-  space  cocher   enter  déplier   u  restaurer sélection   ?  aide
+   space  cocher   enter  déplier   u  restaurer sélection   ?  aide
+

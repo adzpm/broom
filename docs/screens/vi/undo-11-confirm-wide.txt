@@ -1,8 +1,5 @@
 
- NHÀ      ~ · HỘP CÁT
- Ổ ĐĨA    trống 163 GB trên 494 GB
- LẦN CHẠY chưa có
- BÂY GIỜ  Hoàn tác · xác nhận
+   BROOM  · HOÀN TÁC                                                                                                  XÁC NHẬN ·  HỘP CÁT
 
   KHÔI PHỤC 2 MỤC · ≈ 3,5 MB
   ! 1 mục hiện có thứ khác ở đường dẫn gốc và sẽ được đặt cạnh đó với tên mới. Nhấn b để để chúng lại trong Thùng rác.
@@ -31,4 +28,7 @@
 
 
 
-  y  có, khôi phục   n/esc  quay lại   b  giữ cả hai   ?  trợ giúp
+
+
+   y  có, khôi phục   n/esc  quay lại   b  giữ cả hai   ?  trợ giúp
+

@@ -1,4 +1,5 @@
- BROOM  · ITENS DE INICIALIZAÇÃO                           SIMULADO · CONFIRMAR
+
+   BROOM  · ITENS DE INICIALIZAÇÃO                      CONFIRMAR ·  SIMULADO
 
   ATIVAR 1 AGENTE DE INICIALIZAÇÃO
   Deixa o launchd carregar cada agente de novo, e o carrega agora.
@@ -19,6 +20,5 @@
 
 
 
+   y  sim, executar   n/esc  voltar   ?  ajuda
 
-
-  y  sim, executar   n/esc  voltar   ?  ajuda

@@ -1,4 +1,5 @@
- BROOM  · DUPLICATE FILES                                        SANDBOX · DONE
+
+   BROOM  · DUPLICATE FILES                                   DONE ·  SANDBOX
 
   FINISHED WITH PROBLEMS · 1 copy moved to the Trash, ≈ 25 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  search again   esc  back   ?  help
 
-
-  enter  search again   esc  back   ?  help

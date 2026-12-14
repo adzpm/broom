@@ -1,4 +1,4 @@
- BROOM  · DUPLICATE FILES                                     SANDBOX · CONFIRM
+   BROOM  · DUPLICATE FILES                                CONFIRM ·  SANDBOX
 
   MOVE 7 EXTRA COPIES TO THE TRASH · ≈ 66 MB
   One copy of each stays where it is. Right before a copy moves, it is
@@ -13,4 +13,4 @@
 
    y  move to the Trash     n  /  esc  go back
 
-  y  yes, move to Trash   n/esc  go back   ?  help
+   y  yes, move to Trash   n/esc  go back   ?  help

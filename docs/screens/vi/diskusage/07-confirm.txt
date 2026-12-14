@@ -1,4 +1,5 @@
- BROOM  · DUNG LƯỢNG ĐĨA                                     HỘP CÁT · XÁC NHẬN
+
+   BROOM  · DUNG LƯỢNG ĐĨA                                XÁC NHẬN ·  HỘP CÁT
 
   DỌN 1 MỤC · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  có, dọn   n/esc  quay lại   ?  trợ giúp
 
-
-  y  có, dọn   n/esc  quay lại   ?  trợ giúp

@@ -1,4 +1,5 @@
- BROOM  · DUŻE I STARE PLIKI                            PIASKOWNICA · POTWIERDŹ
+
+   BROOM  · DUŻE I STARE PLIKI                       POTWIERDŹ ·  PIASKOWNICA
 
   WYCZYŚĆ 1 ELEMENT · ≈ 15 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  tak, wyczyść   n/esc  wróć   ?  pomoc
 
-
-  y  tak, wyczyść   n/esc  wróć   ?  pomoc

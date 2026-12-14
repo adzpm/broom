@@ -1,4 +1,5 @@
- BROOM   KALDIR › KALDIRILAN UYGULAMALARIN AR… KORUMALI ALAN  0,0 SN'DE TARANDI
+
+ BROOM   KALDIR › KALDIRILAN UYGULAMALARIN AR… 0,0 SN'DE TARANDI  KORUMALI ALAN
 
  ◻ ▾ com.spotify.client                           ÖNCE BAKIN     1 öğe     12 MB
  ◻     Caches/com.spotify.client                                           12 MB
@@ -6,8 +7,6 @@
  ◻     Application Support/com.gone.painter                               4,9 MB
  ◻     Caches/com.gone.painter                                            1,9 MB
  ◻     Preferences/com.gone.painter.plist                                 4,1 KB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bayt   SEÇİLEN 0 / 4
 
-  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+   space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+

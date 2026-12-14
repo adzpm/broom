@@ -1,4 +1,5 @@
- BROOM  · ОЧИЩЕННЯ СМІТТЯ                                                 ПІСОЧНИЦЯ · ПІДТВЕРДЖЕННЯ
+
+   BROOM  · ОЧИЩЕННЯ СМІТТЯ                                            ПІДТВЕРДЖЕННЯ ·  ПІСОЧНИЦЯ
 
   ОЧИСТИТИ 21 ЕЛЕМЕНТ · ≈ 83 МБ
 
@@ -17,12 +18,11 @@
      94 КБ  ~/Library/Logs/Example Editor
      41 КБ  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
     2,2 МБ  ~/Library/Caches/com.apple.Safari/WebKitCache
-    1,5 МБ  ~/Library/Caches/Firefox/Profiles/abc.default
-     12 МБ  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
-  Показано 1–11 із 21. Прокручуйте стрілками, щоб побачити все.
+  Показано 1–9 із 21. Прокручуйте стрілками, щоб побачити все.
 
   ┌─────────────┐   ┌──────────┐
   │ y  ОЧИСТИТИ │   │ n  НАЗАД │
   └─────────────┘   └──────────┘
 
-  y  так, очистити   n/esc  повернутися   ?  довідка
+   y  так, очистити   n/esc  повернутися   ?  довідка
+

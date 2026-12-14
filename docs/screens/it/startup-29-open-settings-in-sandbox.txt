@@ -1,7 +1,6 @@
- BROOM  · ELEMENTI DI AVVIO               SANDBOX · 24 ELEMENTI · LETTO IN 0,0S
 
- · ▾ Elementi login                                                   4 elementi
- ·     Example                                                            ATTIVO
+   BROOM  · ELEMENTI DI AVVIO          24 ELEMENTI · LETTO IN 0,0S ·  SANDBOX
+
  ·     ExampleHelper                                                      ATTIVO
  ·     Notes Plus                                   DISATTIVO NELLE IMPOSTAZIONI
  ·     OldTool                                                             ROTTO
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Sandbox: le Impostazioni di Sistema non si aprono da qui.
 
-  d  disattiva   e  attiva   x  togli rotti/vuoti   enter  dettagli   ?  aiuto
+   d  disattiva   e  attiva   x  togli rotti/vuoti   enter  dettagli   ?  aiuto
+

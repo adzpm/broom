@@ -1,4 +1,5 @@
- BROOM  · GERİ AL                                          KORUMALI ALAN · ONAY
+
+   BROOM  · GERİ AL                                     ONAY ·  KORUMALI ALAN
 
   2 ÖĞEYİ GERİ AL · ≈ 3,5 MB
   ! 1 öğenin özgün yolunda şimdi başka bir şey var; yanına yeni bir adla
@@ -19,6 +20,5 @@
 
 
 
+   y  evet, geri al   n/esc  geri dön   b  ikisi de / çöpte   ?  yardım
 
-
-  y  evet, geri al   n/esc  geri dön   b  ikisi de / çöpte   ?  yardım

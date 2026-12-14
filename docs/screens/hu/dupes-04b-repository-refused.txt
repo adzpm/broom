@@ -1,4 +1,5 @@
- BROOM  · DUPLIKÁLT FÁJLOK                       HOMOKOZÓ · MAPPÁK KIVÁLASZTÁSA
+
+   BROOM  · DUPLIKÁLT FÁJLOK                  MAPPÁK KIVÁLASZTÁSA ·  HOMOKOZÓ
 
   Megkeresi a bájtról bájtra azonos fájlokat. Mindegyikből egy példány mindig
   a helyén marad; a többit a Kukába lehet helyezni.
@@ -19,6 +20,5 @@
   ~/Code/site/assets: tárolón belül, ahol minden fájlra szükség van a helyén
 
 
+   enter  keresés   a  mappa hozzáadása   d  mappa elvétele   -/+  méret   ?  s…
 
-
-  enter  keresés   a  mappa hozzáadása   d  mappa elvétele   -/+  méret   ?  sú…

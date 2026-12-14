@@ -157,12 +157,12 @@ func newKeys() keys {
 // Init does nothing: the screen has what it shows.
 func (s *Screen) Init() tea.Cmd { return nil }
 
-// Title is shown in the title bar.
+// Title is shown in the masthead.
 func (s *Screen) Title() string { return i18n.T("settings.title") }
 
 // Status says that the settings were saved, right after they were.
 // Where they are saved is said on the screen: a path is too long for
-// the title bar.
+// the masthead.
 func (s *Screen) Status() string {
 	if s.saved {
 		return i18n.T("settings.status_saved")

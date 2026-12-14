@@ -1,4 +1,5 @@
- BROOM  · URUNGKAN                                         SANDBOX · KONFIRMASI
+
+   BROOM  · URUNGKAN                                    KONFIRMASI ·  SANDBOX
 
   PULIHKAN 2 ITEM · ≈ 3,5 MB
   ! 1 item kini punya sesuatu yang lain di path aslinya dan akan ditaruh di
@@ -19,6 +20,5 @@
 
 
 
+   y  ya, pulihkan   n/esc  kembali   b  simpan keduanya   ?  bantuan
 
-
-  y  ya, pulihkan   n/esc  kembali   b  simpan keduanya   ?  bantuan

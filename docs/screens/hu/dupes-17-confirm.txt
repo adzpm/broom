@@ -1,4 +1,5 @@
- BROOM  · DUPLIKÁLT FÁJLOK                               HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · DUPLIKÁLT FÁJLOK                          MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   7 FELESLEGES MÁSOLAT ÁTHELYEZÉSE A KUKÁBA · ≈ 66 MB
   Mindegyikből egy példány a helyén marad. Közvetlenül az áthelyezés előtt a
@@ -13,12 +14,11 @@
   Kukába    3,2 MB  ~/Downloads/IMG_0412.heic
   Kukába    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
 
-  marad             ~/Music/01 intro (hard link).flac
-  Kukába    5,3 MB  ~/Music/album (backup)/01 intro.flac
-  14 sorból 1–11. A nyilakkal görgetve mind megnézheti.
+  14 sorból 1–9. A nyilakkal görgetve mind megnézheti.
 
   ┌───────────┐   ┌───────────┐
   │ y  KUKÁBA │   │ n  VISSZA │
   └───────────┘   └───────────┘
 
-  y  igen, Kukába   n/esc  vissza   ?  súgó
+   y  igen, Kukába   n/esc  vissza   ?  súgó
+

@@ -31,7 +31,7 @@ const PAIRS = [
 ];
 
 // The parts whose place and size come from the layout alone.
-const FIXED = { 'k-titlebar': 1, 'k-masthead': 1, 'k-keyhints': 1, 'k-totals': 1, 'k-rule': 1, 'k-buttons': 1, 'k-headline': 1, 'k-bignum': 1, 'k-lane': 1, 'k-settings': 1 };
+const FIXED = { 'k-masthead': 1, 'k-keyhints': 1, 'k-totals': 1, 'k-rule': 1, 'k-buttons': 1, 'k-headline': 1, 'k-bignum': 1, 'k-lane': 1, 'k-settings': 1 };
 
 function resized(doc, name, cols, rows) {
   const s = C.clone(doc.screens.find((x) => x.name === name));

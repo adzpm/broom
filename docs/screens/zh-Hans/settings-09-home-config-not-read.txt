@@ -1,10 +1,10 @@
 
- 主目录   ~ · 沙盒
- 宗卷     可用 163 GB，共 494 GB
- 上次运行 尚无
- 配置     ~/Library/Application Support/broom/config.json
+   BROOM                                                                 沙盒
 
-  清扫你的 Mac 不再需要的东西。 未经你查看并确认，不会删除任何内容。
+  主目录   ~
+  宗卷     可用 163 GB，共 494 GB
+  上次运行 尚无
+  配置     ~/Library/Application Support/broom/config.json
 
   01  垃圾清理
       缓存、日志、废纸篓、浏览器数据和开发者残留
@@ -15,10 +15,10 @@
   06  磁盘用量
   07  还原
 
-  配置：~/Library/Application Support/broom/config.json（0 个排除项，0
-  条规则已关闭）
   ! ~/Library/Application Support/broom/config.json：配置中有一个设置的值 broom…
   ! ~/Library/Application Support/broom/config.json：配置中有未知设置："exlude"
   ！配置有一部分无法读取：在修复之前，命令行不会删除任何内容（s：设置）。
 
-  ↑/k  上移   ↓/j  下移   enter  打开   s  设置   ?  帮助   q  退出
+
+   ↑/k  上移   ↓/j  下移   enter  打开   s  设置   ?  帮助   q  退出
+

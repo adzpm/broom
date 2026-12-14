@@ -1,4 +1,5 @@
- BROOM  · INSTÄLLNINGAR                                       SANDLÅDA · SPARAT
+
+   BROOM  · INSTÄLLNINGAR                                  SPARAT ·  SANDLÅDA
 
   UNDANTAG
 
@@ -19,6 +20,5 @@
 
 
 
+   a  lägg till   d  ta bort   esc  tillbaka   ?  hjälp
 
-
-  a  lägg till   d  ta bort   esc  tillbaka   ?  hjälp

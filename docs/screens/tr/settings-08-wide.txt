@@ -1,8 +1,5 @@
 
- EV      ~ · KORUMALI ALAN
- DİSK    494 GB içinde 163 GB boş
- SON KEZ henüz yok
- ŞİMDİ   Ayarlar ·
+   BROOM  · AYARLAR                                                                                     KORUMALI ALAN
 
   AYARLAR
   ~/Library/Application Support/broom/config.json içine kaydedildi
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  yukarı   ↓/j  aşağı   ←/→  değiştir   esc  geri   ?  yardım
+
+
+   ↑/k  yukarı   ↓/j  aşağı   ←/→  değiştir   esc  geri   ?  yardım
+

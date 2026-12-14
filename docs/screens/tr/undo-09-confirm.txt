@@ -1,4 +1,5 @@
- BROOM  · GERİ AL                                          KORUMALI ALAN · ONAY
+
+   BROOM  · GERİ AL                                     ONAY ·  KORUMALI ALAN
 
   1 ÖĞEYİ GERİ AL · ≈ 4,1 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  evet, geri al   n/esc  geri dön   ?  yardım
 
-
-  y  evet, geri al   n/esc  geri dön   ?  yardım

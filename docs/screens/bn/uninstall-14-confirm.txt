@@ -1,4 +1,5 @@
- BROOM  · আনইনস্টল › EXAMPLE EDITOR                        স্যান্ডবক্স · নিশ্চিত করুন
+
+   BROOM  · আনইনস্টল › EXAMPLE EDITOR                   নিশ্চিত করুন ·  স্যান্ডবক্স
 
   ১৫টি আইটেম মুছুন · ≈ ৩২ MB
 
@@ -13,12 +14,11 @@
      ৪১ KB  ট্র্যাশে  ~/Library/Application Support/com.example.editor.helper
     ২.৫ MB  ট্র্যাশে  ~/Library/Caches/com.example.editor
     ৫.২ MB  ট্র্যাশে  ~/Library/Caches/com.example.editor.ShipIt
-    ৪.১ KB  ট্র্যাশে  ~/Library/Preferences/com.example.editor.plist
-    ৪.১ KB  ট্র্যাশে  ~/Library/Preferences/…D-0000-4000-8000-00000000C0DE.plist
-  ১৫-এর ১ থেকে ৬ দেখানো হচ্ছে। সব দেখতে তীর কী দিয়ে স্ক্রল করুন।
+  ১৫-এর ১ থেকে ৪ দেখানো হচ্ছে। সব দেখতে তীর কী দিয়ে স্ক্রল করুন।
 
   ┌─────────────┐   ┌─────────────┐
   │ y  এখনই মুছুন │   │ n  ফিরে যান │
   └─────────────┘   └─────────────┘
 
-  y  হ্যাঁ, মুছুন   n/esc  ফিরে যান   ?  সহায়তা
+   y  হ্যাঁ, মুছুন   n/esc  ফিরে যান   ?  সহায়তা
+

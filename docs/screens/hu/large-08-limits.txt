@@ -1,4 +1,5 @@
- BROOM  · NAGY ÉS RÉGI FÁJLOK                                HOMOKOZÓ · HATÁROK
+
+   BROOM  · NAGY ÉS RÉGI FÁJLOK                           HATÁROK ·  HOMOKOZÓ
 
   AZ ELLENŐRZÉS HATÁRAI
 
@@ -19,6 +20,5 @@
 
 
 
+   tab  következő mező   enter  újraellenőrzés   esc  mégse
 
-
-  tab  következő mező   enter  újraellenőrzés   esc  mégse

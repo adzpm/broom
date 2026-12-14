@@ -1,8 +1,6 @@
 
- DOM      ~ · PIASKOWNICA
- WOLUMIN  wolne 163 GB z 494 GB
- OSTATNIO jeszcze nie
- TERAZ    Duże i stare pliki · wg typu, największe najpierw
+   BROOM  · DUŻE I STARE PLIKI                                            WG TYPU, NAJWIĘKSZE NAJPIERW ·  PIASKOWNICA
+
  ◻ ▾ Wideo                                            1 element    252 MB▌   Holiday 2019 (same file).mov
 ▶◻      6,9r  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
                                                                          ▌   Wideo · 252 MB · do Kosza
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bajtów   WYBRANO 0 Z 8   filtr: holiday (esc czyści)
 
-  space  wybierz   /  filtruj   c  wyczyść wybrane   s  sortuj   v  widok   ?  pomoc
+   space  wybierz   /  filtruj   c  wyczyść wybrane   s  sortuj   v  widok   ?  pomoc
+

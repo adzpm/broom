@@ -1,4 +1,5 @@
- BROOM  · ÍTEMS DE INICIO                                   PRUEBAS · CONFIRMAR
+
+   BROOM  · ÍTEMS DE INICIO                              CONFIRMAR ·  PRUEBAS
 
   MOVER 1 LISTA DE PROPIEDADES A LA PAPELERA
   Un agente roto se descarga primero; un archivo vacío no tiene nada que
@@ -19,6 +20,5 @@
 
 
 
+   y  sí, ejecutar   n/esc  volver   ?  ayuda
 
-
-  y  sí, ejecutar   n/esc  volver   ?  ayuda

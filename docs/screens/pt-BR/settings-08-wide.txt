@@ -1,8 +1,5 @@
 
- INÍCIO     ~ · SIMULADO
- VOLUME     163 GB livres de 494 GB
- ÚLTIMA VEZ ainda não
- AGORA      Ajustes ·
+   BROOM  · AJUSTES                                                                                          SIMULADO
 
   AJUSTES
   Salvo em ~/Library/Application Support/broom/config.json
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  para cima   ↓/j  para baixo   ←/→  alterar   esc  voltar   ?  ajuda
+
+
+   ↑/k  para cima   ↓/j  para baixo   ←/→  alterar   esc  voltar   ?  ajuda
+

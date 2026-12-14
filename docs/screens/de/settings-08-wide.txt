@@ -1,8 +1,5 @@
 
- ORDNER  ~ · SANDBOX
- VOLUME  163 GB frei von 494 GB
- ZULETZT noch nie
- JETZT   Einstellungen ·
+   BROOM  · EINSTELLUNGEN                                                                                     SANDBOX
 
   EINSTELLUNGEN
   Gesichert in ~/Library/Application Support/broom/config.json
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  hoch   ↓/j  runter   ←/→  ändern   esc  zurück   ?  Hilfe
+
+
+   ↑/k  hoch   ↓/j  runter   ←/→  ändern   esc  zurück   ?  Hilfe
+

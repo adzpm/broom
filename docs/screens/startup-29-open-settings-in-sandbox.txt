@@ -1,7 +1,6 @@
- BROOM  · STARTUP ITEMS                       SANDBOX · 24 ITEMS · READ IN 0.0S
 
- · ▾ Login items                                                         4 items
- ·     Example                                                                ON
+   BROOM  · STARTUP ITEMS                  24 ITEMS · READ IN 0.0S ·  SANDBOX
+
  ·     ExampleHelper                                                          ON
  ·     Notes Plus                                                OFF IN SETTINGS
  ·     OldTool                                                            BROKEN
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Sandbox: System Settings is not opened from here.
 
-  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
+   d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
+

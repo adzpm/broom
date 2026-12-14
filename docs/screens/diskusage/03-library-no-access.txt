@@ -1,4 +1,5 @@
- BROOM  · DISK USAGE                                 SANDBOX · MEASURED IN 0.0S
+
+   BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
  ~ › Library
   ≥ 172 MB  · 195 items · sorted by name
@@ -14,11 +15,10 @@
        61 kB    0.0%  ────────────────  Keychains/
        53 kB    0.0%  ────────────────  LaunchAgents/
      unknown          ────────────────  Locked/                      [no access]
-      725 kB    0.4%  ────────────────  Logs/
-       29 kB    0.0%  ────────────────  Preferences/
 ────────────────────────────────────────────────────────────────────────────────
  3 items · enter opens it
  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
-  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+   enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+

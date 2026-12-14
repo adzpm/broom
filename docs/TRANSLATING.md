@@ -141,7 +141,7 @@ accents one):
 
 The comments in `en.toml` repeat the limit where there is one.
 
-Capitals: headings, badges, buttons and everything in the title bar are
+Capitals: headings, badges, buttons and everything in the top row of the masthead are
 put in capitals by broom, the way your language does (`Theme.Upper`,
 golang.org/x/text/cases): Turkish `i` becomes `İ`, Greek drops its
 accents, and Chinese, Japanese, Korean, Thai, Hindi and Bengali stay as

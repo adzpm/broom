@@ -1,9 +1,8 @@
- BROOM  · STARTUP ITEMS                       SANDBOX · 24 ITEMS · READ IN 0.0S
+
+   BROOM  · STARTUP ITEMS                  24 ITEMS · READ IN 0.0S ·  SANDBOX
 
  · ▾ Login items                                                          1 item
  ·     Notes Plus                                                OFF IN SETTINGS
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  14 yours · 4 login · 1 in apps · 2 agents for all · 3 daemons   filter: notes …
 
-  d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
+   d  disable   e  enable   x  remove broken/empty   enter  details   ?  help
+

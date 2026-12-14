@@ -1,4 +1,5 @@
- BROOM  · AJUSTES                                                      SIMULADO
+
+   BROOM  · AJUSTES                                                  SIMULADO
 
   REGRAS
 
@@ -18,7 +19,6 @@
  ◼     Cache do Edge
  ◼     Histórico do Edge
  ◼     Cookies do Edge
- ◼     Sessões do Edge
- ◼     Cache do Brave
 
-  space  ligar/desl.   enter  expandir   esc  voltar   ?  ajuda
+   space  ligar/desl.   enter  expandir   esc  voltar   ?  ajuda
+

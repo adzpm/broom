@@ -314,16 +314,15 @@ exclusion_missing = "The exclusion {path} does not exist; check its spelling."
 rule_absent = "No rule {rule} right now; its switch has no effect."
 config_degraded = "! Part of the configuration could not be read: the command line removes nothing until it is fixed (s: settings)."
 
-# The frame around every screen: the masthead, the title bar, the help.
+# The frame around every screen: the masthead, the key hints, the help.
 [shell]
 too_small = "The terminal is too small for {name}."
-# A badge, in capitals: broom works on a fixture home, not the real one.
+# A chip, in capitals, at the top right: broom works on a fixture home, not the real one.
 sandbox = "sandbox"
 # The labels of the masthead, in capitals. Keep each short: at most 10 cells.
 fact_home = "home"
 fact_volume = "volume"
 fact_last_run = "last run"
-fact_now = "now"
 fact_config = "config"
 free_of = "{free} free of {size}"
 last_run_none = "none yet"

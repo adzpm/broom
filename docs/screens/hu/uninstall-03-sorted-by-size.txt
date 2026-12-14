@@ -1,4 +1,5 @@
- BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA                    HOMOKOZÓ · 11 ALKALMAZÁS
+
+   BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA               11 ALKALMAZÁS ·  HOMOKOZÓ
 
   ALKALMAZÁS                VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
   Player                    —                25 MB  —
@@ -12,8 +13,6 @@
   Example                   —                20 kB  —
   Notes Plus                —               4,1 kB  —
   Safari                    18.0                 —  —              A MACOS RÉSZE
-
-
 ────────────────────────────────────────────────────────────────────────────────
   /sandbox/Applications/Example.app
   Az enter megmutatja, mi kerülne a Kukába. Semmi sem törlődik, amíg meg nem
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 88 MB   11 ALKALMAZÁS   rendezés: méret, a legnagyobb elöl
 
-  enter  megnyitás   /  szűrő   s  rendezés   o  maradékok   ?  súgó
+   enter  megnyitás   /  szűrő   s  rendezés   o  maradékok   ?  súgó
+

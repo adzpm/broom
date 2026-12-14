@@ -1,4 +1,5 @@
- BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
+
+   BROOM  · DUPLICATE FILES                       SEARCHED IN 0.0S ·  SANDBOX
 
   NO DUPLICATES FOUND
 
@@ -19,6 +20,5 @@
 
 
 
+   r  search again   esc  back   ?  help
 
-
-  r  search again   esc  back   ?  help

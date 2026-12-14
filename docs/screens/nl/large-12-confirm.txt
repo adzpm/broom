@@ -1,4 +1,5 @@
- BROOM  · GROTE EN OUDE BESTANDEN                            SANDBOX · BEVESTIG
+
+   BROOM  · GROTE EN OUDE BESTANDEN                       BEVESTIG ·  SANDBOX
 
   1 ONDERDEEL OPRUIMEN · ≈ 15 MB
 
@@ -19,6 +20,5 @@
   └────────────────┘   └──────────┘
 
 
+   y  ja, opruimen   n/esc  terug   ?  help
 
-
-  y  ja, opruimen   n/esc  terug   ?  help

@@ -1,4 +1,5 @@
- BROOM  · SETTINGS                                                      SANDBOX
+
+   BROOM  · SETTINGS                                                  SANDBOX
 
   SETTINGS
   Saved in ~/Library/Application Support/broom/config.json
@@ -18,7 +19,6 @@
     Rules                                  68 of 68 on
 
   Automatic follows the language of macOS and the LANG of the terminal. The --
-  lang option and BROOM_LANG win over this setting.
 
+   ↑/k  up   ↓/j  down   ←/→  change   esc  back   ?  help
 
-  ↑/k  up   ↓/j  down   ←/→  change   esc  back   ?  help

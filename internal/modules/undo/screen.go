@@ -127,7 +127,7 @@ func (s *Screen) Capturing() bool { return false }
 // Busy reports whether a restore is running.
 func (s *Screen) Busy() bool { return s.state == stateRestoring }
 
-// Status describes the state for the title bar.
+// Status describes the state for the masthead.
 func (s *Screen) Status() string {
 	switch s.state {
 	case stateLoading:

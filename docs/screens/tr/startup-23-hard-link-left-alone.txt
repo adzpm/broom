@@ -1,4 +1,5 @@
- BROOM  · BAŞLANGIÇ ÖĞELERİ                                KORUMALI ALAN · ONAY
+
+   BROOM  · BAŞLANGIÇ ÖĞELERİ                           ONAY ·  KORUMALI ALAN
 
   DEVRE DIŞI BIRAKILACAK BİR ŞEY YOK
 
@@ -19,6 +20,5 @@
 
 
 
+   n/esc  geri dön   ?  yardım
 
-
-  n/esc  geri dön   ?  yardım

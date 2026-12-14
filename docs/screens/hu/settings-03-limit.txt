@@ -1,4 +1,5 @@
- BROOM  · BEÁLLÍTÁSOK                                                  HOMOKOZÓ
+
+   BROOM  · BEÁLLÍTÁSOK                                              HOMOKOZÓ
 
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   enter  mentés   esc  mégse
 
-
-  enter  mentés   esc  mégse

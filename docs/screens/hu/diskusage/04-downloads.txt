@@ -1,4 +1,5 @@
- BROOM  · LEMEZHASZNÁLAT                       HOMOKOZÓ · MEGMÉRVE 0,0 MP ALATT
+
+   BROOM  · LEMEZHASZNÁLAT                  MEGMÉRVE 0,0 MP ALATT ·  HOMOKOZÓ
 
  ~ › Downloads
   348 MB  · 8 elem · rendezés: méret
@@ -14,11 +15,10 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────
  Fájl · a t a Kukába helyezi
  Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
  APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek …
 
-  enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  …
+   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ? …
+

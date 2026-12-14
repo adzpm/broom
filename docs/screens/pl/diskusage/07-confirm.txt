@@ -1,4 +1,5 @@
- BROOM  · UŻYCIE DYSKU                                  PIASKOWNICA · POTWIERDŹ
+
+   BROOM  · UŻYCIE DYSKU                             POTWIERDŹ ·  PIASKOWNICA
 
   WYCZYŚĆ 1 ELEMENT · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  tak, wyczyść   n/esc  wróć   ?  pomoc
 
-
-  y  tak, wyczyść   n/esc  wróć   ?  pomoc

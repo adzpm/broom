@@ -1,4 +1,4 @@
- BROOM  · ARCHIVOS DUPLICADOS                               PRUEBAS · CONFIRMAR
+   BROOM  · ARCHIVOS DUPLICADOS                          CONFIRMAR ·  PRUEBAS
 
   MOVER 7 COPIAS EXTRA A LA PAPELERA · ≈ 66 MB
   Una copia de cada uno se queda donde está. Justo antes de mover una copia,
@@ -13,4 +13,4 @@
 
    y  mover a la Papelera     n  /  esc  volver
 
-  y  sí, a la Papelera   n/esc  volver   ?  ayuda
+   y  sí, a la Papelera   n/esc  volver   ?  ayuda

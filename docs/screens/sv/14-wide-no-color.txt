@@ -1,8 +1,6 @@
 
- HEM    ~ · SANDLÅDA
- VOLYM  163 GB ledigt av 494 GB
- SENAST ännu inte
- NU     Skräprensning · genomsökt på 0,0s
+   BROOM  · SKRÄPRENSNING                                                               GENOMSÖKT PÅ 0,0S ·  SANDLÅDA
+
  ◻ ▾ Systemskräp                                       1 objekt    5,3 MB▌   Papperskorgen · försiktighet · tas bort
  ◻   ▾ Papperskorgen                  FÖRSIKTIGHET     1 objekt    5,3 MB▌   permanent
 ▶◻       old-installer.dmg                                         5,3 MB▌   ~/.Trash/old-installer.dmg
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   VALDA 21 AV 39   filter: old-installer (esc rensar)
 
-  space  välj   enter  fäll ut   /  filtrera   c  rensa valda   ?  hjälp
+   space  välj   enter  fäll ut   /  filtrera   c  rensa valda   ?  hjälp
+

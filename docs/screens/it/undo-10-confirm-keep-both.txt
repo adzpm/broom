@@ -1,4 +1,5 @@
- BROOM  · ANNULLA                                            SANDBOX · CONFERMA
+
+   BROOM  · ANNULLA                                       CONFERMA ·  SANDBOX
 
   RIPRISTINA 2 ELEMENTI · ≈ 3,5 MB
   ! 1 elemento ha ora qualcos'altro al percorso originale e verrà messo
@@ -19,6 +20,5 @@
 
 
 
+   y  sì, ripristina   n/esc  torna indietro   b  lascia nel Cestino   ?  aiuto
 
-
-  y  sì, ripristina   n/esc  torna indietro   b  lascia nel Cestino   ?  aiuto

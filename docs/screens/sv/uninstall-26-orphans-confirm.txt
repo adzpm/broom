@@ -1,4 +1,5 @@
- BROOM  · AVINSTALLERA › KVARLEVOR EFTER BORTTAGNA PROGRAM  SANDLÅDA · BEKRÄFTA
+
+  BROOM   AVINSTALLERA › KVARLEVOR EFTER BORTTAGNA PROGRAM BEKRÄFTA   SANDLÅDA
 
   RENSA 1 OBJEKT · ≈ 4,9 MB
 
@@ -19,6 +20,5 @@
   └─────────────┘   └────────────────┘
 
 
+   y  ja, rensa   n/esc  gå tillbaka   ?  hjälp
 
-
-  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

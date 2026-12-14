@@ -1,8 +1,6 @@
 
- EV      ~ · KORUMALI ALAN
- DİSK    494 GB içinde 163 GB boş
- SON KEZ henüz yok
- ŞİMDİ   Yinelenen dosyalar · 0,0 sn'de arandı
+   BROOM  · YİNELENEN DOSYALAR                                                      0,0 SN'DE ARANDI ·  KORUMALI ALAN
+
 ▶◧ ▾ trip-2024.mov · 25 MB boyutunda 3 kopya                                                             3 öğe     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,6 +20,7 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   4 grup içinde 7 fazla kopya seçildi.
   25 MB boyutunda 3 aynı kopya · diğerlerini taşımak ≈ 49 MB boşaltır (tahmin: APFS klonları blokları paylaşır)
@@ -33,4 +32,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   8 FAZLA KOPYADAN 7 SEÇİLDİ
 
-  space  seç   enter  aç/kapat   s  akıllı seçim   c  Çöp Sepeti'ne   ?  yardım
+   space  seç   enter  aç/kapat   s  akıllı seçim   c  Çöp Sepeti'ne   ?  yardım
+

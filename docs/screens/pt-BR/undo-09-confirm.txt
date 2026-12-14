@@ -1,4 +1,5 @@
- BROOM  · DESFAZER                                         SIMULADO · CONFIRMAR
+
+   BROOM  · DESFAZER                                    CONFIRMAR ·  SIMULADO
 
   RESTAURAR 1 ITEM · ≈ 4,1 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  sim, restaurar   n/esc  voltar   ?  ajuda
 
-
-  y  sim, restaurar   n/esc  voltar   ?  ajuda

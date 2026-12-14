@@ -1,4 +1,5 @@
- BROOM  · SZEMÉT ELTAKARÍTÁSA                                   HOMOKOZÓ · KÉSZ
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA                              KÉSZ ·  HOMOKOZÓ
 
   PROBLÉMÁKKAL FEJEZŐDÖTT BE · ≈ 0 bájt felszabadítva
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  újraellenőrzés   esc  vissza   ?  súgó
 
-
-  enter  újraellenőrzés   esc  vissza   ?  súgó

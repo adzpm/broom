@@ -1,4 +1,5 @@
- BROOM  · UYGULAMA KALDIRMA                         KORUMALI ALAN · 11 UYGULAMA
+
+   BROOM  · UYGULAMA KALDIRMA                    11 UYGULAMA ·  KORUMALI ALAN
 
   UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
   Notes Plus                2.0             6,2 MB  2025-03-02         App Store
@@ -12,8 +13,6 @@
   Player                    —                25 MB  —
   Safari                    18.0                 —  —           MACOS'UN PARÇASI
   Tool                      —                12 MB  —
-
-
 ────────────────────────────────────────────────────────────────────────────────
   /sandbox/Applications/Example.app
   Çöp Sepeti'ne nelerin gideceğini görmek için enter'a basın. Siz onaylamadan
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 88 MB   11 UYGULAMA   sıralama: son kullanım, en eski önce
 
-  enter  aç   /  filtre   s  sırala   o  artık dosyalar   ?  yardım
+   enter  aç   /  filtre   s  sırala   o  artık dosyalar   ?  yardım
+

@@ -1,4 +1,5 @@
- BROOM  · YİNELENEN DOSYALAR                              KORUMALI ALAN · BİTTİ
+
+   BROOM  · YİNELENEN DOSYALAR                         BİTTİ ·  KORUMALI ALAN
 
   SORUNLARLA BİTTİ · 1 kopya Çöp Sepeti'ne taşındı, ≈ 25 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  yeniden ara   esc  geri   ?  yardım
 
-
-  enter  yeniden ara   esc  geri   ?  yardım

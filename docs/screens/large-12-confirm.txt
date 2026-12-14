@@ -1,4 +1,5 @@
- BROOM  · LARGE AND OLD FILES                                 SANDBOX · CONFIRM
+
+   BROOM  · LARGE AND OLD FILES                            CONFIRM ·  SANDBOX
 
   CLEAN 1 ITEM · ≈ 15 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  yes, clean   n/esc  go back   ?  help
 
-
-  y  yes, clean   n/esc  go back   ?  help

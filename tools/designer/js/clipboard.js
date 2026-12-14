@@ -93,6 +93,9 @@
         var o = JSON.parse(t);
         if (o && o.marker === MARKER && o.kind === 'blocks' && Array.isArray(o.blocks)) {
           if (o.version > C.VERSION) throw new Error('newer');
+          // Blocks copied in an older designer: its Title bar is the
+          // Masthead's top row now (doc.js).
+          if (o.version < 7 && C.titleBarToMasthead) C.titleBarToMasthead(o);
           return o;
         }
       } catch (e) {

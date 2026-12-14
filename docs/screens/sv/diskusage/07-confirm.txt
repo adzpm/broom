@@ -1,4 +1,5 @@
- BROOM  · DISKANVÄNDNING                                    SANDLÅDA · BEKRÄFTA
+
+   BROOM  · DISKANVÄNDNING                               BEKRÄFTA ·  SANDLÅDA
 
   RENSA 1 OBJEKT · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  ja, rensa   n/esc  gå tillbaka   ?  hjälp
 
-
-  y  ja, rensa   n/esc  gå tillbaka   ?  hjälp

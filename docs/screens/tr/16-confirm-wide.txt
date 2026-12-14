@@ -1,8 +1,5 @@
 
- EV      ~ · KORUMALI ALAN
- DİSK    494 GB içinde 163 GB boş
- SON KEZ henüz yok
- ŞİMDİ   Artık temizliği · onay
+   BROOM  · ARTIK TEMİZLİĞİ                                                                     ONAY ·  KORUMALI ALAN
 
   21 ÖĞEYİ TEMİZLE · ≈ 83 MB
 
@@ -27,10 +24,13 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-  21 öğeden 1–15 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+     33 KB  ~/.npm/_logs
+    1,1 MB  ~/Library/Caches/pip/http-v2
+  21 öğeden 1–17 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
 
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
   └──────────────────┘   └─────────────┘
 
-  y  evet, temizle   n/esc  geri dön   ?  yardım
+   y  evet, temizle   n/esc  geri dön   ?  yardım
+

@@ -1,4 +1,5 @@
- BROOM  · STARTONDERDELEN                                    SANDBOX · BEVESTIG
+
+   BROOM  · STARTONDERDELEN                               BEVESTIG ·  SANDBOX
 
   1 LAUNCH AGENT UITSCHAKELEN
   Zegt launchd elke agent niet opnieuw te laden, en laadt hem uit deze sessie.
@@ -19,6 +20,5 @@
 
 
 
+   y  ja, uitvoeren   n/esc  terug   ?  help
 
-
-  y  ja, uitvoeren   n/esc  terug   ?  help

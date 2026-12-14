@@ -1,4 +1,5 @@
- BROOM  · AYARLAR                                    KORUMALI ALAN · KAYDEDİLDİ
+
+   BROOM  · AYARLAR                               KAYDEDİLDİ ·  KORUMALI ALAN
 
   İSTİSNALAR
 
@@ -19,6 +20,5 @@
 
 
 
+   a  ekle   d  kaldır   esc  geri   ?  yardım
 
-
-  a  ekle   d  kaldır   esc  geri   ?  yardım

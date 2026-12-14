@@ -1,8 +1,5 @@
 
- INÍCIO     ~ · SIMULADO
- VOLUME     163 GB livres de 494 GB
- ÚLTIMA VEZ ainda não
- AGORA      Desfazer · confirmar
+   BROOM  · DESFAZER                                                                                                CONFIRMAR ·  SIMULADO
 
   RESTAURAR 3 ITENS · ≈ 19 MB
   ! 1 item tem agora outra coisa no caminho original e será colocado ao lado, com um novo nome. Pressione b para deixá-lo no Lixo.
@@ -31,4 +28,7 @@
 
 
 
-  y  sim, restaurar   n/esc  voltar   b  deixar no Lixo   ?  ajuda
+
+
+   y  sim, restaurar   n/esc  voltar   b  deixar no Lixo   ?  ajuda
+

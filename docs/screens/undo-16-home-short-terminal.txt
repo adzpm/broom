@@ -1,4 +1,4 @@
- BROOM                                                                 SANDBOX
+   BROOM                                                             SANDBOX
 
   03  Large and old files                                             ↑ 2 more
   04  Duplicate files
@@ -9,4 +9,4 @@
 
   Configuration: none
 
-  ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit
+   ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit

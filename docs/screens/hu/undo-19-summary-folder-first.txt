@@ -1,4 +1,5 @@
- BROOM  · VISSZAVONÁS                                           HOMOKOZÓ · KÉSZ
+
+   BROOM  · VISSZAVONÁS                                      KÉSZ ·  HOMOKOZÓ
 
   KÉSZ · ≈ 4,1 kB visszatéve
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  a listához   esc  vissza   ?  súgó
 
-
-  enter  a listához   esc  vissza   ?  súgó

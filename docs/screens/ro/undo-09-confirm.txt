@@ -1,4 +1,5 @@
- BROOM  · ANULARE                                            SANDBOX · CONFIRMĂ
+
+   BROOM  · ANULARE                                       CONFIRMĂ ·  SANDBOX
 
   RESTAUREAZĂ 1 ELEMENT · ≈ 4,1 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  da, restaurează   n/esc  înapoi   ?  ajutor
 
-
-  y  da, restaurează   n/esc  înapoi   ?  ajutor

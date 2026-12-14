@@ -1,8 +1,6 @@
 
- INICIO     ~ · PRUEBAS
- VOLUMEN    163 GB libres de 494 GB
- ÚLTIMA VEZ aún no
- AHORA      Archivos grandes y antiguos · por tipo, el mayor primero
+   BROOM  · ARCHIVOS GRANDES Y ANTIGUOS                                         POR TIPO, EL MAYOR PRIMERO ·  PRUEBAS
+
  ◻ ▾ Vídeo                                           1 elemento    252 MB▌   Holiday 2019 (same file).mov
 ▶◻      6,9a  ~/Movies/Holiday 2019 (same file).mov                252 MB▌   ~/Movies
                                                                          ▌   Vídeo · 252 MB · a la Papelera
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bytes   ELEGIDOS 0 DE 8   filtro: holiday (esc lo quita)
 
-  space  elegir   /  filtrar   c  limpiar elegidos   s  ordenar   v  vista   ?  ayuda
+   space  elegir   /  filtrar   c  limpiar elegidos   s  ordenar   v  vista   ?  ayuda
+

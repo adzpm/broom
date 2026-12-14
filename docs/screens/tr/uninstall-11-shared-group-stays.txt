@@ -1,9 +1,8 @@
- BROOM  · KALDIR › EXAMPLE EDİTOR             KORUMALI ALAN · 0,0 SN'DE TARANDI
+
+   BROOM  · KALDIR › EXAMPLE EDİTOR        0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
  ◻ ▾ Example Editor                                              1 öğe    717 KB
  ·     Group Containers/EXAMPLE123.com.example.suite              KALIR   717 KB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 MB   SEÇİLEN 15 / 21   filtre: suite (esc temizler)
 
-  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+   space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+

@@ -1,4 +1,5 @@
- BROOM  · LIMPEZA DE LIXO                                  SIMULADO · CONFIRMAR
+
+   BROOM  · LIMPEZA DE LIXO                             CONFIRMAR ·  SIMULADO
 
   LIMPAR 1 ITEM · ≈ 5,3 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  sim, limpar   n/esc  voltar   ?  ajuda
 
-
-  y  sim, limpar   n/esc  voltar   ?  ajuda

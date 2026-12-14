@@ -70,34 +70,36 @@ func TestTheFrameFitsWordsOfAnyLengthAndWidth(t *testing.T) {
 		assert.Contains(t, view, "▶ 01  "+names[0][0], lang)
 		assert.Contains(t, view, names[0][1], lang)
 		assert.Contains(t, view, "02  "+names[1][0], lang)
-		assert.True(t, hasMasthead(view), lang)
+		assert.True(t, hasFacts(view), lang)
 	}
 }
 
 func TestTheMastheadShowsWhereThereIsRoom(t *testing.T) {
 	app, _ := newHome(t, 3, 80, 24)
-	assert.True(t, hasMasthead(text(app)), "the main screen has the masthead from 80x24")
-	assert.Contains(t, text(app), "HOME")
-	assert.Contains(t, text(app), "VOLUME")
+	assert.True(t, hasFacts(text(app)), "the main screen has the facts from 80x24")
+	assert.Contains(t, text(app), "HOME     ~ ", "home is the home, and the chip says it is a sandbox")
+	assert.NotContains(t, text(app), "~ · SANDBOX")
 
 	press(app, "enter")
-	assert.False(t, hasMasthead(text(app)), "a module at 80x24 keeps its rows for itself")
-	assert.Contains(t, text(app), " BROOM ")
+	assert.False(t, hasFacts(text(app)), "a module at 80x24 keeps its rows for itself")
+	assert.Contains(t, rowOf(t, text(app)), " BROOM ")
 
 	app.Update(tea.WindowSizeMsg{Width: 120, Height: 36})
 	view := text(app)
-	assert.True(t, hasMasthead(view), "a tall terminal has it everywhere")
-	assert.Contains(t, view, "NOW")
-	assert.Contains(t, view, "Fake module · idle")
+	assert.Equal(t, factsOnEveryScreen, hasFacts(view),
+		"a tall terminal has the facts everywhere, or on the main screen only")
+	assert.True(t, strings.HasSuffix(rowOf(t, view), "IDLE ·  SANDBOX   "), "the sandbox chip stays at the right")
 
 	lines := strings.Split(view, "\n")
-	assert.Contains(t, lines[1], "~ · SANDBOX", "the parts of a fact are set apart by a dot")
-
-	for _, line := range lines[:len(lines)-1] {
+	for _, line := range lines[:len(lines)-2] {
 		assert.NotContains(t, line, "do the thing", "the keys are not in the masthead")
 	}
 
-	assert.Contains(t, lines[len(lines)-1], "do the thing", "they are at the foot, as on every screen")
+	assert.Contains(t, lines[len(lines)-2], "do the thing", "they are at the foot, as on every screen")
+
+	press(app, "esc")
+	app.Update(ui.BackMsg{})
+	assert.True(t, hasFacts(text(app)), "and the main screen its facts")
 }
 
 func TestWithoutMotionNothingAsksForFrames(t *testing.T) {

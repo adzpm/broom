@@ -1,4 +1,5 @@
- BROOM  · INDÍTÁSI ELEMEK                                HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · INDÍTÁSI ELEMEK                           MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   NINCS MIT ELTÁVOLÍTANI
 
@@ -19,6 +20,5 @@
 
 
 
+   n/esc  vissza   ?  súgó
 
-
-  n/esc  vissza   ?  súgó

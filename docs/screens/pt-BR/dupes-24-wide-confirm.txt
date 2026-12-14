@@ -1,4 +1,5 @@
- BROOM  · ARQUIVOS DUPLICADOS                                                  SIMULADO · CONFIRMAR
+
+   BROOM  · ARQUIVOS DUPLICADOS                                             CONFIRMAR ·  SIMULADO
 
   MOVER 7 CÓPIAS EXTRAS PARA O LIXO · ≈ 66 MB
   Uma cópia de cada um fica onde está. Logo antes de mover uma cópia, ela é comparada de novo,
@@ -13,12 +14,11 @@
   p/ Lixo    3,2 MB  ~/Downloads/IMG_0412.heic
   p/ Lixo    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
 
-  fica               ~/Music/01 intro (hard link).flac
-  p/ Lixo    5,3 MB  ~/Music/album (backup)/01 intro.flac
-  Linhas 1 a 11 de 14. Use as setas para ver todas.
+  Linhas 1 a 9 de 14. Use as setas para ver todas.
 
   ┌────────────────────┐   ┌───────────┐
   │ y  MOVER P/ O LIXO │   │ n  VOLTAR │
   └────────────────────┘   └───────────┘
 
-  y  sim, p/ Lixo   n/esc  voltar   ?  ajuda
+   y  sim, p/ Lixo   n/esc  voltar   ?  ajuda
+

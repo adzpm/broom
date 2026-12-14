@@ -1,4 +1,5 @@
- BROOM  · ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ    ΔΟΚΙΜΑΣΤΙΚΟ · 24 ΣΤΟΙΧΕΙΑ · ΔΙΑΒΑΣΤΗΚΑΝ ΣΕ 0,0Δ
+
+   BROOM   ΣΤΟΙΧΕΙΑ ΕΚΚΙΝΗΣΗΣ 24 ΣΤΟΙΧΕΙΑ · ΔΙΑΒΑΣΤΗΚΑΝ ΣΕ 0,0Δ   ΔΟΚΙΜΑΣΤΙΚΟ
 
   com.example.updater · δικός σας παράγοντας εκκίνησης · εκτελείται (pid 4711)
   Εκτελεί    /Applications/Example.app/Contents/MacOS/updater
@@ -16,9 +17,8 @@
   ΛΙΣΤΑ ΙΔΙΟΤΗΤΩΝ
   AssociatedBundleIdentifiers: com.example.app
   Label: com.example.updater
-  Program: /Applications/Example.app/Contents/MacOS/updater
-  RunAtLoad: true
 
-  Γραμμές 1 έως 18 από 19. Κυλίστε με τα βέλη.
+  Γραμμές 1 έως 16 από 19. Κυλίστε με τα βέλη.
 
-  esc  πίσω   ?  βοήθεια
+   esc  πίσω   ?  βοήθεια
+

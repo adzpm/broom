@@ -1,12 +1,13 @@
- BROOM  · UNDO                                                  SANDBOX · 1 RUN
+
+   BROOM  · UNDO                                             1 RUN ·  SANDBOX
 
   KEYS
 
-   space   select                         q       quit
+   space   select                         esc     back
    enter   expand
-   u       restore selected               ctrl+c  quit at any time
+   u       restore selected               q       quit
    ?       help
-
+                                          ctrl+c  quit at any time
    ↑/k     up
    ↓/j     down
    pgup    page up
@@ -18,7 +19,6 @@
 
    n       select none
    r       read the log again
-   esc     back
 
+   ?  or  esc  closes help
 
-  ?  or  esc  closes help

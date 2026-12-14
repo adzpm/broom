@@ -1,4 +1,5 @@
- BROOM  · UNINSTALL APPLICATIONS                      SANDBOX · 11 APPLICATIONS
+
+   BROOM  · UNINSTALL APPLICATIONS                 11 APPLICATIONS ·  SANDBOX
 
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
   Player                —                25 MB  —
@@ -12,8 +13,6 @@
   Example               —                20 kB  —
   Notes Plus            —               4.1 kB  —
   Safari                18.0                 —  —                  PART OF MACOS
-
-
 ────────────────────────────────────────────────────────────────────────────────
   /sandbox/Applications/Example.app
   Press enter to see what would go to the Trash. Nothing is removed before you
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 88 MB   11 APPLICATIONS   sorted by size, largest first
 
-  enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help
+   enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help
+

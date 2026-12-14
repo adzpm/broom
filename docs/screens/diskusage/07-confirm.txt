@@ -1,4 +1,5 @@
- BROOM  · DISK USAGE                                          SANDBOX · CONFIRM
+
+   BROOM  · DISK USAGE                                     CONFIRM ·  SANDBOX
 
   CLEAN 1 ITEM · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  yes, clean   n/esc  go back   ?  help
 
-
-  y  yes, clean   n/esc  go back   ?  help

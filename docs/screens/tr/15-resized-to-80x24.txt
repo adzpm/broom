@@ -1,10 +1,9 @@
- BROOM  · ARTIK TEMİZLİĞİ                     KORUMALI ALAN · 0,0 SN'DE TARANDI
+
+   BROOM  · ARTIK TEMİZLİĞİ                0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
  ◻ ▾ Sistem artıkları                                            1 öğe    5,3 MB
  ◻   ▾ Çöp Sepeti                                     DİKKAT     1 öğe    5,3 MB
  ◻       old-installer.dmg                                                5,3 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   SEÇİLEN 21 / 39   filtre: old-installer (esc temizler)
 
-  space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+   space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+

@@ -21,7 +21,7 @@ import (
 // brought to the screen.
 const refresh = 150 * time.Millisecond
 
-// orphansTitle names the screen of the orphans in the title bar.
+// orphansTitle names the screen of the orphans in the masthead.
 const orphansTitle = "Leftovers of removed apps"
 
 // sortKey is what the list of applications is sorted by.
@@ -194,7 +194,7 @@ func (s *screen) Title() string {
 	return i18n.T("uninstall.title")
 }
 
-// Status describes the state for the title bar.
+// Status describes the state for the masthead.
 func (s *screen) Status() string {
 	switch {
 	case s.sub != nil:

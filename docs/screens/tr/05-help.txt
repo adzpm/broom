@@ -1,14 +1,15 @@
- BROOM  · ARTIK TEMİZLİĞİ                     KORUMALI ALAN · 0,0 SN'DE TARANDI
+
+   BROOM  · ARTIK TEMİZLİĞİ                0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
   TUŞLAR
 
-   space   seç                            esc     geri
-   enter   genişlet
-   /       filtre                         q       çık
+   space   seç                            n       seçimi kaldır
+   enter   genişlet                       r       yeniden tara
+   /       filtre                         esc     geri
    c       seçileni temizle
-   ?       yardım                         ctrl+c  istediğiniz an çıkın
+   ?       yardım                         q       çık
 
-   ↑/k     yukarı
+   ↑/k     yukarı                         ctrl+c  istediğiniz an çıkın
    ↓/j     aşağı
    pgup    sayfa yukarı
    pgdn    sayfa aşağı
@@ -18,7 +19,6 @@
    ←/h     kapat
 
    a       önerileni seç
-   n       seçimi kaldır
-   r       yeniden tara
 
-  ?  veya  esc  yardımı kapatır
+   ?  veya  esc  yardımı kapatır
+

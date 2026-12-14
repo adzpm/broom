@@ -1,4 +1,5 @@
- BROOM  · LEMEZHASZNÁLAT                                 HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · LEMEZHASZNÁLAT                            MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   1 ELEM TÖRLÉSE · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  igen, törlés   n/esc  vissza   ?  súgó
 
-
-  y  igen, törlés   n/esc  vissza   ?  súgó

@@ -1,8 +1,6 @@
 
- ACASĂ  ~ · SANDBOX
- VOLUM  163 GB libere din 494 GB
- ULTIMA încă nu
- ACUM   Fișiere duplicate · căutat în 0,0s
+   BROOM  · FIȘIERE DUPLICATE                                                               CĂUTAT ÎN 0,0S ·  SANDBOX
+
 ▶◧ ▾ trip-2024.mov · 3 copii de 25 MB                                                               3 elemente     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,6 +20,7 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Selectate 7 copii în plus în 4 grupuri.
   3 copii identice de 25 MB · mutarea celorlalte eliberează ≈ 49 MB (o estimare: clonele APFS împart blocuri)
@@ -33,4 +32,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   SELECTATE 7 DIN 8 COPII ÎN PLUS
 
-  space  selectează   enter  deschide/închide   s  selecție smart   c  în Coș   ?  ajutor
+   space  selectează   enter  deschide/închide   s  selecție smart   c  în Coș   ?  ajutor
+

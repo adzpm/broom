@@ -1,8 +1,10 @@
 
- HOME     ~ · SANDBOX
- VOLUME   163 GB free of 494 GB
- LAST RUN none yet
- CONFIG   ~/Library/Application Support/broom/config.json
+   BROOM                                                              SANDBOX
+
+  HOME     ~
+  VOLUME   163 GB free of 494 GB
+  LAST RUN none yet
+  CONFIG   ~/Library/Application Support/broom/config.json
 
   01  Junk cleanup
       Caches, logs, Trash, browser data and developer leftovers
@@ -13,12 +15,10 @@
   06  Disk usage
   07  Undo
 
-  Configuration: ~/Library/Application Support/broom/config.json (0 exclusions,
-  0 rules switched off)
   ! a setting in the configuration has a value broom cannot use: rules: "trash"
   ! unknown setting in the configuration: "exlude"
   ! Part of the configuration could not be read: the command line removes nothi…
 
 
+   ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit
 
-  ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit

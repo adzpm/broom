@@ -1,4 +1,5 @@
- BROOM  · NETTOYAGE DES FICHIERS INUTILES               BAC À SABLE · CONFIRMER
+
+   BROOM  · NETTOYAGE DES FICHIERS INUTILES          CONFIRMER ·  BAC À SABLE
 
   NETTOYER 21 ÉLÉMENTS · ≈ 83 Mo
 
@@ -13,12 +14,11 @@
      12 Mo  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4,1 Mo  ~/Library/Developer/Xcode/DerivedData/Other-123456
     7,2 Mo  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-    8,2 Mo  ~/Library/Caches/Homebrew/downloads
-    3,4 Mo  ~/.npm/_cacache
-  Affichage de 9 à 15 sur 21. Faites défiler avec les flèches pour tout voir.
+  Affichage de 9 à 13 sur 21. Faites défiler avec les flèches pour tout voir.
 
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │
   └─────────────┘   └────────────┘
 
-  y  oui, nettoyer   n/esc  revenir   ?  aide
+   y  oui, nettoyer   n/esc  revenir   ?  aide
+

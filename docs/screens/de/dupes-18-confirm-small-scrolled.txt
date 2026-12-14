@@ -1,4 +1,4 @@
- BROOM  · DOPPELTE DATEIEN                                 SANDBOX · BESTÄTIGEN
+   BROOM  · DOPPELTE DATEIEN                            BESTÄTIGEN ·  SANDBOX
 
   7 ZUSATZKOPIEN IN DEN PAPIERKORB LEGEN · ≈ 66 MB
   Eine Kopie jeder Datei bleibt an ihrem Platz. Direkt bevor eine Kopie
@@ -13,4 +13,4 @@
 
    y  in den Papierkorb     n  /  esc  zurück
 
-  y  ja, Papierkorb   n/esc  zurück   ?  Hilfe
+   y  ja, Papierkorb   n/esc  zurück   ?  Hilfe

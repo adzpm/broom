@@ -1,7 +1,6 @@
- BROOM  · ITENS DE INICIALIZAÇÃO             SIMULADO · 24 ITENS · LIDO EM 0,0S
 
- · ▾ Itens de início                                                     4 itens
- ·     Example                                                            LIGADO
+   BROOM  · ITENS DE INICIALIZAÇÃO        24 ITENS · LIDO EM 0,0S ·  SIMULADO
+
  ·     ExampleHelper                                                      LIGADO
  ·     Notes Plus                                          DESLIGADO NOS AJUSTES
  ·     OldTool                                                          QUEBRADO
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Ambiente simulado: os Ajustes do Sistema não são abertos daqui.
 
-  d  desativar   e  ativar   x  remover quebrados   enter  detalhes   ?  ajuda
+   d  desativar   e  ativar   x  remover quebrados   enter  detalhes   ?  ajuda
+

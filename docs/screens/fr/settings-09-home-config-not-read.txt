@@ -1,8 +1,10 @@
 
- DOSSIER ~ · BAC À SABLE
- VOLUME  163 Go libres sur 494 Go
- DERNIER aucun
- CONFIG  ~/Library/Application Support/broom/config.json
+   BROOM                                                          BAC À SABLE
+
+  DOSSIER ~
+  VOLUME  163 Go libres sur 494 Go
+  DERNIER aucun
+  CONFIG  ~/Library/Application Support/broom/config.json
 
   01  Nettoyage des fichiers inutiles
       Caches, journaux, Corbeille, données des navigateurs et restes de dévelop…
@@ -13,12 +15,10 @@
   06  Utilisation du disque
   07  Annuler
 
-  Configuration : ~/Library/Application Support/broom/config.json (0 exclusion,
-  0 règle désactivée)
   ! ~/Library/Application Support/broom/config.json : un réglage de la configur…
   ! ~/Library/Application Support/broom/config.json : réglage inconnu dans la c…
   ! Une partie de la configuration n'a pas pu être lue : la ligne de commande n…
 
 
+   ↑/k  haut   ↓/j  bas   enter  ouvrir   s  réglages   ?  aide   q  quitter
 
-  ↑/k  haut   ↓/j  bas   enter  ouvrir   s  réglages   ?  aide   q  quitter

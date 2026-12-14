@@ -1,8 +1,10 @@
 
- NHÀ      ~ · HỘP CÁT
- Ổ ĐĨA    trống 163 GB trên 494 GB
- LẦN CHẠY chưa có
- CẤU HÌNH ~/Library/Application Support/broom/config.json
+   BROOM                                                              HỘP CÁT
+
+  NHÀ      ~
+  Ổ ĐĨA    trống 163 GB trên 494 GB
+  LẦN CHẠY chưa có
+  CẤU HÌNH ~/Library/Application Support/broom/config.json
 
   01  Dọn rác
       Bộ nhớ đệm, nhật ký, Thùng rác, dữ liệu trình duyệt và rác lập trình
@@ -13,12 +15,10 @@
   06  Dung lượng đĩa
   07  Hoàn tác
 
-  Cấu hình: ~/Library/Application Support/broom/config.json (0 mục loại trừ, 0
-  quy tắc đã tắt)
   ! một cài đặt trong cấu hình có giá trị broom không dùng được: rules: "trash"
   ! cài đặt không rõ trong cấu hình: "exlude"
   ! Không đọc được một phần cấu hình: dòng lệnh không xóa gì cho đến khi sửa xo…
 
 
+   ↑/k  lên   ↓/j  xuống   enter  mở   s  cài đặt   ?  trợ giúp   q  thoát
 
-  ↑/k  lên   ↓/j  xuống   enter  mở   s  cài đặt   ?  trợ giúp   q  thoát

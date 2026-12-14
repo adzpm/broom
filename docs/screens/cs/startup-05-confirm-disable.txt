@@ -1,4 +1,5 @@
- BROOM  · POLOŽKY SPOUŠTĚNÍ                               PÍSKOVIŠTĚ · POTVRDIT
+
+   BROOM  · POLOŽKY SPOUŠTĚNÍ                          POTVRDIT ·  PÍSKOVIŠTĚ
 
   VYPNOUT 1 AGENTA SPOUŠTĚNÍ
   Řekne launchd, aby každého agenta znovu nenačítal, a uvolní ho z této
@@ -19,6 +20,5 @@
 
 
 
+   y  ano, spustit   n/esc  zpět   ?  nápověda
 
-
-  y  ano, spustit   n/esc  zpět   ?  nápověda

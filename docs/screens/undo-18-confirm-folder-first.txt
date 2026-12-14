@@ -1,4 +1,5 @@
- BROOM  · UNDO                                                SANDBOX · CONFIRM
+
+   BROOM  · UNDO                                           CONFIRM ·  SANDBOX
 
   RESTORE 2 ITEMS · ≈ 4.1 kB
   ! 1 folder is in the Trash too and held what you selected. It comes back
@@ -19,6 +20,5 @@
 
 
 
+   y  yes, restore   n/esc  go back   ?  help
 
-
-  y  yes, restore   n/esc  go back   ?  help

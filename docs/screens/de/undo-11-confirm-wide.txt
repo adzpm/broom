@@ -1,8 +1,5 @@
 
- ORDNER  ~ · SANDBOX
- VOLUME  163 GB frei von 494 GB
- ZULETZT noch nie
- JETZT   Rückgängig · bestätigen
+   BROOM  · RÜCKGÄNGIG                                                                                              BESTÄTIGEN ·  SANDBOX
 
   3 OBJEKTE ZURÜCKLEGEN · ≈ 19 MB
   ! 1 Objekt hat am ursprünglichen Pfad jetzt etwas anderes und wird daneben unter neuem Namen zurückgelegt. Mit b stattdessen im
@@ -31,4 +28,7 @@
 
 
 
-  y  ja, zurücklegen   n/esc  zurück   b  beide / belassen   ?  Hilfe
+
+
+   y  ja, zurücklegen   n/esc  zurück   b  beide / belassen   ?  Hilfe
+

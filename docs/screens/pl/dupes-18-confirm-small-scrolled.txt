@@ -1,4 +1,4 @@
- BROOM  · DUPLIKATY PLIKÓW                              PIASKOWNICA · POTWIERDŹ
+   BROOM  · DUPLIKATY PLIKÓW                         POTWIERDŹ ·  PIASKOWNICA
 
   PRZENIEŚ 7 DODATKOWYCH KOPII DO KOSZA · ≈ 66 MB
   Jedna kopia każdego zostaje tam, gdzie jest. Tuż przed przeniesieniem kopia
@@ -13,4 +13,4 @@
 
    y  do Kosza     n  /  esc  wróć
 
-  y  tak, do Kosza   n/esc  wróć   ?  pomoc
+   y  tak, do Kosza   n/esc  wróć   ?  pomoc

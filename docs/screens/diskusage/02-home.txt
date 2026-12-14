@@ -1,4 +1,5 @@
- BROOM  · DISK USAGE                                 SANDBOX · MEASURED IN 0.0S
+
+   BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
  ~
   1.3 GB  · 341 items · sorted by size
@@ -14,11 +15,10 @@
        25 MB    1.9%  ╸───────────────  Pictures/
        14 MB    1.1%  ╸───────────────  Code/
        13 MB    1.0%  ╸───────────────  .cache/
-      5.3 MB    0.4%  ────────────────  .Trash/
-      4.5 MB    0.3%  ────────────────  .gradle/
 ────────────────────────────────────────────────────────────────────────────────
  8 items · enter opens it
  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
-  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+   enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+

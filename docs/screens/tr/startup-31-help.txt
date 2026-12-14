@@ -1,24 +1,24 @@
- BROOM  · BAŞLANGIÇ ÖĞELERİ           KORUMALI ALAN · 24 ÖĞE · 0,0 SN'DE OKUNDU
+
+   BROOM  · BAŞLANGIÇ ÖĞELERİ      24 ÖĞE · 0,0 SN'DE OKUNDU ·  KORUMALI ALAN
 
   TUŞLAR
 
-   d       devre dışı bırak               /       filtre
-   e       etkinleştir                    o       Sistem Ayarları
-   x       bozuk/boşu kaldır              r       yeniden tara
-   enter   ayrıntılar                     esc     geri
-   ?       yardım
-                                          q       çık
+   d       devre dışı bırak               a       kendilerimi seç
+   e       etkinleştir                    n       seçimi kaldır
+   x       bozuk/boşu kaldır              /       filtre
+   enter   ayrıntılar                     o       Sistem Ayarları
+   ?       yardım                         r       yeniden tara
+                                          esc     geri
    ↑/k     yukarı
-   ↓/j     aşağı                          ctrl+c  istediğiniz an çıkın
+   ↓/j     aşağı                          q       çık
    pgup    sayfa yukarı
-   pgdn    sayfa aşağı
+   pgdn    sayfa aşağı                    ctrl+c  istediğiniz an çıkın
    g       başa git
    G       sona git
    →/l     aç
    ←/h     kapat
 
    space   seç
-   a       kendilerimi seç
-   n       seçimi kaldır
 
-  ?  veya  esc  yardımı kapatır
+   ?  veya  esc  yardımı kapatır
+

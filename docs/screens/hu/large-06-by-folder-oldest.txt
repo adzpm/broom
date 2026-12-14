@@ -1,4 +1,5 @@
- BROOM  · NAGY ÉS RÉGI FÁJLOK       HOMOKOZÓ · MAPPA SZERINT, A LEGRÉGEBBI ELÖL
+
+   BROOM  · NAGY ÉS RÉGI FÁJLOK  MAPPA SZERINT, A LEGRÉGEBBI ELÖL ·  HOMOKOZÓ
 
  ◻ ▾ ~/Movies                                                   1 elem    252 MB
  ◻      6,9é  videó    Holiday 2019 (same file).mov                       252 MB
@@ -9,8 +10,6 @@
  ◻ ▾ ~/Documents/backups                                        1 elem    136 MB
  ◻        4é  archív   photos-2022.zip                                    136 MB
  ◻ ▾ ~/Downloads                                                3 elem    287 MB
- ◻      3,7é  videó    [draft] cut*.mp4                                    15 MB
- ◻      2,5é  kép      ubuntu-24.04-desktop.iso                           157 MB
 ────────────────────────────────────────────────────────────────────────────────
   ~/Movies
   1 fájl, 252 MB
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bájt   KIJELÖLVE: 0 / 8
 
-  space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet   …
+   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet  …
+

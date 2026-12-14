@@ -1,8 +1,5 @@
 
- OTTHON   ~ · HOMOKOZÓ
- KÖTET    163 GB szabad ennyiből: 494 GB
- LEGUTÓBB még nem volt
- MOST     Beállítások ·
+   BROOM  · BEÁLLÍTÁSOK                                                                                      HOMOKOZÓ
 
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  fel   ↓/j  le   ←/→  módosítás   esc  vissza   ?  súgó
+
+
+   ↑/k  fel   ↓/j  le   ←/→  módosítás   esc  vissza   ?  súgó
+

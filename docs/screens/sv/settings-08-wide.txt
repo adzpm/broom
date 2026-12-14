@@ -1,8 +1,5 @@
 
- HEM    ~ · SANDLÅDA
- VOLYM  163 GB ledigt av 494 GB
- SENAST ännu inte
- NU     Inställningar ·
+   BROOM  · INSTÄLLNINGAR                                                                                    SANDLÅDA
 
   INSTÄLLNINGAR
   Sparat i ~/Library/Application Support/broom/config.json
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  upp   ↓/j  ned   ←/→  ändra   esc  tillbaka   ?  hjälp
+
+
+   ↑/k  upp   ↓/j  ned   ←/→  ändra   esc  tillbaka   ?  hjälp
+

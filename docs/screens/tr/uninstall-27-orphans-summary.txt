@@ -1,4 +1,5 @@
- BROOM  · KALDIR › KALDIRILAN UYGULAMALARIN ARTIKLARI     KORUMALI ALAN · BİTTİ
+
+   BROOM   KALDIR › KALDIRILAN UYGULAMALARIN ARTIKLARI  BİTTİ   KORUMALI ALAN
 
   BİTTİ · ≈ 4,9 MB Çöp Sepeti'ne
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  yeniden tara   esc  geri   ?  yardım
 
-
-  enter  yeniden tara   esc  geri   ?  yardım

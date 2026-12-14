@@ -1,8 +1,5 @@
 
- INICIO     ~ · PRUEBAS
- VOLUMEN    163 GB libres de 494 GB
- ÚLTIMA VEZ aún no
- AHORA      Limpieza de basura · confirmar
+   BROOM  · LIMPIEZA DE BASURA                                                                   CONFIRMAR ·  PRUEBAS
 
   LIMPIAR 21 ELEMENTOS · ≈ 83 MB
 
@@ -27,10 +24,13 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-  Mostrando del 1 al 15 de 21. Usa las flechas para verlos todos.
+     33 KB  ~/.npm/_logs
+    1,1 MB  ~/Library/Caches/pip/http-v2
+  Mostrando del 1 al 17 de 21. Usa las flechas para verlos todos.
 
   ┌──────────────────┐   ┌───────────┐
   │ y  LIMPIAR AHORA │   │ n  VOLVER │
   └──────────────────┘   └───────────┘
 
-  y  sí, limpiar   n/esc  volver   ?  ayuda
+   y  sí, limpiar   n/esc  volver   ?  ayuda
+

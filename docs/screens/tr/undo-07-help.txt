@@ -1,12 +1,13 @@
- BROOM  · GERİ AL                                  KORUMALI ALAN · 1 ÇALIŞTIRMA
+
+   BROOM  · GERİ AL                             1 ÇALIŞTIRMA ·  KORUMALI ALAN
 
   TUŞLAR
 
-   space   seç                            q       çık
+   space   seç                            esc     geri
    enter   genişlet
-   u       seçileni geri al               ctrl+c  istediğiniz an çıkın
+   u       seçileni geri al               q       çık
    ?       yardım
-
+                                          ctrl+c  istediğiniz an çıkın
    ↑/k     yukarı
    ↓/j     aşağı
    pgup    sayfa yukarı
@@ -18,7 +19,6 @@
 
    n       seçimi kaldır
    r       günlüğü yenile
-   esc     geri
 
+   ?  veya  esc  yardımı kapatır
 
-  ?  veya  esc  yardımı kapatır

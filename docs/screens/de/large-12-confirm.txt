@@ -1,4 +1,5 @@
- BROOM  · GROSSE UND ALTE DATEIEN                          SANDBOX · BESTÄTIGEN
+
+   BROOM  · GROSSE UND ALTE DATEIEN                     BESTÄTIGEN ·  SANDBOX
 
   1 OBJEKT BEREINIGEN · ≈ 15 MB
 
@@ -19,6 +20,5 @@
   └─────────────────────┘   └───────────┘
 
 
+   y  ja, bereinigen   n/esc  zurück   ?  Hilfe
 
-
-  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

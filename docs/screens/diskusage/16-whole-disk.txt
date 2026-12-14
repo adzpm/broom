@@ -1,4 +1,5 @@
- BROOM  · DISK USAGE                                 SANDBOX · MEASURED IN 0.0S
+
+   BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
  /sandbox
   1.5 GB  · 458 items · sorted by size
@@ -14,11 +15,10 @@
       4.1 kB    0.0%  ────────────────  opt/
       4.1 kB    0.0%  ────────────────  processes.json
       4.1 kB    0.0%  ────────────────  uninstall.json
-         0 B    0.0%  ────────────────  Volumes/                 [volume inside]
-
 ────────────────────────────────────────────────────────────────────────────────
  342 items · enter opens it
- Volume: 494 GB, 363 GB used, 132 GB available (apfs)
+ Volume: 494 GB, 370 GB used, 125 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
-  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+   enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+

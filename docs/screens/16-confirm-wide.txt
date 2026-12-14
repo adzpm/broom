@@ -1,8 +1,5 @@
 
- HOME     ~ · SANDBOX
- VOLUME   163 GB free of 494 GB
- LAST RUN none yet
- NOW      Junk cleanup · confirm
+   BROOM  · JUNK CLEANUP                                                                           CONFIRM ·  SANDBOX
 
   CLEAN 21 ITEMS · ≈ 83 MB
 
@@ -27,10 +24,13 @@
     7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8.2 MB  ~/Library/Caches/Homebrew/downloads
     3.4 MB  ~/.npm/_cacache
-  Showing 1 to 15 of 21. Scroll with the arrow keys to see all of them.
+     33 kB  ~/.npm/_logs
+    1.1 MB  ~/Library/Caches/pip/http-v2
+  Showing 1 to 17 of 21. Scroll with the arrow keys to see all of them.
 
   ┌──────────────┐   ┌────────────┐
   │ y  CLEAN NOW │   │ n  GO BACK │
   └──────────────┘   └────────────┘
 
-  y  yes, clean   n/esc  go back   ?  help
+   y  yes, clean   n/esc  go back   ?  help
+

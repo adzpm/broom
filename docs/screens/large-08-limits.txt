@@ -1,4 +1,5 @@
- BROOM  · LARGE AND OLD FILES                                  SANDBOX · LIMITS
+
+   BROOM  · LARGE AND OLD FILES                             LIMITS ·  SANDBOX
 
   LIMITS OF THE SCAN
 
@@ -19,6 +20,5 @@
 
 
 
+   tab  next field   enter  scan again   esc  cancel
 
-
-  tab  next field   enter  scan again   esc  cancel

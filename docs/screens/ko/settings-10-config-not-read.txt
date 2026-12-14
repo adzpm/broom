@@ -1,4 +1,5 @@
- BROOM  · 설정                                                         샌드박스
+
+   BROOM  · 설정                                                     샌드박스
 
   설정
   ~/Library/Application Support/broom/config.json에 저장됨
@@ -18,7 +19,6 @@
     규칙                                    68개 중 68개 켬
 
   자동은 macOS의 언어와 터미널의 LANG을 따릅니다. --lang 옵션과 BROOM_LANG이
-  이 설정보다 우선합니다.
 
+   ↑/k  위로   ↓/j  아래로   ←/→  변경   esc  뒤로   ?  도움말
 
-  ↑/k  위로   ↓/j  아래로   ←/→  변경   esc  뒤로   ?  도움말

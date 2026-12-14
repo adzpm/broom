@@ -1,4 +1,5 @@
- BROOM  · अनइंस्टॉल › EXAMPLE EDITOR                                सैंडबॉक्स · पुष्टि
+
+   BROOM  · अनइंस्टॉल › EXAMPLE EDITOR                           पुष्टि ·  सैंडबॉक्स
 
   15 आइटम साफ़ करें · ≈ 32 MB
 
@@ -13,12 +14,11 @@
      12 KB  रद्दी में  ~/Library/Saved Applic…State/com.example.editor.savedState
      82 KB  रद्दी में  ~/Library/HTTPStorages/com.example.editor
     4.1 KB  रद्दी में  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 KB  रद्दी में  ~/Library/WebKit/com.example.editor
-    4.1 KB  रद्दी में  ~/Library/Cookies/com.example.editor.binarycookies
-  15 में से 7 से 12 दिख रहे हैं। सब देखने के लिए तीर कुंजियों से स्क्रोल करें।
+  15 में से 7 से 10 दिख रहे हैं। सब देखने के लिए तीर कुंजियों से स्क्रोल करें।
 
   ┌───────────────┐   ┌─────────────┐
   │ y  अभी साफ़ करें │   │ n  वापस जाएँ │
   └───────────────┘   └─────────────┘
 
-  y  हाँ, साफ़ करें   n/esc  वापस जाएँ   ?  सहायता
+   y  हाँ, साफ़ करें   n/esc  वापस जाएँ   ?  सहायता
+

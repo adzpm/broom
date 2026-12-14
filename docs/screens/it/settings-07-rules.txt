@@ -1,4 +1,5 @@
- BROOM  · IMPOSTAZIONI                                                  SANDBOX
+
+   BROOM  · IMPOSTAZIONI                                              SANDBOX
 
   REGOLE
 
@@ -18,7 +19,6 @@
  ◼     Cache di Edge
  ◼     Cronologia di Edge
  ◼     Cookie di Edge
- ◼     Sessioni di Edge
- ◼     Cache di Brave
 
-  space  sì/no   enter  espandi   esc  indietro   ?  aiuto
+   space  sì/no   enter  espandi   esc  indietro   ?  aiuto
+

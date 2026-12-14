@@ -111,16 +111,17 @@ test('a constraint changed on one instance is an override; reset gives it back',
   C.resetOverride(ov[0].inst, ov[0].key);
   assert.equal(flat(doc, s).find((r) => r.def && r.def.id === 'left').anchor, 'left');
   s.cols = 120;
-  const bar = flat(doc, s).find((r) => r.instance && r.comp === 'k-titlebar');
-  assert.equal(bar.rect.w, 120, 'the title bar stretches with the screen');
+  const bar = flat(doc, s).find((r) => r.instance && r.comp === 'k-masthead');
+  assert.equal(bar.rect.w, 120, 'the masthead stretches with the screen');
 });
 
 test('broom’s screens get broom’s constraints, and name the Go code', () => {
   const doc = C.shippedDoc();
   const s = doc.screens.find((x) => x.name === '02-review');
   const of = (comp) => s.nodes.find((n) => n.component === comp);
-  assert.deepEqual([of('k-titlebar').anchor, of('k-titlebar').anchorV], ['leftRight', 'top']);
-  assert.deepEqual([of('k-keyhints').anchor, of('k-keyhints').anchorV], ['leftRight', 'bottom']);
+  assert.deepEqual([of('k-masthead').anchor, of('k-masthead').anchorV, of('k-masthead').y], ['leftRight', 'top', 1]);
+  assert.match(of('k-masthead').why, /App\.render — the masthead first/);
+  assert.deepEqual([of('k-keyhints').anchor, of('k-keyhints').anchorV, of('k-keyhints').y], ['leftRight', 'bottom', 1], 'over a line of air');
   assert.deepEqual([of('k-tree').anchor, of('k-tree').anchorV], ['leftRight', 'topBottom']);
   assert.deepEqual([of('k-totals').anchorV, of('k-rule').anchorV], ['bottom', 'bottom']);
   assert.match(of('k-tree').why, /Flow\.viewReview/);
@@ -149,7 +150,7 @@ test('a design of version 5 keeps its anchors and gets broom’s constraints for
   const m = C.load(v5);
   assert.equal(m.version, C.VERSION);
   const ms = m.screens.find((x) => x.name === '02-review');
-  assert.equal(ms.nodes.find((n) => n.component === 'k-titlebar').anchor, 'leftRight');
+  assert.equal(ms.nodes.find((n) => n.component === 'k-masthead').anchor, 'leftRight');
   assert.equal(ms.nodes.find((n) => n.component === 'k-keyhints').anchorV, 'bottom');
   const mine = ms.nodes.find((n) => n.id === 'mine');
   assert.deepEqual([mine.anchor, mine.anchorV, mine.x, mine.y], ['right', 'top', 3, 16]);

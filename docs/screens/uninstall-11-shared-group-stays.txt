@@ -1,9 +1,8 @@
- BROOM  · UNINSTALL › EXAMPLE EDITOR                  SANDBOX · SCANNED IN 0.0S
+
+   BROOM  · UNINSTALL › EXAMPLE EDITOR             SCANNED IN 0.0S ·  SANDBOX
 
  ◻ ▾ Example Editor                                             1 item    717 kB
  ·     Group Containers/EXAMPLE123.com.example.suite              STAYS   717 kB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 MB   SELECTED 15 OF 21   filter: suite (esc clears)
 
-  space  select   enter  expand   /  filter   c  clean selected   ?  help
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

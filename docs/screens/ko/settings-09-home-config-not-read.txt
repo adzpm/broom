@@ -1,8 +1,10 @@
 
- 홈        ~ · 샌드박스
- 볼륨      494 GB 중 163 GB 사용 가능
- 최근 실행 아직 없음
- 설정      ~/Library/Application Support/broom/config.json
+   BROOM                                                             샌드박스
+
+  홈        ~
+  볼륨      494 GB 중 163 GB 사용 가능
+  최근 실행 아직 없음
+  설정      ~/Library/Application Support/broom/config.json
 
   01  불필요 파일 정리
       캐시, 로그, 휴지통, 브라우저 데이터, 개발 잔여 파일
@@ -13,12 +15,10 @@
   06  디스크 사용량
   07  되돌리기
 
-  설정: ~/Library/Application Support/broom/config.json (제외 항목 0개, 꺼진
-  규칙 0개)
   ! 설정에 broom이 쓸 수 없는 값이 있는 항목이 있습니다: rules: "trash"
   ! 설정에 알 수 없는 항목이 있습니다: "exlude"
   ! 설정의 일부를 읽을 수 없습니다. 고칠 때까지 명령줄은 아무것도 삭제하지 않습…
 
 
+   ↑/k  위로   ↓/j  아래로   enter  열기   s  설정   ?  도움말   q  종료
 
-  ↑/k  위로   ↓/j  아래로   enter  열기   s  설정   ?  도움말   q  종료

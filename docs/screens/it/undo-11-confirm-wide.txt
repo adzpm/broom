@@ -1,8 +1,5 @@
 
- HOME   ~ · SANDBOX
- VOLUME 163 GB liberi su 494 GB
- ULTIMA ancora no
- ORA    Annulla · conferma
+   BROOM  · ANNULLA                                                                                                   CONFERMA ·  SANDBOX
 
   RIPRISTINA 2 ELEMENTI · ≈ 3,5 MB
   ! 1 elemento ha ora qualcos'altro al percorso originale e verrà messo accanto con un nuovo nome. Premi b per lasciarlo nel Cestino.
@@ -31,4 +28,7 @@
 
 
 
-  y  sì, ripristina   n/esc  torna indietro   b  lascia nel Cestino   ?  aiuto
+
+
+   y  sì, ripristina   n/esc  torna indietro   b  lascia nel Cestino   ?  aiuto
+

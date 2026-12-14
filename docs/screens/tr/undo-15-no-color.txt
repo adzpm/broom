@@ -1,11 +1,10 @@
- BROOM  · GERİ AL                                  KORUMALI ALAN · 1 ÇALIŞTIRMA
+
+   BROOM  · GERİ AL                             1 ÇALIŞTIRMA ·  KORUMALI ALAN
 
  ◻ ▾ 2026-12-14 12:00:15 · …  ÇÖP SEPETİ'NDE BİR ŞEY KALMADI     2 öğe    3,5 MB
 ▶·     ~/Library/Deve…ode/Archives/2026-01-01               GERİ ALINDI   2,6 MB
  ·     ~/.m2/repository/org                                 GERİ ALINDI   922 KB
  ◻ ▸ Kalıcı olarak kaldırıldı                  GERİ ALINAMAZ    21 öğe     83 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 bayt   GERİ ALINABİLEN 0 ÖĞEDEN 0 SEÇİLDİ
 
-  space  seç   enter  genişlet   u  seçileni geri al   ?  yardım
+   space  seç   enter  genişlet   u  seçileni geri al   ?  yardım
+

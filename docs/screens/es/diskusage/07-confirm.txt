@@ -1,4 +1,5 @@
- BROOM  · USO DEL DISCO                                     PRUEBAS · CONFIRMAR
+
+   BROOM  · USO DEL DISCO                                CONFIRMAR ·  PRUEBAS
 
   LIMPIAR 1 ELEMENTO · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  sí, limpiar   n/esc  volver   ?  ayuda
 
-
-  y  sí, limpiar   n/esc  volver   ?  ayuda

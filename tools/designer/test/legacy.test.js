@@ -10,7 +10,10 @@ const path = require('node:path');
 
 globalThis.window = globalThis;
 require(path.join(__dirname, '..', 'js', 'theme.js'));
-require(path.join(__dirname, '..', 'js', 'captures.js'));
+// The captures of the time of the designer of version 4: the title
+// bar on the first row (broom has drawn the masthead on every screen
+// since).
+require(path.join(__dirname, 'fixtures', 'captures-titlebar.js'));
 const C = require(path.join(__dirname, '..', 'js', 'legacy.js'));
 
 // cellsAlike counts the cells of two grids that hold the same

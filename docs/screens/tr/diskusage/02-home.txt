@@ -1,4 +1,5 @@
- BROOM  · DİSK KULLANIMI                  KORUMALI ALAN · 0,0 SN İÇİNDE ÖLÇÜLDÜ
+
+   BROOM  · DİSK KULLANIMI             0,0 SN İÇİNDE ÖLÇÜLDÜ ·  KORUMALI ALAN
 
  ~
   1,3 GB  · 341 öğe · sıralama: boyut
@@ -14,11 +15,10 @@
        25 MB    1.9%  ╸───────────────  Pictures/
        14 MB    1.1%  ╸───────────────  Code/
        13 MB    1.0%  ╸───────────────  .cache/
-      5,3 MB    0.4%  ────────────────  .Trash/
-      4,5 MB    0.3%  ────────────────  .gradle/
 ────────────────────────────────────────────────────────────────────────────────
  8 öğe · enter açar
  Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
 
-  enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…
+   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   …
+

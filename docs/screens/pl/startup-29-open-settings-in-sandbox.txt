@@ -1,7 +1,6 @@
- BROOM   ELEMENTY URUCHAMIANE PRZY… PIASKOWNICA  24 ELEMENTY · ODCZYTANO W 0,0S
 
- · ▾ Rzeczy otwierane podczas logowania                               4 elementy
- ·     Example                                                          WŁĄCZONY
+ BROOM   ELEMENTY URUCHAMIANE PRZY… 24 ELEMENTY · ODCZYTANO W 0,0S  PIASKOWNICA
+
  ·     ExampleHelper                                                    WŁĄCZONY
  ·     Notes Plus                                            WYŁ. W USTAWIENIACH
  ·     OldTool                                                           ZEPSUTY
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Piaskownica: Ustawienia systemowe nie są stąd otwierane.
 
-  d  wyłącz   e  włącz   x  usuń zepsute   enter  szczegóły   ?  pomoc
+   d  wyłącz   e  włącz   x  usuń zepsute   enter  szczegóły   ?  pomoc
+

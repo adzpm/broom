@@ -1,4 +1,5 @@
- BROOM  · ELEMENTY URUCHAMIANE PRZY STARCIE             PIASKOWNICA · POTWIERDŹ
+
+   BROOM  · ELEMENTY URUCHAMIANE PRZY STARCIE        POTWIERDŹ ·  PIASKOWNICA
 
   PRZENIEŚ 1 PLIK PLIST DO KOSZA
   Zepsuty agent jest najpierw wyładowywany; pusty plik nie ma czego wyładować.
@@ -19,6 +20,5 @@
 
 
 
+   y  tak, uruchom   n/esc  wróć   ?  pomoc
 
-
-  y  tak, uruchom   n/esc  wróć   ?  pomoc

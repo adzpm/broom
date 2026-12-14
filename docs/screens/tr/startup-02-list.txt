@@ -1,4 +1,5 @@
- BROOM  · BAŞLANGIÇ ÖĞELERİ           KORUMALI ALAN · 24 ÖĞE · 0,0 SN'DE OKUNDU
+
+   BROOM  · BAŞLANGIÇ ÖĞELERİ      24 ÖĞE · 0,0 SN'DE OKUNDU ·  KORUMALI ALAN
 
  ◻ ▾ Başlatma aracılarınız                                                14 öğe
  ◻     com.acme.backup                                                     BOZUK
@@ -7,8 +8,6 @@
  ◻     com.example.editor.updater                                    YÜKLÜ DEĞİL
  ◻     com.example.sync                                                    YÜKLÜ
  ◻     com.example.updater                                             ÇALIŞIYOR
- ◻     com.vendor.telemetry                                           DEVRE DIŞI
- ·     leftover                                                       OKUNAMIYOR
 ────────────────────────────────────────────────────────────────────────────────
   Başlatma aracılarınız · 14 öğe
   launchd'nin sizin için ~/Library/LaunchAgents içinden başlattığı programlar.
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  14 sizin · 4 giriş · 1 uygulamalarda · 2 herkes için aracı · 3 daemon
 
-  d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntıl…
+   d  devre dışı bırak   e  etkinleştir   x  bozuk/boşu kaldır   enter  ayrıntı…
+

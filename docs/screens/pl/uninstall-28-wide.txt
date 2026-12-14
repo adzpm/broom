@@ -1,8 +1,6 @@
 
- DOM      ~ · PIASKOWNICA
- WOLUMIN  wolne 163 GB z 494 GB
- OSTATNIO jeszcze nie
- TERAZ    Odinstalowanie › Example Viewer · zeskanowano w 0,0s
+   BROOM  · ODINSTALOWANIE › EXAMPLE VIEWER                                         ZESKANOWANO W 0,0S ·  PIASKOWNICA
+
  ◧ ▾ Example Viewer                                  2 elementy    4,8 MB▌   Example Viewer · ostrożnie · do Kosza
  ◼     Example Viewer.app                                          4,1 MB▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite     ZOSTAJE   717 KB▌   /sandbox/Applications/Exampl
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 4,1 MB   WYBRANO 1 Z 2
 
-  space  wybierz   enter  rozwiń   /  filtruj   c  wyczyść wybrane   ?  pomoc
+   space  wybierz   enter  rozwiń   /  filtruj   c  wyczyść wybrane   ?  pomoc
+

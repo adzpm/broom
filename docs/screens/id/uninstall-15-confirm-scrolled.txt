@@ -1,4 +1,5 @@
- BROOM  · HAPUS › EXAMPLE EDITOR                           SANDBOX · KONFIRMASI
+
+   BROOM  · HAPUS › EXAMPLE EDITOR                      KONFIRMASI ·  SANDBOX
 
   BERSIHKAN 15 ITEM · ≈ 32 MB
 
@@ -13,12 +14,11 @@
     614 KB  ke Sampah  ~/Library/Containers/com.example.editor
      12 KB  ke Sampah  ~/Library/Saved Appli…ate/com.example.editor.savedState
      82 KB  ke Sampah  ~/Library/HTTPStorages/com.example.editor
-    4,1 KB  ke Sampah  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 KB  ke Sampah  ~/Library/WebKit/com.example.editor
-  Tampil 7–11 dari 15. Gulir dengan panah untuk melihat semua.
+  Tampil 7–9 dari 15. Gulir dengan panah untuk melihat semua.
 
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │
   └──────────────┘   └────────────┘
 
-  y  ya, bersihkan   n/esc  kembali   ?  bantuan
+   y  ya, bersihkan   n/esc  kembali   ?  bantuan
+

@@ -1,4 +1,5 @@
- BROOM  · BAŞLANGIÇ ÖĞELERİ                               KORUMALI ALAN · BİTTİ
+
+   BROOM  · BAŞLANGIÇ ÖĞELERİ                          BİTTİ ·  KORUMALI ALAN
 
   BİTTİ · 1 başlatma aracısı Çöp Sepeti'ne taşındı
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  listeye dön   ?  yardım
 
-
-  enter  listeye dön   ?  yardım

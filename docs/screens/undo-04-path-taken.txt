@@ -1,4 +1,5 @@
- BROOM  · UNDO                                                 SANDBOX · 2 RUNS
+
+   BROOM  · UNDO                                            2 RUNS ·  SANDBOX
 
  ◻ ▾ 2026-12-14 12:00:26 · junk                                2 items     25 MB
  ◻     ~/Library/Appl…008030-000A51DA3C22802E                              15 MB
@@ -7,8 +8,6 @@
  ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2.6 MB
  ◻     ~/.m2/repository/org                               PATH IS TAKEN   922 kB
  ◻ ▸ Removed permanently                CANNOT BE RESTORED    21 items     83 MB
-
-
 
 
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 B   SELECTED 0 OF 3 THAT CAN BE RESTORED
 
-  space  select   enter  expand   u  restore selected   ?  help
+   space  select   enter  expand   u  restore selected   ?  help
+

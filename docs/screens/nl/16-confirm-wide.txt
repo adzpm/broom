@@ -1,8 +1,5 @@
 
- THUISMAP ~ · SANDBOX
- VOLUME   163 GB vrij van 494 GB
- LAATSTE  nog niet
- NU       Rommel opruimen · bevestig
+   BROOM  · ROMMEL OPRUIMEN                                                                       BEVESTIG ·  SANDBOX
 
   21 ONDERDELEN OPRUIMEN · ≈ 83 MB
 
@@ -27,10 +24,13 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-  1 tot 15 van 21 getoond. Scroll met de pijltoetsen om alles te zien.
+     33 kB  ~/.npm/_logs
+    1,1 MB  ~/Library/Caches/pip/http-v2
+  1 tot 17 van 21 getoond. Scroll met de pijltoetsen om alles te zien.
 
   ┌────────────────┐   ┌──────────┐
   │ y  NU OPRUIMEN │   │ n  TERUG │
   └────────────────┘   └──────────┘
 
-  y  ja, opruimen   n/esc  terug   ?  help
+   y  ja, opruimen   n/esc  terug   ?  help
+

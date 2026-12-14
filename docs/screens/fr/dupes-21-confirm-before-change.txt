@@ -1,4 +1,5 @@
- BROOM  · FICHIERS EN DOUBLE                            BAC À SABLE · CONFIRMER
+
+   BROOM  · FICHIERS EN DOUBLE                       CONFIRMER ·  BAC À SABLE
 
   METTRE 3 COPIES EN TROP À LA CORBEILLE · ≈ 31 Mo
   Une copie de chacun reste où elle est. Juste avant qu'une copie soit
@@ -19,6 +20,5 @@
   └──────────────────────────┘   └────────────┘
 
 
+   y  oui, à la Corbeille   n/esc  revenir   ?  aide
 
-
-  y  oui, à la Corbeille   n/esc  revenir   ?  aide

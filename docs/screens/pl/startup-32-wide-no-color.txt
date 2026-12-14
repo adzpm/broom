@@ -1,8 +1,6 @@
 
- DOM      ~ · PIASKOWNICA
- WOLUMIN  wolne 163 GB z 494 GB
- OSTATNIO jeszcze nie
- TERAZ    Elementy uruchamiane przy starcie · 24 elementy · odczytano w 0,0s
+   BROOM  · ELEMENTY URUCHAMIANE PRZY STARCIE                           24 ELEMENTY · ODCZYTANO W 0,0S ·  PIASKOWNICA
+
  ◻ ▾ Twoje agenty uruchamiania                      1 element│   com.example.cloud · agent uruchamiania dla wszystkich
  ·     com.example.cloud                     KONFLIKT ETYKIET│   użytkowników · działa (pid 4713)
  · ▾ Agenty uruchamiania dla wszystkich użyt…       1 element│   Uruchamia  /Library/Application Support/Example/cloud
@@ -30,7 +28,9 @@
                                                              │
                                                              │
                                                              │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 twoich · 4 logowania · 1 w programach · 2 agenty dla wszystkich · 3 demony   filtr: example.cloud (esc czyści)
 
-  d  wyłącz   e  włącz   x  usuń zepsute   enter  szczegóły   ?  pomoc
+   d  wyłącz   e  włącz   x  usuń zepsute   enter  szczegóły   ?  pomoc
+

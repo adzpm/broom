@@ -1,4 +1,5 @@
- BROOM  · AJUSTES                                            PRUEBAS · GUARDADO
+
+   BROOM  · AJUSTES                                       GUARDADO ·  PRUEBAS
 
   EXCLUSIONES
 
@@ -19,6 +20,5 @@
 
 
 
+   y  no proteger   n  mantener
 
-
-  y  no proteger   n  mantener

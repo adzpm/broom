@@ -1,4 +1,5 @@
- BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMAZÁSOK MARADÉK… HOMOKOZÓ  MEGERŐSÍTÉS
+
+ BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMAZÁSOK MARADÉK… MEGERŐSÍTÉS  HOMOKOZÓ
 
   1 ELEM TÖRLÉSE · ≈ 4,9 MB
 
@@ -19,6 +20,5 @@
   └────────────────┘   └───────────┘
 
 
+   y  igen, törlés   n/esc  vissza   ?  súgó
 
-
-  y  igen, törlés   n/esc  vissza   ?  súgó

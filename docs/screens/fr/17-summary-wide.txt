@@ -1,8 +1,5 @@
 
- DOSSIER  ~ · BAC À SABLE
- VOLUME   163 Go libres sur 494 Go
- DERNIER  aucun
- EN COURS Nettoyage des fichiers inutiles · terminé
+   BROOM  · NETTOYAGE DES FICHIERS INUTILES                                                    TERMINÉ ·  BAC À SABLE
 
   TERMINÉ · ≈ 83 Mo libérés
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  nouvelle analyse   esc  retour   ?  aide
+
+
+   enter  nouvelle analyse   esc  retour   ?  aide
+

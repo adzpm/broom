@@ -1,16 +1,17 @@
- BROOM  · SZEMÉT ELTAKARÍTÁSA                             HOMOKOZÓ · ELLENŐRZÉS
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA                        ELLENŐRZÉS ·  HOMOKOZÓ
 
   ELLENŐRZÉS   semmi sem változik a lemezen
 
   ████████████████████████████▊███████████████████████████████████████████
 
-  █ █ ▀▀█
-  ▀▀█  ▀█
-    ▀ ▀▀▀ MB
+  █ █ █ █
+  ▀▀█ ▀▀█
+    ▀   ▀ MB
 
-  15 elem található, eddig 43 MB  ·  40%
+  15 elem található, eddig 44 MB  ·  40%
   40 elemből 16 megmérve
-  Trash
+  Safari cache
 
 
 
@@ -19,6 +20,5 @@
 
 
 
+   esc  vissza   ?  súgó
 
-
-  esc  vissza   ?  súgó

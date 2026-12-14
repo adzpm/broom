@@ -1,4 +1,5 @@
- BROOM  · AYARLAR                                                 KORUMALI ALAN
+
+   BROOM  · AYARLAR                                             KORUMALI ALAN
 
   AYARLAR
   ~/Library/Application Support/broom/config.json içine kaydedildi
@@ -18,7 +19,6 @@
     Kurallar                          68 kuraldan 68 açık
 
   Otomatik, macOS'un dilini ve terminalin LANG değerini izler. --lang seçeneği
-  ve BROOM_LANG bu ayardan önceliklidir.
 
+   ↑/k  yukarı   ↓/j  aşağı   ←/→  değiştir   esc  geri   ?  yardım
 
-  ↑/k  yukarı   ↓/j  aşağı   ←/→  değiştir   esc  geri   ?  yardım

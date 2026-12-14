@@ -144,7 +144,7 @@ func (s *Screen) Capturing() bool { return s.child != nil && s.child.Capturing()
 // Busy reports whether an entry is being moved right now.
 func (s *Screen) Busy() bool { return s.child != nil && s.child.Busy() }
 
-// Status describes the state for the title bar.
+// Status describes the state for the masthead.
 func (s *Screen) Status() string {
 	switch {
 	case s.child != nil:

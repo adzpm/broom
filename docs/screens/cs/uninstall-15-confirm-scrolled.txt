@@ -1,4 +1,5 @@
- BROOM  · ODINSTALACE › EXAMPLE EDITOR                    PÍSKOVIŠTĚ · POTVRDIT
+
+   BROOM  · ODINSTALACE › EXAMPLE EDITOR               POTVRDIT ·  PÍSKOVIŠTĚ
 
   VYČISTIT 15 POLOŽEK · ≈ 32 MB
 
@@ -13,12 +14,11 @@
     614 kB  do Koše  ~/Library/Containers/com.example.editor
      12 kB  do Koše  ~/Library/Saved Applic…tate/com.example.editor.savedState
      82 kB  do Koše  ~/Library/HTTPStorages/com.example.editor
-    4,1 kB  do Koše  ~/Library/HTTPStorages/com.example.editor.binarycookies
-    258 kB  do Koše  ~/Library/WebKit/com.example.editor
-  Zobrazeno 7 až 11 z 15. Šipkami rolujte, abyste viděli všechny.
+  Zobrazeno 7 až 9 z 15. Šipkami rolujte, abyste viděli všechny.
 
   ┌─────────────────┐   ┌─────────┐
   │ y  VYČISTIT TEĎ │   │ n  ZPĚT │
   └─────────────────┘   └─────────┘
 
-  y  ano, vyčistit   n/esc  zpět   ?  nápověda
+   y  ano, vyčistit   n/esc  zpět   ?  nápověda
+

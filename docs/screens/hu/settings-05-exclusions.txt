@@ -1,4 +1,5 @@
- BROOM  · BEÁLLÍTÁSOK                                         HOMOKOZÓ · MENTVE
+
+   BROOM  · BEÁLLÍTÁSOK                                    MENTVE ·  HOMOKOZÓ
 
   KIVÉTELEK
 
@@ -19,6 +20,5 @@
 
 
 
+   a  hozzáadás   d  eltávolítás   esc  vissza   ?  súgó
 
-
-  a  hozzáadás   d  eltávolítás   esc  vissza   ?  súgó

@@ -1,4 +1,5 @@
- BROOM  · ARTIK TEMİZLİĞİ                                                      KORUMALI ALAN · ONAY
+
+   BROOM  · ARTIK TEMİZLİĞİ                                                 ONAY ·  KORUMALI ALAN
 
   21 ÖĞEYİ TEMİZLE · ≈ 83 MB
 
@@ -17,12 +18,11 @@
      94 KB  ~/Library/Logs/Example Editor
      41 KB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
     2,2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
-    1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
-     12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
-  21 öğeden 1–11 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+  21 öğeden 1–9 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
 
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
   └──────────────────┘   └─────────────┘
 
-  y  evet, temizle   n/esc  geri dön   ?  yardım
+   y  evet, temizle   n/esc  geri dön   ?  yardım
+

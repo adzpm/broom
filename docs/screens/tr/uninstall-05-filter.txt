@@ -1,11 +1,10 @@
- BROOM  · UYGULAMA KALDIRMA                         KORUMALI ALAN · 11 UYGULAMA
+
+   BROOM  · UYGULAMA KALDIRMA                    11 UYGULAMA ·  KORUMALI ALAN
 
   UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
   Example                   —                20 KB  —
   Example Editor            4.2.1            22 MB  2026-11-30
   Example Viewer            1.0             4,1 MB  —
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  / example
 
-  enter  filtreyi koru   esc  filtreyi temizle
+   enter  filtreyi koru   esc  filtreyi temizle
+

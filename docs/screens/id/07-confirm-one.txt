@@ -1,4 +1,5 @@
- BROOM  · PEMBERSIHAN SAMPAH                               SANDBOX · KONFIRMASI
+
+   BROOM  · PEMBERSIHAN SAMPAH                          KONFIRMASI ·  SANDBOX
 
   BERSIHKAN 1 ITEM · ≈ 5,3 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  ya, bersihkan   n/esc  kembali   ?  bantuan
 
-
-  y  ya, bersihkan   n/esc  kembali   ?  bantuan

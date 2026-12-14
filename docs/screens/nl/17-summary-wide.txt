@@ -1,8 +1,5 @@
 
- THUISMAP ~ · SANDBOX
- VOLUME   163 GB vrij van 494 GB
- LAATSTE  nog niet
- NU       Rommel opruimen · klaar
+   BROOM  · ROMMEL OPRUIMEN                                                                          KLAAR ·  SANDBOX
 
   KLAAR · ≈ 83 MB vrijgemaakt
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  opnieuw scannen   esc  terug   ?  help
+
+
+   enter  opnieuw scannen   esc  terug   ?  help
+

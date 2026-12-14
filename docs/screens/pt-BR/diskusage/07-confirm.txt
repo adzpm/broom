@@ -1,4 +1,5 @@
- BROOM  · USO DO DISCO                                     SIMULADO · CONFIRMAR
+
+   BROOM  · USO DO DISCO                                CONFIRMAR ·  SIMULADO
 
   LIMPAR 1 ITEM · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  sim, limpar   n/esc  voltar   ?  ajuda
 
-
-  y  sim, limpar   n/esc  voltar   ?  ajuda

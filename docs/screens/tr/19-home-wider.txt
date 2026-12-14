@@ -1,8 +1,10 @@
 
- EV      ~ · KORUMALI ALAN
- DİSK    494 GB içinde 163 GB boş
- SON KEZ henüz yok
- AYAR    yok
+   BROOM                                                                                                KORUMALI ALAN
+
+  EV      ~
+  DİSK    494 GB içinde 163 GB boş
+  SON KEZ henüz yok
+  AYAR    yok
 
   Mac'inizin artık ihtiyaç duymadığı şeyleri süpürür. Siz görüp onay vermeden hiçbir şey kaldırılmaz.
 
@@ -15,7 +17,6 @@
   06  Disk kullanımı
   07  Geri al
 
-  Yapılandırma: yok
 
 
 
@@ -31,6 +32,5 @@
 
 
 
+   ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık
 
-
-  ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

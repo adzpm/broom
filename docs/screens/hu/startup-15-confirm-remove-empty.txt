@@ -1,4 +1,5 @@
- BROOM  · INDÍTÁSI ELEMEK                                HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · INDÍTÁSI ELEMEK                           MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   1 PLIST FÁJL ÁTHELYEZÉSE A KUKÁBA
   A hibás ügynök előbb kikerül a betöltésből; üres fájlnál nincs mit kivenni.
@@ -19,6 +20,5 @@
 
 
 
+   y  igen, futtatás   n/esc  vissza   ?  súgó
 
-
-  y  igen, futtatás   n/esc  vissza   ?  súgó

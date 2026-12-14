@@ -1,8 +1,6 @@
 
- HOME     ~ · SANDBOX
- VOLUME   163 GB free of 494 GB
- LAST RUN none yet
- NOW      Duplicate files · searched in 0.0s
+   BROOM  · DUPLICATE FILES                                                               SEARCHED IN 0.0S ·  SANDBOX
+
 ▶◧ ▾ trip-2024.mov · 3 copies of 25 MB                                                                 3 items     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,6 +20,7 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Selected 7 extra copies in 4 groups.
   3 identical copies of 25 MB · moving the others frees ≈ 49 MB (an estimate: APFS clones share blocks)
@@ -33,4 +32,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   SELECTED 7 OF 8 EXTRA COPIES
 
-  space  select   enter  open/close   s  smart select   c  to Trash   ?  help
+   space  select   enter  open/close   s  smart select   c  to Trash   ?  help
+

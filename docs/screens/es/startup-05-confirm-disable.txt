@@ -1,4 +1,5 @@
- BROOM  · ÍTEMS DE INICIO                                   PRUEBAS · CONFIRMAR
+
+   BROOM  · ÍTEMS DE INICIO                              CONFIRMAR ·  PRUEBAS
 
   DESACTIVAR 1 AGENTE DE LANZAMIENTO
   Le dice a launchd que no cargue de nuevo cada agente, y lo descarga de esta
@@ -19,6 +20,5 @@
 
 
 
+   y  sí, ejecutar   n/esc  volver   ?  ayuda
 
-
-  y  sí, ejecutar   n/esc  volver   ?  ayuda

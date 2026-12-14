@@ -1,8 +1,6 @@
 
- THUISMAP ~ · SANDBOX
- VOLUME   163 GB vrij van 494 GB
- LAATSTE  nog niet
- NU       Startonderdelen · 24 onderdelen · gelezen in 0,0s
+   BROOM  · STARTONDERDELEN                                                24 ONDERDELEN · GELEZEN IN 0,0S ·  SANDBOX
+
  ◻ ▾ Je launch agents                             1 onderdeel│   com.example.cloud · launch agent voor alle gebruikers
  ·     com.example.cloud                        LABELCONFLICT│   · actief (pid 4713)
  · ▾ Launch agents voor alle gebruikers           1 onderdeel│   Draait    /Library/Application Support/Example/cloud
@@ -30,7 +28,9 @@
                                                              │
                                                              │
                                                              │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 van jou · 4 inlog · 1 in programma's · 2 agents voor allen · 3 daemons   filter: example.cloud (esc wist)
 
-  d  uitschakelen   e  inschakelen   x  kapot/leeg weg   enter  details   ?  help
+   d  uitschakelen   e  inschakelen   x  kapot/leeg weg   enter  details   ?  help
+

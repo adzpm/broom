@@ -1,4 +1,5 @@
- BROOM  · VELKÉ A STARÉ SOUBORY                           PÍSKOVIŠTĚ · POTVRDIT
+
+   BROOM  · VELKÉ A STARÉ SOUBORY                      POTVRDIT ·  PÍSKOVIŠTĚ
 
   VYČISTIT 1 POLOŽKU · ≈ 15 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  ano, vyčistit   n/esc  zpět   ?  nápověda
 
-
-  y  ano, vyčistit   n/esc  zpět   ?  nápověda

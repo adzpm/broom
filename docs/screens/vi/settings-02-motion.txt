@@ -1,4 +1,5 @@
- BROOM  · CÀI ĐẶT                                              HỘP CÁT · ĐÃ LƯU
+
+   BROOM  · CÀI ĐẶT                                         ĐÃ LƯU ·  HỘP CÁT
 
   CÀI ĐẶT
   Đã lưu trong ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   ↑/k  lên   ↓/j  xuống   ←/→  đổi   esc  quay lại   ?  trợ giúp
 
-
-  ↑/k  lên   ↓/j  xuống   ←/→  đổi   esc  quay lại   ?  trợ giúp

@@ -146,7 +146,7 @@ func (s *Screen) Capturing() bool { return s.typing != typingNothing }
 // Busy reports whether copies are being moved to the Trash.
 func (s *Screen) Busy() bool { return s.state == stateMoving }
 
-// Status describes the state for the title bar.
+// Status describes the state for the masthead.
 func (s *Screen) Status() string {
 	switch s.state {
 	case stateSetup:

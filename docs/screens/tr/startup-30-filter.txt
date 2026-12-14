@@ -1,4 +1,5 @@
- BROOM  · BAŞLANGIÇ ÖĞELERİ           KORUMALI ALAN · 24 ÖĞE · 0,0 SN'DE OKUNDU
+
+   BROOM  · BAŞLANGIÇ ÖĞELERİ      24 ÖĞE · 0,0 SN'DE OKUNDU ·  KORUMALI ALAN
 
  ◻ ▾ Başlatma aracılarınız                                                 5 öğe
  ·     com.example.cloud                                        ETİKET ÇAKIŞMASI
@@ -7,8 +8,6 @@
  ◻     com.example.sync                                                    YÜKLÜ
  ◻     com.example.updater                                             ÇALIŞIYOR
  · ▾ Oturum açma öğeleri                                                   2 öğe
- ·     Example                                                              AÇIK
- ·     ExampleHelper                                                        AÇIK
 ────────────────────────────────────────────────────────────────────────────────
   Başlatma aracılarınız · 14 öğe
   launchd'nin sizin için ~/Library/LaunchAgents içinden başlattığı programlar.
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  / example
 
-  enter  filtreyi koru   esc  filtreyi temizle
+   enter  filtreyi koru   esc  filtreyi temizle
+

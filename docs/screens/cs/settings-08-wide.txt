@@ -1,8 +1,5 @@
 
- DOMOV     ~ · PÍSKOVIŠTĚ
- SVAZEK    volných 163 GB z 494 GB
- NAPOSLEDY zatím ne
- NYNÍ      Nastavení ·
+   BROOM  · NASTAVENÍ                                                                                      PÍSKOVIŠTĚ
 
   NASTAVENÍ
   Uloženo v ~/Library/Application Support/broom/config.json
@@ -33,4 +30,7 @@
 
 
 
-  ↑/k  nahoru   ↓/j  dolů   ←/→  změnit   esc  zpět   ?  nápověda
+
+
+   ↑/k  nahoru   ↓/j  dolů   ←/→  změnit   esc  zpět   ?  nápověda
+

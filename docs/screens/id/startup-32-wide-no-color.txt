@@ -1,8 +1,6 @@
 
- RUMAH    ~ · SANDBOX
- VOLUME   163 GB / 494 GB bebas
- TERAKHIR belum ada
- KINI     Item startup · 24 item · dibaca dalam 0,0 dtk
+   BROOM  · ITEM STARTUP                                                    24 ITEM · DIBACA DALAM 0,0 DTK ·  SANDBOX
+
  ◻ ▾ Agen peluncuran Anda                              1 item│   com.example.cloud · agen peluncuran untuk semua
  ·     com.example.cloud                        LABEL BENTROK│   pengguna · berjalan (pid 4713)
  · ▾ Agen peluncuran untuk semua pengguna              1 item│   Menjalankan   /Library/Application
@@ -30,7 +28,9 @@
                                                              │
                                                              │
                                                              │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 milik Anda · 4 login · 1 di aplikasi · 2 agen untuk semua · 3 daemon   filter: example.cloud (esc hapus)
 
-  d  nonaktif   e  aktif   x  hapus rusak/kosong   enter  detail   ?  bantuan
+   d  nonaktif   e  aktif   x  hapus rusak/kosong   enter  detail   ?  bantuan
+

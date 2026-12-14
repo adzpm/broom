@@ -1,4 +1,5 @@
- BROOM  · FIȘIERE DUPLICATE                                  SANDBOX · CONFIRMĂ
+
+   BROOM  · FIȘIERE DUPLICATE                             CONFIRMĂ ·  SANDBOX
 
   MUTĂ 3 COPII ÎN PLUS ÎN COȘ · ≈ 31 MB
   O copie a fiecăruia rămâne unde este. Chiar înainte să fie mutată o copie, e
@@ -19,6 +20,5 @@
 
 
 
+   y  da, în Coș   n/esc  înapoi   ?  ajutor
 
-
-  y  da, în Coș   n/esc  înapoi   ?  ajutor

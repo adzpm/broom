@@ -1,4 +1,5 @@
- BROOM  · ARCHIVOS GRANDES Y ANTIGUOS                       PRUEBAS · CONFIRMAR
+
+   BROOM  · ARCHIVOS GRANDES Y ANTIGUOS                  CONFIRMAR ·  PRUEBAS
 
   LIMPIAR 1 ELEMENTO · ≈ 15 MB
 
@@ -19,6 +20,5 @@
   └──────────────────┘   └───────────┘
 
 
+   y  sí, limpiar   n/esc  volver   ?  ayuda
 
-
-  y  sí, limpiar   n/esc  volver   ?  ayuda

@@ -1,4 +1,5 @@
- BROOM  · DESFAZER                                         SIMULADO · CONFIRMAR
+
+   BROOM  · DESFAZER                                    CONFIRMAR ·  SIMULADO
 
   RESTAURAR 2 ITENS · ≈ 4,1 KB
   ! 1 pasta também está no Lixo e continha o que você marcou. Ela volta
@@ -19,6 +20,5 @@
 
 
 
+   y  sim, restaurar   n/esc  voltar   ?  ajuda
 
-
-  y  sim, restaurar   n/esc  voltar   ?  ajuda

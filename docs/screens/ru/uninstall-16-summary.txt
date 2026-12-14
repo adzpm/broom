@@ -1,4 +1,5 @@
- BROOM  · УДАЛЕНИЕ › EXAMPLE EDITOR                          ПЕСОЧНИЦА · ГОТОВО
+
+   BROOM  · УДАЛЕНИЕ › EXAMPLE EDITOR                     ГОТОВО ·  ПЕСОЧНИЦА
 
   ГОТОВО · в Корзину ≈ 32 МБ
 
@@ -15,10 +16,9 @@
     /sandbox/Applications/Example Editor.app
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
-    ~/Library/Caches/com.example.editor.ShipIt
-    ~/Library/Preferences/com.example.editor.plist
-    и ещё 10, см. журнал
+    и ещё 12, см. журнал
 
   Освобождённое место — приблизительно. Журнал: ~/Library/Logs/broom/removals.j…
 
-  enter  проверить заново   esc  назад   ?  справка
+   enter  проверить заново   esc  назад   ?  справка
+

@@ -1,5 +1,5 @@
 // Package shell is the frame of the terminal interface: the main
-// screen that lists the modules, the title bar, the key hints, the
+// screen that lists the modules, the masthead, the key hints, the
 // help overlay, and the routing of messages to the open screen.
 package shell
 
@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	// Name is the application name shown in the title bar.
+	// Name is the application name shown in the masthead.
 	Name = "broom"
 
 	// The smallest terminal the interface is drawn in.

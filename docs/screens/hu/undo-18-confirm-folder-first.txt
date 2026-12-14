@@ -1,4 +1,5 @@
- BROOM  · VISSZAVONÁS                                    HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · VISSZAVONÁS                               MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   2 ELEM VISSZAÁLLÍTÁSA · ≈ 4,1 kB
   ! 1 mappa is a Kukában van, és tartalmazta a kijelöltet. Előbb az kerül
@@ -19,6 +20,5 @@
 
 
 
+   y  igen, vissza   n/esc  vissza   ?  súgó
 
-
-  y  igen, vissza   n/esc  vissza   ?  súgó

@@ -32,7 +32,7 @@ internal/modules/uninstall  the application uninstaller (rules written by its sc
 internal/modules/startup
                        the startup items module: launch agents, login items
 internal/ui            theme, motion, checkbox tree, Flow (scan/review/confirm/clean/summary)
-internal/shell         main screen, title bar, key hints, help overlay
+internal/shell         main screen, masthead, key hints, help overlay
 internal/settings      the settings screen
 internal/cli           command tree: scan, clean, rules, the interface
 scripts/sandbox.sh     builds a fixture home to try broom on
@@ -975,7 +975,7 @@ fixed clock (`envtest.Epoch`) and the processes you pass. `envtest.Write`,
 `Mkdir`, `Symlink` and `Exists` build and inspect fixtures.
 
 By hand: `scripts/sandbox.sh <dir>` builds a fixture home, and
-`BROOM_SANDBOX=<dir> broom` runs against it (the title bar says `sandbox`).
+`BROOM_SANDBOX=<dir> broom` runs against it (the masthead says `SANDBOX`).
 `<dir>/processes.json` lists what "runs" there, `<dir>/uninstall.json`
 says what `codesign` and Spotlight would say about its applications, and
 `<dir>/launchd.json` what launchd "has loaded" there, for every module
@@ -999,15 +999,15 @@ type Screen interface {
     Init() tea.Cmd
     Update(msg tea.Msg) (Screen, tea.Cmd)   // return ui.Back to close
     View(width, height int) string          // exactly width x height
-    Title() string
-    Status() string                         // right side of the title bar
+    Title() string                          // after the brand in the masthead
+    Status() string                         // right side of the masthead
     Keys() [][]key.Binding                  // first group: footer; all: help
     Capturing() bool                        // typing text: letters are yours
     Busy() bool                             // changing the disk: do not quit
 }
 ```
 
-The shell owns the frame: title bar, separators, key hints, the `?` help
+The shell owns the frame: the masthead, separators, key hints, the `?` help
 overlay (built from `Keys()`), `q` and `ctrl+c`. A screen draws only the
 area it is given and must fill it exactly; `ui.Box(lines, width, height)`
 does that. Every other message (`tea.WindowSizeMsg` excepted) is forwarded

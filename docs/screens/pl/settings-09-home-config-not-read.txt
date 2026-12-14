@@ -1,8 +1,10 @@
 
- DOM        ~ · PIASKOWNICA
- WOLUMIN    wolne 163 GB z 494 GB
- OSTATNIO   jeszcze nie
- USTAWIENIA ~/Library/Application Support/broom/config.json
+   BROOM                                                          PIASKOWNICA
+
+  DOM        ~
+  WOLUMIN    wolne 163 GB z 494 GB
+  OSTATNIO   jeszcze nie
+  USTAWIENIA ~/Library/Application Support/broom/config.json
 
   01  Czyszczenie śmieci
       Pamięci podręczne, logi, Kosz, dane przeglądarek i pozostałości po progra…
@@ -13,12 +15,10 @@
   06  Użycie dysku
   07  Cofnij
 
-  Ustawienia: ~/Library/Application Support/broom/config.json (0 wykluczeń, 0
-  reguł wyłączonych)
   ! ustawienie w konfiguracji ma wartość, której broom nie może użyć: rules: "t…
   ! nieznane ustawienie w konfiguracji: "exlude"
   ! Część ustawień nie została odczytana: wiersz poleceń niczego nie usuwa, dop…
 
 
+   ↑/k  w górę   ↓/j  w dół   enter  otwórz   s  ustawienia   ?  pomoc   q  wyj…
 
-  ↑/k  w górę   ↓/j  w dół   enter  otwórz   s  ustawienia   ?  pomoc   q  wyjdź

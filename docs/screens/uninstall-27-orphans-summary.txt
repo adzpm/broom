@@ -1,4 +1,5 @@
- BROOM  · UNINSTALL › LEFTOVERS OF REMOVED APPS                  SANDBOX · DONE
+
+   BROOM  · UNINSTALL › LEFTOVERS OF REMOVED APPS             DONE ·  SANDBOX
 
   DONE · ≈ 4.9 MB to the Trash
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  scan again   esc  back   ?  help
 
-
-  enter  scan again   esc  back   ?  help

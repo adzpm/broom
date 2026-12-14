@@ -1,10 +1,11 @@
- BROOM  · UYGULAMA KALDIRMA                         KORUMALI ALAN · 11 UYGULAMA
+
+   BROOM  · UYGULAMA KALDIRMA                    11 UYGULAMA ·  KORUMALI ALAN
 
   TUŞLAR
 
-   enter   aç                             ctrl+c  istediğiniz an çıkın
+   enter   aç                             q       çık
    /       filtre
-   s       sırala
+   s       sırala                         ctrl+c  istediğiniz an çıkın
    o       artık dosyalar
    ?       yardım
 
@@ -18,7 +19,6 @@
    r       yeniden tara
    esc     geri
 
-   q       çık
 
+   ?  veya  esc  yardımı kapatır
 
-  ?  veya  esc  yardımı kapatır

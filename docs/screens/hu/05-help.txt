@@ -1,14 +1,15 @@
- BROOM  · SZEMÉT ELTAKARÍTÁSA               HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA          ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
   BILLENTYŰK
 
-   space   kijelölés                      esc     vissza
-   enter   kibontás
-   /       szűrő                          q       kilépés
+   space   kijelölés                      n       kijelölés vége
+   enter   kibontás                       r       újraellenőrzés
+   /       szűrő                          esc     vissza
    c       kijelölt törlése
-   ?       súgó                           ctrl+c  kilépés bármikor
+   ?       súgó                           q       kilépés
 
-   ↑/k     fel
+   ↑/k     fel                            ctrl+c  kilépés bármikor
    ↓/j     le
    pgup    lap fel
    pgdn    lap le
@@ -18,7 +19,6 @@
    ←/h     bezárás
 
    a       javasoltak
-   n       kijelölés vége
-   r       újraellenőrzés
 
-  ?  vagy  esc  bezárja a súgót
+   ?  vagy  esc  bezárja a súgót
+

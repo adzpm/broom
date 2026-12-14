@@ -1,11 +1,10 @@
- BROOM  · UNINSTALL › EXAMPLE EDITOR                  SANDBOX · SCANNED IN 0.0S
+
+   BROOM  · UNINSTALL › EXAMPLE EDITOR             SCANNED IN 0.0S ·  SANDBOX
 
  ◻ ▾ Example Editor                                             1 item    3.3 MB
  ·     Application Support/Example Editor                         STAYS   3.3 MB
  ◻ ▾ Needs administrator rights, not removed                    1 item     16 kB
  ·     /Library/Application Support/Example Editor   NEEDS ADMIN RIGHTS    16 kB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 MB   SELECTED 15 OF 21   filter: support/example editor (esc clears)
 
-  space  select   enter  expand   /  filter   c  clean selected   ?  help
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

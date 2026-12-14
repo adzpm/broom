@@ -1,4 +1,5 @@
- BROOM  · ITENS DE INICIALIZAÇÃO                           SIMULADO · CONFIRMAR
+
+   BROOM  · ITENS DE INICIALIZAÇÃO                      CONFIRMAR ·  SIMULADO
 
   MOVER 1 LISTA DE PROPRIEDADES PARA O LIXO
   Um agente quebrado é descarregado antes; um arquivo vazio não tem nada para
@@ -19,6 +20,5 @@
 
 
 
+   y  sim, executar   n/esc  voltar   ?  ajuda
 
-
-  y  sim, executar   n/esc  voltar   ?  ajuda

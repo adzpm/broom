@@ -1,8 +1,6 @@
 
- HEM    ~ · SANDLÅDA
- VOLYM  163 GB ledigt av 494 GB
- SENAST ännu inte
- NU     Avinstallera › Example Viewer · genomsökt på 0,0s
+   BROOM  · AVINSTALLERA › EXAMPLE VIEWER                                               GENOMSÖKT PÅ 0,0S ·  SANDLÅDA
+
  ◧ ▾ Example Viewer                                    2 objekt    4,8 MB▌   Example Viewer · försiktighet · till
  ◼     Example Viewer.app                                          4,1 MB▌   Papperskorgen
  ·     Group Containers/EXAMPLE123.com.example.suite     STANNAR   717 kB▌   Example Viewer 1.0 · com.example.viewer ·
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 4,1 MB   VALDA 1 AV 2
 
-  space  välj   enter  fäll ut   /  filtrera   c  rensa valda   ?  hjälp
+   space  välj   enter  fäll ut   /  filtrera   c  rensa valda   ?  hjälp
+

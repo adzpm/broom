@@ -1,9 +1,8 @@
- BROOM  · BÜYÜK VE ESKİ DOSYALAR       KORUMALI ALAN · TÜRE GÖRE, EN BÜYÜK ÖNCE
+
+   BROOM  · BÜYÜK VE ESKİ DOSYALAR  TÜRE GÖRE, EN BÜYÜK ÖNCE ·  KORUMALI ALAN
 
  ◻ ▾ Video                                                       1 öğe    126 MB
  ◻     bugün  ~/Desktop/Screen Recording.mov                              126 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 bayt   SEÇİLEN 0 / 8   filtre: screen rec (esc temizler)
 
-  space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ?  ya…
+   space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ?  y…
+

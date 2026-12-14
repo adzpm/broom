@@ -1,4 +1,5 @@
- BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR                   HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR              MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   15 ELEM TÖRLÉSE · ≈ 32 MB
 
@@ -13,12 +14,11 @@
      22 MB  Kukába  /sandbox/Applications/Example Editor.app
      41 kB  Kukába  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  Kukába  ~/Library/Caches/com.example.editor
-    5,2 MB  Kukába  ~/Library/Caches/com.example.editor.ShipIt
-    4,1 kB  Kukába  ~/Library/Preferences/com.example.editor.plist
-  15 közül 1–5 látható. A nyilakkal görgetve mind megnézheti.
+  15 közül 1–3 látható. A nyilakkal görgetve mind megnézheti.
 
   ┌────────────────┐   ┌───────────┐
   │ y  TÖRLÉS MOST │   │ n  VISSZA │
   └────────────────┘   └───────────┘
 
-  y  igen, törlés   n/esc  vissza   ?  súgó
+   y  igen, törlés   n/esc  vissza   ?  súgó
+

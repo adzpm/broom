@@ -1,8 +1,6 @@
 
- NHÀ      ~ · HỘP CÁT
- Ổ ĐĨA    trống 163 GB trên 494 GB
- LẦN CHẠY chưa có
- BÂY GIỜ  Dọn rác · đã quét trong 0,0 giây
+   BROOM  · DỌN RÁC                                                                 ĐÃ QUÉT TRONG 0,0 GIÂY ·  HỘP CÁT
+
  ◻ ▾ Rác hệ thống                                         1 mục    5,3 MB▌   Thùng rác · cẩn thận · xóa vĩnh viễn
  ◻   ▾ Thùng rác                             CẨN THẬN     1 mục    5,3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5,3 MB▌   Các mục trong Thùng rác không thể đặt về
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   ĐÃ CHỌN 21/39   lọc: old-installer (esc để xóa)
 
-  space  chọn   enter  mở rộng   /  lọc   c  dọn mục chọn   ?  trợ giúp
+   space  chọn   enter  mở rộng   /  lọc   c  dọn mục chọn   ?  trợ giúp
+

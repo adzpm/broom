@@ -1,8 +1,6 @@
 
- DOM      ~ · PIASKOWNICA
- WOLUMIN  wolne 163 GB z 494 GB
- OSTATNIO jeszcze nie
- TERAZ    Duplikaty plików · przeszukano w 0,0s
+   BROOM  · DUPLIKATY PLIKÓW                                                        PRZESZUKANO W 0,0S ·  PIASKOWNICA
+
 ▶◧ ▾ trip-2024.mov · 3 kopie, 25 MB                                                                 3 elementy     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
@@ -22,6 +20,7 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Wybrano 7 dodatkowych kopii: 4 grupy.
   3 identyczne kopie, 25 MB · przeniesienie pozostałych zwolni ≈ 49 MB (szacunek: klony APFS współdzielą bloki)
@@ -33,4 +32,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   WYBRANO 7 Z 8 DODATKOWYCH KOPII
 
-  space  wybierz   enter  otwórz/zamknij   s  mądry wybór   c  do Kosza   ?  pomoc
+   space  wybierz   enter  otwórz/zamknij   s  mądry wybór   c  do Kosza   ?  pomoc
+

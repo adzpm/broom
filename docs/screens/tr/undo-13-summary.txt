@@ -1,4 +1,5 @@
- BROOM  · GERİ AL                                         KORUMALI ALAN · BİTTİ
+
+   BROOM  · GERİ AL                                    BİTTİ ·  KORUMALI ALAN
 
   BİTTİ · ≈ 4,1 MB geri konuldu
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  listeye dön   esc  geri   ?  yardım
 
-
-  enter  listeye dön   esc  geri   ?  yardım

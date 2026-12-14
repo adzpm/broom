@@ -1,4 +1,5 @@
- BROOM  · সেটিংস                                                       স্যান্ডবক্স
+
+   BROOM  · সেটিংস                                                   স্যান্ডবক্স
 
   সেটিংস
   ~/Library/Application Support/broom/config.json-এ সংরক্ষিত
@@ -19,6 +20,5 @@
 
 
 
+   enter  সংরক্ষণ   esc  বাতিল
 
-
-  enter  সংরক্ষণ   esc  বাতিল

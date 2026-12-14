@@ -1,4 +1,5 @@
- BROOM  · FIȘIERE MARI ȘI VECHI                              SANDBOX · CONFIRMĂ
+
+   BROOM  · FIȘIERE MARI ȘI VECHI                         CONFIRMĂ ·  SANDBOX
 
   CURĂȚĂ 1 ELEMENT · ≈ 15 MB
 
@@ -19,6 +20,5 @@
   └────────────────┘   └───────────┘
 
 
+   y  da, curăță   n/esc  înapoi   ?  ajutor
 
-
-  y  da, curăță   n/esc  înapoi   ?  ajutor

@@ -1,4 +1,5 @@
- BROOM  · DUBBELE BESTANDEN                                  SANDBOX · BEVESTIG
+
+   BROOM  · DUBBELE BESTANDEN                             BEVESTIG ·  SANDBOX
 
   3 EXTRA KOPIEËN NAAR DE PRULLENMAND VERPLAATSEN · ≈ 31 MB
   Van elk blijft één kopie staan waar ze staat. Vlak voordat een kopie wordt
@@ -19,6 +20,5 @@
   └────────────────────────┘   └──────────┘
 
 
+   y  ja, Prullenmand   n/esc  terug   ?  help
 
-
-  y  ja, Prullenmand   n/esc  terug   ?  help

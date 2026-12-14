@@ -1,4 +1,5 @@
- BROOM  · FILE DUPLIKAT                                    SANDBOX · KONFIRMASI
+
+   BROOM  · FILE DUPLIKAT                               KONFIRMASI ·  SANDBOX
 
   PINDAHKAN 3 SALINAN EKSTRA KE TONG SAMPAH · ≈ 31 MB
   Satu salinan dari tiap file tetap di tempatnya. Tepat sebelum sebuah salinan
@@ -19,6 +20,5 @@
 
 
 
+   y  ya, ke Sampah   n/esc  kembali   ?  bantuan
 
-
-  y  ya, ke Sampah   n/esc  kembali   ?  bantuan

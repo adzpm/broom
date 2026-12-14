@@ -1,4 +1,5 @@
- BROOM  · ANNULLA                                            SANDBOX · CONFERMA
+
+   BROOM  · ANNULLA                                       CONFERMA ·  SANDBOX
 
   RIPRISTINA 1 ELEMENTO · ≈ 4,1 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  sì, ripristina   n/esc  torna indietro   ?  aiuto
 
-
-  y  sì, ripristina   n/esc  torna indietro   ?  aiuto

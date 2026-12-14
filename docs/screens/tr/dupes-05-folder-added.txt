@@ -1,4 +1,5 @@
- BROOM  · YİNELENEN DOSYALAR                       KORUMALI ALAN · KLASÖR SEÇİN
+
+   BROOM  · YİNELENEN DOSYALAR                  KLASÖR SEÇİN ·  KORUMALI ALAN
 
   Bayt bayt aynı olan dosyaları bulur. Her birinin bir kopyası daima yerinde
   kalır; diğerleri Çöp Sepeti'ne taşınabilir.
@@ -18,7 +19,6 @@
   hiçbir şey değişmez.
 
   ~/Library/Application Support: broom'un başka bir bölümünün Çöp Sepeti'ne
-  bir şeyler aldığı klasör (uygulama kaldırıcı, uygulamanın orada
-  tuttuklarıyla; artık temizliği, arşivler ve yedeklerle): oradaki bir kopya
 
-  enter  ara   a  klasör ekle   d  klasörü çıkar   -/+  boyut   ?  yardım
+   enter  ara   a  klasör ekle   d  klasörü çıkar   -/+  boyut   ?  yardım
+

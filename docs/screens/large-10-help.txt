@@ -1,24 +1,24 @@
- BROOM  · LARGE AND OLD FILES                  SANDBOX · BY TYPE, LARGEST FIRST
+
+   BROOM  · LARGE AND OLD FILES             BY TYPE, LARGEST FIRST ·  SANDBOX
 
   KEYS
 
-   space   select                         r       scan again
-   /       filter                         esc     back
-   c       clean selected
-   s       sort                           enter   expand
-   v       view                           o       show in Finder
-   ?       help                           t       change the limits
-
-   ↑/k     up                             q       quit
+   space   select                         a       select suggested
+   /       filter                         n       select none
+   c       clean selected                 r       scan again
+   s       sort                           esc     back
+   v       view
+   ?       help                           enter   expand
+                                          o       show in Finder
+   ↑/k     up                             t       change the limits
    ↓/j     down
-   pgup    page up                        ctrl+c  quit at any time
+   pgup    page up                        q       quit
    pgdn    page down
-   g       top
+   g       top                            ctrl+c  quit at any time
    G       bottom
    →/l     open
    ←/h     close
 
-   a       select suggested
-   n       select none
 
-  ?  or  esc  closes help
+   ?  or  esc  closes help
+

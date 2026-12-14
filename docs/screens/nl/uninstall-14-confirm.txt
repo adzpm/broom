@@ -1,4 +1,5 @@
- BROOM  · VERWIJDEREN › EXAMPLE EDITOR                       SANDBOX · BEVESTIG
+
+   BROOM  · VERWIJDEREN › EXAMPLE EDITOR                  BEVESTIG ·  SANDBOX
 
   15 ONDERDELEN OPRUIMEN · ≈ 32 MB
 
@@ -13,12 +14,11 @@
      22 MB  Prullenm.  /sandbox/Applications/Example Editor.app
      41 kB  Prullenm.  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  Prullenm.  ~/Library/Caches/com.example.editor
-    5,2 MB  Prullenm.  ~/Library/Caches/com.example.editor.ShipIt
-    4,1 kB  Prullenm.  ~/Library/Preferences/com.example.editor.plist
-  1 tot 5 van 15 getoond. Scroll met de pijltoetsen om alles te zien.
+  1 tot 3 van 15 getoond. Scroll met de pijltoetsen om alles te zien.
 
   ┌────────────────┐   ┌──────────┐
   │ y  NU OPRUIMEN │   │ n  TERUG │
   └────────────────┘   └──────────┘
 
-  y  ja, opruimen   n/esc  terug   ?  help
+   y  ja, opruimen   n/esc  terug   ?  help
+

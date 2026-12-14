@@ -1,4 +1,5 @@
- BROOM  · STARTUP ITEMS                                          SANDBOX · DONE
+
+   BROOM  · STARTUP ITEMS                                     DONE ·  SANDBOX
 
   DONE · 1 launch agent moved to the Trash
 
@@ -19,6 +20,5 @@
 
 
 
+   enter  back to the list   ?  help
 
-
-  enter  back to the list   ?  help

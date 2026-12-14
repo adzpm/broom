@@ -1,4 +1,5 @@
- BROOM  · VYUŽITÍ DISKU                                   PÍSKOVIŠTĚ · POTVRDIT
+
+   BROOM  · VYUŽITÍ DISKU                              POTVRDIT ·  PÍSKOVIŠTĚ
 
   VYČISTIT 1 POLOŽKU · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  ano, vyčistit   n/esc  zpět   ?  nápověda
 
-
-  y  ano, vyčistit   n/esc  zpět   ?  nápověda

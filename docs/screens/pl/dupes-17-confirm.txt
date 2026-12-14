@@ -1,4 +1,5 @@
- BROOM  · DUPLIKATY PLIKÓW                              PIASKOWNICA · POTWIERDŹ
+
+   BROOM  · DUPLIKATY PLIKÓW                         POTWIERDŹ ·  PIASKOWNICA
 
   PRZENIEŚ 7 DODATKOWYCH KOPII DO KOSZA · ≈ 66 MB
   Jedna kopia każdego zostaje tam, gdzie jest. Tuż przed przeniesieniem kopia
@@ -13,12 +14,11 @@
   do Kosza    3,2 MB  ~/Downloads/IMG_0412.heic
   do Kosza    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
 
-  zostaje             ~/Music/01 intro (hard link).flac
-  do Kosza    5,3 MB  ~/Music/album (backup)/01 intro.flac
-  Wiersze od 1 do 11 z 14. Przewijaj strzałkami, aby zobaczyć wszystkie.
+  Wiersze od 1 do 9 z 14. Przewijaj strzałkami, aby zobaczyć wszystkie.
 
   ┌─────────────┐   ┌─────────┐
   │ y  DO KOSZA │   │ n  WRÓĆ │
   └─────────────┘   └─────────┘
 
-  y  tak, do Kosza   n/esc  wróć   ?  pomoc
+   y  tak, do Kosza   n/esc  wróć   ?  pomoc
+

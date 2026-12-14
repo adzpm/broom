@@ -1,4 +1,5 @@
- BROOM  · PULIZIA DEI FILE INUTILI                           SANDBOX · CONFERMA
+
+   BROOM  · PULIZIA DEI FILE INUTILI                      CONFERMA ·  SANDBOX
 
   PULISCI 1 ELEMENTO · ≈ 5,3 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  sì, pulisci   n/esc  torna indietro   ?  aiuto
 
-
-  y  sì, pulisci   n/esc  torna indietro   ?  aiuto

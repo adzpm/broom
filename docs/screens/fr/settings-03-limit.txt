@@ -1,4 +1,5 @@
- BROOM  · RÉGLAGES                                                  BAC À SABLE
+
+   BROOM  · RÉGLAGES                                              BAC À SABLE
 
   RÉGLAGES
   Enregistré dans ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   enter  enregistrer   esc  annuler
 
-
-  enter  enregistrer   esc  annuler

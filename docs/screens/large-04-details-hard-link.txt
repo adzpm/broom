@@ -1,9 +1,8 @@
- BROOM  · LARGE AND OLD FILES                  SANDBOX · BY TYPE, LARGEST FIRST
+
+   BROOM  · LARGE AND OLD FILES             BY TYPE, LARGEST FIRST ·  SANDBOX
 
  ◻ ▾ Video                                                      1 item    252 MB
  ◻      6.9y  ~/Movies/Holiday 2019 (same file).mov                       252 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 B   SELECTED 0 OF 8   filter: same file (esc clears)
 
-  space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+   space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+

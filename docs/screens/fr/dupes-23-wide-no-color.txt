@@ -1,8 +1,6 @@
 
- DOSSIER  ~ · BAC À SABLE
- VOLUME   163 Go libres sur 494 Go
- DERNIER  aucun
- EN COURS Fichiers en double · cherché en 0,0 s
+   BROOM  · FICHIERS EN DOUBLE                                                        CHERCHÉ EN 0,0 S ·  BAC À SABLE
+
 ▶◧ ▾ trip-2024.mov · 3 copies de 25 Mo                                                              3 éléments     49 Mo
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 Mo
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 Mo
@@ -22,6 +20,7 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   7 copies en trop cochées dans 4 groupes.
   3 copies identiques de 25 Mo · déplacer les autres libère ≈ 49 Mo (estimation)
@@ -33,4 +32,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 Mo   COCHÉES 7 SUR 8 COPIES EN TROP
 
-  space  cocher   enter  ouvrir/fermer   s  sélection smart   c  à la Corbeille   ?  aide
+   space  cocher   enter  ouvrir/fermer   s  sélection smart   c  à la Corbeille   ?  aide
+

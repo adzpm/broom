@@ -25,7 +25,7 @@
 
   var THEME = root.BROOM_THEME;
   var FORMAT = 'broom-design';
-  var VERSION = 6;
+  var VERSION = 7;
 
   // ---------------------------------------------------------------
   // Text measure: cells per character as a terminal counts them.

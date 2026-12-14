@@ -1,4 +1,5 @@
- BROOM  · ANNULLA                                            SANDBOX · CONFERMA
+
+   BROOM  · ANNULLA                                       CONFERMA ·  SANDBOX
 
   RIPRISTINA 2 ELEMENTI · ≈ 4,1 KB
   ! 1 cartella è anch'essa nel Cestino e conteneva ciò che hai selezionato.
@@ -19,6 +20,5 @@
 
 
 
+   y  sì, ripristina   n/esc  torna indietro   ?  aiuto
 
-
-  y  sì, ripristina   n/esc  torna indietro   ?  aiuto

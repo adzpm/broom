@@ -113,8 +113,8 @@
   // keys; the views of the body lay themselves out in it).
 
   var GO = {
-    top: 'internal/shell/frame.go: App.render — the top (title bar or masthead) first, as wide as the terminal',
-    keys: 'internal/shell/frame.go: App.render — bottom := {"", a.footer()}: the keys on the last line',
+    top: 'internal/shell/frame.go: App.render — the masthead first (under a line of air from 24 rows on), as wide as the terminal',
+    keys: 'internal/shell/frame.go: App.render — bottom := {"", a.footer()} and "" from 24 rows on: the keys on the last line, or over a line of air',
     tree: 'internal/ui/flow_view.go: Flow.viewReview — f.tree.SetSize(f.width, treeHeight): the tree takes the rows the bottom leaves',
     belowTree: 'internal/ui/flow_view.go: Flow.viewReview — the separator, the details (detailRows) and the totals keep their rows at the bottom',
     totals: 'internal/ui/flow_view.go: Flow.viewReview — Box(append(lines, bottom...)): the totals are the last lines of the body',
@@ -123,7 +123,9 @@
     flow: 'the view writes it from the top, line after line (ui.Box(lines, width, height))',
   };
 
-  // STRETCH are the components broom draws as wide as the terminal.
+  // STRETCH are the components broom draws as wide as the terminal
+  // (k-titlebar for the files of before version 7, which get these
+  // constraints before their Title bar becomes the Masthead).
   var STRETCH = { 'k-titlebar': 1, 'k-masthead': 1, 'k-keyhints': 1, 'k-tree': 1, 'k-rule': 1, 'k-totals': 1, 'k-menu': 1, 'k-settings': 1, 'k-cursor': 1 };
 
   // broomDefaults gives the blocks at the top of a screen of broom the
@@ -151,7 +153,7 @@
       } else { n.anchor = 'left'; n.x = rect.x; }
       // Down.
       var bottomOf = function () { n.anchorV = 'bottom'; n.y = rows - (rect.y + rect.h); };
-      if (comp === 'k-keyhints' && rect.y + rect.h === rows) { bottomOf(); why.push(GO.keys); }
+      if (comp === 'k-keyhints' && rect.y + rect.h >= rows - 1) { bottomOf(); why.push(GO.keys); }
       else if (n === tree) { n.anchorV = 'topBottom'; n.y = rect.y; n.yb = rows - (rect.y + rect.h); why.push(GO.tree); }
       else if (treeR && rect.y >= treeR.rect.y + treeR.rect.h) { bottomOf(); why.push(comp === 'k-totals' ? GO.totals : GO.belowTree); }
       else if (buttonsR && (n === buttons || (rect.y >= buttonsR.rect.y - 2 && rect.y < buttonsR.rect.y))) { bottomOf(); why.push(GO.buttons); }

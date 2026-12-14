@@ -1,4 +1,5 @@
- BROOM  · STARTOBJEKTE                                     SANDBOX · BESTÄTIGEN
+
+   BROOM  · STARTOBJEKTE                                BESTÄTIGEN ·  SANDBOX
 
   1 LAUNCH-AGENT AKTIVIEREN
   Lässt launchd jeden Agent wieder laden und lädt ihn jetzt.
@@ -19,6 +20,5 @@
 
 
 
+   y  ja, ausführen   n/esc  zurück   ?  Hilfe
 
-
-  y  ja, ausführen   n/esc  zurück   ?  Hilfe

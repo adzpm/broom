@@ -1,4 +1,5 @@
- BROOM  · INSTELLINGEN                                        SANDBOX · BEWAARD
+
+   BROOM  · INSTELLINGEN                                   BEWAARD ·  SANDBOX
 
   UITSLUITINGEN
 
@@ -19,6 +20,5 @@
 
 
 
+   a  voeg toe   d  verwijder   esc  terug   ?  help
 
-
-  a  voeg toe   d  verwijder   esc  terug   ?  help

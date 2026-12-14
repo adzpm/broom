@@ -1,4 +1,5 @@
- BROOM  · DUPLICATE FILES                            SANDBOX · SEARCHED IN 0.0S
+
+   BROOM  · DUPLICATE FILES                       SEARCHED IN 0.0S ·  SANDBOX
 
  ◻ ▾ trip-2024.mov · 2 copies of 25 MB                         2 items     25 MB
  ◻     ~/Downloads/trip-2024 (1).mov                                       25 MB
@@ -8,8 +9,6 @@
  ◻     ~/Downloads/IMG_0412.heic                                          3.2 MB
  ·     ~/Pictures/2023/IMG_0412.heic                              STAYS      0 B
  ◻     ~/Pictures/favorites/IMG_0412.heic                   TAGS DIFFER   3.2 MB
- ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3.2 MB
- ◻ ▾ 01 intro (hard link).flac · 2 copies of 5.3 MB            2 items    5.3 MB
 ────────────────────────────────────────────────────────────────────────────────
   2 identical copies of 25 MB · moving the others frees ≈ 25 MB (estimate)
            created     modified    path
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 0 B   SELECTED 0 OF 7 EXTRA COPIES
 
-  space  select   enter  open/close   s  smart select   c  to Trash   ?  help
+   space  select   enter  open/close   s  smart select   c  to Trash   ?  help
+

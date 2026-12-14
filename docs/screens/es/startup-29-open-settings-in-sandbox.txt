@@ -1,7 +1,6 @@
- BROOM  · ÍTEMS DE INICIO                PRUEBAS · 24 ELEMENTOS · LEÍDO EN 0,0S
 
- · ▾ Ítems de inicio                                                 4 elementos
- ·     Example                                                          ACTIVADO
+   BROOM  · ÍTEMS DE INICIO           24 ELEMENTOS · LEÍDO EN 0,0S ·  PRUEBAS
+
  ·     ExampleHelper                                                    ACTIVADO
  ·     Notes Plus                                         DESACTIVADO EN AJUSTES
  ·     OldTool                                                              ROTO
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Entorno de pruebas: Ajustes del Sistema no se abre desde aquí.
 
-  d  desactivar   e  activar   x  quitar rotos   enter  detalles   ?  ayuda
+   d  desactivar   e  activar   x  quitar rotos   enter  detalles   ?  ayuda
+

@@ -1,4 +1,5 @@
- BROOM  · DÉSINSTALLER › RESTES D'APPS SUPPRIMÉES       BAC À SABLE · CONFIRMER
+
+   BROOM  · DÉSINSTALLER › RESTES D'APPS SUPPRIMÉES  CONFIRMER ·  BAC À SABLE
 
   NETTOYER 1 ÉLÉMENT · ≈ 4,9 Mo
 
@@ -19,6 +20,5 @@
   └─────────────┘   └────────────┘
 
 
+   y  oui, nettoyer   n/esc  revenir   ?  aide
 
-
-  y  oui, nettoyer   n/esc  revenir   ?  aide

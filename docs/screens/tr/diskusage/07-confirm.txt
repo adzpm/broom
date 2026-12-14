@@ -1,4 +1,5 @@
- BROOM  · DİSK KULLANIMI                                   KORUMALI ALAN · ONAY
+
+   BROOM  · DİSK KULLANIMI                              ONAY ·  KORUMALI ALAN
 
   1 ÖĞEYİ TEMİZLE · ≈ 157 MB
 
@@ -19,6 +20,5 @@
 
 
 
+   y  evet, temizle   n/esc  geri dön   ?  yardım
 
-
-  y  evet, temizle   n/esc  geri dön   ?  yardım

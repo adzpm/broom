@@ -1,8 +1,6 @@
 
- DOSSIER  ~ · BAC À SABLE
- VOLUME   163 Go libres sur 494 Go
- DERNIER  aucun
- EN COURS Utilisation du disque · mesuré en 0,0 s
+   BROOM  · UTILISATION DU DISQUE                                                      MESURÉ EN 0,0 S ·  BAC À SABLE
+
  ~
   1,3 Go  · 341 éléments · triés par taille
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +26,11 @@
 
 
 
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 éléments · entrée l'ouvre
  Volume : 494 Go, 331 Go utilisés, 163 Go disponibles (apfs)
  APFS : totaux approximatifs. L'espace purgeable et les snapshots ne sont pas affichés.
 
-  enter  ouvrir dossier   ⌫  dossier parent   t  à la Corbeille   s  trier   ?  aide
+   enter  ouvrir dossier   ⌫  dossier parent   t  à la Corbeille   s  trier   ?  aide
+

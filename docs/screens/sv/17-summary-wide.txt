@@ -1,8 +1,5 @@
 
- HEM    ~ · SANDLÅDA
- VOLYM  163 GB ledigt av 494 GB
- SENAST ännu inte
- NU     Skräprensning · klart
+   BROOM  · SKRÄPRENSNING                                                                           KLART ·  SANDLÅDA
 
   KLART · ≈ 83 MB frigjort
 
@@ -33,4 +30,7 @@
 
 
 
-  enter  sök igen   esc  tillbaka   ?  hjälp
+
+
+   enter  sök igen   esc  tillbaka   ?  hjälp
+

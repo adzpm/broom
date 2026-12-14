@@ -1,8 +1,10 @@
 
- INICIO     ~ · PRUEBAS
- VOLUMEN    163 GB libres de 494 GB
- ÚLTIMA VEZ aún no
- CONFIG.    ~/Library/Application Support/broom/config.json
+   BROOM                                                              PRUEBAS
+
+  INICIO     ~
+  VOLUMEN    163 GB libres de 494 GB
+  ÚLTIMA VEZ aún no
+  CONFIG.    ~/Library/Application Support/broom/config.json
 
   01  Limpieza de basura
       Cachés, registros, Papelera, datos de navegadores y restos de desarrollo
@@ -13,12 +15,10 @@
   06  Uso del disco
   07  Deshacer
 
-  Configuración: ~/Library/Application Support/broom/config.json (0 exclusiones,
-  0 reglas desactivadas)
   ! un ajuste de la configuración tiene un valor que broom no puede usar: rules…
   ! ajuste desconocido en la configuración: "exlude"
   ! No se pudo leer una parte de la configuración: la línea de comandos no elim…
 
 
+   ↑/k  arriba   ↓/j  abajo   enter  abrir   s  ajustes   ?  ayuda   q  salir
 
-  ↑/k  arriba   ↓/j  abajo   enter  abrir   s  ajustes   ?  ayuda   q  salir

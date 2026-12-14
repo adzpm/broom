@@ -1,7 +1,6 @@
- BROOM  · STARTOBJEKTE                  SANDBOX · 24 OBJEKTE · GELESEN IN 0,0 S
 
- · ▾ Anmeldeobjekte                                                    4 Objekte
- ·     Example                                                                AN
+   BROOM  · STARTOBJEKTE             24 OBJEKTE · GELESEN IN 0,0 S ·  SANDBOX
+
  ·     ExampleHelper                                                          AN
  ·     Notes Plus                                           IN EINSTELLUNGEN AUS
  ·     OldTool                                                            DEFEKT
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
  Sandbox: Die Systemeinstellungen werden von hier nicht geöffnet.
 
-  d  deaktivieren   e  aktivieren   x  defekt/leer weg   enter  Details   ?  Hi…
+   d  deaktivieren   e  aktivieren   x  defekt/leer weg   enter  Details   ?  H…
+

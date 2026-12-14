@@ -1,4 +1,5 @@
- BROOM  · FILE DUPLICATI                                     SANDBOX · CONFERMA
+
+   BROOM  · FILE DUPLICATI                                CONFERMA ·  SANDBOX
 
   SPOSTA 3 COPIE EXTRA NEL CESTINO · ≈ 31 MB
   Una copia di ciascuno resta dov'è. Subito prima di spostare una copia, viene
@@ -19,6 +20,5 @@
 
 
 
+   y  sì, nel Cestino   n/esc  torna indietro   ?  aiuto
 
-
-  y  sì, nel Cestino   n/esc  torna indietro   ?  aiuto

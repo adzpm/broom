@@ -1,4 +1,5 @@
- BROOM  · DEINSTALLIEREN › RESTE ENTFERNTER PROGRAMME      SANDBOX · BESTÄTIGEN
+
+   BROOM  · DEINSTALLIEREN › RESTE ENTFERNTER PROGRAMME BESTÄTIGEN ·  SANDBOX
 
   1 OBJEKT BEREINIGEN · ≈ 4,9 MB
 
@@ -19,6 +20,5 @@
   └─────────────────────┘   └───────────┘
 
 
+   y  ja, bereinigen   n/esc  zurück   ?  Hilfe
 
-
-  y  ja, bereinigen   n/esc  zurück   ?  Hilfe

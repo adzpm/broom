@@ -1,9 +1,8 @@
- BROOM  · VISSZAVONÁS                                     HOMOKOZÓ · 1 FUTTATÁS
+
+   BROOM  · VISSZAVONÁS                                1 FUTTATÁS ·  HOMOKOZÓ
 
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                            1 elem    4,1 MB
  ◼     /private/tmp/b…ions/Example Viewer.app                             4,1 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 4,1 MB   1 VISSZAÁLLÍTHATÓ ELEMBŐL 1 KIJELÖLVE
 
-  space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó
+   space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó
+

@@ -67,16 +67,16 @@ test('a pasted instance stays an instance of its component, with its overrides',
   const doc = C.shippedDoc();
   const s = screen(doc, '02-review'), t2 = screen(doc, '05-help');
   C.moveBy(byDef(doc, s, 'status'), -2, 0, 'instance', s);
-  const bar = flat(doc, s).find((r) => r.instance && r.comp === 'k-titlebar');
+  const bar = flat(doc, s).find((r) => r.instance && r.comp === 'k-masthead');
   const made = C.pasteBlocks(doc, t2, through(C.copyBlocks(doc, s, [bar])), null, 'master').made[0];
   assert.equal(made.type, 'instance');
-  assert.equal(made.component, 'k-titlebar');
+  assert.equal(made.component, 'k-masthead');
   assert.deepEqual(made.overrides, { status: { x: -2 } });
   // Linked: a change to the component shows on it.
   C.setProps(byDef(doc, s, 'brand'), { style: 'hot' }, 'master', s);
   const brand = flat(doc, t2).filter((r) => r.def && r.def.id === 'brand');
   assert.ok(brand.length === 2 && brand.every((r) => r.style === 'hot'));
-  assert.equal(C.usage(doc, 'k-titlebar').filter((x) => x === t2).length, 1);
+  assert.equal(C.usage(doc, 'k-masthead').filter((x) => x === t2).length, 1);
 });
 
 test('a custom component comes along into a design that does not have it', () => {
@@ -112,25 +112,25 @@ test('pasting into a component changes every screen; into one instance, only tha
   const s = screen(doc, '02-review');
   const p = C.parseClip('NEW');
   assert.equal(p.blocks[0].node.text, 'NEW');
-  // Into the right group of the title bar, in the component.
+  // Into the right group of the masthead's top row, in the component.
   const right = byDef(doc, s, 'right');
   C.pasteBlocks(doc, s, p, right, 'master');
-  assert.match(text(doc, screen(doc, '03-details')).split('\n')[0], /NEW/);
+  assert.match(text(doc, screen(doc, '03-details')).split('\n')[1], /NEW/);
   // Into the left group, on this screen only.
   const left = byDef(doc, s, 'left');
   C.pasteBlocks(doc, s, C.parseClip('ONLY'), left, 'instance');
-  assert.match(text(doc, s).split('\n')[0], /ONLY/);
-  assert.doesNotMatch(text(doc, screen(doc, '03-details')).split('\n')[0], /ONLY/);
-  const inst = s.nodes.find((n) => n.component === 'k-titlebar');
+  assert.match(text(doc, s).split('\n')[1], /ONLY/);
+  assert.doesNotMatch(text(doc, screen(doc, '03-details')).split('\n')[1], /ONLY/);
+  const inst = s.nodes.find((n) => n.component === 'k-masthead');
   assert.equal(Object.keys(inst.extra).length, 1);
 });
 
 test('a component does not take an instance of itself', () => {
   const doc = C.shippedDoc();
   const s = screen(doc, '02-review');
-  const bar = flat(doc, s).find((r) => r.instance && r.comp === 'k-titlebar');
+  const bar = flat(doc, s).find((r) => r.instance && r.comp === 'k-masthead');
   const p = C.copyBlocks(doc, s, [bar]);
-  const place = C.compPlace(C.findComponent(doc.components, 'k-titlebar'));
+  const place = C.compPlace(C.findComponent(doc.components, 'k-masthead'));
   place.cols = 80; place.rows = 1;
   assert.equal(C.pasteBlocks(doc, place, p, null, 'master').error, 'self');
 });

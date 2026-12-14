@@ -1,4 +1,5 @@
- BROOM  · ROMMEL OPRUIMEN                                    SANDBOX · BEVESTIG
+
+   BROOM  · ROMMEL OPRUIMEN                               BEVESTIG ·  SANDBOX
 
   23 ONDERDELEN OPRUIMEN · ≈ 88 MB
 
@@ -13,12 +14,11 @@
      12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-    1,9 MB  ~/Library/Caches/com.gone.painter
-    463 kB  ~/Library/Logs/Example App
-  1 tot 5 van 23 getoond. Scroll met de pijltoetsen om alles te zien.
+  1 tot 3 van 23 getoond. Scroll met de pijltoetsen om alles te zien.
 
   ┌────────────────┐   ┌──────────┐
   │ y  NU OPRUIMEN │   │ n  TERUG │
   └────────────────┘   └──────────┘
 
-  y  ja, opruimen   n/esc  terug   ?  help
+   y  ja, opruimen   n/esc  terug   ?  help
+

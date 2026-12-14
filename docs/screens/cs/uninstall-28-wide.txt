@@ -1,8 +1,6 @@
 
- DOMOV     ~ · PÍSKOVIŠTĚ
- SVAZEK    volných 163 GB z 494 GB
- NAPOSLEDY zatím ne
- NYNÍ      Odinstalace › Example Viewer · naskenováno za 0,0 s
+   BROOM  · ODINSTALACE › EXAMPLE VIEWER                                           NASKENOVÁNO ZA 0,0 S ·  PÍSKOVIŠTĚ
+
  ◧ ▾ Example Viewer                                   2 položky    4,8 MB▌   Example Viewer · pozor · do Koše
  ◼     Example Viewer.app                                          4,1 MB▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite     ZŮSTÁVÁ   717 kB▌   /sandbox/Applications/Exampl
@@ -30,7 +28,9 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 4,1 MB   VYBRÁNO 1 Z 2
 
-  space  vybrat   enter  rozbalit   /  filtr   c  vyčistit vybrané   ?  nápověda
+   space  vybrat   enter  rozbalit   /  filtr   c  vyčistit vybrané   ?  nápověda
+

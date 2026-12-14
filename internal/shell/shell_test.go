@@ -118,12 +118,24 @@ func text(app *App) string {
 	return ansi.Strip(app.View().Content)
 }
 
-// hasMasthead reports whether a screen has the masthead: a line of air
-// on top, and no brand rule under a title bar.
-func hasMasthead(view string) bool {
+// hasFacts reports whether a screen has the facts of the masthead
+// under its top row.
+func hasFacts(view string) bool {
 	lines := strings.Split(view, "\n")
 
-	return len(lines) > 1 && strings.TrimSpace(lines[0]) == "" && !strings.HasPrefix(lines[1], "▀")
+	return len(lines) > 4 && strings.HasPrefix(lines[3], "  HOME ") && strings.HasPrefix(lines[4], "  VOLUME ")
+}
+
+// rowOf returns the top row of the masthead: the second line, under
+// a line of air.
+func rowOf(t *testing.T, view string) string {
+	t.Helper()
+
+	lines := strings.Split(view, "\n")
+	require.Greater(t, len(lines), 2)
+	require.Empty(t, strings.TrimSpace(lines[0]), "a line of air over the masthead:\n%s", view)
+
+	return lines[1]
 }
 
 func quits(cmd tea.Cmd) bool {
@@ -140,7 +152,8 @@ func TestHomeListsTheModules(t *testing.T) {
 	app, _ := newApp(t)
 	view := text(app)
 
-	assert.True(t, hasMasthead(view), "the main screen has the masthead")
+	assert.True(t, hasFacts(view), "the main screen has the facts of the masthead")
+	assert.Equal(t, "   BROOM ", rowOf(t, view)[:9], "the brand chip at the left, inside the margin")
 	assert.Contains(t, view, "▶ 01  First module", "the chosen module is marked, not only colored")
 	assert.Contains(t, view, "Does one thing", "with what it does under it")
 	assert.Contains(t, view, "  02  Second module")
@@ -171,13 +184,18 @@ func TestOpenAndCloseAModule(t *testing.T) {
 	require.True(t, screen.initialized)
 
 	view := text(app)
-	assert.Contains(t, view, " BROOM  · FAKE MODULE", "a screen's title is a heading of the title bar, after a dot")
-	assert.Contains(t, view, "SANDBOX · IDLE ", "the right of the title bar is set apart by a dot too")
+	row := rowOf(t, view)
+	assert.True(t, strings.HasPrefix(row, "   BROOM  · FAKE MODULE"),
+		"a screen's title is a heading of the top row, after a dot: %q", row)
+	assert.True(t, strings.HasSuffix(row, "IDLE ·  SANDBOX   "),
+		"the status is before the sandbox chip, set apart by a dot too: %q", row)
+	assert.False(t, hasFacts(view), "the other screens keep their rows for themselves")
 
 	lines := strings.Split(view, "\n")
-	assert.Empty(t, strings.TrimSpace(lines[1]), "one line of air under the title bar")
-	assert.Equal(t, "fake screen body", strings.TrimSpace(lines[2]), "and no more")
-	assert.Contains(t, view, "IDLE", "everything in the title bar is in capitals")
+	assert.Empty(t, strings.TrimSpace(lines[2]), "one line of air under the masthead")
+	assert.Equal(t, "fake screen body", strings.TrimSpace(lines[3]), "and no more")
+	assert.True(t, strings.HasPrefix(lines[len(lines)-2], "   x  do the thing"), "the keys at the margin")
+	assert.Empty(t, strings.TrimSpace(lines[len(lines)-1]), "over a line of air")
 	assert.Contains(t, view, "fake screen body")
 	assert.Regexp(t, `x\s+do the thing`, view)
 	assert.Regexp(t, `\?\s+help`, view)
@@ -306,7 +324,12 @@ func TestThemeFollowsTheTerminalBackground(t *testing.T) {
 
 func TestHomeShowsTheConfigurationInForce(t *testing.T) {
 	app, _ := newApp(t)
-	assert.Contains(t, text(app), "Configuration: none")
+	assert.NotContains(t, text(app), "Configuration: none", "the facts say it")
+	assert.Contains(t, text(app), "  CONFIG   none")
+
+	app.Update(tea.WindowSizeMsg{Width: 79, Height: 24})
+	assert.Contains(t, text(app), "Configuration: none", "without the facts, the line under the menu says it")
+	app.Update(tea.WindowSizeMsg{Width: 80, Height: 24})
 
 	e := app.deps.Env
 	app.deps.Config = config.Config{
@@ -316,7 +339,14 @@ func TestHomeShowsTheConfigurationInForce(t *testing.T) {
 	}
 
 	view := text(app)
-	assert.Contains(t, view, "Configuration: ~/Library/Application Support/broom/config.json (1 exclusion, 1")
-	assert.Contains(t, view, "  rule switched off)", "the line wraps rather than loses its end")
+	assert.Contains(t, view, "  CONFIG   ~/Library/Application Support/broom/config.json")
+	assert.NotContains(t, view, "Configuration:", "the facts name the file")
+	assert.Contains(t, view, "! The exclusion ~/Library/Cache/typo does not exist; check its spelling.")
+
+	// Without the facts, the line under the menu names it.
+	app.Update(tea.WindowSizeMsg{Width: 79, Height: 24})
+	view = text(app)
+	assert.Contains(t, view, "Configuration: ~/Library/Application Support/broom/config.json (1 exclusion,")
+	assert.Contains(t, view, "  1 rule switched off)", "the line wraps rather than loses its end")
 	assert.Contains(t, view, "! The exclusion ~/Library/Cache/typo does not exist; check its spelling.")
 }

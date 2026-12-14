@@ -1,4 +1,5 @@
- BROOM  · BÜYÜK VE ESKİ DOSYALAR                       KORUMALI ALAN · SINIRLAR
+
+   BROOM  · BÜYÜK VE ESKİ DOSYALAR                  SINIRLAR ·  KORUMALI ALAN
 
   TARAMANIN SINIRLARI
 
@@ -19,6 +20,5 @@
 
 
 
+   tab  sonraki alan   enter  yeniden tara   esc  vazgeç
 
-
-  tab  sonraki alan   enter  yeniden tara   esc  vazgeç

@@ -1,4 +1,5 @@
- BROOM  · DISK USAGE                                 SANDBOX · MEASURED IN 0.0S
+
+   BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
  ~ › Movies
   301 MB  · 5 items · sorted by name
@@ -14,11 +15,10 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────
  A file · t moves it to the Trash
  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
  APFS: approximate totals. Purgeable space and snapshots are not shown.
 
-  enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+   enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
+

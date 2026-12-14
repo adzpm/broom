@@ -1,4 +1,5 @@
- BROOM  · STARTOBJEKTE                                     SANDBOX · BESTÄTIGEN
+
+   BROOM  · STARTOBJEKTE                                BESTÄTIGEN ·  SANDBOX
 
   1 PROPERTY-LISTE IN DEN PAPIERKORB LEGEN
   Ein defekter Agent wird zuerst entladen; eine leere Datei hat nichts zu
@@ -19,6 +20,5 @@
 
 
 
+   y  ja, ausführen   n/esc  zurück   ?  Hilfe
 
-
-  y  ja, ausführen   n/esc  zurück   ?  Hilfe

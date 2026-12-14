@@ -13,7 +13,8 @@ import (
 const indent = "  "
 
 // homeLines draws the main screen into height rows: the introduction,
-// the modules, and the configuration in force. The chosen module is a
+// the modules, and the configuration in force (what the facts of the
+// masthead do not say already). The chosen module is a
 // band in the brand gradient two rows high, its description in the
 // second; the others take a row each. When that does not fit, the
 // introduction goes, and then the list scrolls with the cursor.
@@ -40,7 +41,10 @@ func (a *App) homeLines(height int) []string {
 		intro = append(intro, "")
 	}
 
-	config := append([]string{""}, a.configLines()...)
+	var config []string
+	if lines := a.configLines(); len(lines) > 0 {
+		config = append([]string{""}, lines...)
+	}
 
 	// The chosen module takes two rows, the others one.
 	list := len(a.modules) + 1
@@ -157,16 +161,20 @@ func (a *App) more(row, end int) string {
 
 // configLines says which configuration is in force, so that
 // exclusions that were not read, or that name nothing, are in plain
-// sight before anything is cleaned.
+// sight before anything is cleaned. Which file it is, or that there is
+// none, the facts of the masthead say where they show; then only what
+// is wrong with it is said here.
 func (a *App) configLines() []string {
 	th := a.theme
 	cfg := a.deps.Config
 
-	var lines []string
+	lines := make([]string, 0, 1)
 
-	if cfg.Path == "" {
-		lines = []string{indent + th.Muted.Render(i18n.T("home.config_none"))}
-	} else {
+	switch {
+	case a.factsOn():
+	case cfg.Path == "":
+		lines = append(lines, indent+th.Muted.Render(i18n.T("home.config_none")))
+	default:
 		// The path is long: the line wraps rather than loses its end.
 		text := i18n.T("home.config", "path", a.deps.Env.Tilde(cfg.Path),
 			"exclusions", i18n.N("home.config_exclusions", len(cfg.Exclude)),
@@ -187,8 +195,8 @@ func (a *App) configLines() []string {
 
 	// What could not be read of the configuration, in plain sight:
 	// each on one line, cut to the width.
-	// The file is named on the line above: each warning says only
-	// what is wrong with it.
+	// The file is named above (in the facts, or on the line above):
+	// each warning says only what is wrong with it.
 	for _, w := range cfg.Warnings() {
 		text := strings.TrimPrefix(i18n.Text(w), cfg.Path+": ")
 		text = strings.ReplaceAll(text, a.deps.Env.Home+"/", "~/")

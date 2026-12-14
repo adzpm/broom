@@ -1,4 +1,5 @@
- BROOM  · NAGY ÉS RÉGI FÁJLOK                            HOMOKOZÓ · MEGERŐSÍTÉS
+
+   BROOM  · NAGY ÉS RÉGI FÁJLOK                       MEGERŐSÍTÉS ·  HOMOKOZÓ
 
   1 ELEM TÖRLÉSE · ≈ 15 MB
 
@@ -19,6 +20,5 @@
   └────────────────┘   └───────────┘
 
 
+   y  igen, törlés   n/esc  vissza   ?  súgó
 
-
-  y  igen, törlés   n/esc  vissza   ?  súgó

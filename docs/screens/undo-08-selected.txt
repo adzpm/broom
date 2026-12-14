@@ -1,9 +1,8 @@
- BROOM  · UNDO                                                  SANDBOX · 1 RUN
+
+   BROOM  · UNDO                                             1 RUN ·  SANDBOX
 
  ◼ ▾ 2026-12-14 12:00:08 · uninstall                            1 item    4.1 MB
  ◼     /private/tmp/b…ions/Example Viewer.app                             4.1 MB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 4.1 MB   SELECTED 1 OF 1 THAT CAN BE RESTORED
 
-  space  select   enter  expand   u  restore selected   ?  help
+   space  select   enter  expand   u  restore selected   ?  help
+

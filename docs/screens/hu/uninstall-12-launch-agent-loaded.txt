@@ -1,9 +1,8 @@
- BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR      HOMOKOZÓ · ELLENŐRIZVE 0,0 MP ALATT
+
+   BROOM  · ELTÁVOLÍTÁS › EXAMPLE EDITOR ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
  ◻ ▾ Example Editor                                             1 elem    4,1 kB
  ·     LaunchAgents/com.example.editor.sync.plist          HASZNÁLATBAN   4,1 kB
-
-
 
 
 
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: editor.sync (esc törli)
 
-  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
+

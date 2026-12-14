@@ -1,4 +1,5 @@
- BROOM  · INSTÄLLNINGAR                                       SANDLÅDA · SPARAT
+
+   BROOM  · INSTÄLLNINGAR                                  SPARAT ·  SANDLÅDA
 
   INSTÄLLNINGAR
   Sparat i ~/Library/Application Support/broom/config.json
@@ -19,6 +20,5 @@
 
 
 
+   ↑/k  upp   ↓/j  ned   ←/→  ändra   esc  tillbaka   ?  hjälp
 
-
-  ↑/k  upp   ↓/j  ned   ←/→  ändra   esc  tillbaka   ?  hjälp

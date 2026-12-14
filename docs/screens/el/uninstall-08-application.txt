@@ -1,4 +1,5 @@
- BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR           ΔΟΚΙΜΑΣΤΙΚΟ · ΣΑΡΩΣΗ ΣΕ 0,0Δ
+
+   BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE EDITOR      ΣΑΡΩΣΗ ΣΕ 0,0Δ ·  ΔΟΚΙΜΑΣΤΙΚΟ
 
  ◧ ▾ Example Editor                                        19 στοιχεία     36 MB
  ◼     Example Editor.app                                                  22 MB
@@ -9,8 +10,6 @@
  ◼     Preferences/com.example.editor.plist                               4,1 KB
  ◼     Preferences/ByHost/com.example.editor.0A1B2C3D-0000-4000-8000-0…   4,1 KB
  ◼     Containers/com.example.editor                                      614 KB
- ◼     Saved Application State/com.example.editor.savedState               12 KB
- ◼     HTTPStorages/com.example.editor                                     82 KB
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · προσοχή · μετακινείται στον Κάδο
   Example Editor 4.2.1 · com.example.editor ·
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 MB   ΕΠΙΛΕΧΘΗΚΑΝ 15 ΑΠΟ 21
 
-  space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθεια
+   space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθεια
+

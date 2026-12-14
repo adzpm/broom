@@ -107,7 +107,7 @@ func (s *Screen) Capturing() bool { return s.form != nil || s.flow.Capturing() }
 // Busy reports whether files are being moved.
 func (s *Screen) Busy() bool { return s.flow.Busy() }
 
-// Status describes the state for the title bar.
+// Status describes the state for the masthead.
 func (s *Screen) Status() string {
 	switch {
 	case s.form != nil:

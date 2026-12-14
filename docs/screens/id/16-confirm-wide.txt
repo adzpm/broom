@@ -1,8 +1,5 @@
 
- RUMAH    ~ · SANDBOX
- VOLUME   163 GB / 494 GB bebas
- TERAKHIR belum ada
- KINI     Pembersihan sampah · konfirmasi
+   BROOM  · PEMBERSIHAN SAMPAH                                                                  KONFIRMASI ·  SANDBOX
 
   BERSIHKAN 21 ITEM · ≈ 83 MB
 
@@ -27,10 +24,13 @@
     7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
-  Tampil 1–15 dari 21. Gulir dengan panah untuk melihat semua.
+     33 KB  ~/.npm/_logs
+    1,1 MB  ~/Library/Caches/pip/http-v2
+  Tampil 1–17 dari 21. Gulir dengan panah untuk melihat semua.
 
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │
   └──────────────┘   └────────────┘
 
-  y  ya, bersihkan   n/esc  kembali   ?  bantuan
+   y  ya, bersihkan   n/esc  kembali   ?  bantuan
+

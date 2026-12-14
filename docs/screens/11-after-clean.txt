@@ -1,4 +1,5 @@
- BROOM  · JUNK CLEANUP                                SANDBOX · SCANNED IN 0.0S
+
+   BROOM  · JUNK CLEANUP                           SCANNED IN 0.0S ·  SANDBOX
 
  ◻ ▾ System junk                                               6 items     19 MB
  ◻   ▸ Application caches                                      4 items     14 MB
@@ -9,8 +10,6 @@
  ◻   ▸ Chrome cookies                              CAUTION      1 item    307 kB
  ◻   ▸ Chrome sessions                             CAUTION      1 item    205 kB
  ◻   ▸ Firefox cookies                             CAUTION      1 item    156 kB
- ◻ ▾ Developer                                                 3 items    4.1 MB
- ◻   ▸ Xcode archives                              CAUTION      1 item    2.6 MB
 ────────────────────────────────────────────────────────────────────────────────
   System junk
   6 items, 19 MB in 2 rules
@@ -21,4 +20,5 @@
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 B   SELECTED 0 OF 18
 
-  space  select   enter  expand   /  filter   c  clean selected   ?  help
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+
