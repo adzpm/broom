@@ -1001,7 +1001,9 @@ git tag -a v0.1.1 -m "broom 0.1.1"
 git push origin v0.1.1
 ```
 
-The `release` workflow runs the checks (`check`, `macos`, `trivy`) and then
+The `release` workflow runs the same checks as every pull request (`check`,
+`macos`, `trivy`; they live in `.github/workflows/checks.yml`, which `ci.yml`
+and `release.yml` both call, so the two cannot drift apart) and then
 [GoReleaser](https://goreleaser.com) (`.goreleaser.yaml`): it builds the
 universal macOS binary, creates the GitHub release with the archive and
 `checksums.txt` using the workflow's `GITHUB_TOKEN`, and commits the
