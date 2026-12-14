@@ -92,11 +92,18 @@ test('the frame of broom is recognized', () => {
 
 test('a plain text capture imports too', () => {
   const cap = window.BROOM_CAPTURES.find((c) => c.name === '02-review');
-  const text = cap.ansi.replace(/\x1b\[[0-9;]*m/g, '');
+  const want = C.gridText(C.parseAnsi(cap.ansi, cap.cols, cap.rows));
+  // As the interface draws for NO_COLOR, a plain text has no band: the
+  // cursor's row has the pointer in its first cell instead.
+  const grid = C.parseAnsi(cap.ansi, cap.cols, cap.rows);
+  const cursorRow = Array.from({ length: cap.rows }, (_, y) => y).find((y) => grid.cells.slice(y * cap.cols, (y + 1) * cap.cols).filter((c) => c.reverse).length >= cap.cols * 0.3);
+  const lines = want.split('\n');
+  assert.ok(cursorRow >= 1, 'the cursor is in the list');
+  lines[cursorRow] = '▶' + lines[cursorRow].slice(1);
+  const text = lines.join('\n');
   const doc = C.newDoc();
   const screen = C.importCapture(doc, { name: 'plain', text, cols: cap.cols, rows: cap.rows });
   const got = C.gridText(C.render(screen, { mode: 'dark', assets: doc.assets }));
-  const want = C.gridText(C.parseAnsi(cap.ansi, cap.cols, cap.rows));
   assert.equal(got, want);
   const types = screen.elements.map((e) => e.type);
   assert.ok(types.includes('header') && types.includes('list') && types.includes('keyhints'), types.join(','));
@@ -318,7 +325,8 @@ test('every preset of the palette draws what broom draws, and a menu has its two
   const menu = C.newScreen('t', 80, 24);
   menu.elements.push(C.newFromPreset('menu', 0, 0));
   const g = C.render(menu);
-  assert.equal(g.cells[0 * 80 + 1].ch, '▶');
+  assert.notEqual(g.cells[0 * 80 + 1].ch, '▶', 'the band alone shows the cursor, no pointer');
+  assert.equal(g.cells[0 * 80 + 2].ch, '0', 'the number stands where the other rows have it');
   assert.ok(g.cells[0 * 80 + 10].reverse && g.cells[1 * 80 + 10].reverse, 'the band spans the item and its description');
   assert.ok(!g.cells[2 * 80 + 10].reverse);
   const lane = C.newScreen('t', 80, 3);

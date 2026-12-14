@@ -3,7 +3,7 @@
  ◻ ▾ Başlatma aracılarınız                                                 1 öğe
  ·     com.example.cloud                                        ETİKET ÇAKIŞMASI
  · ▾ Tüm kullanıcılar için başlatma aracıları                              1 öğe
-▶·     com.example.cloud                                               ÇALIŞIYOR
+ ·     com.example.cloud                                               ÇALIŞIYOR
 
 
 

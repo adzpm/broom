@@ -1,7 +1,7 @@
  BROOM   UYGULAMA KALDIRMA                           KORUMALI ALAN  11 UYGULAMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
   UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
-▶ Safari                    18.0                 —  —           MACOS'UN PARÇASI
+  Safari                    18.0                 —  —           MACOS'UN PARÇASI
 
 
 

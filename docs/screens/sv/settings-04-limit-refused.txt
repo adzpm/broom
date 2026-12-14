@@ -6,7 +6,7 @@
 
     Språk                   Automatiskt (Svenska)
     Rörelse                 Automatiskt
-  ▶ Stora filer: minst      [huge                                     ]
+    Stora filer: minst      [huge                                     ]
     Gamla filer: äldre än   1y
     Gamla filer: minst      10 MB
     Dubbletter: minst       1,0 MB

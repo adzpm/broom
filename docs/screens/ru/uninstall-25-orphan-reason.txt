@@ -2,7 +2,7 @@
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ com.gone.painter                 СНАЧАЛА ПРОВЕРЬТЕ      3 объекта    6,9 МБ
  ◻     Application Support/com.gone.painter                               4,9 МБ
-▶◻     Caches/com.gone.painter                                            1,9 МБ
+ ◻     Caches/com.gone.painter                                            1,9 МБ
  ◻     Preferences/com.gone.painter.plist                                 4,1 КБ
 
 

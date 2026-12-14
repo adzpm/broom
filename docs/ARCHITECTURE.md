@@ -1232,8 +1232,10 @@ Every screen draws with `ui.Theme` (`ui.NewTheme(deps.Dark)`, rebuilt on
   Korean, Thai, Hindi and Bengali have no case, and Turkish capitalizes
   `i` as `İ` (`Theme.Lang` decides, `ui.SetLanguage` sets it).
 - `Selected(line, width)` for the row under the cursor of a list of your
-  own: a band in the brand gradient with a `▶`, which reads without color.
-  A `ui.Tree` draws its cursor so itself.
+  own: a band in the brand gradient, and with `NO_COLOR` (`Theme.Mono`) a `▶` in
+  its first cell too, since a band is not seen there; `Theme.Point` does
+  that for a row you draw yourself. The pointer takes the margin, never a
+  column of its own. A `ui.Tree` draws its cursor so itself.
 - A badge (`IN USE`, `CAUTION`, a status) stands at the right edge of its
   row, against the sizes and counts when the row has them; the name gives
   way to it. A `ui.Tree` places a `Node.Badge` so itself.

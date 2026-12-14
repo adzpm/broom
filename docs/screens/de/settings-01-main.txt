@@ -4,7 +4,7 @@
   EINSTELLUNGEN
   Gesichert in ~/Library/Application Support/broom/config.json
 
-▶   Sprache                   ‹ Automatisch (Deutsch) ›
+    Sprache                   ‹ Automatisch (Deutsch) ›
     Bewegung                  Automatisch
     Große Dateien: ab         100 MB
     Alte Dateien: älter als   1y

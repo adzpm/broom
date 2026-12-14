@@ -12,8 +12,8 @@
   03  Large and old files
   04  Duplicate files
   05  Startup items
- ▶ 06  Disk usage
-       What takes the space, folder by folder; move what you choose to the Tr…
+  06  Disk usage
+      What takes the space, folder by folder; move what you choose to the Trash
   07  Undo
 
   Configuration: none

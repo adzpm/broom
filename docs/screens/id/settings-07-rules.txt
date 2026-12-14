@@ -6,7 +6,7 @@
   Aturan yang nonaktif tidak pernah dipindai dan tidak ada yang di bawahnya
   dihapus. Menonaktifkan aturan hanya menambah perlindungan.
 
-▶◼ ▾ Pembersihan sampah                                                  50 item
+ ◼ ▾ Pembersihan sampah                                                  50 item
  ◼     Cache aplikasi
  ◼     Log aplikasi
  ◼     Laporan crash dan diagnostik

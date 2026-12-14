@@ -208,7 +208,9 @@ func (s *Screen) viewMain(width int) []string {
 		case i == band && s.editing == nil:
 			line = th.Selected(line, width)
 		case i == s.cursor:
-			line = margin + th.Hot.Render("▶ ") + ui.Fit(s.label(r), labelWidth) + value
+			// The row being edited has no band; its bold label and the
+			// field's brackets say where it is.
+			line = th.Point(margin + "  " + th.Current.Render(ui.Fit(s.label(r), labelWidth)) + value)
 		}
 
 		lines = append(lines, line)

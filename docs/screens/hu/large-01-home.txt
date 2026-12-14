@@ -9,8 +9,8 @@
 
   01  Szemét eltakarítása
   02  Alkalmazások eltávolítása
- ▶ 03  Nagy és régi fájlok
-       A saját mappa legnagyobb fájljai, és azok, amelyeket régóta nem nyitot…
+  03  Nagy és régi fájlok
+      A saját mappa legnagyobb fájljai, és azok, amelyeket régóta nem nyitottak…
   04  Duplikált fájlok
   05  Indítási elemek
   06  Lemezhasználat

@@ -6,7 +6,7 @@
   Egyszerre dönti el, melyik másolat marad minden csoportban, és kijelöli a
   többit. Semmi sem mozdul, amíg meg nem erősíti.
 
-▶ Mindegyikből a legrégebbi marad, a többi kijelölve
+  Mindegyikből a legrégebbi marad, a többi kijelölve
   Mindegyikből a legújabb marad, a többi kijelölve
   Egy mappában lévő másolatok maradnak, a többi kijelölve…
   A megjelöltek maradnak, minden más másolat kijelölve

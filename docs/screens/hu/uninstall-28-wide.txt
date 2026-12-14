@@ -3,7 +3,7 @@
  KÖTET    163 GB szabad ennyiből: 494 GB                                                 enter  kibontás
  LEGUTÓBB még nem volt                                                                   /  szűrő
  MOST     Eltávolítás › Example Viewer · ellenőrizve 0,0 mp alatt                        c  kijelölt törlése
-▶◧ ▾ Example Viewer                                      2 elem    4,8 MB▌   Example Viewer · óvatosan · Kukába kerül
+ ◧ ▾ Example Viewer                                      2 elem    4,8 MB▌   Example Viewer · óvatosan · Kukába kerül
  ◼     Example Viewer.app                                          4,1 MB▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite       MARAD   717 kB▌   /sandbox/Applications/Exampl
                                                                          ▌   e Viewer.app.

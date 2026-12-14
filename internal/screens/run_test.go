@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/adzpm/broom/internal/ui"
 )
 
 // ErrToken is returned for a key that is not one.
@@ -56,6 +58,10 @@ func (r *Runner) Capture(sc Screen, language string) (Drawing, error) {
 }
 
 func (r *Runner) play(sandbox string, sc Screen, language string) (Drawing, error) {
+	// Colors off for the screens that say so: it is what puts the pointer
+	// on the row of the cursor, as NO_COLOR does in a terminal.
+	ui.SetMonochrome(sc.NoColor)
+
 	s, err := Start(Options{Sandbox: sandbox, Language: language, Cols: sc.Cols, Rows: sc.Rows, Grace: r.Grace})
 	if err != nil {
 		return Drawing{}, err

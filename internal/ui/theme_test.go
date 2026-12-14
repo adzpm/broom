@@ -65,8 +65,18 @@ func TestLinesAreMeasuredAsTheyAreSeen(t *testing.T) {
 }
 
 func TestTheCursorIsMarkedWithoutColor(t *testing.T) {
+	SetMonochrome(true)
+	t.Cleanup(func() { SetMonochrome(false) })
+
 	line := ansi.Strip(NewTheme(true).Selected("  Junk cleanup", 20))
-	assert.Equal(t, "▶ Junk cleanup      ", line)
+	assert.Equal(t, "▶ Junk cleanup      ", line, "without colors a band is not seen: a pointer says where the cursor is")
+}
+
+func TestTheCursorIsOnlyABandWithColor(t *testing.T) {
+	SetMonochrome(false)
+
+	line := ansi.Strip(NewTheme(true).Selected("  Junk cleanup", 20))
+	assert.Equal(t, "  Junk cleanup      ", line, "the band alone shows the cursor, and no pointer is drawn")
 }
 
 func TestBigDigits(t *testing.T) {

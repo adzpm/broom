@@ -8,7 +8,7 @@
  · ▸ Itens em segundo plano de aplicativos                                1 item
  · ▸ Agentes de inicialização para todos os usuários                     2 itens
  · ▸ Daemons de inicialização                                            3 itens
-▶·   O próprio macOS              5 AGENTES E 3 DAEMONS EM /SYSTEM, NÃO LISTADOS
+ ·   O próprio macOS              5 AGENTES E 3 DAEMONS EM /SYSTEM, NÃO LISTADOS
 ────────────────────────────────────────────────────────────────────────────────
   O próprio macOS
   Parte do macOS: 5 agentes e 3 daemons em /System, não listados. Não podem ser

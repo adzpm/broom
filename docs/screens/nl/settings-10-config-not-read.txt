@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: onbekende instelling in
   de instellingen: "exlude"
 
-▶   Taal                          ‹ Automatisch (Nederlands) ›
+    Taal                          ‹ Automatisch (Nederlands) ›
     Beweging                      Automatisch
     Grote bestanden: minstens     100 MB
     Oude bestanden: ouder dan     1y

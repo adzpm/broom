@@ -9,7 +9,7 @@
  ·     ~/Documents/taxes/2025-return.pdf                          KALIR   0 bayt
  ◻     ~/Downloads/2025-return.pdf                                        1,8 MB
  ◻ ▾ Aranmadı                                                    1 öğe    0 bayt
-▶·     ~/Documents/scans                                     ERİŞİM YOK   0 bayt
+ ·     ~/Documents/scans                                     ERİŞİM YOK   0 bayt
 ────────────────────────────────────────────────────────────────────────────────
   ~/Documents/scans
   Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam

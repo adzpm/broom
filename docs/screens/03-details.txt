@@ -2,7 +2,7 @@
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ System junk                                                1 item    1.3 MB
  ◻   ▾ Application caches                                       1 item    1.3 MB
-▶◻       sometool                                           CHECK FIRST   1.3 MB
+ ◻       sometool                                           CHECK FIRST   1.3 MB
 
 
 

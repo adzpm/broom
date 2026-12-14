@@ -4,7 +4,7 @@
   SETĂRI
   Salvat în ~/Library/Application Support/broom/config.json
 
-▶   Limbă                           ‹ Automat (Română) ›
+    Limbă                           ‹ Automat (Română) ›
     Animație                        Automată
     Fișiere mari: cel puțin         100 MB
     Fișiere vechi: neutilizate de   1y

@@ -7,8 +7,8 @@
   Balaie ce dont votre Mac n'a plus besoin.
   Rien n'est supprimé avant que vous l'ayez vu et dit oui.
 
- ▶ 01  Nettoyage des fichiers inutiles
-       Caches, journaux, Corbeille, données des navigateurs et restes de déve…
+  01  Nettoyage des fichiers inutiles
+      Caches, journaux, Corbeille, données des navigateurs et restes de dévelop…
   02  Désinstaller des applications
   03  Fichiers volumineux et anciens
   04  Fichiers en double

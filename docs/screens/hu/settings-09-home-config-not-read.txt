@@ -7,8 +7,8 @@
   Elsöpri, amire a Macnek már nincs szüksége.
   Semmi sem törlődik, amíg Ön meg nem nézte, és igent nem mondott.
 
- ▶ 01  Szemét eltakarítása
-       Gyorsítótárak, naplók, Kuka, böngészőadatok és fejlesztői maradékok
+  01  Szemét eltakarítása
+      Gyorsítótárak, naplók, Kuka, böngészőadatok és fejlesztői maradékok
   02  Alkalmazások eltávolítása
   03  Nagy és régi fájlok
   04  Duplikált fájlok

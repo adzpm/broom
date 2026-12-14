@@ -7,8 +7,8 @@
   Menyapu yang tidak lagi dibutuhkan Mac Anda.
   Tidak ada yang dihapus sebelum Anda melihatnya dan menjawab ya.
 
- ▶ 01  Pembersihan sampah
-       Cache, log, Tong Sampah, data peramban, dan sisa pengembang
+  01  Pembersihan sampah
+      Cache, log, Tong Sampah, data peramban, dan sisa pengembang
   02  Hapus aplikasi
   03  File besar dan lama
   04  File duplikat

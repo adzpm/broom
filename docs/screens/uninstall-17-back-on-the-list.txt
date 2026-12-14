@@ -1,7 +1,7 @@
  BROOM   UNINSTALL APPLICATIONS                        SANDBOX  10 APPLICATIONS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
   APPLICATION           VERSION           SIZE  LAST USED                 STATUS
-▶ Example               —                20 kB  —
+  Example               —                20 kB  —
   Example Viewer        1.0             4.1 MB  —
   Google Chrome         131.0           9.2 MB  2026-12-12               RUNNING
   Locked Tool           3.1             2.1 MB  —             NEEDS ADMIN RIGHTS

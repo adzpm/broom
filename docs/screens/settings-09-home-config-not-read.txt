@@ -7,8 +7,8 @@
   Sweeps what your Mac no longer needs.
   Nothing is removed before you have seen it and said yes.
 
- ▶ 01  Junk cleanup
-       Caches, logs, Trash, browser data and developer leftovers
+  01  Junk cleanup
+      Caches, logs, Trash, browser data and developer leftovers
   02  Uninstall applications
   03  Large and old files
   04  Duplicate files

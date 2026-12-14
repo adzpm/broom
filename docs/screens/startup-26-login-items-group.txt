@@ -1,6 +1,6 @@
  BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶· ▾ Login items                                                         4 items
+ · ▾ Login items                                                         4 items
  ·     Example                                                                ON
  ·     ExampleHelper                                                          ON
  ·     Notes Plus                                                OFF IN SETTINGS

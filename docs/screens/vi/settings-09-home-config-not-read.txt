@@ -7,8 +7,8 @@
   Quét sạch những gì Mac của bạn không còn cần.
   Không có gì bị xóa trước khi bạn xem và đồng ý.
 
- ▶ 01  Dọn rác
-       Bộ nhớ đệm, nhật ký, Thùng rác, dữ liệu trình duyệt và rác lập trình
+  01  Dọn rác
+      Bộ nhớ đệm, nhật ký, Thùng rác, dữ liệu trình duyệt và rác lập trình
   02  Gỡ ứng dụng
   03  Tệp lớn và cũ
   04  Tệp trùng lặp

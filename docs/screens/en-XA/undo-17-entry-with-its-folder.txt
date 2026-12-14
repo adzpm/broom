@@ -3,7 +3,7 @@
  ◻ ▾ 2026-12-14 12:00:39 · diskusage                          1 íţéɱ~~      0 Ɓ~
  ◻     ~/Movies/Project                                                     0 Ɓ~
  ◻ ▾ 2026-12-14 12:00:30 · diskusage                          1 íţéɱ~~   4.1 ķƁ~
-▶◻     ~/Movies/Project/raw.mov                  ŴÍŢĤ~~ ÍŢŠ~~ ƑÖĹĐÉŔ~~~  4.1 ķƁ~
+ ◻     ~/Movies/Project/raw.mov                  ŴÍŢĤ~~ ÍŢŠ~~ ƑÖĹĐÉŔ~~~  4.1 ķƁ~
 
 
 

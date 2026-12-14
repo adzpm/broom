@@ -9,8 +9,8 @@
 
   01  Artık temizliği
   02  Uygulama kaldırma
- ▶ 03  Büyük ve eski dosyalar
-       Ana klasörünüzdeki en büyük dosyalar ve uzun süredir açılmayan veya de…
+  03  Büyük ve eski dosyalar
+      Ana klasörünüzdeki en büyük dosyalar ve uzun süredir açılmayan veya değiş…
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri
   06  Disk kullanımı

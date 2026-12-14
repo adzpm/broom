@@ -3,7 +3,7 @@
  ◻ ▾ 2026-12-14 12:00:39 · diskusage                            1 item       0 B
  ◻     ~/Movies/Project                                                      0 B
  ◻ ▾ 2026-12-14 12:00:30 · diskusage                            1 item    4.1 kB
-▶◻     ~/Movies/Project/raw.mov                         WITH ITS FOLDER   4.1 kB
+ ◻     ~/Movies/Project/raw.mov                         WITH ITS FOLDER   4.1 kB
 
 
 

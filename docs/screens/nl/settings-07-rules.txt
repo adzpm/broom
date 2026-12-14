@@ -6,7 +6,7 @@
   Een regel die uit staat wordt nooit gescand en niets eronder wordt
   verwijderd. Een regel uitzetten voegt alleen bescherming toe.
 
-▶◼ ▾ Rommel opruimen                                               50 onderdelen
+ ◼ ▾ Rommel opruimen                                               50 onderdelen
  ◼     Programmacaches
  ◼     Programmalogs
  ◼     Crash- en diagnoserapporten

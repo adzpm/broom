@@ -8,7 +8,7 @@
   ~/Library/Application Support/broom/config.json에 저장됨
 
     언어                                       자동 (한국어)
-▶   애니메이션                                 ‹ 자동 ›
+    애니메이션                                 ‹ 자동 ›
     큰 파일: 최소                              100 MB
     오래된 파일: 열지도 변경하지도 않은 기간   1y
     오래된 파일: 최소                          10 MB

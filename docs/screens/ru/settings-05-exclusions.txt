@@ -8,7 +8,7 @@
   broom, остаётся защищённым в любом случае.
 
     ~/Music
-▶   ~/Library/Caches/pip
+    ~/Library/Caches/pip
 
 
 

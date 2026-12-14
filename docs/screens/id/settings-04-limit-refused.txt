@@ -6,7 +6,7 @@
 
     Bahasa                                Otomatis (Bahasa Indonesia)
     Gerakan                               Otomatis
-  ▶ File besar: minimal                   [huge                                …
+    File besar: minimal                   [huge                                …
     File lama: tak dibuka/diubah selama   1y
     File lama: minimal                    10 MB
     Duplikat: minimal                     1,0 MB

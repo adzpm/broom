@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: ajuste desconhecido na
   configuração: "exlude"
 
-▶   Idioma                         ‹ Automático (Português (Brasil)) ›
+    Idioma                         ‹ Automático (Português (Brasil)) ›
     Animação                       Automática
     Arquivos grandes: pelo menos   100 MB
     Arquivos antigos: sem uso há   1y

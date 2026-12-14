@@ -1,6 +1,6 @@
  BROOM   UNINSTALL › LEFTOVERS OF REMOVED APPS         SANDBOX  SCANNED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ com.spotify.client                        CHECK FIRST      1 item     12 MB
+ ◻ ▾ com.spotify.client                        CHECK FIRST      1 item     12 MB
  ◻     Caches/com.spotify.client                                           12 MB
  ◻ ▾ com.gone.painter                          CHECK FIRST     3 items    6.9 MB
  ◻     Application Support/com.gone.painter                               4.9 MB

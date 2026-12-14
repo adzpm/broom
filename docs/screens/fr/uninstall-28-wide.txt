@@ -3,7 +3,7 @@
  VOLUME   163 Go libres sur 494 Go                                                     enter  déplier
  DERNIER  aucun                                                                        /  filtrer
  EN COURS Désinstaller › Example Viewer · analysé en 0,0 s                             c  nettoyer sélection
-▶◧ ▾ Example Viewer                                  2 éléments    4,8 Mo▌   Example Viewer · prudence · mis à la
+ ◧ ▾ Example Viewer                                  2 éléments    4,8 Mo▌   Example Viewer · prudence · mis à la
  ◼     Example Viewer.app                                          4,1 Mo▌   Corbeille
  ·     Group Containers/EXAMPLE123.com.example.suite       RESTE   717 Ko▌   Example Viewer 1.0 · com.example.viewer ·
                                                                          ▌   /sandbox/Applications/Exampl

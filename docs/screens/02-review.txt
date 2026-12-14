@@ -1,6 +1,6 @@
  BROOM   JUNK CLEANUP                                  SANDBOX  SCANNED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◧ ▾ System junk                                              14 items     42 MB
+ ◧ ▾ System junk                                              14 items     42 MB
  ◧   ▸ Application caches                                      8 items     36 MB
  ◼   ▸ Application logs                                        3 items    680 kB
  ◼   ▸ Crash and diagnostic reports                             1 item     41 kB

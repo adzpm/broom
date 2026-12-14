@@ -3,7 +3,7 @@
  ◻ ▾ Example Editor                                          1 елемент    3,3 МБ
  ·     Application Support/Example Editor                     ЛИШАЄТЬСЯ   3,3 МБ
  ◻ ▾ Потрібні права адміністратора, не видаляється           1 елемент     16 КБ
-▶·     /Library/Application Support/Exa…  ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА    16 КБ
+ ·     /Library/Application Support/Exa…  ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА    16 КБ
 
 
 

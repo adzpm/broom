@@ -8,7 +8,7 @@
  · ▸ Uygulamaların arka plan öğeleri                                       1 öğe
  · ▸ Tüm kullanıcılar için başlatma aracıları                              2 öğe
  · ▸ Başlatma daemon'ları                                                  3 öğe
-▶·   macOS'un kendisi        /SYSTEM ALTINDAKİ 5 ARACI VE 3 DAEMON, LİSTELENMEDİ
+ ·   macOS'un kendisi        /SYSTEM ALTINDAKİ 5 ARACI VE 3 DAEMON, LİSTELENMEDİ
 ────────────────────────────────────────────────────────────────────────────────
   macOS'un kendisi
   macOS'un parçası: /System altındaki 5 aracı ve 3 daemon, listelenmedi.

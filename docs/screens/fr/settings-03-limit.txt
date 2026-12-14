@@ -6,7 +6,7 @@
 
     Langue                               Automatique (Français)
     Animation                            Automatique
-  ▶ Fichiers volumineux : au moins       [100 MB                               …
+    Fichiers volumineux : au moins       [100 MB                               …
     Fichiers anciens : inactifs depuis   1y
     Fichiers anciens : au moins          10 Mo
     Doublons : au moins                  1,0 Mo

@@ -5,7 +5,7 @@
   Sparat i ~/Library/Application Support/broom/config.json
 
     Språk                   Automatiskt (Svenska)
-▶   Rörelse                 ‹ På ›
+    Rörelse                 ‹ På ›
     Stora filer: minst      100 MB
     Gamla filer: äldre än   1y
     Gamla filer: minst      10 MB

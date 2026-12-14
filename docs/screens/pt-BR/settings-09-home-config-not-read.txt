@@ -7,8 +7,8 @@
   Varre o que o seu Mac não precisa mais.
   Nada é removido antes de você ver e dizer sim.
 
- ▶ 01  Limpeza de lixo
-       Caches, registros, Lixo, dados de navegadores e restos de desenvolvime…
+  01  Limpeza de lixo
+      Caches, registros, Lixo, dados de navegadores e restos de desenvolvimento
   02  Desinstalar aplicativos
   03  Arquivos grandes e antigos
   04  Arquivos duplicados

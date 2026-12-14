@@ -1,6 +1,6 @@
  BROOM   KALDIR › KALDIRILAN UYGULAMALARIN AR… KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ com.spotify.client                           ÖNCE BAKIN     1 öğe     12 MB
+ ◻ ▾ com.spotify.client                           ÖNCE BAKIN     1 öğe     12 MB
  ◻     Caches/com.spotify.client                                           12 MB
  ◻ ▾ com.gone.painter                             ÖNCE BAKIN     3 öğe    6,9 MB
  ◻     Application Support/com.gone.painter                               4,9 MB

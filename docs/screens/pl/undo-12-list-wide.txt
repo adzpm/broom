@@ -3,7 +3,7 @@
  WOLUMIN  wolne 163 GB z 494 GB                                                                     enter  rozwiń
  OSTATNIO jeszcze nie                                                                               u  przywróć wybrane
  TERAZ    Cofnij · 1 przebieg                                                                       ?  pomoc
-▶◼ ▾ 2026-12-14 12:00:08 · uninstall                  1 element    4,1 MB│   Przebieg z 2026-12-14 12:00:08 · uninstall
+ ◼ ▾ 2026-12-14 12:00:08 · uninstall                  1 element    4,1 MB│   Przebieg z 2026-12-14 12:00:08 · uninstall
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   Do Kosza przeniesiono 1 element, 4,1 MB.
                                                                          │   Nadal tam: 1 element, 4,1 MB.
                                                                          │   20261214T120008.000000000Z-12345

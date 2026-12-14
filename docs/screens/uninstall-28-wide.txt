@@ -3,7 +3,7 @@
  VOLUME   163 GB free of 494 GB                                                            enter  expand
  LAST RUN none yet                                                                         /  filter
  NOW      Uninstall › Example Viewer · scanned in 0.0s                                     c  clean selected
-▶◧ ▾ Example Viewer                                     2 items    4.8 MB▌   Example Viewer · caution · moved to Trash
+ ◧ ▾ Example Viewer                                     2 items    4.8 MB▌   Example Viewer · caution · moved to Trash
  ◼     Example Viewer.app                                          4.1 MB▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite       STAYS   717 kB▌   /sandbox/Applications/Exampl
                                                                          ▌   e Viewer.app.

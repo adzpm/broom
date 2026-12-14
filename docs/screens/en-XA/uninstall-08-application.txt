@@ -1,6 +1,6 @@
  BROOM   ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ÉĐÍŢÖŔ~~~  ŠÁÑĐɃÖẊ~~~  ŠÇÁÑÑÉĐ~~~ ÍÑ~ 0.0Š~
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◧ ▾ Example Editor                                         19 íţéɱš~~    36 ṀƁ~
+ ◧ ▾ Example Editor                                         19 íţéɱš~~    36 ṀƁ~
  ◼     Example Editor.app                                                 22 ṀƁ~
  ·     Application Support/Example Editor                       ŠŢÁÝŠ~~  3.3 ṀƁ~
  ◼     Application Support/com.example.editor.helper                      41 ķƁ~

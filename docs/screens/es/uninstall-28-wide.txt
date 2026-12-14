@@ -3,7 +3,7 @@
  VOLUMEN    163 GB libres de 494 GB                                                     enter  expandir
  ÚLTIMA VEZ aún no                                                                      /  filtrar
  AHORA      Desinstalar › Example Viewer · analizado en 0,0s                            c  limpiar elegidos
-▶◧ ▾ Example Viewer                                 2 elementos    4,8 MB▌   Example Viewer · precaución · a la
+ ◧ ▾ Example Viewer                                 2 elementos    4,8 MB▌   Example Viewer · precaución · a la
  ◼     Example Viewer.app                                          4,1 MB▌   Papelera
  ·     Group Containers/EXAMPLE123.com.example.suite    SE QUEDA   717 KB▌   Example Viewer 1.0 · com.example.viewer ·
                                                                          ▌   /sandbox/Applications/Exampl

@@ -6,7 +6,7 @@
 
     Lingua                      Automatica (Italiano)
     Animazione                  Automatica
-  ▶ File grandi: almeno         [100 MB                                   ]
+    File grandi: almeno         [100 MB                                   ]
     File vecchi: non usati da   1y
     File vecchi: almeno         10 MB
     Duplicati: almeno           1,0 MB

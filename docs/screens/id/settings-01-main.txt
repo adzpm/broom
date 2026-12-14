@@ -4,7 +4,7 @@
   PENGATURAN
   Disimpan di ~/Library/Application Support/broom/config.json
 
-▶   Bahasa                                ‹ Otomatis (Bahasa Indonesia) ›
+    Bahasa                                ‹ Otomatis (Bahasa Indonesia) ›
     Gerakan                               Otomatis
     File besar: minimal                   100 MB
     File lama: tak dibuka/diubah selama   1y

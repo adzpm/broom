@@ -3,7 +3,7 @@
  ◻ ▾ Example Editor                                              1 öğe    3,3 MB
  ·     Application Support/Example Editor                         KALIR   3,3 MB
  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                       1 öğe     16 KB
-▶·     /Library/Application Support/Example …  YÖNETİCİ HAKLARI GEREKİR    16 KB
+ ·     /Library/Application Support/Example …  YÖNETİCİ HAKLARI GEREKİR    16 KB
 
 
 

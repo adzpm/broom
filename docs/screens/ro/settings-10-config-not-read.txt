@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: setare necunoscută în
   configurație: "exlude"
 
-▶   Limbă                           ‹ Automat (Română) ›
+    Limbă                           ‹ Automat (Română) ›
     Animație                        Automată
     Fișiere mari: cel puțin         100 MB
     Fișiere vechi: neutilizate de   1y

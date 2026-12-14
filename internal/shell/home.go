@@ -97,15 +97,15 @@ func (a *App) moduleLines(rows int) []string {
 	return lines
 }
 
-// band draws the chosen module: a pointer and a band in the brand
-// gradient that wipes in from the left when the cursor arrives, with a
-// small overshoot, and drifts slowly. The band goes on over
-// the description under it (bandUnder).
+// band draws the chosen module: a band in the brand gradient that
+// wipes in from the left when the cursor arrives, with a small
+// overshoot, and drifts slowly. The band goes on over the description
+// under it (bandUnder). Where colors are off the first cell, the
+// margin, is a pointer.
 func (a *App) band(num, title string) string {
-	th := a.theme
-	text := ui.Fit(" "+num+"  "+title+"  ", a.bandWidth())
+	text := a.theme.Point(ui.Fit(indent+num+"  "+title+"  ", a.bandWidth()))
 
-	return " " + th.Hot.Render("▶") + th.Band(ui.Truncate(text, a.bandReach(), ""), a.drift())
+	return a.theme.Band(ui.Truncate(text, a.bandReach(), ""), a.drift())
 }
 
 // bandUnder is the second row of the chosen module's band: its
@@ -113,17 +113,17 @@ func (a *App) band(num, title string) string {
 func (a *App) bandUnder(description string) string {
 	text := ui.Fit(bandTitleAt+description, a.bandWidth())
 
-	return "  " + a.theme.BandLight(ui.Truncate(text, a.bandReach(), ""), a.drift())
+	return a.theme.BandLight(ui.Truncate(text, a.bandReach(), ""), a.drift())
 }
 
 // bandTitleAt is how far into the band the title stands: after a
-// space, the number and a gap.
-const bandTitleAt = "     "
+// margin, the number and a gap.
+const bandTitleAt = "      "
 
 // bandWidth is the width of the chosen module's band: the screen's,
-// less the margins and the pointer.
+// as the other lists' bands are.
 func (a *App) bandWidth() int {
-	return max(a.width-4, 0) //nolint:mnd // margins and the pointer
+	return max(a.width, 0)
 }
 
 // bandReach is how much of the band the wipe has drawn: all of it,

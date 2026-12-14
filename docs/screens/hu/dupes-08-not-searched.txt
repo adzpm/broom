@@ -9,7 +9,7 @@
  ·     ~/Documents/taxes/2025-return.pdf                          MARAD   0 bájt
  ◻     ~/Downloads/2025-return.pdf                                        1,8 MB
  ◻ ▾ Nem kereste                                                1 elem    0 bájt
-▶·     ~/Documents/scans                               NINCS HOZZÁFÉRÉS   0 bájt
+ ·     ~/Documents/scans                               NINCS HOZZÁFÉRÉS   0 bájt
 ────────────────────────────────────────────────────────────────────────────────
   ~/Documents/scans
   Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a

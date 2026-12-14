@@ -2,7 +2,7 @@
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ com.gone.painter                     ΕΛΕΓΞΤΕ ΠΡΩΤΑ     3 στοιχεία    6,9 MB
  ◻     Application Support/com.gone.painter                               4,9 MB
-▶◻     Caches/com.gone.painter                                            1,9 MB
+ ◻     Caches/com.gone.painter                                            1,9 MB
  ◻     Preferences/com.gone.painter.plist                                 4,1 KB
 
 

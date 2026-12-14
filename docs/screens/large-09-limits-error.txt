@@ -3,7 +3,7 @@
 
   LIMITS OF THE SCAN
 
-  ▶ Large files: at least                 [x            ]
+    Large files: at least                 [x            ]
     Old files: not opened or changed for  [1y           ]
     Old files: at least                   [10 MB        ]
 

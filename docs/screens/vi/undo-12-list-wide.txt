@@ -3,7 +3,7 @@
  Ổ ĐĨA    trống 163 GB trên 494 GB                                                                       enter  mở rộng
  LẦN CHẠY chưa có                                                                                        u  khôi phục
  BÂY GIỜ  Hoàn tác · 1 lần chạy                                                                          ?  trợ giúp
-▶◼ ▾ 2026-12-14 12:00:08 · uninstall                      1 mục    4,1 MB│   Lần chạy lúc 2026-12-14 12:00:08 ·
+ ◼ ▾ 2026-12-14 12:00:08 · uninstall                      1 mục    4,1 MB│   Lần chạy lúc 2026-12-14 12:00:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Đã chuyển 1 mục vào Thùng rác, 4,1 MB. Còn
                                                                          │   ở đó: 1 mục, 4,1 MB.

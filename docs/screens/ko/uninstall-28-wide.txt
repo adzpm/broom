@@ -3,7 +3,7 @@
  볼륨      494 GB 중 163 GB 사용 가능                                                    enter  펼치기
  최근 실행 아직 없음                                                                     /  필터
  현재      제거 › Example Viewer · 0.0초 만에 검사함                                     c  선택 항목 정리
-▶◧ ▾ Example Viewer                                    항목 2개    4.8 MB▌   Example Viewer · 주의 · 휴지통으로
+ ◧ ▾ Example Viewer                                    항목 2개    4.8 MB▌   Example Viewer · 주의 · 휴지통으로
  ◼     Example Viewer.app                                          4.1 MB▌   Example Viewer 1.0 · com.example.viewer ·
  ·     Group Containers/EXAMPLE123.com.example.suite        유지   717 KB▌   /sandbox/Applications/Exampl
                                                                          ▌   e Viewer.app.

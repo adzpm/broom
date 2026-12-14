@@ -1,7 +1,7 @@
  BROOM   INDÍTÁSI ELEMEK             HOMOKOZÓ  24 ELEM · BEOLVASVA 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Saját indítóügynökök                                                 1 elem
-▶◻     org.oldtool.helper                                                  HIBÁS
+ ◻     org.oldtool.helper                                                  HIBÁS
 
 
 

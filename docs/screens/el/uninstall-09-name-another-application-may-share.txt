@@ -3,7 +3,7 @@
  ◻ ▾ Example Editor                                         1 στοιχείο    3,3 MB
  ·     Application Support/Example Editor                         ΜΕΝΕΙ   3,3 MB
  ◻ ▾ Χρειάζονται δικαιώματα διαχειριστή, δεν αφαιρούντ…     1 στοιχείο     16 KB
-▶·     /Library/Application Support…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ    16 KB
+ ·     /Library/Application Support…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ    16 KB
 
 
 

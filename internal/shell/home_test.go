@@ -2,6 +2,7 @@ package shell
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"testing"
 
@@ -45,7 +46,7 @@ func cursorRow(t *testing.T, app *App) string {
 	var rows []string
 
 	for line := range strings.SplitSeq(text(app), "\n") {
-		if strings.HasPrefix(line, " ▶ ") {
+		if strings.HasPrefix(line, "▶ ") {
 			rows = append(rows, line)
 		}
 	}
@@ -91,7 +92,7 @@ func TestHomePutsTheDescriptionUnderTheChosenModule(t *testing.T) {
 	var at int
 
 	for i, line := range lines {
-		if strings.HasPrefix(line, " ▶ 01  Module 1") {
+		if strings.HasPrefix(line, "▶ 01  Module 1") {
 			at = i
 		}
 	}
@@ -169,4 +170,20 @@ func TestHomeFitsTheTerminalExactlyWithAnyNumberOfModules(t *testing.T) {
 			}
 		}
 	}
+}
+
+func TestHomeShowsTheCursorByItsBandAloneWithColor(t *testing.T) {
+	ui.SetMonochrome(false)
+	t.Cleanup(func() { ui.SetMonochrome(true) })
+
+	app, _ := newHome(t, 8, 80, 24)
+	view := text(app)
+
+	assert.NotContains(t, view, ui.Pointer, "the band alone shows the cursor")
+
+	// The numbers stand in one column, the chosen one's too.
+	lines := strings.Split(view, "\n")
+	first := slices.IndexFunc(lines, func(l string) bool { return strings.Contains(l, "01  Module 1") })
+	assert.Equal(t, strings.Index(lines[first], "01"), strings.Index(lines[first+2], "02"))
+	assert.Equal(t, strings.Index(lines[first], "Module"), strings.Index(lines[first+1], "Does"))
 }

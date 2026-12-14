@@ -3,7 +3,7 @@
  VOLUMEN    163 GB libres de 494 GB                                                               enter  expandir
  ÚLTIMA VEZ aún no                                                                                u  recuperar elegidos
  AHORA      Deshacer · 1 ejecución                                                                ?  ayuda
-▶◼ ▾ 2026-12-14 12:00:08 · uninstall                 1 elemento    4,1 MB│   Ejecución del 2026-12-14 12:00:08 ·
+ ◼ ▾ 2026-12-14 12:00:08 · uninstall                 1 elemento    4,1 MB│   Ejecución del 2026-12-14 12:00:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Se movieron 1 elemento a la Papelera, 4,1
                                                                          │   MB. Siguen allí: 1 elemento, 4,1 MB.

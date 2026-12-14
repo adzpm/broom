@@ -3,7 +3,7 @@
  ◻ ▾ Example Editor                                             1 elem    3,3 MB
  ·     Application Support/Example Editor                         MARAD   3,3 MB
  ◻ ▾ Rendszergazdai jog kell, nem törlődik                      1 elem     16 kB
-▶·     /Library/Application Support/Example E…  RENDSZERGAZDAI JOG KELL    16 kB
+ ·     /Library/Application Support/Example E…  RENDSZERGAZDAI JOG KELL    16 kB
 
 
 

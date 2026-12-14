@@ -8,8 +8,8 @@
   Semmi sem törlődik, amíg Ön meg nem nézte, és igent nem mondott.
 
   01  Szemét eltakarítása
- ▶ 02  Alkalmazások eltávolítása
-       Egy alkalmazás és minden, amit a Könyvtárban hagyott, a Kukába kerül
+  02  Alkalmazások eltávolítása
+      Egy alkalmazás és minden, amit a Könyvtárban hagyott, a Kukába kerül
   03  Nagy és régi fájlok
   04  Duplikált fájlok
   05  Indítási elemek

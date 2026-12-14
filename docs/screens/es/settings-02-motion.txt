@@ -5,7 +5,7 @@
   Guardado en ~/Library/Application Support/broom/config.json
 
     Idioma                             Automático (Español)
-▶   Animación                          ‹ Sí ›
+    Animación                          ‹ Sí ›
     Archivos grandes: al menos         100 MB
     Archivos antiguos: sin uso desde   1y
     Archivos antiguos: al menos        10 MB

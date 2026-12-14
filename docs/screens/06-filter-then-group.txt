@@ -1,7 +1,7 @@
  BROOM   JUNK CLEANUP                                  SANDBOX  SCANNED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◼ ▾ System junk                                               2 items    5.3 MB
-▶◼   ▾ Trash                                       CAUTION     2 items    5.3 MB
+ ◼   ▾ Trash                                       CAUTION     2 items    5.3 MB
  ◼       old-installer.dmg                                                5.3 MB
  ◼       notes.txt                                                        8.2 kB
 

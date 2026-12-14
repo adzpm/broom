@@ -3,7 +3,7 @@
  VOLUME 163 GB liberi su 494 GB                                                                 enter  espandi
  ULTIMA ancora no                                                                               u  ripristina selezione
  ORA    Annulla · 1 esecuzione                                                                  ?  aiuto
-▶◼ ▾ 2026-12-14 12:00:08 · uninstall                 1 elemento    4,1 MB│   Esecuzione del 2026-12-14 12:00:08 ·
+ ◼ ▾ 2026-12-14 12:00:08 · uninstall                 1 elemento    4,1 MB│   Esecuzione del 2026-12-14 12:00:08 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 MB│   uninstall
                                                                          │   Spostati 1 elemento nel Cestino, 4,1 MB.
                                                                          │   Ancora lì: 1 elemento, 4,1 MB.

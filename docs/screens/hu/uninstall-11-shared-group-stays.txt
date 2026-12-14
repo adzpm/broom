@@ -1,7 +1,7 @@
  BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR        HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Example Editor                                             1 elem    717 kB
-▶·     Group Containers/EXAMPLE123.com.example.suite              MARAD   717 kB
+ ·     Group Containers/EXAMPLE123.com.example.suite              MARAD   717 kB
 
 
 

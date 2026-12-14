@@ -3,7 +3,7 @@
  ◻ ▾ 2026-12-14 12:00:39 · diskusage                             1 öğe    0 bayt
  ◻     ~/Movies/Project                                                   0 bayt
  ◻ ▾ 2026-12-14 12:00:30 · diskusage                             1 öğe    4,1 KB
-▶◻     ~/Movies/Project/raw.mov                     KLASÖRÜYLE BİRLİKTE   4,1 KB
+ ◻     ~/Movies/Project/raw.mov                     KLASÖRÜYLE BİRLİKTE   4,1 KB
 
 
 

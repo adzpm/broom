@@ -1,7 +1,7 @@
  BROOM   UYGULAMA KALDIRMA                           KORUMALI ALAN  11 UYGULAMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
   UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
-▶ Locked Tool               3.1             2,1 MB  —           YÖNETİCİ GEREKİR
+  Locked Tool               3.1             2,1 MB  —           YÖNETİCİ GEREKİR
 
 
 

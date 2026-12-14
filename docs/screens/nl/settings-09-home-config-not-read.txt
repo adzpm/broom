@@ -7,8 +7,8 @@
   Veegt weg wat je Mac niet meer nodig heeft.
   Er wordt niets verwijderd voordat je het hebt gezien en ja hebt gezegd.
 
- ▶ 01  Rommel opruimen
-       Caches, logs, Prullenmand, browsergegevens en restanten van ontwikkeli…
+  01  Rommel opruimen
+      Caches, logs, Prullenmand, browsergegevens en restanten van ontwikkeling
   02  Programma's verwijderen
   03  Grote en oude bestanden
   04  Dubbele bestanden

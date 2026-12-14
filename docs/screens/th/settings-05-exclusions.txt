@@ -7,7 +7,7 @@
   macOS และ broom ป้องกันอยู่ยังคงถูกป้องกันไม่ว่าจะมีอะไรอยู่ที่นี่
 
     ~/Music
-▶   ~/Library/Caches/pip
+    ~/Library/Caches/pip
 
 
 

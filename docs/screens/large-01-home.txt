@@ -9,8 +9,8 @@
 
   01  Junk cleanup
   02  Uninstall applications
- ▶ 03  Large and old files
-       Biggest files in your home folder, and ones not opened or changed for …
+  03  Large and old files
+      Biggest files in your home folder, and ones not opened or changed for long
   04  Duplicate files
   05  Startup items
   06  Disk usage

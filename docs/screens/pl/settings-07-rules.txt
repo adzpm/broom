@@ -6,7 +6,7 @@
   Wyłączona reguła nigdy nie jest skanowana i nic pod nią nie jest usuwane.
   Wyłączenie reguły tylko dodaje ochronę.
 
-▶◼ ▾ Czyszczenie śmieci                                             50 elementów
+ ◼ ▾ Czyszczenie śmieci                                             50 elementów
  ◼     Pamięci podręczne programów
  ◼     Logi programów
  ◼     Raporty awarii i diagnostyczne

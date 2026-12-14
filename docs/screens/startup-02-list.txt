@@ -1,6 +1,6 @@
  BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Your launch agents                                                 14 items
+ ◻ ▾ Your launch agents                                                 14 items
  ◻     com.acme.backup                                                    BROKEN
  ·     com.example.cloud                                             LABEL CLASH
  ◻     com.example.editor.sync                                           RUNNING

@@ -8,7 +8,7 @@
   Saved in ~/Library/Application Support/broom/config.json
 
     Language                               Automatic (English)
-▶   Motion                                 ‹ Automatic ›
+    Motion                                 ‹ Automatic ›
     Large files: at least                  100 MB
     Old files: not opened or changed for   1y
     Old files: at least                    10 MB

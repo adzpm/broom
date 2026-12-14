@@ -5,7 +5,7 @@
   已儲存到 ~/Library/Application Support/broom/config.json
 
     語言                       自動（繁體中文）
-▶   動畫                       ‹ 開 ›
+    動畫                       ‹ 開 ›
     大型檔案：至少             100 MB
     舊檔案：未打開或更改已有   1y
     舊檔案：至少               10 MB

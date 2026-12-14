@@ -8,7 +8,7 @@
   Đã lưu trong ~/Library/Application Support/broom/config.json
 
     Ngôn ngữ                                Tự động (Tiếng Việt)
-▶   Chuyển động                             ‹ Tự động ›
+    Chuyển động                             ‹ Tự động ›
     Tệp lớn: tối thiểu                      100 MB
     Tệp cũ: không mở hoặc không sửa trong   1y
     Tệp cũ: tối thiểu                       10 MB

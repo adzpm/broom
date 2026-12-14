@@ -2,7 +2,7 @@
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◧ ▾ IMG_0412.heic · 5 копий по 3,2 МБ                      5 объектов     13 МБ
  ◼     ~/Documents/scans/IMG_0412.heic                                    3,2 МБ
-▶◼     ~/Downloads/IMG_0412.heic                                          3,2 МБ
+ ◼     ~/Downloads/IMG_0412.heic                                          3,2 МБ
  ·     ~/Pictures/2023/IMG_0412.heic                           ОСТАЁТСЯ   0 байт
  ◻     ~/Pictures/favorites/IMG_0412.heic                   ДРУГИЕ ТЕГИ   3,2 МБ
  ◼     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 МБ

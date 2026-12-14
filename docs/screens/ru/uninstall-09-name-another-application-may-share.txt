@@ -3,7 +3,7 @@
  ◻ ▾ Example Editor                                           1 объект    3,3 МБ
  ·     Application Support/Example Editor                      ОСТАЁТСЯ   3,3 МБ
  ◻ ▾ Нужны права администратора, не удаляется                 1 объект     16 КБ
-▶·     /Library/Application Support/Example Editor          НУЖЕН АДМИН    16 КБ
+ ·     /Library/Application Support/Example Editor          НУЖЕН АДМИН    16 КБ
 
 
 

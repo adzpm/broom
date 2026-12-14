@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: unknown setting in the
   configuration: "exlude"
 
-▶   Language                               ‹ Automatic (English) ›
+    Language                               ‹ Automatic (English) ›
     Motion                                 Automatic
     Large files: at least                  100 MB
     Old files: not opened or changed for   1y

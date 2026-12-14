@@ -6,7 +6,7 @@
 
     Taal                          Automatisch (Nederlands)
     Beweging                      Automatisch
-  ▶ Grote bestanden: minstens     [100 MB                                   ]
+    Grote bestanden: minstens     [100 MB                                   ]
     Oude bestanden: ouder dan     1y
     Oude bestanden: minstens      10 MB
     Dubbele bestanden: minstens   1,0 MB

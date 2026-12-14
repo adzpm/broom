@@ -952,9 +952,9 @@
   // ---------------------------------------------------------------
   // The left panel: the elements to add, and the layers.
 
-  var GLYPH = { header: '▀▀', text: 'Aa', list: '▶≡', progress: '━─', buttons: '┏┓', bignum: '█▀', box: '╭╮', separator: '──', keyhints: '⌨', checkbox: '◼', capture: '▦' };
+  var GLYPH = { header: '▀▀', text: 'Aa', list: '▌≡', progress: '━─', buttons: '┏┓', bignum: '█▀', box: '╭╮', separator: '──', keyhints: '⌨', checkbox: '◼', capture: '▦' };
   // Glyphs of the entries that are not the first of their type.
-  var PRESET_GLYPH = { masthead: '▀ ', menu: '▶▌', lane: '█▁', share: '━─' };
+  var PRESET_GLYPH = { masthead: '▀ ', menu: '▌▌', lane: '█▁', share: '━─' };
 
   // presetOf says which palette entry an element is: a title bar and a
   // masthead are both headers, a menu is a list with the two-row band.

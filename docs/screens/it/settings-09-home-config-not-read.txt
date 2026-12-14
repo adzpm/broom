@@ -7,8 +7,8 @@
   Spazza via ciò che il tuo Mac non usa più.
   Nulla viene rimosso prima che tu l'abbia visto e abbia detto sì.
 
- ▶ 01  Pulizia dei file inutili
-       Cache, registri, Cestino, dati dei browser e resti dello sviluppo
+  01  Pulizia dei file inutili
+      Cache, registri, Cestino, dati dei browser e resti dello sviluppo
   02  Disinstalla applicazioni
   03  File grandi e vecchi
   04  File duplicati

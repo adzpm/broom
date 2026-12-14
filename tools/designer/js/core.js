@@ -480,22 +480,20 @@
           if (y >= ib.y + ib.h) return;
           var plain = function (s) { return parseMarkup(s, st).map(function (c) { return c.g; }).join(''); };
           if (i === cursor && el.props.cursorStyle === 'pill') {
-            p.text(ib.x + 1, y, '▶', style('hot'));
-            var text = fitChars(parseMarkup(escapeMarkup(' ' + plain(splitRight(item)[0]) + '  '), style('plain')), Math.max(ib.w - 4, 0));
-            p.grad(ib.x + 2, y, text.map(function (c) { return c.g; }).join(''), 0, true);
+            var text = fitChars(parseMarkup(escapeMarkup('  ' + plain(splitRight(item)[0]) + '  '), style('plain')), ib.w);
+            p.grad(ib.x, y, text.map(function (c) { return c.g; }).join(''), 0, true);
             return;
           }
           // An indented line under the cursor's item is its description:
           // the band goes on over it, in lighter type.
           if (i === cursor + 1 && el.props.cursorStyle === 'pill' && /^ {4}/.test(item)) {
-            var under = fitChars(parseMarkup(escapeMarkup(' ' + plain(item)), style('plain')), Math.max(ib.w - 4, 0));
-            p.grad(ib.x + 2, y, under.map(function (c) { return c.g; }).join(''), 0, true, true);
+            var under = fitChars(parseMarkup(escapeMarkup('  ' + plain(item)), style('plain')), ib.w);
+            p.grad(ib.x, y, under.map(function (c) { return c.g; }).join(''), 0, true, true);
             return;
           }
           if (i === cursor) {
             var row = listRow(el, item, st).map(function (c) { return c.g; }).join('');
             var line = fitChars(parseMarkup(escapeMarkup(row), style('plain')), ib.w).map(function (c) { return c.g; }).join('');
-            if (line.charAt(0) === ' ') line = THEME.pointer + line.slice(1);
             p.grad(ib.x, y, line, 0, true);
             return;
           }
@@ -670,7 +668,6 @@
         }
         if (P.focused) {
           var line = fitChars(parseMarkup(text, st), ib.w).map(function (c) { return c.g; }).join('');
-          if (line.charAt(0) === ' ') line = THEME.pointer + line.slice(1);
           p.grad(ib.x, ib.y, line, 0, true);
           return;
         }
@@ -1061,7 +1058,10 @@
         var alone = render({ cols: W, rows: H, elements: [el] }, { mode: mode });
         for (var vy = y; vy < Math.min(y + h, H); vy++) {
           for (var vx = x; vx < Math.min(x + w, W); vx++) {
-            if (alone.cells[vy * W + vx].ch !== grid.cells[vy * W + vx].ch) return null;
+            var drawn = alone.cells[vy * W + vx].ch, seen = grid.cells[vy * W + vx].ch;
+            // The pointer of a capture drawn for NO_COLOR is the
+            // band's: the designer draws the band alone.
+            if (drawn !== seen && !(seen === THEME.pointer && drawn === ' ' && type === 'list')) return null;
           }
         }
       }
@@ -1262,7 +1262,10 @@
       var colored = grid.cells.some(function (c) { return c.fg || c.reverse; });
       var isBand = bands >= W * 0.3 || (!colored && pointerAt >= 0 && pointerAt <= 1);
       if (!isBand) continue;
-      var pill = pointerAt === 1 && lrow[1].st === 'hot';
+      // The cursor of the main menu is a band of two rows: the item and
+      // its description under it, both in the band.
+      var next = ly + 1 < bottom ? rows[ly + 1] : [];
+      var pill = next.filter(function (c) { return c.st === 'band'; }).length >= W * 0.3;
       var y0 = ly, y1 = ly + 1;
       while (y0 - 1 >= top && !blank(y0 - 1) && !claimed[y0 - 1].some(Boolean)) y0--;
       while (y1 < bottom && !blank(y1) && !claimed[y1].some(Boolean)) y1++;
@@ -1292,13 +1295,13 @@
         }
         if (iy === ly) {
           var plain = rowText(irow).replace(/\s+$/, '');
-          if (pill) items.push(escapeMarkup(plain.slice(3)));
+          if (pill) items.push(escapeMarkup(plain.slice(2)));
           else items.push(aligned ? splitItem(escapeMarkup(' ' + plain.slice(1)), W) : escapeMarkup(' ' + plain.slice(1)));
           continue;
         }
         // The band of a pill goes on over the description under it.
         if (pill && iy === ly + 1 && irow[2] && irow[2].st === 'band') {
-          items.push(escapeMarkup(rowText(irow).replace(/\s+$/, '').slice(3)));
+          items.push(escapeMarkup(rowText(irow).replace(/\s+$/, '').slice(2)));
           continue;
         }
         var from = pill ? 2 : 0;

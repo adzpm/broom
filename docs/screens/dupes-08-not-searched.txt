@@ -9,7 +9,7 @@
  ·     ~/Documents/taxes/2025-return.pdf                          STAYS      0 B
  ◻     ~/Downloads/2025-return.pdf                                        1.8 MB
  ◻ ▾ Not searched                                               1 item       0 B
-▶·     ~/Documents/scans                                      NO ACCESS      0 B
+ ·     ~/Documents/scans                                      NO ACCESS      0 B
 ────────────────────────────────────────────────────────────────────────────────
   ~/Documents/scans
   No access. Grant Full Disk Access to your terminal in System Settings >

@@ -8,7 +8,7 @@
  · ▸ Hintergrundobjekte von Programmen                                  1 Objekt
  · ▸ Launch-Agents für alle Benutzer                                   2 Objekte
  · ▸ Launch-Daemons                                                    3 Objekte
-▶·   macOS selbst        5 AGENTS UND 3 DAEMONS UNTER /SYSTEM, NICHT AUFGELISTET
+ ·   macOS selbst        5 AGENTS UND 3 DAEMONS UNTER /SYSTEM, NICHT AUFGELISTET
 ────────────────────────────────────────────────────────────────────────────────
   macOS selbst
   Teil von macOS: 5 Agents und 3 Daemons unter /System, nicht aufgelistet. Sie

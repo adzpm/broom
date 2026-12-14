@@ -9,7 +9,7 @@
   ! ~/Library/Application Support/broom/config.json: okänd inställning i
   inställningarna: "exlude"
 
-▶   Språk                   ‹ Automatiskt (Svenska) ›
+    Språk                   ‹ Automatiskt (Svenska) ›
     Rörelse                 Automatiskt
     Stora filer: minst      100 MB
     Gamla filer: äldre än   1y

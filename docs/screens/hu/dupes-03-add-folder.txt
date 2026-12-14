@@ -5,7 +5,7 @@
   a helyén marad; a többit a Kukába lehet helyezni.
 
   ÁTVIZSGÁLANDÓ MAPPÁK
-▶ ~
+  ~
 
   Legkisebb fájl  1,0 MB és nagyobb   a - és a + módosítja
 

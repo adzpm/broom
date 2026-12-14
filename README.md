@@ -169,7 +169,7 @@ that is not a terminal never animates. The setting *Motion* (see
 Automatic also stops all motion when *Reduce motion* is on in the
 Accessibility settings of macOS; `BROOM_REDUCED_MOTION=1` wins over the
 setting. With `NO_COLOR` the cursor is a
-reversed band with a `▶`, and every state is a word or a shape, not only
+reversed band with a `▶` in its first cell (the band alone shows it with colors), and every state is a word or a shape, not only
 a color.
 
 A terminal of 80x24 is enough. From 30 rows (and on the main screen from
