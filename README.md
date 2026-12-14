@@ -992,6 +992,28 @@ a screen before it is built, open the screen designer,
 `tools/designer/index.html`, in a browser: see
 [docs/DESIGNER.md](docs/DESIGNER.md).
 
+### Releasing
+
+A release is made by pushing a tag. On `main`:
+
+```sh
+git tag -a v0.1.1 -m "broom 0.1.1"
+git push origin v0.1.1
+```
+
+The `release` workflow runs the checks (`check`, `macos`, `trivy`) and then
+[GoReleaser](https://goreleaser.com) (`.goreleaser.yaml`): it builds the
+universal macOS binary, creates the GitHub release with the archive and
+`checksums.txt` using the workflow's `GITHUB_TOKEN`, and commits the
+Homebrew cask to [adzpm/homebrew-tap](https://github.com/adzpm/homebrew-tap)
+over SSH. The push to the tap uses a deploy key with write access to that one
+repository; its private half is the `HOMEBREW_TAP_DEPLOY_KEY` Actions secret
+of this repository. If the secret is missing the workflow fails before it
+releases anything. A published tag is never moved: if a release fails, fix
+the cause and tag the next version. `task release:check` validates the
+GoReleaser config and `task snapshot` builds a local snapshot without
+publishing.
+
 ## License
 
 [MIT](LICENSE)

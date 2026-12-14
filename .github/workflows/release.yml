@@ -98,27 +98,24 @@ jobs:
           version: ${{ env.TASK_VERSION }}
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
-      # Publishing the cask needs HOMEBREW_TAP_TOKEN, a token with write
-      # access to adzpm/homebrew-tap. Without it the job releases nothing
-      # (a release without its cask would be worse) and says so.
-      - name: Check for the tap token
-        id: tap
+      # Fail early and loudly: a release without its cask would be worse
+      # than no release.
+      - name: Check for the tap deploy key
         env:
-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
         run: |
-          if [ -n "$HOMEBREW_TAP_TOKEN" ]; then
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::HOMEBREW_TAP_TOKEN is not set: nothing is released from CI"
+          if [ -z "$HOMEBREW_TAP_DEPLOY_KEY" ]; then
+            echo "::error::The HOMEBREW_TAP_DEPLOY_KEY secret is not set: the cask cannot be published to adzpm/homebrew-tap"
+            exit 1
           fi
 
-      # The release here, and the cask in adzpm/homebrew-tap.
-      - if: steps.tap.outputs.ok == 'true'
-        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+      # The release here (GITHUB_TOKEN), and the cask in adzpm/homebrew-tap
+      # (an SSH deploy key with write access to that repository only).
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           distribution: goreleaser
           version: ${{ env.GORELEASER_VERSION }}
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
