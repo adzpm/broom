@@ -974,10 +974,14 @@ task sandbox    # build a fixture home full of junk to try broom on
 
 `BROOM_SANDBOX=<dir> broom` runs against a fixture built by
 `scripts/sandbox.sh` instead of your home directory; the title bar says
-`sandbox`. `scripts/screens.sh` captures the text screens in
-[docs/screens](docs/screens) from a sandbox (`--lang ru` in Russian, into
-[docs/screens/ru](docs/screens/ru); `--lang en-XA` in a pseudo-language
-whose words are longer than any real one's), and `scripts/demo.tape`
+`sandbox`. `go test ./internal/screens` draws the screens in
+[docs/screens](docs/screens) again, from a sandbox and without a
+terminal, and fails on any difference from what is committed, for every
+language that has a folder there (`task screens:update` writes them;
+`-update -lang de` for one language; `en-XA` is a pseudo-language whose
+words are longer than any real one's). It takes seconds;
+`scripts/screens.sh` does the same in tmux, slowly, for the few screens
+a test cannot capture. `scripts/demo.tape`
 records the GIF above with [VHS](https://github.com/charmbracelet/vhs)
 (see the comment at its top). Tests never touch real data: inside a test binary the engine
 refuses any path outside the temporary directory.

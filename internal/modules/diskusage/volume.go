@@ -34,8 +34,13 @@ const apfsNote = "APFS: purgeable space and snapshots make these totals approxim
 	"without macOS frameworks, so it is not shown."
 
 // VolumeOf asks the system about the filesystem of path. It reads
-// nothing but the filesystem statistics.
-func VolumeOf(path string) (Volume, error) {
+// nothing but the filesystem statistics. It is a variable for the
+// captures of the screens, which must not change with the disk of the
+// machine they are made on.
+var VolumeOf = systemVolumeOf
+
+// systemVolumeOf is what VolumeOf is.
+func systemVolumeOf(path string) (Volume, error) {
 	var st unix.Statfs_t
 
 	err := unix.Statfs(path, &st)

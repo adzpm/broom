@@ -150,15 +150,28 @@ they are. Write them in ordinary case.
 ## Checking the layout
 
 ```sh
-scripts/screens.sh --lang de            # every screen, into docs/screens/de/
-scripts/screens.sh --lang de settings   # only the screens whose name has "settings"
+go test ./internal/screens -update -lang de            # the screens whose layout depends on the words, into docs/screens/de/
+go test ./internal/screens -update -lang de -full      # every screen
+go test ./internal/screens -update -lang de -screen settings   # only the screens whose name has "settings"
+go test ./internal/screens -lang de                    # compare with what is committed
 ```
 
-`scripts/screens.sh` builds a sandbox (a fixture home, nothing of yours
-is touched), drives broom through every screen in tmux and saves each as
-text. Read them: a word cut short, a column pushed out of line, a
-sentence that runs off the screen. English goes to `docs/screens`,
-every other language to `docs/screens/<tag>`.
+The test builds a sandbox (a fixture home, nothing of yours is touched),
+drives broom through the screens in the process, without a terminal,
+and saves each as text: a language takes about ten seconds. Read them: a
+word cut short, a column pushed out of line, a sentence that runs off the
+screen. English goes to `docs/screens`, every other language to
+`docs/screens/<tag>`. Commit them with the translation: from then on the
+tests compare every screen of the language with its file, and fail on any
+difference, so that a change of layout or of a word shows in the pull
+request that makes it. (A screen is drawn at 80 by 24, and at other
+sizes where the layout calls for it; the sandbox is always the same, and
+so is the clock, so a capture is the same on every Mac.)
+
+`scripts/screens.sh --lang de` does the same in a real terminal (tmux),
+about eleven seconds a screen. It is needed only for the ten screens that
+are caught half way or mount a disk image (`scripts/screens.sh --lang de
+--terminal`); see [ARCHITECTURE.md](ARCHITECTURE.md#the-captures-of-the-screens).
 
 Two pseudo-languages exist for this check and for nothing else; they are
 not offered in the settings:
@@ -170,7 +183,7 @@ not offered in the settings:
 
 ```sh
 broom --lang en-XA
-scripts/screens.sh --lang en-XW
+go test ./internal/screens -update -lang en-XW -full   # to look at; delete docs/screens/en-XW after
 ```
 
 The tests render the main views in Russian and in both pseudo-languages

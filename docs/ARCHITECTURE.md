@@ -36,7 +36,8 @@ internal/shell         main screen, title bar, key hints, help overlay
 internal/settings      the settings screen
 internal/cli           command tree: scan, clean, rules, the interface
 scripts/sandbox.sh     builds a fixture home to try broom on
-scripts/screens.sh     captures docs/screens from a sandbox
+scripts/screens.sh     lists the screens of docs/screens; captures them in tmux (slow)
+internal/screens       captures docs/screens in the process, in seconds (tests only)
 ```
 
 Dependencies point one way: `i18n` knows nothing of the rest, and
@@ -1139,6 +1140,80 @@ The junk module's tests are the template (`internal/modules/junk/junk_test.go`):
 CI runs lint, vet and the tests on Linux, and the full suite once on macOS.
 Code that only makes sense on macOS belongs in a `_darwin.go` file with a
 Linux counterpart, as `internal/safedelete/rename_*.go` does.
+
+### The captures of the screens
+
+`docs/screens` holds what the interface draws: one text file per screen
+and language, 169 screens in English. They are tests. `go test
+./internal/screens` draws every screen again and fails on any difference
+from the committed file, for every language that has a folder in
+`docs/screens` (so a change of layout, or of a word, shows in the pull
+request that makes it); `-update` writes the files instead.
+
+```sh
+task screens                                        # compare, every language
+task screens:update                                 # write them
+go test ./internal/screens -update -lang de         # one language; a new one gets the layout screens
+go test ./internal/screens -update -lang de -full   # ... every screen
+go test ./internal/screens -screen settings         # screens with this in the name
+go test ./internal/screens -ansi /tmp/ans           # also the colors, for the designer (.ans)
+```
+
+(`BROOM_SCREENS_UPDATE=1`, `BROOM_SCREENS_LANG`, `BROOM_SCREENS_SCREEN`,
+`BROOM_SCREENS_ANSI` and `BROOM_SCREENS_FULL` do the same, for a command
+that runs the tests of every package.) A language is *full* when its folder
+has `02-review.txt`, and then has every screen; every other language has
+the 42 screens whose layout depends on its words: confirmations, wide
+screens, settings (`layout` in `internal/screens/sets_test.go`).
+
+How it works (`internal/screens`, all of it `_test.go` files):
+
+- `scripts/screens.sh --list` is the one list of screens: name, window,
+  what is done to the sandbox, the keys. The tests read it, so a new `shot`
+  there is a new capture, and the script still captures everything in tmux.
+- The real shell model (`cli.App.Shell`, the same wiring as `broom`) is
+  driven in the process. Keys are the bytes a terminal sends, decoded as
+  bubbletea decodes them. Commands run on goroutines of their own, as under
+  a program, and the model is drawn after every message. The window is a
+  `uv.ScreenBuffer` of the fixed size, drawn the way bubbletea's renderer
+  does it, so lines are cut and wide characters counted as on a terminal.
+- Nothing is slept. A key waits until the screen is no longer at work
+  (`shell.App.Working`: a scan, a check, a clean is done), and for the
+  quick commands it started (leaving a screen). Each screen runs in a
+  `testing/synctest` bubble: the clock stands still until every goroutine
+  waits, so timers (spinners, the blink of a cursor) neither delay nor
+  disturb a capture.
+- The sandbox (`scripts/sandbox.sh`) is built once per process and cloned
+  (APFS `clonefile`, a few milliseconds) for each screen; a screen that
+  changed nothing in it leaves it to the next. Hard links, which a clone
+  does not keep, are made again. It lives in `/tmp/bs.NNNN/s`, as when
+  `screens.sh` runs, so a path on a screen is as long as it was there, and is
+  written as `/sandbox`.
+- What would change from run to run is fixed: the clock of the interface
+  starts at 14 December 2026, 12:00 UTC and moves one second a key (so
+  "6.9y" and the time of a run are the same every year); the disk is 494 GB
+  with 163 GB free (`cli.WithVolume`, `diskusage.VolumeOf`); the files the
+  sandbox just made are dated just before that moment; a process number in
+  the name of a run is 12345. Sizes are what the disk holds for a file, and
+  APFS reserves ahead while it is busy (a file of 23.4 MB can hold 24 MB), so
+  a file that holds more than it needs is written again in one piece when the
+  sandbox is built (`trimAllocation`): the same sandbox is the same size on
+  every Mac, and under any load.
+- Languages go to a few processes (up to six, one sandbox each), longest
+  first; the tests of a language never depend on the others.
+- Tests only act inside the temporary directory (the guard of
+  `internal/safedelete`); the capture sets `TMPDIR=/tmp` for its process,
+  where its sandbox is. The guard stays as it is.
+
+What stays in `scripts/screens.sh --terminal`: the four screens that are
+caught half way, by timing (`18-scanning`, `large-02-scanning`,
+`diskusage/01-measuring`, `uninstall-30-checking`: their counts and times
+are those of the moment), and the six that mount a disk image inside the
+sandbox (`diskusage/12` to `17`). The tests neither write nor compare
+them. Run the script for them (`scripts/screens.sh --terminal`, with
+`--lang` for another language) when something that they show changed.
+The command line captures (`*-cli-*`, `uninstall-29-command-line`,
+`startup-33`, `startup-34`) are pasted by hand.
 
 ## Drawing a screen
 

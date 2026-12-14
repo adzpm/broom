@@ -131,6 +131,9 @@ type App struct {
 	// lang is the value of --lang: it wins over the setting, also when
 	// the settings screen changes that.
 	lang string
+	// volume tells the size and the free space of the volume a path is
+	// on, for the masthead; nil asks the system.
+	volume func(path string) (size, free int64)
 }
 
 // Option customizes an App.
@@ -155,6 +158,14 @@ func WithLocale(getenv func(string) string, languages []string) Option {
 		a.getenv = getenv
 		a.languages = func(env.Env) []string { return languages }
 	}
+}
+
+// WithVolume replaces what the masthead of the interface says about the
+// volume of the home folder: the size and the free space it reads from
+// the system otherwise. For captures of the screens, which must not
+// change with the disk of the machine they are made on.
+func WithVolume(volume func(path string) (size, free int64)) Option {
+	return func(a *App) { a.volume = volume }
 }
 
 // WithOutput redirects what the commands print.
@@ -299,9 +310,34 @@ func (a *App) Interface(ctx context.Context, cmd *cli.Command) error {
 		return ErrNotATerminal
 	}
 
-	s, err := a.session()
+	app, err := a.shell()
 	if err != nil {
 		return err
+	}
+
+	_, err = tea.NewProgram(app, tea.WithContext(ctx)).Run()
+
+	return err
+}
+
+// Shell builds the terminal interface without starting it, in the
+// language the run speaks (BROOM_LANG, the setting, the locale, ...),
+// for whoever drives it without a terminal: the captures of the
+// screens (internal/screens) do.
+func (a *App) Shell() (*shell.App, error) {
+	if err := a.setLanguage(""); err != nil {
+		return nil, err
+	}
+
+	return a.shell()
+}
+
+// shell builds the interface: the session, the motion, the hooks the
+// settings screen needs.
+func (a *App) shell() (*shell.App, error) {
+	s, err := a.session()
+	if err != nil {
+		return nil, err
 	}
 
 	deps := ui.Deps{Env: s.env, Config: s.cfg, Engine: s.engine, Dark: true}
@@ -314,11 +350,10 @@ func (a *App) Interface(ctx context.Context, cmd *cli.Command) error {
 		Speak:         func(setting string) string { return a.languageOf(a.lang, setting) },
 		Reload:        func(env.Env) config.Config { return a.reload() },
 		ReducedMotion: reduced,
+		Volume:        a.volume,
 	})
 
-	_, err = tea.NewProgram(app, tea.WithContext(ctx)).Run()
-
-	return err
+	return app, nil
 }
 
 // speakEarly chooses the language for the help, before the arguments
@@ -344,9 +379,13 @@ func (a *App) speakEarly() {
 // BROOM_LANG, the setting, the locale, the languages of macOS,
 // English.
 func (a *App) speak(ctx context.Context, cmd *cli.Command) (context.Context, error) {
-	flag := cmd.String(langFlag.Name)
+	return ctx, a.setLanguage(cmd.String(langFlag.Name))
+}
+
+// setLanguage chooses the language for the value of --lang.
+func (a *App) setLanguage(flag string) error {
 	if flag != "" && i18n.Match(flag) == "" {
-		return ctx, fmt.Errorf("%w: %q (%s)", ErrUnknownLanguage, flag, strings.Join(i18n.Available(), ", "))
+		return fmt.Errorf("%w: %q (%s)", ErrUnknownLanguage, flag, strings.Join(i18n.Available(), ", "))
 	}
 
 	a.lang = flag
@@ -362,7 +401,7 @@ func (a *App) speak(ctx context.Context, cmd *cli.Command) (context.Context, err
 	_ = i18n.Set(tag) // Detect only returns languages that have a catalog
 	ui.SetLanguage(tag)
 
-	return ctx, nil
+	return nil
 }
 
 // languageOf decides the language from --lang and the setting, and

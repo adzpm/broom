@@ -41,12 +41,22 @@ tasks:
   test:
     desc: Run all tests
     cmds:
-      - go test -timeout 120s {{.ROOT_DIR}}/...
+      - go test -timeout 300s {{.ROOT_DIR}}/...
+
+  screens:
+    desc: "Compare the screens in docs/screens with what broom draws now (macOS)"
+    cmds:
+      - go test -timeout 600s -count=1 {{.ROOT_DIR}}/internal/screens
+
+  screens:update:
+    desc: "Write docs/screens again, for every language that has captures (macOS)"
+    cmds:
+      - go test -timeout 600s -count=1 {{.ROOT_DIR}}/internal/screens -update
 
   cover:
     desc: Run tests with a coverage summary
     cmds:
-      - go test -timeout 120s -coverprofile={{.COVERAGE_FILE}} {{.ROOT_DIR}}/...
+      - go test -timeout 300s -coverprofile={{.COVERAGE_FILE}} {{.ROOT_DIR}}/...
       - go tool cover -func={{.COVERAGE_FILE}} | tail -1
 
   lint:

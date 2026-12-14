@@ -101,6 +101,14 @@ scripts/screens.sh --ansi tools/designer/captures 02-review   # one screen, or s
 go test ./tools/designer -update                             # writes js/captures.js and js/theme.js
 ```
 
+The same files come, in seconds and without tmux, from the tests that
+capture `docs/screens` (see
+[ARCHITECTURE.md](ARCHITECTURE.md#the-captures-of-the-screens)):
+
+```sh
+go test ./internal/screens -lang en -screen 02-review -ansi tools/designer/captures
+```
+
 The list of screens it opens with is `order` in
 `tools/designer/designer_test.go`. `js/theme.js` is the theme of broom as
 `internal/ui` makes it (its colors, the 64 steps of its gradient and the
