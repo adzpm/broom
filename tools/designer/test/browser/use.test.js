@@ -58,7 +58,19 @@ async function cell(x, y) {
 async function clickCell(x, y, opts) { const p = await cell(x, y); await pg.click(p.x, p.y, opts); }
 async function dblCell(x, y) { const p = await cell(x, y); await pg.dblclick(p.x, p.y); }
 async function tab(name) { await clickOn('#tabs .tab .name', name); await sleep(200); }
-async function saved() { await sleep(460); return pg.eval("JSON.parse(localStorage.getItem('broom-designer.doc'))"); }
+// saved is the design as the page keeps it, once it has written the last
+// change (it writes 400 ms after a change; a slow runner takes longer).
+async function saved() {
+  await sleep(460);
+  let last = await pg.eval("localStorage.getItem('broom-designer.doc')");
+  for (let i = 0; i < 12; i++) {
+    await sleep(250);
+    const now = await pg.eval("localStorage.getItem('broom-designer.doc')");
+    if (now === last) break;
+    last = now;
+  }
+  return JSON.parse(last);
+}
 const status = () => pg.eval("document.querySelector('#status-msg').textContent");
 const selection = () => pg.eval("[...document.querySelectorAll('#layers li.sel .name')].map((e) => e.textContent)");
 
