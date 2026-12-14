@@ -1,11 +1,14 @@
- EV      ~  KORUMALI ALAN                 ██ ██  ██                            …
- DİSK    494 GB içinde 149 GB boş        ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
- SON KEZ henüz yok                      ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
- AYAR    ~/Library/Application Sup…    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ EV      ~  KORUMALI ALAN                              ↑/k  yukarı    ?  yardım
+ DİSK    494 GB içinde 151 GB boş                      ↓/j  aşağı     q  çık
+ SON KEZ henüz yok                                     enter  aç
+ AYAR    ~/Library/Application Support/broom/confi…    s  ayarlar
+
+  Mac'inizin artık ihtiyaç duymadığı şeyleri süpürür.
+  Siz görüp onay vermeden hiçbir şey kaldırılmaz.
 
  ▶ 01  Artık temizliği
-      Önbellekler, günlükler, Çöp Sepeti, tarayıcı verileri ve geliştirici artı…
+       Önbellekler, günlükler, Çöp Sepeti, tarayıcı verileri ve geliştirici a…
   02  Uygulama kaldırma
   03  Büyük ve eski dosyalar
   04  Yinelenen dosyalar
@@ -19,6 +22,3 @@
   ! yapılandırmada bilinmeyen ayar: "exlude"
   ! Yapılandırmanın bir kısmı okunamadı: düzelene kadar komut satırı hiçbir şey…
 
-
-
-  ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

@@ -1,10 +1,10 @@
- ╱╱ broom   STARTUP ITEMS                      SANDBOX  24 items · read in 0.0s
+ BROOM   STARTUP ITEMS                         SANDBOX  24 ITEMS · READ IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶· ▾ Login items                                                         4 items
- ·     Example  ON
- ·     ExampleHelper  ON
- ·     Notes Plus  OFF IN SETTINGS
- ·     OldTool  BROKEN
+ ·     Example                                                                ON
+ ·     ExampleHelper                                                          ON
+ ·     Notes Plus                                                OFF IN SETTINGS
+ ·     OldTool                                                            BROKEN
 
 
 

@@ -1,6 +1,6 @@
- ╱╱ broom   GERİ AL                                 KORUMALI ALAN  1 çalıştırma
+ BROOM   GERİ AL                                    KORUMALI ALAN  1 ÇALIŞTIRMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◼ ▾ 2026-12-13 21:53:55 · uninstall                             1 öğe    4,1 MB
+▶◼ ▾ 2026-12-14 03:53:43 · uninstall                             1 öğe    4,1 MB
  ◼     /private/tmp/b…ions/Example Viewer.app                             4,1 MB
 
 
@@ -12,9 +12,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  2026-12-13 21:53:55 çalıştırması · uninstall
+  2026-12-14 03:53:43 çalıştırması · uninstall
   1 öğe Çöp Sepeti'ne taşındı, 4,1 MB. Hâlâ orada: 1 öğe, 4,1 MB.
-  20261213T175355.654166000Z-60167
+  20261213T235343.960615000Z-9096
 
 
 

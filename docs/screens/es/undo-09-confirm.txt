@@ -1,4 +1,4 @@
- ╱╱ broom   DESHACER                                         PRUEBAS  confirmar
+ BROOM   DESHACER                                            PRUEBAS  CONFIRMAR
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   RECUPERAR 1 ELEMENTO · ≈ 4,1 MB

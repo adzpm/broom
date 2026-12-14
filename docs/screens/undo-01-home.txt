@@ -1,8 +1,8 @@
- HOME     ~  SANDBOX                     ██ ██  ██
- VOLUME   163 GB free of 494 GB         ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LAST RUN none yet                     ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- CONFIG   none                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME     ~  SANDBOX                                     ↑/k  up        ?  help
+ VOLUME   150 GB free of 494 GB                          ↓/j  down      q  quit
+ LAST RUN none yet                                       enter  open
+ CONFIG   none                                           s  settings
 
   Sweeps what your Mac no longer needs.
   Nothing is removed before you have seen it and said yes.
@@ -14,11 +14,11 @@
   05  Startup items
   06  Disk usage
  ▶ 07  Undo
-      Put back what broom moved to the Trash
+       Put back what broom moved to the Trash
 
   Configuration: none
 
 
 
 
-  ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit
+

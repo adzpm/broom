@@ -299,7 +299,7 @@ func TestWhatAnOldFileProtectsStays(t *testing.T) {
 	f.open(config.Load(f.env))
 	f.press("down", "down", "down", "down", "enter")
 	assert.Contains(t, f.view(), "/opt/keep")
-	assert.Contains(t, f.view(), "OLD FILE")
+	assert.Regexp(t, `/opt/keep\s+OLD FILE  \n`, f.view(), "the badge stands at the right edge")
 
 	f.press("d")
 	assert.Contains(t, f.view(), "comes from the configuration file of an earlier version")

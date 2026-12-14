@@ -95,7 +95,7 @@ func (f *Flow) viewScanning() []string {
 		"",
 		f.headline(i18n.T("flow.scanning"), i18n.T("flow.nothing_changed")),
 		"",
-		margin + th.Lane(f.barWidth(), f.anim.scan.Pos, f.anim.seconds()),
+		margin + th.Lane(f.barWidth(), f.anim.scan.Pos),
 		"",
 	}
 	lines = append(lines, f.big(i18n.Bytes(int64(f.anim.bytes.Pos)))...)
@@ -532,7 +532,7 @@ func (f *Flow) viewChecking() []string {
 		"",
 		f.headline(i18n.N("flow.checking", f.checking.items), i18n.T("flow.nothing_changed")),
 		"",
-		margin + th.Lane(f.barWidth(), at, f.anim.seconds()),
+		margin + th.Lane(f.barWidth(), at),
 		"",
 		margin + th.Muted.Render(i18n.N("flow.looked_inside", f.checking.entries.Load())),
 		"",
@@ -548,7 +548,7 @@ func (f *Flow) viewCleaning() []string {
 		"",
 		f.headline(i18n.T("flow.cleaning"), i18n.T("flow.cleaning_stop")),
 		"",
-		margin + th.Lane(f.barWidth(), f.anim.clean.Pos, f.anim.seconds()),
+		margin + th.Lane(f.barWidth(), f.anim.clean.Pos),
 		"",
 	}
 	lines = append(lines, f.big(i18n.Bytes(int64(f.anim.freed.Pos)))...)

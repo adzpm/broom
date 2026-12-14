@@ -1,9 +1,9 @@
- ╱╱ broom   ВИДАЛЕННЯ › LOCKED TOOL              ПІСОЧНИЦЯ  перевірено за 0,0 с
+ BROOM   ВИДАЛЕННЯ › LOCKED TOOL                 ПІСОЧНИЦЯ  ПЕРЕВІРЕНО ЗА 0,0 С
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Locked Tool  ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА              1 елемент    4,1 КБ
- ·     Preferences/com.vendor.lockedtool.plist  ЛИШАЄТЬСЯ                 4,1 КБ
+▶◻ ▾ Locked Tool         ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА       1 елемент    4,1 КБ
+ ·     Preferences/com.vendor.lockedtool.plist                ЛИШАЄТЬСЯ   4,1 КБ
  ◻ ▾ Потрібні права адміністратора, не видаляється           1 елемент    2,1 МБ
- ·     Locked Tool.app  ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА                     2,1 МБ
+ ·     Locked Tool.app                    ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА   2,1 МБ
 
 
 
@@ -13,10 +13,10 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · обережно · до Смітника
-  Locked Tool 3.1 · com.vendor.lockedtool · /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.h6zM/s/Applications/Locked Tool.app. You have no right to move it: it
-  belongs to another user, usually root. Finder can move it to the Trash, and
-  asks for the password.
+  Locked Tool 3.1 · com.vendor.lockedtool ·
+  /sandbox/Applications/Locked Tool.app. You have no right to move
+  it: it belongs to another user, usually root. Finder can move it to the Trash,
+  and asks for the password.
   Налаштування, входи й дані, що зберігаються в цих папках, зникнуть разом із
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 0 байтів   ВИБРАНО 0 З 2

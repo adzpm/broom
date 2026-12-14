@@ -242,9 +242,14 @@ func (s *Screen) viewExclusions(width, height int) []string {
 	band := s.exBand.Row(s.excluded)
 
 	for i, path := range s.cfg.Exclude {
-		text := ui.FitMiddle(core.Visible(s.env.Tilde(path)), textWidth(width)-4) //nolint:mnd // the badge's gap
+		room := textWidth(width) - 2 //nolint:mnd // the indent of the list
+		text := ui.FitMiddle(core.Visible(s.env.Tilde(path)), room)
+
+		// The badge stands at the right edge; the path gives way to it.
 		if slices.Contains(s.cfg.Inherited.Exclude, path) {
-			text += "  " + th.Label(i18n.T("settings.badge_old_file"), th.Muted)
+			badge := th.Label(i18n.T("settings.badge_old_file"), th.Muted)
+			text = ui.PadRight(ui.FitMiddle(core.Visible(s.env.Tilde(path)), room-ui.StringWidth(badge)-2), //nolint:mnd // a gap
+				room-ui.StringWidth(badge)) + badge
 		}
 
 		line := margin + "  " + text

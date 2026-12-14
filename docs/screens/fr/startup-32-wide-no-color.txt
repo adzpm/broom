@@ -1,12 +1,12 @@
- DOSSIER  ~  BAC À SABLE                                                         ██ ██  ██
- VOLUME   152 Go libres sur 494 Go                                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- DERNIER  aucun                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- EN COURS Éléments de démarrage · 24 éléments · lu en 0,0 s                   ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ DOSSIER  ~  BAC À SABLE                                                                   d  désactiver        ?  aide
+ VOLUME   145 Go libres sur 494 Go                                                         e  activer
+ DERNIER  aucun                                                                            x  retirer cassés
+ EN COURS Éléments de démarrage · 24 éléments · lu en 0,0 s                                enter  détails
  ◻ ▾ Vos agents de lancement                        1 élément│   com.example.cloud · agent de lancement pour tous les
- ·     com.example.cloud  ÉTIQUETTE EN DOUBLE                │   utilisateurs · en cours d'exécution (pid 4713)
- · ▾ Agents de lancement pour tous les utilisateurs 1 élément│   Exécute    /Library/Application Support/Example/cloud
-▶·     com.example.cloud  EN COURS D'EXÉCUTION               │   Par        non signé
+ ·     com.example.cloud                  ÉTIQUETTE EN DOUBLE│   utilisateurs · en cours d'exécution (pid 4713)
+ · ▾ Agents de lancement pour tous les utilis…      1 élément│   Exécute    /Library/Application Support/Example/cloud
+▶·     com.example.cloud                 EN COURS D'EXÉCUTION│   Par        non signé
                                                              │   Quand      à la connexion
                                                              │   Fichier    /Library/LaunchAgents/com.example.cloud.pli
                                                              │              st
@@ -30,7 +30,7 @@
                                                              │
                                                              │
                                                              │
+                                                             │
+                                                             │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  14 à vous · 4 d'ouverture · 1 dans des apps · 2 agents globaux · 3 démons   filtre : example.cloud (échap l'efface)
-
-  d  désactiver   e  activer   x  retirer cassés   enter  détails   ?  aide

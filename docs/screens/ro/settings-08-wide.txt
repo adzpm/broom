@@ -1,8 +1,8 @@
- ACASĂ  ~  SANDBOX                  ↑/k  sus        ?  ajutor                    ██ ██  ██
- VOLUM  147 GB libere din 494 GB    ↓/j  jos                                    ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ULTIMA încă nu                     ←/→  schimbă                               ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ACUM   Setări ·                    esc  înapoi                               ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ ACASĂ  ~  SANDBOX                                                                            ↑/k  sus        ?  ajutor
+ VOLUM  150 GB libere din 494 GB                                                              ↓/j  jos
+ ULTIMA încă nu                                                                               ←/→  schimbă
+ ACUM   Setări ·                                                                              esc  înapoi
 
   SETĂRI
   Salvat în ~/Library/Application Support/broom/config.json

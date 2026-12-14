@@ -1,8 +1,8 @@
- DOSSIER  ~  BAC À SABLE              ↑/k  haut       ?  aide                    ██ ██  ██
- VOLUME   151 Go libres sur 494 Go    ↓/j  bas                                  ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- DERNIER  aucun                       ←/→  changer                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- EN COURS Réglages ·                  esc  retour                             ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ DOSSIER  ~  BAC À SABLE                                                                        ↑/k  haut       ?  aide
+ VOLUME   150 Go libres sur 494 Go                                                              ↓/j  bas
+ DERNIER  aucun                                                                                 ←/→  changer
+ EN COURS Réglages ·                                                                            esc  retour
 
   RÉGLAGES
   Enregistré dans ~/Library/Application Support/broom/config.json

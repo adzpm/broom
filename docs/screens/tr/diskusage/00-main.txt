@@ -1,8 +1,8 @@
- EV      ~  KORUMALI ALAN                ██ ██  ██
- DİSK    494 GB içinde 145 GB boş       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- SON KEZ henüz yok                     ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AYAR    yok                          ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ EV      ~  KORUMALI ALAN                              ↑/k  yukarı    ?  yardım
+ DİSK    494 GB içinde 147 GB boş                      ↓/j  aşağı     q  çık
+ SON KEZ henüz yok                                     enter  aç
+ AYAR    yok                                           s  ayarlar
 
   Mac'inizin artık ihtiyaç duymadığı şeyleri süpürür.
   Siz görüp onay vermeden hiçbir şey kaldırılmaz.
@@ -13,7 +13,7 @@
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri
  ▶ 06  Disk kullanımı
-      Alanı neyin kapladığı, klasör klasör; seçtiklerinizi Çöp Sepeti'ne taşıyın
+       Alanı neyin kapladığı, klasör klasör; seçtiklerinizi Çöp Sepeti'ne taş…
   07  Geri al
 
   Yapılandırma: yok
@@ -21,4 +21,4 @@
 
 
 
-  ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık
+

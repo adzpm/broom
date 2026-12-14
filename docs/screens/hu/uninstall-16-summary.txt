@@ -1,4 +1,4 @@
- ╱╱ broom   ELTÁVOLÍTÁS › EXAMPLE EDITOR                         HOMOKOZÓ  kész
+ BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR                            HOMOKOZÓ  KÉSZ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   KÉSZ · ≈ 32 MB a Kukába
@@ -12,7 +12,7 @@
   oda tett, amíg még ott van.
 
   Most a Kukában:
-    /sandbox/Applications/Example Editor…
+    /sandbox/Applications/Example Editor.app
     ~/Library/Application Support/com.example.editor.helper
     ~/Library/Caches/com.example.editor
     ~/Library/Caches/com.example.editor.ShipIt

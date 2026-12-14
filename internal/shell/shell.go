@@ -68,7 +68,7 @@ type App struct {
 	screen        ui.Screen // nil on the main screen
 	help          bool
 
-	// look is what moves: the clock, the cursor, the logo.
+	// look is what moves: the clock, the cursor, the band.
 	look look
 
 	hooks Hooks
@@ -89,7 +89,7 @@ func New(modules []module.Module, deps ui.Deps) *App {
 func (a *App) SetHooks(h Hooks) { a.hooks = h }
 
 // Init asks the terminal for its background color, so the theme can
-// follow it, reads what the masthead shows, and lets the logo greet.
+// follow it, and reads what the masthead shows.
 func (a *App) Init() tea.Cmd {
 	return tea.Batch(tea.RequestBackgroundColor, a.loadFacts(), a.look.clock.Want(a.activity()))
 }

@@ -1,4 +1,4 @@
- ╱╱ broom   UNINSTALL › EXAMPLE EDITOR                 SANDBOX  scanned in 0.0s
+ BROOM   UNINSTALL › EXAMPLE EDITOR                    SANDBOX  SCANNED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◼ ▾ Example Editor                                             1 item    5.2 MB
 ▶◼     Caches/com.example.editor.ShipIt                                   5.2 MB

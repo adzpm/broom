@@ -1,6 +1,6 @@
- ╱╱ broom   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKA… HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+ BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMA… HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ com.gone.painter  NÉZZE MEG                                3 elem    6,9 MB
+ ◻ ▾ com.gone.painter                             NÉZZE MEG     3 elem    6,9 MB
  ◻     Application Support/com.gone.painter                               4,9 MB
 ▶◻     Caches/com.gone.painter                                            1,9 MB
  ◻     Preferences/com.gone.painter.plist                                 4,1 kB

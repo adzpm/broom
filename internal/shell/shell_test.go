@@ -118,6 +118,14 @@ func text(app *App) string {
 	return ansi.Strip(app.View().Content)
 }
 
+// hasMasthead reports whether a screen has the masthead: a line of air
+// on top, and no brand rule under a title bar.
+func hasMasthead(view string) bool {
+	lines := strings.Split(view, "\n")
+
+	return len(lines) > 1 && strings.TrimSpace(lines[0]) == "" && !strings.HasPrefix(lines[1], "▀")
+}
+
 func quits(cmd tea.Cmd) bool {
 	if cmd == nil {
 		return false
@@ -132,7 +140,7 @@ func TestHomeListsTheModules(t *testing.T) {
 	app, _ := newApp(t)
 	view := text(app)
 
-	assert.Contains(t, view, "██", "the masthead has the logo")
+	assert.True(t, hasMasthead(view), "the main screen has the masthead")
 	assert.Contains(t, view, "▶ 01  First module", "the chosen module is marked, not only colored")
 	assert.Contains(t, view, "Does one thing", "with what it does under it")
 	assert.Contains(t, view, "  02  Second module")
@@ -163,8 +171,8 @@ func TestOpenAndCloseAModule(t *testing.T) {
 	require.True(t, screen.initialized)
 
 	view := text(app)
-	assert.Contains(t, view, "╱╱ broom   FAKE MODULE", "a screen's title is a heading of the title bar")
-	assert.Contains(t, view, "idle")
+	assert.Contains(t, view, " BROOM   FAKE MODULE", "a screen's title is a heading of the title bar")
+	assert.Contains(t, view, "IDLE", "everything in the title bar is in capitals")
 	assert.Contains(t, view, "fake screen body")
 	assert.Regexp(t, `x\s+do the thing`, view)
 	assert.Regexp(t, `\?\s+help`, view)

@@ -52,7 +52,7 @@ func TestAnApplicationLockedInFinderSaysSo(t *testing.T) {
 
 	d.keys("enter")
 	view := d.view()
-	assert.Contains(t, view, "Editor  LOCKED IN FINDER")
+	assert.Regexp(t, `Editor\s+LOCKED IN FINDER`, view)
 	assert.Regexp(t, ` · +Editor\.app +STAYS`, view)
 	assert.Contains(t, view, "SELECTED 0 OF 2")
 

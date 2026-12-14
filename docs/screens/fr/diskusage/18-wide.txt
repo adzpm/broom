@@ -1,8 +1,8 @@
- DOSSIER  ~  BAC À SABLE                                                         ██ ██  ██
- VOLUME   153 Go libres sur 494 Go                                              ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- DERNIER  aucun                                                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- EN COURS Utilisation du disque · mesuré en 0,0 s                             ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ DOSSIER  ~  BAC À SABLE                                                               enter  ouvrir dossier    ?  aide
+ VOLUME   150 Go libres sur 494 Go                                                     ⌫  dossier parent
+ DERNIER  aucun                                                                        t  à la Corbeille
+ EN COURS Utilisation du disque · mesuré en 0,0 s                                      s  trier
  ~
   1,3 Go  · 341 éléments · triés par taille
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -28,9 +28,9 @@
 
 
 
+
+
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  8 éléments · entrée l'ouvre
- Volume : 494 Go, 343 Go utilisés, 151 Go disponibles (apfs)
+ Volume : 494 Go, 345 Go utilisés, 150 Go disponibles (apfs)
  APFS : totaux approximatifs. L'espace purgeable et les snapshots ne sont pas affichés.
-
-  enter  ouvrir dossier   ⌫  dossier parent   t  à la Corbeille   s  trier   ?  aide

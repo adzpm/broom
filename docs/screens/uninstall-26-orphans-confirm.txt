@@ -1,4 +1,4 @@
- ╱╱ broom   UNINSTALL › LEFTOVERS OF REMOVED APPS              SANDBOX  confirm
+ BROOM   UNINSTALL › LEFTOVERS OF REMOVED APPS                 SANDBOX  CONFIRM
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   CLEAN 1 ITEM · ≈ 4.9 MB

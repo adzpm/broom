@@ -1,10 +1,10 @@
- INÍCIO     ~  SIMULADO                y  sim, restaurar                                             ██ ██  ██
- VOLUME     154 GB livres de 494 GB    n/esc  voltar                                                ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ ainda não                  b  deixar no Lixo                                           ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AGORA      Desfazer · confirmar       ?  ajuda                                                   ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  RESTAURAR 2 ITENS · ≈ 18 MB
+ INÍCIO     ~  SIMULADO                                                                                                   y  sim, restaurar
+ VOLUME     146 GB livres de 494 GB                                                                                       n/esc  voltar
+ ÚLTIMA VEZ ainda não                                                                                                     b  deixar no Lixo
+ AGORA      Desfazer · confirmar                                                                                          ?  ajuda
+
+  RESTAURAR 3 ITENS · ≈ 19 MB
   ! 1 item tem agora outra coisa no caminho original e será colocado ao lado, com um novo nome. Pressione b para deixá-lo no Lixo.
   ! 1 pasta não existe mais e será criada de novo: ~/Library/Developer/Xcode/Archives
 

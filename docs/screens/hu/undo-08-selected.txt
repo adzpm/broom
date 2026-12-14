@@ -1,6 +1,6 @@
- ╱╱ broom   VISSZAVONÁS                                    HOMOKOZÓ  1 futtatás
+ BROOM   VISSZAVONÁS                                       HOMOKOZÓ  1 FUTTATÁS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◼ ▾ 2026-12-13 21:53:55 · uninstall                            1 elem    4,1 MB
+▶◼ ▾ 2026-12-14 03:24:52 · uninstall                            1 elem    4,1 MB
  ◼     /private/tmp/b…ions/Example Viewer.app                             4,1 MB
 
 
@@ -12,9 +12,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  2026-12-13 21:53:55 futtatása · uninstall
+  2026-12-14 03:24:52 futtatása · uninstall
   A Kukába került: 1 elem, 4,1 MB. Még ott van: 1 elem, 4,1 MB.
-  20261213T175355.403424000Z-59869
+  20261213T232452.147800000Z-52230
 
 
 

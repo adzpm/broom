@@ -1,8 +1,8 @@
- ACASĂ  ~  SANDBOX                    enter  scanează iar                        ██ ██  ██
- VOLUM  146 GB libere din 494 GB      esc  înapoi                               ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ULTIMA încă nu                       ?  ajutor                                ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ACUM   Curățarea gunoiului · gata                                            ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ ACASĂ  ~  SANDBOX                                                                                  enter  scanează iar
+ VOLUM  146 GB libere din 494 GB                                                                    esc  înapoi
+ ULTIMA încă nu                                                                                     ?  ajutor
+ ACUM   Curățarea gunoiului · gata
 
   GATA · ≈ 83 MB eliberați
     █▀█ ▀▀█

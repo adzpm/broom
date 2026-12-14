@@ -31,7 +31,7 @@ internal/modules/dupes the duplicate finder: one copy of each set stays; own scr
 internal/modules/uninstall  the application uninstaller (rules written by its scan)
 internal/modules/startup
                        the startup items module: launch agents, login items
-internal/ui            theme, motion, logo, checkbox tree, Flow (scan/review/confirm/clean/summary)
+internal/ui            theme, motion, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, title bar, key hints, help overlay
 internal/settings      the settings screen
 internal/cli           command tree: scan, clean, rules, the interface
@@ -1153,6 +1153,9 @@ Every screen draws with `ui.Theme` (`ui.NewTheme(deps.Dark)`, rebuilt on
 - `Selected(line, width)` for the row under the cursor of a list of your
   own: a band in the brand gradient with a `▶`, which reads without color.
   A `ui.Tree` draws its cursor so itself.
+- A badge (`IN USE`, `CAUTION`, a status) stands at the right edge of its
+  row, against the sizes and counts when the row has them; the name gives
+  way to it. A `ui.Tree` places a `Node.Badge` so itself.
 - `Bar` and `Lane` for progress, `Big` for a size that matters, `Chip`,
   `KeyLine` and `Buttons` for keys and answers.
 - Measure text as it is seen, never with `len` or `%-10s`: `ui.Fit`,

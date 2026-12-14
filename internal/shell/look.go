@@ -18,16 +18,14 @@ const (
 	// (the drifting gradient) after the last key: then it stands still
 	// and costs nothing.
 	restAfter = 45 * time.Second
-	// greetTime is how long the logo's glint takes, when the interface opens.
-	greetTime = 900 * time.Millisecond
 	// arriveTime is how long the band of the chosen module takes to
 	// wipe in.
 	arriveTime = 450 * time.Millisecond
 	// Springs: the cursor glides; the free space fills slowly.
 	glideFreq, glideDamp = 16.0, 0.8
 	fillFreq, fillDamp   = 4.0, 1.0
-	// driftPeriod is how many seconds the gradient of the logo takes
-	// to drift once across.
+	// driftPeriod is how many seconds the gradient of the chosen
+	// module's band takes to drift once across.
 	driftPeriod = 7.0
 	// shimmerRate is how fast the rule under the title runs while
 	// work is going on.
@@ -41,7 +39,6 @@ type look struct {
 	lastKey time.Time
 	glide   ui.Spring
 	arrived ui.Pulse
-	greet   ui.Pulse
 	disk    ui.Spring
 	facts   facts
 }
@@ -54,7 +51,6 @@ func newLook() look {
 		glide:   ui.NewSpring(glideFreq, glideDamp, 0),
 		disk:    ui.NewSpring(fillFreq, fillDamp, 0),
 	}
-	l.greet.Start(greetTime)
 
 	return l
 }
@@ -79,7 +75,7 @@ func (a *App) activity() ui.Activity {
 	l := &a.look
 	level := ui.Still
 
-	if l.glide.Moving() || l.disk.Moving() || l.arrived.Running() || l.greet.Running() {
+	if l.glide.Moving() || l.disk.Moving() || l.arrived.Running() {
 		level = ui.Active
 	}
 
@@ -93,7 +89,7 @@ func (a *App) activity() ui.Activity {
 			level = max(level, ui.Ambient) // the rule shimmers
 		}
 	case !a.help && time.Since(l.lastKey) < restAfter:
-		level = max(level, ui.Ambient) // the logo drifts
+		level = max(level, ui.Ambient) // the band drifts
 	}
 
 	return level
@@ -113,8 +109,8 @@ func (a *App) busy() bool {
 	return a.screen.Busy()
 }
 
-// drift is the phase of the logo's gradient: it moves while the main
-// screen is alive and rests after.
+// drift is the phase of the gradient of the chosen module's band: it
+// moves while the main screen is alive and rests after.
 func (a *App) drift() float64 {
 	if !ui.Motion() {
 		return 0

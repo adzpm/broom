@@ -1,14 +1,14 @@
- ╱╱ broom   ОБЪЕКТЫ АВТОЗАПУСКА      ПЕСОЧНИЦА  24 объекта · прочитано за 0,0 с
+ BROOM   ОБЪЕКТЫ АВТОЗАПУСКА         ПЕСОЧНИЦА  24 ОБЪЕКТА · ПРОЧИТАНО ЗА 0,0 С
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◻ ▾ Ваши агенты запуска                                             14 объектов
- ◻     com.acme.backup  СЛОМАН
- ·     com.example.cloud  КОНФЛИКТ МЕТОК
- ◻     com.example.editor.sync  РАБОТАЕТ
- ◻     com.example.editor.updater  НЕ ЗАГРУЖЕН
- ◻     com.example.sync  ЗАГРУЖЕН
- ◻     com.example.updater  РАБОТАЕТ
- ◻     com.vendor.telemetry  ОТКЛЮЧЁН
- ·     leftover  НЕ ЧИТАЕТСЯ
+ ◻     com.acme.backup                                                    СЛОМАН
+ ·     com.example.cloud                                          КОНФЛИКТ МЕТОК
+ ◻     com.example.editor.sync                                          РАБОТАЕТ
+ ◻     com.example.editor.updater                                    НЕ ЗАГРУЖЕН
+ ◻     com.example.sync                                                 ЗАГРУЖЕН
+ ◻     com.example.updater                                              РАБОТАЕТ
+ ◻     com.vendor.telemetry                                             ОТКЛЮЧЁН
+ ·     leftover                                                      НЕ ЧИТАЕТСЯ
 ────────────────────────────────────────────────────────────────────────────────
   Ваши агенты запуска · 14 объектов
   Программы, которые launchd запускает для вас, из ~/Library/LaunchAgents. Они

@@ -1,20 +1,20 @@
- ╱╱ broom   ΔΙΠΛΟΤΥΠΑ ΑΡΧΕΙΑ                     ΔΟΚΙΜΑΣΤΙΚΟ  αναζήτηση σε 0,0δ
+ BROOM   ΔΙΠΛΟΤΥΠΑ ΑΡΧΕΙΑ                        ΔΟΚΙΜΑΣΤΙΚΟ  ΑΝΑΖΗΤΗΣΗ ΣΕ 0,0Δ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ trip-2024.mov · 3 αντίγραφα των 25 MB                  3 στοιχεία     49 MB
  ◻     ~/Desktop/old stuff/trip-2024 copy.mov                              25 MB
 ▶◻     ~/Downloads/trip-2024 (1).mov                                       25 MB
- ·     ~/Movies/trip-2024.mov  ΜΕΝΕΙ                                      0 byte
+ ·     ~/Movies/trip-2024.mov                                     ΜΕΝΕΙ   0 byte
  ◻ ▾ IMG_0412.heic · 5 αντίγραφα των 3,2 MB                 5 στοιχεία     13 MB
  ◻     ~/Documents/scans/IMG_0412.heic                                    3,2 MB
  ◻     ~/Downloads/IMG_0412.heic                                          3,2 MB
- ·     ~/Pictures/2023/IMG_0412.heic  ΜΕΝΕΙ                               0 byte
- ◻     ~/Pictures/favorites/IMG_0412.heic  ΔΙΑΦΟΡ. ΕΤΙΚΕΤΕΣ               3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                              ΜΕΝΕΙ   0 byte
+ ◻     ~/Pictures/favorites/IMG_0412.heic              ΔΙΑΦΟΡ. ΕΤΙΚΕΤΕΣ   3,2 MB
  ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
 ────────────────────────────────────────────────────────────────────────────────
   3 πανομοιότυπα αντίγραφα των 25 MB · η μετακίνηση των υπολοίπων ελευθερώνει…
              δημιουργία  τροποποίηση διαδρομή
-    περιττό  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
-  ▸ περιττό  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    περιττό  2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+  ▸ περιττό  2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
     μένει    2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 
 

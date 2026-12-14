@@ -1,7 +1,7 @@
- ╱╱ broom   UYGULAMA KALDIRMA                        KORUMALI ALAN  11 uygulama
+ BROOM   UYGULAMA KALDIRMA                           KORUMALI ALAN  11 UYGULAMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-  UYGULAMA              SÜRÜM            BOYUT  SON KULL.   DURUM
-▶ Safari                18.0                 —  —           MACOS'UN PARÇASI
+  UYGULAMA                  SÜRÜM            BOYUT  SON KULL.              DURUM
+▶ Safari                    18.0                 —  —           MACOS'UN PARÇASI
 
 
 
@@ -15,7 +15,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  /private/tmp/broom-i18n-tr-uk-…IR/s/Applications/Safari.app · com.apple.Safari
+  /sandbox/Applications/Safari.app · com.apple.Safari
   macOS'un parçası: sistem diskinde bulunur.
 
 ────────────────────────────────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
- ╱╱ broom   DISK USAGE                                SANDBOX  measured in 0.0s
+ BROOM   DISK USAGE                                   SANDBOX  MEASURED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  /sandbox/Volumes/BroomTestVol
   12 MB  · 4 items · sorted by size

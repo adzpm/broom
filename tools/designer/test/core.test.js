@@ -85,7 +85,7 @@ test('the frame of broom is recognized', () => {
   const home = C.importCapture(C.newDoc(), byName['01-home']);
   const head = home.elements.find((e) => e.type === 'header');
   assert.equal(head.props.variant, 'masthead');
-  assert.ok(head.props.logo);
+  assert.ok(head.props.keys.includes('enter'), 'the keys are in the masthead');
   const list = home.elements.find((e) => e.type === 'list');
   assert.equal(list.props.cursorStyle, 'pill');
 });
@@ -128,6 +128,19 @@ test('a file that is not a design is refused with a reason', () => {
   assert.throws(() => C.load({ format: 'broom-design', version: 99, screens: [] }), /newer/);
   assert.throws(() => C.load({ format: 'broom-design', version: 1, screens: [{ id: 's', cols: 80, rows: 24, elements: [{ id: 'a', type: 'nope', x: 0, y: 0, w: 1, h: 1 }] }] }), /type/);
   assert.throws(() => C.load({ format: 'broom-design', version: 1, screens: [{ id: 's', cols: 80, rows: 24, elements: [{ id: 'a', type: 'text', x: 0.5, y: 0, w: 1, h: 1 }] }] }), /whole number/);
+});
+
+test('a file of version 1 opens without its logo', () => {
+  const doc = C.load({ format: 'broom-design', version: 1, screens: [{ id: 's', name: 'x', cols: 80, rows: 24, elements: [
+    { id: 'a', type: 'logo', x: 30, y: 1, w: 42, h: 4, props: { phase: 0.2 } },
+    { id: 'b', type: 'header', x: 0, y: 0, w: 80, h: 5, props: { variant: 'masthead', logo: true, rule: true } },
+  ], comments: [{ id: 'c', anchor: { element: 'a' }, resolved: false, thread: [{ id: 'm', author: 'Ann', text: 'No logo', at: '2026-12-13T10:00:00Z' }] }] }] });
+  assert.equal(doc.version, C.VERSION);
+  const els = doc.screens[0].elements;
+  assert.deepEqual(els.map((e) => e.type), ['header']);
+  assert.equal('logo' in els[0].props, false);
+  assert.deepEqual(doc.screens[0].comments[0].anchor, { x: 30, y: 1 }, 'a comment on the logo stays where it was');
+  assert.throws(() => C.load({ format: 'broom-design', version: 2, screens: [{ id: 's', cols: 80, rows: 24, elements: [{ id: 'a', type: 'logo', x: 0, y: 0, w: 1, h: 1 }] }] }), /type/);
 });
 
 test('a file may leave out what has a default', () => {

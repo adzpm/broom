@@ -1,10 +1,10 @@
- ╱╱ broom   YİNELENEN DOSYALAR                  KORUMALI ALAN  0,0 sn'de arandı
+ BROOM   YİNELENEN DOSYALAR                     KORUMALI ALAN  0,0 SN'DE ARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◧ ▾ IMG_0412.heic · 3,2 MB boyutunda 5 kopya                    5 öğe     13 MB
  ◼     ~/Documents/scans/IMG_0412.heic                                    3,2 MB
 ▶◼     ~/Downloads/IMG_0412.heic                                          3,2 MB
- ·     ~/Pictures/2023/IMG_0412.heic  KALIR                               0 bayt
- ◻     ~/Pictures/favorites/IMG_0412.heic  ETİKETLER FARKLI               3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                              KALIR   0 bayt
+ ◻     ~/Pictures/favorites/IMG_0412.heic              ETİKETLER FARKLI   3,2 MB
  ◼     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
 
 
@@ -13,11 +13,11 @@
 ────────────────────────────────────────────────────────────────────────────────
   3,2 MB boyutunda 5 aynı kopya · diğerlerini taşımak ≈ 13 MB boşaltır (tahmi…
            oluşturma   değiştirme  yol
-    fazla  2026-12-13  2026-12-13  ~/Documents/scans/IMG_0412.heic
-  ▸ fazla  2026-12-13  2026-12-13  ~/Downloads/IMG_0412.heic
+    fazla  2026-12-14  2026-12-14  ~/Documents/scans/IMG_0412.heic
+  ▸ fazla  2026-12-14  2026-12-14  ~/Downloads/IMG_0412.heic
     kalır  2024-01-15  2024-01-15  ~/Pictures/2023/IMG_0412.heic
-    fazla  2026-12-13  2026-12-13  ~/Pictures/favorites/IMG_0412.heic
-    fazla  2026-12-13  2026-12-13  ~/Pictures/unsorted/IMG_0412.heic
+    fazla  2026-12-14  2026-12-14  ~/Pictures/favorites/IMG_0412.heic
+    fazla  2026-12-14  2026-12-14  ~/Pictures/unsorted/IMG_0412.heic
 ────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   8 FAZLA KOPYADAN 7 SEÇİLDİ   filtre: img_0412 (esc temizler)
 

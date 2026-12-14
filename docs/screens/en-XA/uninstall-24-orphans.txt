@@ -1,8 +1,8 @@
- ╱╱ broom   ÛÑÍÑŠŢÁĹĹ~~~~ › ĹÉƑŢÖṼÉŔŠ~~~~ ÖƑ~… ŠÁÑĐɃÖẊ~~~  šçáññéđ~~~ íñ~ 0.0š~
+ BROOM   ÛÑÍÑŠŢÁĹĹ~~~~ › ĹÉƑŢÖṼÉŔŠ~~~~ ÖƑ~ ŔÉ… ŠÁÑĐɃÖẊ~~~  ŠÇÁÑÑÉĐ~~~ ÍÑ~ 0.0Š~
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ com.spotify.client  ÇĤÉÇĶ~~ ƑÍŔŠŢ~~                      1 íţéɱ~~    12 ṀƁ~
+▶◻ ▾ com.spotify.client                  ÇĤÉÇĶ~~ ƑÍŔŠŢ~~      1 íţéɱ~~    12 ṀƁ~
  ◻     Caches/com.spotify.client                                          12 ṀƁ~
- ◻ ▾ com.gone.painter  ÇĤÉÇĶ~~ ƑÍŔŠŢ~~                       3 íţéɱš~~   6.9 ṀƁ~
+ ◻ ▾ com.gone.painter                    ÇĤÉÇĶ~~ ƑÍŔŠŢ~~     3 íţéɱš~~   6.9 ṀƁ~
  ◻     Application Support/com.gone.painter                              4.9 ṀƁ~
  ◻     Caches/com.gone.painter                                           1.9 ṀƁ~
  ◻     Preferences/com.gone.painter.plist                                4.1 ķƁ~

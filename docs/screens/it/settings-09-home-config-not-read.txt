@@ -1,11 +1,14 @@
- HOME    ~  SANDBOX                       ██ ██  ██                            …
- VOLUME  156 GB liberi su 494 GB         ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
- ULTIMA  ancora no                      ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
- CONFIG. ~/Library/Application Sup…    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME    ~  SANDBOX                                 ↑/k  su            ?  aiuto
+ VOLUME  150 GB liberi su 494 GB                    ↓/j  giù           q  esci
+ ULTIMA  ancora no                                  enter  apri
+ CONFIG. ~/Library/Application Support/broom/co…    s  impostazioni
+
+  Spazza via ciò che il tuo Mac non usa più.
+  Nulla viene rimosso prima che tu l'abbia visto e abbia detto sì.
 
  ▶ 01  Pulizia dei file inutili
-      Cache, registri, Cestino, dati dei browser e resti dello sviluppo
+       Cache, registri, Cestino, dati dei browser e resti dello sviluppo
   02  Disinstalla applicazioni
   03  File grandi e vecchi
   04  File duplicati
@@ -19,6 +22,3 @@
   ! impostazione sconosciuta nella configurazione: "exlude"
   ! Una parte della configurazione non è stata letta: la riga di comando non ri…
 
-
-
-  ↑/k  su   ↓/j  giù   enter  apri   s  impostazioni   ?  aiuto   q  esci

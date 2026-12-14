@@ -1,11 +1,11 @@
- ╱╱ broom   ARQUIVOS DUPLICADOS                             SIMULADO  confirmar
+ BROOM   ARQUIVOS DUPLICADOS                                SIMULADO  CONFIRMAR
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   MOVER 7 CÓPIAS EXTRAS PARA O LIXO · ≈ 66 MB
   Uma cópia de cada um fica onde está. Logo antes de mover uma cópia, ela é
   comparada de novo, byte a byte, com a que fica.
 
-  fica                  ~/Pictures/2023/IMG_0412.heic
+  fica               ~/Pictures/2023/IMG_0412.heic
   p/ Lixo    3,2 MB  ~/Documents/scans/IMG_0412.heic
   p/ Lixo    3,2 MB  ~/Downloads/IMG_0412.heic
   p/ Lixo    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic

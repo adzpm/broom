@@ -1,8 +1,8 @@
- ╱╱ broom   SZEMÉT ELTAKARÍTÁSA              HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+ BROOM   SZEMÉT ELTAKARÍTÁSA                 HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Rendszerszemét                                             1 elem    1,3 MB
  ◻   ▾ Alkalmazások gyorsítótárai                               1 elem    1,3 MB
-▶◻       sometool  NÉZZE MEG                                              1,3 MB
+▶◻       sometool                                             NÉZZE MEG   1,3 MB
 
 
 

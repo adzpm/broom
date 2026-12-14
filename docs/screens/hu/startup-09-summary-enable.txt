@@ -1,15 +1,15 @@
- ╱╱ broom   INDÍTÁSI ELEMEK                                      HOMOKOZÓ  kész
+ BROOM   INDÍTÁSI ELEMEK                                         HOMOKOZÓ  KÉSZ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   KÉSZ · 1 indítóügynök engedélyezve
 
   ok  com.example.updater  enabled és betöltve
       lefutott: launchctl enable gui/501/com.example.updater
-      lefutott: launchctl bootstrap gui/501 /private/tmp/broom-i18n-tr-uk-el
-        -hu/w/bs.MHQ5/s/Users/sandbox/Library/LaunchAgents/com.example.updater
-        .plist
+      lefutott: launchctl bootstrap gui/501 /sandbox/Users/san
+        dbox/Library/LaunchAgents/com.example.updater.plist
 
   Napló: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

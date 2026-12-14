@@ -1,7 +1,7 @@
- ╱╱ broom   ВИДАЛЕННЯ › EXAMPLE EDITOR           ПІСОЧНИЦЯ  перевірено за 0,0 с
+ BROOM   ВИДАЛЕННЯ › EXAMPLE EDITOR              ПІСОЧНИЦЯ  ПЕРЕВІРЕНО ЗА 0,0 С
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Потрібні права адміністратора, не видаляється           1 елемент    4,1 КБ
-▶·     /Library/LaunchDaemons/com.example.editor.daemon.plist  ПОТРІБН…   4,1 КБ
+▶·     /Library/LaunchDaemons/com.examp…  ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА   4,1 КБ
 
 
 
@@ -13,11 +13,11 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Системні залишки та заблоковані програми · обережно · не видаляється
-  /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.h6zM/s/Library/LaunchDaemons/com.example.editor.daemon.plist
+  /sandbox/Library/LaunchDaemons/com.example.editor.daemon.plist
   broom не використовує права адміністратора: нічого з цього не видаляється.
   Його назва починається з ідентифікатора пакета com.example.editor. It is in a
   system-wide folder, which needs administrator rights. broom does not use them.
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 МБ   ВИБРАНО 15 З 21   фільтр: daemon (esc скидає)
 

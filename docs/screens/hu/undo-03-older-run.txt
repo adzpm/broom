@@ -1,10 +1,10 @@
- ╱╱ broom   VISSZAVONÁS                                    HOMOKOZÓ  1 futtatás
+ BROOM   VISSZAVONÁS                                       HOMOKOZÓ  1 FUTTATÁS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ 2026-12-13 21:55:48 · junk                                 2 elem    3,5 MB
+ ◻ ▾ 2026-12-14 03:26:02 · junk                                 2 elem    3,5 MB
  ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2,6 MB
- ◻     ~/.m2/repository/org  AZ ÚTVONAL FOGLALT                           922 kB
-▶◻ ▾ Véglegesen törölve  NEM ÁLLÍTHATÓ VISSZA                  21 elem     83 MB
- ◻   ▸ 2026-12-13 21:55:48 · junk                              21 elem     83 MB
+ ◻     ~/.m2/repository/org                          AZ ÚTVONAL FOGLALT   922 kB
+▶◻ ▾ Véglegesen törölve                NEM ÁLLÍTHATÓ VISSZA    21 elem     83 MB
+ ◻   ▸ 2026-12-14 03:26:02 · junk                              21 elem     83 MB
 
 
 

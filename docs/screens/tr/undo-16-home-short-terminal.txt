@@ -1,11 +1,11 @@
- ╱╱ broom                                                       KORUMALI ALAN
+ BROOM                                                          KORUMALI ALAN
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   04  Yinelenen dosyalar                                         ↑ 3 tane daha
   05  Başlangıç öğeleri
   06  Disk kullanımı
  ▶ 07  Geri al
-      broom'un Çöp Sepeti'ne taşıdıklarını geri koyun
+       broom'un Çöp Sepeti'ne taşıdıklarını geri koyun
 
   Yapılandırma: yok
 

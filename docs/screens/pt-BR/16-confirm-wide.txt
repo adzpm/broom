@@ -1,8 +1,8 @@
- INÍCIO     ~  SIMULADO                    y  sim, limpar                        ██ ██  ██
- VOLUME     154 GB livres de 494 GB        n/esc  voltar                        ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ ainda não                      ?  ajuda                            ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AGORA      Limpeza de lixo · confirmar                                       ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ INÍCIO     ~  SIMULADO                                                                                  y  sim, limpar
+ VOLUME     150 GB livres de 494 GB                                                                      n/esc  voltar
+ ÚLTIMA VEZ ainda não                                                                                    ?  ajuda
+ AGORA      Limpeza de lixo · confirmar
 
   LIMPAR 21 ITENS · ≈ 83 MB
     █▀█ ▀▀█

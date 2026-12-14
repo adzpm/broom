@@ -5,7 +5,6 @@ import (
 	"slices"
 	"strings"
 	"sync"
-	"time"
 
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
@@ -373,7 +372,7 @@ func (s *Screen) scanningView(width, height int) []string {
 		margin + th.Heading(i18n.T("large.scanning")) + th.Muted.Render("   "+i18n.T("flow.nothing_changed")),
 		margin + th.Muted.Render(ui.Fit(i18n.T("large.files_matching", "describe", s.settings.Describe()), text)),
 		"",
-		margin + th.Lane(min(text, laneWidth), ratio(p.done, p.total), laneClock()),
+		margin + th.Lane(min(text, laneWidth), ratio(p.done, p.total)),
 		"",
 		margin + i18n.N("large.folders_read", p.total, "done", p.done, "found", i18n.N("large.files", p.found),
 			"size", i18n.Bytes(p.bytes)),
@@ -468,12 +467,6 @@ func (l *live) snapshot() live {
 
 // laneWidth is the widest the lane of the scan gets.
 const laneWidth = 72
-
-// laneClock is the time in seconds for the dust of the lane, which
-// needs nothing but a moment that moves.
-func laneClock() float64 {
-	return float64(time.Now().UnixMilli()) / float64(time.Second/time.Millisecond)
-}
 
 // ratio is done of total as a fraction, 0 while the total is unknown.
 func ratio(done, total int) float64 {

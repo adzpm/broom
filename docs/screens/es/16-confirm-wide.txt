@@ -1,8 +1,8 @@
- INICIO     ~  PRUEBAS                        y  sí, limpiar                     ██ ██  ██
- VOLUMEN    151 GB libres de 494 GB           n/esc  volver                     ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ aún no                            ?  ayuda                         ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AHORA      Limpieza de basura · confirmar                                    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ INICIO     ~  PRUEBAS                                                                                   y  sí, limpiar
+ VOLUMEN    150 GB libres de 494 GB                                                                      n/esc  volver
+ ÚLTIMA VEZ aún no                                                                                       ?  ayuda
+ AHORA      Limpieza de basura · confirmar
 
   LIMPIAR 21 ELEMENTOS · ≈ 83 MB
     █▀█ ▀▀█

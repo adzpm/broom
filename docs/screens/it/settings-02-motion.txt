@@ -1,11 +1,11 @@
- ╱╱ broom   IMPOSTAZIONI                                              SANDBOX
+ BROOM   IMPOSTAZIONI                                          SANDBOX  SALVATO
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   IMPOSTAZIONI
   Salvato in ~/Library/Application Support/broom/config.json
 
     Lingua                      Automatica (Italiano)
-▶   Animazione                  ‹ Automatica ›
+▶   Animazione                  ‹ Attiva ›
     File grandi: almeno         100 MB
     File vecchi: non usati da   1y
     File vecchi: almeno         10 MB

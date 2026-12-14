@@ -1,4 +1,4 @@
- ╱╱ broom   ÍTEMS DE INICIO                                  PRUEBAS  confirmar
+ BROOM   ÍTEMS DE INICIO                                     PRUEBAS  CONFIRMAR
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   DESACTIVAR 1 AGENTE DE LANZAMIENTO

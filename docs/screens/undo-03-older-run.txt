@@ -1,21 +1,21 @@
- ╱╱ broom   UNDO                                                SANDBOX  2 runs
+ BROOM   UNDO                                                   SANDBOX  2 RUNS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ 2026-12-13 18:06:12 · junk                                2 items     25 MB
+ ◻ ▾ 2026-12-14 03:01:20 · junk                                2 items     25 MB
  ◻     ~/Library/Appl…008030-000A51DA3C22802E                              15 MB
- ·     ~/Library/Appl…008030-001C29E82E38802E  NOT IN THE TRASH           9.2 MB
-▶◻ ▾ 2026-12-13 18:06:07 · junk                                2 items    3.5 MB
+ ·     ~/Library/Appl…008030-001C29E82E38802E          NOT IN THE TRASH   9.2 MB
+▶◻ ▾ 2026-12-14 03:01:14 · junk                                2 items    3.5 MB
  ◻     ~/Library/Deve…ode/Archives/2026-01-01                             2.6 MB
- ◻     ~/.m2/repository/org  PATH IS TAKEN                                922 kB
- ◻ ▸ Removed permanently  CANNOT BE RESTORED                  21 items     83 MB
+ ◻     ~/.m2/repository/org                               PATH IS TAKEN   922 kB
+ ◻ ▸ Removed permanently                CANNOT BE RESTORED    21 items     83 MB
 
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Run of 2026-12-13 18:06:07 · junk
+  Run of 2026-12-14 03:01:14 · junk
   Moved 2 items to the Trash, 3.5 MB. Still there: 2 items, 3.5 MB.
   21 items of this run went for good and cannot be restored.
-  20261213T140607.071114000Z-13026
+  20261213T230114.620838000Z-72545
 
 
 ────────────────────────────────────────────────────────────────────────────────

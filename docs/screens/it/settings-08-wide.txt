@@ -1,8 +1,8 @@
- HOME   ~  SANDBOX                 ↑/k  su          ?  aiuto                     ██ ██  ██
- VOLUME 145 GB liberi su 494 GB    ↓/j  giù                                     ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ULTIMA ancora no                  ←/→  cambia                                 ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ORA    Impostazioni ·             esc  indietro                              ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME   ~  SANDBOX                                                                            ↑/k  su          ?  aiuto
+ VOLUME 150 GB liberi su 494 GB                                                               ↓/j  giù
+ ULTIMA ancora no                                                                             ←/→  cambia
+ ORA    Impostazioni ·                                                                        esc  indietro
 
   IMPOSTAZIONI
   Salvato in ~/Library/Application Support/broom/config.json

@@ -97,7 +97,7 @@ func TestACopyWithOtherFinderTagsIsNotSelectedForTheUser(t *testing.T) {
 			x.on(x.report[1])
 
 			view := ansi.Strip(x.screen.View(160, 24))
-			assert.Contains(t, view, "~/Desktop/report copy.pdf  TAGS DIFFER")
+			assert.Regexp(t, `~/Desktop/report copy\.pdf\s+TAGS DIFFER`, view)
 			assert.Contains(t, view, "It has Finder tags or a comment that the copy that stays does not have")
 
 			// Not by "select every extra copy", not through its group, not
@@ -195,8 +195,8 @@ func TestACheckDoesNotOutliveTheMark(t *testing.T) {
 	x.on(x.report[2]).keys("enter")
 
 	view := ansi.Strip(x.screen.View(160, 24))
-	assert.Contains(t, view, "~/Desktop/report copy.pdf  TAGS DIFFER")
-	assert.Contains(t, view, "~/Documents/report.pdf  TAGS DIFFER")
+	assert.Regexp(t, `~/Desktop/report copy\.pdf\s+TAGS DIFFER`, view)
+	assert.Regexp(t, `~/Documents/report\.pdf\s+TAGS DIFFER`, view)
 
 	assert.NotContains(t, x.checked(), x.report[0])
 	assert.NotContains(t, x.checked(), x.report[1])

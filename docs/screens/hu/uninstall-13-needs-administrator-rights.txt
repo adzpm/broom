@@ -1,7 +1,7 @@
- ╱╱ broom   ELTÁVOLÍTÁS › EXAMPLE EDITOR     HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+ BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR        HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Rendszergazdai jog kell, nem törlődik                      1 elem    4,1 kB
-▶·     /Library/LaunchDaemons/com.example.editor.daemon.plist  RENDSZE…   4,1 kB
+▶·     /Library/LaunchDaemons/com.example.edi…  RENDSZERGAZDAI JOG KELL   4,1 kB
 
 
 
@@ -13,11 +13,11 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Rendszerszintű maradékok és zárolt alkalmazások · óvatosan · nem törlődik
-  /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.MHQ5/s/Library/LaunchDaemons/com.example.editor.daemon.plist
+  /sandbox/Library/LaunchDaemons/com.example.editor.daemon.plist
   A broom nem használ rendszergazdai jogot: ebből semmi sem törlődik.
   A neve a(z) com.example.editor. It is in a system-wide folder, which needs
   administrator rights. broom does not use them csomagazonosítóval kezdődik.
+
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: daemon (esc törli)
 

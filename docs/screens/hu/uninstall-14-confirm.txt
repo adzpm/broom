@@ -1,4 +1,4 @@
- ╱╱ broom   ELTÁVOLÍTÁS › EXAMPLE EDITOR                  HOMOKOZÓ  megerősítés
+ BROOM   ELTÁVOLÍTÁS › EXAMPLE EDITOR                     HOMOKOZÓ  MEGERŐSÍTÉS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   15 ELEM TÖRLÉSE · ≈ 32 MB
@@ -10,7 +10,7 @@
   ! Example Editor: Az ezekben a mappákban tárolt beállítások, bejelentkezések
     és adatok vele együtt eltűnnek.
 
-     22 MB  Kukába  /private/tmp/broom-i18…5/s/Applications/Example Editor.app
+     22 MB  Kukába  /sandbox/Applications/Example Editor.app
      41 kB  Kukába  ~/Library/Application Support/com.example.editor.helper
     2,5 MB  Kukába  ~/Library/Caches/com.example.editor
     5,2 MB  Kukába  ~/Library/Caches/com.example.editor.ShipIt

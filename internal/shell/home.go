@@ -14,9 +14,9 @@ const indent = "  "
 
 // homeLines draws the main screen into height rows: the introduction,
 // the modules, and the configuration in force. The chosen module is a
-// band in the brand gradient with its description under it; the others
-// take a row each. When that does not fit, the introduction goes, and
-// then the list scrolls with the cursor.
+// band in the brand gradient two rows high, its description in the
+// second; the others take a row each. When that does not fit, the
+// introduction goes, and then the list scrolls with the cursor.
 func (a *App) homeLines(height int) []string {
 	th := a.theme
 
@@ -90,8 +90,7 @@ func (a *App) moduleLines(rows int) []string {
 		lines = append(lines, line)
 
 		if i == a.cursor && len(lines) < rows {
-			under := ui.Fit(i18n.Text(info.Description), a.width-6) //nolint:mnd // under the title
-			lines = append(lines, "      "+th.Muted.Render(under))
+			lines = append(lines, a.bandUnder(i18n.Text(info.Description)))
 		}
 	}
 
@@ -100,21 +99,44 @@ func (a *App) moduleLines(rows int) []string {
 
 // band draws the chosen module: a pointer and a band in the brand
 // gradient that wipes in from the left when the cursor arrives, with a
-// small overshoot, and drifts with the logo.
+// small overshoot, and drifts slowly. The band goes on over
+// the description under it (bandUnder).
 func (a *App) band(num, title string) string {
 	th := a.theme
-	text := ui.Fit(" "+num+"  "+title+"  ", max(a.width-4, 0)) //nolint:mnd // margins and the pointer
-	width := ui.StringWidth(text)
+	text := ui.Fit(" "+num+"  "+title+"  ", a.bandWidth())
+
+	return " " + th.Hot.Render("▶") + th.Band(ui.Truncate(text, a.bandReach(), ""), a.drift())
+}
+
+// bandUnder is the second row of the chosen module's band: its
+// description, under the title, in lighter type.
+func (a *App) bandUnder(description string) string {
+	text := ui.Fit(bandTitleAt+description, a.bandWidth())
+
+	return "  " + a.theme.BandLight(ui.Truncate(text, a.bandReach(), ""), a.drift())
+}
+
+// bandTitleAt is how far into the band the title stands: after a
+// space, the number and a gap.
+const bandTitleAt = "     "
+
+// bandWidth is the width of the chosen module's band: the screen's,
+// less the margins and the pointer.
+func (a *App) bandWidth() int {
+	return max(a.width-4, 0) //nolint:mnd // margins and the pointer
+}
+
+// bandReach is how much of the band the wipe has drawn: all of it,
+// once the cursor has arrived. The number always shows.
+func (a *App) bandReach() int {
+	width := a.bandWidth()
 
 	reach := 1.0
 	if a.look.arrived.Running() {
 		reach = math.Min(ui.EaseOutBack(a.look.arrived.Progress()), 1)
 	}
 
-	// The number always shows, the title follows the wipe.
-	cut := min(max(int(math.Round(reach*float64(width))), ui.StringWidth(num)+3), width) //nolint:mnd // number and gap
-
-	return " " + th.Hot.Render("▶") + th.Band(ui.Truncate(text, cut, ""), a.drift())
+	return min(max(int(math.Round(reach*float64(width))), len(bandTitleAt)), width)
 }
 
 // more says, on the first and the last row of a list that scrolls,

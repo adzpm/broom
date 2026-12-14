@@ -1,4 +1,4 @@
- ╱╱ broom   KALDIR › NOTES PLUS                KORUMALI ALAN  0,0 sn'de tarandı
+ BROOM   KALDIR › NOTES PLUS                   KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◼ ▾ Notes Plus                                                  2 öğe    7,7 MB
  ◼     Notes Plus.app                                                     6,2 MB
@@ -13,9 +13,9 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Notes Plus · dikkat · Çöp Sepeti'ne taşınır
-  Notes Plus 2.0 · com.vendor.notesplus · /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.lAIR/s/Applications/Utilities/Notes Plus.app. App Store'dan; yeniden
-  kurabilir.
+  Notes Plus 2.0 · com.vendor.notesplus ·
+  /sandbox/Applications/Utilities/Notes Plus.app. App Store'dan;
+  yeniden kurabilir.
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
   ~/Library/Containers
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔

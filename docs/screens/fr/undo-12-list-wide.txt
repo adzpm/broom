@@ -1,13 +1,13 @@
- DOSSIER  ~  BAC À SABLE              space  cocher                              ██ ██  ██
- VOLUME   152 Go libres sur 494 Go    enter  déplier                            ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- DERNIER  aucun                       u  restaurer sélection                   ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- EN COURS Annuler · 1 exécution       ?  aide                                 ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◼ ▾ 2026-12-13 20:20:58 · uninstall                  1 élément    4,1 Mo│   Exécution du 2026-12-13 20:20:58 ·
+
+ DOSSIER  ~  BAC À SABLE                                                                         space  cocher
+ VOLUME   150 Go libres sur 494 Go                                                               enter  déplier
+ DERNIER  aucun                                                                                  u  restaurer sélection
+ EN COURS Annuler · 1 exécution                                                                  ?  aide
+▶◼ ▾ 2026-12-14 03:25:46 · uninstall                  1 élément    4,1 Mo│   Exécution du 2026-12-14 03:25:46 ·
  ◼     /private/tmp/b…ions/Example Viewer.app                      4,1 Mo│   uninstall
                                                                          │   1 élément mis à la Corbeille, 4,1 Mo.
                                                                          │   Toujours là : 1 élément, 4,1 Mo.
-                                                                         │   20261213T162058.043555000Z-47761
+                                                                         │   20261213T232546.102495000Z-65562
                                                                          │
                                                                          │
                                                                          │

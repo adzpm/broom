@@ -1,4 +1,4 @@
- ╱╱ broom   LEMEZHASZNÁLAT                      HOMOKOZÓ  megmérve 0,0 mp alatt
+ BROOM   LEMEZHASZNÁLAT                         HOMOKOZÓ  MEGMÉRVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ~ › Downloads
   348 MB  · 8 elem · rendezés: méret
@@ -18,7 +18,7 @@
 
 ────────────────────────────────────────────────────────────────────────────────
  Fájl · a t a Kukába helyezi
- Kötet: 494 GB, 349 GB használt, 146 GB elérhető (apfs)
+ Kötet: 494 GB, 345 GB használt, 150 GB elérhető (apfs)
  APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek …
 
   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  …

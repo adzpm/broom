@@ -1,11 +1,14 @@
- ACASĂ   ~  SANDBOX                       ██ ██  ██                            …
- VOLUM   141 GB libere din 494 GB        ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
- ULTIMA  încă nu                        ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
- CONFIG. ~/Library/Application Sup…    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ ACASĂ   ~  SANDBOX                                ↑/k  sus           ?  ajutor
+ VOLUM   151 GB libere din 494 GB                  ↓/j  jos           q  ieșire
+ ULTIMA  încă nu                                   enter  deschide
+ CONFIG. ~/Library/Application Support/broom/c…    s  setări
+
+  Mătură ce nu-i mai trebuie Mac-ului tău.
+  Nimic nu e șters înainte să vezi și să spui da.
 
  ▶ 01  Curățarea gunoiului
-      Cache-uri, jurnale, Coș, date de browser și resturi de dezvoltare
+       Cache-uri, jurnale, Coș, date de browser și resturi de dezvoltare
   02  Dezinstalează aplicații
   03  Fișiere mari și vechi
   04  Fișiere duplicate
@@ -19,6 +22,3 @@
   ! setare necunoscută în configurație: "exlude"
   ! O parte din configurație n-a putut fi citită: linia de comandă nu șterge ni…
 
-
-
-  ↑/k  sus   ↓/j  jos   enter  deschide   s  setări   ?  ajutor   q  ieșire

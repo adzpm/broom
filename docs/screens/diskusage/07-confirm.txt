@@ -1,4 +1,4 @@
- ╱╱ broom   DISK USAGE                                         SANDBOX  confirm
+ BROOM   DISK USAGE                                            SANDBOX  CONFIRM
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   CLEAN 1 ITEM · ≈ 157 MB

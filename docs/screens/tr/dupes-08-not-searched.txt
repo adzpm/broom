@@ -1,15 +1,15 @@
- ╱╱ broom   YİNELENEN DOSYALAR                  KORUMALI ALAN  0,0 sn'de arandı
+ BROOM   YİNELENEN DOSYALAR                     KORUMALI ALAN  0,0 SN'DE ARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻     ~/Pictures/favorites/IMG_0412.heic  ETİKETLER FARKLI               3,2 MB
+ ◻     ~/Pictures/favorites/IMG_0412.heic              ETİKETLER FARKLI   3,2 MB
  ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3,2 MB
  ◻ ▾ 01 intro (hard link).flac · 5,3 MB boyutunda 2 kopya        2 öğe    5,3 MB
- ·     ~/Music/01 intro (hard link).flac  KALIR                           0 bayt
+ ·     ~/Music/01 intro (hard link).flac                          KALIR   0 bayt
  ◻     ~/Music/album (backup)/01 intro.flac                               5,3 MB
  ◻ ▾ 2025-return.pdf · 1,8 MB boyutunda 2 kopya                  2 öğe    1,8 MB
- ·     ~/Documents/taxes/2025-return.pdf  KALIR                           0 bayt
+ ·     ~/Documents/taxes/2025-return.pdf                          KALIR   0 bayt
  ◻     ~/Downloads/2025-return.pdf                                        1,8 MB
  ◻ ▾ Aranmadı                                                    1 öğe    0 bayt
-▶·     ~/Documents/scans  ERİŞİM YOK                                      0 bayt
+▶·     ~/Documents/scans                                     ERİŞİM YOK   0 bayt
 ────────────────────────────────────────────────────────────────────────────────
   ~/Documents/scans
   Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam

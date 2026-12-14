@@ -1,16 +1,16 @@
- ╱╱ broom   ARTIK TEMİZLİĞİ                    KORUMALI ALAN  0,0 sn'de tarandı
+ BROOM   ARTIK TEMİZLİĞİ                       KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◻ ▾ Tarayıcılar                                                 6 öğe     10 MB
  ◻   ▾ Chrome önbelleği                                          2 öğe    9,0 MB
- ◻       Default  KULLANIMDA                                              8,2 MB
- ◻       Profile 1  KULLANIMDA                                            819 KB
- ◻   ▾ Chrome geçmişi  DİKKAT                                    2 öğe    934 KB
- ◻       Default/History  KULLANIMDA                                      922 KB
- ◻       Default/History-journal  KULLANIMDA                               12 KB
- ◻   ▾ Chrome çerezleri  DİKKAT                                  1 öğe    307 KB
- ◻       Default/Cookies  KULLANIMDA                                      307 KB
- ◻   ▾ Chrome oturumları  DİKKAT                                 1 öğe    205 KB
- ◻       Default/Sessions/Session_1  KULLANIMDA                           205 KB
+ ◻       Default                                             KULLANIMDA   8,2 MB
+ ◻       Profile 1                                           KULLANIMDA   819 KB
+ ◻   ▾ Chrome geçmişi                                 DİKKAT     2 öğe    934 KB
+ ◻       Default/History                                     KULLANIMDA   922 KB
+ ◻       Default/History-journal                             KULLANIMDA    12 KB
+ ◻   ▾ Chrome çerezleri                               DİKKAT     1 öğe    307 KB
+ ◻       Default/Cookies                                     KULLANIMDA   307 KB
+ ◻   ▾ Chrome oturumları                              DİKKAT     1 öğe    205 KB
+ ◻       Default/Sessions/Session_1                          KULLANIMDA   205 KB
 ────────────────────────────────────────────────────────────────────────────────
   Tarayıcılar
   9 öğe, 14 MB, 7 kural

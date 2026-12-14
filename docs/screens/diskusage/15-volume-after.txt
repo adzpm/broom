@@ -1,4 +1,4 @@
- ╱╱ broom   DISK USAGE                                            SANDBOX  done
+ BROOM   DISK USAGE                                               SANDBOX  DONE
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   DONE · ≈ 3.1 MB to the Trash

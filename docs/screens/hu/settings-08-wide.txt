@@ -1,8 +1,8 @@
- OTTHON   ~  HOMOKOZÓ                       ↑/k  fel          ?  súgó            ██ ██  ██
- KÖTET    145 GB szabad ennyiből: 494 GB    ↓/j  le                             ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LEGUTÓBB még nem volt                      ←/→  módosítás                     ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- MOST     Beállítások ·                     esc  vissza                       ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ OTTHON   ~  HOMOKOZÓ                                                                         ↑/k  fel          ?  súgó
+ KÖTET    150 GB szabad ennyiből: 494 GB                                                      ↓/j  le
+ LEGUTÓBB még nem volt                                                                        ←/→  módosítás
+ MOST     Beállítások ·                                                                       esc  vissza
 
   BEÁLLÍTÁSOK
   Elmentve ide: ~/Library/Application Support/broom/config.json

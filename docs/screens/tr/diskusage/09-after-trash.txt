@@ -1,12 +1,12 @@
- ╱╱ broom   DİSK KULLANIMI                                 KORUMALI ALAN  bitti
+ BROOM   DİSK KULLANIMI                                    KORUMALI ALAN  BİTTİ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  BİTTİ · ≈ 253 MB Çöp Sepeti'ne
+  BİTTİ · ≈ 252 MB Çöp Sepeti'ne
     ▀▀█ █▀▀ ▀▀█
-  ≈ █▀▀ ▀▀█  ▀█
+  ≈ █▀▀ ▀▀█ █▀▀
     ▀▀▀ ▀▀▀ ▀▀▀ MB
 
-  Çöp Sepeti'ne taşındı  1 öğe  ≈ 253 MB şimdi Çöp Sepeti'nde
+  Çöp Sepeti'ne taşındı  1 öğe  ≈ 252 MB şimdi Çöp Sepeti'nde
 
   Fikrinizi mi değiştirdiniz? broom undo, bu çalıştırmanın Çöp Sepeti'ne
   koyduklarını, hâlâ orada olduğu sürece geri taşır.

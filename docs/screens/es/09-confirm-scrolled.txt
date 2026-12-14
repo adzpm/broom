@@ -1,4 +1,4 @@
- ╱╱ broom   LIMPIEZA DE BASURA                               PRUEBAS  confirmar
+ BROOM   LIMPIEZA DE BASURA                                  PRUEBAS  CONFIRMAR
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   LIMPIAR 21 ELEMENTOS · ≈ 83 MB

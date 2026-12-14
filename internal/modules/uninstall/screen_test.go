@@ -359,7 +359,7 @@ func TestARunningApplicationCanBeLookedAtAndNotRemoved(t *testing.T) {
 	d.keys("enter")
 
 	view := d.view()
-	assert.Contains(t, view, "Browser  RUNNING: QUIT IT FIRST")
+	assert.Regexp(t, `Browser\s+RUNNING: QUIT IT FIRST`, view)
 	assert.Regexp(t, ` · +Browser\.app +IN USE`, view)
 	assert.Regexp(t, ` · +Caches/com\.web\.browser +IN USE`, view)
 	assert.Contains(t, view, "SELECTED 0 OF 2")
@@ -413,9 +413,9 @@ func TestOrphansAreNeverSelectedForTheUser(t *testing.T) {
 	assert.Equal(t, "Uninstall › Leftovers of removed apps", d.s.Title())
 
 	view := d.view()
-	assert.Regexp(t, `◻ ▾ com\.gone\.painter  CHECK FIRST +2 items`, view)
+	assert.Regexp(t, `◻ ▾ com\.gone\.painter\s+CHECK FIRST +2 items`, view)
 	assert.Regexp(t, `◻ +Application Support/com\.gone\.painter`, view)
-	assert.Regexp(t, `◻ ▾ org\.oldtool\.player  CHECK FIRST +1 item`, view)
+	assert.Regexp(t, `◻ ▾ org\.oldtool\.player\s+CHECK FIRST +1 item`, view)
 	assert.Contains(t, view, "SELECTED 0 OF 3")
 	assert.NotContains(t, view, "com.example.editor", "what belongs to an installed application is not an orphan")
 
@@ -577,7 +577,7 @@ func TestAnOrphanStaysWhenItsApplicationStartedAfterTheScan(t *testing.T) {
 
 	d := drive(t, e, f)
 	d.keys("o")
-	require.Regexp(t, `◻ ▾ com\.gone\.painter  CHECK FIRST +2 items`, d.view())
+	require.Regexp(t, `◻ ▾ com\.gone\.painter\s+CHECK FIRST +2 items`, d.view())
 
 	// The application starts now, from a disk image.
 	procs.list = append(procs.list, env.Proc{

@@ -1,10 +1,10 @@
- OTTHON   ~  HOMOKOZÓ                                                            ██ ██  ██
- KÖTET    152 GB szabad ennyiből: 494 GB                                        ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LEGUTÓBB még nem volt                                                         ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- MOST     Szemét eltakarítása · ellenőrizve 0,0 mp alatt                      ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ OTTHON   ~  HOMOKOZÓ                                                                    space  kijelölés       ?  súgó
+ KÖTET    150 GB szabad ennyiből: 494 GB                                                 enter  kibontás
+ LEGUTÓBB még nem volt                                                                   /  szűrő
+ MOST     Szemét eltakarítása · ellenőrizve 0,0 mp alatt                                 c  kijelölt törlése
  ◻ ▾ Rendszerszemét                                      1 elem    5,3 MB▌   Kuka · óvatosan · véglegesen törlődik
- ◻   ▾ Kuka  ÓVATOSAN                                    1 elem    5,3 MB▌   ~/.Trash/old-installer.dmg
+ ◻   ▾ Kuka                                 ÓVATOSAN     1 elem    5,3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5,3 MB▌   A Kuka elemei a kiürítés után már nem
                                                                          ▌   tehetők vissza.
                                                                          ▌
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   KIJELÖLVE: 21 / 39   szűrő: old-installer (esc törli)
-
-  space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó

@@ -1,4 +1,4 @@
- ╱╱ broom   DİSK KULLANIMI                 KORUMALI ALAN  0,0 sn içinde ölçüldü
+ BROOM   DİSK KULLANIMI                    KORUMALI ALAN  0,0 SN İÇİNDE ÖLÇÜLDÜ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ~ › Library
   ≥ 172 MB  · 195 öğe · sıralama: ad
@@ -13,12 +13,12 @@
       127 KB    0.1%  ────────────────  HTTPStorages/
        61 KB    0.0%  ────────────────  Keychains/
        53 KB    0.0%  ────────────────  LaunchAgents/
-  bilinmiyor          ────────────────  Locked/  [erişim yok]
+  bilinmiyor          ────────────────  Locked/                     [erişim yok]
       725 KB    0.4%  ────────────────  Logs/
        29 KB    0.0%  ────────────────  Preferences/
 ────────────────────────────────────────────────────────────────────────────────
  3 öğe · enter açar
- Disk: 494 GB, 346 GB kullanılan, 148 GB kullanılabilir (apfs)
+ Disk: 494 GB, 344 GB kullanılan, 151 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
 
   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

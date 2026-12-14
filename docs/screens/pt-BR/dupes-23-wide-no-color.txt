@@ -1,24 +1,26 @@
- INÍCIO     ~  SIMULADO                                                          ██ ██  ██
- VOLUME     153 GB livres de 494 GB                                             ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ ainda não                                                          ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AGORA      Arquivos duplicados · buscado em 0,0s                             ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ INÍCIO     ~  SIMULADO                                                                 space  marcar          ?  ajuda
+ VOLUME     146 GB livres de 494 GB                                                     enter  abrir/fechar
+ ÚLTIMA VEZ ainda não                                                                   s  seleção smart
+ AGORA      Arquivos duplicados · buscado em 0,0s                                       c  para o Lixo
 ▶◧ ▾ trip-2024.mov · 3 cópias de 25 MB                                                                 3 itens     49 MB
  ◼     ~/Desktop/old stuff/trip-2024 copy.mov                                                                      25 MB
  ◼     ~/Downloads/trip-2024 (1).mov                                                                               25 MB
- ·     ~/Movies/trip-2024.mov  FICA                                                                               0 byte
+ ·     ~/Movies/trip-2024.mov                                                                              FICA   0 byte
  ◧ ▾ IMG_0412.heic · 5 cópias de 3,2 MB                                                                5 itens     13 MB
  ◼     ~/Documents/scans/IMG_0412.heic                                                                            3,2 MB
  ◼     ~/Downloads/IMG_0412.heic                                                                                  3,2 MB
- ·     ~/Pictures/2023/IMG_0412.heic  FICA                                                                        0 byte
- ◻     ~/Pictures/favorites/IMG_0412.heic  TAGS DIFEREM                                                           3,2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                                                                       FICA   0 byte
+ ◻     ~/Pictures/favorites/IMG_0412.heic                                                          TAGS DIFEREM   3,2 MB
  ◼     ~/Pictures/unsorted/IMG_0412.heic                                                                          3,2 MB
  ◧ ▾ 01 intro (hard link).flac · 2 cópias de 5,3 MB                                                    2 itens    5,3 MB
- ·     ~/Music/01 intro (hard link).flac  FICA                                                                    0 byte
+ ·     ~/Music/01 intro (hard link).flac                                                                   FICA   0 byte
  ◼     ~/Music/album (backup)/01 intro.flac                                                                       5,3 MB
  ◧ ▾ 2025-return.pdf · 2 cópias de 1,8 MB                                                              2 itens    1,8 MB
- ·     ~/Documents/taxes/2025-return.pdf  FICA                                                                    0 byte
+ ·     ~/Documents/taxes/2025-return.pdf                                                                   FICA   0 byte
  ◼     ~/Downloads/2025-return.pdf                                                                                1,8 MB
+
+
 
 
 
@@ -26,11 +28,9 @@
   Marcadas 7 cópias extras em 4 grupos.
   3 cópias idênticas de 25 MB · mover as outras libera ≈ 49 MB (uma estimativa: clones do APFS compartilham blocos)
            criado      modificado  caminho
-    extra  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
-    extra  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    extra  2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+    extra  2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
     fica   2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ≈ 66 MB   MARCADAS 7 DE 8 CÓPIAS EXTRAS
-
-  space  marcar   enter  abrir/fechar   s  seleção smart   c  para o Lixo   ?  ajuda

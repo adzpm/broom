@@ -1,8 +1,8 @@
- HOME     ~  SANDBOX               y  yes, restore                                                   ██ ██  ██
- VOLUME   163 GB free of 494 GB    n/esc  go back                                                   ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LAST RUN none yet                 b  keep both / leave in Trash                                   ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- NOW      Undo · confirm           ?  help                                                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME     ~  SANDBOX                                                                                          y  yes, restore
+ VOLUME   151 GB free of 494 GB                                                                               n/esc  go back
+ LAST RUN none yet                                                                                            b  keep both / leave in Trash
+ NOW      Undo · confirm                                                                                      ?  help
 
   RESTORE 3 ITEMS · ≈ 19 MB
   ! 1 item has something else at the original path now and will be put next to it under a new name. Press b to leave it in the Trash

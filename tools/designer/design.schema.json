@@ -7,7 +7,7 @@
   "required": ["format", "version", "screens"],
   "properties": {
     "format": { "const": "broom-design" },
-    "version": { "type": "integer", "minimum": 1, "maximum": 1, "description": "1 is the only version so far. A newer file is refused by an older designer." },
+    "version": { "type": "integer", "minimum": 1, "maximum": 2, "description": "2 since broom has no logo; a file of version 1 is read and brought up to 2 (its logo is dropped). A newer file is refused by an older designer." },
     "title": { "type": "string" },
     "theme": { "enum": ["dark", "light"], "description": "Which of the two Bristle themes the screens are drawn in." },
     "created": { "type": "string", "format": "date-time" },
@@ -38,7 +38,7 @@
       "required": ["id", "type", "x", "y", "w", "h"],
       "properties": {
         "id": { "type": "string", "description": "Unique in the file." },
-        "type": { "enum": ["header", "logo", "text", "list", "progress", "buttons", "bignum", "box", "separator", "keyhints", "checkbox", "capture"] },
+        "type": { "enum": ["header", "logo", "text", "list", "progress", "buttons", "bignum", "box", "separator", "keyhints", "checkbox", "capture"], "description": "logo is only in files of version 1: broom has no logo any more, and it is dropped when the file is read." },
         "name": { "type": "string" },
         "x": { "type": "integer", "description": "Column of the left edge, from 0." },
         "y": { "type": "integer", "description": "Row of the top edge, from 0." },

@@ -1,17 +1,17 @@
- ╱╱ broom   ANNULLA                                           SANDBOX  conferma
+ BROOM   ANNULLA                                              SANDBOX  CONFERMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  RIPRISTINA 1 ELEMENTO · ≈ 4,1 KB
+  RIPRISTINA 2 ELEMENTI · ≈ 4,1 KB
+  ! 1 cartella è anch'essa nel Cestino e conteneva ciò che hai selezionato.
+    Torna prima, con tutto ciò che contiene: ~/Movies/Project
 
+    0 byte  ~/Movies/Project
     4,1 KB  ~/Movies/Project/raw.mov
   Nulla viene sostituito. Ogni ripristino viene scritto nel registro.
 
   ┏━━━━━━━━━━━━━━━━━━━┓   ┌─────────────┐
   ┃ y  RIPRISTINA ORA ┃   │ n  INDIETRO │
   ┗━━━━━━━━━━━━━━━━━━━┛   └─────────────┘
-
-
-
 
 
 

@@ -1,20 +1,20 @@
- ╱╱ broom   ARQUIVOS DUPLICADOS                                                 SIMULADO  confirmar
+ BROOM   ARQUIVOS DUPLICADOS                                                    SIMULADO  CONFIRMAR
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   MOVER 7 CÓPIAS EXTRAS PARA O LIXO · ≈ 66 MB
   Uma cópia de cada um fica onde está. Logo antes de mover uma cópia, ela é comparada de novo,
   byte a byte, com a que fica.
 
-  fica                  ~/Movies/trip-2024.mov
+  fica               ~/Movies/trip-2024.mov
   p/ Lixo     25 MB  ~/Desktop/old stuff/trip-2024 copy.mov
   p/ Lixo     25 MB  ~/Downloads/trip-2024 (1).mov
 
-  fica                  ~/Pictures/2023/IMG_0412.heic
+  fica               ~/Pictures/2023/IMG_0412.heic
   p/ Lixo    3,2 MB  ~/Documents/scans/IMG_0412.heic
   p/ Lixo    3,2 MB  ~/Downloads/IMG_0412.heic
   p/ Lixo    3,2 MB  ~/Pictures/unsorted/IMG_0412.heic
 
-  fica                  ~/Music/01 intro (hard link).flac
+  fica               ~/Music/01 intro (hard link).flac
   Linhas 1 a 10 de 14. Use as setas para ver todas.
 
   ┏━━━━━━━━━━━━━━━━━━━━┓   ┌───────────┐

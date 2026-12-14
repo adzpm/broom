@@ -1,4 +1,4 @@
- ╱╱ broom   INDÍTÁSI ELEMEK                               HOMOKOZÓ  megerősítés
+ BROOM   INDÍTÁSI ELEMEK                                  HOMOKOZÓ  MEGERŐSÍTÉS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   1 INDÍTÓÜGYNÖK ENGEDÉLYEZÉSE
@@ -7,8 +7,8 @@
 
   com.example.updater
       launchctl enable gui/501/com.example.updater
-      launchctl bootstrap gui/501 /private/tmp/broom-i18n-tr-uk-el-hu/w/bs.M
-        HQ5/s/Users/sandbox/Library/LaunchAgents/com.example.updater.plist
+      launchctl bootstrap gui/501 /sandbox/Users/sandbox/Libra
+        ry/LaunchAgents/com.example.updater.plist
   Minden parancs bekerül a naplóba, mielőtt lefut.
 
   ┏━━━━━━━━━━━━━━━━━━┓   ┌───────────┐

@@ -1,11 +1,14 @@
- DOSSIER ~  BAC À SABLE                   ██ ██  ██                            …
- VOLUME  153 Go libres sur 494 Go        ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
- DERNIER aucun                          ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
- CONFIG  ~/Library/Application Sup…    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ DOSSIER ~  BAC À SABLE                             ↑/k  haut        ?  aide
+ VOLUME  150 Go libres sur 494 Go                   ↓/j  bas         q  quitter
+ DERNIER aucun                                      enter  ouvrir
+ CONFIG  ~/Library/Application Support/broom/co…    s  réglages
+
+  Balaie ce dont votre Mac n'a plus besoin.
+  Rien n'est supprimé avant que vous l'ayez vu et dit oui.
 
  ▶ 01  Nettoyage des fichiers inutiles
-      Caches, journaux, Corbeille, données des navigateurs et restes de dévelop…
+       Caches, journaux, Corbeille, données des navigateurs et restes de déve…
   02  Désinstaller des applications
   03  Fichiers volumineux et anciens
   04  Fichiers en double
@@ -19,6 +22,3 @@
   ! ~/Library/Application Support/broom/config.json : réglage inconnu dans la c…
   ! Une partie de la configuration n'a pas pu être lue : la ligne de commande n…
 
-
-
-  ↑/k  haut   ↓/j  bas   enter  ouvrir   s  réglages   ?  aide   q  quitter

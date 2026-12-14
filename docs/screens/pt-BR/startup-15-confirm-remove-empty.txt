@@ -1,4 +1,4 @@
- ╱╱ broom   ITENS DE INICIALIZAÇÃO                          SIMULADO  confirmar
+ BROOM   ITENS DE INICIALIZAÇÃO                             SIMULADO  CONFIRMAR
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   MOVER 1 LISTA DE PROPRIEDADES PARA O LIXO

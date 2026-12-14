@@ -1,10 +1,10 @@
- INÍCIO     ~  SIMULADO                                                          ██ ██  ██
- VOLUME     151 GB livres de 494 GB                                             ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ ainda não                                                          ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AGORA      Limpeza de lixo · verificado em 0,0s                              ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ INÍCIO     ~  SIMULADO                                                                  space  marcar         ?  ajuda
+ VOLUME     145 GB livres de 494 GB                                                      enter  expandir
+ ÚLTIMA VEZ ainda não                                                                    /  filtrar
+ AGORA      Limpeza de lixo · verificado em 0,0s                                         c  limpar marcados
  ◻ ▾ Lixo do sistema                                     1 item    5,3 MB▌   Lixo · cuidado · removido definitivamente
- ◻   ▾ Lixo  CUIDADO                                     1 item    5,3 MB▌   ~/.Trash/old-installer.dmg
+ ◻   ▾ Lixo                                 CUIDADO      1 item    5,3 MB▌   ~/.Trash/old-installer.dmg
 ▶◻       old-installer.dmg                                         5,3 MB▌   Depois que o Lixo é esvaziado, os itens
                                                                          ▌   não podem mais ser recolocados.
                                                                          ▌
@@ -30,7 +30,7 @@
                                                                          ▌
                                                                          ▌
                                                                          ▌
+                                                                         ▌
+                                                                         ▌
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   ≈ 83 MB   MARCADOS 21 DE 39   filtro: old-installer (esc limpa)
-
-  space  marcar   enter  expandir   /  filtrar   c  limpar marcados   ?  ajuda

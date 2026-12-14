@@ -1,8 +1,8 @@
- INÍCIO     ~  SIMULADO                ↑/k  para cima     ?  ajuda               ██ ██  ██
- VOLUME     153 GB livres de 494 GB    ↓/j  para baixo                          ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ÚLTIMA VEZ ainda não                  ←/→  alterar                            ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- AGORA      Ajustes ·                  esc  voltar                            ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ INÍCIO     ~  SIMULADO                                                                     ↑/k  para cima     ?  ajuda
+ VOLUME     150 GB livres de 494 GB                                                         ↓/j  para baixo
+ ÚLTIMA VEZ ainda não                                                                       ←/→  alterar
+ AGORA      Ajustes ·                                                                       esc  voltar
 
   AJUSTES
   Salvo em ~/Library/Application Support/broom/config.json

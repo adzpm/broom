@@ -1,8 +1,8 @@
- HOME     ~  SANDBOX               enter  scan again                             ██ ██  ██
- VOLUME   163 GB free of 494 GB    esc  back                                    ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LAST RUN none yet                 ?  help                                     ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- NOW      Junk cleanup · done                                                 ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME     ~  SANDBOX                                                                                  enter  scan again
+ VOLUME   148 GB free of 494 GB                                                                       esc  back
+ LAST RUN none yet                                                                                    ?  help
+ NOW      Junk cleanup · done
 
   DONE · ≈ 83 MB freed
     █▀█ ▀▀█

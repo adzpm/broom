@@ -1,15 +1,13 @@
- ╱╱ broom   BAŞLANGIÇ ÖĞELERİ                          KORUMALI ALAN  çalışıyor
+ BROOM   BAŞLANGIÇ ÖĞELERİ                                 KORUMALI ALAN  BİTTİ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  ╲   ÇALIŞIYOR
+  BİTTİ · 1 başlatma aracısı devre dışı bırakıldı
 
-  ────────────────────────────────────────────────────────────
-  1 aracıdan 0
+  tamam  com.example.updater  devre dışı ve kaldırıldı
+      çalıştı: launchctl disable gui/501/com.example.updater
+      çalıştı: launchctl bootout gui/501/com.example.updater
 
-
-
-
-
+  Günlük: ~/Library/Logs/broom/removals.jsonl
 
 
 
@@ -21,4 +19,6 @@
 
 
 
-  esc  durdur   ?  yardım
+
+
+  enter  listeye dön   ?  yardım

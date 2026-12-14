@@ -1,4 +1,4 @@
- ╱╱ broom   ELEMENTI DI AVVIO                                 SANDBOX  conferma
+ BROOM   ELEMENTI DI AVVIO                                    SANDBOX  CONFERMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   DISATTIVA 1 AGENTE DI AVVIO

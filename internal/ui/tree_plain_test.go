@@ -38,7 +38,7 @@ func TestTreeWithoutSizes(t *testing.T) {
 	view = stripANSI(tree.View())
 	assert.NotContains(t, view, "kB")
 	assert.Contains(t, view, "2 items", "a group still counts what it holds")
-	assert.Contains(t, view, "one  RUNNING", "badges are words, in capitals")
+	assert.Regexp(t, `one\s+RUNNING\n`, view, "badges are words, in capitals, at the right edge")
 
 	for line := range strings.SplitSeq(view, "\n") {
 		assert.Len(t, []rune(line), 60, "every row still fills the width")

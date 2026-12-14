@@ -1,19 +1,19 @@
- ╱╱ broom   BÜYÜK VE ESKİ DOSYALAR      KORUMALI ALAN  türe göre, en büyük önce
+ BROOM   BÜYÜK VE ESKİ DOSYALAR         KORUMALI ALAN  TÜRE GÖRE, EN BÜYÜK ÖNCE
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ Video                                                       2 öğe    387 MB
- ◻      6,9y  ~/Movies/Holiday 2019 (same file).mov                       261 MB
+▶◻ ▾ Video                                                       2 öğe    377 MB
+ ◻      6,9y  ~/Movies/Holiday 2019 (same file).mov                       252 MB
  ◻     bugün  ~/Desktop/Screen Recording.mov                              126 MB
- ◻ ▾ Arşiv                                                       1 öğe    144 MB
- ◻        4y  ~/Documents/backups/photos-2022.zip                         144 MB
- ◻ ▾ Disk görüntüsü                                              1 öğe    171 MB
- ◻      2,5y  ~/Downloads/ubuntu-24.04-desktop.iso                        171 MB
+ ◻ ▾ Arşiv                                                       1 öğe    136 MB
+ ◻        4y  ~/Documents/backups/photos-2022.zip                         136 MB
+ ◻ ▾ Disk görüntüsü                                              1 öğe    157 MB
+ ◻      2,5y  ~/Downloads/ubuntu-24.04-desktop.iso                        157 MB
  ◻ ▾ Yükleyici                                                   1 öğe    115 MB
  ◻     bugün  ~/Downloads/Zoom.pkg                                        115 MB
  ◻ ▾ Diğer                                                       2 öğe     39 MB
  ◻      4,3y  ~/Music/demo take 3.wav                                      26 MB
 ────────────────────────────────────────────────────────────────────────────────
   Video
-  2 dosya, 387 MB
+  2 dosya, 377 MB
   Dosyalar: en az 100 MB veya 1 yıl boyunca açılmamış ya da değiştirilmemiş ve
   en az 10 MB. Sınırları değiştirmek için t'ye basın.
 

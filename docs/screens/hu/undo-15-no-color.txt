@@ -1,9 +1,9 @@
- ╱╱ broom   VISSZAVONÁS                                    HOMOKOZÓ  1 futtatás
+ BROOM   VISSZAVONÁS                                       HOMOKOZÓ  1 FUTTATÁS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
- ◻ ▾ 2026-12-13 21:59:16 · junk  NEM MARADT SEMMI A KUKÁBAN     2 elem    3,5 MB
-▶·     ~/Library/Deve…ode/Archives/2026-01-01  VISSZAÁLLÍTVA              2,6 MB
- ·     ~/.m2/repository/org  VISSZAÁLLÍTVA                                922 kB
- ◻ ▸ Véglegesen törölve  NEM ÁLLÍTHATÓ VISSZA                  21 elem     83 MB
+ ◻ ▾ 2026-12-14 03:28:38 · junk  NEM MARADT SEMMI A KUKÁBAN     2 elem    3,5 MB
+▶·     ~/Library/Deve…ode/Archives/2026-01-01             VISSZAÁLLÍTVA   2,6 MB
+ ·     ~/.m2/repository/org                               VISSZAÁLLÍTVA   922 kB
+ ◻ ▸ Véglegesen törölve                NEM ÁLLÍTHATÓ VISSZA    21 elem     83 MB
 
 
 
@@ -15,7 +15,7 @@
   Nem ajánlott fel · már vissza van állítva
   Itt volt   ~/Library/Developer/Xcode/Archives/2026-01-01
   Ide került ~/.Trash/2026-01-01
-  A Kukába került: 2026-12-13 21:59:16, ezzel: junk (xcode-archives)
+  A Kukába került: 2026-12-14 03:28:38, ezzel: junk (xcode-archives)
 
 
 ────────────────────────────────────────────────────────────────────────────────

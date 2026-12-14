@@ -1,14 +1,14 @@
- ╱╱ broom   INDÍTÁSI ELEMEK          HOMOKOZÓ  24 elem · beolvasva 0,0 mp alatt
+ BROOM   INDÍTÁSI ELEMEK             HOMOKOZÓ  24 ELEM · BEOLVASVA 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◻ ▾ Saját indítóügynökök                                                 5 elem
- ·     com.example.cloud  CÍMKEÜTKÖZÉS
- ◻     com.example.editor.sync  FUT
- ◻     com.example.editor.updater  NINCS BETÖLTVE
- ◻     com.example.sync  BETÖLTÖTTE
- ◻     com.example.updater  FUT
+ ·     com.example.cloud                                            CÍMKEÜTKÖZÉS
+ ◻     com.example.editor.sync                                               FUT
+ ◻     com.example.editor.updater                                 NINCS BETÖLTVE
+ ◻     com.example.sync                                               BETÖLTÖTTE
+ ◻     com.example.updater                                                   FUT
  · ▾ Indítóelemek                                                         2 elem
- ·     Example  BE
- ·     ExampleHelper  BE
+ ·     Example                                                                BE
+ ·     ExampleHelper                                                          BE
 ────────────────────────────────────────────────────────────────────────────────
   Saját indítóügynökök · 14 elem
   Programok, amelyeket a launchd az Ön számára indít a ~/Library/LaunchAgents

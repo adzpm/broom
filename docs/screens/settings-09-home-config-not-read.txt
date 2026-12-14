@@ -1,11 +1,14 @@
- HOME     ~  SANDBOX                      ██ ██  ██                            …
- VOLUME   163 GB free of 494 GB          ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
- LAST RUN none yet                      ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
- CONFIG   ~/Library/Application Su…    ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME     ~  SANDBOX                                     ↑/k  up        ?  help
+ VOLUME   151 GB free of 494 GB                          ↓/j  down      q  quit
+ LAST RUN none yet                                       enter  open
+ CONFIG   ~/Library/Application Support/broom/config…    s  settings
+
+  Sweeps what your Mac no longer needs.
+  Nothing is removed before you have seen it and said yes.
 
  ▶ 01  Junk cleanup
-      Caches, logs, Trash, browser data and developer leftovers
+       Caches, logs, Trash, browser data and developer leftovers
   02  Uninstall applications
   03  Large and old files
   04  Duplicate files
@@ -19,6 +22,3 @@
   ! unknown setting in the configuration: "exlude"
   ! Part of the configuration could not be read: the command line removes nothi…
 
-
-
-  ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit

@@ -1,8 +1,8 @@
- ╱╱ broom   KALDIR › EXAMPLE EDİTOR            KORUMALI ALAN  0,0 sn'de tarandı
+ BROOM   KALDIR › EXAMPLE EDİTOR               KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◧ ▾ Example Editor                                             19 öğe     36 MB
  ◼     Example Editor.app                                                  22 MB
- ·     Application Support/Example Editor  KALIR                          3,3 MB
+ ·     Application Support/Example Editor                         KALIR   3,3 MB
  ◼     Application Support/com.example.editor.helper                       41 KB
  ◼     Caches/com.example.editor                                          2,5 MB
  ◼     Caches/com.example.editor.ShipIt                                   5,2 MB
@@ -13,8 +13,8 @@
  ◼     HTTPStorages/com.example.editor                                     82 KB
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · dikkat · Çöp Sepeti'ne taşınır
-  Example Editor 4.2.1 · com.example.editor · /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.lAIR/s/Applications/Example Editor.app.
+  Example Editor 4.2.1 · com.example.editor ·
+  /sandbox/Applications/Example Editor.app.
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
   ~/Library/Preferences/ByHost
   ~/Library/Application Support

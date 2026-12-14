@@ -252,7 +252,7 @@ func TestFlowReviewTree(t *testing.T) {
 	view := x.view()
 	assert.Contains(t, view, "◧ ▾ System junk")
 	assert.Contains(t, view, "◼   ▸ Application caches")
-	assert.Contains(t, view, "◻   ▸ Trash  CAUTION")
+	assert.Regexp(t, `◻   ▸ Trash\s+CAUTION\s+1 item`, view, "a badge stands at the right edge, against the measures")
 	assert.Contains(t, view, "◻   ▸ Browser cache")
 	assert.Contains(t, view, "≈ 500 kB   SELECTED 2 OF 4",
 		"safe findings are preselected, caution and in-use ones are not")
@@ -275,7 +275,7 @@ func TestFlowDetailsExplainWhatIsNotPreselected(t *testing.T) {
 
 	x.keys("G", "enter", "down") // Browser cache > Default
 	view := x.view()
-	assert.Contains(t, view, "Default  IN USE")
+	assert.Regexp(t, `Default\s+IN USE\s+\d`, view)
 	assert.Contains(t, view, "Browser is running and may be using this.")
 
 	x.keys("g", "down", "down") // the Trash rule

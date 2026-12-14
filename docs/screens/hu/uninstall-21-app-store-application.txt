@@ -1,4 +1,4 @@
- ╱╱ broom   ELTÁVOLÍTÁS › NOTES PLUS         HOMOKOZÓ  ellenőrizve 0,0 mp alatt
+ BROOM   ELTÁVOLÍTÁS › NOTES PLUS            HOMOKOZÓ  ELLENŐRIZVE 0,0 MP ALATT
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◼ ▾ Notes Plus                                                 2 elem    7,7 MB
  ◼     Notes Plus.app                                                     6,2 MB
@@ -13,9 +13,9 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Notes Plus · óvatosan · Kukába kerül
-  Notes Plus 2.0 · com.vendor.notesplus · /private/tmp/broom-i18n-tr-uk-el-
-  hu/w/bs.MHQ5/s/Applications/Utilities/Notes Plus.app. Az App Store-ból, amely
-  újra telepítheti.
+  Notes Plus 2.0 · com.vendor.notesplus ·
+  /sandbox/Applications/Utilities/Notes Plus.app. Az App Store-
+  ból, amely újra telepítheti.
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
   együtt eltűnnek.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔

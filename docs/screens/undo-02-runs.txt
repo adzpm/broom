@@ -1,6 +1,6 @@
- ╱╱ broom   UNDO                                                 SANDBOX  1 run
+ BROOM   UNDO                                                    SANDBOX  1 RUN
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ 2026-12-13 18:04:28 · uninstall                            1 item    4.1 MB
+▶◻ ▾ 2026-12-14 02:59:26 · uninstall                            1 item    4.1 MB
  ◻     /private/tmp/b…ions/Example Viewer.app                             4.1 MB
 
 
@@ -12,9 +12,9 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Run of 2026-12-13 18:04:28 · uninstall
+  Run of 2026-12-14 02:59:26 · uninstall
   Moved 1 item to the Trash, 4.1 MB. Still there: 1 item, 4.1 MB.
-  20261213T140428.015170000Z-7246
+  20261213T225926.676355000Z-52104
 
 
 

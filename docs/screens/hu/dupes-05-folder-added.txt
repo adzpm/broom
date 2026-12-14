@@ -1,4 +1,4 @@
- ╱╱ broom   DUPLIKÁLT FÁJLOK                      HOMOKOZÓ  mappák kiválasztása
+ BROOM   DUPLIKÁLT FÁJLOK                         HOMOKOZÓ  MAPPÁK KIVÁLASZTÁSA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   Megkeresi a bájtról bájtra azonos fájlokat. Mindegyikből egy példány mindig

@@ -1,7 +1,7 @@
- ╱╱ broom   KALDIR › EXAMPLE EDİTOR            KORUMALI ALAN  0,0 sn'de tarandı
+ BROOM   KALDIR › EXAMPLE EDİTOR               KORUMALI ALAN  0,0 SN'DE TARANDI
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ Example Editor                                              1 öğe    4,1 KB
-▶·     LaunchAgents/com.example.editor.sync.plist  KULLANIMDA             4,1 KB
+▶·     LaunchAgents/com.example.editor.sync.plist            KULLANIMDA   4,1 KB
 
 
 

@@ -1,4 +1,4 @@
- ╱╱ broom   UNINSTALL › ZED                            SANDBOX  scanned in 0.0s
+ BROOM   UNINSTALL › ZED                               SANDBOX  SCANNED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ▶◼ ▾ Zed                                                       3 items     11 MB
  ◼     Zed.app                                                            8.2 MB

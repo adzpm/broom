@@ -1,8 +1,8 @@
- OTTHON   ~  HOMOKOZÓ                       y  igen, vissza                                          ██ ██  ██
- KÖTET    154 GB szabad ennyiből: 494 GB    n/esc  vissza                                           ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- LEGUTÓBB még nem volt                      b  mindkettő/Kukában                                   ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- MOST     Visszavonás · megerősítés         ?  súgó                                               ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ OTTHON   ~  HOMOKOZÓ                                                                                                  y  igen, vissza
+ KÖTET    150 GB szabad ennyiből: 494 GB                                                                               n/esc  vissza
+ LEGUTÓBB még nem volt                                                                                                 b  mindkettő/Kukában
+ MOST     Visszavonás · megerősítés                                                                                    ?  súgó
 
   2 ELEM VISSZAÁLLÍTÁSA · ≈ 3,5 MB
   ! 1 elem eredeti útvonalán most valami más van, ezért új néven mellé kerül. Ha inkább a Kukában hagyná, nyomja meg a b billentyűt.

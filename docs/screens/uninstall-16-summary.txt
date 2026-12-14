@@ -1,4 +1,4 @@
- ╱╱ broom   UNINSTALL › EXAMPLE EDITOR                            SANDBOX  done
+ BROOM   UNINSTALL › EXAMPLE EDITOR                               SANDBOX  DONE
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   DONE · ≈ 32 MB to the Trash

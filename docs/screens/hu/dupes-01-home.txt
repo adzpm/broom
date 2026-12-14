@@ -1,8 +1,8 @@
- OTTHON   ~  HOMOKOZÓ                     ██ ██  ██                            …
- KÖTET    142 GB szabad ennyiből: …      ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀…
- LEGUTÓBB még nem volt                  ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ …
- BEÁLL.   nincs                        ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ …
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ OTTHON   ~  HOMOKOZÓ                            ↑/k  fel            ?  súgó
+ KÖTET    150 GB szabad ennyiből: 494 GB         ↓/j  le             q  kilépés
+ LEGUTÓBB még nem volt                           enter  megnyitás
+ BEÁLL.   nincs                                  s  beállítások
 
   Elsöpri, amire a Macnek már nincs szüksége.
   Semmi sem törlődik, amíg Ön meg nem nézte, és igent nem mondott.
@@ -11,7 +11,7 @@
   02  Alkalmazások eltávolítása
   03  Nagy és régi fájlok
  ▶ 04  Duplikált fájlok
-      Azonos fájlok; mindegyikből egy példány marad, a többi a Kukába kerül
+       Azonos fájlok; mindegyikből egy példány marad, a többi a Kukába kerül
   05  Indítási elemek
   06  Lemezhasználat
   07  Visszavonás
@@ -21,4 +21,4 @@
 
 
 
-  ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilépés
+

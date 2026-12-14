@@ -1,4 +1,4 @@
- ╱╱ broom   DİSK KULLANIMI                 KORUMALI ALAN  0,0 sn içinde ölçüldü
+ BROOM   DİSK KULLANIMI                    KORUMALI ALAN  0,0 SN İÇİNDE ÖLÇÜLDÜ
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ~ › Downloads
   348 MB  · 8 öğe · sıralama: boyut
@@ -18,7 +18,7 @@
 
 ────────────────────────────────────────────────────────────────────────────────
  Bir dosya · t onu Çöp Sepeti'ne taşır
- Disk: 494 GB, 349 GB kullanılan, 145 GB kullanılabilir (apfs)
+ Disk: 494 GB, 348 GB kullanılan, 147 GB kullanılabilir (apfs)
  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilm…
 
   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?…

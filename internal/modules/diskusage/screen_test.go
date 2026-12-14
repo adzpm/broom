@@ -281,7 +281,7 @@ func TestScreenHonorsTheConfiguration(t *testing.T) {
 	})}
 	x.open()
 
-	assert.Contains(t, x.view(), "notes.txt  [excluded]")
+	assert.Regexp(t, `notes\.txt\s+\[excluded\]\n`, x.view())
 
 	x.at("notes.txt")
 	x.run(x.keys("t"))
@@ -383,7 +383,7 @@ func TestScreenShowsWhatItCouldNotRead(t *testing.T) {
 
 	view := x.view()
 	assert.Contains(t, view, "unknown")
-	assert.Contains(t, view, "Locked/  [no access]")
+	assert.Regexp(t, `Locked/\s+\[no access\]\n`, view)
 	assert.Contains(t, view, "≥ ", "the total is a lower bound")
 
 	x.at("Locked")

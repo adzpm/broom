@@ -30,8 +30,8 @@ top right switches.
   80×24, 100×30, 120×40, or any other.
 - **Elements** are on the left: click one to add it where there is room,
   or drag it onto the screen. They are broom's own parts: the header (the
-  title bar, or the tall masthead with the logo), the pixel logo, text, a
-  list with the cursor's band, the progress bar and the sweeping lane, big
+  title bar, or the tall masthead with the keys), text, a list with the
+  cursor's band, the thin bar of a share and the solid bar of progress, big
   buttons, a big number, a box with a border, a separator, the key hints,
   and a checkbox or toggle row.
 - **Select** with a click; a click on a grouped element selects its group,
@@ -103,9 +103,9 @@ go test ./tools/designer -update                             # writes js/capture
 
 The list of screens it opens with is `order` in
 `tools/designer/designer_test.go`. `js/theme.js` is the theme of broom as
-`internal/ui` makes it (its colors, the 64 steps of its gradient, the logo
-and the big digits); `go test ./tools/designer` fails when either file is out
-of date, so a change to the theme cannot leave the designer behind.
+`internal/ui` makes it (its colors, the 64 steps of its gradient and the
+big digits); `go test ./tools/designer` fails when either file is out of
+date, so a change to the theme cannot leave the designer behind.
 
 An import recognizes broom's parts in a capture: the title bar or the
 masthead, the key hints, separators, a list with the cursor's band, big
@@ -119,12 +119,13 @@ check that it draws again as broom drew it.
 ## The design file
 
 A design file is JSON; `tools/designer/design.schema.json` is its JSON
-Schema. Version 1:
+Schema. Version 2 (a file of version 1 opens too, without the logo that
+broom no longer has):
 
 ```json
 {
  "format": "broom-design",
- "version": 1,
+ "version": 2,
  "title": "broom screens",
  "theme": "dark",
  "created": "2026-12-13T10:00:00.000Z",
@@ -161,11 +162,10 @@ Schema. Version 1:
 
   | type | props |
   |---|---|
-  | `header` | `variant` (`bar` or `masthead`), `brand`, `title`, `badge`, `status`; for the masthead `facts` (a line each: label, tab, value), `keys` and `logo`; `rule` |
-  | `logo` | `phase` (where the gradient starts) |
+  | `header` | `variant` (`bar`, all in capitals, or `masthead`, under a line of air), `brand`, `title`, `badge`, `status`; for the masthead `facts` (a line each: label, tab, value) and `keys` (set against the right edge); `rule` |
   | `text` | `text`, `style`, `bold`, `underline`, `align`, `wrap` |
-  | `list` | `items` (a line each; a tab before the part set right), `cursor` (from 0), `cursorStyle` (`band`, `pill` as on the main screen, `none`), `style`, `rightStyle` |
-  | `progress` | `variant` (`bar` or `lane`), `fraction` (0 to 1) |
+  | `list` | `items` (a line each; a tab before the part set right), `cursor` (from 0), `cursorStyle` (`band`, `pill` as on the main screen, whose band goes on over an indented line under the cursor's item, `none`), `style`, `rightStyle` |
+  | `progress` | `variant` (`bar`, a thin line, or `lane`, the solid bar of progress), `fraction` (0 to 1) |
   | `buttons` | `yesKey`, `yes`, `noKey`, `no`, `phase` |
   | `bignum` | `value`, as broom formats it: `≈ 83 MB` |
   | `box` | `border` (`normal`, `rounded`, `thick`, `double`, `block`, `hidden`), `borderStyle`, `title`, `titleStyle`, `text`, `style`, `align`, `wrap` |

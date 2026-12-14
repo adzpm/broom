@@ -1,16 +1,16 @@
- ╱╱ broom   USO DEL DISCO                                     SANDBOX  conferma
+ BROOM   USO DEL DISCO                                        SANDBOX  CONFERMA
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
-  PULISCI 1 ELEMENTO · ≈ 169 MB
-    ▀█  █▀▀ █▀█
-  ≈  █  █▀█ ▀▀█
-    ▀▀▀ ▀▀▀ ▀▀▀ MB
+  PULISCI 1 ELEMENTO · ≈ 157 MB
+    ▀█  █▀▀ ▀▀█
+  ≈  █  ▀▀█   █
+    ▀▀▀ ▀▀▀   ▀ MB
 
-  Spostato nel Cestino  1 elemento  ≈ 169 MB
+  Spostato nel Cestino  1 elemento  ≈ 157 MB
   ! Sposta nel Cestino: Va nel Cestino, non sparisce: 'broom undo' lo rimette
     a posto, e lo spazio si libera quando il Cestino viene svuotato.
 
-    169 MB  nel Cestino  ~/Downloads/ubuntu-24.04-desktop.iso
+    157 MB  nel Cestino  ~/Downloads/ubuntu-24.04-desktop.iso
   Le dimensioni sono stime. Ogni rimozione viene scritta nel registro.
 
   ┏━━━━━━━━━━━━━━━━┓   ┌─────────────┐

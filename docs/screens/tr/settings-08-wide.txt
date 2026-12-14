@@ -1,8 +1,8 @@
- EV      ~  KORUMALI ALAN            ↑/k  yukarı      ?  yardım                  ██ ██  ██
- DİSK    494 GB içinde 145 GB boş    ↓/j  aşağı                                 ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- SON KEZ henüz yok                   ←/→  değiştir                             ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ŞİMDİ   Ayarlar ·                   esc  geri                                ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ EV      ~  KORUMALI ALAN                                                                    ↑/k  yukarı      ?  yardım
+ DİSK    494 GB içinde 150 GB boş                                                            ↓/j  aşağı
+ SON KEZ henüz yok                                                                           ←/→  değiştir
+ ŞİMDİ   Ayarlar ·                                                                           esc  geri
 
   AYARLAR
   ~/Library/Application Support/broom/config.json içine kaydedildi

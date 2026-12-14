@@ -1,20 +1,20 @@
- ╱╱ broom   DUPLICATE FILES                           SANDBOX  searched in 0.0s
+ BROOM   DUPLICATE FILES                              SANDBOX  SEARCHED IN 0.0S
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
  ◻ ▾ trip-2024.mov · 3 copies of 25 MB                         3 items     49 MB
  ◻     ~/Desktop/old stuff/trip-2024 copy.mov                              25 MB
 ▶◻     ~/Downloads/trip-2024 (1).mov                                       25 MB
- ·     ~/Movies/trip-2024.mov  STAYS                                         0 B
+ ·     ~/Movies/trip-2024.mov                                     STAYS      0 B
  ◻ ▾ IMG_0412.heic · 5 copies of 3.2 MB                        5 items     13 MB
  ◻     ~/Documents/scans/IMG_0412.heic                                    3.2 MB
  ◻     ~/Downloads/IMG_0412.heic                                          3.2 MB
- ·     ~/Pictures/2023/IMG_0412.heic  STAYS                                  0 B
- ◻     ~/Pictures/favorites/IMG_0412.heic  TAGS DIFFER                    3.2 MB
+ ·     ~/Pictures/2023/IMG_0412.heic                              STAYS      0 B
+ ◻     ~/Pictures/favorites/IMG_0412.heic                   TAGS DIFFER   3.2 MB
  ◻     ~/Pictures/unsorted/IMG_0412.heic                                  3.2 MB
 ────────────────────────────────────────────────────────────────────────────────
   3 identical copies of 25 MB · moving the others frees ≈ 49 MB (estimate)
            created     modified    path
-    extra  2026-12-13  2026-12-13  ~/Desktop/old stuff/trip-2024 copy.mov
-  ▸ extra  2026-12-13  2026-12-13  ~/Downloads/trip-2024 (1).mov
+    extra  2026-12-14  2026-12-14  ~/Desktop/old stuff/trip-2024 copy.mov
+  ▸ extra  2026-12-14  2026-12-14  ~/Downloads/trip-2024 (1).mov
     stays  2024-01-15  2024-01-15  ~/Movies/trip-2024.mov
 
 

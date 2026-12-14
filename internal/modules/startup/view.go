@@ -78,7 +78,7 @@ func (s *screen) viewScanning() []string {
 		margin + s.spin.View() + " " + th.Heading(i18n.T("startup.reading")) +
 			th.Muted.Render("  "+i18n.T("flow.nothing_changed")),
 		"",
-		margin + th.Bar(s.barWidth(), fraction),
+		margin + th.Lane(s.barWidth(), fraction),
 		margin + th.Muted.Render(i18n.T("startup.looked_at", "done", done, "total", total)),
 		"",
 		margin + th.Muted.Render(current),
@@ -897,7 +897,7 @@ func (s *screen) viewWorking() []string {
 		"",
 		margin + s.spin.View() + " " + th.Heading(i18n.T("startup.working")),
 		"",
-		margin + th.Bar(s.barWidth(), fraction),
+		margin + th.Lane(s.barWidth(), fraction),
 		margin + th.Muted.Render(i18n.N("startup.agents_progress", total, "done", done)),
 		"",
 		margin + th.Muted.Render(current),

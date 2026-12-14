@@ -1,8 +1,8 @@
- HOME   ~  SANDBOX                          enter  nuova scansione               ██ ██  ██
- VOLUME 145 GB liberi su 494 GB             esc  indietro                       ██ ██   ██▀█▄ ██▀▀ ▄█▀█▄  ▄█▀█▄ ██▀██▀█▄
- ULTIMA ancora no                           ?  aiuto                           ██ ██    ██ ██ ██   ██ ██  ██ ██ ██ ██ ██
- ORA    Pulizia dei file inutili · fatto                                      ██ ██     ██▄█▀ ██   ▀█▄█▀  ▀█▄█▀ ██ ██ ██
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+ HOME   ~  SANDBOX                                                                               enter  nuova scansione
+ VOLUME 152 GB liberi su 494 GB                                                                  esc  indietro
+ ULTIMA ancora no                                                                                ?  aiuto
+ ORA    Pulizia dei file inutili · fatto
 
   FATTO · ≈ 83 MB liberati
     █▀█ ▀▀█

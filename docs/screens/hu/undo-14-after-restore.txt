@@ -1,9 +1,9 @@
- ╱╱ broom   VISSZAVONÁS                                    HOMOKOZÓ  1 futtatás
+ BROOM   VISSZAVONÁS                                       HOMOKOZÓ  1 FUTTATÁS
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-▶◻ ▾ 2026-12-13 21:58:46 · junk  NEM MARADT SEMMI A KUKÁBAN     2 elem    3,5 MB
- ·     ~/Library/Deve…ode/Archives/2026-01-01  VISSZAÁLLÍTVA              2,6 MB
- ·     ~/.m2/repository/org  VISSZAÁLLÍTVA                                922 kB
- ◻ ▸ Véglegesen törölve  NEM ÁLLÍTHATÓ VISSZA                  21 elem     83 MB
+▶◻ ▾ 2026-12-14 03:28:11 · junk  NEM MARADT SEMMI A KUKÁBAN     2 elem    3,5 MB
+ ·     ~/Library/Deve…ode/Archives/2026-01-01             VISSZAÁLLÍTVA   2,6 MB
+ ·     ~/.m2/repository/org                               VISSZAÁLLÍTVA   922 kB
+ ◻ ▸ Véglegesen törölve                NEM ÁLLÍTHATÓ VISSZA    21 elem     83 MB
 
 
 
@@ -12,10 +12,10 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  2026-12-13 21:58:46 futtatása · junk
+  2026-12-14 03:28:11 futtatása · junk
   A Kukába került: 2 elem, 3,5 MB. Még ott van: 0 elem, 0 bájt.
   A futtatás 21 eleme végleg eltűnt, és nem állítható vissza.
-  20261213T175846.556692000Z-52425
+  20261213T232811.400546000Z-94803
 
 
 ────────────────────────────────────────────────────────────────────────────────

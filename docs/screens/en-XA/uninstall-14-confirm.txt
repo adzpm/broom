@@ -1,4 +1,4 @@
- ╱╱ broom   ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ÉĐÍŢÖŔ~~~         ŠÁÑĐɃÖẊ~~~  çöñƒíŕɱ~~~
+ BROOM   ÛÑÍÑŠŢÁĹĹ~~~~ › ÉẊÁⱮÞĹÉ~~~ ÉĐÍŢÖŔ~~~            ŠÁÑĐɃÖẊ~~~  ÇÖÑƑÍŔⱮ~~~
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 
   ÇĹÉÁÑ~~ 15 ÍŢÉⱮŠ~~ · ≈ 32 ṀƁ~
@@ -10,7 +10,7 @@
   ! Example Editor: Šéţţíñĝš~~~~, šíĝñ~~-íñš~~ áñđ~~ đáţá~~ šţöŕéđ~~~ íñ~
     ţĥéšé~~ ƒöĺđéŕš~~~ ĝö~ ŵíţĥ~~ íţ~.
 
-    22 ṀƁ~  ţö~ Ţŕášĥ~~  /private/tmp/bs.Ixn5…/Applications/Example Editor.app
+    22 ṀƁ~  ţö~ Ţŕášĥ~~  /private/tmp/bs.fGak…/Applications/Example Editor.app
     41 ķƁ~  ţö~ Ţŕášĥ~~  ~/Library/Applicatio…upport/com.example.editor.helper
    2.5 ṀƁ~  ţö~ Ţŕášĥ~~  ~/Library/Caches/com.example.editor
    5.2 ṀƁ~  ţö~ Ţŕášĥ~~  ~/Library/Caches/com.example.editor.ShipIt
