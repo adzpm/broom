@@ -142,10 +142,12 @@ async function launch(opts) {
     try { await fs.promises.rm(dir, { recursive: true, force: true, ...RM_RETRY }); } catch (e) { log('cdp: could not remove the Chrome profile ' + dir + ': ' + (e.code || e.message)); }
   };
 
-  let port = null;
+  // DevToolsActivePort: the port, then the path of the browser's own
+  // WebSocket (what close asks to close through).
+  let port = null, browserPath = null;
   for (let i = 0; i < 300 && !port && !gone; i++) {
     await sleep(100);
-    try { port = +fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch (e) { /* not yet */ }
+    try { [port, browserPath] = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n'); port = +port; } catch (e) { /* not yet */ }
   }
   if (!port) {
     detach();
@@ -162,18 +164,20 @@ async function launch(opts) {
       await pg.send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
       return pg;
     },
-    // close asks Chrome to close through CDP and waits for it to exit;
-    // one that has not exited in EXIT_WAIT is killed, and said so in
-    // the log: that is a leak to look into, not to hide. Then the
-    // helpers left are killed, and the profile is removed with retries.
+    // close asks Chrome to close through CDP (or with SIGTERM when that
+    // cannot be sent) and waits for it to exit; one that has not exited
+    // in EXIT_WAIT is killed, and said so in the log: that is a leak to
+    // look into, not to hide. Then the helpers left are killed, and the
+    // profile is removed with retries.
     async close() {
       detach();
       if (!gone) {
-        await within((async () => {
-          const v = await getJSON(port, '/json/version');
-          const ws = await connect(v.webSocketDebuggerUrl);
+        const asked = await within((async () => {
+          const ws = await connect('ws://127.0.0.1:' + port + browserPath);
           ws.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
-        })(), 1000);
+          return true;
+        })(), 2000);
+        if (!asked && !gone) proc.kill('SIGTERM');
         if (!(await within(exit, EXIT_WAIT))) {
           killGroup();
           const killed = await within(exit, EXIT_WAIT);

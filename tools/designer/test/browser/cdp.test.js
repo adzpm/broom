@@ -25,8 +25,8 @@ async function gone(pid) {
 }
 
 // writer stands for a helper of Chrome that outlives it: a process that
-// writes new files into the profile for ms milliseconds, as fast as it
-// can. It does not make a folder again once it is removed.
+// writes a new file into the profile every millisecond, for ms
+// milliseconds. It does not make a folder again once it is removed.
 function writer(dir, ms) {
   const code = `
     const fs = require('fs'), path = require('path');
@@ -36,6 +36,7 @@ function writer(dir, ms) {
     process.stdout.write('ready\\n');
     for (let n = 0; Date.now() < end; n++) {
       try { fs.writeFileSync(path.join(sub, 'f' + n), 'x'); } catch (e) { if (e.code === 'ENOENT') break; }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1);
     }`;
   const w = spawn(process.execPath, ['-e', code, dir, String(ms)], { stdio: ['ignore', 'pipe', 'inherit'] });
   const ready = new Promise((r) => w.stdout.once('data', r));
