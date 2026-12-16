@@ -88,6 +88,20 @@ function getJSON(port, p, method) {
   });
 }
 
+// traceStuck: TEMPORARY diagnostic, what a Chrome that does not exit is
+// doing (macOS sample), on the trace.
+async function traceStuck(pid, trace) {
+  if (!process.env.BROOM_CDP_TRACE || process.platform !== 'darwin') return;
+  const file = path.join(os.tmpdir(), 'cdp-sample-' + pid + '.txt');
+  await new Promise((r) => { const s = spawn('/usr/bin/sample', [String(pid), '2', '-file', file], { stdio: 'ignore' }); s.on('exit', r); s.on('error', r); });
+  try {
+    const text = fs.readFileSync(file, 'utf8');
+    const top = text.indexOf('Sort by top of stack');
+    trace('cdp: sample of Chrome ' + pid + ':\n' + text.slice(0, 6000) + '\n...\n' + (top >= 0 ? text.slice(top, top + 3000) : ''));
+    fs.rmSync(file, { force: true });
+  } catch (e) { trace('cdp: no sample of ' + pid + ': ' + e.message); }
+}
+
 // within waits for a promise at most ms: its value, or undefined when the
 // time is up first.
 function within(promise, ms) {
@@ -109,6 +123,8 @@ const RM_RETRY = { maxRetries: 10, retryDelay: 50 };
 async function launch(opts) {
   opts = opts || {};
   const log = opts.log || ((line) => process.stderr.write(line + '\n'));
+  // BROOM_CDP_TRACE=1 logs every close: how Chrome was asked, when it exited.
+  const trace = process.env.BROOM_CDP_TRACE ? log : () => {};
   const exe = chromePath();
   if (!exe) throw new Error('no Chrome: set CHROME');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'broom-designer-cdp-'));
@@ -166,23 +182,32 @@ async function launch(opts) {
     },
     // close asks Chrome to close through CDP (or with SIGTERM when that
     // cannot be sent) and waits for it to exit; one that has not exited
-    // in EXIT_WAIT is killed, and said so in the log: that is a leak to
-    // look into, not to hide. Then the helpers left are killed, and the
-    // profile is removed with retries.
+    // in EXIT_WAIT is killed, and said so in the log, with how it was
+    // asked and when. Then the helpers left are killed, and the profile
+    // is removed with retries.
     async close() {
       detach();
+      const t0 = Date.now();
+      const at = () => ((Date.now() - t0) / 1000).toFixed(2) + ' s';
+      let how = 'nothing (it had exited)';
       if (!gone) {
-        const asked = await within((async () => {
+        // Browser.close is answered before Chrome starts to shut down.
+        const answered = await within((async () => {
           const ws = await connect('ws://127.0.0.1:' + port + browserPath);
+          const reply = new Promise((r) => ws.onMessage((text) => { if (JSON.parse(text).id === 1) r(true); }));
           ws.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
-          return true;
+          return reply;
         })(), 2000);
-        if (!asked && !gone) proc.kill('SIGTERM');
-        if (!(await within(exit, EXIT_WAIT))) {
+        if (answered) how = 'Browser.close, answered at ' + at();
+        else if (!gone) { proc.kill('SIGTERM'); how = 'SIGTERM at ' + at() + ' (Browser.close not answered in 2 s)'; }
+        const done = await within(exit, EXIT_WAIT);
+        if (done) trace('cdp: Chrome (pid ' + proc.pid + ') asked by ' + how + ', exited at ' + at());
+        else {
+          await traceStuck(proc.pid, trace);
           killGroup();
           const killed = await within(exit, EXIT_WAIT);
-          log('cdp: Chrome (pid ' + proc.pid + ') did not exit ' + EXIT_WAIT / 1000 + ' s after it was asked to close' +
-            (killed ? ' and was killed' : ', and is still running after SIGKILL'));
+          log('cdp: Chrome (pid ' + proc.pid + ') asked by ' + how + ' had not exited ' + EXIT_WAIT / 1000 + ' s later' +
+            (killed ? ', and was killed at ' + at() : ', and is still running after SIGKILL at ' + at()));
         }
       }
       killGroup();

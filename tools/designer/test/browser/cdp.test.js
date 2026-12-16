@@ -18,9 +18,10 @@ const skip = (t) => { if (!chromePath()) { t.skip('no Chrome'); return true; } r
 
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code !== 'ESRCH'; } };
 
-// gone waits a moment for a process to be reaped.
+// gone waits for a process to be reaped: at once on a fast machine, up
+// to 15 s on a loaded runner. No case is about how fast that is.
 async function gone(pid) {
-  for (let i = 0; i < 40 && alive(pid); i++) await sleep(50);
+  for (let i = 0; i < 300 && alive(pid); i++) await sleep(50);
   return !alive(pid);
 }
 
@@ -44,6 +45,12 @@ function writer(dir, ms) {
   return { w, ready, exited };
 }
 
+// The lines of the log that a case is about: a slow Chrome killed after
+// the bound, or the trace (BROOM_CDP_TRACE), is said in the log too, and
+// is not what the removal of a profile is about.
+const removal = (lines) => lines.filter((l) => /could not remove the Chrome profile/.test(l));
+const kills = (lines) => lines.filter((l) => /had not exited .* was killed/.test(l));
+
 // cleanUp leaves nothing behind whatever close did: Chrome, its helpers,
 // the profile.
 function cleanUp(b) {
@@ -64,7 +71,7 @@ test('close removes the profile that a helper writes into for a while after Chro
     await h.ready;
     await b.close();
     assert.ok(await gone(b.proc.pid), 'Chrome still runs after close');
-    assert.deepEqual(lines, []);
+    assert.deepEqual(removal(lines), []);
     assert.ok(!fs.existsSync(b.dir), 'profile left: ' + b.dir);
   } finally {
     h.w.kill('SIGKILL');
@@ -86,9 +93,8 @@ test('a profile that cannot be removed is logged, and does not fail the test', a
   try {
     await b.close();
     assert.ok(await gone(b.proc.pid), 'Chrome still runs after close');
-    assert.equal(lines.length, 1, lines.join('\n'));
-    assert.match(lines[0], /could not remove the Chrome profile/);
-    assert.ok(lines[0].includes(b.dir), lines[0]);
+    assert.equal(removal(lines).length, 1, lines.join('\n'));
+    assert.ok(removal(lines)[0].includes(b.dir), lines.join('\n'));
   } finally {
     cleanUp(b);
   }
@@ -108,8 +114,8 @@ test('close kills a Chrome that does not exit, with its helpers, and says so', a
     pg.close();
     assert.ok(await gone(b.proc.pid), 'Chrome still runs after close');
     for (const p of helpers) assert.ok(await gone(p), 'a helper of Chrome still runs: ' + p);
-    assert.equal(lines.length, 1, lines.join('\n'));
-    assert.match(lines[0], new RegExp('Chrome \\(pid ' + b.proc.pid + '\\) did not exit .* and was killed'));
+    assert.equal(kills(lines).length, 1, lines.join('\n'));
+    assert.match(kills(lines)[0], new RegExp('Chrome \\(pid ' + b.proc.pid + '\\) .* was killed'));
     assert.ok(!fs.existsSync(b.dir), 'profile left: ' + b.dir);
   } finally {
     cleanUp(b);

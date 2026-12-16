@@ -1,0 +1,44 @@
+# TEMPORARY: how fast a real Chrome starts and exits on macos-26, and
+# cdp.test.js run 40 times (8 fresh runners x 5 fresh node processes; the
+# first run on each runner is a cold Chrome). Removed before merge.
+name: chrome-diag
+
+on:
+  push:
+    branches: [ adzpm/broom-chrome-slow-exit ]
+
+permissions:
+  contents: read
+
+jobs:
+  cdp:
+    runs-on: macos-26
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: cdp.test.js 5 times
+        env:
+          BROOM_CDP_TRACE: "1"
+          CHROME: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+        run: |
+          sysctl -n hw.ncpu machdep.cpu.brand_string; uptime
+          "$CHROME" --version
+          cd tools/designer
+          pass=0
+          for i in 1 2 3 4 5; do
+            start=$(date +%s)
+            if node --test test/browser/cdp.test.js > run.log 2>&1; then pass=$((pass+1)); r=PASS; else r=FAIL; fi
+            echo "::group::shard ${{ matrix.shard }} run $i: $r in $(( $(date +%s) - start )) s"
+            cat run.log
+            echo "::endgroup::"
+            echo "RESULT shard ${{ matrix.shard }} run $i: $r"
+            grep -hE "cdp: Chrome .*(exited at|had not exited)" run.log | sed "s/^/TIMING shard ${{ matrix.shard }} run $i: /" || true
+          done
+          echo "PASSED shard ${{ matrix.shard }}: $pass of 5"
+          pgrep -fl broom-designer-cdp || echo "no Chrome left"
+          ls -d "$TMPDIR"/broom-designer-cdp-* 2>/dev/null || echo "no profile left"
