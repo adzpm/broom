@@ -123,8 +123,9 @@ const RM_RETRY = { maxRetries: 10, retryDelay: 50 };
 async function launch(opts) {
   opts = opts || {};
   const log = opts.log || ((line) => process.stderr.write(line + '\n'));
-  // BROOM_CDP_TRACE=1 logs every close: how Chrome was asked, when it exited.
-  const trace = process.env.BROOM_CDP_TRACE ? log : () => {};
+  // BROOM_CDP_TRACE=1 writes every close to stderr: how Chrome was asked,
+  // when it exited. Not opts.log: the trace is not what a test checks.
+  const trace = process.env.BROOM_CDP_TRACE ? (line) => process.stderr.write(line + '\n') : () => {};
   const exe = chromePath();
   if (!exe) throw new Error('no Chrome: set CHROME');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'broom-designer-cdp-'));

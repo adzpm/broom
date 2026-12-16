@@ -31,13 +31,14 @@ jobs:
           cd tools/designer
           pass=0
           for i in 1 2 3 4 5; do
+            echo "LOAD shard ${{ matrix.shard }} run $i: $(uptime)"
             start=$(date +%s)
             if node --test test/browser/cdp.test.js > run.log 2>&1; then pass=$((pass+1)); r=PASS; else r=FAIL; fi
             echo "::group::shard ${{ matrix.shard }} run $i: $r in $(( $(date +%s) - start )) s"
             cat run.log
             echo "::endgroup::"
             echo "RESULT shard ${{ matrix.shard }} run $i: $r"
-            grep -hE "cdp: Chrome .*(exited at|had not exited)" run.log | sed "s/^/TIMING shard ${{ matrix.shard }} run $i: /" || true
+            grep -hE "cdp: Chrome .*(exited at|had not exited)|^ℹ duration" run.log | sed "s/^/TIMING shard ${{ matrix.shard }} run $i: /" || true
           done
           echo "PASSED shard ${{ matrix.shard }}: $pass of 5"
           pgrep -fl broom-designer-cdp || echo "no Chrome left"
