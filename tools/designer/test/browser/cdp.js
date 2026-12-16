@@ -88,20 +88,6 @@ function getJSON(port, p, method) {
   });
 }
 
-// traceStuck: TEMPORARY diagnostic, what a Chrome that does not exit is
-// doing (macOS sample), on the trace.
-async function traceStuck(pid, trace) {
-  if (!process.env.BROOM_CDP_TRACE || process.platform !== 'darwin') return;
-  const file = path.join(os.tmpdir(), 'cdp-sample-' + pid + '.txt');
-  await new Promise((r) => { const s = spawn('/usr/bin/sample', [String(pid), '2', '-file', file], { stdio: 'ignore' }); s.on('exit', r); s.on('error', r); });
-  try {
-    const text = fs.readFileSync(file, 'utf8');
-    const top = text.indexOf('Sort by top of stack');
-    trace('cdp: sample of Chrome ' + pid + ':\n' + text.slice(0, 6000) + '\n...\n' + (top >= 0 ? text.slice(top, top + 3000) : ''));
-    fs.rmSync(file, { force: true });
-  } catch (e) { trace('cdp: no sample of ' + pid + ': ' + e.message); }
-}
-
 // within waits for a promise at most ms: its value, or undefined when the
 // time is up first.
 function within(promise, ms) {
@@ -113,7 +99,13 @@ function within(promise, ms) {
 // How long Chrome has to exit when asked to, and how long the removal of
 // its profile is retried (Node's rm waits retryDelay × the attempt between
 // attempts: 50 + 100 + … + 500 ms, about 2.75 s).
-const EXIT_WAIT = 5000;
+//
+// A healthy Chrome on a macos-26 runner, just booted (load average 70 to
+// 150 on 3 cores) and running go test ./..., exited up to about 3 s after
+// it was asked, and once more than 5 s: sampled then, it was flushing its
+// profile (fsync) on the loaded disk, not stuck. 15 s leaves room for that,
+// so that "was killed" in the log means a Chrome that is stuck.
+const EXIT_WAIT = 15000;
 const RM_RETRY = { maxRetries: 10, retryDelay: 50 };
 
 // launch starts Chrome headless on a profile of its own, in a process
@@ -204,7 +196,6 @@ async function launch(opts) {
         const done = await within(exit, EXIT_WAIT);
         if (done) trace('cdp: Chrome (pid ' + proc.pid + ') asked by ' + how + ', exited at ' + at());
         else {
-          await traceStuck(proc.pid, trace);
           killGroup();
           const killed = await within(exit, EXIT_WAIT);
           log('cdp: Chrome (pid ' + proc.pid + ') asked by ' + how + ' had not exited ' + EXIT_WAIT / 1000 + ' s later' +

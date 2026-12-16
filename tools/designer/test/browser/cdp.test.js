@@ -65,8 +65,10 @@ test('close removes the profile that a helper writes into for a while after Chro
   if (skip(t)) return;
   const lines = [];
   const b = await launch({ log: (l) => lines.push(l) });
-  // Two seconds of writing into the profile, from just before close.
-  const h = writer(b.dir, 2000);
+  // A second of writing into the profile, from just before close: the
+  // removal is retried for longer (about 2.75 s) after Chrome has exited,
+  // however long that takes, so it outlasts the writer with room to spare.
+  const h = writer(b.dir, 1000);
   try {
     await h.ready;
     await b.close();
