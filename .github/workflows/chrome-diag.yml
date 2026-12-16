@@ -21,13 +21,20 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: cdp.test.js 5 times
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: cdp.test.js 5 times, under go test ./...
         env:
           BROOM_CDP_TRACE: "1"
           CHROME: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
         run: |
           sysctl -n hw.ncpu machdep.cpu.brand_string; uptime
           "$CHROME" --version
+          # The load of the macos job: the whole suite, every package at
+          # once (TestThePageByHand skipped, so only this loop drives Chrome).
+          (go build ./... && go test -count=1 -skip TestThePageByHand ./... > gotest.log 2>&1; echo "GOTEST shard ${{ matrix.shard }} exit $? at $(date +%T)") &
           cd tools/designer
           pass=0
           for i in 1 2 3 4 5; do
@@ -40,6 +47,7 @@ jobs:
             echo "RESULT shard ${{ matrix.shard }} run $i: $r"
             grep -hE "cdp: Chrome .*(exited at|had not exited)|^ℹ duration" run.log | sed "s/^/TIMING shard ${{ matrix.shard }} run $i: /" || true
           done
+          wait
           echo "PASSED shard ${{ matrix.shard }}: $pass of 5"
           pgrep -fl broom-designer-cdp || echo "no Chrome left"
           ls -d "$TMPDIR"/broom-designer-cdp-* 2>/dev/null || echo "no profile left"
