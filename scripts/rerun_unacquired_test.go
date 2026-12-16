@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -71,14 +72,15 @@ type outcome struct {
 	output   string
 }
 
-// needTools skips when bash or jq is missing on a developer's machine,
-// and fails in CI, where the rule must not go untested.
+// needTools skips when a tool is missing, except in CI on Linux
+// (checks / check), where the ubuntu image has them all and the rule must
+// not go untested. The macOS image has no shellcheck.
 func needTools(t *testing.T, tools ...string) {
 	t.Helper()
 
 	for _, tool := range tools {
 		if _, err := exec.LookPath(tool); err != nil {
-			if os.Getenv("CI") != "" {
+			if os.Getenv("CI") != "" && runtime.GOOS == "linux" {
 				t.Fatalf("%s is needed to test %s", tool, script)
 			}
 
