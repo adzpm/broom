@@ -32,6 +32,9 @@ function connect(url) {
     const req = http.request({ host: u.hostname, port: u.port, path: u.pathname, headers: { Connection: 'Upgrade', Upgrade: 'websocket', 'Sec-WebSocket-Key': key, 'Sec-WebSocket-Version': '13' } });
     req.on('error', reject);
     req.on('upgrade', (res, socket) => {
+      // Chrome that exits or is killed resets the connection: that is
+      // not an error of the test.
+      socket.on('error', () => {});
       let buf = Buffer.alloc(0);
       let parts = [];
       const listeners = [];
@@ -85,25 +88,74 @@ function getJSON(port, p, method) {
   });
 }
 
-// launch starts Chrome headless on a profile of its own.
-async function launch() {
+// within waits for a promise at most ms: its value, or undefined when the
+// time is up first.
+function within(promise, ms) {
+  let timer;
+  return Promise.race([promise.catch(() => undefined), new Promise((r) => { timer = setTimeout(r, ms); })])
+    .finally(() => clearTimeout(timer));
+}
+
+// How long Chrome has to exit when asked to, and how long the removal of
+// its profile is retried (Node's rm waits retryDelay × the attempt between
+// attempts: 50 + 100 + … + 500 ms, about 2.75 s).
+const EXIT_WAIT = 5000;
+const RM_RETRY = { maxRetries: 10, retryDelay: 50 };
+
+// launch starts Chrome headless on a profile of its own, in a process
+// group of its own, so that close and a test that dies before close can
+// stop it with all its helpers. opts.log takes the lines of what the
+// clean-up could not do (stderr by default).
+async function launch(opts) {
+  opts = opts || {};
+  const log = opts.log || ((line) => process.stderr.write(line + '\n'));
   const exe = chromePath();
   if (!exe) throw new Error('no Chrome: set CHROME');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'broom-designer-cdp-'));
   const args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--window-size=1600,1000', 'about:blank'];
   // A Linux runner has no sandbox for Chrome to use, and a small /dev/shm.
   if (process.platform === 'linux') args.unshift('--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu');
-  const proc = spawn(exe, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+  const proc = spawn(exe, args, { stdio: ['ignore', 'ignore', 'pipe'], detached: true });
   let stderr = '';
   proc.stderr.on('data', (d) => { stderr = (stderr + d).slice(-4000); });
-  let exited = null;
-  proc.on('exit', (code) => { exited = code; });
-  let port = null;
-  for (let i = 0; i < 300 && !port && exited === null; i++) {
+  let gone = false;
+  const exit = new Promise((resolve) => proc.once('exit', (code, signal) => { gone = true; resolve({ code, signal }); }));
+  // Chrome's helpers (GPU, network, renderers) are in its group, and can
+  // outlive it: the whole group is killed.
+  const killGroup = () => { try { process.kill(-proc.pid, 'SIGKILL'); } catch (e) { /* ESRCH: none left */ } };
+
+  // A test that throws, or a process that ends, before close: no Chrome
+  // left running, and its profile removed after it is dead.
+  const atExit = () => {
+    killGroup();
+    try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* nothing more to do */ }
+  };
+  const onSignal = (sig) => { atExit(); detach(); process.kill(process.pid, sig); };
+  const SIGNALS = ['SIGINT', 'SIGTERM', 'SIGHUP'];
+  SIGNALS.forEach((sig) => process.on(sig, onSignal));
+  process.on('exit', atExit);
+  const detach = () => { SIGNALS.forEach((sig) => process.removeListener(sig, onSignal)); process.removeListener('exit', atExit); };
+
+  // removeProfile removes the profile once nothing runs in it; a folder
+  // that still cannot be removed is logged, not a failed test.
+  const removeProfile = async () => {
+    try { await fs.promises.rm(dir, { recursive: true, force: true, ...RM_RETRY }); } catch (e) { log('cdp: could not remove the Chrome profile ' + dir + ': ' + (e.code || e.message)); }
+  };
+
+  // DevToolsActivePort: the port, then the path of the browser's own
+  // WebSocket (what close asks to close through).
+  let port = null, browserPath = null;
+  for (let i = 0; i < 300 && !port && !gone; i++) {
     await sleep(100);
-    try { port = +fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch (e) { /* not yet */ }
+    try { [port, browserPath] = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n'); port = +port; } catch (e) { /* not yet */ }
   }
-  if (!port) { proc.kill(); throw new Error('Chrome did not start (' + exe + (exited !== null ? ', exit ' + exited : '') + '): ' + stderr); }
+  if (!port) {
+    detach();
+    killGroup();
+    const done = await within(exit, EXIT_WAIT);
+    await removeProfile();
+    throw new Error('Chrome did not start (' + exe + (done ? ', exit ' + (done.code === null ? done.signal : done.code) : '') + '): ' + stderr);
+  }
   return {
     port, dir, proc,
     async newPage() {
@@ -112,14 +164,29 @@ async function launch() {
       await pg.send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
       return pg;
     },
+    // close asks Chrome to close through CDP (or with SIGTERM when that
+    // cannot be sent) and waits for it to exit; one that has not exited
+    // in EXIT_WAIT is killed, and said so in the log: that is a leak to
+    // look into, not to hide. Then the helpers left are killed, and the
+    // profile is removed with retries.
     async close() {
-      proc.kill();
-      // Chrome's helpers still write to the profile for a moment after
-      // it is told to go: wait for it to exit, and remove the folder
-      // again while something is put into it (ENOTEMPTY).
-      for (let i = 0; i < 50 && exited === null; i++) await sleep(100);
-      await sleep(300);
-      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+      detach();
+      if (!gone) {
+        const asked = await within((async () => {
+          const ws = await connect('ws://127.0.0.1:' + port + browserPath);
+          ws.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
+          return true;
+        })(), 2000);
+        if (!asked && !gone) proc.kill('SIGTERM');
+        if (!(await within(exit, EXIT_WAIT))) {
+          killGroup();
+          const killed = await within(exit, EXIT_WAIT);
+          log('cdp: Chrome (pid ' + proc.pid + ') did not exit ' + EXIT_WAIT / 1000 + ' s after it was asked to close' +
+            (killed ? ' and was killed' : ', and is still running after SIGKILL'));
+        }
+      }
+      killGroup();
+      await removeProfile();
     },
   };
 }
