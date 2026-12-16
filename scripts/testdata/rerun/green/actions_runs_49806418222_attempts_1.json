@@ -1,0 +1,16 @@
+{
+  "id": 49806418222,
+  "path": ".github/workflows/ci.yml",
+  "run_attempt": 1,
+  "run_number": 133,
+  "workflow_id": 451682574,
+  "head_branch": "main",
+  "event": "push",
+  "head_repository": {
+    "full_name": "adzpm/broom"
+  },
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-16T13:20:56Z",
+  "run_started_at": "2026-12-16T13:20:56Z"
+}
