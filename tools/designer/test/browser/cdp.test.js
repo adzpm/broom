@@ -1,0 +1,138 @@
+// The clean-up of cdp.js, made to race on purpose. CI failed at random
+// with ENOTEMPTY when the profile was removed while Chrome and its
+// helpers still wrote into it, and a Chrome that does not exit, or a
+// test that dies before close, must not leave Chrome running. Each case
+// here reproduces one of these every time, not by chance.
+// go test ./tools/designer runs it with use.test.js; by hand:
+// node --test tools/designer/test/browser/cdp.test.js
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { spawn, execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { launch, chromePath, sleep } = require('./cdp.js');
+
+const skip = (t) => { if (!chromePath()) { t.skip('no Chrome'); return true; } return false; };
+
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code !== 'ESRCH'; } };
+
+// gone waits a moment for a process to be reaped.
+async function gone(pid) {
+  for (let i = 0; i < 40 && alive(pid); i++) await sleep(50);
+  return !alive(pid);
+}
+
+// writer stands for a helper of Chrome that outlives it: a process that
+// writes new files into the profile for ms milliseconds, as fast as it
+// can. It does not make a folder again once it is removed.
+function writer(dir, ms) {
+  const code = `
+    const fs = require('fs'), path = require('path');
+    const sub = path.join(process.argv[1], 'Default', 'Cache');
+    fs.mkdirSync(sub, { recursive: true });
+    const end = Date.now() + Number(process.argv[2]);
+    process.stdout.write('ready\\n');
+    for (let n = 0; Date.now() < end; n++) {
+      try { fs.writeFileSync(path.join(sub, 'f' + n), 'x'); } catch (e) { if (e.code === 'ENOENT') break; }
+    }`;
+  const w = spawn(process.execPath, ['-e', code, dir, String(ms)], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const ready = new Promise((r) => w.stdout.once('data', r));
+  const exited = new Promise((r) => w.once('exit', r));
+  return { w, ready, exited };
+}
+
+// cleanUp leaves nothing behind whatever close did: Chrome, its helpers,
+// the profile.
+function cleanUp(b) {
+  try { fs.chmodSync(path.join(b.dir, 'Default', 'Locked'), 0o755); } catch (e) { /* not locked */ }
+  try { process.kill(-b.proc.pid, 'SIGKILL'); } catch (e) { /* not a group, or gone */ }
+  try { process.kill(b.proc.pid, 'SIGKILL'); } catch (e) { /* gone */ }
+  try { execFileSync('pkill', ['-9', '-f', b.dir]); } catch (e) { /* none */ }
+  fs.rmSync(b.dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 });
+}
+
+test('close removes the profile that a helper writes into for a while after Chrome', async (t) => {
+  if (skip(t)) return;
+  const lines = [];
+  const b = await launch({ log: (l) => lines.push(l) });
+  // Two seconds of writing into the profile, from just before close.
+  const h = writer(b.dir, 2000);
+  try {
+    await h.ready;
+    await b.close();
+    assert.ok(await gone(b.proc.pid), 'Chrome still runs after close');
+    assert.deepEqual(lines, []);
+    assert.ok(!fs.existsSync(b.dir), 'profile left: ' + b.dir);
+  } finally {
+    h.w.kill('SIGKILL');
+    await h.exited;
+    cleanUp(b);
+  }
+});
+
+test('a profile that cannot be removed is logged, and does not fail the test', async (t) => {
+  if (skip(t)) return;
+  const lines = [];
+  const b = await launch({ log: (l) => lines.push(l) });
+  // A folder of the profile that cannot be emptied: the profile can never
+  // be removed.
+  const locked = path.join(b.dir, 'Default', 'Locked');
+  fs.mkdirSync(locked, { recursive: true });
+  fs.writeFileSync(path.join(locked, 'file'), 'x');
+  fs.chmodSync(locked, 0o555);
+  try {
+    await b.close();
+    assert.ok(await gone(b.proc.pid), 'Chrome still runs after close');
+    assert.equal(lines.length, 1, lines.join('\n'));
+    assert.match(lines[0], /could not remove the Chrome profile/);
+    assert.ok(lines[0].includes(b.dir), lines[0]);
+  } finally {
+    cleanUp(b);
+  }
+});
+
+test('close kills a Chrome that does not exit, with its helpers, and says so', async (t) => {
+  if (skip(t)) return;
+  const lines = [];
+  const b = await launch({ log: (l) => lines.push(l) });
+  const pg = await b.newPage();
+  const helpers = execFileSync('pgrep', ['-f', b.dir]).toString().trim().split('\n').map(Number).filter((p) => p !== b.proc.pid);
+  assert.ok(helpers.length > 0, 'no helper of Chrome found');
+  try {
+    // A stopped Chrome answers nothing and exits on nothing but SIGKILL.
+    process.kill(b.proc.pid, 'SIGSTOP');
+    await b.close();
+    pg.close();
+    assert.ok(await gone(b.proc.pid), 'Chrome still runs after close');
+    for (const p of helpers) assert.ok(await gone(p), 'a helper of Chrome still runs: ' + p);
+    assert.equal(lines.length, 1, lines.join('\n'));
+    assert.match(lines[0], new RegExp('Chrome \\(pid ' + b.proc.pid + '\\) did not exit .* and was killed'));
+    assert.ok(!fs.existsSync(b.dir), 'profile left: ' + b.dir);
+  } finally {
+    cleanUp(b);
+  }
+});
+
+test('a test process that dies before close leaves no Chrome and no profile', async (t) => {
+  if (skip(t)) return;
+  const code = `
+    require(${JSON.stringify(path.join(__dirname, 'cdp.js'))}).launch().then((b) => {
+      process.stdout.write(JSON.stringify({ pid: b.proc.pid, dir: b.dir }) + '\\n');
+      throw new Error('the test threw before close');
+    });`;
+  const child = spawn(process.execPath, ['-e', code], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let out = '';
+  child.stdout.on('data', (d) => { out += d; });
+  child.stderr.resume();
+  const status = await new Promise((r) => child.once('exit', r));
+  assert.notEqual(status, 0);
+  const b = JSON.parse(out);
+  try {
+    assert.ok(await gone(b.pid), 'Chrome still runs after its test died');
+    assert.ok(!fs.existsSync(b.dir), 'profile left: ' + b.dir);
+  } finally {
+    cleanUp({ proc: { pid: b.pid }, dir: b.dir });
+  }
+});

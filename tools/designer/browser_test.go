@@ -42,7 +42,8 @@ func chrome() string {
 // the menus, wrapping, the layers, a component of one's own. A test that
 // calls the page's functions passed while the owner broke these in a
 // minute; these go through the events a person makes. On CI, where node
-// and Chrome are installed, they must run.
+// and Chrome are installed, they must run. test/browser/cdp.test.js runs
+// first: the clean-up of Chrome after them, raced on purpose.
 func TestThePageByHand(t *testing.T) {
 	node, err := exec.LookPath("node")
 	browser := chrome()
@@ -60,8 +61,8 @@ func TestThePageByHand(t *testing.T) {
 	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Minute)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, node, "--test", "--test-timeout=420000",
-		filepath.Join("test", "browser", "use.test.js"))
+	cmd := exec.CommandContext(ctx, node, "--test", "--test-timeout=420000", "--test-concurrency=1",
+		filepath.Join("test", "browser", "cdp.test.js"), filepath.Join("test", "browser", "use.test.js"))
 
 	cmd.Env = append(os.Environ(), "CHROME="+browser)
 
