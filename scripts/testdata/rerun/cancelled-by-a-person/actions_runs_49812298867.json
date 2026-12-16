@@ -1,0 +1,16 @@
+{
+  "id": 49812298867,
+  "path": ".github/workflows/ci.yml",
+  "run_attempt": 1,
+  "run_number": 134,
+  "workflow_id": 451682574,
+  "head_branch": "adzpm/broom-rerun-unacquired",
+  "event": "pull_request",
+  "head_repository": {
+    "full_name": "adzpm/broom"
+  },
+  "status": "completed",
+  "conclusion": "cancelled",
+  "created_at": "2026-12-16T13:51:08Z",
+  "run_started_at": "2026-12-16T13:51:08Z"
+}

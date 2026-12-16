@@ -1019,6 +1019,13 @@ the cause and tag the next version. `task release:check` validates the
 GoReleaser config and `task snapshot` builds a local snapshot without
 publishing.
 
+When GitHub cancels a job of `ci` or `release` because no hosted runner
+took it (mostly `macos`, after 15 minutes in the queue), the
+`rerun-unacquired` workflow re-runs the failed jobs of that run by itself, at
+most twice, so a release held up that way goes out without anyone touching
+it; `scripts/rerun-unacquired.sh` decides, and never re-runs a real failure
+or a run that a person or a newer push cancelled.
+
 ## License
 
 [MIT](LICENSE)

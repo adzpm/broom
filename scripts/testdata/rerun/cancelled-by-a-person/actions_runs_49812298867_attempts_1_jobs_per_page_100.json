@@ -1,0 +1,102 @@
+{
+  "jobs": [
+    {
+      "id": 153472268965,
+      "name": "checks / check",
+      "conclusion": "cancelled",
+      "runner_id": 1000001997,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+          "conclusion": "cancelled"
+        },
+        {
+          "number": 4,
+          "name": "Run arduino/setup-task@c0bc642852239c2689f73f4ea6459c29405f3c52",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 5,
+          "name": "Install golangci-lint",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 6,
+          "name": "Check (fmt, vet, lint) and tests with coverage",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 7,
+          "name": "Vet and lint for macOS",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 13,
+          "name": "Post Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 153472269245,
+      "name": "checks / macos",
+      "conclusion": "cancelled",
+      "runner_id": 0,
+      "steps": []
+    },
+    {
+      "id": 153472269357,
+      "name": "checks / trivy",
+      "conclusion": "cancelled",
+      "runner_id": 1000001998,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "cancelled"
+        },
+        {
+          "number": 3,
+          "name": "Trivy gate (fixable HIGH/CRITICAL vulnerabilities)",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 6,
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

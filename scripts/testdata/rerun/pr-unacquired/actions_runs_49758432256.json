@@ -1,0 +1,16 @@
+{
+  "id": 49758432256,
+  "path": ".github/workflows/ci.yml",
+  "run_attempt": 4,
+  "run_number": 130,
+  "workflow_id": 451682574,
+  "head_branch": "adzpm/broom-chrome-tmp",
+  "event": "pull_request",
+  "head_repository": {
+    "full_name": "adzpm/broom"
+  },
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-16T08:56:48Z",
+  "run_started_at": "2026-12-16T09:51:58Z"
+}

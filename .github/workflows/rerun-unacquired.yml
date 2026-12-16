@@ -1,0 +1,71 @@
+name: rerun-unacquired
+
+# GitHub now and then cancels a job of ci or release 15 minutes after it was
+# queued because no hosted runner took it ("The job was not acquired by
+# Runner of type hosted even after multiple attempts", mostly macOS arm64).
+# This re-runs the failed jobs of such a run, at most twice (attempts 2 and
+# 3), and never a run that failed or was cancelled for any other reason.
+# scripts/rerun-unacquired.sh decides; this file only calls it.
+#
+# workflow_run runs this file from the default branch, with a write token,
+# also for runs of pull requests from forks. So: nothing of the triggering
+# run is checked out or run (the script is read from this workflow's own
+# commit), the event's fields reach the script only through env, and the
+# token can re-run jobs and read annotations, nothing else.
+on:
+  workflow_run:
+    workflows: [ci, release]
+    types: [completed]
+  # The same path by hand, for checking the decision on any run.
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Id of a run of ci or release"
+        required: true
+        type: string
+      attempt:
+        description: "Its attempt to judge"
+        required: true
+        type: string
+        default: "1"
+      dry_run:
+        description: "Only print the decision, re-run nothing"
+        type: boolean
+        default: true
+
+permissions: {}
+
+# One judge per run at a time. The job that starts a re-run waits for it and
+# judges it too; if GitHub also sends workflow_run for that attempt, the run
+# it starts waits here and then finds the attempt already judged.
+concurrency:
+  group: rerun-unacquired-${{ github.event.workflow_run.id || inputs.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  rerun:
+    runs-on: ubuntu-24.04
+    # Covers waiting for up to two re-runs of checks / macos (15 minutes of
+    # queue and up to 15 of work each).
+    timeout-minutes: 90
+    permissions:
+      actions: write # to re-run the failed jobs (and to read runs and jobs)
+      checks: read # to read the annotations of the jobs
+      contents: read # to read the script from this workflow's own commit
+    steps:
+      # gh and jq come with the ubuntu-24.04 image; no action is needed.
+      - name: Decide, and re-run the jobs no runner took
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt || inputs.attempt }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          script="$RUNNER_TEMP/rerun-unacquired.sh"
+          gh api -H "Accept: application/vnd.github.raw+json" \
+            "repos/$GITHUB_REPOSITORY/contents/scripts/rerun-unacquired.sh?ref=$GITHUB_SHA" >"$script"
+          if [ "$DRY_RUN" = true ]; then
+            bash "$script" --dry-run "$RUN_ID" "$ATTEMPT"
+          else
+            bash "$script" --follow "$RUN_ID" "$ATTEMPT"
+          fi

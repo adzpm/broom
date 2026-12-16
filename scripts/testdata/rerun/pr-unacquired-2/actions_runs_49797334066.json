@@ -1,0 +1,16 @@
+{
+  "id": 49797334066,
+  "path": ".github/workflows/ci.yml",
+  "run_attempt": 4,
+  "run_number": 132,
+  "workflow_id": 451682574,
+  "head_branch": "adzpm/broom-chrome-slow-exit",
+  "event": "pull_request",
+  "head_repository": {
+    "full_name": "adzpm/broom"
+  },
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-16T12:32:12Z",
+  "run_started_at": "2026-12-16T13:12:58Z"
+}
