@@ -99,7 +99,13 @@ function within(promise, ms) {
 // How long Chrome has to exit when asked to, and how long the removal of
 // its profile is retried (Node's rm waits retryDelay × the attempt between
 // attempts: 50 + 100 + … + 500 ms, about 2.75 s).
-const EXIT_WAIT = 5000;
+//
+// A healthy Chrome on a macos-26 runner, just booted (load average 70 to
+// 150 on 3 cores) and running go test ./..., exited up to about 3 s after
+// it was asked, and once more than 5 s: sampled then, it was flushing its
+// profile (fsync) on the loaded disk, not stuck. 15 s leaves room for that,
+// so that "was killed" in the log means a Chrome that is stuck.
+const EXIT_WAIT = 15000;
 const RM_RETRY = { maxRetries: 10, retryDelay: 50 };
 
 // launch starts Chrome headless on a profile of its own, in a process
@@ -109,6 +115,9 @@ const RM_RETRY = { maxRetries: 10, retryDelay: 50 };
 async function launch(opts) {
   opts = opts || {};
   const log = opts.log || ((line) => process.stderr.write(line + '\n'));
+  // BROOM_CDP_TRACE=1 writes every close to stderr: how Chrome was asked,
+  // when it exited. Not opts.log: the trace is not what a test checks.
+  const trace = process.env.BROOM_CDP_TRACE ? (line) => process.stderr.write(line + '\n') : () => {};
   const exe = chromePath();
   if (!exe) throw new Error('no Chrome: set CHROME');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'broom-designer-cdp-'));
@@ -166,23 +175,31 @@ async function launch(opts) {
     },
     // close asks Chrome to close through CDP (or with SIGTERM when that
     // cannot be sent) and waits for it to exit; one that has not exited
-    // in EXIT_WAIT is killed, and said so in the log: that is a leak to
-    // look into, not to hide. Then the helpers left are killed, and the
-    // profile is removed with retries.
+    // in EXIT_WAIT is killed, and said so in the log, with how it was
+    // asked and when. Then the helpers left are killed, and the profile
+    // is removed with retries.
     async close() {
       detach();
+      const t0 = Date.now();
+      const at = () => ((Date.now() - t0) / 1000).toFixed(2) + ' s';
+      let how = 'nothing (it had exited)';
       if (!gone) {
-        const asked = await within((async () => {
+        // Browser.close is answered before Chrome starts to shut down.
+        const answered = await within((async () => {
           const ws = await connect('ws://127.0.0.1:' + port + browserPath);
+          const reply = new Promise((r) => ws.onMessage((text) => { if (JSON.parse(text).id === 1) r(true); }));
           ws.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
-          return true;
+          return reply;
         })(), 2000);
-        if (!asked && !gone) proc.kill('SIGTERM');
-        if (!(await within(exit, EXIT_WAIT))) {
+        if (answered) how = 'Browser.close, answered at ' + at();
+        else if (!gone) { proc.kill('SIGTERM'); how = 'SIGTERM at ' + at() + ' (Browser.close not answered in 2 s)'; }
+        const done = await within(exit, EXIT_WAIT);
+        if (done) trace('cdp: Chrome (pid ' + proc.pid + ') asked by ' + how + ', exited at ' + at());
+        else {
           killGroup();
           const killed = await within(exit, EXIT_WAIT);
-          log('cdp: Chrome (pid ' + proc.pid + ') did not exit ' + EXIT_WAIT / 1000 + ' s after it was asked to close' +
-            (killed ? ' and was killed' : ', and is still running after SIGKILL'));
+          log('cdp: Chrome (pid ' + proc.pid + ') asked by ' + how + ' had not exited ' + EXIT_WAIT / 1000 + ' s later' +
+            (killed ? ', and was killed at ' + at() : ', and is still running after SIGKILL at ' + at()));
         }
       }
       killGroup();
