@@ -24,7 +24,8 @@ import (
 //	posts  how many re-runs it must start (none when absent)
 //	env    extra KEY=VALUE lines (optional)
 //	*.json the answers, named by their API path ("/?&=" become "_");
-//	       NAME.afterN.json answers instead of NAME.json after N re-runs
+//	       NAME.afterN.json answers instead of NAME.json after N re-runs,
+//	       and with NAME.afterN.lag, only from the second time it is asked
 const (
 	script   = "rerun-unacquired.sh"
 	casesDir = "testdata/rerun"
@@ -43,7 +44,18 @@ fi
 key=$(printf '%s' "${1#repos/adzpm/broom/}" | tr '/?&=' '____')
 n=$(wc -l <"$GH_LOG" | tr -d ' ')
 if [ "$n" -gt 0 ] && [ -f "$FIXTURES/$key.after$n.json" ]; then
+	# NAME.afterN.lag: the first answer after re-run N is still the old one
+	if [ -f "$FIXTURES/$key.after$n.lag" ] && [ ! -f "$GH_LOG.$key.$n" ]; then
+		: >"$GH_LOG.$key.$n"
+		old="$FIXTURES/$key.after$((n - 1)).json"
+		[ "$n" -gt 1 ] || old="$FIXTURES/$key.json"
+		exec cat "$old"
+	fi
 	exec cat "$FIXTURES/$key.after$n.json"
+fi
+if [ "$n" -gt 0 ] && [ -f "$FIXTURES/$key.after1.json" ]; then
+	echo "fake gh: no recorded answer for $1 after re-run $n" >&2
+	exit 1
 fi
 if [ -f "$FIXTURES/$key.json" ]; then
 	exec cat "$FIXTURES/$key.json"
@@ -330,6 +342,11 @@ var mutants = []mutant{
 		name:  "the dry run re-runs",
 		edits: [][2]string{{`if [ "$dry_run" = 1 ]; then`, `if false; then`}},
 		kills: []string{"push-main-unacquired", "pr-unacquired", "matrix-five-unacquired", "release-unacquired"},
+	},
+	{
+		name:  "the wait stops while the new attempt does not show yet",
+		edits: [][2]string{{`if ((latest > next)); then`, `if ((latest != next)); then`}},
+		kills: []string{"follow-to-the-cap"},
 	},
 	{
 		name:  "the re-run is never started",

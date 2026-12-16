@@ -250,11 +250,12 @@ while :; do
 		sleep "$poll"
 		run="$(api "actions/runs/$run_id")"
 		latest="$(jq -r '.run_attempt' <<<"$run")"
-		if [ "$latest" != "$next" ]; then
-			say "the run is at attempt $latest, not $next: someone else re-ran it; stopping here"
+		if ((latest > next)); then
+			say "the run is at attempt $latest, past $next: someone else re-ran it; stopping here"
 			exit 0
 		fi
-		if [ "$(jq -r '.status' <<<"$run")" = completed ]; then
+		# Until the new attempt shows, the run still reads as the old one.
+		if ((latest == next)) && [ "$(jq -r '.status' <<<"$run")" = completed ]; then
 			break
 		fi
 	done
