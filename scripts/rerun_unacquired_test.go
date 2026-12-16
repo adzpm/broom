@@ -315,7 +315,7 @@ var mutants = []mutant{
 			{"\tfailure) ;;", "\tfailure | cancelled) ;;"},
 			noNewestCheck,
 		}, anyCancelledJobCounts...),
-		kills: []string{"cancelled-by-newer-push", "cancelled-by-newer-pr-push"},
+		kills: []string{"cancelled-by-newer-push", "cancelled-by-newer-pr-push", "cancelled-by-a-person"},
 	},
 	{
 		name: "a green run is judged by its jobs, and no unacquired job is needed",
