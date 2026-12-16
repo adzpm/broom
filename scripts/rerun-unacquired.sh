@@ -23,13 +23,15 @@
 #     "cancelled" and is never re-run);
 #   - at least one job of ATTEMPT was not acquired: cancelled, no runner,
 #     no step, and the annotation above;
-#   - every other job that did not succeed failed after it ran (a job
-#     cancelled in any other way, timed out, or anything else, blocks);
+#   - every other job succeeded or was skipped: a job that failed after it
+#     ran, was cancelled in any other way, timed out, or anything else,
+#     blocks;
 #   - ATTEMPT is below 3, so attempts 2 and 3 are the only automatic ones;
 #   - no newer run of the same workflow exists for the same ref.
-# A real failure next to an unacquired job does not block: the run's result
-# is unknown until the unacquired job runs, and --failed re-runs only what
-# did not succeed. The real failure is named in the log and summary.
+# A real failure is never re-run, not even next to an unacquired job: a
+# flaky failure would turn green unseen, and on a tag a release would go
+# out after it. A person has to look at that run anyway; the reason names
+# the unacquired jobs and the failed ones.
 #
 # Needs gh and jq, and GH_TOKEN with actions: write (re-run) and
 # checks: read (annotations). Prints "decision: re-run" or "decision: no"
@@ -188,6 +190,10 @@ decide() {
 		reason="attempt $n failed, and every job of it had a runner (failed: $(join ${failed[@]+"${failed[@]}"}))"
 		return
 	fi
+	if [ ${#failed[@]} -gt 0 ]; then
+		reason="attempt $n had jobs no hosted runner took ($(join ${unacquired[@]+"${unacquired[@]}"})), but also jobs that failed after they ran ($(join ${failed[@]+"${failed[@]}"})): a real failure is never re-run"
+		return
+	fi
 	if ((n >= max_attempt)); then
 		reason="attempt $n still had jobs no hosted runner took ($(join ${unacquired[@]+"${unacquired[@]}"})), and $((max_attempt - 1)) automatic re-runs is the cap: the run stays red"
 		return
@@ -216,9 +222,6 @@ decide() {
 
 	decision=re-run
 	reason="attempt $n: no hosted runner took $(join ${unacquired[@]+"${unacquired[@]}"})"
-	if [ ${#failed[@]} -gt 0 ]; then
-		reason="$reason; also failed after it ran, and re-run with it: $(join ${failed[@]+"${failed[@]}"})"
-	fi
 }
 
 while :; do

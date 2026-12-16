@@ -1024,7 +1024,7 @@ took it (mostly `macos`, after 15 minutes in the queue), the
 `rerun-unacquired` workflow re-runs the failed jobs of that run by itself, at
 most twice, so a release held up that way goes out without anyone touching
 it; `scripts/rerun-unacquired.sh` decides, and never re-runs a real failure
-alone or a run that a person or a newer push cancelled.
+or a run that a person or a newer push cancelled.
 
 ## License
 

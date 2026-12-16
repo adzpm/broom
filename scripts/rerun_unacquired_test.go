@@ -244,7 +244,7 @@ type mutant struct {
 var reRunCases = []string{
 	"push-main-unacquired", "push-main-unacquired-2", "push-main-unacquired-3",
 	"pr-unacquired", "pr-unacquired-2", "matrix-five-unacquired",
-	"release-unacquired", "rerun-newest", "follow-to-the-cap", "unacquired-and-real-failure",
+	"release-unacquired", "rerun-newest", "follow-to-the-cap",
 }
 
 var (
@@ -315,8 +315,12 @@ var mutants = []mutant{
 		kills: []string{"real-test-failure", "release-real-failure", "unacquired-and-real-failure"},
 	},
 	{
-		name:  "a real failure next to an unacquired job blocks",
-		edits: [][2]string{{`if [ ${#other[@]} -gt 0 ]; then`, `if [ $((${#other[@]} + ${#failed[@]})) -gt 0 ]; then`}},
+		// The rule before: re-run, the real failure with the rest.
+		name: "a real failure next to an unacquired job is re-run",
+		edits: [][2]string{{
+			"if [ ${#failed[@]} -gt 0 ]; then\n\t\treason=\"attempt $n had jobs",
+			"if false; then\n\t\treason=\"attempt $n had jobs",
+		}},
 		kills: []string{"unacquired-and-real-failure"},
 	},
 	{

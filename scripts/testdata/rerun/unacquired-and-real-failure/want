@@ -1,2 +1,2 @@
-re-run
-also failed after it ran, and re-run with it: checks / check
+no
+had jobs no hosted runner took (checks / macos), but also jobs that failed after they ran (checks / check): a real failure is never re-run
