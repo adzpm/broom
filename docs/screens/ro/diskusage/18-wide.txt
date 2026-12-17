@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 elemente · enter îl deschide
-  Volum: 494 GB, 331 GB folosiți, 163 GB disponibili (apfs)
-  APFS: totaluri aproximative. Spațiul care poate fi eliberat și instantaneele nu sunt afișate.
+   v  Volum: 494 GB, 331 GB folosiți, 163 GB liberi, 1,8 GB eliberabili (apfs)
+  Finder numără 165 GB disponibili, cu spațiul eliberabil · 3 instantanee locale
 
-   enter  deschide dosarul   ⌫  dosarul părinte   t  în Coș   s  sortează   ?  ajutor
+   enter  deschide dosarul   ⌫  dosarul părinte   t  în Coș   s  sortează   v  volum   ?  ajutor
 

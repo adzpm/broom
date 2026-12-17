@@ -2,7 +2,7 @@
    BROOM                                                                 沙盒
 
   主目录   ~
-  宗卷     可用 163 GB，共 494 GB
+  宗卷     空闲 163 GB，共 494 GB
   上次运行 尚无
   配置     ~/Library/Application Support/broom/config.json
 

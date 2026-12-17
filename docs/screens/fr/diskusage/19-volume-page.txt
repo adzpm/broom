@@ -1,0 +1,24 @@
+
+   BROOM  · UTILISATION DU DISQUE              MESURÉ EN 0,0 S ·  BAC À SABLE
+
+  ~ · /System/Volumes/Data · apfs
+
+  Capacité        494 Go
+  Utilisé         331 Go  tous les volumes de son conteneur APFS ensemble
+  Libre           163 Go  inscriptible tout de suite (Avail dans df)
+  Purgeable       1,8 Go  macOS le libère de lui-même quand il faut de la
+                          place
+  Disponible      165 Go  libre et purgeable ensemble, comme compte le Finder
+
+  SNAPSHOTS LOCAUX · 3
+  14 déc. 2026 10:05  Time Machine  purgeable
+  14 déc. 2026 11:05  Time Machine  purgeable
+  date inconnue       autre         com.example.backup.nightly · non purgeable
+  Tailles : non indiquées par macOS.
+  Le système scellé de macOS, sur /, est aussi un snapshot : c'est macOS lui-
+  même, pas de l'espace à récupérer, et il n'est pas compté ici.
+
+  Lignes 1 à 16 sur 28. Faites défiler avec les flèches.
+
+   esc  retour   ?  aide
+

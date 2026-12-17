@@ -21,7 +21,14 @@ const (
 	statePick state = iota
 	stateScanning
 	stateBrowse
+	// stateVolume shows the volume of the measured place: its totals,
+	// purgeable space, snapshots, and how to get space back.
+	stateVolume
 )
+
+// wideKeys is the width from which the line of keys has room for the
+// key of the volume page as well, in every language.
+const wideKeys = 100
 
 // refresh is how often the progress on screen is redrawn.
 const refresh = 100 * time.Millisecond
@@ -29,10 +36,11 @@ const refresh = 100 * time.Millisecond
 type (
 	tickMsg     struct{ run int }
 	scanDoneMsg struct {
-		run int
-		res *Result
-		vol Volume
-		err error
+		run   int
+		res   *Result
+		vol   Volume
+		known bool
+		err   error
 	}
 	measureDoneMsg struct {
 		run        int
@@ -46,7 +54,7 @@ type (
 type keyMap struct {
 	Up, Down, PageUp, PageDown, Top, Bottom key.Binding
 	Open, Parent, Sort, Rescan, Trash       key.Binding
-	Other, Back, Stop, Scan                 key.Binding
+	Other, Back, Stop, Scan, Volume         key.Binding
 }
 
 func defaultKeys() keyMap {
@@ -66,6 +74,7 @@ func defaultKeys() keyMap {
 		Back:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
 		Stop:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.stop"))),
 		Scan:     key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.measure"))),
+		Volume:   key.NewBinding(key.WithKeys("v"), key.WithHelp("v", i18n.T("keys.volume"))),
 	}
 }
 
@@ -105,6 +114,16 @@ type Screen struct {
 	rows    int // list rows on screen, as last drawn
 	message string
 	tone    tone
+
+	// The volume of the measured place: whether it could be read, what
+	// macOS says beyond its totals, and where its page is scrolled to.
+	volKnown bool
+	space    Space
+	pageTop  int
+	// q is what macOS is asked about the volume of a place, and for
+	// which result (see questions); space is what the view shows of the
+	// answer for the result on screen, kept in step by sync.
+	q questions
 
 	// Moving to the Trash: the confirmation flow, and what it acts on.
 	child   *ui.Flow
@@ -151,7 +170,7 @@ func (s *Screen) Status() string {
 		return s.child.Status()
 	case s.state == stateScanning:
 		return i18n.T("diskusage.status_measuring")
-	case s.state == stateBrowse && s.res != nil:
+	case (s.state == stateBrowse || s.state == stateVolume) && s.res != nil:
 		return i18n.T("diskusage.status_measured", "time", seconds(s.res.Took))
 	default:
 		return ""
@@ -169,10 +188,21 @@ func (s *Screen) Keys() [][]key.Binding {
 		return [][]key.Binding{{k.Scan, k.Back}, {k.Up, k.Down}}
 	case s.state == stateScanning:
 		return [][]key.Binding{{k.Stop}}
+	case s.state == stateVolume:
+		return [][]key.Binding{{k.Back}, {k.Up, k.Down}}
+	case s.width >= wideKeys:
+		// Room for the key of the volume page in the line of keys too.
+		return [][]key.Binding{
+			{k.Open, k.Parent, k.Trash, k.Sort, k.Volume},
+			{k.Up, k.Down, k.PageUp, k.PageDown, k.Top, k.Bottom},
+			{k.Rescan, k.Other, k.Back},
+		}
 	default:
+		// The volume page is reached from the volume line, which shows
+		// its key (volumeLine), and from the help.
 		return [][]key.Binding{
 			{k.Open, k.Parent, k.Trash, k.Sort},
-			{k.Up, k.Down, k.PageUp, k.PageDown, k.Top, k.Bottom},
+			{k.Volume, k.Up, k.Down, k.PageUp, k.PageDown, k.Top, k.Bottom},
 			{k.Rescan, k.Other, k.Back},
 		}
 	}
@@ -222,6 +252,10 @@ func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 		return s, s.tick()
 	case scanDoneMsg:
 		return s.scanDone(msg)
+	case volumeMsg:
+		s.answered(msg)
+
+		return s, nil
 	case measureDoneMsg:
 		return s.measureDone(msg)
 	case tea.KeyPressMsg:
@@ -262,16 +296,69 @@ func (s *Screen) start(place Location) tea.Cmd {
 
 	run, progress, now := s.run, s.progress, s.deps.Env.Now
 
+	// macOS is asked about the volume while the place is measured, on
+	// its own: the measure is shown when it ends, and the volume lines
+	// fill in when macOS answers (or when its time is up, as unknown).
+	// The question is the last command of the batch.
+	asked := s.q.startPlace(s.deps.Env, place.Path)
+	s.sync()
+
 	return tea.Batch(ui.SpinnerTick(s.spin), s.tick(), func() tea.Msg {
 		res, err := Scan(ctx, place.Path, progress, now)
 
-		var vol Volume
+		var (
+			vol   Volume
+			known bool
+		)
+
 		if err == nil {
-			vol, _ = VolumeOf(place.Path)
+			var verr error
+
+			vol, verr = VolumeOf(place.Path)
+			known = verr == nil
 		}
 
-		return scanDoneMsg{run: run, res: res, vol: vol, err: err}
-	})
+		return scanDoneMsg{run: run, res: res, vol: vol, known: known, err: err}
+	}, asked)
+}
+
+// answered takes an answer of macOS to the question it belongs to.
+func (s *Screen) answered(msg volumeMsg) {
+	if s.q.answer(msg) {
+		s.sync()
+	}
+}
+
+// measureAgain measures the folder on screen again, and asks macOS
+// again about its volume if that question was given up for another
+// place.
+func (s *Screen) measureAgain() tea.Cmd {
+	cmd := s.measure()
+
+	if asked := s.q.again(s.deps.Env); asked != nil {
+		s.sync()
+
+		cmd = tea.Batch(cmd, asked)
+	}
+
+	return cmd
+}
+
+// sync shows what is known of the volume of the result on screen.
+func (s *Screen) sync() {
+	s.space = s.q.space()
+}
+
+// leave closes the view: what is still asked of macOS is given up.
+func (s *Screen) leave() tea.Cmd {
+	if s.cancel != nil {
+		s.cancel()
+	}
+
+	s.q.close()
+	s.sync()
+
+	return ui.Back
 }
 
 // measure measures the current folder again.
@@ -313,11 +400,16 @@ func (s *Screen) scanDone(msg scanDoneMsg) (ui.Screen, tea.Cmd) {
 	if msg.err != nil {
 		s.scanErr = msg.err
 		s.state = statePick
+		s.q.placeDropped()
+		s.sync()
 
 		return s, nil
 	}
 
-	s.res, s.vol = msg.res, msg.vol
+	s.res, s.vol, s.volKnown = msg.res, msg.vol, msg.known
+	s.q.placeMeasured()
+	s.sync()
+
 	s.order = bySize
 	s.enter(s.res.Root, 0)
 
@@ -364,14 +456,32 @@ func (s *Screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 				s.say(toneMuted, i18n.T("diskusage.stopped"))
 			case s.res != nil:
 				s.state = stateBrowse
+				s.q.placeDropped()
+				s.sync()
 			default:
-				return s, ui.Back
+				return s, s.leave()
 			}
 		}
 
 		return s, nil
 	case stateBrowse:
 		return s.browseKey(msg)
+	case stateVolume:
+		return s.volumeKey(msg)
+	}
+
+	return s, nil
+}
+
+// volumeKey scrolls the volume page, and leaves it.
+func (s *Screen) volumeKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
+	switch {
+	case key.Matches(msg, s.keys.Up):
+		s.pageTop = max(s.pageTop-1, 0)
+	case key.Matches(msg, s.keys.Down):
+		s.pageTop++
+	case key.Matches(msg, s.keys.Back, s.keys.Volume):
+		s.state = stateBrowse
 	}
 
 	return s, nil
@@ -389,7 +499,7 @@ func (s *Screen) pickKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		return s, s.start(s.places[s.pick])
 	case key.Matches(msg, s.keys.Back):
 		if s.res == nil {
-			return s, ui.Back
+			return s, s.leave()
 		}
 
 		s.state = stateBrowse
@@ -424,7 +534,9 @@ func (s *Screen) browseKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		s.refresh(0)
 		s.say(toneMuted, i18n.T("diskusage.sorted", "order", s.order.String()))
 	case key.Matches(msg, k.Rescan):
-		return s, s.measure()
+		return s, s.measureAgain()
+	case key.Matches(msg, k.Volume):
+		s.state, s.pageTop = stateVolume, 0
 	case key.Matches(msg, k.Trash):
 		return s, s.trash()
 	case key.Matches(msg, k.Other):
@@ -433,7 +545,7 @@ func (s *Screen) browseKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		s.scanErr = nil
 		s.state = statePick
 	case key.Matches(msg, k.Back):
-		return s, ui.Back
+		return s, s.leave()
 	}
 
 	return s, nil

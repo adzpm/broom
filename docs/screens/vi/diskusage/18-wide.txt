@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 mục · enter để mở
-  Ổ đĩa: 494 GB, đã dùng 331 GB, còn trống 163 GB (apfs)
-  APFS: tổng số xấp xỉ, không gồm dung lượng có thể xóa và ảnh chụp nhanh.
+   v  Ổ đĩa: 494 GB, đã dùng 331 GB, còn trống 163 GB, có thể xóa 1,8 GB (apfs)
+  Finder tính 165 GB khả dụng, gồm cả dung lượng có thể xóa · 3 ảnh chụp nhanh cục bộ
 
-   enter  mở mục   ⌫  lên một cấp   t  vào Thùng rác   s  sắp xếp   ?  trợ giúp
+   enter  mở mục   ⌫  lên một cấp   t  vào Thùng rác   s  sắp xếp   v  ổ đĩa   ?  trợ giúp
 

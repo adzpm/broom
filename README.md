@@ -40,7 +40,8 @@ broom
 - **[Large and old files](docs/LARGE-FILES.md)**, and
   **[duplicate files](docs/DUPLICATES.md)**.
 - **[Disk usage](docs/DISK-USAGE.md)**: where the space went, folder by
-  folder.
+  folder, and what of it macOS frees by itself: purgeable space and local
+  Time Machine snapshots.
 - **[Startup items](docs/STARTUP.md)**: launch agents and login items,
   disabled or removed.
 - **[Undo](docs/UNDO.md)**: put back what broom moved to the Trash.
@@ -129,7 +130,7 @@ your terminal in System Settings > Privacy & Security, and scan again.
 | [Rules](docs/RULES.md) | every rule of the junk cleanup, with its risk |
 | [Duplicate files](docs/DUPLICATES.md) | how copies are found, and which never are |
 | [Large and old files](docs/LARGE-FILES.md) | what counts as old, what is left out |
-| [Disk usage](docs/DISK-USAGE.md) | the folder by folder view |
+| [Disk usage](docs/DISK-USAGE.md) | the folder by folder view; free and purgeable space, local snapshots |
 | [Uninstalling applications](docs/UNINSTALL.md) | what counts as a leftover, what is refused, Homebrew casks and installer packages |
 | [Startup items](docs/STARTUP.md) | launch agents and login items |
 | [Undo](docs/UNDO.md) | putting back what went to the Trash |

@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 elem · az enter megnyitja
-  Kötet: 494 GB, 331 GB használt, 163 GB elérhető (apfs)
-  APFS: az összegek hozzávetőlegesek. A felszabadítható hely és a pillanatképek nem látszanak.
+   v  Kötet: 494 GB, 331 GB használt, 163 GB szabad, 1,8 GB felszabadítható (apfs)
+  A Finder 165 GB elérhetőt számol, a felszabadíthatóval együtt · 3 helyi pillanatkép
 
-   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   ?  súgó
+   enter  mappa megnyitása   ⌫  egy mappával fel   t  Kukába   s  rendezés   v  kötet   ?  súgó
 

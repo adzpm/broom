@@ -2,7 +2,7 @@
    BROOM                                                                 沙盒
 
   個人檔案夾 ~
-  卷宗       可用 163 GB，共 494 GB
+  卷宗       閒置 163 GB，共 494 GB
   上次執行   尚無
   設定       ~/Library/Application Support/broom/config.json
 

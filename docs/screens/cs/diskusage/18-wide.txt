@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 položek · enter ji otevře
-  Svazek: 494 GB, využito 331 GB, k dispozici 163 GB (apfs)
-  APFS: přibližné součty. Uvolnitelné místo a snímky se nezobrazují.
+   v  Svazek: 494 GB, využito 331 GB, volných 163 GB, uvolnitelných 1,8 GB (apfs)
+  Finder počítá 165 GB k dispozici, včetně uvolnitelného · 3 místní snímky
 
-   enter  otevřít složku   ⌫  složka výš   t  do Koše   s  řadit   ?  nápověda
+   enter  otevřít složku   ⌫  složka výš   t  do Koše   s  řadit   v  svazek   ?  nápověda
 

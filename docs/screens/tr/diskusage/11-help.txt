@@ -3,12 +3,13 @@
 
   TUŞLAR
 
-   enter   klasörü aç
-   ⌫       bir üst klasör                 q       çık
-   t       Çöp Sepeti'ne taşı
-   s       sırala                         ctrl+c  istediğiniz an çıkın
-   ?       yardım
+   enter   klasörü aç                     esc     geri
+   ⌫       bir üst klasör
+   t       Çöp Sepeti'ne taşı             q       çık
+   s       sırala
+   ?       yardım                         ctrl+c  istediğiniz an çıkın
 
+   v       disk
    ↑/k     yukarı
    ↓/j     aşağı
    pgup    sayfa yukarı
@@ -18,7 +19,6 @@
 
    r       yeniden ölç
    o       başka konum
-   esc     geri
 
    ?  veya  esc  yardımı kapatır
 

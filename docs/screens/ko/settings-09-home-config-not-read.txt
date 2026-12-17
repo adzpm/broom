@@ -2,7 +2,7 @@
    BROOM                                                             샌드박스
 
   홈        ~
-  볼륨      494 GB 중 163 GB 사용 가능
+  볼륨      494 GB 중 여유 163 GB
   최근 실행 아직 없음
   설정      ~/Library/Application Support/broom/config.json
 

@@ -46,6 +46,8 @@ func (s *Screen) View(width, height int) string {
 		lines = s.viewScanning()
 	case stateBrowse:
 		lines = s.viewBrowse()
+	case stateVolume:
+		lines = s.viewVolume()
 	}
 
 	return ui.Box(lines, width, height)
@@ -153,7 +155,7 @@ func (s *Screen) viewBrowse() []string {
 }
 
 // footer is the message line and the two volume lines. A message too
-// long for its line takes the place of the APFS note.
+// long for its line takes the place of the note under the volume.
 func (s *Screen) footer() []string {
 	message := s.messageLines()
 	if len(message) > 1 {
@@ -337,21 +339,129 @@ func fileDetail(f *File) string {
 }
 
 // volumeLine sums up the volume of the measured place.
+// It starts with the key that opens the page of the volume, so that the
+// page is found from what is on screen.
 func (s *Screen) volumeLine() string {
-	if s.vol.Capacity == 0 {
-		return ""
-	}
+	chip := s.theme.Chip(s.keys.Volume.Help().Key) + " "
 
-	return margin + s.theme.Muted.Render(ui.Fit(volumeLine(s.vol), s.textWidth()))
+	return margin + chip + s.theme.Muted.Render(ui.Fit(volumeSummary(s.vol, s.volKnown, s.space),
+		max(s.textWidth()-ui.StringWidth(chip), 1)))
 }
 
+// noteLine says what Finder counts and how many snapshots there are.
 func (s *Screen) noteLine() string {
-	if !s.vol.APFS() {
+	note := volumeNote(s.vol, s.volKnown, s.space)
+	if note == "" {
 		return ""
 	}
 
-	return margin + s.theme.Muted.Render(ui.Fit(
-		i18n.T("diskusage.apfs_short"), s.textWidth()))
+	return margin + s.theme.Muted.Render(ui.Fit(note, s.textWidth()))
+}
+
+// viewVolume is the page of the volume: its totals, its snapshots, and
+// the commands that give space back, which the user runs. It scrolls
+// when it does not fit.
+func (s *Screen) viewVolume() []string {
+	th := s.theme
+	width := s.textWidth()
+
+	page := volumePage(s.deps.Env.Tilde(s.res.Path), s.vol, s.volKnown, s.space)
+
+	c := columnsOf(page)
+	lines := make([]string, 0, len(page))
+
+	for _, l := range page {
+		lines = append(lines, s.pageLine(l, c, width)...)
+	}
+
+	// What does not fit scrolls, with a line that says so.
+	room := max(s.height-1, 1)
+	if len(lines) <= room {
+		s.pageTop = 0
+
+		return append([]string{""}, lines...)
+	}
+
+	shown := max(room-2, 1) //nolint:mnd // a gap and the line that says where the page is
+	s.pageTop = min(s.pageTop, len(lines)-shown)
+	end := s.pageTop + shown
+
+	out := append([]string{""}, lines[s.pageTop:end]...)
+
+	return append(out, "", margin+th.Muted.Render(ui.Fit(i18n.T("diskusage.lines_of",
+		"from", s.pageTop+1, "to", end, "total", len(lines)), width)))
+}
+
+// pageLine draws one line of the volume page, wrapped to width.
+func (s *Screen) pageLine(l pageLine, c columns, width int) []string {
+	th := s.theme
+
+	switch l.kind {
+	case lineGap:
+		return []string{""}
+	case lineTitle:
+		return []string{margin + th.Title.Render(ui.FitMiddle(l.text, width))}
+	case lineHeading:
+		return []string{margin + th.Heading(l.text)}
+	case lineFact:
+		head := th.Muted.Render(ui.PadRight(l.label, c.label)) + "  " + th.Text.Render(padLeft(l.value, sizeColumn)) + "  "
+		indent := ui.StringWidth(head)
+
+		// What the value means wraps under itself: it is a sentence,
+		// and a sentence cut short says something else.
+		wrapped := ui.Wrap(l.text, max(width-indent, 1))
+		if len(wrapped) == 0 {
+			return []string{margin + head}
+		}
+
+		out := make([]string, 0, len(wrapped))
+		for i, w := range wrapped {
+			if i > 0 {
+				head = strings.Repeat(" ", indent)
+			}
+
+			out = append(out, margin+head+th.Muted.Render(w))
+		}
+
+		return out
+	case lineSnapshot:
+		head := th.Text.Render(ui.PadRight(l.label, c.date)) + "  " + th.Text.Render(ui.PadRight(l.value, c.kind))
+
+		return []string{margin + head + s.remark(l.text, width-ui.StringWidth(head))}
+	case lineCommand:
+		return []string{
+			margin + margin + th.Title.Render(ui.FitMiddle(l.label, max(width-len(margin), 1))),
+			margin + margin + margin + th.Muted.Render(ui.Fit(l.text, max(width-2*len(margin), 1))),
+		}
+	case lineText:
+		style := th.Text
+		if l.muted {
+			style = th.Muted
+		}
+
+		out := make([]string, 0, 2) //nolint:mnd // most sentences take a line or two
+
+		for _, w := range ui.Wrap(l.text, width) {
+			out = append(out, margin+style.Render(w))
+		}
+
+		return out
+	default:
+		return nil
+	}
+}
+
+// remark is what a line of the page says after its columns, in the
+// room that is left of width: kept whole as long as it can be, then
+// cut in the middle, where a name of a snapshot says least.
+func (s *Screen) remark(text string, room int) string {
+	const gap = "  "
+
+	if text == "" || room <= len(gap) {
+		return ""
+	}
+
+	return gap + s.theme.Muted.Render(ui.FitMiddle(text, room-len(gap)))
 }
 
 func padLeft(text string, width int) string {

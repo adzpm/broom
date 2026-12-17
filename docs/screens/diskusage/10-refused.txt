@@ -18,7 +18,7 @@
 ────────────────────────────────────────────────────────────────────────────────
   Not moved: broom does not move hidden entries at the top of your home
   folder: they are configuration; the junk cleanup handles their caches.
-  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
+   v  Volume: 494 GB, 331 GB used, 163 GB free, 1.8 GB purgeable (apfs)
 
    enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
 

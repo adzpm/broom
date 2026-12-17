@@ -3,12 +3,13 @@
 
   BILLENTYŰK
 
-   enter   mappa megnyitása
-   ⌫       egy mappával fel               q       kilépés
-   t       Kukába
-   s       rendezés                       ctrl+c  kilépés bármikor
-   ?       súgó
+   enter   mappa megnyitása               esc     vissza
+   ⌫       egy mappával fel
+   t       Kukába                         q       kilépés
+   s       rendezés
+   ?       súgó                           ctrl+c  kilépés bármikor
 
+   v       kötet
    ↑/k     fel
    ↓/j     le
    pgup    lap fel
@@ -18,7 +19,6 @@
 
    r       újramérés
    o       másik hely
-   esc     vissza
 
    ?  vagy  esc  bezárja a súgót
 

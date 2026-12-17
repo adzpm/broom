@@ -30,7 +30,9 @@ const (
 // fixedVolume is the answer of the system about any volume: the same
 // disk as the masthead says.
 func fixedVolume(string) (diskusage.Volume, error) {
-	return diskusage.Volume{Capacity: volumeSize, Free: volumeFree, Available: volumeFree, Type: "apfs"}, nil
+	return diskusage.Volume{
+		Capacity: volumeSize, Free: volumeFree, Available: volumeFree, Type: "apfs", Mount: "/System/Volumes/Data",
+	}, nil
 }
 
 const (

@@ -70,20 +70,33 @@ file destroys what it held: `safedelete.WriteSettings` writes it, to
 atomically and for the user alone (see [Settings](#settings)). It
 changes nothing of the engine.
 
-Running an external program is reserved the same way. Four files may,
+Running an external program is reserved the same way. Five files may,
 and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
-`internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`) and
+`internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`),
 `internal/modules/uninstall/tools.go` (`codesign`, `mdls`, `mdfind`,
-`launchctl list`, `pkgutil --pkgs`, `--pkg-info-plist` and `--files`),
-all read-only, and `internal/launchd/system.go`
+`launchctl list`, `pkgutil --pkgs`, `--pkg-info-plist` and `--files`)
+and `internal/modules/diskusage/tools.go` (`osascript -l JavaScript -e`,
+which asks Foundation for the capacities of a volume, and `diskutil apfs
+listSnapshots -plist`), all read-only, and `internal/launchd/system.go`
 (`launchctl`, `codesign`, `dsmemberutil`, `open`), the one place that
 changes what launchd does (see
 [Changing system state](#changing-system-state)). The same test holds the
 uninstaller's `launchctl` to its first argument: `list`, written out at
-the call, and nothing else; and its `pkgutil` to `--pkgs`,
+the call, and nothing else; its `pkgutil` to `--pkgs`,
 `--pkg-info-plist` and `--files` (never `--forget`, which needs an
-administrator). Every one of these tools has a limit of time;
+administrator); and the disk usage module's two programs to
+one whole command line each (`exactly`): `diskutil apfs listSnapshots
+-plist <mount point>`, since diskutil can also remove a snapshot, and
+`osascript -l JavaScript -e capacityScript <mount point>`, the script
+being that string constant at the top of the file and no other, since
+osascript runs any script it is given. The mount point must be the
+parameter `mount` of the function, which nothing assigns to (osascript
+would take "-e<script>" there as a second script; at run time both tools
+also refuse what is not an absolute path). One argument more, a spread,
+a variable, a shadowing name or another constant in place of a word is
+a violation; a program's path constant that a local name shadows is one
+too, for every file. Every one of these tools has a limit of time;
 one that hangs is stopped, and its answer counts as unknown.
 
 A module describes what should go; the engine decides whether it may, and
@@ -1003,7 +1016,9 @@ By hand: `scripts/sandbox.sh <dir>` builds a fixture home, and
 `<dir>/processes.json` lists what "runs" there, `<dir>/uninstall.json`
 says what `codesign`, Spotlight and `pkgutil` would say about its
 applications (Homebrew's records are files: the sandbox has a Caskroom
-in `<dir>/opt/homebrew`), and
+in `<dir>/opt/homebrew`), `<dir>/volume.json` what Foundation and
+diskutil would print about a volume there (its purgeable space, its
+snapshots), and
 `<dir>/launchd.json` what launchd "has loaded" there, for every module
 that asks: the uninstaller reads the table the simulated launchd prints
 for `launchctl list`, the startup items its `launchctl print`, so the two
@@ -1012,8 +1027,8 @@ machine.
 Running an external command is reserved like removing is: the same test
 that guards removal lists the files that may call `os/exec`, with the
 reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind`,
-`launchctl list` and `pkgutil` in the uninstaller, all of them only
-reading; and
+`launchctl list` and `pkgutil` in the uninstaller; `osascript` and
+`diskutil apfs listSnapshots` in disk usage, all of them only reading; and
 `internal/launchd`, the one place that runs a launchctl command that
 changes anything).
 

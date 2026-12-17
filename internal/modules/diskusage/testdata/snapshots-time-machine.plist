@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Snapshots</key>
+	<array>
+		<dict>
+			<key>LimitingContainerShrink</key>
+			<true/>
+			<key>Purgeable</key>
+			<true/>
+			<key>RevertTo</key>
+			<false/>
+			<key>RootTo</key>
+			<false/>
+			<key>SnapshotName</key>
+			<string>com.apple.TimeMachine.2026-12-17-174129.local</string>
+			<key>SnapshotUUID</key>
+			<string>0B4416C2-190D-4116-A9D4-0070CE563E79</string>
+			<key>SnapshotXID</key>
+			<integer>5966392</integer>
+		</dict>
+	</array>
+</dict>
+</plist>

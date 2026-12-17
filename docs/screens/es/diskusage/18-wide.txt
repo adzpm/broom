@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 elementos · intro la abre
-  Volumen: 494 GB, 331 GB usados, 163 GB disponibles (apfs)
-  APFS: totales aproximados. No se muestran el espacio purgable ni las instantáneas.
+   v  Volumen: 494 GB, 331 GB usados, 163 GB libres, 1,8 GB purgables (apfs)
+  Finder cuenta 165 GB disponibles, con el espacio purgable · 3 instantáneas locales
 
-   enter  abrir carpeta   ⌫  carpeta superior   t  a la Papelera   s  ordenar   ?  ayuda
+   enter  abrir carpeta   ⌫  carpeta superior   t  a la Papelera   s  ordenar   v  volumen   ?  ayuda
 

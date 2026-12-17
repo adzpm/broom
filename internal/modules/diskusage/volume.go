@@ -28,10 +28,9 @@ func (v Volume) Used() int64 { return v.Capacity - v.Free }
 // volumes, holds in snapshots or can purge on its own.
 func (v Volume) APFS() bool { return v.Type == "apfs" }
 
-// apfsNote says why the totals of an APFS volume are approximate.
-const apfsNote = "APFS: purgeable space and snapshots make these totals approximate, " +
-	"and the volumes of one container share the free space. broom cannot read purgeable space " +
-	"without macOS frameworks, so it is not shown."
+// apfsNote says what the totals of an APFS volume count.
+const apfsNote = "APFS: the volumes of one container share its space, so used counts them all. " +
+	"Purgeable space is what macOS frees by itself when space is needed; Finder counts it as available."
 
 // VolumeOf asks the system about the filesystem of path. It reads
 // nothing but the filesystem statistics. It is a variable for the
