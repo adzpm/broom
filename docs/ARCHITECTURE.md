@@ -1264,7 +1264,7 @@ Linux counterpart, as `internal/safedelete/rename_*.go` does.
 ### The captures of the screens
 
 `docs/screens` holds what the interface draws: one text file per screen
-and language, 180 screens in English. They are tests. `go test
+and language, 190 screens in English. They are tests. `go test
 ./internal/screens` draws every screen again and fails on any difference
 from the committed file, for every language that has a folder in
 `docs/screens` (so a change of layout, or of a word, shows in the pull
@@ -1283,7 +1283,7 @@ go test ./internal/screens -ansi /tmp/ans           # also the colors, for the d
 `BROOM_SCREENS_ANSI` and `BROOM_SCREENS_FULL` do the same, for a command
 that runs the tests of every package.) A language is *full* when its folder
 has `02-review.txt`, and then has every screen; every other language has
-the 45 screens whose layout depends on its words: confirmations, wide
+the 46 screens whose layout depends on its words: confirmations, wide
 screens, settings (`layout` in `internal/screens/sets_test.go`).
 
 The screen designer (`tools/designer`, [DESIGNER.md](DESIGNER.md)) opens with
