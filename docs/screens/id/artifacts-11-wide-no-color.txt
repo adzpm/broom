@@ -1,0 +1,36 @@
+
+   BROOM  · ARTEFAK PROYEK                                                       PER PROYEK, TERBESAR DULU ·  SANDBOX
+
+  ◻ ▾   2hr  ~/Developer/web-shop                       3 item     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 item · dipindah ke
+  ◻     Next.js    .next                                           11 MB    Tong Sampah
+  ◻     Node.js    dist                                           3,7 MB    Proyek terakhir berubah 2 hari lalu (12
+  ◻ ▾ 1,5th  ~/Developer/cli-tool                       1 item     36 MB    Des 2026).
+  ◻     Rust       target                                          36 MB    Ditawarkan karena package.json ada di
+  ◻ ▾ 2,8th  ~/Developer/ml-notebook                    2 item     22 MB    sebelahnya.
+  ◻     Python     .venv                                           22 MB    Git tidak melacak file apa pun di
+  ◻     Python     src/model/__pycache__                          184 KB    dalamnya.
+  ◻ ▾ 1,1th  ~/Developer/android-app/app                1 item     15 MB    Dibuat lagi oleh npm install.
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾ 3,3th  ~/Developer/ios-app                        1 item    9,4 MB
+  ◻     CocoaPods  Pods                                           9,4 MB
+  ◻ ▾ 1,1th  ~/Developer/android-app                    1 item    2,9 MB
+  ◻     Gradle     .gradle                                        2,9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 byte   DIPILIH 0 DARI 9
+
+   space  pilih   /  filter   c  bersihkan   s  urut   v  tampil   ?  bantuan
+

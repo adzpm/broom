@@ -1,0 +1,36 @@
+
+   BROOM  · ARTEFACTS DE PROJETS                                              PAR PROJET, DU PLUS GROS ·  BAC À SABLE
+
+  ◻ ▾    2j  ~/Developer/web-shop                   3 éléments     51 Mo    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 Mo    Node.js · 36 Mo · 9 éléments · mis à la
+  ◻     Next.js    .next                                           11 Mo    Corbeille
+  ◻     Node.js    dist                                           3,7 Mo    Le projet a changé pour la dernière fois
+  ◻ ▾  1,5a  ~/Developer/cli-tool                    1 élément     36 Mo    il y a 2 jours (12 déc. 2026).
+  ◻     Rust       target                                          36 Mo    Proposé parce que package.json se trouve à
+  ◻ ▾  2,8a  ~/Developer/ml-notebook                2 éléments     22 Mo    côté.
+  ◻     Python     .venv                                           22 Mo    Git n'y suit aucun fichier.
+  ◻     Python     src/model/__pycache__                          184 Ko    Recréé par npm install.
+  ◻ ▾  1,1a  ~/Developer/android-app/app             1 élément     15 Mo
+  ◻     Gradle     build                                           15 Mo
+  ◻ ▾  3,3a  ~/Developer/ios-app                     1 élément    9,4 Mo
+  ◻     CocoaPods  Pods                                           9,4 Mo
+  ◻ ▾  1,1a  ~/Developer/android-app                 1 élément    2,9 Mo
+  ◻     Gradle     .gradle                                        2,9 Mo
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 octet   COCHÉS 0 SUR 9
+
+   space  cocher   /  filtrer   c  nettoyer sélection   s  trier   v  vue   ?  aide
+

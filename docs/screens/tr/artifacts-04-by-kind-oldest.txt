@@ -1,0 +1,24 @@
+
+   BROOM  · PROJE ÇIKTILARI          TÜRE GÖRE, EN ESKİ ÖNCE ·  KORUMALI ALAN
+
+  ◻ ▾ Node.js                                                  2 öğe     40 MB
+  ◻        2g  ~/Developer/web-shop/node_modules                         36 MB
+  ◻        2g  ~/Developer/web-shop/dist                                3,7 MB
+  ◻ ▾ Rust                                                     1 öğe     36 MB
+  ◻      1,5y  ~/Developer/cli-tool/target                               36 MB
+  ◻ ▾ Python                                                   2 öğe     22 MB
+  ◻      2,8y  ~/Developer/ml-notebook/.venv                             22 MB
+  ◻      2,8y  ~/Developer/ml-notebook/src/model/__pycache__            184 KB
+  ◻ ▾ Gradle                                                   2 öğe     18 MB
+────────────────────────────────────────────────────────────────────────────────
+  Node.js
+  2 klasör, 40 MB
+  Sizin yerinize hiçbir şey seçilmez. Seçtiğiniz Çöp Sepeti'ne gider; alan Çöp
+  Sepeti boşaltılınca serbest kalır.
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bayt   SEÇİLEN 0 / 9
+
+   space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ? …
+

@@ -1,0 +1,24 @@
+
+   BROOM  · PROJECT ARTIFACTS                              CONFIRM ·  SANDBOX
+
+  CLEAN 2 ITEMS · ≈ 47 MB
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Moved to Trash  2 items  ≈ 47 MB
+  ! Dependencies of projects: A new install may bring other versions. They
+    wait in the Trash, still taking space, until it is emptied; 'broom undo'
+    brings them back.
+  ! Build output and caches of projects: The next build makes them again. They
+    wait in the Trash, still taking space, until it is emptied; 'broom undo'
+    brings them back.
+
+     36 MB  to Trash  ~/Developer/web-shop/node_modules
+  Showing 1 to 1 of 2. Scroll with the arrow keys to see all of them.
+
+  ┌──────────────┐   ┌────────────┐
+
+   y  yes, clean   n/esc  go back   ?  help
+

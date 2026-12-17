@@ -1,9 +1,9 @@
 
    BROOM  · GERİ AL                             2 ÇALIŞTIRMA ·  KORUMALI ALAN
 
-  ◻ ▾ 2026-12-14 12:00:39 · diskusage                          1 öğe    0 bayt
+  ◻ ▾ 2026-12-14 12:00:40 · diskusage                          1 öğe    0 bayt
   ◻     ~/Movies/Project                                                0 bayt
-  ◻ ▾ 2026-12-14 12:00:30 · diskusage                          1 öğe    4,1 KB
+  ◻ ▾ 2026-12-14 12:00:31 · diskusage                          1 öğe    4,1 KB
   ◻     ~/Movies/Project/raw.mov                  KLASÖRÜYLE BİRLİKTE   4,1 KB
 
 
@@ -15,7 +15,7 @@
   birlikte önce geri gelir.
   Önceki yeri ~/Movies/Project/raw.mov
   Gittiği yer ~/.Trash/raw.mov
-  2026-12-14 12:00:30 tarihinde diskusage (diskusage-trash) tarafından Çöp
+  2026-12-14 12:00:31 tarihinde diskusage (diskusage-trash) tarafından Çöp
   Sepeti'ne taşındı
 ────────────────────────────────────────────────────────────────────────────────
    ≈ 0 bayt   GERİ ALINABİLEN 2 ÖĞEDEN 0 SEÇİLDİ

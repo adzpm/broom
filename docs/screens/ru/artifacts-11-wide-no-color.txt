@@ -1,0 +1,36 @@
+
+   BROOM  · АРТЕФАКТЫ ПРОЕКТОВ                                              ПО ПРОЕКТАМ, СНАЧАЛА КРУПНЫЕ ·  ПЕСОЧНИЦА
+
+  ◻ ▾  2 дн  ~/Developer/web-shop                    3 объекта     51 МБ    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 МБ    Node.js · 36 МБ · 9 объектов · в Корзину
+  ◻     Next.js    .next                                           11 МБ    Проект последний раз менялся 2 дня назад
+  ◻     Node.js    dist                                           3,7 МБ    (12 дек. 2026 г.).
+  ◻ ▾ 1,5 г  ~/Developer/cli-tool                     1 объект     36 МБ    Предложено, потому что рядом лежит
+  ◻     Rust       target                                          36 МБ    package.json.
+  ◻ ▾ 2,8 г  ~/Developer/ml-notebook                 2 объекта     22 МБ    Git не отслеживает в ней ни одного файла.
+  ◻     Python     .venv                                           22 МБ    Создаётся снова командой npm install.
+  ◻     Python     src/model/__pycache__                          184 КБ
+  ◻ ▾ 1,1 г  ~/Developer/android-app/app              1 объект     15 МБ
+  ◻     Gradle     build                                           15 МБ
+  ◻ ▾ 3,3 г  ~/Developer/ios-app                      1 объект    9,4 МБ
+  ◻     CocoaPods  Pods                                           9,4 МБ
+  ◻ ▾ 1,1 г  ~/Developer/android-app                  1 объект    2,9 МБ
+  ◻     Gradle     .gradle                                        2,9 МБ
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 байт   ВЫБРАНО 0 ИЗ 9
+
+   space  выбрать   /  фильтр   c  очистить выбранное   s  сортировка   v  вид   ?  справка
+

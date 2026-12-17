@@ -1,0 +1,24 @@
+
+   BROOM                                                              SANDBOX
+
+  HOME     ~
+  VOLUME   163 GB free of 494 GB
+  LAST RUN none yet
+  CONFIG   none
+
+  Sweeps what your Mac no longer needs.
+  Nothing is removed before you have seen it and said yes.
+
+  01  Junk cleanup
+  02  Uninstall applications
+  03  Large and old files
+  04  Duplicate files
+  05  Startup items
+  06  Disk usage
+  07  Project artifacts
+      Dependencies and build output in your projects: node_modules, target, b…
+  08  Undo
+
+
+   ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit
+

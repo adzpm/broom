@@ -90,6 +90,13 @@
 |---|---|---|---|
 | `dupes-files` | caution | to Trash | Files with exactly the same content as another file, which stays where it is. |
 
+**Project artifacts** (`--module artifacts`, see [Project artifacts](ARTIFACTS.md))
+
+| Rule | Risk | Goes | What it removes |
+|---|---|---|---|
+| `artifacts-dependencies` | caution | to Trash | Packages a package manager installed into a project: node_modules, Pods, vendor, virtual environments. |
+| `artifacts-build` | caution | to Trash | What a build or a tool made inside a project: target, build, dist, .next, __pycache__. |
+
 Rules over data that regenerates remove it permanently. The rules over
 data that does not come back (`xcode-archives`, `maven-repository`,
 `ios-backups`, the models of LM Studio, the hub and GPT4All, the macOS

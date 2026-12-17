@@ -1,0 +1,24 @@
+
+   BROOM  · PROJE ÇIKTILARI                             ONAY ·  KORUMALI ALAN
+
+  2 ÖĞEYİ TEMİZLE · ≈ 47 MB
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Çöp Sepeti'ne taşınır  2 öğe  ≈ 47 MB
+  ! Projelerin bağımlılıkları: Yeni bir kurulum başka sürümler getirebilir.
+    Boşaltılana kadar Çöp Sepeti'nde bekler ve yer kaplarlar; 'broom undo'
+    onları geri getirir.
+  ! Projelerin derleme çıktıları ve önbellekleri: Sonraki derleme onları
+    yeniden oluşturur. Boşaltılana kadar Çöp Sepeti'nde bekler ve yer
+    kaplarlar; 'broom undo' onları geri getirir.
+
+     36 MB  Çöp Sepeti  ~/Developer/web-shop/node_modules
+  2 öğeden 1–1 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+
+  ┌──────────────────┐   ┌─────────────┐
+
+   y  evet, temizle   n/esc  geri dön   ?  yardım
+

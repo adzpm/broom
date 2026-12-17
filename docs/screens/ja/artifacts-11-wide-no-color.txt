@@ -1,0 +1,36 @@
+
+   BROOM  · プロジェクトの生成物                                           プロジェクト別、大きい順 ·  サンドボックス
+
+  ◻ ▾   2日  ~/Developer/web-shop                          3件     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9件 · ゴミ箱へ
+  ◻     Next.js    .next                                           11 MB    プロジェクトの最終変更は
+  ◻     Node.js    dist                                           3.7 MB    2日前（2026年12月12日）。
+  ◻ ▾ 1.5年  ~/Developer/cli-tool                          1件     36 MB    隣に package.json
+  ◻     Rust       target                                          36 MB    があるため候補にしました。
+  ◻ ▾ 2.8年  ~/Developer/ml-notebook                       2件     22 MB    Git はこの中のファイルを追跡していません。
+  ◻     Python     .venv                                           22 MB    npm install で作り直されます。
+  ◻     Python     src/model/__pycache__                          184 KB
+  ◻ ▾ 1.1年  ~/Developer/android-app/app                   1件     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾ 3.3年  ~/Developer/ios-app                           1件    9.4 MB
+  ◻     CocoaPods  Pods                                           9.4 MB
+  ◻ ▾ 1.1年  ~/Developer/android-app                       1件    2.9 MB
+  ◻     Gradle     .gradle                                        2.9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0バイト   9件中 0件を選択
+
+   space  選択   /  絞り込み   c  選択を整理   s  並べ替え   v  表示   ?  ヘルプ
+

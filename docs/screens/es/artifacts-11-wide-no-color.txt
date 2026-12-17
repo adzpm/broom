@@ -1,0 +1,36 @@
+
+   BROOM  · ARTEFACTOS DE PROYECTOS                                         POR PROYECTO, EL MAYOR PRIMERO ·  PRUEBAS
+
+  ◻ ▾    2d  ~/Developer/web-shop                  3 elementos     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 elementos · a la
+  ◻     Next.js    .next                                           11 MB    Papelera
+  ◻     Node.js    dist                                           3,7 MB    El proyecto cambió por última vez hace 2
+  ◻ ▾  1,5a  ~/Developer/cli-tool                   1 elemento     36 MB    días (12 dic 2026).
+  ◻     Rust       target                                          36 MB    Se ofrece porque package.json está al
+  ◻ ▾  2,8a  ~/Developer/ml-notebook               2 elementos     22 MB    lado.
+  ◻     Python     .venv                                           22 MB    Git no sigue ningún archivo dentro.
+  ◻     Python     src/model/__pycache__                          184 KB    Se vuelve a crear con npm install.
+  ◻ ▾  1,1a  ~/Developer/android-app/app            1 elemento     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾  3,3a  ~/Developer/ios-app                    1 elemento    9,4 MB
+  ◻     CocoaPods  Pods                                           9,4 MB
+  ◻ ▾  1,1a  ~/Developer/android-app                1 elemento    2,9 MB
+  ◻     Gradle     .gradle                                        2,9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bytes   ELEGIDOS 0 DE 9
+
+   space  elegir   /  filtrar   c  limpiar elegidos   s  ordenar   v  vista   ?  ayuda
+

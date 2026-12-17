@@ -1,0 +1,36 @@
+
+   BROOM  · SẢN PHẨM PHỤ CỦA DỰ ÁN                                              THEO DỰ ÁN, LỚN NHẤT TRƯỚC ·  HỘP CÁT
+
+  ◻ ▾   2ng  ~/Developer/web-shop                        3 mục     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 mục · vào Thùng rác
+  ◻     Next.js    .next                                           11 MB    Dự án thay đổi lần cuối 2 ngày trước (12
+  ◻     Node.js    dist                                           3,7 MB    thg 12 2026).
+  ◻ ▾  1,5n  ~/Developer/cli-tool                        1 mục     36 MB    Được đề xuất vì bên cạnh có package.json.
+  ◻     Rust       target                                          36 MB    Git không theo dõi tệp nào bên trong.
+  ◻ ▾  2,8n  ~/Developer/ml-notebook                     2 mục     22 MB    Được tạo lại bằng npm install.
+  ◻     Python     .venv                                           22 MB
+  ◻     Python     src/model/__pycache__                          184 KB
+  ◻ ▾  1,1n  ~/Developer/android-app/app                 1 mục     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾  3,3n  ~/Developer/ios-app                         1 mục    9,4 MB
+  ◻     CocoaPods  Pods                                           9,4 MB
+  ◻ ▾  1,1n  ~/Developer/android-app                     1 mục    2,9 MB
+  ◻     Gradle     .gradle                                        2,9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 byte   ĐÃ CHỌN 0/9
+
+   space  chọn   /  lọc   c  dọn mục chọn   s  sắp xếp   v  xem   ?  trợ giúp
+

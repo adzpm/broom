@@ -101,7 +101,7 @@ var pathFlag = &cli.StringSliceFlag{
 	Name:    pathName,
 	Aliases: []string{"p"},
 	Usage: "clean exactly this entry, by absolute path; repeat for several. Required by modules " +
-		"that never choose for you (large, dupes, diskusage), and for the leftovers of removed " +
+		"that never choose for you (large, dupes, diskusage, artifacts), and for the leftovers of removed " +
 		"applications the uninstaller finds. Also for local AI models, macOS installers and the " +
 		"entries of ~/.cache in the junk cleanup",
 }

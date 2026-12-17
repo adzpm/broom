@@ -1,0 +1,24 @@
+
+   BROOM  · PROJECTARTEFACTEN                             BEVESTIG ·  SANDBOX
+
+  2 ONDERDELEN OPRUIMEN · ≈ 47 MB
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Naar de Prullenmand  2 onderdelen  ≈ 47 MB
+  ! Afhankelijkheden van projecten: Een nieuwe installatie kan andere versies
+    geven. Ze wachten in de Prullenmand en nemen ruimte in tot die is geleegd;
+    'broom undo' zet ze terug.
+  ! Build-uitvoer en caches van projecten: De volgende build maakt ze opnieuw.
+    Ze wachten in de Prullenmand en nemen ruimte in tot die is geleegd; 'broom
+    undo' zet ze terug.
+
+     36 MB  Prullenm.  ~/Developer/web-shop/node_modules
+  1 tot 1 van 2 getoond. Scroll met de pijltoetsen om alles te zien.
+
+  ┌────────────────┐   ┌──────────┐
+
+   y  ja, opruimen   n/esc  terug   ?  help
+

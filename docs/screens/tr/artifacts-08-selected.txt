@@ -1,0 +1,24 @@
+
+   BROOM  · PROJE ÇIKTILARI      PROJEYE GÖRE, EN BÜYÜK ÖNCE ·  KORUMALI ALAN
+
+  ◧ ▾    2g  ~/Developer/web-shop                              3 öğe     51 MB
+  ◼     Node.js    node_modules                                          36 MB
+  ◼     Next.js    .next                                                 11 MB
+  ◻     Node.js    dist                                                 3,7 MB
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  .next  ~/Developer/web-shop
+  Next.js · 11 MB · 5 öğe · Çöp Sepeti'ne taşınır
+  Proje en son 2 gün önce değişti (12 Ara 2026).
+  Yanında package.json olduğu için önerildi.
+  Git içinde hiçbir dosyayı izlemiyor.
+  next build ile yeniden oluşturulur.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 47 MB   SEÇİLEN 2 / 9   filtre: web-shop (esc temizler)
+
+   space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ? …
+

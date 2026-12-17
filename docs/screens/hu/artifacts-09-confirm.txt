@@ -1,0 +1,24 @@
+
+   BROOM  · PROJEKTMELLÉKTERMÉKEK                     MEGERŐSÍTÉS ·  HOMOKOZÓ
+
+  2 ELEM TÖRLÉSE · ≈ 47 MB
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Kukába kerül  2 elem  ≈ 47 MB
+  ! Projektek függőségei: Egy új telepítés más verziókat hozhat. A Kukában
+    várnak, és helyet foglalnak, amíg ki nem ürül; a 'broom undo' visszahozza
+    őket.
+  ! Projektek buildkimenetei és gyorsítótárai: A következő build újra
+    létrehozza őket. A Kukában várnak, és helyet foglalnak, amíg ki nem ürül;
+    a 'broom undo' visszahozza őket.
+
+     36 MB  Kukába  ~/Developer/web-shop/node_modules
+  2 közül 1–1 látható. A nyilakkal görgetve mind megnézheti.
+
+  ┌────────────────┐   ┌───────────┐
+
+   y  igen, törlés   n/esc  vissza   ?  súgó
+

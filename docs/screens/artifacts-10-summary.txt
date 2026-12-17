@@ -1,0 +1,24 @@
+
+   BROOM  · PROJECT ARTIFACTS                                 DONE ·  SANDBOX
+
+  DONE · ≈ 47 MB to the Trash
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Trashed  2 items  ≈ 47 MB now in the Trash
+
+  Changed your mind? broom undo moves back from the Trash what this run put
+  there, while it is still in it.
+
+  The space is free once the Trash is emptied.
+
+  Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+   enter  scan again   esc  back   ?  help
+

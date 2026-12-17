@@ -1,0 +1,36 @@
+
+   BROOM  · PROJECT ARTIFACTS                                                    BY PROJECT, LARGEST FIRST ·  SANDBOX
+
+  ◻ ▾    2d  ~/Developer/web-shop                      3 items     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 items · moved to Trash
+  ◻     Next.js    .next                                           11 MB    The project last changed 2 days ago (12
+  ◻     Node.js    dist                                           3.7 MB    Dec 2026).
+  ◻ ▾  1.5y  ~/Developer/cli-tool                       1 item     36 MB    Offered because package.json lies next to
+  ◻     Rust       target                                          36 MB    it.
+  ◻ ▾  2.8y  ~/Developer/ml-notebook                   2 items     22 MB    Git tracks no file in it.
+  ◻     Python     .venv                                           22 MB    Made again by npm install.
+  ◻     Python     src/model/__pycache__                          184 kB
+  ◻ ▾  1.1y  ~/Developer/android-app/app                1 item     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾  3.3y  ~/Developer/ios-app                        1 item    9.4 MB
+  ◻     CocoaPods  Pods                                           9.4 MB
+  ◻ ▾  1.1y  ~/Developer/android-app                    1 item    2.9 MB
+  ◻     Gradle     .gradle                                        2.9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 B   SELECTED 0 OF 9
+
+   space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+

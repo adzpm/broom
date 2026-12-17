@@ -1,9 +1,9 @@
 
    BROOM  · VISSZAVONÁS                                2 FUTTATÁS ·  HOMOKOZÓ
 
-  ◻ ▾ 2026-12-14 12:00:39 · diskusage                         1 elem    0 bájt
+  ◻ ▾ 2026-12-14 12:00:40 · diskusage                         1 elem    0 bájt
   ◻     ~/Movies/Project                                                0 bájt
-  ◻ ▾ 2026-12-14 12:00:30 · diskusage                         1 elem    4,1 kB
+  ◻ ▾ 2026-12-14 12:00:31 · diskusage                         1 elem    4,1 kB
   ◻     ~/Movies/Project/raw.mov                  A MAPPÁJÁVAL EGYÜTT   4,1 kB
 
 
@@ -15,7 +15,7 @@
   mindennel, ami benne van.
   Itt volt   ~/Movies/Project/raw.mov
   Ide került ~/.Trash/raw.mov
-  A Kukába került: 2026-12-14 12:00:30, ezzel: diskusage (diskusage-trash)
+  A Kukába került: 2026-12-14 12:00:31, ezzel: diskusage (diskusage-trash)
 
 ────────────────────────────────────────────────────────────────────────────────
    ≈ 0 bájt   2 VISSZAÁLLÍTHATÓ ELEMBŐL 0 KIJELÖLVE

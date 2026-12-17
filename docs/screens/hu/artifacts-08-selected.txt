@@ -1,0 +1,24 @@
+
+  BROOM   PROJEKTMELLÉKTERMÉKEK  PROJEKT SZERINT, A LEGNAGYOBB ELÖL   HOMOKOZÓ
+
+  ◧ ▾    2n  ~/Developer/web-shop                             3 elem     51 MB
+  ◼     Node.js    node_modules                                          36 MB
+  ◼     Next.js    .next                                                 11 MB
+  ◻     Node.js    dist                                                 3,7 MB
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  .next  ~/Developer/web-shop
+  Next.js · 11 MB · 5 elem · Kukába kerül
+  A projekt utoljára 2 nap ezelőtt változott (2026. dec. 12.).
+  Azért kínálja fel, mert mellette van: package.json.
+  A Git egyetlen fájlt sem követ benne.
+  Újra létrehozza: next build.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 47 MB   KIJELÖLVE: 2 / 9   szűrő: web-shop (esc törli)
+
+   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet…
+

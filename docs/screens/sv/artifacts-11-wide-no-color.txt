@@ -1,0 +1,36 @@
+
+   BROOM  · PROJEKTARTEFAKTER                                                EFTER PROJEKT, STÖRSTA FÖRST ·  SANDLÅDA
+
+  ◻ ▾    2d  ~/Developer/web-shop                     3 objekt     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 objekt · till
+  ◻     Next.js    .next                                           11 MB    Papperskorgen
+  ◻     Node.js    dist                                           3,7 MB    Projektet ändrades senast 2 dagar sedan
+  ◻ ▾  1,5å  ~/Developer/cli-tool                     1 objekt     36 MB    (12 dec. 2026).
+  ◻     Rust       target                                          36 MB    Föreslås eftersom package.json ligger
+  ◻ ▾  2,8å  ~/Developer/ml-notebook                  2 objekt     22 MB    bredvid.
+  ◻     Python     .venv                                           22 MB    Git spårar ingen fil i den.
+  ◻     Python     src/model/__pycache__                          184 kB    Skapas igen med npm install.
+  ◻ ▾  1,1å  ~/Developer/android-app/app              1 objekt     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾  3,3å  ~/Developer/ios-app                      1 objekt    9,4 MB
+  ◻     CocoaPods  Pods                                           9,4 MB
+  ◻ ▾  1,1å  ~/Developer/android-app                  1 objekt    2,9 MB
+  ◻     Gradle     .gradle                                        2,9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 byte   VALDA 0 AV 9
+
+   space  välj   /  filtrera   c  rensa valda   s  sortera   v  vy   ?  hjälp
+

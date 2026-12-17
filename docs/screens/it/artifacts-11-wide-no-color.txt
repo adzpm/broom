@@ -1,0 +1,36 @@
+
+   BROOM  · ARTEFATTI DEI PROGETTI                                            PER PROGETTO, DAL PIÙ GRANDE ·  SANDBOX
+
+  ◻ ▾    2g  ~/Developer/web-shop                   3 elementi     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 elementi · va nel
+  ◻     Next.js    .next                                           11 MB    Cestino
+  ◻     Node.js    dist                                           3,7 MB    Il progetto è cambiato l'ultima volta 2
+  ◻ ▾  1,5a  ~/Developer/cli-tool                   1 elemento     36 MB    giorni fa (12 dic 2026).
+  ◻     Rust       target                                          36 MB    Proposta perché accanto c'è package.json.
+  ◻ ▾  2,8a  ~/Developer/ml-notebook                2 elementi     22 MB    Git non vi traccia alcun file.
+  ◻     Python     .venv                                           22 MB    Ricreata da npm install.
+  ◻     Python     src/model/__pycache__                          184 KB
+  ◻ ▾  1,1a  ~/Developer/android-app/app            1 elemento     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾  3,3a  ~/Developer/ios-app                    1 elemento    9,4 MB
+  ◻     CocoaPods  Pods                                           9,4 MB
+  ◻ ▾  1,1a  ~/Developer/android-app                1 elemento    2,9 MB
+  ◻     Gradle     .gradle                                        2,9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 byte   SELEZIONATI 0 DI 9
+
+   space  seleziona   /  filtra   c  pulisci selezione   s  ordina   v  vista   ?  aiuto
+

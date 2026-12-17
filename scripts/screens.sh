@@ -429,6 +429,21 @@ shot startup-28-macos-itself 80 24 "$N" "${S[@]}" G
 shot startup-29-open-settings-in-sandbox 80 24 "$N" "${S[@]}" G o
 shot startup-30-filter 80 24 "$N" "${S[@]}" / =example
 
+# Project artifacts: grouped by project, largest first; s sorts by age,
+# v groups by kind.
+A=(Down Down Down Down Down Down Enter @)
+shot artifacts-01-home 80 24 "$N" Down Down Down Down Down Down
+shot artifacts-02-review 80 24 "$N" "${A[@]}"
+shot artifacts-03-details 80 24 "$N" "${A[@]}" Down
+shot artifacts-04-by-kind-oldest 80 24 "$N" "${A[@]}" v s
+shot artifacts-05-filter 80 24 "$N" "${A[@]}" / =node_modules
+shot artifacts-06-help 80 24 "$N" "${A[@]}" ?
+shot artifacts-07-python-cache 80 24 "$N" "${A[@]}" / =__pycache__ Enter G
+shot artifacts-08-selected 80 24 "$N" "${A[@]}" / =web-shop Enter Down Space Down Space
+shot artifacts-09-confirm 80 24 "$N" "${A[@]}" / =web-shop Enter Down Space Down Space c
+shot artifacts-10-summary 80 24 "$N" "${A[@]}" / =web-shop Enter Down Space Down Space c y @
+shot artifacts-11-wide-no-color $W "NO_COLOR=1" "${A[@]}" Down
+
 # Disk usage: it opens on the home folder; o chooses another place.
 K=(Down Down Down Down Down Enter @)
 shot diskusage/00-main 80 24 "$N" Down Down Down Down Down

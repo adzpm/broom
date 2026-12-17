@@ -1,0 +1,24 @@
+
+   BROOM                                                             HOMOKOZÓ
+
+  OTTHON   ~
+  KÖTET    163 GB szabad ennyiből: 494 GB
+  LEGUTÓBB még nem volt
+  BEÁLL.   nincs
+
+  Elsöpri, amire a Macnek már nincs szüksége.
+  Semmi sem törlődik, amíg Ön meg nem nézte, és igent nem mondott.
+
+  01  Szemét eltakarítása
+  02  Alkalmazások eltávolítása
+  03  Nagy és régi fájlok
+  04  Duplikált fájlok
+  05  Indítási elemek
+  06  Lemezhasználat
+  07  Projektmelléktermékek
+      Függőségek és buildkimenetek a projektjeiben: node_modules, target, build
+  08  Visszavonás
+
+
+   ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilé…
+

@@ -1,0 +1,24 @@
+
+   BROOM  · PROJE ÇIKTILARI                0,0 SN'DE TARANDI ·  KORUMALI ALAN
+
+  ◻ ▾    2g  ~/Developer/web-shop                              1 öğe     36 MB
+  ◻     Node.js    node_modules                                          36 MB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  ~/Developer/web-shop
+  3 klasör, 51 MB
+  Proje en son 2 gün önce değişti (12 Ara 2026).
+  Sizin yerinize hiçbir şey seçilmez. Seçtiğiniz Çöp Sepeti'ne gider; alan Çöp
+  Sepeti boşaltılınca serbest kalır.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  / node_modules
+
+   enter  filtreyi koru   esc  filtreyi temizle
+

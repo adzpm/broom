@@ -245,7 +245,7 @@ func (a *App) Root() *cli.Command {
 					"Entries a scan holds back on its own (caches of macOS services, folders it\n" +
 					"cannot attribute to an application) are never cleaned from the command line;\n" +
 					"select them in the interface.\n\n" +
-					"Modules that never choose for you (large, dupes, diskusage) clean only the\n" +
+					"Modules that never choose for you (large, dupes, diskusage, artifacts) clean only the\n" +
 					"entries named with --path, all of them or none: each must be something the\n" +
 					"scan found (for diskusage, an entry of the home folder or of another volume\n" +
 					"that the engine accepts); --rule and --include-running alone take nothing there.\n\n" +

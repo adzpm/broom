@@ -1,0 +1,24 @@
+
+   BROOM  · ARTEFACTS DE PROJETS                     CONFIRMER ·  BAC À SABLE
+
+  NETTOYER 2 ÉLÉMENTS · ≈ 47 Mo
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ Mo
+
+  Mis à la Corbeille  2 éléments  ≈ 47 Mo
+  ! Dépendances des projets: Une nouvelle installation peut apporter d'autres
+    versions. Ils attendent dans la Corbeille et occupent de la place jusqu'à
+    ce qu'elle soit vidée ; 'broom undo' les remet.
+  ! Sorties de build et caches des projets: Le prochain build les recrée. Ils
+    attendent dans la Corbeille et occupent de la place jusqu'à ce qu'elle
+    soit vidée ; 'broom undo' les remet.
+
+     36 Mo  Corbeille  ~/Developer/web-shop/node_modules
+  Affichage de 1 à 1 sur 2. Faites défiler avec les flèches pour tout voir.
+
+  ┌─────────────┐   ┌────────────┐
+
+   y  oui, nettoyer   n/esc  revenir   ?  aide
+

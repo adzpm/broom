@@ -34,6 +34,8 @@ internal/modules/startup
 internal/modules/updates
                        the list of outdated applications; THE ONLY PLACE THAT GOES ONLINE
 internal/homebrew      reads Homebrew's Caskroom and its cask data on disk (runs no brew)
+internal/modules/artifacts
+                       project artifacts: dependency and build folders, vouched for by git
 internal/ui            theme, motion, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, masthead, key hints, help overlay
 internal/settings      the settings screen
@@ -73,7 +75,7 @@ file destroys what it held: `safedelete.WriteSettings` writes it, to
 atomically and for the user alone (see [Settings](#settings)). It
 changes nothing of the engine.
 
-Running an external program is reserved the same way. Seven files may,
+Running an external program is reserved the same way. Eight files may,
 and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`),
@@ -84,7 +86,11 @@ history and cookies),
 `internal/modules/diskusage/tools.go` (`osascript -l JavaScript -e`,
 which asks Foundation for the capacities of a volume, and `diskutil apfs
 listSnapshots -plist`), `internal/modules/updates/open.go` (`open`, for
-an App Store page the user asked for with a key), all read-only, and
+an App Store page the user asked for with a key) and
+`internal/modules/artifacts/commands.go` (`git ls-files` and `git
+check-ignore`, from the Command Line Tools, Xcode or Homebrew and never
+through the `/usr/bin/git` stub, which asks macOS to install developer
+tools; `lsof`; `open -R`), all read-only, and
 `internal/launchd/system.go`
 (`launchctl`, `codesign`, `dsmemberutil`, `open`), the one place that
 changes what launchd does (see
@@ -190,7 +196,8 @@ Conventions that keep parallel work apart:
 
 - `Info().Order` sorts the main screen. Reserved: junk 10, application
   uninstaller 20, large and old files 30, duplicates 40, startup items 50,
-  disk usage 60, application updates 80, undo 90 (last: it cleans nothing).
+  disk usage 60, project artifacts 70, application updates 80, undo 90
+  (last: it cleans nothing).
 - Rule IDs are unique across all modules (`TestRuleIDsAreUniqueAcrossModules`
   checks). Prefix yours with the module: `uninstall-leftovers`,
   `large-files`.
@@ -442,7 +449,17 @@ userfiles.AtHome(rel)       // by its place in the home folder: Sync (Box, MEGA)
 userfiles.ByContent(has)    // by what it holds: Repository (.git), Project (pyvenv.cfg, conda-meta), Sync (.dropbox)
 userfiles.OnDisk(dir)       // ByContent by lstat, and whether macOS shows the folder as a package
 userfiles.Code(name)        // a file of program code: .dylib, .so, .dll, .exe, ...
+userfiles.ToolHome(rel)     // where a tool keeps itself: ~/.nvm, ~/.cargo, ~/go, ~/.vscode, ...
 ```
+
+The project-artifacts module asks the same functions the other way
+round: it walks the user's own folders and stops at everything they
+call someone else's, except that a repository is where projects are
+(it enters one), and that the dependencies and build output of a
+project are what it offers, by its own table and only with the project
+file next to them. `ToolHome` is its addition: what a tool keeps in
+its own home (a `node_modules` in `~/.nvm` or `~/.vscode/extensions`)
+belongs to the tool.
 
 A walk that has listed a folder answers `ByContent` from the listing, at
 no cost. Add a name or a mark there, never to one module: the test that
@@ -1121,7 +1138,8 @@ that guards removal lists the files that may call `os/exec`, with the
 reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind`,
 `launchctl list` and `pkgutil` in the uninstaller; `osascript` and
 `diskutil apfs listSnapshots` in disk usage; `lsof` in the large files and
-junk modules, all of them only reading; and
+junk modules; `git ls-files`, `git check-ignore`, `lsof` and `open -R` in
+the project-artifacts module, all of them only reading; and
 `internal/launchd`, the one place that runs a launchctl command that
 changes anything).
 
@@ -1279,7 +1297,7 @@ Linux counterpart, as `internal/safedelete/rename_*.go` does.
 ### The captures of the screens
 
 `docs/screens` holds what the interface draws: one text file per screen
-and language, 190 screens in English. They are tests. `go test
+and language, 201 screens in English. They are tests. `go test
 ./internal/screens` draws every screen again and fails on any difference
 from the committed file, for every language that has a folder in
 `docs/screens` (so a change of layout, or of a word, shows in the pull
@@ -1298,7 +1316,7 @@ go test ./internal/screens -ansi /tmp/ans           # also the colors, for the d
 `BROOM_SCREENS_ANSI` and `BROOM_SCREENS_FULL` do the same, for a command
 that runs the tests of every package.) A language is *full* when its folder
 has `02-review.txt`, and then has every screen; every other language has
-the 46 screens whose layout depends on its words: confirmations, wide
+the 48 screens whose layout depends on its words: confirmations, wide
 screens, settings (`layout` in `internal/screens/sets_test.go`).
 
 The screen designer (`tools/designer`, [DESIGNER.md](DESIGNER.md)) opens with

@@ -2,19 +2,19 @@
    BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
   ~
-   1.3 GB  · 341 items · sorted by name
+   1.5 GB  · 434 items · sorted by name
 ────────────────────────────────────────────────────────────────────────────────
-       13 MB    1.0%  ╸───────────────  .cache/
+       13 MB    0.9%  ╸───────────────  .cache/
       4.5 MB    0.3%  ────────────────  .gradle/
       922 kB    0.1%  ────────────────  .m2/
-      3.4 MB    0.3%  ────────────────  .npm/
+      3.4 MB    0.2%  ────────────────  .npm/
       4.1 kB    0.0%  ────────────────  .ssh/
       5.3 MB    0.4%  ────────────────  .Trash/
-       44 MB    3.3%  ━───────────────  Applications/
+       44 MB    3.0%  ╸───────────────  Applications/
        12 kB    0.0%  ────────────────  bin/
-       14 MB    1.1%  ╸───────────────  Code/
-      150 MB   11.2%  ━━──────────────  Desktop/
-      189 MB   14.0%  ━━╸─────────────  Documents/
+       14 MB    1.0%  ╸───────────────  Code/
+      150 MB   10.2%  ━━──────────────  Desktop/
+      136 MB    9.2%  ━╸──────────────  Developer/
 ────────────────────────────────────────────────────────────────────────────────
   Not moved: broom does not move hidden entries at the top of your home
   folder: they are configuration; the junk cleanup handles their caches.

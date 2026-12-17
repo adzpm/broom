@@ -1,0 +1,24 @@
+
+   BROOM  · PROJE ÇIKTILARI      PROJEYE GÖRE, EN BÜYÜK ÖNCE ·  KORUMALI ALAN
+
+  ◻ ▾  2,8y  ~/Developer/ml-notebook                           1 öğe    184 KB
+  ◻     Python     src/model/__pycache__                                184 KB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  src/model/__pycache__  ~/Developer/ml-notebook
+  Python · 184 KB · 2 öğe · Çöp Sepeti'ne taşınır
+  Proje en son 2,8 yıl önce değişti (15 Mar 2024).
+  Bir Python projesinde olduğu için önerildi.
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bayt   SEÇİLEN 0 / 9   filtre: __pycache__ (esc temizler)
+
+   space  seç   /  filtre   c  seçileni temizle   s  sırala   v  görünüm   ? …
+

@@ -1,0 +1,36 @@
+
+   BROOM  · প্রজেক্টের আর্টিফ্যাক্ট                                                      প্রজেক্ট অনুযায়ী, বড় আগে ·  স্যান্ডবক্স
+
+  ◻ ▾  ২দি.  ~/Developer/web-shop                    ৩টি আইটেম     ৫১ MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    ৩৬ MB    Node.js · ৩৬ MB · ৯টি আইটেম · ট্র্যাশে যাবে
+  ◻     Next.js    .next                                           ১১ MB    প্রজেক্টটি সর্বশেষ বদলেছে ২ দিন আগে (12 ডিসে
+  ◻     Node.js    dist                                           ৩.৭ MB    2026)।
+  ◻ ▾ ১.৫ব.  ~/Developer/cli-tool                    ১টি আইটেম     ৩৬ MB    প্রস্তাব করা হয়েছে, কারণ এর পাশে
+  ◻     Rust       target                                          ৩৬ MB    package.json আছে।
+  ◻ ▾ ২.৮ব.  ~/Developer/ml-notebook                 ২টি আইটেম     ২২ MB    Git এর ভেতরে কোনো ফাইল ট্র্যাক করে না।
+  ◻     Python     .venv                                           ২২ MB    npm install দিয়ে আবার তৈরি হয়।
+  ◻     Python     src/model/__pycache__                          ১৮৪ KB
+  ◻ ▾ ১.১ব.  ~/Developer/android-app/app             ১টি আইটেম     ১৫ MB
+  ◻     Gradle     build                                           ১৫ MB
+  ◻ ▾ ৩.৩ব.  ~/Developer/ios-app                     ১টি আইটেম    ৯.৪ MB
+  ◻     CocoaPods  Pods                                           ৯.৪ MB
+  ◻ ▾ ১.১ব.  ~/Developer/android-app                 ১টি আইটেম    ২.৯ MB
+  ◻     Gradle     .gradle                                        ২.৯ MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ ০ বাইট   ৯-এর ০টি নির্বাচিত
+
+   space  নির্বাচন   /  ফিল্টার   c  নির্বাচিত মুছুন   s  সাজান   v  প্রদর্শন   ?  সহায়তা
+
