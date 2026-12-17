@@ -1,7 +1,7 @@
 name: checks
 
 # The gates every commit and every release goes through: check, trivy,
-# macos. ci.yml (pushes and pull requests) and release.yml (tags) both call
+# macos, e2e. ci.yml (pushes and pull requests) and release.yml (tags) both call
 # this file, so what a release is tested with cannot drift from what
 # the pull request was tested with.
 on:
@@ -84,3 +84,41 @@ jobs:
         run: |
           go build ./...
           go test -timeout 480s ./...
+
+  # The built binary against the real home folder of the runner, a real
+  # macOS system thrown away after the job: junk, uninstalling an
+  # application and a Homebrew cask, a launch agent, large files and
+  # duplicates, closed folders, each checked on disk, and undone
+  # (scripts/e2e.sh; docs/DEVELOPMENT.md). The two newest macOS, and Intel.
+  e2e:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ macos-26, macos-15, macos-26-intel ]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Build
+        run: go build -o "$RUNNER_TEMP/broom" ./cmd/broom
+
+      # The script refuses to run anywhere but on a GitHub-hosted macOS
+      # runner, and without this variable.
+      - name: End to end, on the runner's real home
+        timeout-minutes: 14
+        env:
+          BROOM_E2E: on-a-disposable-runner
+        run: scripts/e2e.sh "$RUNNER_TEMP/broom"
+
+      # What was on disk before and after every step, and what broom printed.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: e2e-${{ matrix.os }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/broom-e2e
+          retention-days: 14
