@@ -1,0 +1,41 @@
+# How removal is kept safe
+
+One package, `internal/safedelete`, is the only code that removes or moves
+files; a test and a lint rule keep it that way. Before it touches an entry
+it checks that:
+
+- the path is inside a directory its rule declares, and is not that
+  directory itself;
+- the path is one of the entries its rule is about, not just anything in
+  the same folder;
+- no directory on the way from the home directory is a symbolic link, the
+  rule's own folder included, and none is on another volume;
+- the entry is the same object the scan saw, and a directory has not
+  gained or lost anything directly inside it since; one that changed is
+  left alone;
+- nothing on the hard denylist is involved: system directories, the home
+  directory and its main folders, `~/Documents`, `~/Desktop`, `~/Downloads`,
+  `~/Pictures`, `~/Music`, `~/Movies`, `~/.ssh`, `~/.gnupg`, keychains,
+  iCloud Drive and other synced storage, mail and messages, photo
+  libraries, Time Machine stores;
+- the entry is not a symbolic link into a tree nothing may enter (the link
+  to Safari that macOS keeps in `/Applications` leads to the system
+  volume);
+- what goes to the Trash can be moved at all: a folder that belongs to
+  root or sits in a folder you cannot write to, and anything locked in
+  Finder, is refused in the dry run already, not only when the move fails.
+
+Every removal is recorded in `~/Library/Logs/broom/removals.jsonl`, with
+the original path and, for what went to the Trash, the exact path it has
+there. A line is written before an entry is touched and another after; if
+the log cannot be written, nothing more is removed.
+
+Putting an entry back from the Trash goes through the same package and
+the same discipline: directories are opened one by one without following
+a link, the entry must be the object the log describes, the original path
+is checked against the denylist again, and the move refuses to replace
+anything.
+
+In the interface the confirmation names every entry that is about to go.
+
+More in [ARCHITECTURE.md](ARCHITECTURE.md).
