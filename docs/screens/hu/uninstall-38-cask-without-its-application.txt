@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Eltávolított alkalmazások maradékai · óvatosan · Kukába kerül
+  Eltávolított alkalmazások maradékai · óvatosan · nem törlődik
   /sandbox/opt/homebrew/Caskroom/sketchbook
   Ha egy ilyen alkalmazás csak olyan helyen van telepítve, ahol a broom nem
   keres, elveszíti a beállításait és az adatait.

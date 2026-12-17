@@ -181,6 +181,7 @@ func specs(e env.Env) []spec {
 	b.packageManagers()
 	b.ides()
 	b.models()
+	b.docker()
 	b.other()
 
 	return b.specs
@@ -305,6 +306,7 @@ func (b *builder) xcode() {
 		"Caches of the iOS Simulator runtimes.",
 		xcode, app("Simulator", "com.apple.iphonesimulator", "Simulator.app")),
 		b.at("Library/Developer/CoreSimulator/Caches", "*"))
+	b.simulators()
 }
 
 func (b *builder) packageManagers() {

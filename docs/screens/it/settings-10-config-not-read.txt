@@ -16,7 +16,7 @@
     File vecchi: almeno         10 MB
     Duplicati: almeno           1,0 MB
     Esclusioni                  0 percorsi
-    Regole                      79 di 79 attive
+    Regole                      87 di 87 attive
 
   Automatica segue la lingua di macOS e il LANG del terminale. L'opzione --
 

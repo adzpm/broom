@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Kaldırılan uygulamaların artıkları · dikkat · Çöp Sepeti'ne taşınır
+  Kaldırılan uygulamaların artıkları · dikkat · kaldırılmaz
   /sandbox/opt/homebrew/Caskroom/sketchbook
   Bu uygulamalardan biri yalnızca broom'un bakmadığı bir yere kuruluysa
   ayarlarını ve verilerini kaybeder.

@@ -53,6 +53,9 @@
 | `xcode-device-support` | safe | for good | Debug symbols copied from connected devices. Xcode copies them again when a device connects. |
 | `xcode-archives` | caution | to Trash | Archived builds of your applications, kept by the Xcode Organizer. |
 | `simulator-caches` | safe | for good | Caches of the iOS Simulator runtimes. |
+| `simulator-unavailable` | caution | to Trash | Simulator devices whose runtime is not installed: they cannot boot. Read from disk; then simctl forgets each, so that Xcode no longer lists it. |
+| `simulator-devices` | caution | to Trash | Every other simulator device, with what apps keep in it and when it last booted. Read from disk; a device that is not shut down stays. Then simctl forgets each. |
+| `simulator-runtimes` | listed only | nothing | Simulator runtimes, read from disk, with the devices that use each and the command to remove one yourself. |
 | `homebrew-cache` | safe | for good | Downloaded bottles and source archives. Homebrew downloads them again when needed. |
 | `npm-cache` | safe | for good | Downloaded packages, npx installs and npm logs. npm downloads packages again when needed. |
 | `pnpm-cache` | safe | for good | Package metadata cached by pnpm. pnpm fetches it again when needed. |
@@ -66,6 +69,11 @@
 | `jetbrains-caches` | safe | for good | The index and tmp folders of JetBrains IDEs: search indexes and temporary files. An IDE builds its indexes again on the next start, which takes a while. Nothing else of the IDE is touched: its file system cache and Local History stay. |
 | `jetbrains-logs` | safe | for good | Log files of JetBrains IDEs. |
 | `android-studio-caches` | safe | for good | The index and tmp folders of Android Studio: search indexes and temporary files. It builds its indexes again on the next start, which takes a while. Nothing else of the IDE is touched: its file system cache and Local History stay. |
+| `docker-build-cache` | safe | by Docker | One entry: the records of the build cache no build uses and no image shares, pruned by their IDs. The next build makes them again. |
+| `docker-dangling-images` | safe | by Docker | Images without a name that no container uses, removed by ID, never forced. |
+| `docker-unused-images` | caution | by Docker | Images no container uses, one by one, by ID or by every tag. Docker pulls or builds them again when needed. |
+| `docker-stopped-containers` | listed only | nothing | Containers that are not running, with the command to remove them yourself. |
+| `docker-volumes` | listed only | nothing | Volumes no container uses, with the command to remove them yourself. |
 
 **Local AI models**
 
@@ -100,7 +108,7 @@
 Rules over data that regenerates remove it permanently. The rules over
 data that does not come back (`xcode-archives`, `maven-repository`,
 `ios-backups`, the models of LM Studio, the hub and GPT4All, the macOS
-installers) move it to the Trash, and
+installers and the simulator devices) move it to the Trash, and
 so does `dot-cache`, whose entries nobody can vouch for.
 
 A model, an installer and an entry of `~/.cache` are each a judgment of
@@ -108,6 +116,15 @@ their own: nothing of them is preselected, naming their rule with
 `--rule` takes nothing (and says how to take one), and `broom clean`
 takes them only as paths named with `--path`. Ollama's folder is listed
 only, and taken neither way.
+
+Docker's objects are not files broom can move: the Docker daemon of this
+Mac removes them, by the request the confirmation shows, and nothing
+brings them back. broom does that only for what a build or a pull makes
+again, and only lists the rest; it lists simulator runtimes and does not
+remove them. Images and devices are never preselected; naming their rule
+takes nothing, and they go from the command line only when named with
+`--path`. See
+[Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md).
 
 In `~/Library/Caches` broom preselects only folders named like an
 application's bundle identifier (`com.example.app`). Other folders are

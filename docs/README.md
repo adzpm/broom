@@ -8,6 +8,7 @@ What the [README](../README.md) only names, in full.
 | [The interface](INTERFACE.md) | keys, what is preselected, motion and `NO_COLOR` |
 | [Command line](COMMAND-LINE.md) | `scan`, `clean`, `rules`, `undo`, `config` |
 | [Rules](RULES.md) | every rule of the junk cleanup, with its risk |
+| [Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md) | images, build cache, simulator devices and runtimes |
 | [Duplicate files](DUPLICATES.md) | how copies are found, and which never are |
 | [Large and old files](LARGE-FILES.md) | what counts as old, what is left out |
 | [Project artifacts](ARTIFACTS.md) | dependency and build folders, and what git says of them |

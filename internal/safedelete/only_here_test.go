@@ -100,6 +100,17 @@ var allowed = map[string]map[string]string{
 		"launchctlPath": "/bin/launchctl", "codesignPath": "/usr/bin/codesign",
 		"dsmemberutilPath": "/usr/bin/dsmemberutil", "openPath": "/usr/bin/open",
 	},
+	// xcrun simctl and xcodebuild -checkFirstLaunchStatus, after the
+	// user confirmed; id -P, to read the account's home folder; and
+	// ps, to tell whether a simulator runs off a device. Moves no file;
+	// the one command simctl.Allowed takes that changes anything makes
+	// CoreSimulator forget a device whose folder is in the Trash
+	// already, written to the removal log before it runs. Docker is
+	// asked over its socket and runs nothing.
+	"internal/simctl/system.go": {
+		"xcrunPath": "/usr/bin/xcrun", "xcodebuildPath": "/usr/bin/xcodebuild", "idPath": "/usr/bin/id",
+		"psPath": "/bin/ps",
+	},
 }
 
 // onlyWith narrows what a file may ask of a program it runs: the first

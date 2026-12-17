@@ -3,10 +3,6 @@
 
   LIMPAR 2 ITENS · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Movido para o Lixo  2 itens  ≈ 47 MB
   ! Dependências de projetos: Uma nova instalação pode trazer outras versões.
     Eles esperam no Lixo e ocupam espaço até ele ser esvaziado; 'broom undo'
@@ -16,9 +12,13 @@
     os traz de volta.
 
      36 MB  p/ Lixo  ~/Developer/web-shop/node_modules
-  Mostrando de 1 a 1 de 2. Use as setas para ver todos.
+     11 MB  p/ Lixo  ~/Developer/web-shop/.next
+  Os tamanhos são estimativas. Cada remoção é gravada no registro.
 
   ┌─────────────────┐   ┌───────────┐
+  │ y  LIMPAR AGORA │   │ n  VOLTAR │
+  └─────────────────┘   └───────────┘
+
 
    y  sim, limpar   n/esc  voltar   ?  ajuda
 

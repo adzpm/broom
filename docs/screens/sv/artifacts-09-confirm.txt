@@ -3,10 +3,6 @@
 
   RENSA 2 OBJEKT · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Flyttas till Papperskorgen  2 objekt  ≈ 47 MB
   ! Projektens beroenden: En ny installation kan ge andra versioner. De väntar
     i Papperskorgen och tar plats tills den töms; 'broom undo' lägger tillbaka
@@ -16,9 +12,13 @@
     tillbaka dem.
 
      36 MB  korgen  ~/Developer/web-shop/node_modules
-  Visar 1 till 1 av 2. Rulla med piltangenterna för att se alla.
+     11 MB  korgen  ~/Developer/web-shop/.next
+  Storlekarna är uppskattningar. Varje borttagning skrivs i loggen.
 
   ┌─────────────┐   ┌────────────────┐
+  │ y  RENSA NU │   │ n  GÅ TILLBAKA │
+  └─────────────┘   └────────────────┘
+
 
    y  ja, rensa   n/esc  gå tillbaka   ?  hjälp
 

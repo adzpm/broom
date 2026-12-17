@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Zed · dikkat · Çöp Sepeti'ne taşınır
+  Zed · dikkat · kaldırılmaz
   /sandbox/opt/homebrew/Caskroom/zed
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
   Eksiksiz yol brew uninstall --cask zed komutudur; uygulama gittikten sonra -

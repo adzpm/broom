@@ -3,10 +3,6 @@
 
   WYCZYŚĆ 2 ELEMENTY · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Do Kosza  2 elementy  ≈ 47 MB
   ! Zależności projektów: Nowa instalacja może przynieść inne wersje. Czekają
     w Koszu i zajmują miejsce, dopóki go nie opróżnisz; 'broom undo' je
@@ -16,9 +12,13 @@
     'broom undo' je przywraca.
 
      36 MB  do Kosza  ~/Developer/web-shop/node_modules
-  Pokazano od 1 do 1 z 2. Przewijaj strzałkami, aby zobaczyć wszystkie.
+     11 MB  do Kosza  ~/Developer/web-shop/.next
+  Rozmiary są szacunkowe. Każde usunięcie jest zapisywane w logu.
 
   ┌────────────────┐   ┌─────────┐
+  │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │
+  └────────────────┘   └─────────┘
+
 
    y  tak, wyczyść   n/esc  wróć   ?  pomoc
 

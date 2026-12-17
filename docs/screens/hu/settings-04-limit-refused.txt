@@ -11,7 +11,7 @@
     Régi fájlok: legalább                 10 MB
     Duplikátumok: legalább                1,0 MB
     Kivételek                             0 útvonal
-    Szabályok                             79 közül 79 be van kapcsolva
+    Szabályok                             87 közül 87 be van kapcsolva
 
   az ekkora vagy nagyobb fájlok nagynak számítanak. Alapértelmezés: 100 MB.
   Méretek, például 100MB vagy 1.5GB; korok, például 1y, 18m (hónap), 6w vagy

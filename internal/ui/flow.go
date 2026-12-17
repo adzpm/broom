@@ -78,6 +78,9 @@ const (
 	stateReview
 	stateChecking
 	stateConfirm
+	// stateFull is the page of the confirmation that shows everything
+	// that goes in full: every part of an entry, and every command.
+	stateFull
 	stateCleaning
 	stateSummary
 )
@@ -108,6 +111,9 @@ type FlowKeys struct {
 	Filter, Clean, Rescan, Back, Confirm, Decline, Cancel, Again key.Binding
 	FilterApply, FilterClear                                     key.Binding
 	ListUp, ListDown, ListPageUp, ListPageDown                   key.Binding
+	// Full opens, from the confirmation, the page of everything that
+	// goes in full; Back closes it.
+	Full key.Binding
 }
 
 func defaultFlowKeys() FlowKeys {
@@ -128,6 +134,7 @@ func defaultFlowKeys() FlowKeys {
 		ListDown:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.scroll_the_list_down"))),
 		ListPageUp:   key.NewBinding(key.WithKeys("pgup", "ctrl+b"), key.WithHelp("pgup", i18n.T("keys.page_up"))),
 		ListPageDown: key.NewBinding(key.WithKeys("pgdown", "ctrl+f"), key.WithHelp("pgdn", i18n.T("keys.page_down"))),
+		Full:         key.NewBinding(key.WithKeys("v"), key.WithHelp("v", i18n.T("keys.commands.see_all"))),
 	}
 }
 
@@ -165,6 +172,8 @@ type Flow struct {
 	plan     plan
 	listTop  int // first line of the confirmation list on screen
 	listRows int // lines of that list that fit, as last drawn
+	fullTop  int // first line of the page of everything in full
+	fullRows int // lines of that page that fit, as last drawn
 	cleaning *cleanProgress
 	checking *checkProgress
 
@@ -276,7 +285,7 @@ func (f *Flow) Status() string {
 		return i18n.T("flow.status_scanned", "seconds", i18n.Decimal(f.took.Seconds(), 1))
 	case stateChecking:
 		return i18n.T("flow.status_checking")
-	case stateConfirm:
+	case stateConfirm, stateFull:
 		return i18n.T("flow.status_confirm")
 	case stateCleaning:
 		return i18n.T("flow.status_cleaning")
@@ -311,8 +320,15 @@ func (f *Flow) Keys() [][]key.Binding {
 	case stateChecking:
 		return [][]key.Binding{{f.keys.Cancel}}
 	case stateConfirm:
+		answers := []key.Binding{f.keys.Confirm, f.keys.Decline}
+		if f.cut() {
+			answers = append(answers, f.keys.Full)
+		}
+
+		return [][]key.Binding{answers, {f.keys.ListUp, f.keys.ListDown, f.keys.ListPageUp, f.keys.ListPageDown}}
+	case stateFull:
 		return [][]key.Binding{
-			{f.keys.Confirm, f.keys.Decline},
+			{f.keys.Back},
 			{f.keys.ListUp, f.keys.ListDown, f.keys.ListPageUp, f.keys.ListPageDown},
 		}
 	case stateCleaning:
@@ -535,19 +551,27 @@ func (f *Flow) key(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 		}
 	case stateConfirm:
 		return f.confirmKey(msg)
+	case stateFull:
+		return f.fullKey(msg)
 	case stateCleaning:
 		if key.Matches(msg, f.keys.Cancel) {
 			f.cancel() // the engine finishes the entry in hand, then stops
 		}
 	case stateSummary:
-		switch {
-		case f.direct && (key.Matches(msg, f.keys.Back) || key.Matches(msg, f.keys.Again)):
-			return f, Back
-		case key.Matches(msg, f.keys.Again):
-			return f, f.startScan()
-		case key.Matches(msg, f.keys.Back):
-			return f, Back
-		}
+		return f.summaryKey(msg)
+	}
+
+	return f, nil
+}
+
+func (f *Flow) summaryKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
+	switch {
+	case f.direct && (key.Matches(msg, f.keys.Back) || key.Matches(msg, f.keys.Again)):
+		return f, Back
+	case key.Matches(msg, f.keys.Again):
+		return f, f.startScan()
+	case key.Matches(msg, f.keys.Back):
+		return f, Back
 	}
 
 	return f, nil
@@ -569,6 +593,10 @@ func (f *Flow) confirmKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 		}
 
 		f.state = stateReview
+	case key.Matches(msg, f.keys.Full) && f.cut():
+		f.state, f.fullTop = stateFull, 0
+
+		return f, nil
 	case key.Matches(msg, f.keys.ListUp):
 		f.listTop--
 	case key.Matches(msg, f.keys.ListDown):
@@ -579,7 +607,30 @@ func (f *Flow) confirmKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 		f.listTop += page
 	}
 
-	f.listTop = min(max(f.listTop, 0), max(len(f.plan.items)-page, 0))
+	f.listTop = min(max(f.listTop, 0), max(f.planLines()-page, 0))
+
+	return f, nil
+}
+
+// fullKey handles the page of everything in full: it scrolls, and goes
+// back to the confirmation, where the answer is given.
+func (f *Flow) fullKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
+	page := max(f.fullRows, 1)
+
+	switch {
+	case key.Matches(msg, f.keys.Back), key.Matches(msg, f.keys.Full):
+		f.state = stateConfirm
+	case key.Matches(msg, f.keys.ListUp):
+		f.fullTop--
+	case key.Matches(msg, f.keys.ListDown):
+		f.fullTop++
+	case key.Matches(msg, f.keys.ListPageUp):
+		f.fullTop -= page
+	case key.Matches(msg, f.keys.ListPageDown):
+		f.fullTop += page
+	}
+
+	f.fullTop = min(max(f.fullTop, 0), max(len(f.fullLines())-page, 0))
 
 	return f, nil
 }
@@ -643,6 +694,13 @@ func (f *Flow) filterKey(msg tea.KeyPressMsg) (Screen, tea.Cmd) {
 	f.tree.SetFilter(f.filter.Value())
 
 	return f, cmd
+}
+
+// planLines is how many lines the confirmation's list of the plan
+// has: one an entry, and one more for every command that follows a
+// move to the Trash.
+func (f *Flow) planLines() int {
+	return len(f.confirmLines())
 }
 
 // plan is what the user is asked to confirm: exactly the items the
@@ -873,8 +931,15 @@ func GroupByRule(findings []core.Finding, rules map[string]core.Rule) []*Node {
 }
 
 func findingNode(f *core.Finding, rule core.Rule) *Node {
+	// What another program keeps is named by broom: a text, said in
+	// the language in force; a name it has (a tag) stays as it is.
+	label := f.Label()
+	if !f.OnDisk() || f.Stays != "" {
+		label = i18n.Text(label)
+	}
+
 	n := &Node{
-		Label:    f.Label(),
+		Label:    label,
 		Search:   f.Path,
 		Size:     f.Size,
 		Data:     f,
@@ -882,7 +947,9 @@ func findingNode(f *core.Finding, rule core.Rule) *Node {
 		Reserved: !f.Preselected(),
 		// In use, or held back by the scan inside a rule that is
 		// otherwise safe: a decision about this entry alone.
-		Solo:    f.RunningApp != "" || f.Risk != rule.Risk,
+		// A rule of entries that are each a judgment of their own
+		// (rule.Separately) never takes them together either.
+		Solo:    f.RunningApp != "" || f.Risk != rule.Risk || rule.Separately,
 		Checked: f.Preselected(),
 	}
 

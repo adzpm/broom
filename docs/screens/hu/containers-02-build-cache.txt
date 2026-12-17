@@ -1,0 +1,24 @@
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA          ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
+
+  ◧ ▾ Fejlesztés                                              4 elem    4,2 GB
+  ◼   ▾ Docker build-gyorsítótár                              1 elem    3,3 GB
+  ◼       Rekordok: 6                                                   3,3 GB
+  ◼   ▾ Árva Docker-image-ek                                  1 elem    301 MB
+  ◼       sha256:444444444444 · 2026-12-01                              301 MB
+  ◻   ▾ Nem használt Docker-image-ek             ÓVATOSAN     2 elem    652 MB
+  ◻       myapp:1.2, myapp:old · 2026-10-01                             512 MB
+  ◻       node:20-alpine · 2026-11-02                                   140 MB
+  ◻   ▾ Leállított Docker-konténerek        CSAK LISTÁZVA     0 elem    0 bájt
+────────────────────────────────────────────────────────────────────────────────
+  Docker build-gyorsítótár · biztonságos · a saját programja törli
+  docker:build-cache
+  $ curl --unix-socket /var/run/docker.sock -X POST -G --data-urlencode
+  'filters={"id":["^(b7f2h9d4s1l6j8g3a5e0u2o4i|…)$"]}'
+  http://localhost/v1.44/build/prune
+    180 MB  b7f2h9d4s1l6j8g3a5e0u2o4i  [3/4] COPY . .
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 3,7 GB   KIJELÖLVE: 23 / 47   szűrő: docker (esc törli)
+
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
+

@@ -3,10 +3,6 @@
 
   2 OBJEKTE BEREINIGEN · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   In den Papierkorb  2 Objekte  ≈ 47 MB
   ! Abhängigkeiten von Projekten: Eine neue Installation bringt vielleicht
     andere Versionen. Sie warten im Papierkorb und belegen Platz, bis er
@@ -16,9 +12,13 @@
     „broom undo“ legt sie zurück.
 
      36 MB  Papierkorb  ~/Developer/web-shop/node_modules
-  Zeige 1 bis 1 von 2. Mit den Pfeiltasten blättern, um alle zu sehen.
+     11 MB  Papierkorb  ~/Developer/web-shop/.next
+  Größen sind Schätzungen. Jede Entfernung wird ins Log geschrieben.
 
   ┌─────────────────────┐   ┌───────────┐
+  │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │
+  └─────────────────────┘   └───────────┘
+
 
    y  ja, bereinigen   n/esc  zurück   ?  Hilfe
 

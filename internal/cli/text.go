@@ -43,10 +43,13 @@ func disposalWord(d core.Disposal) string {
 		return i18n.T("cli.disposal_trash")
 	case core.DisposalNone:
 		return i18n.T("cli.disposal_none")
+	case core.DisposalCommand:
+		return i18n.T("cli.commands.disposal")
 	case core.DisposalPermanent:
+		return i18n.T("cli.disposal_permanent")
+	default:
+		return i18n.T("cli.disposal_permanent")
 	}
-
-	return i18n.T("cli.disposal_permanent")
 }
 
 // planLine is one line of a plan or a run: what happens, the size, the

@@ -3,10 +3,6 @@
 
   DỌN 2 MỤC · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Vào Thùng rác  2 mục  ≈ 47 MB
   ! Phụ thuộc của dự án: Lần cài mới có thể mang phiên bản khác. Chúng nằm
     trong Thùng rác và vẫn chiếm chỗ cho đến khi dọn; 'broom undo' đưa chúng
@@ -16,9 +12,13 @@
     đưa chúng về.
 
      36 MB  vào rác  ~/Developer/web-shop/node_modules
-  Hiển thị 1 đến 1 trên 2. Dùng phím mũi tên để cuộn xem tất cả.
+     11 MB  vào rác  ~/Developer/web-shop/.next
+  Dung lượng chỉ là ước tính. Mọi lần xóa đều được ghi vào nhật ký.
 
   ┌─────────────┐   ┌─────────────┐
+  │ y  DỌN NGAY │   │ n  QUAY LẠI │
+  └─────────────┘   └─────────────┘
+
 
    y  có, dọn   n/esc  quay lại   ?  trợ giúp
 

@@ -1,0 +1,24 @@
+
+   BROOM  · ARTIK TEMİZLİĞİ                0,0 SN'DE TARANDI ·  KORUMALI ALAN
+
+  ◧ ▾ Geliştirici                                              4 öğe    4,2 GB
+  ◼   ▾ Docker derleme önbelleği                               1 öğe    3,3 GB
+  ◼       Kayıtlar: 6                                                   3,3 GB
+  ◼   ▾ Sahipsiz Docker imajları                               1 öğe    301 MB
+  ◼       sha256:444444444444 · 2026-12-01                              301 MB
+  ◻   ▾ Kullanılmayan Docker imajları               DİKKAT     2 öğe    652 MB
+  ◻       myapp:1.2, myapp:old · 2026-10-01                             512 MB
+  ◻       node:20-alpine · 2026-11-02                                   140 MB
+  ◻   ▾ Durdurulmuş Docker konteyner…  YALNIZCA LİSTELENDİ     0 öğe    0 bayt
+────────────────────────────────────────────────────────────────────────────────
+  Geliştirici
+  21 öğe, 4,3 GB, 20 kural
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 3,7 GB   SEÇİLEN 23 / 47   filtre: docker (esc temizler)
+
+   space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+

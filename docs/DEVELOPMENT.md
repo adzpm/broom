@@ -7,7 +7,9 @@ task sandbox    # build a fixture home full of junk to try broom on
 
 `BROOM_SANDBOX=<dir> broom` runs against a fixture built by
 `scripts/sandbox.sh` instead of your home directory; the masthead says
-`SANDBOX`. `go test ./internal/screens` draws the screens in
+`SANDBOX`. `task sandbox` also adds a simulated Docker and a simulated
+Xcode with simulator devices (`scripts/sandbox-containers.sh`); a sandbox
+never asks the real ones. `go test ./internal/screens` draws the screens in
 [docs/screens](screens) again, from a sandbox and without a
 terminal, and fails on any difference from what is committed, for every
 language that has a folder there (`task screens:update` writes them;

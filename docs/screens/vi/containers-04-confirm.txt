@@ -1,0 +1,24 @@
+
+   BROOM  · DỌN RÁC                                       XÁC NHẬN ·  HỘP CÁT
+
+  DỌN 3 MỤC · ≈ 3,8 GB
+
+  Vào Thùng rác                  1 mục  ≈ 3,5 MB
+  Do chương trình của chúng xóa  2 mục  ≈ 3,8 GB
+  ! 2 mục được xóa bằng lệnh của chương trình giữ chúng (xem danh sách). Chúng
+    không vào Thùng rác, và broom undo không thể đưa chúng trở lại.
+  ! Thiết bị mô phỏng: Thiết bị có thể giữ dữ liệu của ứng dụng bạn đang phát
+    triển, và không gì tạo lại được. broom undo đưa thiết bị trở lại; Xcode
+    hiển thị lại nó sau khi khởi động lại máy Mac.
+  ! Image Docker không dùng: Docker sẽ tải hoặc build lại image khi cần, việc
+    này tốn thời gian và cần kết nối mạng. Image Docker không vào Thùng rác:
+    broom undo không thể đưa chúng trở lại.
+
+    3,5 MB  vào rác  ~/Library/Developer/Co…4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            sau đó  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+            --data-urlencode
+  Hiển thị 1 đến 4 trên 14. Dùng phím mũi tên để cuộn xem tất cả.
+
+   y  có, dọn   n/esc  quay lại   v  xem tất cả   ?  trợ giúp
+

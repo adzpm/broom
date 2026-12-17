@@ -6,7 +6,7 @@
   Uma regra desativada nunca é verificada e nada dentro dela é removido.
   Desativar uma regra só acrescenta proteção.
 
-  ◼ ▾ Limpeza de lixo                                                 59 itens
+  ◼ ▾ Limpeza de lixo                                                 67 itens
   ◼     Caches de aplicativos
   ◼     Registros de aplicativos
   ◼     Relatórios de falhas e de diagnóstico

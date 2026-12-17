@@ -3,10 +3,6 @@
 
   LIMPIAR 2 ELEMENTOS · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Movido a la Papelera  2 elementos  ≈ 47 MB
   ! Dependencias de proyectos: Una nueva instalación puede traer otras
     versiones. Esperan en la Papelera y ocupan espacio hasta que se vacía;
@@ -16,9 +12,13 @@
     vacía; 'broom undo' los recupera.
 
      36 MB  a Papelera  ~/Developer/web-shop/node_modules
-  Mostrando del 1 al 1 de 2. Usa las flechas para verlos todos.
+     11 MB  a Papelera  ~/Developer/web-shop/.next
+  Los tamaños son estimaciones. Cada eliminación se anota en el registro.
 
   ┌──────────────────┐   ┌───────────┐
+  │ y  LIMPIAR AHORA │   │ n  VOLVER │
+  └──────────────────┘   └───────────┘
+
 
    y  sí, limpiar   n/esc  volver   ?  ayuda
 

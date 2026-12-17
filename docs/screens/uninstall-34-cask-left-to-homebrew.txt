@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Zed · caution · moved to Trash
+  Zed · caution · not removed
   /sandbox/opt/homebrew/Caskroom/zed
   Settings, sign-ins and data stored in these folders go with it.
   The complete way is brew uninstall --cask zed; once the application is gone,

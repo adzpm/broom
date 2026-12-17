@@ -1,0 +1,24 @@
+
+   BROOM  · SKRÄPRENSNING                                BEKRÄFTA ·  SANDLÅDA
+
+  RENSA 3 OBJEKT · ≈ 3,8 GB
+
+  Flyttas till Papperskorgen  1 objekt  ≈ 3,5 MB
+  Tas bort av sitt program    2 objekt  ≈ 3,8 GB
+  ! 2 objekt tas bort av kommandon från programmen som har dem (se listan). De
+    hamnar inte i papperskorgen, och broom undo kan inte få tillbaka dem.
+  ! Simulatorenheter: En enhet kan innehålla data från en app du utvecklar,
+    och inget skapar dem igen. broom undo lägger tillbaka enheten; Xcode visar
+    den igen efter en omstart av Macen.
+  ! Oanvända Docker-avbilder: Docker hämtar eller bygger en avbild igen när
+    den behövs, vilket tar tid och kräver nätverk. Docker-avbilder hamnar inte
+    i papperskorgen: broom undo kan inte få tillbaka dem.
+
+    3,5 MB  korgen  ~/Library/Developer/Co…B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            sedan  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+            --data-urlencode
+  Visar 1 till 4 av 14. Rulla med piltangenterna för att se alla.
+
+   y  ja, rensa   n/esc  gå tillbaka   v  visa allt   ?  hjälp
+

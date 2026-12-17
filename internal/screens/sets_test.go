@@ -22,7 +22,8 @@ const (
 
 // layout names the screens of the Layout kind.
 var layout = []string{
-	"07-confirm-one", "08-confirm", "09-confirm-scrolled", "12-confirm-with-warnings",
+	"07-confirm-one", "08-confirm", "09-confirm-scrolled", "12-confirm-with-warnings", "containers-04-confirm",
+	"containers-06-everything",
 	"14-wide-no-color", "16-confirm-wide", "17-summary-wide",
 	"diskusage/07-confirm", "diskusage/14-volume-confirm", "diskusage/18-wide", "diskusage/19-volume-page",
 	"artifacts-09-confirm", "artifacts-11-wide-no-color",

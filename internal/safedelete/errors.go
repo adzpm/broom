@@ -166,6 +166,20 @@ func Explain(err error) string {
 	case errors.Is(err, ErrLog):
 		return "the removal log could not be written"
 	default:
+		return explainCommand(err)
+	}
+}
+
+// explainCommand is Explain for what another program removes.
+func explainCommand(err error) string {
+	switch {
+	case errors.Is(err, ErrNoCommand):
+		return "only listed: broom does not remove it"
+	case errors.Is(err, ErrStillThere):
+		return "still in its place, so the command after the move did not run"
+	case errors.Is(err, ErrCommand):
+		return err.Error()
+	default:
 		return explainRestore(err)
 	}
 }

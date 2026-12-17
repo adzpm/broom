@@ -11,7 +11,7 @@
     Gamla filer: minst      10 MB
     Dubbletter: minst       1,0 MB
     Undantag                0 sökvägar
-    Regler                  79 av 79 på
+    Regler                  87 av 87 på
 
   Automatiskt rör sig i en terminal, om inte Minska rörelser är på i Hjälpmedel i macOS. BROOM_REDUCED_MOTION=1
   stoppar alltid all rörelse.

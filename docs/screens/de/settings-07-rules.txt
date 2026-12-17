@@ -6,7 +6,7 @@
   Eine ausgeschaltete Regel wird nie gescannt, und nichts darunter wird
   entfernt. Eine Regel auszuschalten schützt nur zusätzlich.
 
-  ◼ ▾ Müll bereinigen                                               59 Objekte
+  ◼ ▾ Müll bereinigen                                               67 Objekte
   ◼     Programm-Caches
   ◼     Programm-Logs
   ◼     Absturz- und Diagnoseberichte

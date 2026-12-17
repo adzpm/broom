@@ -43,11 +43,16 @@ func (Module) Rules(e env.Env) []core.Rule {
 }
 
 // PathRules lists the rules none of whose entries is taken by naming
-// the rule: each model, each installer and each entry of ~/.cache is a
-// judgment of its own, taken only when named with --path. Ollama's
-// folder is listed only, and is taken neither way.
+// the rule: each model, each installer, each entry of ~/.cache, each
+// Docker image and each simulator device is a judgment of its own,
+// taken only when named with --path. Ollama's folder, simulator
+// runtimes, stopped containers and unused volumes are listed only, and
+// are taken neither way.
 func (Module) PathRules() []string {
-	return append([]string{ruleInstallers, "dot-cache"}, modelRules...)
+	return append([]string{
+		ruleInstallers, "dot-cache", ruleDockerImages, ruleSimUnavailable, ruleSimDevices,
+		ruleSimRuntimes, ruleDockerContainers, ruleDockerVolumes,
+	}, modelRules...)
 }
 
 // Scan looks for junk.

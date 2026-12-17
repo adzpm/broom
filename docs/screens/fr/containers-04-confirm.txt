@@ -1,0 +1,24 @@
+
+   BROOM  · NETTOYAGE DES FICHIERS INUTILES          CONFIRMER ·  BAC À SABLE
+
+  NETTOYER 3 ÉLÉMENTS · ≈ 3,8 Go
+
+  Mis à la Corbeille           1 élément   ≈ 3,5 Mo
+  Supprimé par leur programme  2 éléments  ≈ 3,8 Go
+  ! 2 éléments sont supprimés par des commandes des programmes qui les gardent
+    (voir la liste). Ils ne vont pas dans la Corbeille, et broom undo ne peut
+    pas les remettre.
+  ! Appareils de simulateur: Un appareil peut garder les données d'une app que
+    vous développez, et rien ne les recrée. broom undo remet l'appareil ;
+    Xcode l'affiche de nouveau après un redémarrage du Mac.
+  ! Images Docker inutilisées: Docker télécharge ou reconstruit une image
+    quand on en a besoin, ce qui prend du temps et une connexion réseau. Les
+    images Docker ne vont pas dans la Corbeille : broom undo ne peut pas les
+
+    3,5 Mo  Corbeille  ~/Library/Developer/C…E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            puis  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 Go  $ curl --unix-socket /var/run/docker.sock -X POST -G
+  Affichage de 1 à 3 sur 14. Faites défiler avec les flèches pour tout voir.
+
+   y  oui, nettoyer   n/esc  revenir   v  tout voir   ?  aide
+

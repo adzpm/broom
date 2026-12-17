@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Example Editor · dikkat · Çöp Sepeti'ne taşınır
+  Example Editor · dikkat · kaldırılmaz
   ~/Library/Group Containers/EXAMPLE123.com.example.suite
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
   Bu geliştiricinin EXAMPLE123.com.example.suite uygulama grubu. Ayrıca kurulu

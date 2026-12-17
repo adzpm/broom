@@ -3,10 +3,6 @@
 
   15件を整理 · ≈ 32 MB
 
-    ▀▀█ ▀▀█
-  ≈  ▀█ █▀▀
-    ▀▀▀ ▀▀▀ MB
-
   ゴミ箱へ  15件  ≈ 32 MB
   ! Example Editor:
     これらのフォルダに保存された設定、サインイン情報、データも一緒になくなりま
@@ -14,7 +10,11 @@
 
     614 KB  ゴミ箱へ  ~/Library/Containers/com.example.editor
      12 KB  ゴミ箱へ  ~/Library/Saved Applic…ate/com.example.editor.savedState
-  15件中 7 - 8件を表示。矢印キーでスクロールすると、すべて見られます。
+     82 KB  ゴミ箱へ  ~/Library/HTTPStorages/com.example.editor
+    4.1 KB  ゴミ箱へ  ~/Library/HTTPStorages/com.example.editor.binarycookies
+    258 KB  ゴミ箱へ  ~/Library/WebKit/com.example.editor
+    4.1 KB  ゴミ箱へ  ~/Library/Cookies/com.example.editor.binarycookies
+  15件中 7 - 12件を表示。矢印キーでスクロールすると、すべて見られます。
 
   ┌───────────────┐   ┌─────────┐
   │ y  今すぐ整理 │   │ n  戻る │

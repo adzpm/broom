@@ -45,6 +45,8 @@ func (f *Flow) View(width, height int) string {
 		lines = f.viewChecking()
 	case stateConfirm:
 		lines = f.viewConfirm()
+	case stateFull:
+		lines = f.viewFull()
 	case stateCleaning:
 		lines = f.viewCleaning()
 	case stateSummary:
@@ -254,8 +256,13 @@ func (f *Flow) details(width int) []string {
 		rule := f.rules[data.RuleID]
 
 		add(th.Title.Render(i18n.Text(rule.Title)) + th.Muted.Render(" · ") + f.riskLabel(rule, data.Risk) +
-			th.Muted.Render(" · "+fate(rule, data.Disposal)))
+			th.Muted.Render(" · "+findingFate(rule, *data)))
 		add(f.deps.Env.Tilde(data.Path))
+
+		// The command another program removes it by, as it runs.
+		for _, command := range commandLines(rule, *data) {
+			add(th.Muted.Render(command))
+		}
 
 		if rule.Risk == core.RiskCaution {
 			add(th.Warn.Render(i18n.Text(rule.Caution)))
@@ -292,6 +299,41 @@ func (f *Flow) details(width int) []string {
 	return lines
 }
 
+// commandLines are the commands a finding runs, as they run, for the
+// details: what removes it, or what follows its move to the Trash. An
+// entry of many parts shows the form of its commands, the first parts
+// and how many more there are: the confirmation shows them all.
+func commandLines(rule core.Rule, finding core.Finding) []string {
+	if finding.Stays != "" {
+		return nil
+	}
+
+	item := safedelete.Item{Rule: rule, Finding: finding}
+
+	if many(finding) {
+		lines := []string{"$ " + core.CommandLine(shownCommand(item))}
+
+		for _, p := range finding.Parts[:partsShown] {
+			lines = append(lines, partLine(p))
+		}
+
+		return append(lines, i18n.N("flow.commands.more", len(finding.Parts)-partsShown))
+	}
+
+	var lines []string
+
+	for _, argv := range safedelete.Commands(item) {
+		command := "$ " + core.CommandLine(argv)
+		if finding.OnDisk() {
+			command = i18n.T("flow.commands.then") + " " + command // after the move
+		}
+
+		lines = append(lines, command)
+	}
+
+	return lines
+}
+
 func (f *Flow) riskLabel(rule core.Rule, risk core.Risk) string {
 	if rule.Disposal == core.DisposalNone {
 		return f.theme.Muted.Render(i18n.T("flow.risk_listed"))
@@ -317,18 +359,36 @@ func fate(rule core.Rule, d core.Disposal) string {
 	return disposalPhrase(d)
 }
 
-func disposalPhrase(d core.Disposal) string {
-	if d == core.DisposalTrash {
-		return i18n.T("flow.fate_trash")
+// findingFate is fate for one finding: one that is only listed stays.
+func findingFate(rule core.Rule, f core.Finding) string {
+	if f.Stays != "" {
+		return i18n.T("flow.fate_not_removed")
 	}
 
-	return i18n.T("flow.fate_permanent")
+	return fate(rule, f.Disposal)
+}
+
+func disposalPhrase(d core.Disposal) string {
+	switch d {
+	case core.DisposalTrash:
+		return i18n.T("flow.fate_trash")
+	case core.DisposalCommand:
+		return i18n.T("flow.commands.fate")
+	case core.DisposalPermanent, core.DisposalNone:
+		return i18n.T("flow.fate_permanent")
+	default:
+		return i18n.T("flow.fate_permanent")
+	}
 }
 
 // confirmation is what the confirmation screen says about a plan.
 type confirmation struct {
 	permanent, trashed       int
 	permanentSize, trashSize int64
+	// commanded are removed by commands of other programs: they do not
+	// go to the Trash, and nothing brings them back.
+	commanded     int
+	commandedSize int64
 	// cautions are the loss sentences of the caution rules involved.
 	cautions []string
 	// running are the applications in use whose data is involved.
@@ -341,10 +401,17 @@ func summarize(items []safedelete.Item) confirmation {
 	seen := make(map[string]bool)
 
 	for _, it := range items {
-		if it.Finding.Disposal == core.DisposalTrash {
+		switch it.Finding.Disposal {
+		case core.DisposalTrash:
 			c.trashed++
 			c.trashSize += it.Finding.Size
-		} else {
+		case core.DisposalCommand:
+			c.commanded++
+			c.commandedSize += it.Finding.Size
+		case core.DisposalPermanent, core.DisposalNone:
+			c.permanent++
+			c.permanentSize += it.Finding.Size
+		default:
 			c.permanent++
 			c.permanentSize += it.Finding.Size
 		}
@@ -372,40 +439,18 @@ const staleAfter = 10 * time.Minute
 func (f *Flow) viewConfirm() []string {
 	th := f.theme
 	c := summarize(f.plan.items)
-	total := c.permanent + c.trashed
-	size := i18n.Bytes(c.permanentSize + c.trashSize)
+	total := c.permanent + c.trashed + c.commanded
+	size := i18n.Bytes(c.permanentSize + c.trashSize + c.commandedSize)
 
 	// The size is said in words too, for whoever reads the screen
 	// aloud or copies it; the big digits are for the eye.
 	head := []string{"", margin + th.Heading(i18n.N("flow.clean_heading", total)) + th.Muted.Render(" · ") +
 		th.Title.Render("≈ "+size)}
-	head = append(head, f.bigUnder("≈ "+size)...)
+	digits := f.bigUnder("≈ " + size)
+	head = append(head, digits...)
 	head = append(head, "")
 
-	// The label column is as wide as its widest label, as it is seen.
-	type row struct{ label, count, size string }
-
-	var rows []row
-
-	if c.permanent > 0 {
-		rows = append(rows, row{
-			i18n.T("flow.confirm_permanent"), i18n.N("flow.items", c.permanent), i18n.Bytes(c.permanentSize),
-		})
-	}
-
-	if c.trashed > 0 {
-		rows = append(rows, row{i18n.T("flow.confirm_trash"), i18n.N("flow.items", c.trashed), i18n.Bytes(c.trashSize)})
-	}
-
-	labels, counts := 0, 0
-	for _, r := range rows {
-		labels, counts = max(labels, StringWidth(r.label)), max(counts, StringWidth(r.count))
-	}
-
-	for _, r := range rows {
-		head = append(head, margin+th.Muted.Render(PadRight(r.label, labels+2))+ //nolint:mnd // a gap
-			th.Text.Render(PadRight(r.count, counts+2)+"≈ "+r.size)) //nolint:mnd // a gap
-	}
+	head = append(head, f.confirmRows(c)...)
 
 	for _, warning := range f.warnings(c) {
 		for i, l := range Wrap(warning, f.textWidth()-len(warnMark)) {
@@ -427,9 +472,75 @@ func (f *Flow) viewConfirm() []string {
 	// Everything that goes is named, between the summary and the keys.
 	const frame = 2 // the blank line above the list and the line below it
 
+	head, tail = f.makeRoom(head, tail, len(digits), frame)
+
 	list := f.confirmList(f.height - len(head) - len(tail) - frame)
 
 	return slices.Concat(head, []string{""}, list, tail)
+}
+
+// makeRoom keeps a few lines for the list of the confirmation, whatever
+// the warnings take: what goes, and the commands that run, are what the
+// user says yes to. The big digits (digits lines after the heading)
+// give way first, then the buttons (the keys stay at the foot), and
+// last the warnings, the least of them at the end.
+func (f *Flow) makeRoom(head, tail []string, digits, frame int) ([]string, []string) {
+	// A few lines, or all of the list when it is shorter.
+	minList := min(3, f.planLines()) //nolint:mnd // a few lines
+
+	if f.height-len(head)-len(tail)-frame < minList && digits > 1 {
+		head = slices.Delete(head, 2, 2+digits) //nolint:mnd // after the blank line and the heading
+	}
+
+	if f.height-len(head)-len(tail)-frame < minList {
+		tail = nil
+	}
+
+	if room := f.height - len(tail) - frame - minList; len(head) > room {
+		head = head[:max(room, 0)]
+	}
+
+	return head, tail
+}
+
+// confirmRows count what goes, one row per way it goes, the labels in
+// a column as wide as the widest of them, as it is seen.
+func (f *Flow) confirmRows(c confirmation) []string {
+	th := f.theme
+
+	type row struct{ label, count, size string }
+
+	var rows []row
+
+	if c.permanent > 0 {
+		rows = append(rows, row{
+			i18n.T("flow.confirm_permanent"), i18n.N("flow.items", c.permanent), i18n.Bytes(c.permanentSize),
+		})
+	}
+
+	if c.trashed > 0 {
+		rows = append(rows, row{i18n.T("flow.confirm_trash"), i18n.N("flow.items", c.trashed), i18n.Bytes(c.trashSize)})
+	}
+
+	if c.commanded > 0 {
+		rows = append(rows, row{
+			i18n.T("flow.commands.confirm"), i18n.N("flow.items", c.commanded), i18n.Bytes(c.commandedSize),
+		})
+	}
+
+	labels, counts := 0, 0
+	for _, r := range rows {
+		labels, counts = max(labels, StringWidth(r.label)), max(counts, StringWidth(r.count))
+	}
+
+	lines := make([]string, 0, len(rows))
+
+	for _, r := range rows {
+		lines = append(lines, margin+th.Muted.Render(PadRight(r.label, labels+2))+ //nolint:mnd // a gap
+			th.Text.Render(PadRight(r.count, counts+2)+"≈ "+r.size)) //nolint:mnd // a gap
+	}
+
+	return lines
 }
 
 // buttons are the answers of the confirmation.
@@ -439,7 +550,15 @@ func (f *Flow) buttons() []string {
 
 // warnings is what the user should know before saying yes.
 func (f *Flow) warnings(c confirmation) []string {
-	warnings := append(append([]string{}, c.cautions...), f.plan.notes...)
+	var warnings []string
+
+	// That nothing brings these back is said first, so that no lack of
+	// room ever hides it.
+	if c.commanded > 0 {
+		warnings = append(warnings, i18n.N("flow.commands.not_undone", c.commanded))
+	}
+
+	warnings = append(append(warnings, c.cautions...), f.plan.notes...)
 
 	if len(c.running) > 0 {
 		warnings = append(warnings, i18n.T("flow.in_use_now", "apps", strings.Join(c.running, ", ")))
@@ -461,18 +580,128 @@ func (f *Flow) warnings(c confirmation) []string {
 }
 
 // confirmList names every entry about to go, in at most rows lines
-// plus one that tells where in the list the screen is.
+// plus one that tells where in the list the screen is. An entry that
+// another program removes shows the command that removes it, as it
+// runs; one whose move to the Trash a command follows shows that
+// command on the line after it.
 func (f *Flow) confirmList(rows int) []string {
 	th := f.theme
-	items := f.plan.items
+	all := f.confirmLines()
 
 	f.listRows = max(rows, 1)
-	f.listTop = min(max(f.listTop, 0), max(len(items)-f.listRows, 0))
+	f.listTop = min(max(f.listTop, 0), max(len(all)-f.listRows, 0))
 
-	end := min(f.listTop+f.listRows, len(items))
-	lines := make([]string, 0, f.listRows+1)
+	end := min(f.listTop+f.listRows, len(all))
+	lines := append(make([]string, 0, f.listRows+1), all[f.listTop:end]...)
 
-	for _, it := range items[f.listTop:end] {
+	where := i18n.T("flow.sizes_are_estimates")
+	if len(all) > f.listRows {
+		where = i18n.T("flow.showing", "from", f.listTop+1, "to", end, "total", len(all))
+	}
+
+	return append(lines, margin+th.Muted.Render(where))
+}
+
+// partsShown is how many parts of an entry of many the confirmation
+// and the details show; the page of everything in full shows them all.
+const partsShown = 3
+
+// many reports whether an entry has more parts than are shown where the
+// space is short: the build cache of a Docker daemon, hundreds of
+// records named in a few long requests.
+func many(f core.Finding) bool { return len(f.Parts) > partsShown }
+
+// cut reports whether the confirmation shows some entry in part: the
+// page of everything in full then has more to show.
+func (f *Flow) cut() bool {
+	return slices.ContainsFunc(f.plan.items, func(it safedelete.Item) bool { return many(it.Finding) })
+}
+
+// shownCommand is the form of an entry's commands where the space is
+// short: what its command says to show (core.Command.Shown), or the
+// first of them.
+func shownCommand(it safedelete.Item) []string {
+	if it.Rule.Command != nil && it.Rule.Command.Shown != nil {
+		if argv := it.Rule.Command.Shown(it.Finding); len(argv) > 0 {
+			return argv
+		}
+	}
+
+	if commands := safedelete.Commands(it); len(commands) > 0 {
+		return commands[0]
+	}
+
+	return nil
+}
+
+// clip cuts a line wider than width at its end, and leaves a shorter
+// one as it is.
+func clip(s string, width int) string {
+	if StringWidth(s) <= width {
+		return s
+	}
+
+	return Truncate(s, max(width, 1), "…")
+}
+
+// wrappedPart is partLine in lines of at most room columns, what the
+// part is going on under itself.
+func wrappedPart(p core.Part, room int) []string {
+	if p.Name == "" || StringWidth(partLine(p)) <= room {
+		return []string{partLine(p)}
+	}
+
+	head := partLine(core.Part{ID: p.ID, Size: p.Size}) + "  "
+	indent := strings.Repeat(" ", StringWidth(head))
+	body := Wrap(p.Name, max(room-StringWidth(head), 1))
+
+	lines := make([]string, 0, len(body))
+	for i, l := range body {
+		if i == 0 {
+			lines = append(lines, head+l)
+		} else {
+			lines = append(lines, indent+l)
+		}
+	}
+
+	return lines
+}
+
+// partLine is one part of an entry: its size when known, its ID and
+// what it is.
+func partLine(p core.Part) string {
+	line := p.ID
+	if p.Name != "" {
+		line += "  " + p.Name
+	}
+
+	if p.Size > 0 {
+		line = PadLeft(i18n.Bytes(p.Size), sizeColumn) + "  " + line
+	}
+
+	return line
+}
+
+// confirmLines are the lines of the confirmation's list, one or two an
+// entry; an entry of many parts shows the form of its commands, its
+// first parts, and the key that shows everything in full.
+func (f *Flow) confirmLines() []string {
+	return f.planList(false)
+}
+
+// fullLines are the lines of the page of everything in full: every
+// entry with each of its parts and each of its commands, whole.
+func (f *Flow) fullLines() []string {
+	return f.planList(true)
+}
+
+// planList lists the items of the plan: an entry of many parts in part,
+// or everything when full.
+func (f *Flow) planList(full bool) []string {
+	th := f.theme
+	lines := make([]string, 0, len(f.plan.items))
+
+	for _, it := range f.plan.items {
 		// What is special about an entry comes before its path, where a
 		// long path cannot push it off the screen.
 		size := i18n.Bytes(it.Finding.Size)
@@ -480,7 +709,7 @@ func (f *Flow) confirmList(rows int) []string {
 			size = "≥ " + size // parts could not be read
 		}
 
-		line := padLeft(size, sizeColumn) + "  "
+		line := PadLeft(size, sizeColumn) + "  "
 
 		if it.Finding.Disposal == core.DisposalTrash {
 			line += th.Muted.Render(i18n.T("flow.to_trash") + "  ")
@@ -490,19 +719,203 @@ func (f *Flow) confirmList(rows int) []string {
 			line += th.Warn.Render(i18n.T("flow.in_use") + "  ")
 		}
 
-		// A path too long for the line loses its middle, not its end:
-		// the end is what tells two entries apart.
+		commands := safedelete.Commands(it)
 		room := f.textWidth() - StringWidth(line)
+		lead := PadLeft("", sizeColumn) + "  "
 
-		lines = append(lines, margin+line+FitMiddle(f.deps.Env.Tilde(it.Finding.Path), room))
+		switch {
+		case many(it.Finding) && !full:
+			lines = append(lines, f.fewParts(it, line, lead, room)...)
+
+			continue
+		case many(it.Finding):
+			lines = append(lines, margin+line+clip(i18n.Text(it.Finding.Label()), room))
+
+			// Everything, as it is: a long part wraps under what it
+			// is rather than lose its end.
+			for _, p := range it.Finding.Parts {
+				for _, l := range wrappedPart(p, room) {
+					lines = append(lines, margin+lead+th.Muted.Render(l))
+				}
+			}
+		case it.Finding.OnDisk() || len(commands) == 0:
+			// A path too long for the line loses its middle, not its end:
+			// the end is what tells two entries apart.
+			lines = append(lines, margin+line+FitMiddle(f.deps.Env.Tilde(it.Finding.Path), room))
+		default:
+			// A command is never shortened: it wraps, every word of it
+			// on the screen, since every word of it is what runs.
+			lines = append(lines, wrappedCommand(margin+line, commands[0], room)...)
+			commands = commands[1:]
+		}
+
+		for _, argv := range commands {
+			lead := PadLeft("", sizeColumn) + "  "
+			if it.Finding.OnDisk() {
+				lead += th.Muted.Render(i18n.T("flow.commands.then") + "  ")
+			}
+
+			lines = append(lines, wrappedCommand(margin+lead, argv, f.textWidth()-StringWidth(lead))...)
+		}
 	}
 
+	return lines
+}
+
+// fewParts are the lines of an entry of many parts on the confirmation:
+// hundreds of parts are not read on a screen of three lines, so the form
+// of its request, its first parts, and the key that shows them all.
+func (f *Flow) fewParts(it safedelete.Item, line, lead string, room int) []string {
+	th := f.theme
+	lines := wrappedCommand(margin+line, shownCommand(it), room)
+
+	for _, p := range it.Finding.Parts[:partsShown] {
+		lines = append(lines, margin+lead+th.Muted.Render(clip(partLine(p), room)))
+	}
+
+	return append(lines, margin+lead+th.Muted.Render(clip(i18n.N("flow.commands.more_key",
+		len(it.Finding.Parts)-partsShown, "key", f.keys.Full.Help().Key), room)))
+}
+
+// viewFull is the page of everything that goes, in full, under the
+// heading of the confirmation: scrolled as its list is.
+func (f *Flow) viewFull() []string {
+	th := f.theme
+	c := summarize(f.plan.items)
+	total := c.permanent + c.trashed + c.commanded
+	size := i18n.Bytes(c.permanentSize + c.trashSize + c.commandedSize)
+
+	head := []string{"", margin + th.Heading(i18n.T("flow.commands.full_heading")) + th.Muted.Render(" · ") +
+		th.Title.Render(i18n.N("flow.items", total)+" · ≈ "+size), ""}
+
+	all := f.fullLines()
+	rows := max(f.height-len(head)-2, 1) //nolint:mnd // the line that says where, and the one above the keys
+
+	f.fullRows = rows
+	f.fullTop = min(max(f.fullTop, 0), max(len(all)-rows, 0))
+
+	end := min(f.fullTop+rows, len(all))
+	lines := slices.Concat(head, all[f.fullTop:end])
+
 	where := i18n.T("flow.sizes_are_estimates")
-	if len(items) > f.listRows {
-		where = i18n.T("flow.showing", "from", f.listTop+1, "to", end, "total", len(items))
+	if len(all) > rows {
+		where = i18n.T("flow.showing", "from", f.fullTop+1, "to", end, "total", len(all))
 	}
 
 	return append(lines, margin+th.Muted.Render(where))
+}
+
+// wrappedCommand writes a command after lead, in lines of at most
+// room columns, the ones after the first indented under the first. It
+// breaks between the words of the command as a shell reads them, never
+// inside one, quoted or not: only a word wider than the whole room is
+// cut, at the room's edge.
+func wrappedCommand(lead string, argv []string, room int) []string {
+	room = max(room, 1)
+	indent := strings.Repeat(" ", StringWidth(lead))
+
+	var (
+		lines []string
+		line  string
+	)
+
+	flush := func() {
+		if len(lines) == 0 {
+			lines = append(lines, lead+line)
+		} else {
+			lines = append(lines, indent+line)
+		}
+
+		line = ""
+	}
+
+	for _, word := range shellWords("$ " + core.CommandLine(argv)) {
+		switch {
+		case line == "" && StringWidth(word) <= room:
+			line = word
+		case line != "" && StringWidth(line)+1+StringWidth(word) <= room:
+			line += " " + word
+		case StringWidth(word) <= room:
+			flush()
+
+			line = word
+		default:
+			if line != "" {
+				flush()
+			}
+
+			pieces := hardCut(word, room)
+
+			for _, piece := range pieces[:len(pieces)-1] {
+				line = piece
+
+				flush()
+			}
+
+			line = pieces[len(pieces)-1]
+		}
+	}
+
+	if line != "" || len(lines) == 0 {
+		flush()
+	}
+
+	return lines
+}
+
+// shellWords splits a command line, as core.CommandLine writes it, into
+// its words: at a space outside single quotes.
+func shellWords(line string) []string {
+	var (
+		words  []string
+		word   strings.Builder
+		quoted bool
+	)
+
+	for _, r := range line {
+		switch {
+		case r == '\'':
+			quoted = !quoted
+
+			word.WriteRune(r)
+		case r == ' ' && !quoted:
+			if word.Len() > 0 {
+				words = append(words, word.String())
+				word.Reset()
+			}
+		default:
+			word.WriteRune(r)
+		}
+	}
+
+	if word.Len() > 0 {
+		words = append(words, word.String())
+	}
+
+	return words
+}
+
+// hardCut cuts a word into pieces of at most width columns.
+func hardCut(word string, width int) []string {
+	var (
+		pieces []string
+		piece  strings.Builder
+	)
+
+	for _, r := range word {
+		if piece.Len() > 0 && StringWidth(piece.String()+string(r)) > width {
+			pieces = append(pieces, piece.String())
+			piece.Reset()
+		}
+
+		piece.WriteRune(r)
+	}
+
+	if piece.Len() > 0 || len(pieces) == 0 {
+		pieces = append(pieces, piece.String())
+	}
+
+	return pieces
 }
 
 // partlyRead counts the items whose size is a lower bound.
@@ -639,6 +1052,10 @@ func (f *Flow) viewSummary() []string {
 
 	lines = append(lines, f.failures(o.failed, max(f.height-len(lines)-reserved, 1))...)
 	lines = append(lines, "")
+
+	if n := thenFailed(f.results); n > 0 {
+		lines = append(append(lines, wrapped(i18n.N("flow.commands.then_failed", n), f.textWidth(), th.Warn)...), "")
+	}
 
 	if noAccess(o.failed) {
 		lines = append(append(lines, wrapped(i18n.Text(core.FullDiskAccessHint), f.textWidth(), th.Warn)...), "")
@@ -784,6 +1201,20 @@ func (f *Flow) failures(failed []safedelete.Result, room int) []string {
 	}
 
 	return lines
+}
+
+// thenFailed counts the entries that went to the Trash and whose
+// command after the move did not run or failed.
+func thenFailed(results []safedelete.Result) int {
+	n := 0
+
+	for _, r := range results {
+		if r.Then != nil {
+			n++
+		}
+	}
+
+	return n
 }
 
 // noAccess reports whether any result failed for lack of access.

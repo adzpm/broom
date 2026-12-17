@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Locked Tool · óvatosan · Kukába kerül
+  Locked Tool · óvatosan · nem törlődik
   /sandbox/Library/Application Support/Locked Tool/Uninstall
   Locked Tool.app
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele

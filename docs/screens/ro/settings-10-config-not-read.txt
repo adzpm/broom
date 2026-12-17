@@ -16,7 +16,7 @@
     Fișiere vechi: cel puțin        10 MB
     Duplicate: cel puțin            1,0 MB
     Excluderi                       0 căi
-    Reguli                          79 din 79 active
+    Reguli                          87 din 87 active
 
   Automat urmează limba macOS și variabila LANG a terminalului. Opțiunea --
 

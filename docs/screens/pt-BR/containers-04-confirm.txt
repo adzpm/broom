@@ -1,0 +1,24 @@
+
+   BROOM  · LIMPEZA DE LIXO                             CONFIRMAR ·  SIMULADO
+
+  LIMPAR 3 ITENS · ≈ 3,8 GB
+
+  Movido para o Lixo       1 item   ≈ 3,5 MB
+  Removidos pelo programa  2 itens  ≈ 3,8 GB
+  ! 2 itens são removidos por comandos dos programas que os guardam (veja a
+    lista). Eles não vão para o Lixo, e o broom undo não consegue trazê-los de
+    volta.
+  ! Dispositivos de simulador: Um dispositivo pode guardar dados de um app que
+    você desenvolve, e nada os cria de novo. O broom undo traz o dispositivo
+    de volta; o Xcode o mostra de novo depois de reiniciar o Mac.
+  ! Imagens Docker sem uso: O Docker baixa ou constrói uma imagem de novo
+    quando ela é necessária, o que leva tempo e exige conexão de rede. Imagens
+    Docker não vão para o Lixo: o broom undo não consegue trazê-las de volta.
+
+    3,5 MB  p/ Lixo  ~/Library/Developer/Co…4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            depois  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+  Mostrando de 1 a 3 de 14. Use as setas para ver todos.
+
+   y  sim, limpar   n/esc  voltar   v  ver tudo   ?  ajuda
+

@@ -1,0 +1,24 @@
+
+   BROOM  · JUNK CLEANUP                           SCANNED IN 0.0S ·  SANDBOX
+
+  ◻ ▾ Developer                                              3 items    6.6 MB
+  ◻   ▾ Unavailable simulators                   CAUTION      1 item    926 kB
+  ◻       iPhone 14 · iOS 16.4                                          926 kB
+  ◻   ▾ Simulator devices                        CAUTION     2 items    5.6 MB
+  ◻       iPhone 16 Pro · iOS 18.4                                      3.5 MB
+  ·       iPad Air · iOS 18.4                                  BOOTED   2.2 MB
+  ◻   ▾ Simulator runtimes                   LISTED ONLY     0 items       0 B
+  ·       iOS 18.4 (22E238)                               LISTED ONLY      0 B
+  ·       iOS 17.5 (21F79)                                LISTED ONLY      0 B
+────────────────────────────────────────────────────────────────────────────────
+  Developer
+  21 items, 4.3 GB in 20 rules
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 3.7 GB   SELECTED 23 OF 47   filter: simulator (esc clears)
+
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

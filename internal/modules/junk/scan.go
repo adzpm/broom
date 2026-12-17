@@ -48,17 +48,9 @@ type candidate struct {
 // names that may not be looked at) is said through warn, which the
 // command line prints with the other warnings of a scan; without warn
 // (the interface) it is a row of its own, listed and never taken.
-func scan(
-	ctx context.Context, e env.Env, cfg config.Config, emit func(ui.ScanEvent), warn func(string),
-) ([]core.Finding, error) {
-	all := specs(e)
-
-	// A failure to list processes must not stop a scan; without the
-	// list nothing is marked as running, and nothing is preselected
-	// that belongs to an application (see finding).
-	running, runErr := e.Running(ctx)
-	blind := runErr != nil || running.Blind()
-
+// gather lists what the rules in force find on disk, and the places they
+// do not look at: said through warn, or rows of their own.
+func gather(e env.Env, cfg config.Config, all []spec, warn func(string)) []candidate {
 	var cands []candidate
 
 	for i := range all {
@@ -88,10 +80,36 @@ func scan(
 		}
 	}
 
+	return cands
+}
+
+func scan(
+	ctx context.Context, e env.Env, cfg config.Config, emit func(ui.ScanEvent), warn func(string),
+) ([]core.Finding, error) {
+	all := specs(e)
+
+	// A failure to list processes must not stop a scan; without the
+	// list nothing is marked as running, and nothing is preselected
+	// that belongs to an application (see finding).
+	running, runErr := e.Running(ctx)
+	blind := runErr != nil || running.Blind()
+
+	cands := gather(e, cfg, all, warn)
+
 	emit(ui.ScanEvent{Total: len(cands)})
 
+	// Docker and the simulators are asked while the disk is measured:
+	// each answers in a second or two.
+	machines := askMachines(ctx, e, cfg)
+
 	findings, err := measure(ctx, cands, running, blind, emit)
+	if err == nil {
+		findings, err = withMachines(ctx, findings, machines(), len(cands), emit)
+	}
+
 	if err != nil {
+		machines()
+
 		return nil, err
 	}
 
@@ -109,6 +127,42 @@ func scan(
 	})
 
 	return findings, nil
+}
+
+// withMachines adds what Docker and simctl keep to the findings, and
+// reports each as found.
+func withMachines(
+	ctx context.Context, findings, more []core.Finding, measured int, emit func(ui.ScanEvent),
+) ([]core.Finding, error) {
+	if ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
+
+	for i := range more {
+		emit(ui.ScanEvent{Done: measured, Total: measured, Finding: &more[i]})
+	}
+
+	return append(findings, more...), nil
+}
+
+// askMachines asks Docker and simctl what they keep, off the caller's
+// goroutine, and returns the function that waits for the answer.
+func askMachines(ctx context.Context, e env.Env, cfg config.Config) func() []core.Finding {
+	var (
+		wg               sync.WaitGroup
+		docker, simulate []core.Finding
+	)
+
+	wg.Go(func() { docker = dockerFindings(ctx, e, cfg.Enabled) })
+	wg.Go(func() { simulate = simulatorFindings(ctx, e, cfg.Enabled, cfg.Excludes, fsscan.NewLinks()) })
+
+	var once sync.Once
+
+	return func() []core.Finding {
+		once.Do(wg.Wait)
+
+		return append(simulate, docker...)
+	}
 }
 
 // measure sizes the candidates concurrently.

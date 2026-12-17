@@ -10,7 +10,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Zed · óvatosan · Kukába kerül
+  Zed · óvatosan · nem törlődik
   /sandbox/opt/homebrew/Caskroom/zed
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
   együtt eltűnnek.

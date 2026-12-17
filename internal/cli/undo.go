@@ -687,7 +687,7 @@ func (a *App) undoRun(
 		ran              = &undoRan{back: make(map[string]bool, len(items)), why: make(map[string]string)}
 	)
 
-	_, err := s.engine.Restore(ctx, items, func(r safedelete.RestoreResult) {
+	results, err := s.engine.Restore(ctx, items, func(r safedelete.RestoreResult) {
 		entry := r.Item.Entry
 
 		for _, dir := range r.Created {
@@ -725,6 +725,10 @@ func (a *App) undoRun(
 	}
 
 	fmt.Fprintln(a.out, " "+i18n.T("cli.undo.log", "log", s.shown(safedelete.LogPath(s.env))))
+
+	if n := history.Forgotten(results); n > 0 {
+		fmt.Fprintln(a.out, "\n"+i18n.N("undo.simulators.back", n))
+	}
 
 	if bad > 0 {
 		return ran, fmt.Errorf("%w: %d", ErrSomeNotRestored, bad)

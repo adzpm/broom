@@ -3,10 +3,6 @@
 
   VYČISTIT 2 POLOŽKY · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Do Koše  2 položky  ≈ 47 MB
   ! Závislosti projektů: Nová instalace může přinést jiné verze. Čekají v Koši
     a zabírají místo, dokud se nevysype; 'broom undo' je vrátí.
@@ -15,10 +11,14 @@
     vrátí.
 
      36 MB  do Koše  ~/Developer/web-shop/node_modules
-  Zobrazeno 1 až 1 z 2. Šipkami rolujte, abyste viděli všechny.
+     11 MB  do Koše  ~/Developer/web-shop/.next
+  Velikosti jsou odhady. Každé odstranění se zapisuje do logu.
 
   ┌─────────────────┐   ┌─────────┐
   │ y  VYČISTIT TEĎ │   │ n  ZPĚT │
+  └─────────────────┘   └─────────┘
+
+
 
    y  ano, vyčistit   n/esc  zpět   ?  nápověda
 

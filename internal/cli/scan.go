@@ -31,6 +31,27 @@ type findingJSON struct {
 	Stays string `json:"stays,omitempty"`
 	// Selected tells whether clean without --rule would take the finding.
 	Selected bool `json:"selected"`
+	// Parts are what an entry another program keeps is made of, each
+	// named in its commands: the records of the build cache, the
+	// references of an image.
+	Parts []partJSON `json:"parts,omitempty"`
+}
+
+// partJSON is one part of an entry.
+type partJSON struct {
+	ID   string `json:"id"`
+	Name string `json:"name,omitempty"`
+	Size int64  `json:"size,omitempty"`
+}
+
+// partsJSON are the parts of a finding, for the JSON output.
+func partsJSON(f core.Finding) []partJSON {
+	out := make([]partJSON, 0, len(f.Parts))
+	for _, p := range f.Parts {
+		out = append(out, partJSON{ID: p.ID, Name: p.Name, Size: p.Size})
+	}
+
+	return out
 }
 
 // scanJSON is the JSON output of scan.
@@ -188,6 +209,7 @@ func (a *App) scanJSON(s session, findings []core.Finding, rules map[string]core
 			Module: f.Module, Rule: f.RuleID, Category: rules[f.RuleID].Category, Path: f.Path,
 			Size: f.Size, Files: f.Files, Risk: string(f.Risk), Disposal: string(f.Disposal),
 			Access: access, RunningApp: f.RunningApp, Note: f.Note, Stays: f.Stays, Selected: taken[f.Path],
+			Parts: partsJSON(f),
 		})
 
 		// What a rule only lists counts toward no total (see scanText).
@@ -242,7 +264,9 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 				i18n.N("flow.items", count), i18n.Bytes(size))
 		}
 
-		fmt.Fprintf(a.out, "    %s  %s%s\n", padLeft(i18n.Bytes(f.Size), sizeColumn), s.shown(f.Path), remark(f, r))
+		fmt.Fprintf(a.out, "    %s  %s%s%s\n", padLeft(i18n.Bytes(f.Size), sizeColumn), s.shown(f.Path),
+			alias(f, r), remark(f, r))
+		fmt.Fprint(a.out, partLines(f, "      "))
 
 		// What a rule only lists (it moves nothing) is shown, and is
 		// not something found to clean: it counts toward no total.
@@ -295,6 +319,17 @@ func ruleTotals(findings []core.Finding, rule string) (int, int64) {
 	}
 
 	return count, size
+}
+
+// alias is what an entry is called besides its path, for the entries
+// whose path says little to a person: an image of Docker by its tags,
+// a simulator device by its name.
+func alias(f core.Finding, rule core.Rule) string {
+	if f.Name == "" || (f.OnDisk() && rule.Then == nil) {
+		return ""
+	}
+
+	return "  (" + core.OneLine(i18n.Text(f.Name)) + ")"
 }
 
 // remark is the bracketed note after a path.

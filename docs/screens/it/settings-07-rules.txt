@@ -6,7 +6,7 @@
   Una regola disattivata non viene mai analizzata e nulla di ciò che le
   appartiene viene rimosso. Disattivare una regola aggiunge solo protezione.
 
-  ◼ ▾ Pulizia dei file inutili                                     59 elementi
+  ◼ ▾ Pulizia dei file inutili                                     67 elementi
   ◼     Cache delle applicazioni
   ◼     Registri delle applicazioni
   ◼     Rapporti di arresto anomalo e di diagnostica

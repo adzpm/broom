@@ -85,6 +85,11 @@ type Result struct {
 	RemovedMore int
 	Left        []Left
 	LeftMore    int
+	// Then says why the command that follows a move to the Trash
+	// (core.Rule.Then) did not run or failed. It is nil when the
+	// command ran, and when the item has none. The entry is in the
+	// Trash either way.
+	Then error
 }
 
 // Left is an entry inside a directory that could not be removed.
@@ -189,7 +194,17 @@ func (e *Engine) PlanWith(ctx context.Context, items []Item, progress func(entri
 			continue
 		}
 
+		if isCommand(it) {
+			_, _, err := checkCommand(ctx, it)
+			checks = append(checks, Check{Item: it, Err: err})
+
+			continue
+		}
+
+		e.look.stores = e.deviceStores(it)
 		t, err := e.examine(it)
+		e.look.stores = nil
+
 		if t != nil {
 			t.close()
 		}
@@ -246,21 +261,18 @@ func (e *Engine) execute(ctx context.Context, items []Item, progress func(Result
 
 		var res Result
 
-		if stopped != nil {
+		switch {
+		case stopped != nil:
 			res = Result{Item: it, Outcome: OutcomeCanceled, Err: stopped}
-		} else {
+		case isCommand(it):
+			// Another program removes it: the command has its own lines
+			// in the log, and the disk is not the engine's to touch.
+			res = e.command(ctx, it, log, seq)
+		default:
 			res = e.dispose(ctx, it, log, seq)
 		}
 
-		// The outcome is recorded even for an item that was not touched;
-		// when the log itself is what failed, there is nowhere to say so.
-		if !errors.Is(res.Err, ErrLog) && log.done(e.env.Now(), seq, res) != nil && stopped == nil {
-			stopped = ErrLog
-		}
-
-		if errors.Is(res.Err, ErrLog) {
-			stopped = ErrLog
-		}
+		res, stopped = e.record(ctx, res, log, seq, stopped)
 
 		results = append(results, res)
 
@@ -272,9 +284,48 @@ func (e *Engine) execute(ctx context.Context, items []Item, progress func(Result
 	return results
 }
 
+// record writes the outcome of an item to the log, runs what follows a
+// move to the Trash, and returns why the run stops, if it does.
+func (e *Engine) record(ctx context.Context, res Result, log *removalLog, seq int, stopped error) (Result, error) {
+	it := res.Item
+
+	// The outcome is recorded even for an item that was not touched;
+	// when the log itself is what failed, there is nowhere to say so. A
+	// command has its own lines.
+	if !isCommand(it) && !errors.Is(res.Err, ErrLog) && log.done(e.env.Now(), seq, res) != nil && stopped == nil {
+		stopped = ErrLog
+	}
+
+	if errors.Is(res.Err, ErrLog) {
+		stopped = ErrLog
+	}
+
+	// A program that did more than it was asked gets nothing more.
+	if errors.Is(res.Err, core.ErrStopRun) && stopped == nil {
+		stopped = res.Err
+	}
+
+	// What follows a move to the Trash runs once the move is done and
+	// recorded, and never when the run has stopped.
+	if res.Outcome == OutcomeTrashed && it.Rule.Then != nil && stopped == nil {
+		res.Then = e.then(ctx, it, log, seq)
+
+		if errors.Is(res.Then, ErrLog) {
+			stopped = ErrLog
+		}
+	}
+
+	return res, stopped
+}
+
 // dispose validates one item and acts on it.
 func (e *Engine) dispose(ctx context.Context, it Item, log *removalLog, seq int) Result {
 	res := Result{Item: it}
+
+	if e.look != nil {
+		e.look.stores = e.deviceStores(it)
+		defer func() { e.look.stores = nil }()
+	}
 
 	t, err := e.examine(it)
 	if err != nil {

@@ -1,0 +1,24 @@
+
+   BROOM  · ARTIK TEMİZLİĞİ                             ONAY ·  KORUMALI ALAN
+
+  3 ÖĞEYİ TEMİZLE · ≈ 3,8 GB
+
+  Çöp Sepeti'ne taşınır  1 öğe  ≈ 3,5 MB
+  Programları kaldırır   2 öğe  ≈ 3,8 GB
+  ! 2 öğeyi onları tutan programların komutları kaldırır (listede gösterilir).
+    Çöp Sepeti'ne gitmezler ve broom undo onları geri getiremez.
+  ! Simülatör aygıtları: Bir aygıt, geliştirdiğiniz bir uygulamanın verilerini
+    tutabilir ve hiçbir şey onları yeniden oluşturmaz. broom undo aygıtı geri
+    getirir; Xcode onu Mac yeniden başlatıldıktan sonra yeniden gösterir.
+  ! Kullanılmayan Docker imajları: Docker bir imaja ihtiyaç duyulduğunda onu
+    yeniden indirir ya da derler; bu zaman ve ağ bağlantısı ister. Docker
+    imajları Çöp Sepeti'ne gitmez: broom undo onları geri getiremez.
+
+    3,5 MB  Çöp Sepeti  ~/Library/Developer/C…6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            sonra  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+            --data-urlencode
+  14 öğeden 1–4 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+
+   y  evet, temizle   n/esc  geri dön   v  tümünü gör   ?  yardım
+

@@ -6,7 +6,7 @@
   O regulă dezactivată nu e scanată niciodată și nimic din ce îi aparține nu e
   șters. Dezactivarea unei reguli adaugă doar protecție.
 
-  ◼ ▾ Curățarea gunoiului                                       59 de elemente
+  ◼ ▾ Curățarea gunoiului                                       67 de elemente
   ◼     Cache-uri ale aplicațiilor
   ◼     Jurnale ale aplicațiilor
   ◼     Rapoarte de blocare și de diagnostic

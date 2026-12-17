@@ -1,0 +1,24 @@
+
+   BROOM  · ROMMEL OPRUIMEN                               BEVESTIG ·  SANDBOX
+
+  3 ONDERDELEN OPRUIMEN · ≈ 3,8 GB
+
+  Naar de Prullenmand            1 onderdeel   ≈ 3,5 MB
+  Verwijderd door hun programma  2 onderdelen  ≈ 3,8 GB
+  ! 2 onderdelen worden verwijderd door opdrachten van de programma's die ze
+    bewaren (zie de lijst). Ze gaan niet naar de Prullenmand, en broom undo
+    kan ze niet terugzetten.
+  ! Simulatorapparaten: Een apparaat kan gegevens bevatten van een app die je
+    ontwikkelt, en niets maakt ze opnieuw. broom undo zet het apparaat terug;
+    Xcode toont het weer na een herstart van de Mac.
+  ! Ongebruikte Docker-images: Docker haalt of bouwt een image opnieuw als het
+    nodig is, wat tijd en een netwerkverbinding kost. Docker-images gaan niet
+    naar de Prullenmand: broom undo kan ze niet terugzetten.
+
+    3,5 MB  Prullenm.  ~/Library/Developer/C…E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            daarna  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+  1 tot 3 van 14 getoond. Scroll met de pijltoetsen om alles te zien.
+
+   y  ja, opruimen   n/esc  terug   v  alles tonen   ?  help
+

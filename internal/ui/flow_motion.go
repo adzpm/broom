@@ -175,7 +175,7 @@ func (f *Flow) follow() {
 		}
 
 		f.anim.freed.Set(float64(p.freed))
-	case stateReview, stateChecking, stateConfirm, stateSummary:
+	case stateReview, stateChecking, stateConfirm, stateFull, stateSummary:
 	}
 }
 

@@ -465,6 +465,11 @@ func (s *Screen) viewSummary() []string {
 		lines = append(lines, "")
 	}
 
+	if n := history.Forgotten(s.results); n > 0 {
+		lines = s.wrapped(lines, i18n.N("undo.simulators.back", n), th.Text)
+		lines = append(lines, "")
+	}
+
 	log := s.deps.Env.Tilde(safedelete.LogPath(s.deps.Env))
 
 	return append(lines, margin+th.Muted.Render(i18n.T("cli.undo.log", "log", log)))
