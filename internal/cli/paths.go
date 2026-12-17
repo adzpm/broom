@@ -102,7 +102,8 @@ var pathFlag = &cli.StringSliceFlag{
 	Aliases: []string{"p"},
 	Usage: "clean exactly this entry, by absolute path; repeat for several. Required by modules " +
 		"that never choose for you (large, dupes, diskusage), and for the leftovers of removed " +
-		"applications the uninstaller finds",
+		"applications the uninstaller finds. Also for local AI models, macOS installers and the " +
+		"entries of ~/.cache in the junk cleanup",
 }
 
 // ruleIDs are the rules named with --rule. The clean command does not
@@ -311,6 +312,9 @@ func pick(p string, byPath map[string]core.Finding, only []string, includeRunnin
 	switch {
 	case !ok:
 		return f, i18n.T("cli.paths.not_found")
+	case f.Stays != "":
+		// Listed for the user to see, and declared by no rule.
+		return f, i18n.T("cli.paths.stays", "why", i18n.Text(f.Stays))
 	case !f.Selectable():
 		return f, i18n.T("cli.paths.unreadable")
 	case f.RunningApp != "" && !includeRunning:

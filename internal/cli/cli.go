@@ -238,6 +238,10 @@ func (a *App) Root() *cli.Command {
 				Description: "Without --rule, cleans what the interface would preselect: safe rules,\n" +
 					"nothing that belongs to a running application. With --rule, cleans exactly\n" +
 					"those rules, caution ones included.\n\n" +
+					"Rules whose entries are each a judgment of their own (the uninstaller's\n" +
+					"leftovers of removed applications, local AI models, macOS installers and the\n" +
+					"entries of ~/.cache in the junk cleanup) take nothing by --rule: name each\n" +
+					"entry with --path.\n\n" +
 					"Entries a scan holds back on its own (caches of macOS services, folders it\n" +
 					"cannot attribute to an application) are never cleaned from the command line;\n" +
 					"select them in the interface.\n\n" +

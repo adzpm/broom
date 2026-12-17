@@ -626,6 +626,33 @@ func TestGroupByRule(t *testing.T) {
 	assert.False(t, inUse.Checked)
 }
 
+// A finding a scan lists and that stays (it needs administrator rights,
+// a place was not scanned, a folder is only listed) is a row without a
+// box, which no key and no "select all" checks, even in a safe rule
+// and with nothing else against it.
+func TestARowThatStaysHasNoBox(t *testing.T) {
+	x := newFlowFixture(t)
+	x.findings[0].Stays = "needs admin rights"
+
+	roots := GroupByRule(x.findings, x.flow.rules)
+	stays := roots[0].Children[0].Children[0]
+
+	assert.Equal(t, "needs admin rights", stays.Badge)
+	assert.True(t, stays.Disabled)
+	assert.False(t, stays.Checked)
+	assert.True(t, stays.Reserved)
+
+	tree := NewTree(roots, NewTheme(false))
+	tree.SelectSuggested()
+	assert.False(t, stays.Checked, "selecting what is suggested leaves it")
+
+	tree.toggle(stays)
+	assert.False(t, stays.Checked, "pointing at it checks nothing")
+
+	tree.toggle(stays.parent)
+	assert.False(t, stays.Checked, "nor does its rule")
+}
+
 func TestThemeHelpers(t *testing.T) {
 	assert.Equal(t, "abc  ", Fit("abc", 5))
 	assert.Equal(t, "ab…", Fit("abcdef", 3))

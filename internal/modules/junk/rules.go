@@ -3,6 +3,7 @@ package junk
 import (
 	"context"
 	"path/filepath"
+	"strings"
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
@@ -25,9 +26,6 @@ const (
 type target struct {
 	root    string
 	pattern string
-	// declared targets are told to the engine and never listed: the
-	// layers of an Ollama model, which go as parts of the model.
-	declared bool
 }
 
 // wholeDir is the pattern of a target that reports its root directory
@@ -51,24 +49,44 @@ type spec struct {
 	// checkFirst rules hold every entry back for the user to judge
 	// (core.RiskCaution on the finding), whatever its name.
 	checkFirst bool
-	// tagged rules read the CACHEDIR.TAG of an entry they hold back,
-	// and say so when it is valid. A tag is never a reason to select.
+	// tagged rules look for a CACHEDIR.TAG in an entry they hold back,
+	// and say so when there is one. A tag is never a reason to select.
 	tagged bool
 
+	// accept, when set, has the last word on an entry a pattern found:
+	// one it does not accept is not listed.
+	accept func(path string) bool
 	// list, when set, finds the entries instead of the targets'
 	// patterns; fill, when set, measures one instead of fsscan.Measure.
 	// inspect has a last say about a measured finding.
 	list    func(s *spec) []candidate
 	fill    func(ctx context.Context, c candidate, f *core.Finding, links *fsscan.Links) bool
-	inspect func(c candidate, f *core.Finding, running env.Snapshot)
+	inspect func(ctx context.Context, c candidate, f *core.Finding, running env.Snapshot)
 	// unscanned are places the rule would look at and does not, with
 	// the reason: listed for the user, never taken.
 	unscanned []unscanned
 }
 
-// unscanned is a place a rule does not look at, and why.
+// unscanned is a place a rule does not look at, and why: the
+// variable that names it, its value, and the reason.
 type unscanned struct {
-	name, path, reason string
+	name, value, reason string
+}
+
+// row is the path of the row that says so in the interface: the
+// place, when the value is an absolute path, and the home folder
+// otherwise; the row's name and note say the variable and its value.
+func (u *unscanned) row(e env.Env) string {
+	value := u.value
+	if value == "~" || strings.HasPrefix(value, "~/") {
+		value = e.Home + value[1:]
+	}
+
+	if filepath.IsAbs(value) {
+		return filepath.Clean(value)
+	}
+
+	return e.Home
 }
 
 // toTrash makes a rule move its entries to the Trash: for data that
@@ -212,7 +230,7 @@ func (b *builder) browsers() {
 	b.add(safe("safari-cache", "Safari cache", catBrowsers,
 		"Copies of pages, images and scripts Safari keeps to load sites faster.", safari),
 		b.at("Library/Caches/com.apple.Safari", "*"))
-	b.safari(safari)
+	b.safari()
 
 	for _, c := range []chromium{
 		{"chrome", "Chrome", "Google/Chrome", app("Google Chrome", "com.google.Chrome", "Google Chrome.app")},

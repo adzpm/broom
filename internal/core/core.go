@@ -117,10 +117,6 @@ type App struct {
 	// Bundles are application bundle names found in the executable path:
 	// "Google Chrome.app".
 	Bundles []string
-	// Executables are names of programs that run outside an
-	// application bundle, matched against the last element of the
-	// executable path: "ollama", which Homebrew installs as a command.
-	Executables []string
 }
 
 // Rule describes one kind of removable data.
@@ -228,26 +224,6 @@ type Finding struct {
 	Stays string
 	// Stamp is the identity taken at scan time.
 	Stamp Stamp
-	// Parts are files that go together with the entry and are not rows
-	// of their own: the layers of an Ollama model, which lie in a
-	// folder shared by every model. Size and Files of the entry count
-	// the parts that are its alone. Each part is an entry of its own to
-	// the engine: safedelete.Expand puts them into a plan, before the
-	// entry they belong to.
-	Parts []Part
-	// PartOf is set on a part once Expand made it an item: the paths of
-	// the entries it belongs to, which must all go for it to go.
-	PartOf []string
-}
-
-// Part is a file that goes along with an entry.
-type Part struct {
-	Finding
-
-	// Shared lists the other entries, by path, that use the part too.
-	// It goes only in a run that takes every one of them; otherwise it
-	// stays for them, and the size of the entry does not count it.
-	Shared []string
 }
 
 // Label returns the name to show for the finding.

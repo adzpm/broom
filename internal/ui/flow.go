@@ -705,10 +705,6 @@ func (f *Flow) startCheck() tea.Cmd {
 		}
 	}
 
-	// What goes along with a checked entry is asked about, and named
-	// on the confirmation, like the entry.
-	in.items = safedelete.Expand(in.items)
-
 	f.checking = &checkProgress{items: len(in.items)}
 
 	run, progress, env, engine := f.run, f.checking, f.deps.Env, f.deps.Engine

@@ -77,6 +77,8 @@ Running an external program is reserved the same way. Six files may,
 and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`),
+`internal/modules/junk/commands.go` (`lsof`, for the files of Safari's
+history and cookies),
 `internal/modules/uninstall/tools.go` (`codesign`, `mdls`, `mdfind`,
 `launchctl list`, `pkgutil --pkgs`, `--pkg-info-plist` and `--files`),
 `internal/modules/diskusage/tools.go` (`osascript -l JavaScript -e`,
@@ -214,11 +216,8 @@ type Module interface {
   duplicate finder reads the files it compares, and the system then
   moves their access times. It is not worked around; the screen where
   the folders are chosen and the README say so. No other scan opens a
-  file of the user (`TestOtherScansLeaveAccessTimesAlone`). The junk
-  cleanup opens the manifests of Ollama, which Ollama writes, to learn
-  which layers the models share (`plist.ReadRegular`, a regular file and
-  no more than a megabyte); `CACHEDIR.TAG` files are recognized by a look,
-  never opened.
+  file of the user (`TestOtherScansLeaveAccessTimesAlone`).
+  `CACHEDIR.TAG` files are recognized by a look, never opened.
 - It honors `ctx`: return `ctx.Err()` promptly when it ends.
 - It calls `emit` (never nil, and safe to call from any goroutine) with
   `Done`/`Total` and each finding as it is ready.
@@ -394,10 +393,7 @@ How to fill a finding:
   `snapshot.AnyApp(rule.Apps)` or `snapshot.Owner(dirName)`. A finding with
   `RunningApp` set is never selected silently, in the interface or on the
   command line. If the process list is unavailable, treat application data
-  as possibly in use (see `junk/scan.go`). A `core.App` names an
-  application by bundle identifier or bundle name, and a program that runs
-  outside a bundle by `Executables`, the last element of its path
-  (`ollama`, as Homebrew installs it).
+  as possibly in use (see `junk/scan.go`).
 - Who owns an entry is the rule's to say: `Rule.Apps` names the owners,
   and `Rule.OwnerByName` says that the entries of the rule are named
   after theirs (a folder in `~/Library/Caches` is, and so is a leftover
@@ -412,30 +408,6 @@ How to fill a finding:
 
 `Finding.Preselected()` and `Finding.Selectable()` are the single source of
 truth for selection; the interface and `broom clean` both use them.
-
-### Entries of several files
-
-An entry that is several files lying apart (an Ollama model: its manifest,
-and its layers in a folder every model shares) is one finding, the row the
-user sees, with the other files as `Finding.Parts`. Each part is stamped
-like a finding; `Part.Shared` names the other entries, by path, that use the
-part too. `Size` and `Files` of the entry count the parts that are its
-alone: what removing it frees.
-
-```go
-items = safedelete.Expand(items)   // the parts become items of their own
-```
-
-The flow (`startCheck`) and `broom clean` (`items`) call it on what the
-user chose, before the engine is asked, so the confirmation and a dry run
-name every file. A part goes before its entry, under the entry's rule, and
-only when every entry that shares it is among the items; it carries
-`PartOf`, the paths of those entries. The engine knows nothing of parts:
-each is an entry, checked like any other. What keeps an entry and its parts
-together is the module's `Preparer` and `Rule.Guard` (`junk/prepare.go`): a
-part goes only when all of its entries do, an entry only when every part
-that goes with it was accepted, and the guards read the manifests again
-right before each file moves.
 
 ### Rules narrowed at scan time
 
@@ -1110,8 +1082,13 @@ type Env struct {
 - `e.Var(name)` reads an environment variable of the session
   (`OLLAMA_MODELS`, `HF_HOME`). Only the real machine has them: a sandbox
   and a test read none, unless a test sets `Vars`. A folder taken from one
-  is looked at only inside the home folder, on its volume, with no link on
-  the way (`junk/places.go`).
+  is looked at only inside the home folder, not the home folder itself, on
+  its volume, with no link on the way, and neither at nor above a place of
+  the hard denylist nor inside one that protects what it holds (the user's
+  own folders, synced storage, keys) nor inside a library package
+  (`junk/places.go`). Otherwise nothing there is declared, listed or
+  opened, and the scan says so: a warning on the command line, a row in
+  the interface.
 
 In tests:
 
@@ -1143,7 +1120,8 @@ Running an external command is reserved like removing is: the same test
 that guards removal lists the files that may call `os/exec`, with the
 reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind`,
 `launchctl list` and `pkgutil` in the uninstaller; `osascript` and
-`diskutil apfs listSnapshots` in disk usage, all of them only reading; and
+`diskutil apfs listSnapshots` in disk usage; `lsof` in the large files and
+junk modules, all of them only reading; and
 `internal/launchd`, the one place that runs a launchctl command that
 changes anything).
 

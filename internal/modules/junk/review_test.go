@@ -288,11 +288,18 @@ func TestRootsStayBelowTheirContainers(t *testing.T) {
 	e := envtest.New(t)
 
 	// The containers of applications hold their data. Two of Apple's
-	// keep something of a rule there, and the rule names it exactly:
-	// Safari its cookie file, Apple Configurator its software images.
-	inContainer := map[string]string{
-		"safari-cookies":  "Library/Containers/com.apple.Safari/Data/Library/Cookies",
-		"device-firmware": "Library/Group Containers/K36BKF7T3D.group.com.apple.configurator/Library/Caches/Firmware",
+	// keep something of a rule there, and the rule names it exactly, by
+	// folder and by entry: Safari its cookie file, Apple Configurator
+	// its software images.
+	inContainer := map[string]core.Root{
+		"safari-cookies": {
+			Path:    "Library/Containers/com.apple.Safari/Data/Library/Cookies",
+			Entries: []string{"Cookies.binarycookies"},
+		},
+		"device-firmware": {
+			Path:    "Library/Group Containers/K36BKF7T3D.group.com.apple.configurator/Library/Caches/Firmware",
+			Entries: []string{"*.ipsw"},
+		},
 	}
 
 	for _, r := range New().Rules(e) {
@@ -307,10 +314,9 @@ func TestRootsStayBelowTheirContainers(t *testing.T) {
 			rel, err := filepath.Rel(e.Home, root.Path)
 			require.NoError(t, err)
 
-			if inContainer[r.ID] == rel {
-				for _, entry := range root.Entries {
-					assert.NotContains(t, entry, "/", "%s: one level, no deeper", r.ID)
-				}
+			if want, ok := inContainer[r.ID]; ok && rel == want.Path {
+				assert.Equal(t, want.Path, rel, r.ID)
+				assert.Equal(t, want.Entries, root.Entries, "%s: exactly these entries", r.ID)
 
 				continue
 			}

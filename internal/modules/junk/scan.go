@@ -43,8 +43,13 @@ type candidate struct {
 
 // scan runs every enabled rule and returns the findings in display
 // order: rules as declared, entries by size, largest first.
+//
+// A place a rule does not look at (a folder an environment variable
+// names that may not be looked at) is said through warn, which the
+// command line prints with the other warnings of a scan; without warn
+// (the interface) it is a row of its own, listed and never taken.
 func scan(
-	ctx context.Context, e env.Env, cfg config.Config, emit func(ui.ScanEvent),
+	ctx context.Context, e env.Env, cfg config.Config, emit func(ui.ScanEvent), warn func(string),
 ) ([]core.Finding, error) {
 	all := specs(e)
 
@@ -60,6 +65,17 @@ func scan(
 		s := &all[i]
 		if !cfg.Enabled(s.ID) || s.RequiresAdmin {
 			continue
+		}
+
+		for j := range s.unscanned {
+			u := &s.unscanned[j]
+			if warn != nil {
+				warn(u.reason)
+
+				continue
+			}
+
+			cands = append(cands, candidate{spec: s, order: i, path: u.row(e), name: u.name, unscanned: u})
 		}
 
 		for _, c := range s.candidates(e, all) {
@@ -181,7 +197,7 @@ func (c candidate) finding(
 			return f, false
 		}
 
-		c.judge(&f, running, blind)
+		c.judge(ctx, &f, running, blind)
 
 		return f, true
 	}
@@ -209,7 +225,7 @@ func (c candidate) finding(
 		f.Note = "Part of this entry could not be read; its size is a lower bound. " + core.FullDiskAccessHint
 	}
 
-	c.judge(&f, running, blind)
+	c.judge(ctx, &f, running, blind)
 
 	return f, true
 }
@@ -217,7 +233,7 @@ func (c candidate) finding(
 // judge decides what keeps a finding from being selected for the
 // user: an application that is running, macOS itself, or not knowing
 // whose folder it is.
-func (c candidate) judge(f *core.Finding, running env.Snapshot, blind bool) {
+func (c candidate) judge(ctx context.Context, f *core.Finding, running env.Snapshot, blind bool) {
 	f.RunningApp = c.owner(running)
 	base := filepath.Base(c.path)
 
@@ -243,7 +259,7 @@ func (c candidate) judge(f *core.Finding, running env.Snapshot, blind bool) {
 	}
 
 	if c.spec.inspect != nil {
-		c.spec.inspect(c, f, running)
+		c.spec.inspect(ctx, c, f, running)
 	}
 }
 
@@ -301,23 +317,17 @@ func (c candidate) owner(running env.Snapshot) string {
 
 // candidates lists the entries a rule finds right now.
 func (s *spec) candidates(e env.Env, all []spec) []candidate {
-	out := make([]candidate, 0, len(s.unscanned))
-
-	for i := range s.unscanned {
-		u := &s.unscanned[i]
-		out = append(out, candidate{spec: s, path: u.path, name: u.name, unscanned: u})
-	}
+	var out []candidate
 
 	if s.list != nil {
-		return append(out, s.list(s)...)
+		return s.list(s)
 	}
 
 	for _, t := range s.targets {
 		// Only a real directory, reached through real directories: a
 		// symbolic link in the place of a rule's folder, or on the way
-		// to it, leads somewhere the rule knows nothing about. What is
-		// only declared is found through another target.
-		if t.declared || !realDir(base(e, t.root), t.root) {
+		// to it, leads somewhere the rule knows nothing about.
+		if !realDir(base(e, t.root), t.root) {
 			continue
 		}
 
@@ -345,6 +355,10 @@ func (s *spec) candidates(e env.Env, all []spec) []candidate {
 			}
 
 			if s.catchAll && claimed(p, s, all) {
+				continue
+			}
+
+			if s.accept != nil && !s.accept(p) {
 				continue
 			}
 

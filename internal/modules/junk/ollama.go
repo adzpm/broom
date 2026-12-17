@@ -2,80 +2,56 @@ package junk
 
 import (
 	"context"
-	"encoding/json"
-	"errors"
+	"os"
 	"path/filepath"
-	"regexp"
-	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/adzpm/broom/internal/core"
-	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/fsscan"
-	"github.com/adzpm/broom/internal/plist"
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
-// How Ollama keeps its models (github.com/ollama/ollama, server/
-// manifest.go and layer.go): below its models folder, a manifest per
-// model and tag in manifests/<registry>/<namespace>/<model>/<tag>, a
-// small JSON file that names the layers of the model by digest, and the
-// layers themselves in blobs/sha256-<hex>, shared by every model that
-// names them. Ollama deletes, when it starts, the layers no manifest
-// names. So a model goes as its manifest and the layers no model that
-// stays names, the layers first; a layer it shares with another model
-// stays, and goes with the last model that names it.
+// Ollama keeps its models in one folder (~/.ollama/models, or
+// $OLLAMA_MODELS): the layers of every model in blobs/, shared between
+// models, and the names of the models in two trees, manifests/ of the
+// older releases and manifests-v2/ of 0.40 and later (manifest/paths.go
+// of github.com/ollama/ollama v0.40.23: legacyDirName and v2DirName),
+// where a name is a link to a manifest that is itself a blob. Which
+// layers a model still needs is decided from both trees and from
+// manifest lists inside blobs. broom cannot be shown to read that the
+// way the release in use does, so it does not remove anything of the
+// folder: it lists it as one entry, with its size, the number of
+// models its folders name, and the commands that remove a model.
+// Nothing in the folder is opened.
 const (
-	ollamaManifests = "manifests"
-	ollamaBlobs     = "blobs"
-	// ollamaDepth is the depth of a manifest below manifests/.
-	ollamaPattern = "*/*/*/*"
-	// ollamaManifestLimit bounds what is read of a manifest. A real one
-	// is a few hundred bytes.
-	ollamaManifestLimit = 1 << 20
-	// ollamaRegistry and ollamaLibrary are left out of a model's name,
-	// the way the ollama command leaves them out.
-	ollamaRegistry = "registry.ollama.ai"
-	ollamaLibrary  = "library"
+	ollamaLegacy = "manifests"
+	ollamaV2     = "manifests-v2"
+	// ollamaDepth is the depth of a name below either tree:
+	// <registry>/<namespace>/<model>/<tag>.
+	ollamaDepth = 4
 )
 
-// digest is the form of a layer's digest in a manifest. Nothing else is
-// made into a path.
-var digest = regexp.MustCompile(`^sha256:([0-9a-f]{64})$`)
+// Ollama's registry has had two names; a model of either is the same.
+var ollamaRegistries = []string{"registry.ollama.ai", "ollama.com"}
 
-// Notes and reasons of the Ollama rule.
+// Notes and the badge of the Ollama entry.
 const (
-	noteOllamaShared  = "Some of its layers are used by other models as well: they stay, and its size leaves them out."
-	noteOllamaMissing = "Some of its layers are missing, so Ollama cannot run it as it is."
-	noteOllamaUnread  = "broom could not read every manifest in this Ollama folder, so it cannot tell which layers " +
-		"the models share. No model is offered until it can."
-	stayUnread = "not read"
+	stayListed      = "listed only"
+	noteOllamaCount = "The folders of Ollama name {count} models here."
+	noteOllamaUse   = "broom only lists them: see them with ollama list, and remove one with ollama rm <model>."
+	noteOllamaOther = "broom does not recognize how this folder is laid out, and only shows its size."
 )
 
-// Why a model or a layer stays after all.
-var (
-	errModelStays = errors.New("the model it belongs to stays, so it stays too")
-	errLayerStays = errors.New("one of its layers cannot go, so the model stays")
-	errLayerLeft  = errors.New("one of its layers is still in place and no other model uses it, so the model stays")
-	errLayerUsed  = errors.New("a model that stays uses this layer now")
-	errUnread     = errors.New("broom could not read every manifest of Ollama, so it cannot tell which layers are shared")
-)
-
-// ollama adds the rule over Ollama's models. Its entries are the
-// manifests; the layers are declared to the engine and go as parts of
-// the models (core.Finding.Parts). While Ollama runs, every model of
-// it counts as in use: broom cannot tell which one it has loaded
-// without asking Ollama itself, and does not run it.
+// ollama adds the rule over Ollama's folder of models. It declares no
+// root: the engine refuses whatever is asked of it, and its one entry
+// is listed only (core.Finding.Stays).
 func (b *builder) ollama() {
-	owner := core.App{
-		Name: "Ollama", BundleIDs: []string{"com.electron.ollama"}, Bundles: []string{"Ollama.app"},
-		Executables: []string{"ollama"},
-	}
-
-	s := toTrash(caution(ruleOllama, "Ollama models", catModels,
-		"Models Ollama downloaded or created, one entry per model and tag: its manifest, and the layers "+
-			"no other model uses. Layers another model uses stay for it.",
-		lossModel, owner))
+	s := caution(ruleOllama, "Ollama models", catModels,
+		"The folder where Ollama keeps its models, listed with its size and the number of models. "+
+			"broom does not remove them: Ollama does, with ollama rm.",
+		"Nothing: broom only lists this folder.")
+	s.Disposal = core.DisposalTrash
 
 	dir, why := fromVar(b.env, "OLLAMA_MODELS")
 	if why != nil {
@@ -85,120 +61,21 @@ func (b *builder) ollama() {
 		return
 	}
 
-	dir = orHome(b.env, dir, ".ollama", "models")
-	store := &ollamaStore{dir: dir, home: b.env.Home}
-
-	s.list = store.list
-	s.fill = store.fill
-	s.inspect = func(_ candidate, f *core.Finding, _ env.Snapshot) { store.lastRead(f) }
-	b.add(s,
-		target{root: filepath.Join(dir, ollamaManifests), pattern: ollamaPattern},
-		target{root: filepath.Join(dir, ollamaBlobs), pattern: "sha256-*", declared: true})
-}
-
-// ollamaStore is what a scan learned of one models folder of Ollama.
-type ollamaStore struct {
-	dir string
-	// home is where the way to dir is checked from: a link on the way
-	// (~/.ollama/models moved to another disk and linked back) is not
-	// followed. Empty when the store is read again by a guard, whose
-	// files the engine checks itself.
-	home string
-
-	// layers lists the layers each manifest names, by path; users the
-	// manifests that name each layer.
-	layers map[string][]string
-	users  map[string][]string
-	// unread is set when a manifest could not be read or understood:
-	// then nobody can tell which layers are shared.
-	unread bool
-}
-
-// list finds the manifests and reads them all, before anything is
-// measured: whether a layer is shared is a question about all of them.
-func (o *ollamaStore) list(s *spec) []candidate {
-	manifests := filepath.Join(o.dir, ollamaManifests)
-	if !isDir(manifests) || (o.home != "" && !realDir(o.home, manifests)) {
-		return nil
-	}
-
-	paths, denied := expand(manifests, strings.Split(ollamaPattern, "/"))
-
-	out := make([]candidate, 0, len(paths)+len(denied))
-	for _, dir := range denied {
-		out = append(out, candidate{spec: s, path: dir, name: label(manifests, dir), denied: true})
-		o.unread = true
-	}
-
-	o.layers, o.users = make(map[string][]string), make(map[string][]string)
-
-	for _, p := range paths {
-		layers, ok := o.read(p)
-		if !ok {
-			o.unread = true
+	store := orHome(b.env, dir, ".ollama", "models")
+	s.list = func(s *spec) []candidate {
+		if !realDir(b.env.Home, store) {
+			return nil
 		}
 
-		o.layers[p] = layers
-		for _, l := range layers {
-			o.users[l] = append(o.users[l], p)
-		}
-
-		out = append(out, candidate{spec: s, path: p, name: modelName(manifests, p)})
+		return []candidate{{spec: s, path: store, name: b.env.Tilde(store)}}
 	}
-
-	return out
+	s.fill = fillOllama
+	b.add(s)
 }
 
-// manifest is the part of an Ollama manifest broom reads.
-type manifest struct {
-	Config struct {
-		Digest string `json:"digest"`
-	} `json:"config"`
-	Layers []struct {
-		Digest string `json:"digest"`
-	} `json:"layers"`
-}
-
-// read returns the paths of the layers a manifest names. A manifest
-// that is not a regular file, is too large, is not JSON or names a
-// layer in a form Ollama does not write is not understood.
-func (o *ollamaStore) read(path string) ([]string, bool) {
-	data, err := plist.ReadRegular(path, ollamaManifestLimit)
-	if err != nil {
-		return nil, false
-	}
-
-	var m manifest
-	if json.Unmarshal(data, &m) != nil || m.Config.Digest == "" {
-		return nil, false
-	}
-
-	digests := []string{m.Config.Digest}
-	for _, l := range m.Layers {
-		digests = append(digests, l.Digest)
-	}
-
-	var layers []string
-
-	for _, d := range digests {
-		hex := digest.FindStringSubmatch(d)
-		if hex == nil {
-			return nil, false
-		}
-
-		l := filepath.Join(o.dir, ollamaBlobs, "sha256-"+hex[1])
-		if !slices.Contains(layers, l) {
-			layers = append(layers, l)
-		}
-	}
-
-	return layers, true
-}
-
-// fill measures a model: its manifest, and its layers as parts. The
-// size of the model is what removing it frees: the manifest and the
-// layers no other model names.
-func (o *ollamaStore) fill(ctx context.Context, c candidate, f *core.Finding, links *fsscan.Links) bool {
+// fillOllama measures the folder and counts the models its trees name,
+// from the folder entries alone.
+func fillOllama(ctx context.Context, c candidate, f *core.Finding, links *fsscan.Links) bool {
 	stamp, err := safedelete.Stamp(c.path)
 	if err != nil {
 		return false
@@ -210,114 +87,78 @@ func (o *ollamaStore) fill(ctx context.Context, c candidate, f *core.Finding, li
 	}
 
 	f.Stamp, f.Size, f.Files, f.Access = stamp, usage.Bytes, usage.Entries, usage.Access()
+	f.Stays = stayListed
 
-	if o.unread {
-		f.Stays, f.Note = stayUnread, noteOllamaUnread
+	names, known := ollamaNames(c.path)
+	if !known {
+		f.Note = noteOllamaOther
 
 		return true
 	}
 
-	var shared, missing bool
-
-	for _, l := range o.layers[c.path] {
-		part, ok := o.part(ctx, c, l, links)
-		if !ok {
-			missing = true
-
-			continue
-		}
-
-		if len(part.Shared) > 0 {
-			shared = true
-		} else {
-			f.Size += part.Size
-			f.Files += part.Files
-		}
-
-		f.Parts = append(f.Parts, part)
-	}
-
-	if shared {
-		f.Note = joinNote(f.Note, noteOllamaShared)
-	}
-
-	if missing {
-		f.Note = joinNote(f.Note, noteOllamaMissing)
-	}
+	f.Note = joinNote(strings.ReplaceAll(noteOllamaCount, "{count}", strconv.Itoa(names)), noteOllamaUse)
 
 	return true
 }
 
-// part measures one layer of a model.
-func (o *ollamaStore) part(ctx context.Context, c candidate, layer string, links *fsscan.Links) (core.Part, bool) {
-	stamp, err := safedelete.Stamp(layer)
-	if err != nil || stamp.Type.IsDir() {
-		return core.Part{}, false
+// ollamaNames counts the models the two trees name, a model named in
+// both once. It reports false when neither tree is there, or blobs/ is
+// missing: then the layout is not one broom knows.
+func ollamaNames(store string) (int, bool) {
+	if !isDir(filepath.Join(store, "blobs")) {
+		return 0, false
 	}
 
-	usage, err := fsscan.Measure(ctx, layer, links)
-	if err != nil {
-		return core.Part{}, false
-	}
+	names := make(map[string]bool)
+	known := false
 
-	var others []string
-
-	for _, u := range o.users[layer] {
-		if u != c.path {
-			others = append(others, u)
+	for _, tree := range []string{ollamaLegacy, ollamaV2} {
+		root := filepath.Join(store, tree)
+		if !isDir(root) {
+			continue
 		}
+
+		known = true
+
+		walkNames(root, nil, func(parts []string) {
+			registry := parts[0]
+			for _, r := range ollamaRegistries {
+				if strings.EqualFold(registry, r) {
+					registry = ollamaRegistries[0]
+				}
+			}
+
+			names[strings.Join(append([]string{registry}, parts[1:]...), "/")] = true
+		})
 	}
 
-	part := core.Part{Shared: others}
-	part.Path, part.Name = layer, c.name+": "+filepath.Base(layer)[:len("sha256-")+12]
-	part.Size, part.Files, part.Access, part.Stamp = usage.Bytes, usage.Entries, usage.Access(), stamp
-
-	return part, true
+	return len(names), known
 }
 
-// lastRead notes when the largest layer of a model, its weights, was
-// last read: Ollama reads it when it loads the model. The manifests are
-// read by the scan itself and say nothing.
-func (o *ollamaStore) lastRead(f *core.Finding) {
-	var largest core.Part
-
-	for _, p := range f.Parts {
-		if p.Size > largest.Size {
-			largest = p
-		}
-	}
-
-	if largest.Path == "" {
+// walkNames calls found with the path segments of every entry at the
+// depth of a name, a file or a link, by reading directories only.
+// Entries whose names start with a dot (.DS_Store, which Finder
+// leaves) are not names, and Ollama skips them too.
+func walkNames(dir string, parts []string, found func([]string)) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
 		return
 	}
 
-	lastRead(candidate{path: largest.Path}, f, env.Snapshot{})
-}
+	for _, entry := range entries {
+		if strings.HasPrefix(entry.Name(), ".") {
+			continue
+		}
 
-// modelName is the name the ollama command gives the model of a
-// manifest: llama3:8b, or with its namespace and registry when they
-// are not Ollama's own.
-func modelName(manifests, path string) string {
-	rel, err := filepath.Rel(manifests, path)
-	if err != nil {
-		return filepath.Base(path)
-	}
+		next := append(append([]string(nil), parts...), entry.Name())
 
-	parts := strings.Split(rel, string(filepath.Separator))
-
-	const depth = 4
-	if len(parts) != depth {
-		return rel
-	}
-
-	registry, namespace, model, tag := parts[0], parts[1], parts[2], parts[3]
-
-	switch {
-	case registry == ollamaRegistry && namespace == ollamaLibrary:
-		return model + ":" + tag
-	case registry == ollamaRegistry:
-		return namespace + "/" + model + ":" + tag
-	default:
-		return registry + "/" + namespace + "/" + model + ":" + tag
+		switch {
+		case len(next) == ollamaDepth:
+			if !entry.IsDir() {
+				found(next)
+			}
+		case entry.IsDir():
+			walkNames(filepath.Join(dir, entry.Name()), next, found)
+		}
 	}
 }

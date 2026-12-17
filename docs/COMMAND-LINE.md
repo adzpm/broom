@@ -24,20 +24,18 @@ running applications is skipped unless `--include-running` is given.
 Entries a scan holds back on its own (caches of macOS services, folders it
 cannot attribute to an application) are never taken from the command line.
 Local AI models, macOS installers and the entries of `~/.cache` are taken
-only as paths named with `--path`, all of them or none, never by `--rule`;
-an Ollama model named so takes the layers that go with it, and the dry run
-lists each of them.
+only as paths named with `--path`, all of them or none: naming their rule
+with `--rule` takes nothing, and says so. Ollama's folder is listed only,
+and taken neither way.
 Without `--yes` and without a terminal to answer in, `clean` removes
 nothing and exits with an error. Rules are named with `--rule` only: any
 other argument is an error, not something silently ignored. Ctrl-C at a
 `[y/N]` question ends the command there: nothing is removed, and what is
 typed afterwards is not an answer.
 
-A scan changes nothing on disk, with two exceptions that cannot be had
+A scan changes nothing on disk, with one exception that cannot be had
 otherwise: the duplicate finder reads the files it compares, and macOS
-then moves their access times (see [Duplicate files](DUPLICATES.md)); and
-the junk cleanup reads the manifests of Ollama, small files Ollama writes
-to say which layers each model uses, whose access times move the same way.
+then moves their access times (see [Duplicate files](DUPLICATES.md)).
 
 A file name may hold a line feed, an escape sequence that clears the
 screen, a mark that turns the direction of the text. What the commands

@@ -232,12 +232,6 @@ func (s Snapshot) App(app core.App) bool {
 				return true
 			}
 		}
-
-		for _, name := range app.Executables {
-			if p.Path != "" && filepath.Base(p.Path) == name {
-				return true
-			}
-		}
 	}
 
 	return false

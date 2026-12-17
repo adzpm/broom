@@ -1,6 +1,7 @@
 package junk
 
 import (
+	"context"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -34,15 +35,15 @@ const lossModel = "A model has to be downloaded again, and one you made or fine-
 const noteLastRead = "Its files were last read on {date}."
 
 // modelRules are the rules whose entries are taken only by path: every
-// model is a judgment of its own.
+// model is a judgment of its own. Ollama's folder is taken neither way.
 var modelRules = []string{ruleOllama, ruleLMStudio, ruleHuggingFace, ruleGPT4All}
 
-// models adds the rules over the models of Ollama, LM Studio, the
-// Hugging Face hub and GPT4All: one entry per model, never selected for
-// the user, to the Trash. A folder an environment variable names
-// (OLLAMA_MODELS, HF_HOME and its kin) is looked at only inside the
-// home folder, on its volume and without a link on the way; otherwise
-// the rule lists the place as not scanned.
+// models adds the rules over the models of LM Studio, the Hugging Face
+// hub and GPT4All: one entry per model, never selected for the user, to
+// the Trash; and the one over Ollama's folder, which is listed only. A
+// folder an environment variable names (OLLAMA_MODELS, HF_HOME and its
+// kin) is looked at only where place allows; otherwise the rule says
+// the place was not scanned.
 func (b *builder) models() {
 	b.ollama()
 
@@ -82,16 +83,19 @@ func (b *builder) models() {
 }
 
 // hubCache is the folder of the Hugging Face hub cache, the way the
-// huggingface_hub library finds it: HF_HUB_CACHE, else HF_HOME/hub,
-// else XDG_CACHE_HOME/huggingface/hub, else ~/.cache/huggingface/hub.
-// The first variable that is set decides, and when it may not be looked
-// at, nothing is.
+// huggingface_hub library finds it (constants.py): HF_HUB_CACHE, else
+// HUGGINGFACE_HUB_CACHE, its older name, else HF_HOME/hub, where
+// HF_HOME is XDG_CACHE_HOME/huggingface when it is not set itself,
+// else ~/.cache/huggingface/hub. The library expands a leading ~ in
+// each. The first variable that is set decides, and when it may not be
+// looked at, nothing is.
 func (b *builder) hubCache() (string, *unscanned) {
 	for _, v := range []struct {
 		name string
 		elem []string
 	}{
 		{"HF_HUB_CACHE", nil},
+		{"HUGGINGFACE_HUB_CACHE", nil},
 		{"HF_HOME", []string{"hub"}},
 		{"XDG_CACHE_HOME", []string{"huggingface", "hub"}},
 	} {
@@ -105,14 +109,15 @@ func (b *builder) hubCache() (string, *unscanned) {
 	return b.env.HomePath(".cache", "huggingface", "hub"), nil
 }
 
-// lastRead notes when the files of a model were last read.
-func lastRead(c candidate, f *core.Finding, _ env.Snapshot) {
+// lastRead notes when the files of a model were last read, on the
+// date of the time zone broom runs in (newestRead gives local times).
+func lastRead(_ context.Context, c candidate, f *core.Finding, _ env.Snapshot) {
 	if f.Access == core.AccessNone {
 		return
 	}
 
 	if at := newestRead(c.path); !at.IsZero() {
-		f.Note = joinNote(f.Note, strings.ReplaceAll(noteLastRead, "{date}", at.UTC().Format(time.DateOnly)))
+		f.Note = joinNote(f.Note, strings.ReplaceAll(noteLastRead, "{date}", at.Format(time.DateOnly)))
 	}
 }
 

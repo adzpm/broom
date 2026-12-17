@@ -45,6 +45,7 @@ var ownedByNoApplication = map[string]string{
 	// cache, and none is an application a process list names.
 	"huggingface-models": "a cache every program of the Hugging Face hub library shares",
 	"dot-cache":          "command line tools, which no process list names as an application",
+	"ollama-models":      "only listed: the rule declares nothing, and the engine refuses every entry",
 }
 
 // From the integration review of pull request 8. The flow used to take

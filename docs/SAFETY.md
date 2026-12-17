@@ -38,20 +38,16 @@ Caskroom itself never goes, and every other check above holds for the
 record as well. The same holds in `/opt/homebrew/Caskroom`. A Homebrew
 elsewhere, named only by `HOMEBREW_PREFIX`, is shown and never moved.
 
-Some entries are several files that go together: an Ollama model is its
-manifest and the layers no other model uses, which lie in a folder all
-models share. Each file is an entry of its own to these checks, and the
-confirmation and `--dry-run` name every one. The layers go first, and
-right before each file moves the manifests are read again: a layer goes
-only when no model that stays names it, and a model only when none of its
-layers is left behind with nothing to name it (Ollama would delete such a
-layer for good, out of reach of `broom undo`).
-
-A folder named by an environment variable (`OLLAMA_MODELS`, `HF_HOME`) is
-looked at only when it lies inside the home folder, on its volume, with no
-symbolic link on the way; otherwise it is listed as not scanned. The one
-rule outside the home folder, the macOS installers in `/Applications`,
-names `Install macOS *.app` and nothing else there.
+A folder named by an environment variable (`OLLAMA_MODELS`, `HF_HOME` and
+their kin) is looked at only when it lies inside the home folder (not the
+home folder itself), on its volume, with no symbolic link on the way, and
+neither at nor above anything on the denylist nor inside a place whose
+content the denylist protects (the user's own folders, iCloud Drive and
+other synced storage, keys, mail); otherwise nothing there is declared,
+listed or opened, and broom says the place was not scanned, and why. The
+one rule outside the home folder, the macOS installers in `/Applications`,
+names `Install macOS *.app` and takes only a bundle whose identifier is
+Apple's installer's.
 
 Every removal is recorded in `~/Library/Logs/broom/removals.jsonl`, with
 the original path and, for what went to the Trash, the exact path it has

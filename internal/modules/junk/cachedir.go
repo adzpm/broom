@@ -17,9 +17,10 @@ const (
 
 // Notes about entries that are held back for the user to judge.
 const (
-	// noteTagged is added to the note of a folder with a valid tag.
-	noteTagged = "The program that made it marked it as a cache (CACHEDIR.TAG). " +
-		"Any program can write that mark, so it is not selected for you."
+	// noteTagged is added to the note of a folder that holds a tag. It
+	// says what is known: the file is there.
+	noteTagged = "It has a CACHEDIR.TAG file, which programs put in the caches they make. " +
+		"Any program can write that file, so it is not selected for you."
 	// noteDotCache is the note of every entry in ~/.cache.
 	noteDotCache = "Command-line tools keep caches here, and some keep other things. " +
 		"broom cannot tell which this is: check it before selecting it. It goes to the Trash, not away."

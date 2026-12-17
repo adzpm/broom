@@ -4,11 +4,13 @@ import (
 	"context"
 	"errors"
 	"path/filepath"
+	"strings"
 
 	"golang.org/x/sys/unix"
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/plist"
 )
 
 // Rules of installers and firmware.
@@ -38,13 +40,50 @@ func (b *builder) firmware() {
 // installer is what runs of a macOS installer: InstallAssistant, the
 // application itself, has an identifier of this family; startosinstall
 // and the helpers run from inside the bundle and are found by its name.
-var installer = core.App{Name: "A macOS installer", BundlePrefix: "com.apple.InstallAssistant."}
+var installer = core.App{Name: "A macOS installer", BundlePrefix: installerID}
 
 // Why an installer stays.
 var (
 	errInstallerRuns = errors.New("it is running: quit it first")
 	errNoProcesses   = errors.New("the list of running processes is unavailable, so it may be running")
+	errNotInstaller  = errors.New("it is no longer one of Apple's macOS installers")
 )
+
+// installerID starts the bundle identifier of Apple's macOS installers:
+// com.apple.InstallAssistant.macOSSequoia and its kin.
+const installerID = "com.apple.InstallAssistant."
+
+// Bounds of reading an installer's Info.plist.
+const (
+	maxInfo       = 1 << 20
+	maxInfoDepth  = 32
+	maxInfoValues = 20_000
+)
+
+// isInstaller reports whether a bundle is one of Apple's macOS
+// installers: a real directory (not a link) whose Contents/Info.plist,
+// a regular file, names a bundle identifier of the InstallAssistant
+// family. The name alone says nothing: anything may be called
+// "Install macOS ….app".
+func isInstaller(bundle string) bool {
+	if !isDir(bundle) {
+		return false
+	}
+
+	data, err := plist.ReadRegular(filepath.Join(bundle, "Contents", "Info.plist"), maxInfo)
+	if err != nil {
+		return false
+	}
+
+	dict, err := plist.DecodeDict(data, plist.Limits{Size: maxInfo, Depth: maxInfoDepth, Nodes: maxInfoValues})
+	if err != nil {
+		return false
+	}
+
+	id, _ := dict["CFBundleIdentifier"].(string)
+
+	return strings.HasPrefix(id, installerID) && len(id) > len(installerID)
+}
 
 // installers adds the rule over the macOS installers in /Applications.
 // The App Store and softwareupdate put them there, usually as root:
@@ -54,11 +93,12 @@ var (
 // again right before it moves.
 func (b *builder) installers() {
 	s := toTrash(caution(ruleInstallers, "macOS installers", catOther,
-		"Install macOS applications in /Applications. Each holds a whole macOS, 12 GB or more; "+
-			"the App Store downloads one again when needed.",
+		"Apple's installers of macOS in /Applications (Install macOS …), recognized by their bundle identifier. "+
+			"Apple offers an installer for download again.",
 		"You can no longer install macOS from this copy or make a bootable installer with it. "+
 			"It goes to the Trash, not away.",
 		installer))
+	s.accept = isInstaller
 	s.inspect = inspectInstaller
 	s.Guard = installerGuard(b.env)
 	b.add(s, b.sys("Applications", "Install macOS *.app"))
@@ -66,7 +106,7 @@ func (b *builder) installers() {
 
 // inspectInstaller marks an installer that runs, and one the user may
 // not move.
-func inspectInstaller(c candidate, f *core.Finding, running env.Snapshot) {
+func inspectInstaller(_ context.Context, c candidate, f *core.Finding, running env.Snapshot) {
 	if f.Access == core.AccessNone {
 		return
 	}
@@ -95,6 +135,10 @@ func installerGuard(e env.Env) func(context.Context, core.Finding) error {
 		bundle := filepath.Base(f.Path)
 		if running.App(installer) || running.App(core.App{Bundles: []string{bundle}}) {
 			return errInstallerRuns
+		}
+
+		if !isInstaller(f.Path) {
+			return errNotInstaller
 		}
 
 		return nil
