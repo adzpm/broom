@@ -2,7 +2,7 @@
 
 What the [README](../README.md) only names, in full.
 
-| | |
+| Page | What it covers |
 |---|---|
 | [Installing](INSTALL.md) | Homebrew, a release binary, from source; what broom leaves behind |
 | [The interface](INTERFACE.md) | keys, what is preselected, motion and `NO_COLOR` |
@@ -21,7 +21,7 @@ What the [README](../README.md) only names, in full.
 
 For contributors:
 
-| | |
+| Page | What it covers |
 |---|---|
 | [Architecture](ARCHITECTURE.md) | the engine, the modules, and how to add one |
 | [Translating](TRANSLATING.md) | adding or correcting a language |

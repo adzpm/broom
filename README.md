@@ -120,7 +120,7 @@ your terminal in System Settings > Privacy & Security, and scan again.
 
 ## Documentation
 
-| | |
+| Page | What it covers |
 |---|---|
 | [Installing](docs/INSTALL.md) | Homebrew, a release binary, from source; what broom leaves behind |
 | [The interface](docs/INTERFACE.md) | keys, what is preselected, motion and `NO_COLOR` |
@@ -136,6 +136,9 @@ your terminal in System Settings > Privacy & Security, and scan again.
 | [Languages](docs/LANGUAGES.md) | the 25 languages and how one is chosen |
 | [How removal is kept safe](docs/SAFETY.md) | the checks before anything moves |
 | [Development](docs/DEVELOPMENT.md) | tests, the sandbox, releasing |
+| [Architecture](docs/ARCHITECTURE.md) | the engine, the modules, and how to add one |
+| [Translating](docs/TRANSLATING.md) | adding or correcting a language |
+| [Screen designer](docs/DESIGNER.md) | laying out a screen before it is built |
 
 ## Contributing
 
