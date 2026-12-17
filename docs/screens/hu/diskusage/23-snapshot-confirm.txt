@@ -1,0 +1,24 @@
+
+   BROOM  · LEMEZHASZNÁLAT                            MEGERŐSÍTÉS ·  HOMOKOZÓ
+
+  1 HELYI PILLANATKÉP VÉGLEGES TÖRLÉSE
+  Nem kerül a Kukába, és a broom undo nem hozza vissza: az azóta módosított
+  vagy törölt fájlok ezután már nem állíthatók vissza belőle.
+  Nincs beállítva Time Machine-lemez.
+  Homokozó: a tmutil szimulált, és a Mac egyetlen pillanatképéhez sem nyúl.
+
+  2026. dec. 14. 10:05  itt: /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Minden parancs bekerül a naplóba, mielőtt lefut.
+
+  ┌────────────────┐   ┌───────────┐
+  │ y  TÖRLÉS MOST │   │ n  VISSZA │
+  └────────────────┘   └───────────┘
+
+
+
+
+
+   y  igen, törlés   n/esc  vissza   ?  súgó
+

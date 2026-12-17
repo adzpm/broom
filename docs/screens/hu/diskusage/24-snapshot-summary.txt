@@ -1,0 +1,24 @@
+
+   BROOM  · LEMEZHASZNÁLAT                                   KÉSZ ·  HOMOKOZÓ
+
+  KÉSZ · 1 helyi pillanatkép véglegesen törölve
+
+  törölve  2026. dec. 14. 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    már nincs a listában: eltűnt
+    lefutott: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Szabad hely itt: /System/Volumes/Data: 163 GB előtte, 163 GB utána. A macOS
+  nem mondja meg, mennyit foglalt egy pillanatkép: a különbség mindent
+  beleszámol, amit közben máshol írtak, és az APFS kicsit később is
+  visszaadhat helyet.
+  Napló: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+   enter  vissza   ?  súgó
+

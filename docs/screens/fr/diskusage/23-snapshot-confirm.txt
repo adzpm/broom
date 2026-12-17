@@ -1,0 +1,24 @@
+
+   BROOM  · UTILISATION DU DISQUE                    CONFIRMER ·  BAC À SABLE
+
+  SUPPRIMER DÉFINITIVEMENT 1 SNAPSHOT LOCAL
+  Il ne va pas à la Corbeille, et broom undo ne peut pas le ramener : les
+  fichiers modifiés ou supprimés depuis ce moment ne pourront plus être
+  restaurés à partir de lui.
+  Aucun disque Time Machine n'est configuré.
+  Bac à sable : tmutil est simulé, et aucun snapshot de ce Mac n'est touché.
+
+  14 déc. 2026 10:05  sur /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Chaque commande est écrite dans le journal avant d'être exécutée.
+
+  ┌──────────────┐   ┌────────────┐
+  │ y  SUPPRIMER │   │ n  REVENIR │
+  └──────────────┘   └────────────┘
+
+
+
+
+   y  oui, supprimer   n/esc  revenir   ?  aide
+

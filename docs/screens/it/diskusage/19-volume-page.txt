@@ -10,15 +10,15 @@
   Disponib.       165 GB  libero e liberabile insieme, come conta il Finder
 
   SNAPSHOT LOCALI · 3
-  14 dic 2026 10:05  Time Machine  liberabile
-  14 dic 2026 11:05  Time Machine  liberabile
-  data sconosciuta   altro         com.example.backup.nightly · non liberabile
+  ◻ 14 dic 2026 10:05  Time Machine  2026-12-14-100512 · liberabile
+  ◻ 14 dic 2026 11:05  Time Machine  2026-12-14-110508 · liberabile
+  · data sconosciuta   altro         com.example.back…nightly · non liberabile
   Dimensioni: non indicate da macOS.
   Anche il sistema sigillato di macOS, su /, è uno snapshot: è macOS stesso,
   non spazio da recuperare, e qui non è contato.
 
 
-  Righe da 1 a 16 di 27. Scorri con le frecce.
+  Righe da 1 a 16 di 28. Scorri con le frecce.
 
-   esc  indietro   ?  aiuto
+   space  seleziona   x  rimuovi selezionati   esc  indietro   ?  aiuto
 

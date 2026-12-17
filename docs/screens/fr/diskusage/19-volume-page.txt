@@ -11,14 +11,14 @@
   Disponible      165 Go  libre et purgeable ensemble, comme compte le Finder
 
   SNAPSHOTS LOCAUX · 3
-  14 déc. 2026 10:05  Time Machine  purgeable
-  14 déc. 2026 11:05  Time Machine  purgeable
-  date inconnue       autre         com.example.backup.nightly · non purgeable
+  ◻ 14 déc. 2026 10:05  Time Machine  2026-12-14-100512 · purgeable
+  ◻ 14 déc. 2026 11:05  Time Machine  2026-12-14-110508 · purgeable
+  · date inconnue       autre         com.example.bac….nightly · non purgeable
   Tailles : non indiquées par macOS.
   Le système scellé de macOS, sur /, est aussi un snapshot : c'est macOS lui-
   même, pas de l'espace à récupérer, et il n'est pas compté ici.
 
-  Lignes 1 à 16 sur 28. Faites défiler avec les flèches.
+  Lignes 1 à 16 sur 30. Faites défiler avec les flèches.
 
-   esc  retour   ?  aide
+   space  cocher   x  supprimer la sélection   esc  retour   ?  aide
 

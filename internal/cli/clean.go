@@ -31,7 +31,7 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 
 	m := s.module
 
-	if stop, err := a.before(s, cmd); stop {
+	if stop, err := a.before(ctx, s, cmd); stop {
 		return err
 	}
 
@@ -84,12 +84,18 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	return a.execute(ctx, s, accepted)
 }
 
-// before says whether a clean ends before its scan, and how. It ends
-// while some settings could not be read: settings only add
-// protection, so nothing is removed until they are fixed (a dry run
-// removes nothing, and shows the warnings). And it ends for a module
-// that never chooses for the user when no path was named.
-func (a *App) before(s session, cmd *cli.Command) (bool, error) {
+// before says whether a clean ends before its scan, and how. Snapshots
+// named with --snapshot are not files: the module removes them itself,
+// and the clean ends with that. It ends while some settings could not
+// be read: settings only add protection, so nothing is removed until
+// they are fixed (a dry run removes nothing, and shows the warnings).
+// And it ends for a module that never chooses for the user when no
+// path was named.
+func (a *App) before(ctx context.Context, s session, cmd *cli.Command) (bool, error) {
+	if dates := cmd.StringSlice(snapshotFlag.Name); len(dates) > 0 {
+		return true, a.cleanSnapshots(ctx, s, cmd, dates)
+	}
+
 	if !cmd.Bool(dryRunFlag.Name) {
 		err := s.mayRemove()
 		if err != nil {

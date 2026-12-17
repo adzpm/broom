@@ -1,0 +1,24 @@
+
+   BROOM  · USO DO DISCO                                CONFIRMAR ·  SIMULADO
+
+  REMOVER DEFINITIVAMENTE 1 SNAPSHOT LOCAL
+  Ele não vai para o Lixo, e o broom undo não pode trazê-lo de volta: arquivos
+  alterados ou apagados desde aquele momento não poderão mais ser restaurados
+  a partir dele.
+  Nenhum disco do Time Machine está configurado.
+  Ambiente simulado: o tmutil é simulado, e nenhum snapshot deste Mac é
+  tocado.
+
+  14 dez 2026 10:05  em /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Cada comando é gravado no registro antes de ser executado.
+
+  ┌──────────────────┐   ┌───────────┐
+  │ y  REMOVER AGORA │   │ n  VOLTAR │
+  └──────────────────┘   └───────────┘
+
+
+
+   y  sim, remover   n/esc  voltar   ?  ajuda
+

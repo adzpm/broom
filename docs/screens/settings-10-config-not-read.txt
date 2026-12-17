@@ -16,7 +16,7 @@
     Old files: at least                    10 MB
     Duplicates: at least                   1.0 MB
     Exclusions                             0 paths
-    Rules                                  87 of 87 on
+    Rules                                  88 of 88 on
 
   Automatic follows the language of macOS and the LANG of the terminal. The --
 

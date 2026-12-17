@@ -1,0 +1,24 @@
+
+   BROOM  · SCHIJFGEBRUIK                          GEMETEN IN 0,0S ·  SANDBOX
+
+  ~ · /System/Volumes/Data · apfs
+
+  Capaciteit      494 GB
+  Gebruikt        331 GB  alle volumes van zijn APFS-container samen
+  Vrij            163 GB  nu meteen te beschrijven (Avail in df)
+  Wisbaar         1,8 GB  macOS maakt het zelf vrij als er ruimte nodig is
+  Beschikb.       165 GB  vrij en wisbaar samen, zoals de Finder telt
+
+  LOKALE SNAPSHOTS · 3
+  ◻ 14 dec. 2026 10:05  Time Machine  2026-12-14-100512 · wisbaar
+  ◼ 14 dec. 2026 11:05  Time Machine  2026-12-14-110508 · wisbaar
+  · datum onbekend      andere        com.example.bac…p.nightly · niet wisbaar
+  Groottes: niet gegeven door macOS.
+  Het verzegelde systeem van macOS, op /, is ook een snapshot: het is macOS
+  zelf, geen ruimte om terug te krijgen, en telt hier niet mee.
+
+
+  Regels 1 tot 16 van 29. Scroll met de pijltoetsen.
+
+   space  kies   x  gekozen verwijderen   esc  terug   ?  help
+

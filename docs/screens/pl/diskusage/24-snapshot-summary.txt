@@ -1,0 +1,24 @@
+
+   BROOM  · UŻYCIE DYSKU                                GOTOWE ·  PIASKOWNICA
+
+  GOTOWE · Usunięto na stałe 1 lokalną migawkę
+
+  usunięto  14 gru 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    nie ma jej już na liście: zniknęła
+    uruchomiono: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Wolne miejsce na /System/Volumes/Data: 163 GB przed, 163 GB po. macOS nie
+  podaje, ile zajmowała migawka: różnica obejmuje wszystko, co w tym czasie
+  zapisano, a APFS może oddać miejsce nieco później.
+  Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  wstecz   ?  pomoc
+

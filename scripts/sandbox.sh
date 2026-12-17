@@ -507,13 +507,18 @@ JSON
 # What the tools of macOS would print about a volume here: Foundation's
 # capacities (total, available, available for important use: 1.8 GB
 # purgeable) and the snapshots diskutil lists, on the data volume and
-# on the system volume (/, the sealed system). broom never asks the
-# real machine about a volume from a sandbox.
+# on the system volume (/, the sealed system), what tmutil says Time
+# Machine is doing (not backing up) and which disks it backs up to
+# (none, as 'tmutil destinationinfo -X' says on a Mac without one). broom never asks the real
+# machine about a volume from a sandbox, and removes a snapshot there
+# from this list only: the removal log of the sandbox says which went.
 cat > "$ROOT/volume.json" <<'JSON'
 {
   "capacities": "494384795648 163000000000 164800000000",
   "snapshots": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>Snapshots</key><array><dict><key>Purgeable</key><true/><key>SnapshotName</key><string>com.apple.TimeMachine.2026-12-14-100512.local</string><key>SnapshotUUID</key><string>5B0F8C2E-1D2A-4C1B-9E55-0A1B2C3D4E01</string></dict><dict><key>Purgeable</key><true/><key>SnapshotName</key><string>com.apple.TimeMachine.2026-12-14-110508.local</string><key>SnapshotUUID</key><string>5B0F8C2E-1D2A-4C1B-9E55-0A1B2C3D4E02</string></dict><dict><key>Purgeable</key><false/><key>SnapshotName</key><string>com.example.backup.nightly</string><key>SnapshotUUID</key><string>5B0F8C2E-1D2A-4C1B-9E55-0A1B2C3D4E03</string></dict></array></dict></plist>",
-  "system_snapshots": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>Snapshots</key><array><dict><key>Purgeable</key><false/><key>SnapshotName</key><string>com.apple.os.update-5EAEB3CC027918533FF72C50AB959F1FB19B7F17D4D1B9C09329E5C04E193F54</string><key>SnapshotUUID</key><string>5B0F8C2E-1D2A-4C1B-9E55-0A1B2C3D4E04</string></dict></array></dict></plist>"
+  "system_snapshots": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>Snapshots</key><array><dict><key>Purgeable</key><false/><key>SnapshotName</key><string>com.apple.os.update-5EAEB3CC027918533FF72C50AB959F1FB19B7F17D4D1B9C09329E5C04E193F54</string><key>SnapshotUUID</key><string>5B0F8C2E-1D2A-4C1B-9E55-0A1B2C3D4E04</string></dict></array></dict></plist>",
+  "backup_status": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>ClientID</key><string>com.apple.backupd</string><key>Percent</key><real>-1</real><key>Running</key><false/></dict></plist>",
+  "destinations": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict></dict></plist>"
 }
 JSON
 

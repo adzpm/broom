@@ -1,0 +1,24 @@
+
+   BROOM  · DISKANVÄNDNING                               BEKRÄFTA ·  SANDLÅDA
+
+  TA BORT 1 LOKAL ÖGONBLICKSBILD PERMANENT
+  Den hamnar inte i Papperskorgen, och broom undo kan inte ta tillbaka den:
+  filer som ändrats eller raderats sedan det ögonblicket kan då inte längre
+  återställas från den.
+  Ingen Time Machine-skiva är inställd.
+  Sandlåda: tmutil simuleras, och ingen ögonblicksbild på den här datorn rörs.
+
+  14 dec. 2026 10:05  på /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Varje kommando skrivs i loggen innan det körs.
+
+  ┌───────────────┐   ┌────────────────┐
+  │ y  TA BORT NU │   │ n  GÅ TILLBAKA │
+  └───────────────┘   └────────────────┘
+
+
+
+
+   y  ja, ta bort   n/esc  gå tillbaka   ?  hjälp
+

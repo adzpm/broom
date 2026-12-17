@@ -47,7 +47,7 @@ broom
   Trash.
 - **[Disk usage](docs/DISK-USAGE.md)**: where the space went, folder by
   folder, and what of it macOS frees by itself: purgeable space and local
-  Time Machine snapshots.
+  Time Machine snapshots, which you can remove one by one.
 - **[Startup items](docs/STARTUP.md)**: launch agents and login items,
   disabled or removed.
 - **[Application updates](docs/UPDATES.md)**: which applications have a
@@ -98,11 +98,13 @@ Settings and the configuration file:
 - **What does not come back goes to the Trash.** Only data that
   regenerates by itself (caches, logs) is removed for good; everything
   else, from duplicates to applications and their leftovers, is moved to
-  the Trash. One exception: Docker images and build cache live inside
-  Docker and cannot go to the Trash. broom has the Docker daemon of this
-  Mac remove them (only what a build or a pull makes again), shows the
-  exact requests first, and says that `broom undo` cannot bring them
-  back.
+  the Trash. Two things cannot go to the Trash, and for them the
+  confirmation says first that `broom undo` cannot bring them back:
+  Docker images and build cache, which live inside Docker (broom has the
+  Docker daemon of this Mac remove only what a build or a pull makes
+  again, and shows the exact requests first); and a local Time Machine
+  snapshot, a moment the Mac can be restored to, which broom removes
+  with tmutil only when you select it in Disk usage.
 - **Undo.** `broom undo` puts back what broom moved to the Trash, to the
   path it came from (Finder's "Put Back" does not know it). See
   [Undo](docs/UNDO.md).

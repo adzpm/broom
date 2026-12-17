@@ -1,0 +1,24 @@
+
+   BROOM  · ディスク使用量                             完了 ·  サンドボックス
+
+  完了 · ローカルスナップショット 1 件を完全に削除しました
+
+  削除  2026年12月14日 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    一覧にもうありません。削除されました
+    実行しました: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  /System/Volumes/Data の空き容量: 前 163 GB、後 163
+  GB。スナップショットの占めていた量は macOS
+  が示しません。差にはその間に書き込まれたすべてが含まれ、APFS
+  が容量を少し後で戻すこともあります。
+  ログ: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+   enter  戻る   ?  ヘルプ
+

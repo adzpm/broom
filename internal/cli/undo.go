@@ -238,6 +238,10 @@ func undoLast(s session, o history.Overview) (*choice, error) {
 	switch {
 	case o.Newest.ID == "":
 		return nil, fmt.Errorf("%w: broom has not moved anything to the Trash", ErrNothingToRestore)
+	case !o.Newest.Trashed && o.Newest.Snapshots:
+		return nil, fmt.Errorf("%w: the most recent run (%s, %s) removed local snapshots for good, which nothing "+
+			"can bring back, and moved nothing to the Trash; 'broom undo' lists the older runs, and --run restores "+
+			"one of them", ErrNothingToRestore, history.When(s.env, o.Newest.Time), o.Newest.ID)
 	case !o.Newest.Trashed:
 		return nil, fmt.Errorf("%w: the most recent run (%s, %s) removed entries permanently and moved nothing "+
 			"to the Trash; 'broom undo' lists the older runs, and --run restores one of them",
@@ -328,6 +332,30 @@ func (a *App) undoList(ctx context.Context, s session, o history.Overview, opts 
 	return ofRun(runs[n-1]), nil
 }
 
+// undoSnapshotsText lists the local snapshots runs removed: for good,
+// so that nobody takes them for something undo brings back.
+func (a *App) undoSnapshotsText(s session, snaps []safedelete.RemovedSnapshot) {
+	if len(snaps) == 0 {
+		return
+	}
+
+	fmt.Fprintln(a.out, "\n"+i18n.N("cli.undo.snapshots", len(snaps)))
+
+	for _, snap := range snaps {
+		line := "  " + history.When(s.env, snap.Time) + "  " + core.Visible(snap.Name) + "  " +
+			i18n.T("diskusage.snap_on", "volume", core.Visible(snap.Volume))
+
+		switch {
+		case snap.Unfinished:
+			line += "  (" + i18n.T("cli.undo.snapshot_unfinished") + ")"
+		case snap.Failed:
+			line += "  (" + i18n.T("cli.undo.snapshot_failed") + ")"
+		}
+
+		fmt.Fprintln(a.out, line)
+	}
+}
+
 func (a *App) undoListText(s session, o history.Overview, runs []history.Run) {
 	if len(runs) == 0 {
 		fmt.Fprintln(a.out, i18n.T("cli.undo.nothing"))
@@ -355,6 +383,8 @@ func (a *App) undoListText(s session, o history.Overview, runs []history.Run) {
 	if o.PermanentOnly > 0 {
 		fmt.Fprintln(a.out, "\n"+i18n.N("cli.undo.permanent_only", o.PermanentOnly))
 	}
+
+	a.undoSnapshotsText(s, o.Snapshots)
 
 	if o.Unread > 0 {
 		fmt.Fprintln(a.out, "\n"+i18n.N("cli.undo.unread_lines", o.Unread))
@@ -793,10 +823,31 @@ type undoRunJSON struct {
 type undoListJSON struct {
 	Runs []undoRunJSON `json:"runs"`
 	// OlderRuns counts the runs the list leaves out without --all.
-	OlderRuns         int    `json:"older_runs"`
-	PermanentOnlyRuns int    `json:"permanent_only_runs"`
-	UnreadLines       int    `json:"unread_lines"`
-	Log               string `json:"log"`
+	OlderRuns         int `json:"older_runs"`
+	PermanentOnlyRuns int `json:"permanent_only_runs"`
+	// SnapshotsRemoved lists the local snapshots runs removed: for
+	// good, never restorable.
+	SnapshotsRemoved []snapshotJSON `json:"snapshots_removed"`
+	UnreadLines      int            `json:"unread_lines"`
+	Log              string         `json:"log"`
+}
+
+// snapshotJSON is a local snapshot a run removed for good.
+type snapshotJSON struct {
+	Run     string    `json:"run"`
+	Seq     int       `json:"seq"`
+	Time    time.Time `json:"time"`
+	Module  string    `json:"module"`
+	Name    string    `json:"name"`
+	Volume  string    `json:"volume"`
+	Command []string  `json:"command"`
+	// Restorable is always false: a snapshot does not go to the Trash.
+	Restorable bool `json:"restorable"`
+	// Unfinished: the log has the line written before the command and
+	// no outcome; Failed: the command did not end well. Either way it
+	// may or may not be gone.
+	Unfinished bool `json:"unfinished"`
+	Failed     bool `json:"failed"`
 }
 
 // undoResultJSON is the JSON output of undo with a choice.
@@ -833,6 +884,14 @@ func (a *App) undoListJSON(s session, o history.Overview, runs []history.Run) er
 	out := undoListJSON{
 		Runs: make([]undoRunJSON, 0, len(runs)), OlderRuns: len(o.Runs) - len(runs),
 		PermanentOnlyRuns: o.PermanentOnly, UnreadLines: o.Unread, Log: safedelete.LogPath(s.env),
+		SnapshotsRemoved: make([]snapshotJSON, 0, len(o.Snapshots)),
+	}
+
+	for _, snap := range o.Snapshots {
+		out.SnapshotsRemoved = append(out.SnapshotsRemoved, snapshotJSON{
+			Run: snap.Run, Seq: snap.Seq, Time: snap.Time, Module: snap.Module, Name: snap.Name,
+			Volume: snap.Volume, Command: snap.Command, Unfinished: snap.Unfinished, Failed: snap.Failed,
+		})
 	}
 
 	for _, run := range runs {

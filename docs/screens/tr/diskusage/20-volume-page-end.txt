@@ -1,24 +1,24 @@
 
    BROOM  · DİSK KULLANIMI             0,0 SN İÇİNDE ÖLÇÜLDÜ ·  KORUMALI ALAN
 
-  tarih bilinmiyor   diğer         com.example.backup.nightly · boşaltılamaz
+  ◻ 14 Ara 2026 11:05  Time Machine  2026-12-14-110508 · boşaltılabilir
+  · tarih bilinmiyor   diğer         com.example.backup.nightly · boşaltılamaz
   Boyutlar: macOS bildirmiyor.
   macOS'in / üzerindeki mühürlü sistemi de bir anlık görüntüdür: macOS'in
   kendisidir, geri alınacak bir alan değildir ve burada sayılmaz.
 
   ALANI GERİ ALMAK
-  broom anlık görüntü silmez. Siz Terminal'de, yönetici hakları olmadan
-  silebilirsiniz:
-    tmutil deletelocalsnapshots 2026-12-14-100512
-      o tarihli Time Machine anlık görüntülerini tüm disklerde siler
+  Bir Time Machine anlık görüntüsünü boşlukla seçin ve kalıcı olarak kaldırmak
+  için x'e basın: broom onu gösterir ve önce sorar. Komut satırından:
+    broom clean --module diskusage --snapshot 2026-12-14-100512
+      o anlık görüntüyü kalıcı olarak kaldırır: Çöp Sepeti'ne gitmez
+  Ya da Terminal'de, yönetici hakları olmadan:
     tmutil thinlocalsnapshots / 10000000000 4
       10 GB'a kadar yer açmak için Time Machine anlık görüntülerini siler
   Silinen bir anlık görüntü, Time Machine'in artık geri yükleyemeyeceği bir
   andır.
-  Time Machine'e ait olmayan anlık görüntüler macOS'in ya da başka bir
-  uygulamanındır: tmutil onları silmez.
 
-  30 satırdan 13–28. Ok tuşlarıyla kaydırın.
+  31 satırdan 12–27. Ok tuşlarıyla kaydırın.
 
-   esc  geri   ?  yardım
+   space  seç   x  seçilenleri kaldır   esc  geri   ?  yardım
 

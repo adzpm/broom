@@ -10,15 +10,15 @@
   Dostępne       165 GB  wolne i do zwolnienia razem, jak liczy Finder
 
   LOKALNE MIGAWKI · 3
-  14 gru 2026 10:05  Time Machine  do zwolnienia
-  14 gru 2026 11:05  Time Machine  do zwolnienia
-  data nieznana      inna          com.example.back…ightly · nie do zwolnienia
+  ◻ 14 gru 2026 10:05  Time Machine  2026-12-14-100512 · do zwolnienia
+  ◻ 14 gru 2026 11:05  Time Machine  2026-12-14-110508 · do zwolnienia
+  · data nieznana      inna          com.example.back…htly · nie do zwolnienia
   Rozmiary: macOS ich nie podaje.
   Zapieczętowany system macOS na / też jest migawką: to sam macOS, nie miejsce
   do odzyskania, i nie jest tu liczony.
 
 
-  Wiersze od 1 do 16 z 27. Przewijaj strzałkami.
+  Wiersze od 1 do 16 z 28. Przewijaj strzałkami.
 
-   esc  wstecz   ?  pomoc
+   space  wybierz   x  usuń zaznaczone   esc  wstecz   ?  pomoc
 

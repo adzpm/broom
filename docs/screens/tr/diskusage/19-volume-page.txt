@@ -11,14 +11,14 @@
                           gibi
 
   YEREL ANLIK GÖRÜNTÜLER · 3
-  14 Ara 2026 10:05  Time Machine  boşaltılabilir
-  14 Ara 2026 11:05  Time Machine  boşaltılabilir
-  tarih bilinmiyor   diğer         com.example.backup.nightly · boşaltılamaz
+  ◻ 14 Ara 2026 10:05  Time Machine  2026-12-14-100512 · boşaltılabilir
+  ◻ 14 Ara 2026 11:05  Time Machine  2026-12-14-110508 · boşaltılabilir
+  · tarih bilinmiyor   diğer         com.example.backup.nightly · boşaltılamaz
   Boyutlar: macOS bildirmiyor.
   macOS'in / üzerindeki mühürlü sistemi de bir anlık görüntüdür: macOS'in
   kendisidir, geri alınacak bir alan değildir ve burada sayılmaz.
 
-  30 satırdan 1–16. Ok tuşlarıyla kaydırın.
+  31 satırdan 1–16. Ok tuşlarıyla kaydırın.
 
-   esc  geri   ?  yardım
+   space  seç   x  seçilenleri kaldır   esc  geri   ?  yardım
 

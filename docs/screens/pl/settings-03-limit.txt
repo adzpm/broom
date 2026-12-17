@@ -11,7 +11,7 @@
     Stare pliki: co najmniej   10 MB
     Duplikaty: co najmniej     1,0 MB
     Wykluczenia                0 ścieżek
-    Reguły                     87 z 87 włączonych
+    Reguły                     88 z 88 włączonych
 
   pliki o co najmniej takim rozmiarze są duże. Domyślnie: 100 MB. Rozmiary
   takie jak 100MB lub 1.5GB, wiek taki jak 1y, 18m (miesiące), 6w lub 90d.

@@ -1,0 +1,24 @@
+
+   BROOM  · DISKANVÄNDNING                                  KLART ·  SANDLÅDA
+
+  KLART · 1 lokal ögonblicksbild borttagen permanent
+
+  borttagen  14 dec. 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    listas inte längre: den är borta
+    kördes: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Ledigt utrymme på /System/Volumes/Data: 163 GB före, 163 GB efter. macOS
+  säger inte hur mycket en ögonblicksbild tog: skillnaden räknar allt annat
+  som skrevs under tiden, och APFS kan ge tillbaka utrymme lite senare.
+  Logg: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  tillbaka   ?  hjälp
+

@@ -10,6 +10,7 @@ import (
 	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/history"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
@@ -153,7 +154,7 @@ func (s *Screen) Keys() [][]key.Binding {
 	case stateLoading:
 		return [][]key.Binding{{s.keys.Back}}
 	case stateReview:
-		if len(s.overview.Runs) == 0 {
+		if s.empty() {
 			return [][]key.Binding{{s.keys.Reload, s.keys.Back}}
 		}
 
@@ -486,7 +487,30 @@ func (s *Screen) nodes() []*ui.Node {
 		roots = append(roots, gone)
 	}
 
+	// Local snapshots went for good as well, and nothing brings them
+	// back: listed so, with no size, since nobody measured one.
+	if len(s.overview.Snapshots) > 0 {
+		snaps := &ui.Node{Label: i18n.T("undo.snapshots_removed"), Badge: "cannot be restored", Tone: ui.ToneMuted}
+
+		for i := range s.overview.Snapshots {
+			snap := &s.overview.Snapshots[i]
+
+			snaps.Children = append(snaps.Children, &ui.Node{
+				Label: ui.FitMiddle(core.Visible(snap.Name), labelWidth), Search: snap.Name,
+				Data: snap, Disabled: true, NoSize: true,
+			})
+		}
+
+		roots = append(roots, snaps)
+	}
+
 	return roots
+}
+
+// empty reports whether the log holds nothing to list: no run that
+// trashed, and no snapshot that was removed.
+func (s *Screen) empty() bool {
+	return len(s.overview.Runs) == 0 && len(s.overview.Snapshots) == 0
 }
 
 func (s *Screen) runLabel(run *history.Run) string {

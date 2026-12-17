@@ -49,7 +49,15 @@ func TestTheRuleOnlyEverTrashes(t *testing.T) {
 	e := envtest.New(t)
 	rules := Module{}.Rules(e)
 
-	require.Len(t, rules, 1)
+	require.Len(t, rules, 2)
+
+	// The other rule removes snapshots, and covers no file: the engine
+	// refuses anything handed to it under a rule without roots.
+	snap := rules[1]
+	assert.Equal(t, RuleSnapshots, snap.ID)
+	assert.Empty(t, snap.Roots, "no file goes under the rule of snapshots")
+	assert.Equal(t, core.RiskCaution, snap.Risk, "never preselected")
+	assert.Contains(t, snap.Caution, "broom undo' cannot bring it back")
 
 	r := rules[0]
 	assert.Equal(t, RuleTrash, r.ID)

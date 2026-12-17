@@ -10,15 +10,15 @@
   Disponible      165 GB  libre y purgable juntos, como cuenta Finder
 
   INSTANTÁNEAS LOCALES · 3
-  14 dic 2026 10:05  Time Machine  purgable
-  14 dic 2026 11:05  Time Machine  purgable
-  fecha desconocida  otra          com.example.backup.nightly · no purgable
+  ◻ 14 dic 2026 10:05  Time Machine  2026-12-14-100512 · purgable
+  ◻ 14 dic 2026 11:05  Time Machine  2026-12-14-110508 · purgable
+  · fecha desconocida  otra          com.example.backup.nightly · no purgable
   Tamaños: macOS no los indica.
   El sistema sellado de macOS, en /, también es una instantánea: es el propio
   macOS, no espacio que recuperar, y aquí no se cuenta.
 
 
-  Líneas 1 a 16 de 28. Usa las flechas.
+  Líneas 1 a 16 de 30. Usa las flechas.
 
-   esc  atrás   ?  ayuda
+   space  elegir   x  eliminar lo elegido   esc  atrás   ?  ayuda
 

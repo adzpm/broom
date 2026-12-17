@@ -11,7 +11,7 @@
     Régi fájlok: legalább                 10 MB
     Duplikátumok: legalább                1,0 MB
     Kivételek                             0 útvonal
-    Szabályok                             87 közül 87 be van kapcsolva
+    Szabályok                             88 közül 88 be van kapcsolva
 
   Az automatikus mozgás a terminálban van, kivéve ha a macOS Kisegítő lehetőségek beállításai között be van kapcsolva
   a Mozgás csökkentése. A BROOM_REDUCED_MOTION=1 mindig leállít minden mozgást.

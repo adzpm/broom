@@ -11,7 +11,7 @@
     Gamla filer: minst      10 MB
     Dubbletter: minst       1,0 MB
     Undantag                0 sökvägar
-    Regler                  87 av 87 på
+    Regler                  88 av 88 på
 
   Automatiskt följer språket i macOS och LANG i terminalen. Alternativet --
   lang och BROOM_LANG går före den här inställningen.

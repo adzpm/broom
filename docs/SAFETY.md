@@ -82,9 +82,11 @@ and the command to remove it yourself. Switched off
 
 Docker's images and records of its build cache are not files of this Mac
 broom can move to the Trash. The Docker daemon that keeps them removes
-them, and nothing brings them back: this is the one exception to "what
-does not come back goes to the Trash", and it is written into the
-confirmation, above the exact requests. It is held to what a build or a
+them, and nothing brings them back: this is one of the two exceptions
+to "what does not come back goes to the Trash" (the other is a local
+Time Machine snapshot you select, see
+[Local Time Machine snapshots](#local-time-machine-snapshots)), and it
+is written into the confirmation, above the exact requests. It is held to what a build or a
 pull makes again; what holds data (stopped containers, volumes) is
 listed and never removed, and simulator runtimes are listed only.
 
@@ -125,6 +127,42 @@ when simctl's own idea of where the device keeps its data is exactly the
 folder that moved and nothing is there any more: simctl deletes what it
 finds there for good. See [Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md).
 
+## Local Time Machine snapshots
+
+The other exception to "what does not come back goes to the Trash": a
+local Time Machine snapshot is not a file, the engine never removes
+one, and it cannot go to the Trash. Unlike caches and logs, it does not
+grow back by itself: it is a moment your Mac can be restored to. It goes only when you select it on the page of a
+volume in Disk usage, or name it by its date with `broom clean --module
+diskusage --snapshot <date>`, and it is fenced the way a launchctl
+command is:
+
+- only a snapshot named exactly as Time Machine names it is offered;
+  the sealed system of macOS, the snapshots of updates and those of
+  other applications never are;
+- the confirmation says, in those words, that it does not go to the
+  Trash and `broom undo` cannot bring it back, and of a backup elsewhere
+  only what broom established: that no Time Machine disk is set up, or
+  that it has not checked whether a backup holds these moments; the
+  answer taken without a word is no;
+- the command is `tmutil deletelocalsnapshots <date>`, one per snapshot,
+  shown in the confirmation and run as shown; a test holds tmutil to
+  that form and the date to the form of a Time Machine date, so that no
+  mount point and no thinning ever reaches it;
+- tmutil takes the date on every mounted disk, so a date any other
+  mounted volume has a snapshot of is refused, whatever its UUID;
+- a volume at or below an excluded path keeps its snapshots;
+- right before each command broom looks again: still listed, still Time
+  Machine's, no backup running, nothing restoring from Time Machine, not
+  mounted; what cannot be read keeps the snapshot;
+- every command is written to the removal log before and after, and
+  one that cannot be written does not run; once started it is let
+  finish (the terminal's Ctrl-C does not reach it), and what became of
+  the snapshot is what the list read afterwards says;
+- the rule `diskusage-snapshots` can be switched off like any other.
+
+See [Removing snapshots](DISK-USAGE.md#removing-snapshots).
+
 Every removal is recorded in `~/Library/Logs/broom/removals.jsonl`, with
 the original path and, for what went to the Trash, the exact path it has
 there. A line is written before an entry is touched and another after; if
@@ -138,5 +176,6 @@ anything.
 
 In the interface the confirmation names every entry that is about to go,
 and every command that is about to run.
+
 
 More in [ARCHITECTURE.md](ARCHITECTURE.md).

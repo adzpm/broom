@@ -3,6 +3,7 @@ package diskusage
 import (
 	"context"
 	"path/filepath"
+	"slices"
 	"time"
 
 	"charm.land/bubbles/v2/key"
@@ -55,6 +56,8 @@ type keyMap struct {
 	Up, Down, PageUp, PageDown, Top, Bottom key.Binding
 	Open, Parent, Sort, Rescan, Trash       key.Binding
 	Other, Back, Stop, Scan, Volume         key.Binding
+	// On the page of a volume: select a snapshot, remove the selected.
+	Select, Discard key.Binding
 }
 
 func defaultKeys() keyMap {
@@ -75,6 +78,8 @@ func defaultKeys() keyMap {
 		Stop:     key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.stop"))),
 		Scan:     key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", i18n.T("keys.measure"))),
 		Volume:   key.NewBinding(key.WithKeys("v"), key.WithHelp("v", i18n.T("keys.volume"))),
+		Select:   key.NewBinding(key.WithKeys("space"), key.WithHelp("space", i18n.T("keys.select"))),
+		Discard:  key.NewBinding(key.WithKeys("x"), key.WithHelp("x", i18n.T("keys.remove_selected"))),
 	}
 }
 
@@ -130,6 +135,15 @@ type Screen struct {
 	pending Row
 	parent  *Dir
 
+	// Removing snapshots, on the page of the volume: the Time Machine
+	// snapshot under the cursor (an index into removable), those
+	// selected by key (see snapKey), whether the page follows the
+	// cursor, and the removal under way.
+	snapCursor  int
+	snapChecked map[string]bool
+	snapFollow  bool
+	snaps       *snapFlow
+
 	// The cursor's bands, gliding between rows: of the folder, and of
 	// the places to choose from.
 	band, pickBand ui.Glide
@@ -143,7 +157,8 @@ func newScreen(deps ui.Deps) *Screen {
 		spin:  ui.NewSpinner(ui.NewTheme(deps.Dark)),
 		band:  ui.NewGlide(),
 
-		pickBand: ui.NewGlide(),
+		pickBand:    ui.NewGlide(),
+		snapChecked: make(map[string]bool),
 	}
 }
 
@@ -160,12 +175,17 @@ func (s *Screen) Title() string { return title }
 // Capturing reports text input; the view takes none.
 func (s *Screen) Capturing() bool { return s.child != nil && s.child.Capturing() }
 
-// Busy reports whether an entry is being moved right now.
-func (s *Screen) Busy() bool { return s.child != nil && s.child.Busy() }
+// Busy reports whether an entry is being moved, or a snapshot removed,
+// right now.
+func (s *Screen) Busy() bool {
+	return s.child != nil && s.child.Busy() || s.snaps != nil && s.snaps.Busy()
+}
 
 // Status describes the state for the masthead.
 func (s *Screen) Status() string {
 	switch {
+	case s.snaps != nil:
+		return s.snaps.Status()
 	case s.child != nil:
 		return s.child.Status()
 	case s.state == stateScanning:
@@ -182,12 +202,16 @@ func (s *Screen) Keys() [][]key.Binding {
 	k := s.keys
 
 	switch {
+	case s.snaps != nil:
+		return s.snaps.Keys()
 	case s.child != nil:
 		return s.child.Keys()
 	case s.state == statePick:
 		return [][]key.Binding{{k.Scan, k.Back}, {k.Up, k.Down}}
 	case s.state == stateScanning:
 		return [][]key.Binding{{k.Stop}}
+	case s.state == stateVolume && len(s.removable()) > 0:
+		return [][]key.Binding{{k.Select, k.Discard, k.Back}, {k.Up, k.Down}, {k.Rescan}}
 	case s.state == stateVolume:
 		return [][]key.Binding{{k.Back}, {k.Up, k.Down}, {k.Rescan}}
 	case s.width >= wideKeys:
@@ -218,10 +242,8 @@ func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 		s.theme = ui.NewTheme(bg.IsDark())
 	}
 
-	if _, ok := msg.(childClosedMsg); ok {
-		s.closeChild()
-
-		return s, nil
+	if handled, cmd := s.snapMsg(msg); handled {
+		return s, cmd
 	}
 
 	if s.child != nil {
@@ -263,6 +285,33 @@ func (s *Screen) Update(msg tea.Msg) (ui.Screen, tea.Cmd) {
 	}
 
 	return s, nil
+}
+
+// snapMsg takes the end of the confirmation flow of the Trash, and the
+// messages of a removal of snapshots while one is open: everything but
+// what macOS says of the volume, which still reaches the page below.
+func (s *Screen) snapMsg(msg tea.Msg) (bool, tea.Cmd) {
+	if _, ok := msg.(childClosedMsg); ok {
+		s.closeChild()
+
+		return true, nil
+	}
+
+	if closed, ok := msg.(snapClosedMsg); ok {
+		return true, s.closeSnaps(closed.ran)
+	}
+
+	if s.snaps == nil {
+		return false, nil
+	}
+
+	if answer, ok := msg.(volumeMsg); ok {
+		s.answered(answer)
+
+		return true, nil
+	}
+
+	return true, s.snaps.Update(msg)
 }
 
 // relay passes on the commands of the confirmation flow, and turns its
@@ -344,9 +393,30 @@ func (s *Screen) measureAgain() tea.Cmd {
 	return cmd
 }
 
-// sync shows what is known of the volume of the result on screen.
+// sync shows what is known of the volume of the result on screen. A
+// snapshot no longer listed is no longer selected, and the cursor
+// stays on the list.
 func (s *Screen) sync() {
 	s.space = s.q.space()
+
+	if s.snapChecked == nil {
+		s.snapChecked = make(map[string]bool)
+	}
+
+	offered := s.removable()
+	listed := make(map[string]bool, len(offered))
+
+	for _, snap := range offered {
+		listed[snapKey(snap)] = true
+	}
+
+	for k := range s.snapChecked {
+		if !listed[k] {
+			delete(s.snapChecked, k)
+		}
+	}
+
+	s.snapCursor = min(max(s.snapCursor, 0), max(len(offered)-1, 0))
 }
 
 // leave closes the view: what is still asked of macOS is given up.
@@ -473,13 +543,34 @@ func (s *Screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 	return s, nil
 }
 
-// volumeKey scrolls the volume page, and leaves it.
+// volumeKey scrolls the volume page, and leaves it. Where the page
+// lists Time Machine snapshots, the arrows move the cursor over them
+// (and scroll on past the first and the last), space selects the one
+// under the cursor, and x removes those selected, after a look and a
+// confirmation.
 func (s *Screen) volumeKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
+	offered := s.removable()
+	s.message = ""
+
 	switch {
+	case key.Matches(msg, s.keys.Up) && len(offered) > 0 && s.snapCursor > 0:
+		s.snapCursor--
+		s.snapFollow = true
+	case key.Matches(msg, s.keys.Down) && len(offered) > 0 && s.snapCursor < len(offered)-1:
+		s.snapCursor++
+		s.snapFollow = true
 	case key.Matches(msg, s.keys.Up):
 		s.pageTop = max(s.pageTop-1, 0)
+		s.snapFollow = false
 	case key.Matches(msg, s.keys.Down):
 		s.pageTop++
+		s.snapFollow = false
+	case key.Matches(msg, s.keys.Select) && len(offered) > 0:
+		k := snapKey(offered[min(s.snapCursor, len(offered)-1)])
+		s.snapChecked[k] = !s.snapChecked[k]
+		s.snapFollow = true
+	case key.Matches(msg, s.keys.Discard) && len(offered) > 0:
+		return s, s.removeSnapshots()
 	case key.Matches(msg, s.keys.Back, s.keys.Volume):
 		s.state = stateBrowse
 	case key.Matches(msg, s.keys.Rescan):
@@ -488,6 +579,106 @@ func (s *Screen) volumeKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 	}
 
 	return s, nil
+}
+
+// removable are the snapshots the page offers for removal: Time
+// Machine's, named exactly as Time Machine names them, of the volume on
+// screen, on no volume the configuration excludes, and of no moment
+// another mounted volume has a snapshot of. The sealed system, updates
+// and other applications' are listed and never offered.
+func (s *Screen) removable() []Snapshot {
+	if !s.volKnown || !s.vol.APFS() || s.space.Asking || !s.space.SnapshotsKnown {
+		return nil
+	}
+
+	var out []Snapshot
+
+	for _, snap := range s.space.Snapshots {
+		if ok, _ := s.offer(snap); ok {
+			out = append(out, snap)
+		}
+	}
+
+	return out
+}
+
+// offer says whether the page offers a snapshot, and why not for a
+// Time Machine snapshot it keeps: the volume is excluded, or tmutil
+// would take a snapshot of another volume with it. The second look
+// before the command asks all of it again.
+func (s *Screen) offer(snap Snapshot) (bool, string) {
+	if !Removable(snap) {
+		return false, ""
+	}
+
+	if s.deps.Config.Excludes(snap.Volume) {
+		return false, i18n.T("diskusage.snap_not_offered_excluded", "volume", core.Visible(snap.Volume))
+	}
+
+	all := slices.Concat(s.space.Snapshots, s.space.Others)
+	if other, ok := collision(snap.Volume, TimeMachineDate(snap), all); ok {
+		return false, i18n.T("diskusage.snap_not_offered_same", "volume", core.Visible(other.Volume))
+	}
+
+	return true, ""
+}
+
+// snapKey tells a snapshot apart from every other: its volume and its
+// name.
+func snapKey(snap Snapshot) string { return snap.Volume + "\x00" + snap.Name }
+
+// selectedSnapshots are the snapshots selected that the page still
+// offers, in the order of the page. Nothing is ever selected for the
+// user.
+func (s *Screen) selectedSnapshots() []Snapshot {
+	var out []Snapshot
+
+	for _, snap := range s.removable() {
+		if s.snapChecked[snapKey(snap)] {
+			out = append(out, snap)
+		}
+	}
+
+	return out
+}
+
+// removeSnapshots opens the removal of the snapshots selected: they are
+// looked at again, and the confirmation names each with its command.
+func (s *Screen) removeSnapshots() tea.Cmd {
+	chosen := s.selectedSnapshots()
+	if len(chosen) == 0 {
+		s.say(toneMuted, i18n.T("diskusage.snap_select_first"))
+
+		return nil
+	}
+
+	var cmd tea.Cmd
+
+	s.snaps, cmd = newSnapFlow(s.deps, s.theme, chosen)
+
+	return cmd
+}
+
+// closeSnaps goes back to the page of the volume. When a command ran,
+// the volume has changed: its totals are read again, macOS is asked
+// again, and what was selected is forgotten.
+func (s *Screen) closeSnaps(ran bool) tea.Cmd {
+	s.snaps = nil
+
+	if !ran {
+		return nil
+	}
+
+	clear(s.snapChecked)
+
+	if vol, err := VolumeOf(s.res.Path); err == nil {
+		s.vol, s.volKnown = vol, true
+	}
+
+	cmd := s.q.renew(s.deps.Env)
+	s.sync()
+
+	return cmd
 }
 
 func (s *Screen) pickKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
@@ -539,7 +730,7 @@ func (s *Screen) browseKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 	case key.Matches(msg, k.Rescan):
 		return s, s.measureAgain()
 	case key.Matches(msg, k.Volume):
-		s.state, s.pageTop = stateVolume, 0
+		s.state, s.pageTop, s.snapFollow = stateVolume, 0, false
 	case key.Matches(msg, k.Trash):
 		return s, s.trash()
 	case key.Matches(msg, k.Other):

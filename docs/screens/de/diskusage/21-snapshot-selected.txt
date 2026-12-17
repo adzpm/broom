@@ -1,0 +1,24 @@
+
+   BROOM  · FESTPLATTENBELEGUNG                  GEMESSEN IN 0,0 S ·  SANDBOX
+
+  ~ · /System/Volumes/Data · apfs
+
+  Kapazität      494 GB
+  Belegt         331 GB  alle Volumes seines APFS-Containers zusammen
+  Frei           163 GB  sofort beschreibbar (Avail in df)
+  Löschbar       1,8 GB  macOS gibt ihn selbst frei, wenn Platz gebraucht wird
+  Verfügbar      165 GB  frei und löschbar zusammen, wie der Finder zählt
+
+  LOKALE SCHNAPPSCHÜSSE · 3
+  ◻ 14. Dez. 2026 10:05  Time Machine  2026-12-14-100512 · löschbar
+  ◼ 14. Dez. 2026 11:05  Time Machine  2026-12-14-110508 · löschbar
+  · Datum unbekannt      andere        com.example.bac…ightly · nicht löschbar
+  Größen: von macOS nicht angegeben.
+  Das versiegelte System von macOS auf / ist ebenfalls ein Schnappschuss: Es
+  ist macOS selbst, kein Platz zum Zurückholen, und wird hier nicht
+  mitgezählt.
+
+  Zeilen 1 bis 16 von 31. Mit den Pfeiltasten blättern.
+
+   space  wählen   x  Auswahl entfernen   esc  zurück   ?  Hilfe
+

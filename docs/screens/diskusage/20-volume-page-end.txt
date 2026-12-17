@@ -1,24 +1,24 @@
 
    BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
-  date unknown       other         com.example.backup.nightly · not purgeable
+  · date unknown       other         com.example.back….nightly · not purgeable
   Sizes: not reported by macOS.
   The sealed system of macOS, on /, is a snapshot as well: it is macOS itself,
   not space to get back, and is not counted here.
 
   GETTING THE SPACE BACK
-  broom removes no snapshot. You can, in Terminal, without administrator
-  rights:
-    tmutil deletelocalsnapshots 2026-12-14-100512
-      removes the Time Machine snapshots of that date, on every disk
+  Select a Time Machine snapshot with space and press x to remove it for good:
+  broom lists it and asks first. From the command line:
+    broom clean --module diskusage --snapshot 2026-12-14-100512
+      removes that snapshot for good: it does not go to the Trash
+  Or, in Terminal, without administrator rights:
     tmutil thinlocalsnapshots / 10000000000 4
       removes Time Machine snapshots to free up to 10 GB
   A removed snapshot is a moment Time Machine can no longer restore.
   Snapshots that are not Time Machine's belong to macOS or to another
   application: tmutil does not remove them.
-  macOS frees purgeable space by itself when an application needs it.
 
-  Lines 12 to 27 of 27. Scroll with the arrow keys.
+  Lines 12 to 27 of 28. Scroll with the arrow keys.
 
-   esc  back   ?  help
+   space  select   x  remove selected   esc  back   ?  help
 

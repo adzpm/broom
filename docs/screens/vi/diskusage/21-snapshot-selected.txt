@@ -1,0 +1,24 @@
+
+   BROOM  · DUNG LƯỢNG ĐĨA                    ĐÃ ĐO TRONG 0,0 GIÂY ·  HỘP CÁT
+
+  ~ · /System/Volumes/Data · apfs
+
+  Dung lượng      494 GB
+  Đã dùng         331 GB  mọi ổ đĩa trong container APFS của nó cộng lại
+  Còn trống       163 GB  có thể ghi ngay bây giờ (Avail trong df)
+  Có thể xóa      1,8 GB  macOS tự giải phóng khi cần chỗ
+  Khả dụng        165 GB  trống và có thể xóa cộng lại, như Finder tính
+
+  ẢNH CHỤP NHANH CỤC BỘ · 3
+  ◻ 14 thg 12 2026 10:05  Time Machine  2026-12-14-100512 · có thể xóa
+  ◼ 14 thg 12 2026 11:05  Time Machine  2026-12-14-110508 · có thể xóa
+  · không rõ ngày         khác          com.example.ba…nightly · không thể xóa
+  Kích thước: macOS không cho biết.
+  Hệ thống niêm phong của macOS, trên /, cũng là một ảnh chụp nhanh: đó chính
+  là macOS, không phải dung lượng để lấy lại, và không được tính ở đây.
+
+
+  Dòng 1 đến 16 trên 28. Dùng phím mũi tên để cuộn.
+
+   space  chọn   x  xóa mục đã chọn   esc  quay lại   ?  trợ giúp
+

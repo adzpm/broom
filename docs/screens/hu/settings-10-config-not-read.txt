@@ -16,7 +16,7 @@
     Régi fájlok: legalább                 10 MB
     Duplikátumok: legalább                1,0 MB
     Kivételek                             0 útvonal
-    Szabályok                             87 közül 87 be van kapcsolva
+    Szabályok                             88 közül 88 be van kapcsolva
 
   Az automatikus a macOS nyelvét és a terminál LANG értékét követi. A --lang
 

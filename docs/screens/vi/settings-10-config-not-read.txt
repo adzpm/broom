@@ -16,7 +16,7 @@
     Tệp cũ: tối thiểu                       10 MB
     Bản trùng: tối thiểu                    1,0 MB
     Loại trừ                                0 đường dẫn
-    Quy tắc                                 87/87 đang bật
+    Quy tắc                                 88/88 đang bật
 
   Tự động theo ngôn ngữ của macOS và LANG của terminal. Tùy chọn --lang và
 

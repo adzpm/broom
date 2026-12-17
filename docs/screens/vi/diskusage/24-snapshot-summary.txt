@@ -1,0 +1,24 @@
+
+   BROOM  · DUNG LƯỢNG ĐĨA                                    XONG ·  HỘP CÁT
+
+  XONG · Đã xóa vĩnh viễn 1 ảnh chụp nhanh cục bộ
+
+  đã xóa  14 thg 12 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    không còn trong danh sách: đã mất
+    đã chạy: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Dung lượng trống trên /System/Volumes/Data: 163 GB trước, 163 GB sau. macOS
+  không cho biết một ảnh chụp nhanh chiếm bao nhiêu: phần chênh lệch tính cả
+  mọi thứ được ghi trong lúc đó, và APFS có thể trả lại dung lượng muộn hơn
+  một chút.
+  Nhật ký: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+   enter  quay lại   ?  trợ giúp
+

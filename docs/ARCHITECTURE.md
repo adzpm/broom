@@ -33,6 +33,8 @@ internal/modules/dupes the duplicate finder: one copy of each set stays; own scr
 internal/modules/uninstall  the application uninstaller (rules written by its scan)
 internal/modules/startup
                        the startup items module: launch agents, login items
+internal/modules/diskusage
+                       disk usage; THE ONLY PLACE THAT REMOVES A LOCAL SNAPSHOT (tmutil.go)
 internal/modules/updates
                        the list of outdated applications; THE ONLY PLACE THAT GOES ONLINE
 internal/homebrew      reads Homebrew's Caskroom and its cask data on disk (runs no brew)
@@ -78,7 +80,7 @@ file destroys what it held: `safedelete.WriteSettings` writes it, to
 atomically and for the user alone (see [Settings](#settings)). It
 changes nothing of the engine.
 
-Running an external program is reserved the same way. Nine files may,
+Running an external program is reserved the same way. Ten files may,
 and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`),
@@ -87,13 +89,15 @@ history and cookies),
 `internal/modules/uninstall/tools.go` (`codesign`, `mdls`, `mdfind`,
 `launchctl list`, `pkgutil --pkgs`, `--pkg-info-plist` and `--files`),
 `internal/modules/diskusage/tools.go` (`osascript -l JavaScript -e`,
-which asks Foundation for the capacities of a volume, and `diskutil apfs
-listSnapshots -plist`), `internal/modules/updates/open.go` (`open`, for
+which asks Foundation for the capacities of a volume, `diskutil apfs
+listSnapshots -plist`, `tmutil status -X`, which says whether Time
+Machine is backing up, and `tmutil destinationinfo -X`, which says
+whether a Time Machine disk is set up), `internal/modules/updates/open.go` (`open`, for
 an App Store page the user asked for with a key) and
 `internal/modules/artifacts/commands.go` (`git ls-files` and `git
 check-ignore`, from the Command Line Tools, Xcode or Homebrew and never
 through the `/usr/bin/git` stub, which asks macOS to install developer
-tools; `lsof`; `open -R`), all read-only, and
+tools; `lsof`; `open -R`), all read-only,
 `internal/launchd/system.go`
 (`launchctl`, `codesign`, `dsmemberutil`, `open`), the one place that
 changes what launchd does (see
@@ -102,19 +106,30 @@ runs `xcrun` and `xcodebuild` after a confirmation, and `id -P` and `ps`
 (read-only), only the exact commands its package's `Allowed` takes (see
 [What another program removes](#what-another-program-removes)).
 `internal/docker` runs no program: it sends the Docker Engine API's
-requests over a unix socket of this Mac. The same test holds the
+requests over a unix socket of this Mac.
+`internal/modules/diskusage/tmutil.go` runs `tmutil deletelocalsnapshots
+<date>`, the one place that removes a local Time Machine snapshot the
+user chose (see [Local snapshots](#local-snapshots)). The same test holds the
 uninstaller's `launchctl` to its first argument: `list`, written out at
 the call, and nothing else; its `pkgutil` to `--pkgs`,
 `--pkg-info-plist` and `--files` (never `--forget`, which needs an
-administrator); and the disk usage module's two programs to
+administrator); and the disk usage module's programs to
 one whole command line each (`exactly`): `diskutil apfs listSnapshots
--plist <mount point>`, since diskutil can also remove a snapshot, and
+-plist <mount point>`, since diskutil can also remove a snapshot,
+`tmutil status -X` and `tmutil destinationinfo -X` in `tools.go` and
+`tmutil deletelocalsnapshots <date>`
+in `tmutil.go`, since tmutil can also thin every snapshot of a disk or
+remove them all by its mount point, and
 `osascript -l JavaScript -e capacityScript <mount point>`, the script
 being that string constant at the top of the file and no other, since
 osascript runs any script it is given. The mount point must be the
 parameter `mount` of the function, which nothing assigns to (osascript
 would take "-e<script>" there as a second script; at run time both tools
-also refuse what is not an absolute path). One argument more, a spread,
+also refuse what is not an absolute path). The date of `tmutil
+deletelocalsnapshots` must be the parameter `date` of a function that
+begins with `if !tmDate(date) { ...; return ... }` (`guarded`): only the
+exact form of a Time Machine date reaches tmutil, never a mount point.
+One argument more, a spread,
 a variable, a shadowing name or another constant in place of a word is
 a violation; a program's path constant that a local name shadows is one
 too, for every file. Every one of these tools has a limit of time;
@@ -844,7 +859,7 @@ change is two lines, one before and one after:
 |---|---|---|---|
 | a removal or a move to the Trash | `start` | `done` | `Engine.Execute` |
 | an entry put back from the Trash | `restore_start` | `restore` | `Engine.Restore` |
-| a change of system state that is not a file (a launch agent switched off or on) | `state-start` | `state-done` | `StateLog`, for `launchd.Client.Apply` |
+| a change of system state that is not a file (a launch agent switched off or on, a local snapshot removed) | `state-start` | `state-done` | `StateLog`, for `launchd.Client.Apply` and the disk usage module's removal of snapshots |
 | a request to the Docker daemon that removes (an image, a record of the build cache) or a command that follows a move (simctl forgets a device) | `state-start` | `state-done` | `Engine.Execute`, with the run and number of the item |
 
 Every item of a run gets its "after" line with the outcome; an item the
@@ -865,8 +880,10 @@ a later version is skipped and counted, not guessed at. The log is
 shared: a reader takes the events that are its own and ignores the rest,
 and never takes one for a removal or a restore, whatever fields it
 carries. The history that undo works from (`safedelete.ReadHistory`)
-reads `start`, `done` and `restore`, and skips `state-start` and
-`state-done`.
+reads `start`, `done` and `restore`, and of `state-start` and
+`state-done` only the lines whose `action` is `delete-snapshot`: a
+snapshot removed for good, which undo lists as such and never offers
+(`LoggedRun.Snapshots`). Every other state line is skipped.
 
 | Field | On | Meaning |
 |---|---|---|
@@ -875,7 +892,7 @@ reads `start`, `done` and `restore`, and skips `state-start` and
 | `run`, `seq` | every line | one `Execute` or `Restore` call, or one opened `StateLog`; and the number of the item, or of the command, in it |
 | `module` | every line | who asked (on restore lines: who had trashed the entry) |
 | `rule` | removals, restores | the rule the entry went under |
-| `path` | every line | removals and restores: the **original absolute path** of the entry; state changes: the file that defines the target, such as the property list of the agent |
+| `path` | every line | removals and restores: the **original absolute path** of the entry; state changes: the file that defines the target, such as the property list of the agent, or the mount point of the volume a snapshot was of |
 | `size`, `disposal` | removals, restores | size from the scan; `permanent` or `trash` |
 | `dev`, `ino`, `born` | removals, restores | identity of the entry, to recognize it later: device, inode and creation time in nanoseconds (device numbers of external volumes change between restarts, so compare the inode on the volume of `trash_path`, and the creation time) |
 | `result` | the "after" lines | on `done`: `removed`, `trashed`, `skipped`, `refused`, `failed`, `canceled`; on `restore`: `restored`, `skipped`, `refused`, `failed`, `canceled`; on `state-done`: `applied` or `failed` |
@@ -886,9 +903,9 @@ reads `start`, `done` and `restore`, and skips `state-start` and
 | `undo_run`, `undo_seq` | restores | the `run` and `seq` of the item that moved the entry to the Trash |
 | `restored_to` | restores | the exact path the entry was given, or is about to get: the original path, or a new name next to it when that was taken |
 | `created` | `restore` | the directories that were missing and were made for the entry |
-| `action` | state changes | what the command does: `disable`, `enable`, `bootout`, `bootstrap`; `image rm`, `build prune`, `simctl delete` |
-| `target` | state changes | what it acts on, in the tool's own words: `gui/501/com.example.agent` |
-| `command` | state changes | the exact argument vector, program first: `["launchctl","disable","gui/501/com.example.agent"]` |
+| `action` | state changes | what the command does: `disable`, `enable`, `bootout`, `bootstrap`; `image rm`, `build prune`, `simctl delete`; `delete-snapshot` |
+| `target` | state changes | what it acts on, in the tool's own words: `gui/501/com.example.agent`; the name of a snapshot, `com.apple.TimeMachine.2026-12-14-100512.local` |
+| `command` | state changes | the exact argument vector, program first: `["launchctl","disable","gui/501/com.example.agent"]`, `["tmutil","deletelocalsnapshots","2026-12-14-100512"]` |
 
 A state line has no `rule`, `size`, `disposal`, `dev`, `ino` or
 `trash_path`: it is about a service, not about an entry on disk.
@@ -902,6 +919,12 @@ is really there is decided on disk, by `ino` and `born`. An item with a
 `restore` line that says `restored` is not offered again. Entries removed
 permanently are listed as such, so that nobody looks for them in the
 Trash.
+
+A snapshot removed is gone: `broom undo` lists every `delete-snapshot`
+command that ran as removed for good, and offers nothing of it. One
+whose result is `failed` (tmutil failed, was stopped, or did not
+answer) or that has no `state-done` line is listed as one that may have
+been removed: a tmutil stopped half way has usually removed it.
 
 State changes are not undone from the log by `broom undo`: to take a
 `disable` back, run `launchctl enable <target>` and `launchctl bootstrap
@@ -1013,6 +1036,72 @@ has under the label: it must be this file.
 Removing a broken agent is two things in a fixed order: `bootout` through
 `Apply`, then the property list to the Trash through the engine; if the
 first fails, the second does not happen.
+
+### Local snapshots
+
+A local Time Machine snapshot is a moment the Mac can be restored to,
+and once it is removed it is gone: nothing puts it back. It is not a
+file, the engine is never handed one, and unlike caches and logs it
+does not grow back by itself. So it is fenced like
+a launchctl command, in the disk usage module (`snapremove.go`):
+
+- **One command, one form.** Only `tmutil.go` runs it, and only as
+  `tmutil deletelocalsnapshots <date>`, the date being exactly the form
+  Time Machine writes in a name (`2026-12-14-100512`, checked by
+  `tmDate` before anything runs, and held there by the check of the
+  engine). Never `thinlocalsnapshots`, never a mount point (which takes
+  every snapshot of a disk), never `diskutil apfs deleteSnapshot`. One
+  command per snapshot.
+- **Only Time Machine's, by the exact name.** `Removable` is
+  `com.apple.TimeMachine.<date>.local`, read back from its date and
+  compared letter for letter. The sealed system of macOS, the snapshots
+  of updates and those of other applications are listed and never
+  offered; a plan handed one anyway refuses it.
+- **The date takes every disk.** tmutil removes the Time Machine
+  snapshots of that date on every mounted disk, so the plan lists the
+  snapshots of every mounted APFS volume, and refuses a date when any
+  other volume lists a snapshot whose name holds it, whatever its UUID
+  (an `asr` copy has the names and UUIDs of its source). The page asks
+  the same of every mounted volume (`Space.Others`) and offers no box it
+  would then refuse.
+- **Exclusions hold.** A volume at or below an excluded path keeps its
+  snapshots, on the page and on the command line.
+- **Looked at twice.** When the confirmation is made and again right
+  before each command: still listed (same name, volume and UUID), still
+  Time Machine's, the rule on and the configuration read in full, no
+  backup running (`tmutil status -X`), nothing that may be restoring
+  (`tmutil`, the Time Machine browser or Migration Assistant running,
+  from the process list), not mounted (the table of mounts: the browser
+  mounts a snapshot as `<name>@<device>`, and tmutil unmounts it from
+  under whoever reads it). What cannot be read keeps the snapshot.
+- **Logged around it.** `state-start` and `state-done` with the action
+  `delete-snapshot`, through `safedelete.StateLog`; a command whose
+  start cannot be written does not run, and none runs after it; an
+  outcome that cannot be written is said.
+- **Let finish.** The snapshot is gone a second or two after tmutil
+  starts; tmutil returns 5 to 10 s later. So once started it is never
+  stopped: no cancelable context, a process group of its own (the
+  terminal's Ctrl-C goes to broom's group only), and broom waits up to
+  ten minutes, then leaves it running and reports from the list.
+- **What is gone is what is no longer listed.** After the commands the
+  snapshots are listed again, and that, not tmutil's exit status, is the
+  outcome: gone, still listed, or not checked (the list could not be
+  read, or the disk is no longer mounted), which counts as neither. The
+  free space of each volume is measured before and after and reported
+  as such, never as what a snapshot held: macOS does not say that.
+- **A backup elsewhere.** The confirmation says only what broom
+  established: no Time Machine disk is set up (`tmutil destinationinfo
+  -X`, which needs no permission), or that broom has not checked whether
+  a backup elsewhere holds these moments.
+
+A sandbox never reaches tmutil: its `volume.json` lists the snapshots,
+says what Time Machine is doing (`backup_status`), which disks it backs
+up to (`destinations`) and, optionally, the mounts, and a removal there
+only takes the snapshot out of what the sandbox lists, by its removal
+log; its tmutil answers in the real one's words and exit status. On the
+command line the module is a `module.SnapshotRemover`: `broom clean
+--module diskusage --snapshot <date>` hands it the dates named; if one
+of them cannot go, none is removed.
 
 ## Reading files nobody vouches for
 

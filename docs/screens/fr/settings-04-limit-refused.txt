@@ -11,7 +11,7 @@
     Fichiers anciens : au moins          10 Mo
     Doublons : au moins                  1,0 Mo
     Exclusions                           0 chemin
-    Règles                               87 sur 87 activées
+    Règles                               88 sur 88 activées
 
   les fichiers d'au moins cette taille sont volumineux. Par défaut : 100 MB.
   Tailles comme 100MB ou 1.5GB, âges comme 1y, 18m (mois), 6w ou 90d.

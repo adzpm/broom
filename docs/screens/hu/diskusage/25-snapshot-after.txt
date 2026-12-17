@@ -1,0 +1,24 @@
+
+   BROOM  · LEMEZHASZNÁLAT                  MEGMÉRVE 0,0 MP ALATT ·  HOMOKOZÓ
+
+  ~ · /System/Volumes/Data · apfs
+
+  Kapacitás      494 GB
+  Használt       331 GB  APFS-konténerének összes kötete együtt
+  Szabad         163 GB  most rögtön írható (Avail a df-ben)
+  Felszab.       1,8 GB  a macOS magától felszabadítja, ha hely kell
+  Elérhető       165 GB  szabad és felszabadítható együtt, ahogy a Finder
+                         számol
+
+  HELYI PILLANATKÉPEK · 2
+  ◻ 2026. dec. 14. 11:05  Time Machine  2026-12-14-110508 · felszabadítható
+  · dátum ismeretlen      egyéb         com.example.ba…y · nem felszabadítható
+  Méretek: a macOS nem adja meg.
+  A macOS lepecsételt rendszere a / köteten szintén pillanatkép: maga a macOS,
+  nem visszaszerezhető hely, és itt nem számít bele.
+
+
+  31 sorból 1–16. Görgessen a nyilakkal.
+
+   space  kijelölés   x  kijelöltek törlése   esc  vissza   ?  súgó
+

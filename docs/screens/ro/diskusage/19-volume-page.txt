@@ -10,15 +10,15 @@
   Disponibil      165 GB  liber și eliberabil la un loc, cum numără Finder
 
   INSTANTANEE LOCALE · 3
-  14 dec. 2026 10:05  Time Machine  eliberabil
-  14 dec. 2026 11:05  Time Machine  eliberabil
-  dată necunoscută    altul         com.example.backup.nightly · neeliberabil
+  ◻ 14 dec. 2026 10:05  Time Machine  2026-12-14-100512 · eliberabil
+  ◻ 14 dec. 2026 11:05  Time Machine  2026-12-14-110508 · eliberabil
+  · dată necunoscută    altul         com.example.bac…p.nightly · neeliberabil
   Dimensiuni: nu sunt raportate de macOS.
   Sistemul sigilat al macOS, pe /, este și el un instantaneu: este macOS
   însuși, nu spațiu de recuperat, și nu e numărat aici.
 
 
-  Liniile 1 până la 16 din 29. Derulează cu săgețile.
+  Liniile 1 până la 16 din 30. Derulează cu săgețile.
 
-   esc  înapoi   ?  ajutor
+   space  selectează   x  șterge selectate   esc  înapoi   ?  ajutor
 

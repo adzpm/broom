@@ -29,29 +29,49 @@ func volumeFrom(st *unix.Statfs_t) Volume {
 // included. When the table cannot be read, the entries are looked at
 // after all.
 func mountedIn(root, dir string) []string {
-	n, err := unix.Getfsstat(nil, unix.MNT_NOWAIT)
-	if err != nil || n == 0 {
-		return statVolumes(root, dir)
-	}
-
-	// Room for what is mounted between the two calls.
-	const spare = 8
-
-	mounts := make([]unix.Statfs_t, n+spare)
-
-	n, err = unix.Getfsstat(mounts, unix.MNT_NOWAIT)
-	if err != nil {
+	table, err := mountTable()
+	if err != nil || len(table) == 0 {
 		return statVolumes(root, dir)
 	}
 
 	var out []string
 
-	for i := range mounts[:n] {
-		at := unix.ByteSliceToString(mounts[i].Mntonname[:])
-		if filepath.Dir(at) == dir && at != dir {
-			out = append(out, at)
+	for _, m := range table {
+		if filepath.Dir(m.On) == dir && m.On != dir {
+			out = append(out, m.On)
 		}
 	}
 
 	return out
+}
+
+// mountTable reads every entry of the table of mounts, without waiting
+// for a volume (MNT_NOWAIT).
+func mountTable() ([]Mount, error) {
+	n, err := unix.Getfsstat(nil, unix.MNT_NOWAIT)
+	if err != nil {
+		return nil, err
+	}
+
+	// Room for what is mounted between the two calls.
+	const spare = 8
+
+	table := make([]unix.Statfs_t, n+spare)
+
+	n, err = unix.Getfsstat(table, unix.MNT_NOWAIT)
+	if err != nil {
+		return nil, err
+	}
+
+	out := make([]Mount, 0, n)
+
+	for i := range table[:n] {
+		out = append(out, Mount{
+			On:   unix.ByteSliceToString(table[i].Mntonname[:]),
+			From: unix.ByteSliceToString(table[i].Mntfromname[:]),
+			Type: unix.ByteSliceToString(table[i].Fstypename[:]),
+		})
+	}
+
+	return out, nil
 }

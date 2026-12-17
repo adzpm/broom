@@ -1,0 +1,24 @@
+
+   BROOM  · 磁盘用量                                             完成 ·  沙盒
+
+  完成 · 已永久删除 1 个本地快照
+
+  已删除  2026年12月14日 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    已不在列表中：它已被删除
+    已运行: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  /System/Volumes/Data 上的可用空间：之前 163 GB，之后 163 GB。macOS
+  不会说明快照占用了多少：差值包括期间写入的所有内容，而且 APFS
+  可能稍后才释放空间。
+  日志：~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  返回   ?  帮助
+

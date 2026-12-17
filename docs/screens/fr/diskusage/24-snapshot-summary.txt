@@ -1,0 +1,24 @@
+
+   BROOM  · UTILISATION DU DISQUE                      TERMINÉ ·  BAC À SABLE
+
+  TERMINÉ · 1 snapshot local supprimé définitivement
+
+  supprimé  14 déc. 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    n'est plus listé : il a disparu
+    exécuté: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Espace libre sur /System/Volumes/Data : 163 Go avant, 163 Go après. macOS ne
+  dit pas ce qu'occupait un snapshot : la différence compte tout ce qui a été
+  écrit entre-temps, et APFS peut rendre l'espace un peu plus tard.
+  Journal : ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  retour   ?  aide
+

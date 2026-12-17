@@ -250,7 +250,8 @@ func (a *App) Root() *cli.Command {
 					"scan found (for diskusage, an entry of the home folder or of another volume\n" +
 					"that the engine accepts); --rule and --include-running alone take nothing there.\n\n" +
 					"Removes nothing unless --yes is given or the question is answered in a terminal.",
-				Flags: append([]cli.Flag{dryRunFlag, yesFlag, ruleFlag, pathFlag, includeRunningFlag, moduleFlag},
+				Flags: append([]cli.Flag{dryRunFlag, yesFlag, ruleFlag, pathFlag, includeRunningFlag, moduleFlag,
+					snapshotFlag},
 					a.settingFlags()...),
 				Action: a.Clean,
 				// A path may contain a comma: --path values are taken

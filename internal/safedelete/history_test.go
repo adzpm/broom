@@ -1,11 +1,13 @@
 package safedelete
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -252,4 +254,60 @@ func TestHistoryIgnoresALogThatIsALink(t *testing.T) {
 
 	_, err := ReadHistory(e)
 	require.Error(t, err)
+}
+
+// A local snapshot removed is a state change: the history lists it as
+// gone for good, never as something in the Trash, and reads no other
+// state line (a launch agent switched off) as one. A command that did
+// not end well is listed as one that may have removed it.
+func TestHistoryListsTheSnapshotsRemovedForGood(t *testing.T) {
+	stamp := time.Date(2026, 12, 17, 18, 0, 0, 0, time.UTC)
+	cmd := []string{"tmutil", "deletelocalsnapshots", "2026-12-14-100512"}
+	line := func(event, action, target, result string, seq int) string {
+		rec := stateLine{
+			Version: LogVersion, Time: stamp.Format(stateTimeLayout), Event: event, Run: "snap-run", Seq: seq,
+			Module: "diskusage", Action: action, Target: target, Path: "/System/Volumes/Data", Command: cmd,
+			Result: result,
+		}
+
+		data, err := json.Marshal(rec)
+		require.NoError(t, err)
+
+		return string(data) + "\n"
+	}
+
+	const (
+		tm      = "com.apple.TimeMachine.2026-12-14-100512.local"
+		failing = "com.apple.TimeMachine.2026-12-14-110508.local"
+		cut     = "com.apple.TimeMachine.2026-12-14-120000.local"
+	)
+
+	log := line(EventStateStart, ActionDeleteSnapshot, tm, "", 0) +
+		line(EventStateDone, ActionDeleteSnapshot, tm, StateApplied, 0) +
+		line(EventStateStart, ActionDeleteSnapshot, failing, "", 1) +
+		line(EventStateDone, ActionDeleteSnapshot, failing, StateFailed, 1) +
+		line(EventStateStart, ActionDeleteSnapshot, cut, "", 2) +
+		line(EventStateStart, "bootout", "gui/501/com.example.agent", "", 3) +
+		line(EventStateDone, "bootout", "gui/501/com.example.agent", StateApplied, 3)
+
+	h, err := parseHistory(strings.NewReader(log))
+	require.NoError(t, err)
+	assert.Zero(t, h.Unread)
+	require.Len(t, h.Runs, 1)
+
+	run := h.Runs[0]
+	assert.Empty(t, run.Trashed, "a snapshot is never in the Trash")
+	assert.Empty(t, run.Removed, "and not a file removed")
+	require.Len(t, run.Snapshots, 3, "a command that ran may have removed it; launchctl is not a removal")
+
+	assert.Equal(t, tm, run.Snapshots[0].Name)
+	assert.Equal(t, "/System/Volumes/Data", run.Snapshots[0].Volume)
+	assert.Equal(t, cmd, run.Snapshots[0].Command)
+	assert.False(t, run.Snapshots[0].Unfinished || run.Snapshots[0].Failed)
+
+	assert.Equal(t, failing, run.Snapshots[1].Name)
+	assert.True(t, run.Snapshots[1].Failed, "a tmutil that did not end well has usually removed it")
+
+	assert.Equal(t, cut, run.Snapshots[2].Name)
+	assert.True(t, run.Snapshots[2].Unfinished, "started and never ended: it may be gone")
 }
