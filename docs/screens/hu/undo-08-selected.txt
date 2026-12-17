@@ -1,9 +1,9 @@
 
    BROOM  · VISSZAVONÁS                                1 FUTTATÁS ·  HOMOKOZÓ
 
-  ◼ ▾ 2026-12-14 12:00:08 · uninstall                         1 elem    4,1 MB
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall                         2 elem    4,1 MB
   ◼     /private/tmp/b…ions/Example Viewer.app                          4,1 MB
-
+  ◼     /private/tmp/b…Caskroom/example-viewer                           12 kB
 
 
 
@@ -12,13 +12,13 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   2026-12-14 12:00:08 futtatása · uninstall
-  A Kukába került: 1 elem, 4,1 MB. Még ott van: 1 elem, 4,1 MB.
+  A Kukába került: 2 elem, 4,1 MB. Még ott van: 2 elem, 4,1 MB.
   20261214T120008.000000000Z-12345
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
-   ≈ 4,1 MB   1 VISSZAÁLLÍTHATÓ ELEMBŐL 1 KIJELÖLVE
+   ≈ 4,1 MB   2 VISSZAÁLLÍTHATÓ ELEMBŐL 2 KIJELÖLVE
 
    space  kijelölés   enter  kibontás   u  kijelölt vissza   ?  súgó
 

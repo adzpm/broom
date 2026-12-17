@@ -3,6 +3,7 @@ package uninstall
 import (
 	"context"
 	"encoding/json"
+	"encoding/xml"
 	"os"
 	"path/filepath"
 	"strings"
@@ -26,7 +27,8 @@ type signature struct {
 }
 
 // facts are the things only macOS can tell, each from a tool that
-// ships with it and only reads: codesign, mdls, mdfind and launchctl.
+// ships with it and only reads: codesign, mdls, mdfind, launchctl and
+// pkgutil.
 // Every answer comes with whether there was one: a tool that is
 // missing or fails is not an empty answer.
 type facts interface {
@@ -48,6 +50,15 @@ type facts interface {
 	// user's PATH and of the formulae and casks Homebrew has installed:
 	// software that is here without being an application bundle.
 	commands(ctx context.Context) (map[string]bool, bool)
+	// packages is what pkgutil --pkgs prints: the identifiers of the
+	// packages the installer database of macOS knows, a line each.
+	packages(ctx context.Context) ([]byte, bool)
+	// packageInfo is what pkgutil --pkg-info-plist prints of one: a
+	// property list with its volume, where it installed, its version.
+	packageInfo(ctx context.Context, id string) ([]byte, bool)
+	// packageFiles is what pkgutil --files prints of one: the paths it
+	// installed, relative to where it installed them, a line each.
+	packageFiles(ctx context.Context, id string) ([]byte, bool)
 }
 
 // factsFor picks where the facts come from: the tools of macOS on the
@@ -79,11 +90,23 @@ type fixture struct {
 	// Commands are names of executables on PATH and of Homebrew
 	// formulae.
 	Commands []string `json:"commands"`
+	// Packages are what the installer database of the sandbox knows,
+	// as pkgutil would print it.
+	Packages []fixturePackage `json:"packages"`
 
 	root string
 	// env is the sandbox: what launchd has loaded there is not in this
 	// file, see agents.
 	env env.Env
+}
+
+// fixturePackage is a package of the installer database of a sandbox.
+type fixturePackage struct {
+	ID       string `json:"id"`
+	Version  string `json:"version"`
+	Location string `json:"location"`
+	// Files are the paths it installed, relative to Location.
+	Files []string `json:"files"`
 }
 
 type fixtureSignature struct {
@@ -155,6 +178,59 @@ func (f *fixture) commands(context.Context) (map[string]bool, bool) {
 	return out, true
 }
 
+func (f *fixture) packages(context.Context) ([]byte, bool) {
+	var b strings.Builder
+
+	for _, p := range f.Packages {
+		b.WriteString(p.ID + "\n")
+	}
+
+	return []byte(b.String()), true
+}
+
+func (f *fixture) packageInfo(_ context.Context, id string) ([]byte, bool) {
+	for _, p := range f.Packages {
+		if p.ID == id {
+			return pkgInfoPlist(p.ID, p.Version, p.Location), true
+		}
+	}
+
+	return nil, false
+}
+
+func (f *fixture) packageFiles(_ context.Context, id string) ([]byte, bool) {
+	for _, p := range f.Packages {
+		if p.ID == id {
+			return []byte(strings.Join(p.Files, "\n") + "\n"), true
+		}
+	}
+
+	return nil, false
+}
+
+// pkgInfoPlist is what pkgutil --pkg-info-plist prints of a package.
+func pkgInfoPlist(id, version, location string) []byte {
+	var b strings.Builder
+
+	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+`)
+
+	for _, kv := range [][2]string{
+		{"install-location", location}, {"pkg-version", version}, {"pkgid", id}, {"volume", "/"},
+	} {
+		b.WriteString("\t<key>" + kv[0] + "</key>\n\t<string>")
+		_ = xml.EscapeText(&b, []byte(kv[1]))
+		b.WriteString("</string>\n")
+	}
+
+	b.WriteString("</dict>\n</plist>\n")
+
+	return []byte(b.String())
+}
+
 // noFacts answers nothing. Rules lists what broom can tell from the
 // disk alone; a scan asks the tools.
 type noFacts struct{}
@@ -164,3 +240,6 @@ func (noFacts) lastUsed(context.Context, string) (time.Time, bool)    { return t
 func (noFacts) elsewhere(context.Context) (map[string][]string, bool) { return nil, false }
 func (noFacts) agents(context.Context) (map[string]int, bool)         { return nil, false }
 func (noFacts) commands(context.Context) (map[string]bool, bool)      { return nil, false }
+func (noFacts) packages(context.Context) ([]byte, bool)               { return nil, false }
+func (noFacts) packageInfo(context.Context, string) ([]byte, bool)    { return nil, false }
+func (noFacts) packageFiles(context.Context, string) ([]byte, bool)   { return nil, false }

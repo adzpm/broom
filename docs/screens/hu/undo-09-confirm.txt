@@ -1,15 +1,15 @@
 
    BROOM  · VISSZAVONÁS                               MEGERŐSÍTÉS ·  HOMOKOZÓ
 
-  1 ELEM VISSZAÁLLÍTÁSA · ≈ 4,1 MB
+  2 ELEM VISSZAÁLLÍTÁSA · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
+     12 kB  /sandbox/opt/homebrew/Caskroom/example-viewer
   Semmi sem íródik felül. Minden visszaállítás bekerül a naplóba.
 
   ┌───────────────────────┐   ┌───────────┐
   │ y  VISSZAÁLLÍTÁS MOST │   │ n  VISSZA │
   └───────────────────────┘   └───────────┘
-
 
 
 

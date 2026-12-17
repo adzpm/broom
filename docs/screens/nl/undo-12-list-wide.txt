@@ -1,10 +1,10 @@
 
    BROOM  · ONGEDAAN MAKEN                                                                           1 RUN ·  SANDBOX
 
-  ◼ ▾ 2026-12-14 12:00:08 · uninstall              1 onderdeel    4,1 MB    Run van 2026-12-14 12:00:08 · uninstall
-  ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    1 onderdeel naar de Prullenmand
-                                                                            verplaatst, 4,1 MB. Nog daar: 1 onderdeel,
-                                                                            4,1 MB.
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall             2 onderdelen    4,1 MB    Run van 2026-12-14 12:00:08 · uninstall
+  ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    2 onderdelen naar de Prullenmand
+  ◼     /private/tmp/b…Caskroom/example-viewer                     12 kB    verplaatst, 4,1 MB. Nog daar: 2
+                                                                            onderdelen, 4,1 MB.
                                                                             20261214T120008.000000000Z-12345
 
 
@@ -30,7 +30,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   ≈ 4,1 MB   1 VAN 1 TERUG TE ZETTEN GEKOZEN
+   ≈ 4,1 MB   2 VAN 2 TERUG TE ZETTEN GEKOZEN
 
    space  kies   enter  uitklappen   u  zet terug   ?  help
 

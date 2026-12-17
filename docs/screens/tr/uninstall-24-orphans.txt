@@ -7,8 +7,8 @@
   ◻     Application Support/com.gone.painter                            4,9 MB
   ◻     Caches/com.gone.painter                                         1,9 MB
   ◻     Preferences/com.gone.painter.plist                              4,1 KB
-
-
+  · ▾ Uygulaması artık olmayan Homebrew cask'ları              1 öğe     12 KB
+  ·     /opt/homebrew/Caskroom/sketchbook                       KALIR    12 KB
 
 ────────────────────────────────────────────────────────────────────────────────
   Kaldırılan uygulamaların artıkları · dikkat · Çöp Sepeti'ne taşınır
@@ -18,7 +18,7 @@
   path ile yola göre.
   Bu uygulamalardan biri yalnızca broom'un bakmadığı bir yere kuruluysa
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 0 bayt   SEÇİLEN 0 / 4
+   ≈ 0 bayt   SEÇİLEN 0 / 5
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

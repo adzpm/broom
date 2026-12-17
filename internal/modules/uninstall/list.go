@@ -287,6 +287,12 @@ func (s *screen) status(a *app) string {
 		return th.Muted.Render(i18n.T("uninstall.status_app_store"))
 	}
 
+	if len(a.casks) > 0 {
+		// A token can be long: it gives way to the column.
+		return th.Muted.Render(ui.Truncate(i18n.T("uninstall.status_cask", "token", a.casks[0].token),
+			s.statusColumn(), "…"))
+	}
+
 	return ""
 }
 
@@ -313,6 +319,10 @@ func (s *screen) details() []string {
 		remark = th.Warn.Render(i18n.Text(a.reason))
 	case a.store:
 		remark = i18n.T("uninstall.remark_app_store")
+	case len(a.casks) == 1 && a.casks[0].whole():
+		remark = i18n.T("uninstall.remark_cask", "token", a.casks[0].token)
+	case len(a.casks) > 0:
+		remark = i18n.T("uninstall.remark_cask_more", "token", a.casks[0].token, "command", a.casks[0].command(false))
 	}
 
 	lines := []string{margin + ui.FitMiddle(where, s.width-len(margin)-len(margin))}

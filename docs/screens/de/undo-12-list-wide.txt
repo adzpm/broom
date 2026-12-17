@@ -1,9 +1,9 @@
 
    BROOM  · RÜCKGÄNGIG                                                                              1 LAUF ·  SANDBOX
 
-  ◼ ▾ 2026-12-14 12:00:08 · uninstall                 1 Objekt    4,1 MB    Lauf vom 2026-12-14 12:00:08 · uninstall
-  ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    1 Objekt in den Papierkorb gelegt, 4,1 MB.
-                                                                            Noch dort: 1 Objekt, 4,1 MB.
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall                2 Objekte    4,1 MB    Lauf vom 2026-12-14 12:00:08 · uninstall
+  ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    2 Objekte in den Papierkorb gelegt, 4,1
+  ◼     /private/tmp/b…Caskroom/example-viewer                     12 KB    MB. Noch dort: 2 Objekte, 4,1 MB.
                                                                             20261214T120008.000000000Z-12345
 
 
@@ -30,7 +30,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   ≈ 4,1 MB   1 VON 1 WÄHLBAREM GEWÄHLT
+   ≈ 4,1 MB   2 VON 2 WÄHLBAREN GEWÄHLT
 
    space  wählen   enter  ausklappen   u  zurücklegen   ?  Hilfe
 

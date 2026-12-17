@@ -1,15 +1,15 @@
 
    BROOM  · 되돌리기                                         확인 ·  샌드박스
 
-  항목 1개 복원 · ≈ 4.1 MB
+  항목 2개 복원 · ≈ 4.1 MB
 
     4.1 MB  /sandbox/Applications/Example Viewer.app
+     12 KB  /sandbox/opt/homebrew/Caskroom/example-viewer
   아무것도 덮어쓰지 않습니다. 모든 복원은 기록에 남습니다.
 
   ┌──────────────┐   ┌─────────────┐
   │ y  지금 복원 │   │ n  돌아가기 │
   └──────────────┘   └─────────────┘
-
 
 
 

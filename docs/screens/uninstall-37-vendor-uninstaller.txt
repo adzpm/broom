@@ -1,0 +1,24 @@
+
+   BROOM  · UNINSTALL › LOCKED TOOL                SCANNED IN 0.0S ·  SANDBOX
+
+  ◻ ▾ Locked Tool                     NEEDS ADMIN RIGHTS      1 item     41 kB
+  ·     /Library/Application Support/Locked Tool/Uninstall Lo…  STAYS    41 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Locked Tool · caution · moved to Trash
+  /sandbox/Library/Application Support/Locked Tool/Uninstall
+  Locked Tool.app
+  Settings, sign-ins and data stored in these folders go with it.
+  The vendor's own uninstaller of this application. broom does not run it.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 B   SELECTED 0 OF 6   filter: uninstall locked (esc clears)
+
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

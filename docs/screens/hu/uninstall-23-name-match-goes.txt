@@ -1,24 +1,24 @@
 
    BROOM  · ELTÁVOLÍTÁS › ZED            ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
-  ◼ ▾ Zed                                                     3 elem     11 MB
+  ◧ ▾ Zed                                                     4 elem     11 MB
   ◼     Zed.app                                                         8,2 MB
   ◼     Application Support/Zed                                         2,2 MB
   ◼     Caches/Zed                                                      717 kB
-
+  ·     /opt/homebrew/Caskroom/zed                              MARAD    12 kB
 
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
   Zed · óvatosan · Kukába kerül
-  Zed 0.165 · dev.zed.Zed · ~/Applications/Zed.app.
+  Zed 0.165 · dev.zed.Zed · ~/Applications/Zed.app. A Homebrew telepítette zed
+  caskként.
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
   együtt eltűnnek.
   ~/Library/Application Support
-  ~/Library/Caches
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 11 MB   KIJELÖLVE: 3 / 3
+   ≈ 11 MB   KIJELÖLVE: 3 / 4
 
    space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

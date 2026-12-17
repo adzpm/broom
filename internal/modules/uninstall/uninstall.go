@@ -80,7 +80,7 @@ func (m *Module) Scan(
 func (m *Module) ScanRules(
 	ctx context.Context, opts module.ScanOptions, emit func(ui.ScanEvent),
 ) ([]core.Finding, []core.Rule, error) {
-	s, err := newSurvey(ctx, opts.Env, opts.Config, m.factsFor(opts.Env), withSpotlight)
+	s, err := newSurvey(ctx, opts.Env, opts.Config, m.factsFor(opts.Env), withPackages)
 	if err != nil {
 		return nil, nil, err
 	}

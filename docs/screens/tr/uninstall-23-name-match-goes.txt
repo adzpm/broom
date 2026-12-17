@@ -1,24 +1,24 @@
 
    BROOM  · KALDIR › ZED                   0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
-  ◼ ▾ Zed                                                      3 öğe     11 MB
+  ◧ ▾ Zed                                                      4 öğe     11 MB
   ◼     Zed.app                                                         8,2 MB
   ◼     Application Support/Zed                                         2,2 MB
   ◼     Caches/Zed                                                      717 KB
-
+  ·     /opt/homebrew/Caskroom/zed                              KALIR    12 KB
 
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
   Zed · dikkat · Çöp Sepeti'ne taşınır
-  Zed 0.165 · dev.zed.Zed · ~/Applications/Zed.app.
+  Zed 0.165 · dev.zed.Zed · ~/Applications/Zed.app. Homebrew ile zed cask'ı
+  olarak kuruldu.
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
   ~/Library/Application Support
   ~/Library/Caches
-  ~/Applications
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 11 MB   SEÇİLEN 3 / 3
+   ≈ 11 MB   SEÇİLEN 3 / 4
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

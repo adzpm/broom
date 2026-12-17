@@ -432,7 +432,20 @@ func (e *Engine) examine(it Item) (*target, error) {
 		return nil, err
 	}
 
-	err = e.deny.byName(f.Path, f.Disposal)
+	// The record of a cask in a Caskroom is judged by a denylist of its
+	// own (see caskroom.go), and only when the rule names exactly it.
+	deny := e.deny
+
+	if room, ok := e.caskroomOf(f.Path); ok {
+		err = caskRecord(room, root, f)
+		if err != nil {
+			return nil, err
+		}
+
+		deny = e.recordDenylist(e.deny, f.Path, f.Disposal)
+	}
+
+	err = deny.byName(f.Path, f.Disposal)
 	if err != nil {
 		return nil, err
 	}
@@ -456,19 +469,19 @@ func (e *Engine) examine(it Item) (*target, error) {
 		return nil, ErrRootItself
 	}
 
-	err = e.denyResolved(f, filepath.Join(realBase, rel))
+	err = denyResolvedIn(deny, f, filepath.Join(realBase, rel))
 	if err != nil {
 		return nil, err
 	}
 
-	err = e.deny.abovePath(realBase, f.Disposal)
+	err = deny.abovePath(realBase, f.Disposal)
 	if err != nil {
 		return nil, err
 	}
 
 	rootDepth := len(splitPath(root.Path)) - len(splitPath(base))
 
-	return e.open(realBase, rel, rootDepth, f)
+	return e.open(deny, realBase, rel, rootDepth, f)
 }
 
 // base returns the directory a rule root is reached from without
@@ -484,14 +497,9 @@ func (e *Engine) base(root string) (string, bool) {
 	return "", false
 }
 
-// denyResolved checks the denylist against where the path really
+// denyResolvedIn checks a denylist against where the path really
 // leads, links resolved. The walk below refuses links anyway; this is
 // a second, independent answer, and it names the protection.
-func (e *Engine) denyResolved(f core.Finding, plain string) error {
-	return denyResolvedIn(e.deny, f, plain)
-}
-
-// denyResolvedIn is denyResolved against a given denylist.
 func denyResolvedIn(deny *denylist, f core.Finding, plain string) error {
 	err := deny.byName(plain, f.Disposal)
 	if err != nil {
@@ -512,10 +520,11 @@ func denyResolvedIn(deny *denylist, f core.Finding, plain string) error {
 }
 
 // open walks from the base directory down to the parent of the entry,
-// one component at a time, never following a symbolic link. From the
+// one component at a time, never following a symbolic link, and
+// checks every directory on the way against the denylist given. From the
 // rule root on (rootDepth components down) it also never leaves the
 // filesystem of the root.
-func (e *Engine) open(base, rel string, rootDepth int, f core.Finding) (*target, error) {
+func (e *Engine) open(deny *denylist, base, rel string, rootDepth int, f core.Finding) (*target, error) {
 	dir, err := unix.Open(base, dirFlags, 0)
 	if err != nil {
 		return nil, classify(err)
@@ -539,7 +548,7 @@ func (e *Engine) open(base, rel string, rootDepth int, f core.Finding) (*target,
 	anchor := min(rootDepth, len(comps)-1)
 
 	for depth, comp := range comps[:len(comps)-1] {
-		next, dev, id, err := e.descend(t.dir, comp, f.Disposal)
+		next, dev, id, err := e.descendIn(deny, t.dir, comp, f.Disposal)
 		if err == nil && depth+1 > anchor && dev != t.rootDev {
 			_ = unix.Close(next)
 			err = ErrCrossDevice

@@ -1,13 +1,16 @@
 
    BROOM  · HAPUS › EXAMPLE VIEWER                                                  DIPINDAI DALAM 0,0 DTK ·  SANDBOX
 
-  ◧ ▾ Example Viewer                                    2 item    4,8 MB    Example Viewer · hati-hati · dipindah ke
+  ◧ ▾ Example Viewer                                    3 item    4,8 MB    Example Viewer · hati-hati · dipindah ke
   ◼     Example Viewer.app                                        4,1 MB    Tong Sampah
   ·     Group Containers/EXAMPLE123.com.example.suite     TETAP   717 KB    Example Viewer 1.0 · com.example.viewer ·
-                                                                            /sandbox/Applications/Exampl
-                                                                            e Viewer.app.
+  ◼     /opt/homebrew/Caskroom/example-viewer                      12 KB    /sandbox/Applications/Exampl
+                                                                            e Viewer.app. Dipasang dengan Homebrew
+                                                                            sebagai cask example-viewer.
                                                                             Pengaturan, login, dan data yang disimpan
                                                                             di folder ini ikut hilang.
+                                                                            /sandbox/opt/homebrew/Caskro
+                                                                            om
                                                                             /sandbox/Applications
 
 
@@ -26,11 +29,8 @@
 
 
 
-
-
-
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 4,1 MB   DIPILIH 1 DARI 2
+   ≈ 4,1 MB   DIPILIH 2 DARI 3
 
    space  pilih   enter  perluas   /  filter   c  bersihkan   ?  bantuan
 

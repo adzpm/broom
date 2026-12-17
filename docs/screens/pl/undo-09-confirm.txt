@@ -1,15 +1,15 @@
 
    BROOM  · COFNIJ                                   POTWIERDŹ ·  PIASKOWNICA
 
-  PRZYWRÓĆ 1 ELEMENT · ≈ 4,1 MB
+  PRZYWRÓĆ 2 ELEMENTY · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
+     12 KB  /sandbox/opt/homebrew/Caskroom/example-viewer
   Nic nie jest zastępowane. Każde przywrócenie jest zapisywane w logu.
 
   ┌───────────────────┐   ┌─────────┐
   │ y  PRZYWRÓĆ TERAZ │   │ n  WRÓĆ │
   └───────────────────┘   └─────────┘
-
 
 
 

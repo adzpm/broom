@@ -1,9 +1,9 @@
 
    BROOM  · UNDO                                                                                     1 RUN ·  SANDBOX
 
-  ◼ ▾ 2026-12-14 12:00:08 · uninstall                   1 item    4.1 MB    Run of 2026-12-14 12:00:08 · uninstall
-  ◼     /private/tmp/b…ions/Example Viewer.app                    4.1 MB    Moved 1 item to the Trash, 4.1 MB. Still
-                                                                            there: 1 item, 4.1 MB.
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall                  2 items    4.1 MB    Run of 2026-12-14 12:00:08 · uninstall
+  ◼     /private/tmp/b…ions/Example Viewer.app                    4.1 MB    Moved 2 items to the Trash, 4.1 MB. Still
+  ◼     /private/tmp/b…Caskroom/example-viewer                     12 kB    there: 2 items, 4.1 MB.
                                                                             20261214T120008.000000000Z-12345
 
 
@@ -30,7 +30,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   ≈ 4.1 MB   SELECTED 1 OF 1 THAT CAN BE RESTORED
+   ≈ 4.1 MB   SELECTED 2 OF 2 THAT CAN BE RESTORED
 
    space  select   enter  expand   u  restore selected   ?  help
 

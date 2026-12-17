@@ -1,12 +1,15 @@
 
    BROOM  · আনইনস্টল › EXAMPLE VIEWER                                              ০.০ সেকেন্ডে স্ক্যান হয়েছে ·  স্যান্ডবক্স
 
-  ◧ ▾ Example Viewer                                 ২টি আইটেম    ৪.৮ MB    Example Viewer · সতর্কতা · ট্র্যাশে যাবে
+  ◧ ▾ Example Viewer                                 ৩টি আইটেম    ৪.৮ MB    Example Viewer · সতর্কতা · ট্র্যাশে যাবে
   ◼     Example Viewer.app                                        ৪.১ MB    Example Viewer 1.0 · com.example.viewer ·
   ·     Group Containers/EXAMPLE123.com.example.suite     থাকবে   ৭১৭ KB    /sandbox/Applications/Exampl
-                                                                            e Viewer.app.
+  ◼     /opt/homebrew/Caskroom/example-viewer                      ১২ KB    e Viewer.app. Homebrew দিয়ে cask example-
+                                                                            viewer হিসেবে ইনস্টল করা।
                                                                             এই ফোল্ডারগুলোয় রাখা সেটিংস, সাইন-ইন ও ডেটা
                                                                             এর সঙ্গে চলে যায়।
+                                                                            /sandbox/opt/homebrew/Caskro
+                                                                            om
                                                                             /sandbox/Applications
 
 
@@ -26,11 +29,8 @@
 
 
 
-
-
-
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ ৪.১ MB   ২-এর ১টি নির্বাচিত
+   ≈ ৪.১ MB   ৩-এর ২টি নির্বাচিত
 
    space  নির্বাচন   enter  প্রসারিত   /  ফিল্টার   c  নির্বাচিত মুছুন   ?  সহায়তা
 

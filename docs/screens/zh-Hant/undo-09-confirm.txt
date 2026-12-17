@@ -1,15 +1,15 @@
 
    BROOM  · 還原                                                 確認 ·  沙盒
 
-  放回 1 個項目 · ≈ 4.1 MB
+  放回 2 個項目 · ≈ 4.1 MB
 
     4.1 MB  /sandbox/Applications/Example Viewer.app
+     12 KB  /sandbox/opt/homebrew/Caskroom/example-viewer
   不會取代任何項目。每次放回都會寫入記錄。
 
   ┌─────────────┐   ┌─────────┐
   │ y  立即放回 │   │ n  返回 │
   └─────────────┘   └─────────┘
-
 
 
 

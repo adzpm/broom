@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
@@ -26,6 +27,9 @@ type memo struct {
 	used  map[string]answer[time.Time]
 	known *answer[map[string][]string]
 	tools *answer[map[string]bool]
+	// receipts are read once a screen: there can be hundreds of
+	// packages, and their receipts do not change while it is open.
+	receipts *answer[[]receipt]
 }
 
 type answer[T any] struct {
@@ -121,6 +125,34 @@ func (m *memo) commands(ctx context.Context) (map[string]bool, bool) {
 	return names, ok
 }
 
+// receiptsOf reads the receipts of the packages that installed
+// applications, once for a memo.
+func receiptsOf(ctx context.Context, f facts, e env.Env) ([]receipt, bool) {
+	m, ok := f.(*memo)
+	if !ok {
+		return readReceipts(ctx, f, e)
+	}
+
+	m.mu.Lock()
+	a := m.receipts
+	m.mu.Unlock()
+
+	if a != nil {
+		return a.value, a.ok
+	}
+
+	receipts, read := readReceipts(ctx, m.facts, e)
+	if ctx.Err() != nil {
+		return receipts, read
+	}
+
+	m.mu.Lock()
+	m.receipts = &answer[[]receipt]{receipts, read}
+	m.mu.Unlock()
+
+	return receipts, read
+}
+
 // lastScan holds the plan of the latest scan of a flow. The scan
 // writes it from its own goroutine; the flow reads it when the scan
 // is done.
@@ -152,7 +184,7 @@ func (s *screen) appFlow(path, name string) *ui.Flow {
 	return ui.NewFlow(ui.FlowConfig{
 		Title: name,
 		Scan: func(ctx context.Context, emit func(ui.ScanEvent)) ([]core.Finding, error) {
-			sv, err := newSurvey(ctx, s.deps.Env, s.deps.Config, s.facts, withSpotlight)
+			sv, err := newSurvey(ctx, s.deps.Env, s.deps.Config, s.facts, withPackages)
 			if err != nil {
 				return nil, err
 			}
@@ -300,6 +332,7 @@ func groupOrphans(findings []core.Finding, rules map[string]core.Rule, p plan) [
 	var (
 		roots  []*ui.Node
 		denied []*ui.Node
+		casks  []*ui.Node
 	)
 
 	states := p.states()
@@ -312,8 +345,13 @@ func groupOrphans(findings []core.Finding, rules map[string]core.Rule, p plan) [
 		n := leaf(f, it)
 		n.Reserved = true
 
-		if it.state == stateDenied {
+		switch {
+		case it.state == stateDenied:
 			denied = append(denied, n)
+
+			continue
+		case it.cask:
+			casks = append(casks, n)
 
 			continue
 		}
@@ -337,6 +375,14 @@ func groupOrphans(findings []core.Finding, rules map[string]core.Rule, p plan) [
 
 		return cmp.Or(cmp.Compare(sizeB, sizeA), cmp.Compare(a.Label, b.Label))
 	})
+
+	// Records of Homebrew whose application is gone: shown, left to
+	// Homebrew.
+	if len(casks) > 0 {
+		roots = append(roots, &ui.Node{
+			Label: i18n.T("uninstall.cask_records"), Expanded: true, Children: casks, Data: &rule, Disabled: true,
+		})
+	}
 
 	if len(denied) > 0 {
 		roots = append(roots, &ui.Node{

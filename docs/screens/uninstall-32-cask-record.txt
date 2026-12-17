@@ -1,0 +1,24 @@
+
+   BROOM  · UNINSTALL › EXAMPLE VIEWER             SCANNED IN 0.0S ·  SANDBOX
+
+  ◼ ▾ Example Viewer                                          1 item     12 kB
+  ◼     /opt/homebrew/Caskroom/example-viewer                            12 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Example Viewer · caution · moved to Trash
+  /sandbox/opt/homebrew/Caskroom/example-viewer
+  Settings, sign-ins and data stored in these folders go with it.
+  Homebrew's record that the cask example-viewer is installed. Without it
+  Homebrew no longer lists the cask, and broom undo puts it back with the
+  application.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 4.1 MB   SELECTED 2 OF 3   filter: caskroom (esc clears)
+
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

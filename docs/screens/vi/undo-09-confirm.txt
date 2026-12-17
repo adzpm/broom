@@ -1,15 +1,15 @@
 
    BROOM  · HOÀN TÁC                                      XÁC NHẬN ·  HỘP CÁT
 
-  KHÔI PHỤC 1 MỤC · ≈ 4,1 MB
+  KHÔI PHỤC 2 MỤC · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
+     12 KB  /sandbox/opt/homebrew/Caskroom/example-viewer
   Không có gì bị thay thế. Mọi lần khôi phục đều được ghi vào nhật ký.
 
   ┌───────────────────┐   ┌─────────────┐
   │ y  KHÔI PHỤC NGAY │   │ n  QUAY LẠI │
   └───────────────────┘   └─────────────┘
-
 
 
 

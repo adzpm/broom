@@ -3,7 +3,7 @@
 
   ПРОГРАМА                ВЕРСІЯ          РОЗМІР  ВОСТАННЄ                СТАН
   Example                 —                20 КБ  —
-  Example Viewer          1.0             4,1 МБ  —
+  Example Viewer          1.0             4,1 МБ  —           cask example-vi…
   Google Chrome           131.0           9,2 МБ  2026-12-12            ПРАЦЮЄ
   Locked Tool             3.1             2,1 МБ  —            ПОТРІБЕН АДМІН.
   Notes Plus              —               4,1 КБ  —
@@ -11,7 +11,7 @@
   Player                  —                25 МБ  —
   Safari                  18.0                 —  —              ЧАСТИНА MACOS
   Tool                    —                12 МБ  —
-  Zed                     0.165           8,2 МБ  2026-12-01
+  Zed                     0.165           8,2 МБ  2026-12-01          cask zed
 
 ────────────────────────────────────────────────────────────────────────────────
   /sandbox/Applications/Example.app

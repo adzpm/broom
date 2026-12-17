@@ -1,0 +1,24 @@
+
+   BROOM  · ELTÁVOLÍTÁS › ZED            ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
+
+  ◻ ▾ Zed                                                     1 elem     12 kB
+  ·     /opt/homebrew/Caskroom/zed                              MARAD    12 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Zed · óvatosan · Kukába kerül
+  /sandbox/opt/homebrew/Caskroom/zed
+  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
+  együtt eltűnnek.
+  A teljes eltávolítás módja: brew uninstall --cask zed; ha az alkalmazás már
+  nincs meg, --force kell hozzá. A broom nem távolítja el, amit a cask még a
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 11 MB   KIJELÖLVE: 3 / 4   szűrő: caskroom (esc törli)
+
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
+

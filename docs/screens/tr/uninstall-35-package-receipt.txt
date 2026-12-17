@@ -1,0 +1,24 @@
+
+   BROOM  · KALDIR › LOCKED TOOL           0,0 SN'DE TARANDI ·  KORUMALI ALAN
+
+  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                    1 öğe    4,1 KB
+  ·     /private/var/db/receipts/com.vendo…  YÖNETİCİ HAKLARI GEREKİR   4,1 KB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Sistem genelindeki artıklar ve kilitli uygulamalar · dikkat · kaldırılmaz
+  /sandbox/private/var/db/receipts/com.vendor.lockedtool.pkg.pli
+  st
+  broom yönetici haklarını kullanmaz: bunların hiçbiri kaldırılmaz.
+  com.vendor.lockedtool.pkg paketinin makbuzu: macOS'un, paketin kurduklarına
+  dair tuttuğu liste. Onu yalnızca bir yönetici kaldırabilir ve zararı yoktur.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bayt   SEÇİLEN 0 / 6   filtre: receipts (esc temizler)
+
+   space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+

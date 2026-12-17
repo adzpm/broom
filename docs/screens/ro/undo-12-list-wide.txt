@@ -1,10 +1,10 @@
 
    BROOM  · ANULARE                                                                               1 RULARE ·  SANDBOX
 
-  ◼ ▾ 2026-12-14 12:00:08 · uninstall                1 element    4,1 MB    Rularea din 2026-12-14 12:00:08 ·
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall               2 elemente    4,1 MB    Rularea din 2026-12-14 12:00:08 ·
   ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    uninstall
-                                                                            Mutate 1 element în Coș, 4,1 MB. Încă
-                                                                            acolo: 1 element, 4,1 MB.
+  ◼     /private/tmp/b…Caskroom/example-viewer                     12 KB    Mutate 2 elemente în Coș, 4,1 MB. Încă
+                                                                            acolo: 2 elemente, 4,1 MB.
                                                                             20261214T120008.000000000Z-12345
 
 
@@ -30,7 +30,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   ≈ 4,1 MB   SELECTATE 1 DIN 1 RESTAURABIL
+   ≈ 4,1 MB   SELECTATE 2 DIN 2 RESTAURABILE
 
    space  selectează   enter  extinde   u  restaurează selecția   ?  ajutor
 

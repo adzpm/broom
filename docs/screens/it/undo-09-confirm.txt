@@ -1,15 +1,15 @@
 
    BROOM  · ANNULLA                                       CONFERMA ·  SANDBOX
 
-  RIPRISTINA 1 ELEMENTO · ≈ 4,1 MB
+  RIPRISTINA 2 ELEMENTI · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
+     12 KB  /sandbox/opt/homebrew/Caskroom/example-viewer
   Nulla viene sostituito. Ogni ripristino viene scritto nel registro.
 
   ┌───────────────────┐   ┌─────────────┐
   │ y  RIPRISTINA ORA │   │ n  INDIETRO │
   └───────────────────┘   └─────────────┘
-
 
 
 

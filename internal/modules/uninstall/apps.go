@@ -93,6 +93,9 @@ type app struct {
 	copies []string
 	// store is set for an application from the Mac App Store.
 	store bool
+	// casks are the Homebrew casks that put the application into place:
+	// one, as a rule; more when several Homebrews list it.
+	casks []*cask
 	// unread is set when the bundle has an Info.plist that could not be
 	// read: broken, too large, not a file, or written in the old text
 	// form, which broom does not read. The identifier is then unknown,

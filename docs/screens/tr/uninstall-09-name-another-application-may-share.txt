@@ -14,8 +14,8 @@
   Sistem genelindeki artıklar ve kilitli uygulamalar · dikkat · kaldırılmaz
   /sandbox/Library/Application Support/Example Editor
   broom yönetici haklarını kullanmaz: bunların hiçbiri kaldırılmaz.
-  Uygulamanın adını taşıyor. It is in a system-wide folder, which needs
-  administrator rights. broom does not use them.
+  Uygulamanın adını taşıyor. Sistem genelindeki bir klasörde ve bu yönetici
+  hakları gerektirir. broom bunları kullanmaz.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 32 MB   SEÇİLEN 15 / 21   filtre: support/example editor (esc temizler)

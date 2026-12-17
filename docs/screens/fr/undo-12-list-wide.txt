@@ -1,10 +1,10 @@
 
    BROOM  · ANNULER                                                                        1 EXÉCUTION ·  BAC À SABLE
 
-  ◼ ▾ 2026-12-14 12:00:08 · uninstall                1 élément    4,1 Mo    Exécution du 2026-12-14 12:00:08 ·
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall               2 éléments    4,1 Mo    Exécution du 2026-12-14 12:00:08 ·
   ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 Mo    uninstall
-                                                                            1 élément mis à la Corbeille, 4,1 Mo.
-                                                                            Toujours là : 1 élément, 4,1 Mo.
+  ◼     /private/tmp/b…Caskroom/example-viewer                     12 Ko    2 éléments mis à la Corbeille, 4,1 Mo.
+                                                                            Toujours là : 2 éléments, 4,1 Mo.
                                                                             20261214T120008.000000000Z-12345
 
 
@@ -30,7 +30,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   ≈ 4,1 Mo   COCHÉS 1 SUR 1 RESTAURABLE
+   ≈ 4,1 Mo   COCHÉS 2 SUR 2 RESTAURABLES
 
    space  cocher   enter  déplier   u  restaurer sélection   ?  aide
 

@@ -1,24 +1,24 @@
 
    BROOM  · ELTÁVOLÍTÁS › LOCKED TOOL    ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
-  ◻ ▾ Locked Tool                 RENDSZERGAZDAI JOG KELL     1 elem    4,1 kB
+  ◻ ▾ Locked Tool                 RENDSZERGAZDAI JOG KELL     2 elem     45 kB
   ·     Preferences/com.vendor.lockedtool.plist                 MARAD   4,1 kB
-  ◻ ▾ Rendszergazdai jog kell, nem törlődik                   1 elem    2,1 MB
+  ·     /Library/Application Support/Locked Tool/Uninstall Lo…  MARAD    41 kB
+  ◻ ▾ Rendszergazdai jog kell, nem törlődik                   4 elem    3,3 MB
   ·     Locked Tool.app                       RENDSZERGAZDAI JOG KELL   2,1 MB
-
-
-
-
+  ·     /Library/Application Support/Locked…  RENDSZERGAZDAI JOG KELL   348 kB
+  ·     /private/var/db/receipts/com.vendor…  RENDSZERGAZDAI JOG KELL   4,1 kB
+  ·     /Library/Audio/Plug-Ins/VST3/Locked…  RENDSZERGAZDAI JOG KELL   922 kB
 
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · óvatosan · Kukába kerül
   Locked Tool 3.1 · com.vendor.lockedtool ·
-  /sandbox/Applications/Locked Tool.app. You have no right to
-  move it: it belongs to another user, usually root. Finder can move it to the
-  Trash, and asks for the password.
-  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
+  /sandbox/Applications/Locked Tool.app. A(z)
+  com.vendor.lockedtool.pkg csomag telepítette. You have no right to move it:
+  it belongs to another user, usually root. Finder can move it to the Trash,
+  and asks for the password.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 0 bájt   KIJELÖLVE: 0 / 2
+   ≈ 0 bájt   KIJELÖLVE: 0 / 6
 
    space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

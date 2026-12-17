@@ -1,15 +1,15 @@
 
    BROOM  · UNDO                                           CONFIRM ·  SANDBOX
 
-  RESTORE 1 ITEM · ≈ 4.1 MB
+  RESTORE 2 ITEMS · ≈ 4.1 MB
 
     4.1 MB  /sandbox/Applications/Example Viewer.app
+     12 kB  /sandbox/opt/homebrew/Caskroom/example-viewer
   Nothing is replaced. Every restore is written to the log.
 
   ┌────────────────┐   ┌────────────┐
   │ y  RESTORE NOW │   │ n  GO BACK │
   └────────────────┘   └────────────┘
-
 
 
 

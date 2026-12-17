@@ -1,10 +1,12 @@
 package uninstall
 
 import (
+	"cmp"
 	"context"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -31,6 +33,65 @@ type fake struct {
 	tools     []string // executables on PATH and Homebrew formulae
 	noSearch  bool     // Spotlight cannot be asked
 	noLaunchd bool     // launchd cannot be asked
+	// pkgutil is what pkgutil prints about the packages installed, in
+	// the order it lists them.
+	pkgutil   []fakePackage
+	noPkgutil bool // pkgutil cannot be asked
+	// asked counts the questions pkgutil was asked.
+	asked atomic.Int64
+}
+
+// fakePackage is a package as pkgutil prints it: its identifier, the
+// property list of --pkg-info-plist (built from version and location
+// when info is nil), and the lines of --files.
+type fakePackage struct {
+	id                string
+	version, location string
+	info              []byte
+	files             []string
+}
+
+func (f *fake) packages(context.Context) ([]byte, bool) {
+	f.asked.Add(1)
+
+	if f.noPkgutil {
+		return nil, false
+	}
+
+	var b strings.Builder
+	for _, p := range f.pkgutil {
+		b.WriteString(p.id + "\n")
+	}
+
+	return []byte(b.String()), true
+}
+
+func (f *fake) packageInfo(_ context.Context, id string) ([]byte, bool) {
+	f.asked.Add(1)
+
+	for _, p := range f.pkgutil {
+		if p.id == id && p.info != nil {
+			return p.info, true
+		}
+
+		if p.id == id {
+			return pkgInfoPlist(p.id, p.version, cmp.Or(p.location, "/")), true
+		}
+	}
+
+	return nil, false
+}
+
+func (f *fake) packageFiles(_ context.Context, id string) ([]byte, bool) {
+	f.asked.Add(1)
+
+	for _, p := range f.pkgutil {
+		if p.id == id {
+			return []byte(strings.Join(p.files, "\n") + "\n"), true
+		}
+	}
+
+	return nil, false
 }
 
 func (f *fake) signature(_ context.Context, bundle string) (signature, bool) {
@@ -307,7 +368,12 @@ func editor(t *testing.T, e env.Env) string {
 func (r result) uninstall() map[string]safedelete.Result {
 	r.t.Helper()
 
-	const rule = editorID
+	return r.uninstallRule(editorID)
+}
+
+// uninstallRule is uninstall for the application of any rule.
+func (r result) uninstallRule(rule string) map[string]safedelete.Result {
+	r.t.Helper()
 
 	var items []safedelete.Item
 

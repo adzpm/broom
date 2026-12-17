@@ -331,6 +331,14 @@ shot uninstall-23-name-match-goes 80 24 "$N" "${U[@]}" / =zed Enter Enter @
 shot uninstall-25-orphan-reason 80 24 "$N" "${U[@]}" o @ / =painter Enter Down Down
 shot uninstall-26-orphans-confirm 80 24 "$N" "${U[@]}" o @ / =painter Enter Down Space c
 shot uninstall-27-orphans-summary 80 24 "$N" "${U[@]}" o @ / =painter Enter Down Space c y @
+shot uninstall-31-cask-in-the-list 80 24 "$N" "${U[@]}" / =viewer Enter
+shot uninstall-32-cask-record 80 24 "$N" "${U[@]}" / =viewer Enter Enter @ / =caskroom Enter G
+shot uninstall-33-cask-confirm 80 24 "$N" "${U[@]}" / =viewer Enter Enter @ c
+shot uninstall-34-cask-left-to-homebrew 80 24 "$N" "${U[@]}" / =zed Enter Enter @ / =caskroom Enter G
+shot uninstall-35-package-receipt 80 24 "$N" "${U[@]}" / =locked Enter Enter @ / =receipts Enter G
+shot uninstall-36-package-entry 80 24 "$N" "${U[@]}" / =locked Enter Enter @ / =vst3 Enter G
+shot uninstall-37-vendor-uninstaller 80 24 "$N" "${U[@]}" / =locked Enter Enter @ / "=uninstall locked" Enter G
+shot uninstall-38-cask-without-its-application 80 24 "$N" "${U[@]}" o @ / =caskroom Enter G
 
 # Large and old files.
 L=(Down Down Enter @)

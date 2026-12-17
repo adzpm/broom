@@ -35,7 +35,8 @@ broom
 - **[Junk cleanup](docs/RULES.md)**: caches, logs, crash reports, the
   Trash, browser data, leftovers of developer tools.
 - **[Uninstall applications](docs/UNINSTALL.md)**, with what they left in
-  `~/Library`.
+  `~/Library`, and Homebrew's record of a cask; what an installer
+  package put elsewhere is listed.
 - **[Large and old files](docs/LARGE-FILES.md)**, and
   **[duplicate files](docs/DUPLICATES.md)**.
 - **[Disk usage](docs/DISK-USAGE.md)**: where the space went, folder by
@@ -129,7 +130,7 @@ your terminal in System Settings > Privacy & Security, and scan again.
 | [Duplicate files](docs/DUPLICATES.md) | how copies are found, and which never are |
 | [Large and old files](docs/LARGE-FILES.md) | what counts as old, what is left out |
 | [Disk usage](docs/DISK-USAGE.md) | the folder by folder view |
-| [Uninstalling applications](docs/UNINSTALL.md) | what counts as a leftover, what is refused |
+| [Uninstalling applications](docs/UNINSTALL.md) | what counts as a leftover, what is refused, Homebrew casks and installer packages |
 | [Startup items](docs/STARTUP.md) | launch agents and login items |
 | [Undo](docs/UNDO.md) | putting back what went to the Trash |
 | [Settings and configuration](docs/CONFIGURATION.md) | the settings screen and `config.json` |

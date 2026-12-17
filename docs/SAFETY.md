@@ -25,6 +25,15 @@ it checks that:
   root or sits in a folder you cannot write to, and anything locked in
   Finder, is refused in the dry run already, not only when the move fails.
 
+Outside the home folder and the Applications folders, broom moves one
+thing: Homebrew's record of a cask (`<prefix>/Caskroom/<token>`), with
+the application the cask installed, so that Homebrew no longer lists it.
+The engine lets exactly that through, and nothing else in a Caskroom:
+the folder of one cask, named by the rule letter for letter, to the
+Trash and back. Intel's Caskroom is inside `/usr`, which is otherwise
+off limits; nothing else there is let through, and every other check
+above holds for the record as well.
+
 Every removal is recorded in `~/Library/Logs/broom/removals.jsonl`, with
 the original path and, for what went to the Trash, the exact path it has
 there. A line is written before an entry is touched and another after; if

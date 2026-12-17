@@ -1,24 +1,24 @@
 
    BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › LOCKED TOOL         ΣΑΡΩΣΗ ΣΕ 0,0Δ ·  ΔΟΚΙΜΑΣΤΙΚΟ
 
-  ◻ ▾ Locked Tool   ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ     1 στοιχείο    4,1 KB
+  ◻ ▾ Locked Tool   ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ     2 στοιχεία     45 KB
   ·     Preferences/com.vendor.lockedtool.plist                 ΜΕΝΕΙ   4,1 KB
-  ◻ ▾ Χρειάζονται δικαιώματα διαχειριστή, δεν αφαιρο…     1 στοιχείο    2,1 MB
+  ·     /Library/Application Support/Locked Tool/Uninstall Lo…  ΜΕΝΕΙ    41 KB
+  ◻ ▾ Χρειάζονται δικαιώματα διαχειριστή, δεν αφαιρο…     4 στοιχεία    3,3 MB
   ·     Locked Tool.app             ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ   2,1 MB
-
-
-
-
+  ·     /Library/Application Supp…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ   348 KB
+  ·     /private/var/db/receipts/…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ   4,1 KB
+  ·     /Library/Audio/Plug-Ins/V…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ   922 KB
 
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · προσοχή · μετακινείται στον Κάδο
   Locked Tool 3.1 · com.vendor.lockedtool ·
-  /sandbox/Applications/Locked Tool.app. You have no right to
-  move it: it belongs to another user, usually root. Finder can move it to the
-  Trash, and asks for the password.
-  Οι ρυθμίσεις, οι συνδέσεις και τα δεδομένα που αποθηκεύονται σε αυτούς τους
+  /sandbox/Applications/Locked Tool.app. Εγκαταστάθηκε από το
+  πακέτο com.vendor.lockedtool.pkg. You have no right to move it: it belongs
+  to another user, usually root. Finder can move it to the Trash, and asks for
+  the password.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 0 byte   ΕΠΙΛΕΧΘΗΚΑΝ 0 ΑΠΟ 2
+   ≈ 0 byte   ΕΠΙΛΕΧΘΗΚΑΝ 0 ΑΠΟ 6
 
    space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθ…
 

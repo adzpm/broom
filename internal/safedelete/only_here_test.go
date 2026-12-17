@@ -64,10 +64,11 @@ var allowed = map[string]map[string]string{
 		"lsofPath": "/usr/sbin/lsof", "mdlsPath": "/usr/bin/mdls", "openPath": "/usr/bin/open",
 	},
 	// codesign, mdls, mdfind and launchctl list, all read-only, to
-	// tell what an application is and whether anything of it runs.
+	// tell what an application is and whether anything of it runs;
+	// pkgutil, read-only too, for what an installer package put where.
 	"internal/modules/uninstall/tools.go": {
 		"codesignPath": "/usr/bin/codesign", "mdlsPath": "/usr/bin/mdls", "mdfindPath": "/usr/bin/mdfind",
-		"launchctlPath": "/bin/launchctl",
+		"launchctlPath": "/bin/launchctl", "pkgutilPath": "/usr/sbin/pkgutil",
 	},
 	// launchctl, and codesign, dsmemberutil and open. Removes and moves
 	// no file; a command that changes launchd is written to the removal
@@ -86,8 +87,14 @@ var allowed = map[string]map[string]string{
 // may run a launchctl command that changes anything is
 // internal/launchd/system.go, which takes its arguments from
 // Client.Apply.
+//
+// pkgutil can forget a package (--forget, with administrator rights):
+// the uninstaller only reads the receipts, and that is held here too.
 var onlyWith = map[string]map[string][]string{
-	"internal/modules/uninstall/tools.go": {"launchctlPath": {"list"}},
+	"internal/modules/uninstall/tools.go": {
+		"launchctlPath": {"list"},
+		"pkgutilPath":   {"--pkgs", "--pkg-info-plist", "--files"},
+	},
 }
 
 // TestOnlyTheEngineRemovesFiles reads every production source file of
@@ -484,4 +491,46 @@ const launchctlPath = "/bin/launchctl"
 	// The real file is held to the same.
 	require.Equal(t, []string{"list"}, onlyWith[rel]["launchctlPath"])
 	assert.Empty(t, violations(t, filepath.Join(moduleRoot(t), filepath.FromSlash(rel)), rel))
+}
+
+// The uninstaller reads receipts with pkgutil and never makes it change
+// anything: --forget, or any verb that is not written out, is a
+// violation.
+func TestTheCheckHoldsPkgutilToReading(t *testing.T) {
+	const rel = "internal/modules/uninstall/tools.go"
+
+	header := `package uninstall
+
+import (
+	"context"
+	"os/exec"
+)
+
+const pkgutilPath = "/usr/sbin/pkgutil"
+
+`
+
+	for name, tt := range map[string]struct {
+		body string
+		bad  int
+	}{
+		"listing": {`func f(ctx context.Context) { _ = exec.CommandContext(ctx, pkgutilPath, "--pkgs") }`, 0},
+		"reading one": {
+			`func f(ctx context.Context, id string) { _ = exec.CommandContext(ctx, pkgutilPath, "--files", id) }`, 0,
+		},
+		"forgetting one": {
+			`func f(ctx context.Context, id string) { _ = exec.CommandContext(ctx, pkgutilPath, "--forget", id) }`, 1,
+		},
+		"a verb that is not written out": {
+			`func f(ctx context.Context, verb string) { _ = exec.CommandContext(ctx, pkgutilPath, verb) }`, 1,
+		},
+	} {
+		path := filepath.Join(t.TempDir(), "tools.go")
+		require.NoError(t, os.WriteFile(path, []byte(header+tt.body+"\n"), 0o600))
+
+		found := violations(t, path, rel)
+		assert.Len(t, found, tt.bad, "%s: %v", name, found)
+	}
+
+	assert.NotContains(t, onlyWith[rel]["pkgutilPath"], "--forget")
 }

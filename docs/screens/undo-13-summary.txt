@@ -3,7 +3,7 @@
 
   DONE · ≈ 4.1 MB put back
 
-  Restored   1 item
+  Restored   2 items
 
   Log: ~/Library/Logs/broom/removals.jsonl
 

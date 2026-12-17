@@ -1,15 +1,15 @@
 
    BROOM  · ÅNGRA                                        BEKRÄFTA ·  SANDLÅDA
 
-  LÄGG TILLBAKA 1 OBJEKT · ≈ 4,1 MB
+  LÄGG TILLBAKA 2 OBJEKT · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
+     12 kB  /sandbox/opt/homebrew/Caskroom/example-viewer
   Inget ersätts. Varje återläggning skrivs i loggen.
 
   ┌─────────────────────┐   ┌────────────────┐
   │ y  LÄGG TILLBAKA NU │   │ n  GÅ TILLBAKA │
   └─────────────────────┘   └────────────────┘
-
 
 
 

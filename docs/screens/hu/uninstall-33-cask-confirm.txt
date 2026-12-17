@@ -1,0 +1,24 @@
+
+   BROOM  · ELTÁVOLÍTÁS › EXAMPLE VIEWER              MEGERŐSÍTÉS ·  HOMOKOZÓ
+
+  2 ELEM TÖRLÉSE · ≈ 4,1 MB
+
+    █ █   ▀█
+  ≈ ▀▀█    █
+      ▀ ▜ ▀▀▀ MB
+
+  Kukába kerül  2 elem  ≈ 4,1 MB
+  ! Example Viewer: Az ezekben a mappákban tárolt beállítások, bejelentkezések
+    és adatok vele együtt eltűnnek.
+
+    4,1 MB  Kukába  /sandbox/Applications/Example Viewer.app
+     12 kB  Kukába  /sandbox…pt/homebrew/Caskroom/example-viewer
+  A méretek becslések. Minden törlés bekerül a naplóba.
+
+  ┌────────────────┐   ┌───────────┐
+  │ y  TÖRLÉS MOST │   │ n  VISSZA │
+  └────────────────┘   └───────────┘
+
+
+   y  igen, törlés   n/esc  vissza   ?  súgó
+

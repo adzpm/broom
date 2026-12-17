@@ -27,6 +27,10 @@ const (
 	// withSpotlight also asks Spotlight which applications exist
 	// anywhere on the Mac. Orphans need it.
 	withSpotlight
+	// withPackages also reads the receipts of installer packages: what
+	// else the package of an application installed. What is offered
+	// for removal shows it.
+	withPackages
 )
 
 // maxWorkers bounds how many tools run, and how many entries are
@@ -65,12 +69,23 @@ type survey struct {
 	// running is the process snapshot; procsOK tells whether there is one.
 	running env.Snapshot
 	procsOK bool
+	// casks are the records of every Homebrew cask found.
+	casks []*cask
+	// receipts are those of the packages that installed applications,
+	// read at withPackages depth; receiptsOK tells whether pkgutil
+	// could be asked.
+	receipts   []receipt
+	receiptsOK bool
 }
 
 // newSurvey looks at the applications and the Library. It changes
 // nothing, and at onDisk depth runs no tool.
 func newSurvey(ctx context.Context, e env.Env, cfg config.Config, f facts, d depth) (*survey, error) {
 	s := &survey{env: e, cfg: cfg, depth: d, apps: discover(e), claimed: make(map[*entry]bool)}
+
+	// What Homebrew installed is in its own files: read at every depth.
+	s.casks = readCasks(e)
+	attachCasks(s.apps, s.casks)
 
 	if d > onDisk {
 		running, err := e.Running(ctx)
@@ -85,6 +100,10 @@ func newSurvey(ctx context.Context, e env.Env, cfg config.Config, f facts, d dep
 	if d >= withSpotlight {
 		s.known, s.knownOK = f.elsewhere(ctx)
 		s.commands, _ = f.commands(ctx)
+	}
+
+	if d >= withPackages {
+		s.receipts, s.receiptsOK = receiptsOf(ctx, f, e)
 	}
 
 	if ctx.Err() != nil {

@@ -1,0 +1,24 @@
+
+   BROOM  · UNINSTALL › LOCKED TOOL                SCANNED IN 0.0S ·  SANDBOX
+
+  ◻ ▾ Needs administrator rights, not removed                 1 item    922 kB
+  ·     /Library/Audio/Plug-Ins/VST3/Locked Tool…  NEEDS ADMIN RIGHTS   922 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  System-wide leftovers and locked applications · caution · not removed
+  /sandbox/Library/Audio/Plug-Ins/VST3/Locked Tool.vst3
+  broom does not use administrator rights: none of this is removed.
+  The receipt of the package com.vendor.lockedtool.pkg lists it. It is in a
+  system-wide folder, which needs administrator rights. broom does not use
+  them.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 B   SELECTED 0 OF 6   filter: vst3 (esc clears)
+
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

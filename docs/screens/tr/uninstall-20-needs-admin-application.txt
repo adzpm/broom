@@ -1,24 +1,24 @@
 
    BROOM  · KALDIR › LOCKED TOOL           0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
-  ◻ ▾ Locked Tool                 YÖNETİCİ HAKLARI GEREKİR     1 öğe    4,1 KB
+  ◻ ▾ Locked Tool                 YÖNETİCİ HAKLARI GEREKİR     2 öğe     45 KB
   ·     Preferences/com.vendor.lockedtool.plist                 KALIR   4,1 KB
-  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                    1 öğe    2,1 MB
+  ·     /Library/Application Support/Locked Tool/Uninstall Lo…  KALIR    41 KB
+  ◻ ▾ Yönetici hakları gerekir, kaldırılmaz                    4 öğe    3,3 MB
   ·     Locked Tool.app                      YÖNETİCİ HAKLARI GEREKİR   2,1 MB
-
-
-
-
+  ·     /Library/Application Support/Locke…  YÖNETİCİ HAKLARI GEREKİR   348 KB
+  ·     /private/var/db/receipts/com.vendo…  YÖNETİCİ HAKLARI GEREKİR   4,1 KB
+  ·     /Library/Audio/Plug-Ins/VST3/Locke…  YÖNETİCİ HAKLARI GEREKİR   922 KB
 
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · dikkat · Çöp Sepeti'ne taşınır
   Locked Tool 3.1 · com.vendor.lockedtool ·
-  /sandbox/Applications/Locked Tool.app. You have no right to
+  /sandbox/Applications/Locked Tool.app.
+  com.vendor.lockedtool.pkg paketi tarafından kuruldu. You have no right to
   move it: it belongs to another user, usually root. Finder can move it to the
   Trash, and asks for the password.
-  Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 0 bayt   SEÇİLEN 0 / 2
+   ≈ 0 bayt   SEÇİLEN 0 / 6
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 
