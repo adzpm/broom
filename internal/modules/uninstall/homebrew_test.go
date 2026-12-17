@@ -483,3 +483,86 @@ func TestTheOtherApplicationOfACaskIsNamedAsTheReason(t *testing.T) {
 	view := strings.Join(strings.Fields(ansi.Strip(d.s.View(100, 24))), " ")
 	assert.Contains(t, view, "Its record stays with Homebrew: press enter to see why.")
 }
+
+// Every reader of Homebrew's files fails safe: a value of a shape broom
+// does not know makes the cask one that does more, or one broom could
+// not read, never a simple one.
+func TestHomebrewsFilesOfAnotherShapeFailSafe(t *testing.T) {
+	for name, receipt := range map[string]string{
+		"a flight-block flag that is not a boolean": `{"uninstall_flight_blocks":"yes",` +
+			`"uninstall_artifacts":[{"app":["Zed.app"]}]}`,
+		"uninstall artifacts of another shape": `{"uninstall_artifacts":{"app":["Zed.app"]}}`,
+		"steps of another shape": artifactsReceipt(`[{"app":["Zed.app"]},` +
+			`{"postflight_steps":[{"steps":"later"}]}]`),
+		"an uninstall mark that is not a boolean": artifactsReceipt(`[{"app":["Zed.app"]},` +
+			`{"postflight_steps":[{"steps":[{"type":"symlink","uninstall":"yes"}]}]}]`),
+		"application options of another shape": artifactsReceipt(`[{"app":["Zed.app","Zed Preview.app"]}]`),
+		"a target that is not a string":        artifactsReceipt(`[{"app":["Zed.app",{"target":42}]}]`),
+	} {
+		t.Run(name, func(t *testing.T) {
+			e := envtest.New(t)
+			zedCask(t, e, receipt)
+
+			casks := readCasks(e)
+			require.Len(t, casks, 1)
+			assert.False(t, casks[0].whole())
+		})
+	}
+}
+
+// An excluded record is not listed, and the screen of its application
+// says why it stays.
+func TestTheScreenSaysWhyAnExcludedRecordStays(t *testing.T) {
+	e := envtest.New(t)
+	_, record := zedCask(t, e, artifactsReceipt(`[{"app":["Zed.app"]}]`))
+
+	r := scanWith(t, e, config.Config{Exclude: []string{record}}, &fake{})
+
+	const why = "Homebrew's record of the cask zed is excluded in the configuration, and stays."
+
+	assert.False(t, r.has("/opt/homebrew/Caskroom/zed"))
+	assert.Contains(t, r.find("Zed.app").Note, why)
+	assert.Contains(t, r.rules[zedID].Description, why)
+	translatable(t, why)
+}
+
+// The path of brew in a command is checked wherever broom runs: a
+// sandbox whose root is no plain path gets plain brew, never its path.
+func TestThePathOfBrewInACommandIsChecked(t *testing.T) {
+	e := envtest.New(t)
+	install(t, e, "Applications/Zed.app", bundle{id: "dev.zed.Zed", name: "Zed"})
+	writeCask(t, e, caskFixture{token: "zed", receipt: artifactsReceipt(`[{"app":["Zed.app"]}]`)})
+	writeCask(t, e, caskFixture{prefix: "odd place; rm -rf ~", token: "zed",
+		receipt: artifactsReceipt(`[{"app":["Zed.app"]}]`)})
+
+	casks := readCasksFrom(e, []string{e.SysPath("opt", "homebrew"), e.SysPath("odd place; rm -rf ~")})
+	require.Len(t, casks, 2)
+
+	for _, c := range casks {
+		assert.NotContains(t, c.command(false), ";")
+		assert.NotContains(t, c.command(false), " place")
+	}
+
+	assert.Equal(t, e.SysPath("opt", "homebrew", "bin", "brew")+" uninstall --cask zed", casks[0].command(false))
+	assert.Equal(t, "brew uninstall --cask zed", casks[1].command(false))
+}
+
+// A prefix that is another spelling of a standard one is the same
+// Caskroom: it is read once, and its records are not taken for those of
+// a second Homebrew.
+func TestAnotherSpellingOfAPrefixIsTheSameCaskroom(t *testing.T) {
+	e := envtest.New(t)
+	install(t, e, "Applications/Zed.app", bundle{id: "dev.zed.Zed", name: "Zed"})
+	writeCask(t, e, caskFixture{token: "zed", receipt: artifactsReceipt(`[{"app":["Zed.app"]}]`)})
+
+	other := e.SysPath("opt", "Homebrew")
+	if _, err := os.Stat(other); err != nil {
+		t.Skip("the volume tells letter cases apart")
+	}
+
+	casks := readCasksFrom(e, append(brewPrefixes(e), other))
+	require.Len(t, casks, 1)
+	assert.False(t, casks[0].fromEnv)
+	assert.True(t, casks[0].whole())
+	assert.Equal(t, "brew uninstall --cask zed", casks[0].command(false))
+}

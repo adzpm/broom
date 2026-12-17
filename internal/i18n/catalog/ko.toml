@@ -1123,6 +1123,7 @@ cask_others = "이 cask의 다른 응용 프로그램이 설치된 채로 남습
 cask_env = "broom은 Homebrew의 표준 위치에 있는 기록만 옮기며, 이것은 HOMEBREW_PREFIX에서 왔습니다."
 cask_complete = "완전히 제거하는 방법은 {command}입니다. 응용 프로그램이 없어진 뒤에는 --force가 필요합니다."
 cask_installed = "Homebrew로 cask {token}(으)로 설치되었습니다."
+cask_excluded = "cask {token}에 대한 Homebrew 기록은 설정에서 제외되어 있어 남습니다."
 cask_gone = "Homebrew는 아직 cask {token}을(를) 표시하지만 응용 프로그램은 사라졌습니다."
 cask_clear = "{command}이(가) 기록을 지웁니다."
 left_to_brew = "Homebrew에 맡김"

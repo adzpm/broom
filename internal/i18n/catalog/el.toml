@@ -1200,6 +1200,7 @@ cask_others = "Μια άλλη εφαρμογή αυτού του cask μένε�
 cask_env = "Το broom μετακινεί εγγραφές μόνο στις τυπικές θέσεις του Homebrew, και αυτή προέρχεται από το HOMEBREW_PREFIX."
 cask_complete = "Ο πλήρης τρόπος είναι η {command}· όταν η εφαρμογή έχει φύγει, χρειάζεται --force."
 cask_installed = "Εγκαταστάθηκε με το Homebrew ως cask {token}."
+cask_excluded = "Η εγγραφή του Homebrew για το cask {token} εξαιρείται στις ρυθμίσεις και μένει."
 cask_gone = "Το Homebrew δείχνει ακόμα το cask {token}· η εφαρμογή του έχει φύγει."
 cask_clear = "Η {command} σβήνει την εγγραφή."
 left_to_brew = "αφήνεται στο Homebrew"

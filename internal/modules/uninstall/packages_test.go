@@ -353,12 +353,12 @@ func TestBundlesOfAReceipt(t *testing.T) {
 }
 
 // A package installed on another volume is not read: what its receipt
-// names is relative to that volume, not to this one.
+// names is relative to that volume, not to this one, so pkgutil is not
+// even asked for its files.
 func TestAReceiptOfAnotherVolumeIsNotRead(t *testing.T) {
 	e := envtest.New(t)
 	install(t, e, "Applications/Synth.app", bundle{id: "com.example.synth", name: "Synth"})
 	envtest.Write(t, e.SysPath("private", "var", "db", "receipts", "com.example.synth.pkg.plist"), 256)
-	envtest.Write(t, e.SysPath("Library", "Synth", "data"), 256)
 
 	info := []byte(`<?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
@@ -367,13 +367,14 @@ func TestAReceiptOfAnotherVolumeIsNotRead(t *testing.T) {
 <key>volume</key><string>/Volumes/Other</string>
 </dict></plist>`)
 
-	r := scan(t, e, &fake{pkgutil: []fakePackage{{
+	f := &fake{pkgutil: []fakePackage{{
 		id: "com.example.synth.pkg", info: info, files: []string{"Applications/Synth.app", "Library/Synth"},
-	}}})
+	}}}
 
-	assert.False(t, r.has("/private/var/db/receipts/com.example.synth.pkg.plist"))
-	assert.False(t, r.has("/Library/Synth"))
-	assert.NotContains(t, r.find("Synth.app").Note, "package")
+	receipts, ok := readReceipts(context.Background(), f, e)
+	require.True(t, ok)
+	assert.Empty(t, receipts)
+	assert.Equal(t, int64(2), f.asked.Load(), "asked for the list and the information, not for the files")
 }
 
 // What a receipt names inside a tree nothing may enter is neither
@@ -419,4 +420,49 @@ func TestAFailingPkgutilIsNotAskedForever(t *testing.T) {
 	assert.Less(t, f.asked.Load(), int64(1+maxPkgutilFailures+maxWorkers), "pkgutil was asked about every package")
 	assert.Contains(t, r.find("Synth.app").Note, "broom could not read the receipts of installer packages.")
 	translatable(t, r.find("Synth.app").Note)
+}
+
+// A receipt entry is not listed where another application's leftover
+// is, or lies inside one, nor where another cask's record is: in the
+// plan of one application, where nothing else would catch it.
+func TestAReceiptNeverTakesWhatIsAnotherApplicationsOwn(t *testing.T) {
+	e := envtest.New(t)
+	install(t, e, "Applications/Alpha.app", bundle{id: "com.example.alpha", name: "Alpha"})
+	install(t, e, "Applications/Beta.app", bundle{id: "com.example.beta", name: "Beta"})
+	leave(t, e, "Application Support/com.example.beta")
+	record := writeCask(t, e, caskFixture{token: "beta", receipt: artifactsReceipt(`[{"app":["Beta.app"]}]`)})
+
+	inside := e.HomePath("Library", "Application Support", "com.example.beta", "data")
+
+	// The receipt names the whole record, so that it would be the
+	// package's own entry if nothing held it back.
+	paths := []string{e.SysPath("Applications", "Alpha.app"), inside}
+
+	require.NoError(t, filepath.WalkDir(record, func(path string, _ os.DirEntry, err error) error {
+		paths = append(paths, path)
+
+		return err
+	}))
+
+	files := make([]string, 0, len(paths))
+
+	for _, path := range paths {
+		rel, err := filepath.Rel(e.Root, path)
+		require.NoError(t, err)
+
+		files = append(files, filepath.ToSlash(rel))
+	}
+
+	f := &fake{pkgutil: []fakePackage{{id: "com.example.alpha.pkg", files: files}}}
+
+	sv, err := newSurvey(context.Background(), e, config.Config{}, f, withPackages)
+	require.NoError(t, err)
+
+	i := slices.IndexFunc(sv.apps, func(a *app) bool { return a.name == "Alpha" })
+	require.GreaterOrEqual(t, i, 0)
+
+	for _, it := range sv.appPlan(sv.apps[i]).items {
+		assert.NotEqual(t, inside, it.path, "inside Beta's leftover")
+		assert.NotEqual(t, record, it.path, "Beta's record")
+	}
 }

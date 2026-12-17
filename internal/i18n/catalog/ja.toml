@@ -1123,6 +1123,7 @@ cask_others = "この cask の別のアプリケーションがインストー�
 cask_env = "broom が記録を移すのは Homebrew の標準の場所だけで、これは HOMEBREW_PREFIX で指定された場所です。"
 cask_complete = "完全に取り除くには {command} を使います。アプリケーションがなくなった後は --force が必要です。"
 cask_installed = "Homebrew で cask {token} としてインストールされました。"
+cask_excluded = "cask {token} の Homebrew の記録は設定で除外されているため、残ります。"
 cask_gone = "Homebrew は cask {token} をまだ一覧に出していますが、アプリケーションはもうありません。"
 cask_clear = "記録は {command} で消えます。"
 left_to_brew = "Homebrew に任せる"

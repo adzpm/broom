@@ -81,8 +81,8 @@ there of what uninstalling the cask does. It runs no `brew` command.
     password; the details name what Homebrew would also remove;
   - broom could not read its definition: it is in Ruby (`.rb`), it is
     broken, it has no artifacts, an `app` stanza has a shape broom does
-    not know, or its `variations` (what differs on another macOS or
-    processor) change its artifacts;
+    not know, or its `variations` or `language_variations` (what differs
+    on another macOS, processor or language) change its artifacts;
   - another application of the same cask stays installed (a cask can
     put several into place): Homebrew must keep listing the cask that
     installed it;
@@ -94,7 +94,8 @@ there of what uninstalling the cask does. It runs no `brew` command.
     variable does not decide what broom moves. A prefix that is not an
     absolute path of plain characters (letters, digits, `. _ + @ -`) is
     not read at all, so that the command broom prints is safe to paste;
-  - you excluded it in the configuration.
+  - you excluded it in the configuration; it is then not listed, and the
+    details of the application say so.
 - A record whose application is gone (dragged to the Trash by hand) is
   what makes Homebrew list a cask that is not there. It is shown under
   leftovers of removed applications (`o`) with the command that clears
@@ -130,7 +131,8 @@ software uses as well, and Apple's own packages, are left out):
   never takes the place of what the leftover rules give to another
   application;
 - what it names inside a tree broom never enters (`~/.ssh`, the
-  system) is not looked at; the receipt says that some entries are not
+  system) or inside a library package or a backup store (a Photos
+  library, `Backups.backupdb`) is not looked at; the receipt says that some entries are not
   shown;
 - the receipt itself is listed (`/private/var/db/receipts/<id>.plist`)
   and stays: only an administrator can remove it (`pkgutil --forget`),

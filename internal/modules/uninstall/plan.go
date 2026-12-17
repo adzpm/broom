@@ -297,6 +297,7 @@ func (s *survey) appRule(a *app, items []item) core.Rule {
 
 	for _, c := range a.casks {
 		b.WriteString(" Installed with Homebrew as the cask " + c.token + ".")
+		b.WriteString(s.recordExcluded(c))
 	}
 
 	for _, r := range s.packagesOf(a) {
@@ -445,9 +446,12 @@ func (s *survey) everything() plan {
 	)
 
 	// What several applications share is reported once, with the first
-	// of them: a path is one finding. What a receipt names comes after
-	// everything an application's own rule finds, whichever application
-	// is first.
+	// of them that reports it: a path is one finding. What only a
+	// receipt names is not reported where any application's own rule
+	// finds the same path, whichever application comes first; that rule
+	// reports it. (othersOwn drops such an item before it gets here;
+	// this holds the same for a whole scan, should anything else let one
+	// through.)
 	seen := make(map[string]bool)
 	all := make([][]item, len(s.apps))
 
@@ -473,15 +477,17 @@ func (s *survey) everything() plan {
 		p.rules = append(p.rules, s.appRule(a, items))
 
 		for _, it := range items {
-			switch {
-			case taken[it.path], it.receipt && seen[it.path]:
-			case it.ruleID == adminID:
-				admin = append(admin, it)
-			default:
-				p.items = append(p.items, it)
+			if taken[it.path] || (it.receipt && seen[it.path]) {
+				continue
 			}
 
 			taken[it.path] = true
+
+			if it.ruleID == adminID {
+				admin = append(admin, it)
+			} else {
+				p.items = append(p.items, it)
+			}
 		}
 	}
 

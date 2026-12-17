@@ -1291,6 +1291,7 @@ cask_others = "Another application of this cask stays installed."
 cask_env = "broom moves records only in Homebrew's standard places, and this one comes from HOMEBREW_PREFIX."
 cask_complete = "The complete way is {command}; once the application is gone, it needs --force."
 cask_installed = "Installed with Homebrew as the cask {token}."
+cask_excluded = "Homebrew's record of the cask {token} is excluded in the configuration, and stays."
 cask_gone = "Homebrew still lists the cask {token}; its application is gone."
 cask_clear = "{command} clears the record."
 # Why a record stays, in a word or two.

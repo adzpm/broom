@@ -1200,6 +1200,7 @@ cask_others = "इस cask का एक और ऐप्लिकेशन इ�
 cask_env = "broom रिकॉर्ड सिर्फ़ Homebrew की मानक जगहों में हटाता है, और यह HOMEBREW_PREFIX से आता है।"
 cask_complete = "पूरा तरीका {command} है; ऐप्लिकेशन हट जाने के बाद इसे --force चाहिए।"
 cask_installed = "Homebrew से cask {token} के रूप में इंस्टॉल किया गया।"
+cask_excluded = "cask {token} का Homebrew रिकॉर्ड कॉन्फ़िगरेशन में बाहर रखा गया है, और बना रहता है।"
 cask_gone = "Homebrew अब भी cask {token} को सूची में रखता है; इसका ऐप्लिकेशन नहीं रहा।"
 cask_clear = "{command} रिकॉर्ड हटाता है।"
 left_to_brew = "Homebrew के लिए छोड़ा गया"

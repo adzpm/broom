@@ -110,11 +110,29 @@ func (c *cask) whole() bool { return c.read && len(c.more) == 0 && !c.stuck }
 func brewPrefixes(e env.Env) []string {
 	prefixes := []string{e.SysPath("opt", "homebrew"), e.SysPath("usr", "local")}
 
-	if p, ok := envPrefix(e); ok && !slices.Contains(prefixes, p) {
+	if p, ok := envPrefix(e); ok && !slices.ContainsFunc(prefixes, func(std string) bool { return sameDir(std, p) }) {
 		prefixes = append(prefixes, p)
 	}
 
 	return prefixes
+}
+
+// sameDir reports whether two paths are the same folder: spelled alike,
+// or the same folder on disk under another spelling (/opt/Homebrew on
+// a volume that does not tell letter cases apart).
+func sameDir(a, b string) bool {
+	if a == b {
+		return true
+	}
+
+	x, err := os.Stat(a)
+	if err != nil {
+		return false
+	}
+
+	y, err := os.Stat(b)
+
+	return err == nil && os.SameFile(x, y)
 }
 
 // envPrefix is the prefix HOMEBREW_PREFIX names, on the real machine,
@@ -191,7 +209,17 @@ func readRoom(e env.Env, prefix string) []*cask {
 // coming from the environment.
 func readCasksFrom(e env.Env, prefixes []string) []*cask {
 	rooms := make([][]*cask, 0, len(prefixes))
+	read := make([]string, 0, len(prefixes))
+
 	for _, prefix := range prefixes {
+		// The same Caskroom under another spelling is read once.
+		if slices.ContainsFunc(read, func(done string) bool {
+			return sameDir(filepath.Join(done, caskroomName), filepath.Join(prefix, caskroomName))
+		}) {
+			continue
+		}
+
+		read = append(read, prefix)
 		rooms = append(rooms, readRoom(e, prefix))
 	}
 
@@ -212,11 +240,12 @@ func readCasksFrom(e env.Env, prefixes []string) []*cask {
 	for _, c := range casks {
 		c.fromEnv = !slices.Contains(standard, c.prefix)
 
-		// Every part of the command is checked: the prefix (a standard
-		// one, or one that passed envPrefix) and the token (caskToken).
+		// Every part of the command is checked: the path of brew, in a
+		// sandbox as on the real machine (safePrefix), and the token
+		// (caskToken). A path that fails is not printed: plain brew is.
 		c.brew = "brew"
-		if len(withCasks) > 1 || c.fromEnv {
-			c.brew = filepath.Join(c.prefix, "bin", "brew")
+		if brew := filepath.Join(c.prefix, "bin", "brew"); (len(withCasks) > 1 || c.fromEnv) && safePrefix.MatchString(brew) {
+			c.brew = brew
 		}
 	}
 
@@ -345,7 +374,7 @@ func definition(caskfile, receipt string) (artifacts []artifact, flights, read b
 	}
 
 	installed, ok := readObject(caskfile)
-	if !ok || variesInArtifacts(installed["variations"]) {
+	if !ok || variesInArtifacts(installed["variations"]) || variesInArtifacts(installed["language_variations"]) {
 		return nil, flights, false
 	}
 
@@ -364,23 +393,51 @@ func definition(caskfile, receipt string) (artifacts []artifact, flights, read b
 	return nil, flights, false
 }
 
-// variesInArtifacts reports whether the variations of a definition
-// change what broom reads of it: their artifacts. Variations of the
-// download (url, sha256, version) do not. Variations broom cannot read
-// are taken to change everything.
+// variesInArtifacts reports whether variations of a definition change
+// what broom reads of it: their artifacts. Homebrew lays two kinds over
+// the top level before it uninstalls, those of a platform
+// ("variations") and those of a language ("language_variations",
+// CaskStructGenerator.generate_cask_struct_hash and CaskStruct#localise),
+// and either may sit inside the other. An "artifacts" key anywhere below
+// them counts; variations of the download (url, sha256, version) do
+// not. Variations broom cannot read are taken to change everything.
 func variesInArtifacts(raw json.RawMessage) bool {
 	if raw == nil || string(raw) == "null" {
 		return false
 	}
 
-	var variations map[string]map[string]json.RawMessage
-	if json.Unmarshal(raw, &variations) != nil {
+	var tree any
+	if json.Unmarshal(raw, &tree) != nil {
 		return true
 	}
 
-	for _, v := range variations {
-		if _, ok := v["artifacts"]; ok {
+	switch tree.(type) {
+	case map[string]any, []any: // the variations of a platform, of a language
+		return hasKey(tree, "artifacts")
+	default:
+		return true
+	}
+}
+
+// hasKey reports whether an object anywhere in a decoded JSON value has
+// the key.
+func hasKey(v any, key string) bool {
+	switch v := v.(type) {
+	case map[string]any:
+		if _, ok := v[key]; ok {
 			return true
+		}
+
+		for _, inner := range v {
+			if hasKey(inner, key) {
+				return true
+			}
+		}
+	case []any:
+		for _, inner := range v {
+			if hasKey(inner, key) {
+				return true
+			}
 		}
 	}
 
@@ -780,6 +837,16 @@ func (s *survey) caskItem(a *app, c *cask) item {
 	it.hold = "The complete way is " + c.command(false) + "; once the application is gone, it needs --force. " + why
 
 	return it
+}
+
+// recordExcluded is the sentence that says a record stays because the
+// configuration excludes it, or nothing.
+func (s *survey) recordExcluded(c *cask) string {
+	if !s.cfg.Excludes(c.record) {
+		return ""
+	}
+
+	return " Homebrew's record of the cask " + c.token + " is excluded in the configuration, and stays."
 }
 
 // installedApp reports whether an application of a cask is there:

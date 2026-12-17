@@ -1357,6 +1357,7 @@ cask_others = "Другая программа этого cask остаётся 
 cask_env = "broom перемещает записи только в стандартных местах Homebrew, а это место задано HOMEBREW_PREFIX."
 cask_complete = "Полностью cask удаляет команда {command}; когда программы уже нет, ей нужен --force."
 cask_installed = "Установлена Homebrew как cask {token}."
+cask_excluded = "Запись Homebrew о cask {token} исключена в настройках и остаётся."
 cask_gone = "Homebrew всё ещё числит cask {token}; его программы уже нет."
 cask_clear = "Запись убирает команда {command}."
 left_to_brew = "оставлено Homebrew"

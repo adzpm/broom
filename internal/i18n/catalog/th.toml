@@ -1122,6 +1122,7 @@ cask_others = "แอปอื่นของ cask นี้ยังติด�
 cask_env = "broom ย้ายบันทึกเฉพาะในที่มาตรฐานของ Homebrew และที่นี่มาจาก HOMEBREW_PREFIX"
 cask_complete = "วิธีเอาออกให้ครบคือ {command} ถ้าแอปไม่อยู่แล้ว ต้องใช้ --force"
 cask_installed = "ติดตั้งด้วย Homebrew เป็น cask {token}"
+cask_excluded = "บันทึกของ Homebrew สำหรับ cask {token} ถูกยกเว้นไว้ในการตั้งค่า และยังอยู่"
 cask_gone = "Homebrew ยังแสดง cask {token} อยู่ แต่แอปของมันไม่อยู่แล้ว"
 cask_clear = "{command} จะลบบันทึกนี้"
 left_to_brew = "ปล่อยให้ Homebrew"

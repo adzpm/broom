@@ -3,6 +3,8 @@ package ui
 import (
 	"context"
 	"errors"
+	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -141,6 +143,41 @@ func TestFlowGrowsTheDetailsWhereTheTreeLeavesRoom(t *testing.T) {
 
 		assert.Contains(t, x.view(), "line a")
 	}
+}
+
+// Growing details never take a row of the tree: what the tree shows
+// with the standard pane it shows with details of any length.
+func TestFlowGrowingDetailsLeaveTheTreeItsRows(t *testing.T) {
+	long := make([]string, 0, 40)
+	for i := range 40 {
+		long = append(long, "  line "+strconv.Itoa(i))
+	}
+
+	treeRows := func(grow bool) []string {
+		x := newFlowFixture(t)
+		x.flow.cfg.GrowDetails = grow
+		x.flow.cfg.Details = func(*Node, int) []string { return long }
+
+		x.scanned()
+
+		var rows []string
+
+		for line := range strings.SplitSeq(x.view(), "\n") {
+			if strings.HasPrefix(line, "────") {
+				break
+			}
+
+			if strings.TrimSpace(line) != "" {
+				rows = append(rows, line)
+			}
+		}
+
+		return rows
+	}
+
+	standard := treeRows(false)
+	require.Greater(t, len(standard), 3, "the fixture's tree is taller than the least a tree keeps")
+	assert.Equal(t, standard, treeRows(true))
 }
 
 func TestFlowRegroupKeepsTheSelection(t *testing.T) {

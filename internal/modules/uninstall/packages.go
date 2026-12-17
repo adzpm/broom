@@ -311,11 +311,22 @@ type looker struct {
 }
 
 // sealed reports whether a path lies in a tree nothing may enter, or
-// is one.
+// is one: a tree of the denylist, or a library package or a backup
+// store, which the engine protects by name wherever they are
+// (safedelete.ProtectedName).
 func (l *looker) sealed(path string) bool {
 	lower := strings.ToLower(path)
 
-	return slices.ContainsFunc(l.trees, func(tree string) bool { return lower == tree || inside(lower, tree) })
+	if slices.ContainsFunc(l.trees, func(tree string) bool { return lower == tree || inside(lower, tree) }) {
+		return true
+	}
+
+	rel, err := filepath.Rel(l.env.Root, path)
+	if err != nil {
+		return true
+	}
+
+	return slices.ContainsFunc(strings.Split(rel, sep), safedelete.ProtectedName)
 }
 
 func newLooker(e env.Env) *looker {
@@ -633,6 +644,12 @@ func (s *survey) bundleWhy(a *app) string {
 	var why strings.Builder
 
 	why.WriteString("The application itself, in " + s.env.Tilde(filepath.Dir(a.path)) + ".")
+
+	// An excluded record is not listed: the details of the application
+	// say why it stays.
+	for _, c := range a.casks {
+		why.WriteString(s.recordExcluded(c))
+	}
 
 	if s.depth >= withPackages && !s.receiptsOK {
 		why.WriteString(" " + receiptsUnread)
