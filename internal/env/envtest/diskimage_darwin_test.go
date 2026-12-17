@@ -12,8 +12,9 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// attachImage creates and mounts a small disk image at <temp>/mnt.
-func attachImage(t *testing.T) (attachedImage, string) {
+// attachImage creates and mounts a small disk image with the given
+// filesystem at <temp>/mnt.
+func attachImage(t *testing.T, fs string) (diskImage, string, string) {
 	t.Helper()
 
 	if testing.Short() {
@@ -25,7 +26,7 @@ func attachImage(t *testing.T) (attachedImage, string) {
 	mount := filepath.Join(dir, "mnt")
 	Mkdir(t, mount)
 
-	out, err := exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "create", "-size", "8m", "-fs", "HFS+",
+	out, err := exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "create", "-size", "40m", "-fs", fs,
 		"-volname", "broomtest", file).CombinedOutput()
 	if err != nil {
 		t.Skipf("cannot create a disk image: %v: %s", err, out)
@@ -39,24 +40,23 @@ func attachImage(t *testing.T) (attachedImage, string) {
 
 	image, err := imageAt(mount)
 	require.NoError(t, err)
-	require.NotEmpty(t, image.devices, "the image is found by what is mounted at once")
+	require.True(t, image.attached(), "the image is found by what is mounted, at once")
 
 	// Whatever is mounted there when the test ends goes, even when the
 	// test failed half-way.
 	t.Cleanup(func() {
-		if now, err := imageAt(mount); err == nil && len(now.devices) > 0 {
-			_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force",
-				now.devices[0]).Run()
+		if now, err := imageAt(mount); err == nil && now.attached() {
+			_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", now.store).Run()
 		}
 	})
 
-	return image, mount
+	return image, mount, file
 }
 
 // A file this process left open on the volume is a leak: the detach
 // names it, and does not force its way past it.
 func TestADescriptorLeftOpenOnTheVolumeIsNamed(t *testing.T) {
-	image, mount := attachImage(t)
+	image, mount, _ := attachImage(t, "HFS+")
 
 	Write(t, filepath.Join(mount, "held.bin"), 10)
 
@@ -67,22 +67,19 @@ func TestADescriptorLeftOpenOnTheVolumeIsNamed(t *testing.T) {
 	require.ErrorIs(t, err, ErrVolumeHeld)
 	assert.Contains(t, err.Error(), "this test process")
 
-	attached, mounted := imageState(image)
-	assert.True(t, attached && mounted, "nothing was forced")
+	assert.True(t, image.mounted(), "nothing was forced")
 
 	require.NoError(t, held.Close())
 
 	_, err = detachImage(t, mount)
 	require.NoError(t, err)
-
-	attached, _ = imageState(image)
-	assert.False(t, attached, "once let go of, it detaches")
+	assert.False(t, image.attached(), "once let go of, it detaches")
 }
 
 // What another process holds on the volume is not a leak of the test:
 // the detach gets past it.
 func TestAVolumeHeldByAnotherProcessIsDetached(t *testing.T) {
-	image, mount := attachImage(t)
+	image, mount, _ := attachImage(t, "HFS+")
 
 	Write(t, filepath.Join(mount, "held.bin"), 10)
 
@@ -109,29 +106,30 @@ func TestAVolumeHeldByAnotherProcessIsDetached(t *testing.T) {
 
 	_, err = detachImage(t, mount)
 	require.NoError(t, err)
-
-	attached, _ := imageState(image)
-	assert.False(t, attached)
+	assert.False(t, image.attached())
 }
 
 // Right after an attach, the image is found from what the kernel says
-// is mounted, before the list of hdiutil says where.
+// is mounted; once it is attached again it is another disk.
 func TestAnImageIsFoundAtOnceAfterItIsAttachedAgain(t *testing.T) {
-	image, mount := attachImage(t)
+	for _, fs := range []string{"HFS+", "APFS"} {
+		t.Run(fs, func(t *testing.T) {
+			image, mount, file := attachImage(t, fs)
 
-	_, err := detachImage(t, mount)
-	require.NoError(t, err)
+			_, err := detachImage(t, mount)
+			require.NoError(t, err)
+			assert.False(t, image.attached())
 
-	out, err := exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "attach", "-nobrowse",
-		"-mountpoint", mount, image.path).CombinedOutput()
-	require.NoError(t, err, string(out))
+			out, err := exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "attach", "-nobrowse",
+				"-mountpoint", mount, file).CombinedOutput()
+			require.NoError(t, err, string(out))
 
-	again, err := detachImage(t, mount)
-	require.NoError(t, err)
-	assert.Equal(t, image.path, again.path)
-
-	attached, _ := imageState(again)
-	assert.False(t, attached)
+			again, err := detachImage(t, mount)
+			require.NoError(t, err)
+			assert.NotZero(t, again.node)
+			assert.False(t, again.attached())
+		})
+	}
 }
 
 // A folder where nothing is mounted is nothing to do.
@@ -142,5 +140,5 @@ func TestNoImageAtTheMountPoint(t *testing.T) {
 
 	image, err := detachImage(t, t.TempDir())
 	require.NoError(t, err)
-	assert.Empty(t, image.devices)
+	assert.Empty(t, image.store)
 }

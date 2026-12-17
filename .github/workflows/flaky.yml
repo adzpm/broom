@@ -83,9 +83,10 @@ jobs:
             echo
             echo "busy detaches seen: $(grep -c '^BUSYDIAG' "$BUSYDIAG_FILE" 2>/dev/null || echo 0)"
             echo "detaches that waited for the disk: $(grep -c '^WAITDIAG' "$BUSYDIAG_FILE" 2>/dev/null || echo 0)"
-            echo "test images left attached: $(hdiutil info | grep image-path | grep -c /Test || true)"
+            echo "test volumes left mounted: $(/sbin/mount | grep -c '/T/Test' || true)"
           } | tee -a "$GITHUB_STEP_SUMMARY"
           grep -B2 -A14 -- '--- FAIL' out.txt | head -200 || true
-          hdiutil info | grep image-path || true
+          /sbin/mount | grep '/T/Test' || true
+          grep -h 'detach the disk image at' out.txt || true
           cat "$BUSYDIAG_FILE" 2>/dev/null || true
           ! grep -q -- '^--- FAIL' out.txt
