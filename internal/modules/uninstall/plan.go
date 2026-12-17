@@ -181,7 +181,8 @@ func (s *survey) installedWith(a *app, items, admin []item) ([]item, []item) {
 
 	for _, it := range s.packageItems(a) {
 		switch {
-		case listed(it.path, it.stays != vendorStays) || s.cfg.Excludes(it.path) || s.ix.listed(it.path):
+		case listed(it.path, it.stays != vendorStays) || s.cfg.Excludes(it.path) || s.ix.listed(it.path) ||
+			s.othersOwn(a, it.path):
 		case it.state == stateAdmin:
 			admin = append(admin, it)
 		default:
@@ -190,6 +191,17 @@ func (s *survey) installedWith(a *app, items, admin []item) ([]item, []item) {
 	}
 
 	return items, admin
+}
+
+// othersOwn reports whether a path is, or lies inside, what the
+// leftover rules give to another application, or the record of a cask
+// of another: a receipt never takes the place of what a rule finds.
+func (s *survey) othersOwn(a *app, path string) bool {
+	return slices.ContainsFunc(s.claims, func(c claim) bool {
+		return !slices.Contains(c.owners, a) && (strings.EqualFold(c.entry.path, path) || insideFold(path, c.entry.path))
+	}) || slices.ContainsFunc(s.casks, func(c *cask) bool {
+		return !slices.Contains(a.casks, c) && strings.EqualFold(c.record, path)
+	})
 }
 
 // leftover turns a claim into an item of the application.
@@ -433,27 +445,43 @@ func (s *survey) everything() plan {
 	)
 
 	// What several applications share is reported once, with the first
-	// of them: a path is one finding.
+	// of them: a path is one finding. What a receipt names comes after
+	// everything an application's own rule finds, whichever application
+	// is first.
 	seen := make(map[string]bool)
+	all := make([][]item, len(s.apps))
 
-	for _, a := range s.apps {
-		items := s.appItems(a)
+	for i, a := range s.apps {
+		all[i] = s.appItems(a)
+
+		for _, it := range all[i] {
+			if !it.receipt {
+				seen[it.path] = true
+			}
+		}
+	}
+
+	taken := make(map[string]bool)
+
+	for i, a := range s.apps {
 		if a.block == blockSystem || a.block == blockLink {
 			continue // no rule: there is nothing broom could ever do
 		}
+
+		items := all[i]
 
 		p.rules = append(p.rules, s.appRule(a, items))
 
 		for _, it := range items {
 			switch {
-			case seen[it.path]:
+			case taken[it.path], it.receipt && seen[it.path]:
 			case it.ruleID == adminID:
 				admin = append(admin, it)
 			default:
 				p.items = append(p.items, it)
 			}
 
-			seen[it.path] = true
+			taken[it.path] = true
 		}
 	}
 

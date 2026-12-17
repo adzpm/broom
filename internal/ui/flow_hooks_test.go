@@ -118,6 +118,31 @@ func TestFlowTakesDetailsFromTheModule(t *testing.T) {
 	assert.Contains(t, x.view(), "module details")
 }
 
+// A flow that asks for it shows details longer than the standard pane
+// in the rows its tree does not use; one that does not cuts them.
+func TestFlowGrowsTheDetailsWhereTheTreeLeavesRoom(t *testing.T) {
+	long := make([]string, 0, 12)
+	for i := range 12 {
+		long = append(long, "  line "+string(rune('a'+i)))
+	}
+
+	for _, grow := range []bool{false, true} {
+		x := newFlowFixture(t)
+		x.flow.cfg.GrowDetails = grow
+		x.flow.cfg.Details = func(*Node, int) []string { return long }
+
+		x.scanned()
+
+		if grow {
+			assert.Contains(t, x.view(), "line l", "the last line is shown")
+		} else {
+			assert.NotContains(t, x.view(), "line l", "the standard pane has its own height")
+		}
+
+		assert.Contains(t, x.view(), "line a")
+	}
+}
+
 func TestFlowRegroupKeepsTheSelection(t *testing.T) {
 	x := newFlowFixture(t)
 

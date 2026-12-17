@@ -26,7 +26,11 @@ again.
 - Nothing is ever replaced. When something else is at the original path
   now, the entry stays in the Trash, or, with `--keep-both` (`b` in the
   interface), goes next to it under a new name: `report 2.pdf`. Two
-  folders are never merged.
+  folders are never merged. Homebrew's record of a cask never gets a new
+  name, `--keep-both` or not: Homebrew would read `zed 2` as another
+  cask. It stays in the Trash ("something else is at the original path
+  now") until the name is free, for example after `brew uninstall
+  --cask zed`.
 - A folder that is gone is made again only inside your home directory,
   and reported. Elsewhere the entry is left in the Trash.
 - When the folder an entry was in is in the Trash too, that folder comes

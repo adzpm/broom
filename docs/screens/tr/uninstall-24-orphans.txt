@@ -9,7 +9,6 @@
   ◻     Preferences/com.gone.painter.plist                              4,1 KB
   · ▾ Uygulaması artık olmayan Homebrew cask'ları              1 öğe     12 KB
   ·     /opt/homebrew/Caskroom/sketchbook                       KALIR    12 KB
-
 ────────────────────────────────────────────────────────────────────────────────
   Kaldırılan uygulamaların artıkları · dikkat · Çöp Sepeti'ne taşınır
   Yüklü hiçbir uygulamanın, yardımcılarının, Spotlight'ın bildiği hiçbir şeyin
@@ -17,6 +16,7 @@
   taşıyan ayarlar, önbellekler ve veriler. Tek tek alınır: arayüzde veya --
   path ile yola göre.
   Bu uygulamalardan biri yalnızca broom'un bakmadığı bir yere kuruluysa
+  ayarlarını ve verilerini kaybeder.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bayt   SEÇİLEN 0 / 5
 

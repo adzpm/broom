@@ -68,24 +68,48 @@ there of what uninstalling the cask does. It runs no `brew` command.
   Library, and Homebrew's record, all to the Trash. Homebrew no longer
   lists it, and `broom undo` brings all of it back, after which Homebrew
   lists it again.
-- A cask that does more (it installs a package, registers a launch
-  daemon, links a command, runs a script on uninstall, or its definition
-  cannot be read) cannot be removed completely without Homebrew, and
-  often not without a password. broom says so: the complete way is
-  `brew uninstall --cask <token>`, before anything else. broom still
-  offers the application and what it left in your Library, and leaves
-  Homebrew's record, listed with what Homebrew would also remove, so
-  that `brew uninstall --cask --force <token>` finishes the job later.
+- Otherwise Homebrew's record stays, listed as `stays: left to
+  Homebrew` with the command that removes the cask completely, `brew
+  uninstall --cask <token>` (with `--force` once the application is
+  gone), and the reason. broom still offers the application and what it
+  left in your Library. The record stays when:
+  - the cask does more than put its application into place: it installs
+    a package, registers a launch daemon, agent or login item, links a
+    command or shell completions, runs a script or deletes files on
+    uninstall, or has a stanza broom does not know. That cannot be
+    undone completely without Homebrew, and often not without a
+    password; the details name what Homebrew would also remove;
+  - broom could not read its definition: it is in Ruby (`.rb`), it is
+    broken, it has no artifacts, an `app` stanza has a shape broom does
+    not know, or its `variations` (what differs on another macOS or
+    processor) change its artifacts;
+  - another application of the same cask stays installed (a cask can
+    put several into place): Homebrew must keep listing the cask that
+    installed it;
+  - more than one Homebrew lists the application (Apple silicon's and
+    Intel's); the command then names the `brew` of each;
+  - you have no right to move the record (another user owns it, or it
+    is locked);
+  - the Homebrew is one only `HOMEBREW_PREFIX` names: an environment
+    variable does not decide what broom moves. A prefix that is not an
+    absolute path of plain characters (letters, digits, `. _ + @ -`) is
+    not read at all, so that the command broom prints is safe to paste;
+  - you excluded it in the configuration.
 - A record whose application is gone (dragged to the Trash by hand) is
   what makes Homebrew list a cask that is not there. It is shown under
   leftovers of removed applications (`o`) with the command that clears
   it, `brew uninstall --cask --force <token>`, and stays.
 
-The record is the one thing broom moves outside your home folder and
-the Applications folders, and only this: the folder of one cask, named
-exactly, to the Trash. Intel's Caskroom lies in `/usr/local`, inside
-`/usr`, which broom otherwise never touches; see
-[How removal is kept safe](SAFETY.md).
+The list of applications says which of these it is: that the record
+goes with the application, that the cask put more in place (with the
+command), or that the record stays with Homebrew and the screen of the
+application says why.
+
+The record is the one thing broom moves from the trees of the system,
+and only this: the folder of one cask in `/opt/homebrew/Caskroom` or
+`/usr/local/Caskroom`, named exactly, to the Trash. Intel's Caskroom
+lies in `/usr/local`, inside `/usr`, which broom otherwise never
+touches; see [How removal is kept safe](SAFETY.md).
 
 ## Applications a package installed
 
@@ -102,7 +126,12 @@ software uses as well, and Apple's own packages, are left out):
 - what lies in your home folder, or anywhere you could move it, is
   listed as "named only by a receipt" and stays too, unless the
   leftover rules above find it on their own. A receipt is the word of
-  whoever built the package: it is never a reason to move anything;
+  whoever built the package: it is never a reason to move anything, and
+  never takes the place of what the leftover rules give to another
+  application;
+- what it names inside a tree broom never enters (`~/.ssh`, the
+  system) is not looked at; the receipt says that some entries are not
+  shown;
 - the receipt itself is listed (`/private/var/db/receipts/<id>.plist`)
   and stays: only an administrator can remove it (`pkgutil --forget`),
   and it does no harm;
@@ -112,7 +141,9 @@ software uses as well, and Apple's own packages, are left out):
 
 The receipts are read once per screen, and only when an application is
 opened (or by `broom scan --module uninstall`): with a hundred packages,
-that takes about half a second.
+that takes about half a second. When `pkgutil` fails or hangs a few
+times, the rest is not asked about, and the details say that the
+receipts could not be read.
 
 Between the confirmation and the move broom looks once more: an
 application that was started meanwhile stays with everything it keeps, and

@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Zed · óvatosan · Kukába kerül
   /sandbox/opt/homebrew/Caskroom/zed
@@ -17,6 +16,7 @@
   együtt eltűnnek.
   A teljes eltávolítás módja: brew uninstall --cask zed; ha az alkalmazás már
   nincs meg, --force kell hozzá. A broom nem távolítja el, amit a cask még a
+  helyére tett: parancshivatkozások és shell-kiegészítések.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 11 MB   KIJELÖLVE: 3 / 4   szűrő: caskroom (esc törli)
 

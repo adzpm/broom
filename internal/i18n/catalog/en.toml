@@ -1197,6 +1197,7 @@ remark_app_store = "From the App Store, which can install it again. Press enter 
 # {command} the brew command that removes it, both as they are.
 remark_cask = "Installed with Homebrew as the cask {token}: Homebrew's record of it goes to the Trash with it. Press enter to see what would go."
 remark_cask_more = "Installed with Homebrew as the cask {token}, which put more in place than the application: {command} removes all of it."
+remark_cask_stays = "Installed with Homebrew as the cask {token}. Its record stays with Homebrew: press enter to see why."
 # A label in capitals: how many applications.
 applications.one = "{count} application"
 applications.other = "{count} applications"
@@ -1286,10 +1287,12 @@ cask_unread = "broom could not read what Homebrew keeps of the cask, so it canno
 cask_more = "broom does not remove what else the cask put in place: {what}."
 cask_twice = "More than one Homebrew lists this application."
 cask_stuck = "You have no right to move this record."
+cask_others = "Another application of this cask stays installed."
+cask_env = "broom moves records only in Homebrew's standard places, and this one comes from HOMEBREW_PREFIX."
 cask_complete = "The complete way is {command}; once the application is gone, it needs --force."
 cask_installed = "Installed with Homebrew as the cask {token}."
-cask_gone = "Homebrew still lists the cask {token}, whose application is gone."
-cask_clear = "{command} clears the record; broom leaves it."
+cask_gone = "Homebrew still lists the cask {token}; its application is gone."
+cask_clear = "{command} clears the record."
 # Why a record stays, in a word or two.
 left_to_brew = "left to Homebrew"
 # The parts of a cask broom does not remove. {stanza} is a word of
@@ -1300,9 +1303,11 @@ more_services = "background items"
 more_other = "what its {stanza} stanza installed"
 # Installer packages. {id} is the identifier of a package, as it is.
 pkg_installed = "Installed by the package {id}."
-pkg_receipt = "The receipt of the package {id}: macOS's list of what it installed."
+pkg_receipt = "macOS's receipt of the package {id}."
 pkg_receipt_stays = "Only an administrator can remove it; it does no harm."
 pkg_more = "The receipt lists {count} more entries outside the application, not shown."
+pkg_hidden = "Some of what it lists lies where broom never looks, and is not shown."
+pkg_unread = "broom could not read the receipts of installer packages."
 pkg_entry = "The receipt of the package {id} lists it."
 pkg_entry_word = "A receipt is the word of whoever built the package: broom does not take anything on that alone."
 # hold_admin, sentence by sentence, for where it follows another sentence.

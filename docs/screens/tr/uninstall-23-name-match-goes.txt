@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Zed · dikkat · Çöp Sepeti'ne taşınır
   Zed 0.165 · dev.zed.Zed · ~/Applications/Zed.app. Homebrew ile zed cask'ı
@@ -17,6 +16,7 @@
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
   ~/Library/Application Support
   ~/Library/Caches
+  ~/Applications
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 11 MB   SEÇİLEN 3 / 4
 

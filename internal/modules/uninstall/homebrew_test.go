@@ -338,7 +338,7 @@ func TestTheRecordOfARemovedApplicationIsShownAndLeftToHomebrew(t *testing.T) {
 	rec := r.find("/opt/homebrew/Caskroom/soduto")
 	assert.Equal(t, orphansID, rec.RuleID)
 	assert.Equal(t, "left to Homebrew", rec.Stays)
-	assert.Contains(t, rec.Note, "brew uninstall --cask --force soduto clears the record; broom leaves it.")
+	assert.Contains(t, rec.Note, "brew uninstall --cask --force soduto clears the record.")
 	assert.False(t, r.has("/opt/homebrew/Caskroom/broom"), "a cask without an application is not one that lost it")
 
 	named := r.module.RuleFor(e, rec)
@@ -424,4 +424,62 @@ func TestRecordFindingsAreCautionAndToTheTrash(t *testing.T) {
 	assert.Equal(t, core.RiskCaution, rec.Risk)
 	assert.Equal(t, core.DisposalTrash, rec.Disposal)
 	assert.False(t, rec.Preselected())
+}
+
+// Variations of the download (url, sha256, version) do not change what
+// removing a cask takes; variations of its artifacts do, and broom does
+// not work out which of them holds on this Mac.
+func TestVariationsOfTheDownloadOnlyKeepACaskSimple(t *testing.T) {
+	e := envtest.New(t)
+	install(t, e, "Applications/Zed.app", bundle{id: "dev.zed.Zed", name: "Zed"})
+	writeCask(t, e, caskFixture{token: "zed", caskfile: `{"token":"zed","artifacts":[{"app":["Zed.app"]}],` +
+		`"variations":{"sequoia":{"url":"https://example.com/zed-x86.dmg","sha256":"00"},` +
+		`"arm64_ventura":{"version":"1.0"}}}`})
+
+	casks := readCasks(e)
+	require.Len(t, casks, 1)
+	assert.True(t, casks[0].whole())
+
+	for _, variations := range []string{`"nonsense"`, `{"sonoma":{"artifacts":[{"app":["Zed.app"]}]}}`} {
+		e := envtest.New(t)
+		install(t, e, "Applications/Zed.app", bundle{id: "dev.zed.Zed", name: "Zed"})
+		writeCask(t, e, caskFixture{token: "zed", app: "Zed.app",
+			caskfile: `{"artifacts":[{"app":["Zed.app"]}],"variations":` + variations + `}`})
+
+		casks := readCasks(e)
+		require.Len(t, casks, 1)
+		assert.False(t, casks[0].whole(), variations)
+	}
+}
+
+// What is only listed is declared by no rule, whatever state a mistake
+// elsewhere would give it: the record of a cask whose application is
+// gone, and what a receipt names.
+func TestWhatIsOnlyListedIsNeverDeclared(t *testing.T) {
+	items := []item{
+		{path: "/opt/homebrew/Caskroom/gone", ruleID: orphansID, state: stateGoes, cask: true},
+		{path: "/Library/Audio/Plug-Ins/VST3/Synth.vst3", ruleID: adminID, state: stateAdmin, receipt: true},
+		{path: "/Users/test/Library/Synth", ruleID: zedID, state: stateGoes, receipt: true},
+	}
+
+	for _, it := range items {
+		assert.Empty(t, declare([]item{it}, it.ruleID), it.path)
+	}
+}
+
+// With two applications of one cask, removing one says why the record
+// stays, in the screen and in the list.
+func TestTheOtherApplicationOfACaskIsNamedAsTheReason(t *testing.T) {
+	e := envtest.New(t)
+	install(t, e, "Applications/Alpha.app", bundle{id: "com.example.alpha", name: "Alpha"})
+	install(t, e, "Applications/Beta.app", bundle{id: "com.example.beta", name: "Beta"})
+	writeCask(t, e, caskFixture{token: "suite", receipt: artifactsReceipt(`[{"app":["Alpha.app"]},{"app":["Beta.app"]}]`)})
+
+	rec := scan(t, e, &fake{}).find("/opt/homebrew/Caskroom/suite")
+	assert.Equal(t, "left to Homebrew", rec.Stays)
+	assert.Contains(t, rec.Note, "Another application of this cask stays installed.")
+
+	d := drive(t, e, &fake{})
+	view := strings.Join(strings.Fields(ansi.Strip(d.s.View(100, 24))), " ")
+	assert.Contains(t, view, "Its record stays with Homebrew: press enter to see why.")
 }

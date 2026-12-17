@@ -9,7 +9,6 @@
   ◻     Preferences/com.gone.painter.plist                              4.1 kB
   · ▾ Homebrew casks whose application is gone                1 item     12 kB
   ·     /opt/homebrew/Caskroom/sketchbook                       STAYS    12 kB
-
 ────────────────────────────────────────────────────────────────────────────────
   Leftovers of removed applications · caution · moved to Trash
   Settings, caches and data named after a bundle identifier that no installed
@@ -17,6 +16,7 @@
   line tool has. Taken one by one: in the interface, or by path with --path.
   If one of these applications is only installed where broom does not look, it
   loses its settings and data.
+  ~/Library/Application Support
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 B   SELECTED 0 OF 5
 

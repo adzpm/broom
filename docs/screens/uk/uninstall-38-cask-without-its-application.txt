@@ -15,8 +15,8 @@
   /sandbox/opt/homebrew/Caskroom/sketchbook
   Якщо одну з цих програм встановлено лише там, де broom не дивиться, вона
   втратить налаштування й дані.
-  Homebrew досі вважає встановленим cask sketchbook, хоча його програми вже
-  немає. Запис прибирає команда brew uninstall --cask --force sketchbook;
+  Homebrew досі вважає встановленим cask sketchbook; його програми вже немає.
+  Запис прибирає команда brew uninstall --cask --force sketchbook.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 байтів   ВИБРАНО 0 З 5   фільтр: caskroom (esc скидає)
 

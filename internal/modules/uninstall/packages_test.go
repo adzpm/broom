@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -193,7 +194,7 @@ func TestPackageInfoIsRead(t *testing.T) {
 
 	info, ok := parsePackageInfo(out)
 	require.True(t, ok)
-	assert.Equal(t, packageInfo{volume: "/", location: "Applications", version: "7.2.5.90525"}, info)
+	assert.Equal(t, packageInfo{volume: "/", location: "Applications"}, info)
 
 	_, ok = parsePackageInfo([]byte("not a plist"))
 	assert.False(t, ok)
@@ -349,4 +350,73 @@ func TestBundlesOfAReceipt(t *testing.T) {
 		"/Applications/._zoom.us.app", "/Applications/zoom.us.app", "/Applications/zoom.us.app/Contents/Helper.app",
 		"/Applications/Vendor", "/Applications/Vendor/Two.app",
 	}))
+}
+
+// A package installed on another volume is not read: what its receipt
+// names is relative to that volume, not to this one.
+func TestAReceiptOfAnotherVolumeIsNotRead(t *testing.T) {
+	e := envtest.New(t)
+	install(t, e, "Applications/Synth.app", bundle{id: "com.example.synth", name: "Synth"})
+	envtest.Write(t, e.SysPath("private", "var", "db", "receipts", "com.example.synth.pkg.plist"), 256)
+	envtest.Write(t, e.SysPath("Library", "Synth", "data"), 256)
+
+	info := []byte(`<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>install-location</key><string>/</string>
+<key>pkgid</key><string>com.example.synth.pkg</string>
+<key>volume</key><string>/Volumes/Other</string>
+</dict></plist>`)
+
+	r := scan(t, e, &fake{pkgutil: []fakePackage{{
+		id: "com.example.synth.pkg", info: info, files: []string{"Applications/Synth.app", "Library/Synth"},
+	}}})
+
+	assert.False(t, r.has("/private/var/db/receipts/com.example.synth.pkg.plist"))
+	assert.False(t, r.has("/Library/Synth"))
+	assert.NotContains(t, r.find("Synth.app").Note, "package")
+}
+
+// What a receipt names inside a tree nothing may enter is neither
+// looked at nor shown, and the receipt says that some of it is not.
+func TestAReceiptDoesNotLeadIntoAProtectedTree(t *testing.T) {
+	e := envtest.New(t)
+	install(t, e, "Applications/Synth.app", bundle{id: "com.example.synth", name: "Synth"})
+	envtest.Write(t, e.SysPath("private", "var", "db", "receipts", "com.example.synth.pkg.plist"), 256)
+	envtest.Write(t, e.HomePath(".ssh", "id_ed25519"), 64)
+
+	rel, err := filepath.Rel(e.Root, e.HomePath(".ssh", "id_ed25519"))
+	require.NoError(t, err)
+
+	r := scan(t, e, &fake{pkgutil: []fakePackage{{
+		id: "com.example.synth.pkg", files: []string{"Applications/Synth.app", filepath.ToSlash(rel)},
+	}}})
+
+	for _, f := range r.findings {
+		assert.NotContains(t, f.Path, ".ssh")
+	}
+
+	assert.Contains(t, r.find("/private/var/db/receipts/com.example.synth.pkg.plist").Note,
+		"Some of what it lists lies where broom never looks, and is not shown.")
+}
+
+// A pkgutil that fails, or hangs until its time is up, is asked about
+// a few packages and not about all of them; the details then say that
+// the receipts could not be read.
+func TestAFailingPkgutilIsNotAskedForever(t *testing.T) {
+	e := envtest.New(t)
+	install(t, e, "Applications/Synth.app", bundle{id: "com.example.synth", name: "Synth"})
+
+	f := &fake{}
+	for i := range 200 {
+		// Packages pkgutil lists and then gives no answer about.
+		f.pkgutil = append(f.pkgutil, fakePackage{id: "com.example.broken" + strconv.Itoa(i), info: []byte{}})
+	}
+
+	f.failInfo = true
+
+	r := scan(t, e, f)
+
+	assert.Less(t, f.asked.Load(), int64(1+maxPkgutilFailures+maxWorkers), "pkgutil was asked about every package")
+	assert.Contains(t, r.find("Synth.app").Note, "broom could not read the receipts of installer packages.")
+	translatable(t, r.find("Synth.app").Note)
 }

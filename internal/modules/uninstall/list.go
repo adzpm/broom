@@ -319,10 +319,8 @@ func (s *screen) details() []string {
 		remark = th.Warn.Render(i18n.Text(a.reason))
 	case a.store:
 		remark = i18n.T("uninstall.remark_app_store")
-	case len(a.casks) == 1 && a.casks[0].whole():
-		remark = i18n.T("uninstall.remark_cask", "token", a.casks[0].token)
 	case len(a.casks) > 0:
-		remark = i18n.T("uninstall.remark_cask_more", "token", a.casks[0].token, "command", a.casks[0].command(false))
+		remark = s.caskRemark(a)
 	}
 
 	lines := []string{margin + ui.FitMiddle(where, s.width-len(margin)-len(margin))}
@@ -369,4 +367,23 @@ func (s *screen) totals() string {
 // padLeft right-aligns s in a column of the given width.
 func padLeft(s string, width int) string {
 	return strings.Repeat(" ", max(width-ui.StringWidth(s), 0)) + s
+}
+
+// caskRemark says of an application of a cask what its screen then
+// does with Homebrew's record: it goes with the application; it stays
+// because the cask put more in place, with the command that removes
+// all of it; or it stays for another reason, which the screen gives.
+func (s *screen) caskRemark(a *app) string {
+	c := a.casks[0]
+
+	switch {
+	case s.deps.Config.Excludes(c.record):
+		return i18n.T("uninstall.remark_cask_stays", "token", c.token)
+	case recordFate(a, c) == recordGoes:
+		return i18n.T("uninstall.remark_cask", "token", c.token)
+	case recordFate(a, c) == recordMore && len(a.casks) == 1:
+		return i18n.T("uninstall.remark_cask_more", "token", c.token, "command", c.command(false))
+	default:
+		return i18n.T("uninstall.remark_cask_stays", "token", c.token)
+	}
 }

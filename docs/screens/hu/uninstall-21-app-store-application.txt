@@ -8,8 +8,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────
   Notes Plus · óvatosan · Kukába kerül
   Notes Plus 2.0 · com.vendor.notesplus ·
@@ -17,6 +15,8 @@
   ból, amely újra telepítheti.
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
   együtt eltűnnek.
+  ~/Library/Containers
+  /sandbox/Applications/Utilities
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 7,7 MB   KIJELÖLVE: 2 / 2
 

@@ -208,7 +208,8 @@ func (s *screen) appFlow(path, name string) *ui.Flow {
 		Prepare: func(items []safedelete.Item) []safedelete.Check {
 			return last.get().prepare(s.deps.Env, s.facts, items)
 		},
-		Summary: s.summary,
+		Summary:     s.summary,
+		GrowDetails: true,
 	}, s.deps)
 }
 
@@ -234,7 +235,8 @@ func (s *screen) orphanFlow() *ui.Flow {
 		Group: func(findings []core.Finding, rules map[string]core.Rule) []*ui.Node {
 			return groupOrphans(findings, rules, last.get())
 		},
-		Summary: s.summary,
+		Summary:     s.summary,
+		GrowDetails: true,
 	}, s.deps)
 }
 

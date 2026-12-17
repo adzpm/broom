@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Eltávolított alkalmazások maradékai · óvatosan · Kukába kerül
   ~/Library/Caches/com.gone.painter
@@ -17,6 +16,7 @@
   keres, elveszíti a beállításait és az adatait.
   Egyetlen telepített alkalmazásnak és segédprogramjának sincs
   com.gone.painter csomagazonosítója, és a Spotlight sem tud róla semmit ezen
+  a Macen.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bájt   KIJELÖLVE: 0 / 5   szűrő: painter (esc törli)
 

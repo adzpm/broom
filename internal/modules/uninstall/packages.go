@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/plist"
@@ -44,6 +45,9 @@ const (
 	// maxPackageEntries is how many entries of one package are listed;
 	// the rest is counted.
 	maxPackageEntries = 64
+	// maxPkgutilFailures is how many times pkgutil may fail or hang
+	// before the rest of the packages are not asked about.
+	maxPkgutilFailures = 3
 	// maxUninstallers is how many uninstallers of a vendor are named.
 	maxUninstallers = 3
 	// applePackages start the identifiers of Apple's own packages,
@@ -54,8 +58,7 @@ const (
 // receipt is what the installer database says about one package that
 // installed an application.
 type receipt struct {
-	id      string
-	version string
+	id string
 	// bundles are the applications it lists, absolute: the bundles it
 	// installed, as far as its receipt says.
 	bundles []string
@@ -65,6 +68,10 @@ type receipt struct {
 	entries []string
 	// more counts the entries beyond those listed.
 	more int
+	// hidden counts the paths it names inside a tree broom never
+	// enters (~/.ssh, the system): they are neither looked at nor
+	// shown.
+	hidden int
 	// uninstallers are what it installed that is named like an
 	// uninstaller: the vendor's own way out.
 	uninstallers []string
@@ -99,7 +106,7 @@ func parsePackages(out []byte) []string {
 
 // packageInfo is what pkgutil --pkg-info-plist says of a package.
 type packageInfo struct {
-	volume, location, version string
+	volume, location string
 }
 
 // parsePackageInfo reads the property list pkgutil --pkg-info-plist
@@ -110,9 +117,7 @@ func parsePackageInfo(out []byte) (packageInfo, bool) {
 		return packageInfo{}, false
 	}
 
-	info := packageInfo{
-		volume: text(dict, "volume"), location: text(dict, "install-location"), version: text(dict, "pkg-version"),
-	}
+	info := packageInfo{volume: text(dict, "volume"), location: text(dict, "install-location")}
 
 	return info, info.volume != ""
 }
@@ -162,12 +167,25 @@ func readReceipts(ctx context.Context, f facts, e env.Env) ([]receipt, bool) {
 	jobs := make(chan int)
 	look := newLooker(e)
 
-	var wg sync.WaitGroup
+	// A pkgutil that fails, or hangs until its time is up, again and
+	// again is not asked about the rest: the answer is then none.
+	ctx, giveUp := context.WithCancel(ctx)
+	defer giveUp()
+
+	var (
+		wg       sync.WaitGroup
+		failures atomic.Int64
+	)
 
 	for range min(maxWorkers, runtime.NumCPU()) {
 		wg.Go(func() {
 			for i := range jobs {
-				found[i] = readReceipt(ctx, f, e, look, ids[i])
+				r, ok := readReceipt(ctx, f, e, look, ids[i])
+				found[i] = r
+
+				if !ok && failures.Add(1) >= maxPkgutilFailures {
+					giveUp()
+				}
 			}
 		})
 	}
@@ -184,7 +202,7 @@ feed:
 	close(jobs)
 	wg.Wait()
 
-	if ctx.Err() != nil {
+	if ctx.Err() != nil || failures.Load() >= maxPkgutilFailures {
 		return nil, false
 	}
 
@@ -200,32 +218,45 @@ feed:
 }
 
 // readReceipt reads one package. It returns nil for one that lists no
-// application, is on another volume, or could not be read.
-func readReceipt(ctx context.Context, f facts, e env.Env, look *looker, id string) *receipt {
+// application, is on another volume, or could not be read; and false
+// when pkgutil gave no answer.
+func readReceipt(ctx context.Context, f facts, e env.Env, look *looker, id string) (*receipt, bool) {
 	out, ok := f.packageInfo(ctx, id)
 	if !ok {
-		return nil
+		return nil, false
 	}
 
 	info, ok := parsePackageInfo(out)
 	if !ok || info.volume != "/" {
-		return nil
+		return nil, true
 	}
 
 	out, ok = f.packageFiles(ctx, id)
 	if !ok {
-		return nil
+		return nil, false
 	}
 
 	paths, ok := receiptPaths(e, info, out)
 	if !ok {
-		return nil
+		return nil, true
 	}
 
-	r := &receipt{id: id, version: info.version, bundles: bundlesOf(paths)}
+	r := &receipt{id: id, bundles: bundlesOf(paths)}
 	if len(r.bundles) == 0 {
-		return nil
+		return nil, true
 	}
+
+	// What lies in a tree nothing may enter is counted and not looked
+	// at: a receipt does not make broom stat a key in ~/.ssh.
+	paths = slices.DeleteFunc(paths, func(p string) bool {
+		if look.sealed(p) {
+			r.hidden++
+
+			return true
+		}
+
+		return false
+	})
 
 	r.entries, r.more = look.tops(paths, r.bundles)
 	// An uninstaller inside an application is one when it stands where
@@ -239,7 +270,7 @@ func readReceipt(ctx context.Context, f facts, e env.Env, look *looker, id strin
 		})
 	})
 
-	return r
+	return r, true
 }
 
 // bundlesOf picks the applications out of the paths of a receipt: the
@@ -275,12 +306,26 @@ type looker struct {
 	// protected are the paths the engine protects, and every folder
 	// above one, lower-cased: never shown as a package's own.
 	protected map[string]bool
+	// trees are the trees nothing may enter (ProtectTree), lower-cased.
+	trees []string
+}
+
+// sealed reports whether a path lies in a tree nothing may enter, or
+// is one.
+func (l *looker) sealed(path string) bool {
+	lower := strings.ToLower(path)
+
+	return slices.ContainsFunc(l.trees, func(tree string) bool { return lower == tree || inside(lower, tree) })
 }
 
 func newLooker(e env.Env) *looker {
 	l := &looker{env: e, protected: make(map[string]bool)}
 
 	for _, p := range safedelete.HardDenylist(e.Root, e.Home) {
+		if p.Level == safedelete.ProtectTree {
+			l.trees = append(l.trees, strings.ToLower(p.Path))
+		}
+
 		for dir := p.Path; ; dir = filepath.Dir(dir) {
 			l.protected[strings.ToLower(dir)] = true
 
@@ -570,14 +615,16 @@ func (s *survey) packagesOf(a *app) []receipt {
 
 // What the details say of a package.
 const (
-	receiptStays  = "Only an administrator can remove it; it does no harm."
-	receiptHome   = "A receipt is the word of whoever built the package: broom does not take anything on that alone."
-	byReceipt     = "named only by a receipt"
-	vendorNotRun  = "broom does not run it."
-	vendorOwn     = "The vendor's own uninstaller of this application."
-	vendorStays   = "the vendor's uninstaller"
-	receiptsDir   = "private/var/db/receipts"
-	receiptSuffix = ".plist"
+	receiptStays   = "Only an administrator can remove it; it does no harm."
+	receiptHidden  = "Some of what it lists lies where broom never looks, and is not shown."
+	receiptsUnread = "broom could not read the receipts of installer packages."
+	receiptHome    = "A receipt is the word of whoever built the package: broom does not take anything on that alone."
+	byReceipt      = "named only by a receipt"
+	vendorNotRun   = "broom does not run it."
+	vendorOwn      = "The vendor's own uninstaller of this application."
+	vendorStays    = "the vendor's uninstaller"
+	receiptsDir    = "private/var/db/receipts"
+	receiptSuffix  = ".plist"
 )
 
 // bundleWhy says what the bundle of an application is: where it lies,
@@ -586,6 +633,10 @@ func (s *survey) bundleWhy(a *app) string {
 	var why strings.Builder
 
 	why.WriteString("The application itself, in " + s.env.Tilde(filepath.Dir(a.path)) + ".")
+
+	if s.depth >= withPackages && !s.receiptsOK {
+		why.WriteString(" " + receiptsUnread)
+	}
 
 	for _, r := range s.packagesOf(a) {
 		why.WriteString(" Installed by the package " + r.id + ".")
@@ -650,9 +701,13 @@ func (s *survey) packageItems(a *app) []item {
 			hold += " The receipt lists " + strconv.Itoa(r.more) + " more entries outside the application, not shown."
 		}
 
+		if r.hidden > 0 {
+			hold += " " + receiptHidden
+		}
+
 		add(item{
 			path: path, label: s.shown(path), ruleID: adminID, state: stateAdmin, hold: hold,
-			why: "The receipt of the package " + r.id + ": macOS's list of what it installed.",
+			why: "macOS's receipt of the package " + r.id + ".",
 		})
 
 		for _, p := range r.entries {

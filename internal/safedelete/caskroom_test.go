@@ -1,6 +1,7 @@
 package safedelete
 
 import (
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -137,9 +138,9 @@ func TestAnExclusionHoldsForTheRecordOfACask(t *testing.T) {
 	assert.ErrorIs(t, checks[0].Err, ErrProtected)
 }
 
-// A record that stands in a Caskroom as a link is not walked through,
-// and one that comes back finds its name taken: it is never put back
-// under another name, which Homebrew would read as another cask.
+// A record comes back under its own name or not at all: never under
+// another name, which Homebrew would read as another cask, and never
+// over a link that took its place meanwhile.
 func TestARecordComesBackOnlyUnderItsOwnName(t *testing.T) {
 	u := newUndoFixture(t)
 	room := u.env.SysPath("usr", "local", "Caskroom")
@@ -156,6 +157,22 @@ func TestARecordComesBackOnlyUnderItsOwnName(t *testing.T) {
 	require.Error(t, restored[0].Err)
 	require.ErrorIs(t, restored[0].Err, ErrOccupied)
 	assert.NoDirExists(t, filepath.Join(room, "zed 2"))
+
+	// A link where the record was: not walked through, not replaced.
+	require.NoError(t, os.RemoveAll(path))
+
+	elsewhere := filepath.Join(u.env.Root, "elsewhere")
+	envtest.Mkdir(t, elsewhere)
+	envtest.Symlink(t, elsewhere, path)
+
+	restored = u.restore(RestoreItem{Entry: entry, KeepBoth: true})
+	require.ErrorIs(t, restored[0].Err, ErrOccupied)
+
+	target, err := os.Readlink(path)
+	require.NoError(t, err)
+	assert.Equal(t, elsewhere, target, "the link is left as it was")
+	assert.NoDirExists(t, filepath.Join(elsewhere, ".metadata"), "nothing went through the link")
+	assert.DirExists(t, entry.TrashPath, "the record is still in the Trash")
 }
 
 func permanent(r core.Rule) core.Rule {

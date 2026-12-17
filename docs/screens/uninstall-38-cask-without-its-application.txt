@@ -15,8 +15,8 @@
   /sandbox/opt/homebrew/Caskroom/sketchbook
   If one of these applications is only installed where broom does not look, it
   loses its settings and data.
-  Homebrew still lists the cask sketchbook, whose application is gone. brew
-  uninstall --cask --force sketchbook clears the record; broom leaves it.
+  Homebrew still lists the cask sketchbook; its application is gone. brew
+  uninstall --cask --force sketchbook clears the record.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 B   SELECTED 0 OF 5   filter: caskroom (esc clears)
 

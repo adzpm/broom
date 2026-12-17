@@ -9,7 +9,6 @@
   ·     /Library/Application Support/Locked…  RENDSZERGAZDAI JOG KELL   348 kB
   ·     /private/var/db/receipts/com.vendor…  RENDSZERGAZDAI JOG KELL   4,1 kB
   ·     /Library/Audio/Plug-Ins/VST3/Locked…  RENDSZERGAZDAI JOG KELL   922 kB
-
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · óvatosan · Kukába kerül
   Locked Tool 3.1 · com.vendor.lockedtool ·
@@ -17,6 +16,7 @@
   com.vendor.lockedtool.pkg csomag telepítette. You have no right to move it:
   it belongs to another user, usually root. Finder can move it to the Trash,
   and asks for the password.
+  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bájt   KIJELÖLVE: 0 / 6
 

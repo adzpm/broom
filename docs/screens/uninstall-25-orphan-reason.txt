@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Leftovers of removed applications · caution · moved to Trash
   ~/Library/Caches/com.gone.painter
@@ -17,6 +16,7 @@
   loses its settings and data.
   No installed application, and none of their helpers, has the bundle
   identifier com.gone.painter, and Spotlight knows nothing with it anywhere on
+  this Mac.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 B   SELECTED 0 OF 5   filter: painter (esc clears)
 

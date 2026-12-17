@@ -576,8 +576,12 @@ Do not add entries from a module. If something of yours needs protecting,
 propose it for the hard list.
 
 The Caskrooms of Homebrew (`/opt/homebrew/Caskroom`,
-`/usr/local/Caskroom`) are `ProtectSelf`, and they are the one place where
-the list is lifted (`safedelete/caskroom.go`). Homebrew counts a cask as
+`/usr/local/Caskroom`) are `ProtectSelf`, and `safedelete/caskroom.go` is
+the one place where a `ProtectTree` of the system is lifted: `/usr`, for
+the record of one cask in Intel's Caskroom. (The engine never refused
+paths outside the home folder as such: a rule root may lie anywhere in
+the environment that the denylist allows, and the disk usage, large
+files and duplicate modules act on other volumes.) Homebrew counts a cask as
 installed while its record, `<Caskroom>/<token>`, is there; the
 uninstaller moves that record to the Trash with the application, so that
 Homebrew forgets the cask, and `broom undo` brings it back. Intel's

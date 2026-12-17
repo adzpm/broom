@@ -15,8 +15,8 @@
   /sandbox/opt/homebrew/Caskroom/sketchbook
   Ha egy ilyen alkalmazás csak olyan helyen van telepítve, ahol a broom nem
   keres, elveszíti a beállításait és az adatait.
-  A Homebrew még mindig felsorolja a(z) sketchbook caskot, pedig az
-  alkalmazása már nincs meg. A bejegyzést a brew uninstall --cask --force
+  A Homebrew még felsorolja a(z) sketchbook caskot; az alkalmazása már nincs
+  meg. A bejegyzést a brew uninstall --cask --force sketchbook törli.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bájt   KIJELÖLVE: 0 / 5   szűrő: caskroom (esc törli)
 

@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Notes Plus · caution · moved to Trash
   Notes Plus 2.0 · com.vendor.notesplus ·
@@ -17,6 +16,7 @@
   Store, which can install it again.
   Settings, sign-ins and data stored in these folders go with it.
   ~/Library/Containers
+  /sandbox/Applications/Utilities
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 7.7 MB   SELECTED 2 OF 2
 

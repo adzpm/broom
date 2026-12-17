@@ -9,7 +9,6 @@
   ◻     Preferences/com.gone.painter.plist                              4,1 kB
   · ▾ Homebrew caskok, amelyek alkalmazása már nincs meg      1 elem     12 kB
   ·     /opt/homebrew/Caskroom/sketchbook                       MARAD    12 kB
-
 ────────────────────────────────────────────────────────────────────────────────
   Eltávolított alkalmazások maradékai · óvatosan · Kukába kerül
   Olyan csomagazonosítóról elnevezett beállítások, gyorsítótárak és adatok,
@@ -17,6 +16,7 @@
   a Spotlight tud, és egyetlen parancssori eszköz sem birtokol. Egyenként
   vihetők el: a felületen, vagy útvonallal a --path kapcsolóval.
   Ha egy ilyen alkalmazás csak olyan helyen van telepítve, ahol a broom nem
+  keres, elveszíti a beállításait és az adatait.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bájt   KIJELÖLVE: 0 / 5
 

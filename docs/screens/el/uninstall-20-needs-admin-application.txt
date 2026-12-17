@@ -9,7 +9,6 @@
   ·     /Library/Application Supp…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ   348 KB
   ·     /private/var/db/receipts/…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ   4,1 KB
   ·     /Library/Audio/Plug-Ins/V…  ΧΡΕΙΑΖΕΤΑΙ ΔΙΚΑΙΩΜΑΤΑ ΔΙΑΧΕΙΡΙΣΤΗ   922 KB
-
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · προσοχή · μετακινείται στον Κάδο
   Locked Tool 3.1 · com.vendor.lockedtool ·
@@ -17,6 +16,7 @@
   πακέτο com.vendor.lockedtool.pkg. You have no right to move it: it belongs
   to another user, usually root. Finder can move it to the Trash, and asks for
   the password.
+  Οι ρυθμίσεις, οι συνδέσεις και τα δεδομένα που αποθηκεύονται σε αυτούς τους
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 byte   ΕΠΙΛΕΧΘΗΚΑΝ 0 ΑΠΟ 6
 

@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Example Viewer · óvatosan · Kukába kerül
   /sandbox/opt/homebrew/Caskroom/example-viewer
@@ -17,6 +16,7 @@
   együtt eltűnnek.
   A Homebrew bejegyzése arról, hogy a(z) example-viewer cask telepítve van.
   Nélküle a Homebrew már nem sorolja fel a caskot, a broom undo pedig az
+  alkalmazással együtt visszateszi.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 4,1 MB   KIJELÖLVE: 2 / 3   szűrő: caskroom (esc törli)
 

@@ -8,8 +8,6 @@
   ·     /opt/homebrew/Caskroom/zed                              MARAD    12 kB
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────
   Zed · óvatosan · Kukába kerül
   Zed 0.165 · dev.zed.Zed · ~/Applications/Zed.app. A Homebrew telepítette zed
@@ -17,6 +15,8 @@
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
   együtt eltűnnek.
   ~/Library/Application Support
+  ~/Library/Caches
+  ~/Applications
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 11 MB   KIJELÖLVE: 3 / 4
 

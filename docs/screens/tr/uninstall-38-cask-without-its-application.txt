@@ -15,8 +15,8 @@
   /sandbox/opt/homebrew/Caskroom/sketchbook
   Bu uygulamalardan biri yalnızca broom'un bakmadığı bir yere kuruluysa
   ayarlarını ve verilerini kaybeder.
-  Homebrew, uygulaması artık olmayan sketchbook cask'ını hâlâ listeliyor.
-  Kaydı brew uninstall --cask --force sketchbook temizler; broom ona dokunmaz.
+  Homebrew sketchbook cask'ını hâlâ listeliyor; uygulaması artık yok. Kaydı
+  brew uninstall --cask --force sketchbook temizler.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bayt   SEÇİLEN 0 / 5   filtre: caskroom (esc temizler)
 

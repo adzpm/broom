@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · προσοχή · μετακινείται στον Κάδο
   ~/Library/LaunchAgents/com.example.editor.sync.plist
@@ -17,6 +16,7 @@
   φακέλους φεύγουν μαζί της.
   Το όνομά του ξεκινά με το αναγνωριστικό πακέτου com.example.editor. launchd
   has the agent com.example.editor.sync running (process 4714). Quit the
+  application or switch it off in the startup items first, then scan again.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 32 MB   ΕΠΙΛΕΧΘΗΚΑΝ 15 ΑΠΟ 21   φίλτρο: editor.sync (το esc καθαρίζει)
 

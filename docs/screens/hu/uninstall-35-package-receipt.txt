@@ -15,8 +15,8 @@
   /sandbox/private/var/db/receipts/com.vendor.lockedtool.pkg.pli
   st
   A broom nem használ rendszergazdai jogot: ebből semmi sem törlődik.
-  A(z) com.vendor.lockedtool.pkg csomag nyugtája: a macOS által őrzött lista
-  arról, mit telepített. Csak rendszergazda törölheti, és nem árt.
+  A macOS nyugtája a(z) com.vendor.lockedtool.pkg csomagról. Csak
+  rendszergazda törölheti, és nem árt.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bájt   KIJELÖLVE: 0 / 6   szűrő: receipts (esc törli)
 

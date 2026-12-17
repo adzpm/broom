@@ -9,7 +9,6 @@
   ·     /Library/Application Support/…  ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА   348 КБ
   ·     /private/var/db/receipts/com.…  ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА   4,1 КБ
   ·     /Library/Audio/Plug-Ins/VST3/…  ПОТРІБНІ ПРАВА АДМІНІСТРАТОРА   922 КБ
-
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · обережно · до Смітника
   Locked Tool 3.1 · com.vendor.lockedtool ·
@@ -17,6 +16,7 @@
   com.vendor.lockedtool.pkg. You have no right to move it: it belongs to
   another user, usually root. Finder can move it to the Trash, and asks for
   the password.
+  Налаштування, входи й дані, що зберігаються в цих папках, зникнуть разом із
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 байтів   ВИБРАНО 0 З 6
 

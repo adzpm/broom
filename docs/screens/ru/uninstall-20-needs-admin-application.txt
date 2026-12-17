@@ -9,7 +9,6 @@
   ·     /Library/Application Support/Locked Tool          НУЖЕН АДМИН   348 КБ
   ·     /private/var/db/receipts/com.vendor.lockedtool.…  НУЖЕН АДМИН   4,1 КБ
   ·     /Library/Audio/Plug-Ins/VST3/Locked Tool.vst3     НУЖЕН АДМИН   922 КБ
-
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · осторожно · в Корзину
   Locked Tool 3.1 · com.vendor.lockedtool ·
@@ -17,6 +16,7 @@
   com.vendor.lockedtool.pkg. You have no right to move it: it belongs to
   another user, usually root. Finder can move it to the Trash, and asks for
   the password.
+  Вместе с ней уйдут настройки, входы в учётные записи и данные из этих папок.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 байт   ВЫБРАНО 0 ИЗ 6
 

@@ -9,7 +9,6 @@
   ·     /Library/Application Support/Locke…  YÖNETİCİ HAKLARI GEREKİR   348 KB
   ·     /private/var/db/receipts/com.vendo…  YÖNETİCİ HAKLARI GEREKİR   4,1 KB
   ·     /Library/Audio/Plug-Ins/VST3/Locke…  YÖNETİCİ HAKLARI GEREKİR   922 KB
-
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · dikkat · Çöp Sepeti'ne taşınır
   Locked Tool 3.1 · com.vendor.lockedtool ·
@@ -17,6 +16,7 @@
   com.vendor.lockedtool.pkg paketi tarafından kuruldu. You have no right to
   move it: it belongs to another user, usually root. Finder can move it to the
   Trash, and asks for the password.
+  Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bayt   SEÇİLEN 0 / 6
 

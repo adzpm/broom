@@ -15,8 +15,8 @@
   /sandbox/opt/homebrew/Caskroom/sketchbook
   Αν μία από αυτές τις εφαρμογές είναι εγκατεστημένη μόνο εκεί που το broom
   δεν κοιτάζει, χάνει τις ρυθμίσεις και τα δεδομένα της.
-  Το Homebrew δείχνει ακόμα το cask sketchbook, του οποίου η εφαρμογή έχει
-  φύγει. Η brew uninstall --cask --force sketchbook σβήνει την εγγραφή· το
+  Το Homebrew δείχνει ακόμα το cask sketchbook· η εφαρμογή του έχει φύγει. Η
+  brew uninstall --cask --force sketchbook σβήνει την εγγραφή.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 byte   ΕΠΙΛΕΧΘΗΚΑΝ 0 ΑΠΟ 5   φίλτρο: caskroom (το esc καθαρίζει)
 

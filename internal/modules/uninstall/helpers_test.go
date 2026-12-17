@@ -37,6 +37,7 @@ type fake struct {
 	// the order it lists them.
 	pkgutil   []fakePackage
 	noPkgutil bool // pkgutil cannot be asked
+	failInfo  bool // pkgutil lists the packages and answers nothing about one
 	// asked counts the questions pkgutil was asked.
 	asked atomic.Int64
 }
@@ -68,6 +69,10 @@ func (f *fake) packages(context.Context) ([]byte, bool) {
 
 func (f *fake) packageInfo(_ context.Context, id string) ([]byte, bool) {
 	f.asked.Add(1)
+
+	if f.failInfo {
+		return nil, false
+	}
 
 	for _, p := range f.pkgutil {
 		if p.id == id && p.info != nil {

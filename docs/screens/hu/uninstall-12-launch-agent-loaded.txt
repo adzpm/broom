@@ -8,8 +8,6 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · óvatosan · Kukába kerül
   ~/Library/LaunchAgents/com.example.editor.sync.plist
@@ -17,6 +15,8 @@
   együtt eltűnnek.
   A neve a(z) com.example.editor. launchd has the agent
   com.example.editor.sync running (process 4714). Quit the application or
+  switch it off in the startup items first, then scan again csomagazonosítóval
+  kezdődik.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: editor.sync (esc törli)
 

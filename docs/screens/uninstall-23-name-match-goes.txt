@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Zed · caution · moved to Trash
   Zed 0.165 · dev.zed.Zed · ~/Applications/Zed.app. Installed with Homebrew as
@@ -17,6 +16,7 @@
   Settings, sign-ins and data stored in these folders go with it.
   ~/Library/Application Support
   ~/Library/Caches
+  ~/Applications
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 11 MB   SELECTED 3 OF 4
 
