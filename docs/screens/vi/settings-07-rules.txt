@@ -6,19 +6,19 @@
   Quy tắc đang tắt không bao giờ được quét và không có gì dưới nó bị xóa. Tắt
   một quy tắc chỉ thêm sự bảo vệ.
 
-  ◼ ▾ Dọn rác                                                           50 mục
+  ◼ ▾ Dọn rác                                                           59 mục
   ◼     Bộ nhớ đệm ứng dụng
   ◼     Nhật ký ứng dụng
   ◼     Báo cáo sự cố và chẩn đoán
+  ◼     Bộ nhớ đệm trong ~/.cache
   ◼     Thùng rác
   ◼     Bộ nhớ đệm Safari
+  ◼     Lịch sử Safari (hồ sơ mặc định)
+  ◼     Cookie của Safari (hồ sơ mặc định)
   ◼     Bộ nhớ đệm Chrome
   ◼     Lịch sử Chrome
   ◼     Cookie Chrome
   ◼     Phiên Chrome
-  ◼     Bộ nhớ đệm Edge
-  ◼     Lịch sử Edge
-  ◼     Cookie Edge
 
    space  bật/tắt   enter  mở rộng   esc  quay lại   ?  trợ giúp
 

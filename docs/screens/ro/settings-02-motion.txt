@@ -11,7 +11,7 @@
     Fișiere vechi: cel puțin        10 MB
     Duplicate: cel puțin            1,0 MB
     Excluderi                       0 căi
-    Reguli                          68 din 68 active
+    Reguli                          77 din 77 active
 
   Automată se mișcă într-un terminal, în afară de cazul în care Reducere
   mișcare e activată în setările de Accesibilitate din macOS.

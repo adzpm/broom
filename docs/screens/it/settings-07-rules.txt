@@ -6,19 +6,19 @@
   Una regola disattivata non viene mai analizzata e nulla di ciò che le
   appartiene viene rimosso. Disattivare una regola aggiunge solo protezione.
 
-  ◼ ▾ Pulizia dei file inutili                                     50 elementi
+  ◼ ▾ Pulizia dei file inutili                                     59 elementi
   ◼     Cache delle applicazioni
   ◼     Registri delle applicazioni
   ◼     Rapporti di arresto anomalo e di diagnostica
+  ◼     Cache in ~/.cache
   ◼     Cestino
   ◼     Cache di Safari
+  ◼     Cronologia di Safari (profilo predefinito)
+  ◼     Cookie di Safari (profilo predefinito)
   ◼     Cache di Chrome
   ◼     Cronologia di Chrome
   ◼     Cookie di Chrome
   ◼     Sessioni di Chrome
-  ◼     Cache di Edge
-  ◼     Cronologia di Edge
-  ◼     Cookie di Edge
 
    space  sì/no   enter  espandi   esc  indietro   ?  aiuto
 

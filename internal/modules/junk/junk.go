@@ -42,11 +42,19 @@ func (Module) Rules(e env.Env) []core.Rule {
 	return rules
 }
 
+// PathRules lists the rules none of whose entries is taken by naming
+// the rule: each model, each installer and each entry of ~/.cache is a
+// judgment of its own, taken only when named with --path. Ollama's
+// folder is listed only, and is taken neither way.
+func (Module) PathRules() []string {
+	return append([]string{ruleInstallers, "dot-cache"}, modelRules...)
+}
+
 // Scan looks for junk.
 func (Module) Scan(
 	ctx context.Context, opts module.ScanOptions, emit func(ui.ScanEvent),
 ) ([]core.Finding, error) {
-	return scan(ctx, opts.Env, opts.Config, emit)
+	return scan(ctx, opts.Env, opts.Config, emit, opts.Warn)
 }
 
 // Screen builds the junk view: the standard cleanup flow.
@@ -55,7 +63,7 @@ func (m Module) Screen(deps ui.Deps) ui.Screen {
 		Title: m.Info().Title,
 		Rules: m.Rules(deps.Env),
 		Scan: func(ctx context.Context, emit func(ui.ScanEvent)) ([]core.Finding, error) {
-			return scan(ctx, deps.Env, deps.Config, emit)
+			return scan(ctx, deps.Env, deps.Config, emit, nil)
 		},
 	}, deps)
 }

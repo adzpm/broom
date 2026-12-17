@@ -1,10 +1,11 @@
 
    BROOM  · JUNK CLEANUP                                               SCANNED IN 0.0S ·  SANDBOX
 
-  ◧ ▾ System junk                                                               14 items     42 MB
+  ◧ ▾ System junk                                                               15 items     44 MB
   ◧   ▸ Application caches                                                       8 items     36 MB
   ◼   ▸ Application logs                                                         3 items    680 kB
   ◼   ▸ Crash and diagnostic reports                                              1 item     41 kB
+  ◻   ▸ Caches in ~/.cache                                                        1 item    1.8 MB
   ◻   ▸ Trash                                                        CAUTION     2 items    5.3 MB
   ◧ ▾ Browsers                                                                   9 items     14 MB
   ◼   ▸ Safari cache                                                              1 item    2.2 MB
@@ -13,16 +14,15 @@
   ◻   ▸ Chrome cookies                                               CAUTION      1 item    307 kB
   ◻   ▸ Chrome sessions                                              CAUTION      1 item    205 kB
   ◼   ▸ Firefox cache                                                             1 item    1.5 MB
-  ◻   ▸ Firefox cookies                                              CAUTION      1 item    156 kB
 ────────────────────────────────────────────────────────────────────────────────────────────────────
   System junk
-  14 items, 42 MB in 4 rules
+  15 items, 44 MB in 5 rules
 
 
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 83 MB   SELECTED 21 OF 39
+   ≈ 83 MB   SELECTED 21 OF 40
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

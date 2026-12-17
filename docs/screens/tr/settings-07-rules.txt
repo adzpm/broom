@@ -6,19 +6,19 @@
   Kapalı bir kural hiç taranmaz ve altındaki hiçbir şey kaldırılmaz. Bir
   kuralı kapatmak yalnızca koruma ekler.
 
-  ◼ ▾ Artık temizliği                                                   50 öğe
+  ◼ ▾ Artık temizliği                                                   59 öğe
   ◼     Uygulama önbellekleri
   ◼     Uygulama günlükleri
   ◼     Çökme ve tanılama raporları
+  ◼     ~/.cache içindeki önbellekler
   ◼     Çöp Sepeti
   ◼     Safari önbelleği
+  ◼     Safari geçmişi (varsayılan profil)
+  ◼     Safari çerezleri (varsayılan profil)
   ◼     Chrome önbelleği
   ◼     Chrome geçmişi
   ◼     Chrome çerezleri
   ◼     Chrome oturumları
-  ◼     Edge önbelleği
-  ◼     Edge geçmişi
-  ◼     Edge çerezleri
 
    space  açık/kapalı   enter  genişlet   esc  geri   ?  yardım
 

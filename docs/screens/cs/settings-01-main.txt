@@ -11,7 +11,7 @@
     Staré soubory: alespoň      10 MB
     Duplicity: alespoň          1,0 MB
     Výjimky                     0 cest
-    Pravidla                    68 z 68 zapnuto
+    Pravidla                    77 z 77 zapnuto
 
   Automaticky se řídí jazykem macOS a proměnnou LANG terminálu. Volba --lang a
   BROOM_LANG mají přednost před tímto nastavením.

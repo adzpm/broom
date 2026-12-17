@@ -40,6 +40,12 @@ var ownedByNoApplication = map[string]string{
 	"startup-broken-agent":  "a launch agent, which the module asks launchd about by its label",
 	"startup-empty-agent":   "a property list that defines nothing",
 	"uninstall-needs-admin": "never executed: the engine refuses the rule",
+
+	// Every program that uses the Hugging Face hub library shares its
+	// cache, and none is an application a process list names.
+	"huggingface-models": "a cache every program of the Hugging Face hub library shares",
+	"dot-cache":          "command line tools, which no process list names as an application",
+	"ollama-models":      "only listed: the rule declares nothing, and the engine refuses every entry",
 }
 
 // From the integration review of pull request 8. The flow used to take

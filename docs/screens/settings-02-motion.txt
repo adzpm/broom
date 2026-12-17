@@ -11,7 +11,7 @@
     Old files: at least                    10 MB
     Duplicates: at least                   1.0 MB
     Exclusions                             0 paths
-    Rules                                  68 of 68 on
+    Rules                                  77 of 77 on
 
   Automatic moves on a terminal unless Reduce motion is on in the
   Accessibility settings of macOS. BROOM_REDUCED_MOTION=1 always stops all

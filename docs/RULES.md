@@ -8,12 +8,15 @@
 | `user-logs` | safe | for good | Log files applications wrote to ~/Library/Logs. |
 | `crash-reports` | safe | for good | Reports written when an application crashed or hung. Useful only while investigating that crash. |
 | `trash` | caution | for good | Everything in the Trash of your home volume. |
+| `dot-cache` | safe, every entry `check first` | to Trash | Folders and files command-line tools keep in ~/.cache. broom cannot tell which hold only a cache: each one is listed for you to check, and goes to the Trash. |
 
 **Browsers**
 
 | Rule | Risk | Goes | What it removes |
 |---|---|---|---|
 | `safari-cache` | safe | for good | Copies of pages, images and scripts Safari keeps to load sites faster. |
+| `safari-history` | caution | for good | The list of pages visited in Safari's default profile: History.db in ~/Library/Safari, with its -wal, -shm and -lock files. Bookmarks, the Reading List, passwords and extensions stay. |
+| `safari-cookies` | caution | for good | Cookies of Safari's default profile: Cookies.binarycookies in Safari's container. |
 | `chrome-cache` | safe | for good | Copies of pages, images and scripts Chrome keeps to load sites faster. |
 | `chrome-history` | caution | for good | The list of pages visited in every Chrome profile. |
 | `chrome-cookies` | caution | for good | Cookies of every Chrome profile. |
@@ -64,11 +67,22 @@
 | `jetbrains-logs` | safe | for good | Log files of JetBrains IDEs. |
 | `android-studio-caches` | safe | for good | The index and tmp folders of Android Studio: search indexes and temporary files. It builds its indexes again on the next start, which takes a while. Nothing else of the IDE is touched: its file system cache and Local History stay. |
 
+**Local AI models**
+
+| Rule | Risk | Goes | What it removes |
+|---|---|---|---|
+| `ollama-models` | listed only | nothing | The folder where Ollama keeps its models, listed with its size and the number of models. broom does not remove them: Ollama does, with ollama rm. |
+| `lmstudio-models` | caution | to Trash | Models LM Studio downloaded, one folder per model, in ~/.lmstudio/models and, from older versions, ~/.cache/lm-studio/models. |
+| `huggingface-models` | caution | to Trash | Models in the cache of the Hugging Face hub, which Transformers, MLX and other tools share: one folder per model, with every revision of it. Links inside are moved with the folder, never followed. |
+| `gpt4all-models` | caution | to Trash | Model files (.gguf) GPT4All downloaded to its folder in ~/Library/Application Support. |
+
 **Other**
 
 | Rule | Risk | Goes | What it removes |
 |---|---|---|---|
 | `ios-backups` | caution | to Trash | Backups of iPhone and iPad made by Finder on this Mac. |
+| `device-firmware` | safe | for good | Software images (.ipsw) Finder or Apple Configurator downloaded to update or restore an iPhone or iPad. They are downloaded again when a device needs one. |
+| `macos-installers` | caution | to Trash | Apple's installers of macOS in /Applications (Install macOS …), recognized by their bundle identifier. Apple offers an installer for download again. |
 
 **Duplicates** (`--module dupes`)
 
@@ -76,12 +90,185 @@
 |---|---|---|---|
 | `dupes-files` | caution | to Trash | Files with exactly the same content as another file, which stays where it is. |
 
-Rules over data that regenerates remove it permanently. The three rules
-over data that does not come back (`xcode-archives`, `maven-repository`,
-`ios-backups`) move it to the Trash.
+Rules over data that regenerates remove it permanently. The rules over
+data that does not come back (`xcode-archives`, `maven-repository`,
+`ios-backups`, the models of LM Studio, the hub and GPT4All, the macOS
+installers) move it to the Trash, and
+so does `dot-cache`, whose entries nobody can vouch for.
+
+A model, an installer and an entry of `~/.cache` are each a judgment of
+their own: nothing of them is preselected, naming their rule with
+`--rule` takes nothing (and says how to take one), and `broom clean`
+takes them only as paths named with `--path`. Ollama's folder is listed
+only, and taken neither way.
 
 In `~/Library/Caches` broom preselects only folders named like an
 application's bundle identifier (`com.example.app`). Other folders are
 listed with `check first` and left for you to decide; a few that are known
 not to be caches (Poetry's virtual environments, Deno's storage, browsers
 installed by Playwright and Cypress) are never listed.
+
+## Safari
+
+`safari-history` takes exactly `History.db`, `History.db-wal`,
+`History.db-shm` and `History.db-lock` in `~/Library/Safari`;
+`safari-cookies` takes exactly `Cookies.binarycookies` in
+`~/Library/Containers/com.apple.Safari/Data/Library/Cookies`. Bookmarks
+(`Bookmarks.plist`), the Reading List, passwords (in the keychain), tabs,
+extensions, settings and the other databases next to the history
+(`PerSitePreferences.db`, `CloudTabs.db`, `AutoFillCorrections.db`) are
+other files, which the engine refuses under these rules. Both places are
+protected by macOS: without Full Disk Access for the terminal they are
+listed as `no access`, as the Safari cache is. Like the history and cookies
+of the Chromium browsers, they go for good.
+
+Both rules are about Safari's default profile. Where Safari keeps the
+history and cookies of other profiles could not be seen on the Mac this was
+written on (it has only the default one), and broom does not guess at paths:
+their files are not taken.
+
+In use means Safari itself runs (its own executable, or the application
+known as `com.apple.Safari`), or a process holds the file open: broom asks
+`lsof` at the scan and again right before each file goes. With Safari
+closed, a helper that lives inside `Safari.app` (`SafariLinkExtension`) and
+background agents (`SafariBookmarksSyncAgent`, `SafariLaunchAgent`) run all
+the time; on the Mac this was written on, with Safari closed, none of them
+held the history or the cookie file open (`lsof` listed nothing). What holds
+them while Safari is open was not observed, so as not to open Safari: the
+check by `lsof` covers whatever process it is. The Safari cache keeps the
+wider match it always had.
+
+Safari keeps the state of its iCloud sync of the history (the change token
+of the server, the generation it last synced) and the removals it still has
+to send to iCloud (`history_tombstones`) inside `History.db` itself. What
+Safari does when it finds the file gone, on this Mac and on your other
+devices, Apple does not document, and broom has not tried it on a real
+account: Safari may download the history from iCloud again, and it cannot
+be ruled out that it treats the empty database as the truth and sends it
+on. The caution of the rule says so; to clear the history everywhere, use
+History > Clear History in Safari, which Apple documents as clearing it on
+every device signed in to iCloud.
+
+## Firefox history
+
+There is no rule for the history of Firefox, on purpose. Firefox keeps the
+history and the bookmarks in one database, `places.sqlite`: removing the
+file loses every bookmark, tag and keyword. A rule would have to delete the
+history inside the database and prove that the bookmarks are untouched,
+which needs three things broom does not have:
+
+- an operation that changes a file in place (by `sqlite3`) and keeps a copy
+  of it in the Trash, where the engine today only removes and moves;
+- an undo that puts that copy back over the changed database, where
+  `broom undo` today never replaces anything that is at the original path;
+- a real Firefox profile to prove it on: the Mac this was written on has
+  none.
+
+With Firefox Sync, the history could also come back from the account.
+`firefox-cookies` and `firefox-sessions` stay as they were.
+
+## Local AI models
+
+**Ollama** (`~/.ollama/models`, or `$OLLAMA_MODELS`) is listed, never
+removed: one row with the size of the folder, the number of models its
+folders name, and the commands that remove one (`ollama list`, `ollama rm
+<model>`). Ollama 0.40 keeps the names of models in a second tree
+(`manifests-v2`, names as links to manifest blobs) next to the older one,
+and decides from both which layers are still in use; broom cannot be shown
+to read a store the way the release in use does, and removing a layer a
+model still needs breaks that model, so it leaves removal to Ollama. The
+count comes from the folder entries of both trees (a model named in both
+once, `.DS_Store` and other dot names never); no file in the folder is
+opened. A folder whose layout broom does not recognize is still shown, with
+its size. The row is the only place the folder appears: a rule that lists a
+whole folder (`~/.cache`, `~/Library/Caches`) leaves out the entry that is,
+holds or lies inside it, and the folder counts toward no total, in the
+interface and on the command line. `broom rules` shows the rule as
+`listed only`, going `nothing`.
+
+LM Studio, the Hugging Face hub and GPT4All: one entry per model, never
+preselected, always to the Trash: a model may be one you made or
+fine-tuned, which does not download again. `broom undo` puts it back.
+
+- **LM Studio** (`~/.lmstudio/models`, and `~/.cache/lm-studio/models` of
+  older versions): one folder per model (`<publisher>/<model>`); `in use`
+  while LM Studio runs.
+- **Hugging Face hub**, found the way the `huggingface_hub` library finds
+  it (`constants.py`): `$HF_HUB_CACHE`, else `$HUGGINGFACE_HUB_CACHE`, else
+  `$HF_HOME/hub`, else `$XDG_CACHE_HOME/huggingface/hub`, else
+  `~/.cache/huggingface/hub`, a leading `~` being the home folder. One
+  folder per model (`models--<org>--<name>`), with every revision; datasets
+  and spaces of the hub are not models and are not listed. The snapshots in
+  it are links to its blobs; the folder moves whole, links as links, and a
+  link that leads out of it is never followed. The hub's access token next
+  to the cache is never listed.
+- **GPT4All**: the `.gguf` files in
+  `~/Library/Application Support/nomic.ai/GPT4All`; its own databases stay.
+
+MLX models from the Hugging Face hub are in its cache. Jan was left out:
+where it keeps models changed between its versions.
+
+When the files of a model were last read is noted with it, on the date of
+your time zone (the access time of its newest-read file; what loads a model
+reads it).
+
+A folder an environment variable names (`OLLAMA_MODELS`, `HF_HUB_CACHE`,
+`HUGGINGFACE_HUB_CACHE`, `HF_HOME`, `XDG_CACHE_HOME`) is looked at only when
+it is an absolute path (or starts with `~/`) inside your home folder, not
+the home folder itself, on its volume, with no symbolic link on the way,
+neither at nor above anything broom protects (`~/.ssh`, the keychains, …)
+nor inside a place whose content it protects (Documents, Desktop,
+Downloads, Movies, Music, Pictures, iCloud Drive, `~/Library/CloudStorage`,
+mail and messages, keys) nor inside a library package. `XDG_CACHE_HOME` set
+to `~/Library/Caches` is not looked at either: the rule over application
+caches looks through that folder already. Otherwise nothing
+there or in the default place is declared, listed or opened, and broom
+says so with the variable and the reason: one row in the interface, a
+warning on the command line.
+
+## Installers and firmware
+
+`device-firmware` takes the software images (`.ipsw`) that Finder keeps in
+`~/Library/iTunes/iPhone Software Updates` (and the iPad and iPod folders)
+and Apple Configurator in its group container, and nothing else there.
+Each is several gigabytes, and is downloaded again when a device is updated
+or restored.
+
+`macos-installers` lists, with its size, never preselected, to the Trash,
+each `Install macOS *.app` in `/Applications` that is Apple's installer by
+its bundle identifier (`com.apple.InstallAssistant.…`, read from its
+`Info.plist`): an application of another identifier, a file or a link that
+only carries the name is not listed, and right before the move the
+identifier is read again. The App Store and `softwareupdate` usually leave
+one owned by root: then it is listed as `needs admin rights`, with the way
+through Finder, which asks for the password, and the engine refuses it
+whatever is asked. An installer that runs (the application itself, or
+`startosinstall` and its helpers from inside a bundle of that name, from
+any volume) is `in use`, and right before it would move, the processes are
+asked again.
+
+The downloads of macOS updates (`/Library/Updates`, `/macOS Install Data`)
+belong to the system and need administrator rights: broom does not touch
+them. Old installer disk images are large files: see
+[Large and old files](LARGE-FILES.md).
+
+## `~/.cache` and `CACHEDIR.TAG`
+
+Tools that follow the XDG layout keep their caches in `~/.cache`, and some
+keep other things there. Nothing there is named after an owner, so every
+entry is listed as `check first`, never selected for you, and goes to the
+Trash. The Hugging Face hub (which keeps its access token there) and LM
+Studio have rules of their own and are never in this list, wherever their
+caches are.
+
+A folder that holds a `CACHEDIR.TAG` (the
+[Cache Directory Tagging Specification](https://bford.info/cachedir/)) is
+one its program says is a cache. In `~/Library/Caches` among the folders
+not named like an application, and in `~/.cache`, such a folder says so in
+its note ("It has a CACHEDIR.TAG file"). It is still never selected for
+you: any program can write the file, and users of backup tools tag folders
+they want left out of backups, a virtual machine as well as a cache. The
+tag is recognized by a look at it, a regular file (not a link) at least as
+long as its signature line, without opening it, the way the project
+artifacts module does: no access time moves. Folders inside projects are
+not looked at here.

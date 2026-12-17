@@ -11,7 +11,7 @@
     Archivos antiguos: al menos        10 MB
     Duplicados: al menos               1,0 MB
     Exclusiones                        0 rutas
-    Reglas                             68 de 68 activadas
+    Reglas                             77 de 77 activadas
 
   Automático sigue el idioma de macOS y el LANG del terminal. La opción --lang
   y BROOM_LANG tienen prioridad sobre este ajuste.

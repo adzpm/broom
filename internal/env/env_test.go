@@ -254,3 +254,8 @@ func TestAToolThatHangsIsNotWaitedFor(t *testing.T) {
 
 	assert.LessOrEqual(t, processTimeout, 30*time.Second, "the limit is one a person would wait")
 }
+
+func TestVars(t *testing.T) {
+	assert.Empty(t, Env{}.Var("OLLAMA_MODELS"), "no variables unless the environment reads them")
+	assert.Equal(t, "/x", Env{Vars: func(string) string { return "/x" }}.Var("OLLAMA_MODELS"))
+}

@@ -34,7 +34,8 @@ broom
 ## What it does
 
 - **[Junk cleanup](docs/RULES.md)**: caches, logs, crash reports, the
-  Trash, browser data, leftovers of developer tools.
+  Trash, browser data, leftovers of developer tools, local AI models,
+  macOS installers and device software.
 - **[Uninstall applications](docs/UNINSTALL.md)**, with what they left in
   `~/Library`, and Homebrew's record of a cask; what an installer
   package put elsewhere is listed.

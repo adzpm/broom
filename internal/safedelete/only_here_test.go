@@ -63,6 +63,9 @@ var allowed = map[string]map[string]string{
 	"internal/modules/large/commands.go": {
 		"lsofPath": "/usr/sbin/lsof", "mdlsPath": "/usr/bin/mdls", "openPath": "/usr/bin/open",
 	},
+	// lsof, read-only, to tell which processes hold the files of
+	// Safari's history and cookies open.
+	"internal/modules/junk/commands.go": {"lsofPath": "/usr/sbin/lsof"},
 	// codesign, mdls, mdfind and launchctl list, all read-only, to
 	// tell what an application is and whether anything of it runs;
 	// pkgutil, read-only too, for what an installer package put where.

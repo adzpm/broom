@@ -73,10 +73,12 @@ file destroys what it held: `safedelete.WriteSettings` writes it, to
 atomically and for the user alone (see [Settings](#settings)). It
 changes nothing of the engine.
 
-Running an external program is reserved the same way. Six files may,
+Running an external program is reserved the same way. Seven files may,
 and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`),
+`internal/modules/junk/commands.go` (`lsof`, for the files of Safari's
+history and cookies),
 `internal/modules/uninstall/tools.go` (`codesign`, `mdls`, `mdfind`,
 `launchctl list`, `pkgutil --pkgs`, `--pkg-info-plist` and `--files`),
 `internal/modules/diskusage/tools.go` (`osascript -l JavaScript -e`,
@@ -215,6 +217,7 @@ type Module interface {
   moves their access times. It is not worked around; the screen where
   the folders are chosen and the README say so. No other scan opens a
   file of the user (`TestOtherScansLeaveAccessTimesAlone`).
+  `CACHEDIR.TAG` files are recognized by a look, never opened.
 - It honors `ctx`: return `ctx.Err()` promptly when it ends.
 - It calls `emit` (never nil, and safe to call from any goroutine) with
   `Done`/`Total` and each finding as it is ready.
@@ -287,7 +290,7 @@ type Rule struct {
     ID, Title, Description, Category string
     Risk          Risk      // RiskSafe: preselected. RiskCaution: shown, never preselected
     Caution       string    // what the user loses; required for RiskCaution
-    Disposal      Disposal  // DisposalPermanent or DisposalTrash
+    Disposal      Disposal  // DisposalPermanent, DisposalTrash, or DisposalNone: listed only, refused by the engine
     RequiresAdmin bool      // reserved: such rules are refused for now
     Roots         []Root    // the ONLY directories the rule may touch
     Apps          []App     // owners, to detect a running application
@@ -520,7 +523,7 @@ What the engine guarantees, whatever a module hands it:
 | No directory from the home directory down to the entry is a symbolic link, the rule root included | `ErrSymlinkInPath` |
 | Entry and every directory on the way are on the root's filesystem | `ErrCrossDevice` |
 | Entry is the object the scan stamped | `ErrChanged` |
-| A finding is not treated harsher than its rule (permanent under a Trash rule) | `ErrBadDisposal` |
+| A finding is not treated harsher than its rule (permanent under a Trash rule), and nothing goes under a rule that only lists (`DisposalNone`), whatever its roots and the finding say | `ErrBadDisposal` |
 | The volume is writable, and has a Trash when one is asked for | `ErrNoAccess`, `ErrNoTrash` |
 | An entry going to the Trash is not in a Trash already | `ErrAlreadyTrashed` |
 | A directory going to the Trash has no volume mounted inside, holds nothing protected by name, and can be looked through in full | `ErrHoldsMount`, `ErrProtected`, `ErrUnchecked` |
@@ -1062,6 +1065,7 @@ type Env struct {
     Procs     ProcessLister  // running processes
     Now       func() time.Time
     Sandboxed bool
+    Vars      func(string) string  // environment variables of the session; nil reads none
 }
 ```
 
@@ -1075,6 +1079,16 @@ type Env struct {
   tells when applications run but none could be identified (no graphical
   session): treat application data as possibly in use then.
 - `e.Tilde(path)` shortens a path for display.
+- `e.Var(name)` reads an environment variable of the session
+  (`OLLAMA_MODELS`, `HF_HOME`). Only the real machine has them: a sandbox
+  and a test read none, unless a test sets `Vars`. A folder taken from one
+  is looked at only inside the home folder, not the home folder itself, on
+  its volume, with no link on the way, and neither at nor above a place of
+  the hard denylist nor inside one that protects what it holds (the user's
+  own folders, synced storage, keys) nor inside a library package
+  (`junk/places.go`). Otherwise nothing there is declared, listed or
+  opened, and the scan says so: a warning on the command line, a row in
+  the interface.
 
 In tests:
 
@@ -1106,7 +1120,8 @@ Running an external command is reserved like removing is: the same test
 that guards removal lists the files that may call `os/exec`, with the
 reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind`,
 `launchctl list` and `pkgutil` in the uninstaller; `osascript` and
-`diskutil apfs listSnapshots` in disk usage, all of them only reading; and
+`diskutil apfs listSnapshots` in disk usage; `lsof` in the large files and
+junk modules, all of them only reading; and
 `internal/launchd`, the one place that runs a launchctl command that
 changes anything).
 

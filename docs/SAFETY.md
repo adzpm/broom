@@ -38,6 +38,17 @@ Caskroom itself never goes, and every other check above holds for the
 record as well. The same holds in `/opt/homebrew/Caskroom`. A Homebrew
 elsewhere, named only by `HOMEBREW_PREFIX`, is shown and never moved.
 
+A folder named by an environment variable (`OLLAMA_MODELS`, `HF_HOME` and
+their kin) is looked at only when it lies inside the home folder (not the
+home folder itself), on its volume, with no symbolic link on the way, and
+neither at nor above anything on the denylist nor inside a place whose
+content the denylist protects (the user's own folders, iCloud Drive and
+other synced storage, keys, mail); otherwise nothing there is declared,
+listed or opened, and broom says the place was not scanned, and why. The
+one rule outside the home folder, the macOS installers in `/Applications`,
+names `Install macOS *.app` and takes only a bundle whose identifier is
+Apple's installer's.
+
 Every removal is recorded in `~/Library/Logs/broom/removals.jsonl`, with
 the original path and, for what went to the Trash, the exact path it has
 there. A line is written before an entry is touched and another after; if

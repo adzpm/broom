@@ -11,7 +11,7 @@
     Stare pliki: co najmniej   10 MB
     Duplikaty: co najmniej     1,0 MB
     Wykluczenia                0 ścieżek
-    Reguły                     68 z 68 włączonych
+    Reguły                     77 z 77 włączonych
 
   Automatycznie podąża za językiem macOS i zmienną LANG terminala. Opcja --
   lang i BROOM_LANG mają pierwszeństwo przed tym ustawieniem.

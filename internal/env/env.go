@@ -49,6 +49,20 @@ type Env struct {
 	Now func() time.Time
 	// Sandboxed is true when Root is not the real filesystem root.
 	Sandboxed bool
+	// Vars reads an environment variable of the user's session, such as
+	// OLLAMA_MODELS, through Var. Nil reads none: a sandbox and a test
+	// never see the variables of the real machine.
+	Vars func(name string) string
+}
+
+// Var returns the value of an environment variable of the session, or
+// "" when there is none or the environment reads none.
+func (e Env) Var(name string) string {
+	if e.Vars == nil {
+		return ""
+	}
+
+	return e.Vars(name)
 }
 
 // System returns the environment of the real machine, or a sandbox
@@ -83,6 +97,7 @@ func System() (Env, error) {
 		Procs:            SystemProcesses{},
 		Now:              time.Now,
 		Sandboxed:        false,
+		Vars:             os.Getenv,
 	}, nil
 }
 

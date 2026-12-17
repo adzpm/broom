@@ -170,6 +170,31 @@ func TestAFindingIsNeverTreatedHarsherThanItsRule(t *testing.T) {
 	assert.FileExists(t, file)
 }
 
+// A rule that only lists (core.DisposalNone) lets nothing go, even
+// with a root that declares the entry and a finding that asks for the
+// Trash or for permanent removal: the plan and the run refuse both
+// with ErrBadDisposal, and the entry stays.
+func TestARuleThatOnlyListsLetsNothingGo(t *testing.T) {
+	f, rule := trashFixture(t)
+	rule.Disposal = core.DisposalNone
+
+	for _, disposal := range []core.Disposal{core.DisposalTrash, core.DisposalPermanent} {
+		t.Run(string(disposal), func(t *testing.T) {
+			file := f.env.HomePath("work", "listed-"+string(disposal)+".txt")
+			envtest.Write(t, file, 10)
+
+			item := f.itemFor(rule, file, disposal)
+
+			require.ErrorIs(t, f.engine.Plan([]Item{item})[0].Err, ErrBadDisposal)
+
+			results := f.run(item)
+			assert.Equal(t, OutcomeRefused, results[0].Outcome)
+			require.ErrorIs(t, results[0].Err, ErrBadDisposal)
+			assert.FileExists(t, file)
+		})
+	}
+}
+
 func TestTrashRespectsTheSameChecksAsRemoval(t *testing.T) {
 	f, rule := trashFixture(t)
 

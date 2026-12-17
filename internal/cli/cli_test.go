@@ -169,7 +169,12 @@ func TestRules(t *testing.T) {
 
 	for _, r := range rules {
 		assert.NotEmpty(t, r.ID)
-		assert.NotEmpty(t, r.Roots, r.ID)
+
+		// Ollama's folder is listed only: its rule declares nothing.
+		if r.ID != "ollama-models" {
+			assert.NotEmpty(t, r.Roots, r.ID)
+		}
+
 		assert.True(t, r.Enabled)
 		assert.False(t, r.RequiresAdmin)
 	}

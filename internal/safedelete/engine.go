@@ -706,6 +706,12 @@ func openDir(dir int, name string) (int, error) {
 func checkItem(it Item) (core.Root, error) {
 	f := it.Finding
 
+	// A rule that only lists what it finds lets nothing go, whatever
+	// its roots and its findings say: this comes before anything else.
+	if it.Rule.Disposal == core.DisposalNone {
+		return core.Root{}, ErrBadDisposal
+	}
+
 	if !cleanAbs(f.Path) {
 		return core.Root{}, ErrNotClean
 	}

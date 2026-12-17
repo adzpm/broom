@@ -33,9 +33,12 @@ tasks:
 
   sandbox:
     desc: "Build a fixture home full of junk and open broom on it; nothing real is touched"
+    vars:
+      SANDBOX: "{{.SANDBOX_DIR}}-{{now | unixEpoch}}"
     cmds:
-      - "{{.ROOT_DIR}}/scripts/sandbox.sh {{.SANDBOX_DIR}}-{{now | unixEpoch}}"
-      - cmd: echo "run it with BROOM_SANDBOX={{.SANDBOX_DIR}}-<stamp> go run ./cmd/broom"
+      - "{{.ROOT_DIR}}/scripts/sandbox.sh {{.SANDBOX}}"
+      - "{{.ROOT_DIR}}/scripts/sandbox-more-junk.sh {{.SANDBOX}}"
+      - cmd: echo "run it with BROOM_SANDBOX={{.SANDBOX}} go run ./cmd/broom"
         silent: true
 
   test:

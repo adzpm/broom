@@ -6,19 +6,19 @@
   A rule that is off is never scanned and nothing under it is removed.
   Switching a rule off only adds protection.
 
-  ◼ ▾ Junk cleanup                                                    50 items
+  ◼ ▾ Junk cleanup                                                    59 items
   ◼     Application caches
   ◼     Application logs
   ◼     Crash and diagnostic reports
+  ◼     Caches in ~/.cache
   ◼     Trash
   ◼     Safari cache
+  ◼     Safari history (default profile)
+  ◼     Safari cookies (default profile)
   ◼     Chrome cache
   ◼     Chrome history
   ◼     Chrome cookies
   ◼     Chrome sessions
-  ◼     Edge cache
-  ◼     Edge history
-  ◼     Edge cookies
 
    space  on/off   enter  expand   esc  back   ?  help
 

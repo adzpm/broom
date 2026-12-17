@@ -6,19 +6,19 @@
   Vypnuté pravidlo se nikdy neskenuje a nic pod ním se neodstraňuje. Vypnutí
   pravidla jen přidává ochranu.
 
-  ◼ ▾ Čištění odpadu                                                50 položek
+  ◼ ▾ Čištění odpadu                                                59 položek
   ◼     Mezipaměti aplikací
   ◼     Logy aplikací
   ◼     Zprávy o pádech a diagnostické zprávy
+  ◼     Mezipaměti v ~/.cache
   ◼     Koš
   ◼     Mezipaměť Safari
+  ◼     Historie Safari (výchozí profil)
+  ◼     Cookies Safari (výchozí profil)
   ◼     Mezipaměť Chrome
   ◼     Historie Chrome
   ◼     Soubory cookie Chrome
   ◼     Relace Chrome
-  ◼     Mezipaměť Edge
-  ◼     Historie Edge
-  ◼     Soubory cookie Edge
 
    space  zap/vyp   enter  rozbalit   esc  zpět   ?  nápověda
 

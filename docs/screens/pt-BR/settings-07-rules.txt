@@ -6,19 +6,19 @@
   Uma regra desativada nunca é verificada e nada dentro dela é removido.
   Desativar uma regra só acrescenta proteção.
 
-  ◼ ▾ Limpeza de lixo                                                 50 itens
+  ◼ ▾ Limpeza de lixo                                                 59 itens
   ◼     Caches de aplicativos
   ◼     Registros de aplicativos
   ◼     Relatórios de falhas e de diagnóstico
+  ◼     Caches em ~/.cache
   ◼     Lixo
   ◼     Cache do Safari
+  ◼     Histórico do Safari (perfil padrão)
+  ◼     Cookies do Safari (perfil padrão)
   ◼     Cache do Chrome
   ◼     Histórico do Chrome
   ◼     Cookies do Chrome
   ◼     Sessões do Chrome
-  ◼     Cache do Edge
-  ◼     Histórico do Edge
-  ◼     Cookies do Edge
 
    space  ligar/desl.   enter  expandir   esc  voltar   ?  ajuda
 

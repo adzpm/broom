@@ -6,19 +6,19 @@
   Eine ausgeschaltete Regel wird nie gescannt, und nichts darunter wird
   entfernt. Eine Regel auszuschalten schützt nur zusätzlich.
 
-  ◼ ▾ Müll bereinigen                                               50 Objekte
+  ◼ ▾ Müll bereinigen                                               59 Objekte
   ◼     Programm-Caches
   ◼     Programm-Logs
   ◼     Absturz- und Diagnoseberichte
+  ◼     Caches in ~/.cache
   ◼     Papierkorb
   ◼     Safari-Cache
+  ◼     Safari-Verlauf (Standardprofil)
+  ◼     Safari-Cookies (Standardprofil)
   ◼     Chrome-Cache
   ◼     Chrome-Verlauf
   ◼     Chrome-Cookies
   ◼     Chrome-Sitzungen
-  ◼     Edge-Cache
-  ◼     Edge-Verlauf
-  ◼     Edge-Cookies
 
    space  an/aus   enter  ausklappen   esc  zurück   ?  Hilfe
 

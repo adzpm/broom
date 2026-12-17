@@ -56,6 +56,8 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	accepted, size := a.list(s, prepare(m, s, s.engine.PlanWith(ctx, items, nil)))
 	summary := i18n.T("cli.clean.summary", "items", i18n.N("flow.items", len(accepted)), "size", i18n.Bytes(size))
 
+	a.takenByPathOnly(s, findings, ruleIDs(cmd))
+
 	switch {
 	case (m.Info().Explicit || len(cmd.StringSlice(pathFlag.Name)) > 0) && len(accepted) < len(items):
 		// Named paths go all together or not at all.
@@ -196,6 +198,36 @@ func (a *App) items(
 	}
 
 	return scoped(s, items), nil
+}
+
+// takenByPathOnly says, for a rule named with --rule whose entries are
+// taken only by path, why naming it took nothing, and how to take one:
+// otherwise "Nothing to clean" would be all the answer, with entries on
+// disk.
+func (a *App) takenByPathOnly(s session, findings []core.Finding, named []string) {
+	reserved := pathRules(s.module)
+
+	for _, id := range named {
+		if !slices.Contains(reserved, id) {
+			continue
+		}
+
+		listed, takeable := false, false
+
+		for _, f := range findings {
+			if f.RuleID == id {
+				listed = true
+				takeable = takeable || f.Stays == ""
+			}
+		}
+
+		switch {
+		case takeable:
+			fmt.Fprintln(a.out, i18n.T("cli.clean.by_path_only", "rule", id))
+		case listed:
+			fmt.Fprintln(a.out, i18n.T("cli.clean.listed_only", "rule", id))
+		}
+	}
 }
 
 // prepare lets a module that has a say of its own judge what the

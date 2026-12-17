@@ -33,7 +33,7 @@ func tree(t *testing.T, e env.Env, files map[string]int) {
 func run(t *testing.T, e env.Env, cfg config.Config) []core.Finding {
 	t.Helper()
 
-	findings, err := scan(context.Background(), e, cfg, func(ui.ScanEvent) {})
+	findings, err := scan(context.Background(), e, cfg, func(ui.ScanEvent) {}, nil)
 	require.NoError(t, err)
 
 	return findings
@@ -68,8 +68,11 @@ func TestRulesAreWellFormed(t *testing.T) {
 	all := specs(e)
 	idForm := regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)
 	seen := make(map[string]bool)
-	categories := []string{catSystem, catBrowsers, catDev, catOther}
-	trashed := []string{"xcode-archives", "maven-repository", "ios-backups"}
+	categories := []string{catSystem, catBrowsers, catDev, catModels, catOther}
+
+	trashed := append([]string{"xcode-archives", "maven-repository", "ios-backups", ruleInstallers}, modelRules...)
+	// Rules outside the home folder: the installers in /Applications.
+	outside := []string{ruleInstallers}
 
 	require.NotEmpty(t, all)
 
@@ -84,10 +87,20 @@ func TestRulesAreWellFormed(t *testing.T) {
 			assert.Contains(t, categories, s.Category)
 			assert.False(t, s.RequiresAdmin, "this stage is user-level only")
 
-			if slices.Contains(trashed, s.ID) {
+			switch {
+			case s.ID == ruleOllama:
+				// Listed only: nothing goes anywhere.
+				assert.Equal(t, core.DisposalNone, s.Disposal)
+				assert.Equal(t, core.RiskCaution, s.Risk, "and never preselected")
+			case slices.Contains(trashed, s.ID):
 				assert.Equal(t, core.DisposalTrash, s.Disposal, "what does not come back goes to the Trash")
 				assert.Equal(t, core.RiskCaution, s.Risk)
-			} else {
+			case s.ID == "dot-cache":
+				// Safe as a rule, and every entry held back: nobody knows
+				// what a tool keeps in ~/.cache.
+				assert.Equal(t, core.DisposalTrash, s.Disposal)
+				assert.True(t, s.checkFirst)
+			default:
 				assert.Equal(t, core.DisposalPermanent, s.Disposal)
 			}
 
@@ -98,11 +111,22 @@ func TestRulesAreWellFormed(t *testing.T) {
 				assert.Empty(t, s.Caution)
 			}
 
+			if s.ID == ruleOllama {
+				// Listed only: nothing is declared to the engine.
+				assert.Empty(t, s.Roots)
+				assert.Empty(t, s.targets)
+
+				return
+			}
+
 			require.NotEmpty(t, s.Roots)
 			require.NotEmpty(t, s.targets)
 
 			for _, root := range s.Roots {
-				assert.True(t, strings.HasPrefix(root.Path, e.Home+"/"), "roots stay below the home directory: %s", root.Path)
+				if !slices.Contains(outside, s.ID) {
+					assert.True(t, strings.HasPrefix(root.Path, e.Home+"/"), "roots stay below the home directory: %s", root.Path)
+				}
+
 				assert.Equal(t, filepath.Clean(root.Path), root.Path)
 			}
 
@@ -151,6 +175,11 @@ func TestEveryRuleCanActOnWhatItFinds(t *testing.T) {
 		}
 	}
 
+	// An installer is Apple's by its bundle identifier; Ollama's folder
+	// is listed only.
+	installerApp(t, e, "Install macOS Entry.app")
+	envtest.Write(t, e.HomePath(".ollama", "models", "blobs", "x"), 4096)
+
 	findings := run(t, e, config.Config{})
 	engine := safedelete.New(e)
 	found := byRule(findings)
@@ -165,6 +194,10 @@ func TestEveryRuleCanActOnWhatItFinds(t *testing.T) {
 
 	items := make([]safedelete.Item, 0, len(findings))
 	for _, f := range findings {
+		if f.Stays != "" {
+			continue // listed only, and declared by no rule
+		}
+
 		items = append(items, safedelete.Item{Rule: rules[f.RuleID], Finding: f})
 	}
 
@@ -467,7 +500,7 @@ func TestScanStopsWhenCanceled(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 
-	_, err := scan(ctx, e, config.Config{}, func(ui.ScanEvent) {})
+	_, err := scan(ctx, e, config.Config{}, func(ui.ScanEvent) {}, nil)
 	require.ErrorIs(t, err, context.Canceled)
 }
 
@@ -483,7 +516,7 @@ func TestScanReportsProgress(t *testing.T) {
 
 	findings, err := scan(context.Background(), e, config.Config{}, func(ev ui.ScanEvent) {
 		events = append(events, ev)
-	})
+	}, nil)
 	require.NoError(t, err)
 	require.NotEmpty(t, events)
 

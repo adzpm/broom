@@ -23,6 +23,10 @@ With `--rule` it takes exactly those rules, caution ones included. Data of
 running applications is skipped unless `--include-running` is given.
 Entries a scan holds back on its own (caches of macOS services, folders it
 cannot attribute to an application) are never taken from the command line.
+Local AI models, macOS installers and the entries of `~/.cache` are taken
+only as paths named with `--path`, all of them or none: naming their rule
+with `--rule` takes nothing, and says so. Ollama's folder is listed only,
+and taken neither way.
 Without `--yes` and without a terminal to answer in, `clean` removes
 nothing and exits with an error. Rules are named with `--rule` only: any
 other argument is an error, not something silently ignored. Ctrl-C at a

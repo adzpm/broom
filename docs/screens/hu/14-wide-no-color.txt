@@ -30,7 +30,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 83 MB   KIJELÖLVE: 21 / 39   szűrő: old-installer (esc törli)
+   ≈ 83 MB   KIJELÖLVE: 21 / 40   szűrő: old-installer (esc törli)
 
    space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  súgó
 

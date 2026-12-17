@@ -253,7 +253,7 @@ func (f *Flow) details(width int) []string {
 	case *core.Finding:
 		rule := f.rules[data.RuleID]
 
-		add(th.Title.Render(i18n.Text(rule.Title)) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
+		add(th.Title.Render(i18n.Text(rule.Title)) + th.Muted.Render(" · ") + f.riskLabel(rule, data.Risk) +
 			th.Muted.Render(" · "+fate(rule, data.Disposal)))
 		add(f.deps.Env.Tilde(data.Path))
 
@@ -270,7 +270,7 @@ func (f *Flow) details(width int) []string {
 			add(th.Muted.Render(i18n.Text(rule.Description)))
 		}
 	case *core.Rule:
-		add(th.Title.Render(i18n.Text(data.Title)) + th.Muted.Render(" · ") + f.riskLabel(data.Risk) +
+		add(th.Title.Render(i18n.Text(data.Title)) + th.Muted.Render(" · ") + f.riskLabel(*data, data.Risk) +
 			th.Muted.Render(" · "+fate(*data, data.Disposal)))
 		add(i18n.Text(data.Description))
 
@@ -292,7 +292,11 @@ func (f *Flow) details(width int) []string {
 	return lines
 }
 
-func (f *Flow) riskLabel(risk core.Risk) string {
+func (f *Flow) riskLabel(rule core.Rule, risk core.Risk) string {
+	if rule.Disposal == core.DisposalNone {
+		return f.theme.Muted.Render(i18n.T("flow.risk_listed"))
+	}
+
 	if risk == core.RiskCaution {
 		return f.theme.Warn.Render(i18n.T("flow.risk_caution"))
 	}
@@ -303,8 +307,11 @@ func (f *Flow) riskLabel(risk core.Risk) string {
 // fate says what happens to the findings of a rule: where they go,
 // or that they stay, for a rule the engine never executes.
 func fate(rule core.Rule, d core.Disposal) string {
-	if rule.RequiresAdmin {
+	switch {
+	case rule.RequiresAdmin:
 		return i18n.T("flow.fate_not_removed")
+	case rule.Disposal == core.DisposalNone:
+		return i18n.T("flow.fate_listed")
 	}
 
 	return disposalPhrase(d)

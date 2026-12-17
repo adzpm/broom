@@ -295,7 +295,7 @@ shot 18-scanning 80 24 "BROOM_DEMO_PACE=150" Enter %2
 shot 19-home-wider 120 36 "$N"
 shot 21-review-wider 100 28 "$N" "${J[@]}"
 shot 22-confirm-wider 100 28 "$N" "${J[@]}" c
-shot 20-nothing-to-clean 80 24 "$N" '!rm -rf "$H/Library" "$H/.Trash" "$H/.npm" "$H/.gradle" "$H/.m2"; chmod -R u+w "$H/go"; rm -rf "$H/go"' "${J[@]}"
+shot 20-nothing-to-clean 80 24 "$N" '!rm -rf "$H/Library" "$H/.Trash" "$H/.npm" "$H/.gradle" "$H/.m2" "$H/.cache"; chmod -R u+w "$H/go"; rm -rf "$H/go"' "${J[@]}"
 
 # The uninstaller: the list of applications, and one application.
 U=(Down Enter @)
