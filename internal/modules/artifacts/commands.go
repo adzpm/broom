@@ -40,6 +40,9 @@ const gitBatch = 200
 // commandGit is git as installed on the Mac.
 type commandGit struct {
 	program string
+	// make builds the command in place of the git of program: tests
+	// put a program of their own there.
+	make func(ctx context.Context, args []string) *exec.Cmd
 }
 
 // systemGit finds git. Without one, every question fails with
@@ -87,12 +90,14 @@ var gitEnv = []string{
 }
 
 // gitSettings come first on every git command line: what the
-// repository's own configuration could make git run is switched off,
-// and the command line wins over the configuration. The file system
-// monitor (core.fsmonitor names a program), hooks; paths as they are.
+// repository's own configuration could make git run or read is
+// switched off, and the command line wins over the configuration. The
+// file system monitor (core.fsmonitor names a program), hooks, an
+// ignore file the configuration names outside the repository
+// (core.excludesFile); paths as they are.
 var gitSettings = []string{
 	"-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-c", "core.untrackedCache=false",
-	"-c", "core.quotePath=false",
+	"-c", "core.quotePath=false", "-c", "core.excludesFile=/dev/null",
 }
 
 // gitArgs are the arguments of a question about tracked files: the
@@ -207,6 +212,10 @@ func (g commandGit) run(
 	defer cancel()
 
 	cmd := g.command(ctx, args)
+	if g.make != nil {
+		cmd = g.make(ctx, args)
+	}
+
 	if cmd == nil {
 		return ErrNoGit
 	}
@@ -219,23 +228,41 @@ func (g commandGit) run(
 	cmd.Stderr = &limited{w: &stderr, n: maxGitErrors}
 	cmd.WaitDelay = waitDelay
 
-	out, err := cmd.StdoutPipe()
+	// The output goes through a pipe of broom's own, which exec fills
+	// from git's: when git has ended, a child it left behind holding
+	// git's output open is not waited on longer than waitDelay (with
+	// git's pipe read directly, the read would wait for that child).
+	pr, pw := io.Pipe()
+	cmd.Stdout = pw
+
+	err := cmd.Start()
 	if err != nil {
 		return err
 	}
 
-	err = cmd.Start()
-	if err != nil {
-		return err
-	}
+	readDone := make(chan error, 1)
 
-	readErr := read(out)
-	if readErr != nil {
-		cancel() // what git did not get to print is not waited for
-	}
+	go func() {
+		readErr := read(pr)
+		if readErr != nil {
+			cancel() // what git did not get to print is not waited for
+		}
+
+		_, _ = io.Copy(io.Discard, pr)
+
+		readDone <- readErr
+	}()
 
 	err = cmd.Wait()
+	_ = pw.Close()
 
+	return g.verdict(ctx, err, <-readDone, stderr.Bytes(), oneIsNone)
+}
+
+// verdict says whether git answered: it ended by itself with success
+// (or, for check-ignore, with "none of them"), in time, wrote no
+// error, and printed a list read to the end.
+func (g commandGit) verdict(ctx context.Context, err, readErr error, stderr []byte, oneIsNone bool) error {
 	var exit *exec.ExitError
 
 	switch {
@@ -248,7 +275,7 @@ func (g commandGit) run(
 		return fmt.Errorf("git: %w", err)
 	}
 
-	if complaint := gitComplaint(stderr.Bytes()); complaint != "" {
+	if complaint := gitComplaint(stderr); complaint != "" {
 		return fmt.Errorf("%w: %s", errGitSaid, complaint)
 	}
 

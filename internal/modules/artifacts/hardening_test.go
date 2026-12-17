@@ -6,12 +6,17 @@ package artifacts
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"syscall"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -20,6 +25,7 @@ import (
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
@@ -428,4 +434,155 @@ func TestEveryRepositoryAboveIsAsked(t *testing.T) {
 	// And above a folder of the configuration.
 	cfg := config.Config{Artifacts: config.Artifacts{Folders: []string{e.HomePath("code", "outer", "pkg")}}}
 	assert.Empty(t, rels(e, scanWith(t, e, cfg, realGit(t), opened())))
+}
+
+// A child a command leaves behind on its output does not hold the scan:
+// once git or lsof has ended, its output is waited for no longer than
+// waitDelay, and what was read is then no answer.
+func TestAChildLeftOnTheOutputDoesNotHoldTheScan(t *testing.T) {
+	bounded := func(t *testing.T, call func() error) error {
+		t.Helper()
+
+		done := make(chan error, 1)
+
+		go func() { done <- call() }()
+
+		select {
+		case err := <-done:
+			return err
+		case <-time.After(30 * time.Second):
+			require.FailNow(t, "the call waited for the child that held its output")
+
+			return nil
+		}
+	}
+
+	script := filepath.Join(t.TempDir(), "leaves-a-child")
+	require.NoError(t, os.WriteFile(script, []byte("#!/bin/sh\nprintf 'p1\\ncsh\\n'\n(sleep 60) &\nexit 0\n"), 0o755))
+
+	t.Run("git", func(t *testing.T) {
+		gitScript := filepath.Join(t.TempDir(), "git-leaves-a-child")
+		require.NoError(t, os.WriteFile(gitScript, []byte("#!/bin/sh\nprintf 'dist/a.js\\000'\n(sleep 60) &\nexit 0\n"),
+			0o755))
+
+		dir := t.TempDir()
+		envtest.Mkdir(t, filepath.Join(dir, ".git", "objects"))
+		require.NoError(t, os.WriteFile(filepath.Join(dir, ".git", "HEAD"), []byte("ref: refs/heads/main\n"), 0o644))
+
+		g := commandGit{program: "fake", make: func(ctx context.Context, args []string) *exec.Cmd {
+			return exec.CommandContext(ctx, gitScript, args...)
+		}}
+
+		err := bounded(t, func() error {
+			_, err := g.Tracked(context.Background(), dir, []string{"dist"})
+
+			return err
+		})
+		require.ErrorIs(t, err, exec.ErrWaitDelay)
+	})
+
+	t.Run("lsof", func(t *testing.T) {
+		fakeLsof(t, "exec '"+script+"'\n")
+
+		err := bounded(t, func() error {
+			_, err := systemOpenFiles(501)(context.Background())
+
+			return err
+		})
+		require.ErrorIs(t, err, ErrNoOpenFiles)
+		require.ErrorIs(t, err, exec.ErrWaitDelay)
+	})
+}
+
+// waitingGit stands for git in repositories that keep it waiting: each
+// question about a "slow" repository waits until every such question
+// is under way, or gives up.
+type waitingGit struct {
+	slow    int
+	mu      sync.Mutex
+	started int
+	all     chan struct{}
+}
+
+var errGaveUp = errors.New("the questions of the slow repositories were asked one after another")
+
+func (g *waitingGit) Tracked(_ context.Context, root string, _ []string) (map[string]bool, error) {
+	if !strings.Contains(root, "slow") {
+		return map[string]bool{}, nil
+	}
+
+	g.mu.Lock()
+	g.started++
+
+	if g.started == g.slow {
+		close(g.all)
+	}
+	g.mu.Unlock()
+
+	select {
+	case <-g.all:
+		return nil, errNotAFile
+	case <-time.After(20 * time.Second):
+		return nil, errGaveUp
+	}
+}
+
+func (g *waitingGit) Ignored(context.Context, string, []string) (map[string]bool, error) {
+	return map[string]bool{}, nil
+}
+
+// Repositories that make git wait (a named pipe their configuration
+// includes) wait side by side, each up to its own limit: more of them
+// than gitWorkers do not make the scan wait for one after another, and
+// the other repositories are answered meanwhile.
+func TestSlowRepositoriesWaitSideBySide(t *testing.T) {
+	was := slowAfter
+	slowAfter = 10 * time.Millisecond
+
+	t.Cleanup(func() { slowAfter = was })
+
+	git := &waitingGit{slow: 3 * gitWorkers, all: make(chan struct{})}
+
+	qs := make([]question, 0, 3*gitWorkers+10)
+
+	for i := range 3 * gitWorkers {
+		root := fmt.Sprintf("/h/slow%d", i)
+		qs = append(qs, question{path: root + "/node_modules", kind: &kinds[0], repos: []repo{{root: root, git: true}}})
+	}
+
+	for i := range 10 {
+		root := fmt.Sprintf("/h/quick%d", i)
+		qs = append(qs, question{path: root + "/node_modules", kind: &kinds[0], repos: []repo{{root: root, git: true}}})
+	}
+
+	for i, v := range vouchFor(context.Background(), git, qs) {
+		require.NotErrorIs(t, v.why, errGaveUp, qs[i].path)
+
+		if strings.Contains(qs[i].path, "quick") {
+			assert.Equal(t, GitNotTracked, v.state, qs[i].path)
+		} else {
+			assert.Equal(t, GitUnanswered, v.state, qs[i].path)
+		}
+	}
+}
+
+// The warning says which question git could not answer, or that it was
+// not asked.
+func TestTheWarningSaysWhatGitCouldNotDo(t *testing.T) {
+	e := envtest.New(t)
+
+	repoAt(t, e, "code/app")
+	put(t, e, "code/app/package.json", "code/app/dist/a.js")
+
+	for git, want := range map[*fakeGit]string{
+		{err: errNotARepository}:       "git could not tell what it tracks in ~/code/app",
+		{ignoreErr: errNotARepository}: "git could not tell what it ignores in ~/code/app",
+		{err: errSplitIndex}:           "the repository ~/code/app has a split index, which git changes when it reads it",
+		{err: ErrNoGit}:                "git was not found",
+	} {
+		res := scanHome(t, e, git)
+		require.Len(t, res.warnings, 1, want)
+		assert.Contains(t, res.warnings[0], want)
+		assert.True(t, i18n.HasText(res.warnings[0]), "translated: %s", res.warnings[0])
+	}
 }

@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"time"
 
 	"golang.org/x/sys/unix"
 
@@ -94,6 +95,8 @@ type verdict struct {
 	why    error
 	whyIn  string
 	reason error
+	// ignoring tells that why is the answer of the ignore question.
+	ignoring bool
 }
 
 // Why a folder is not offered, by git's word.
@@ -199,7 +202,7 @@ func judge(q question, tracked bool, trackErr error, trackRoot string, ignored m
 
 	switch {
 	case a.err != nil:
-		v := verdict{state: GitNotTracked, keep: !ordinary, why: a.err, whyIn: n.root}
+		v := verdict{state: GitNotTracked, keep: !ordinary, why: a.err, whyIn: n.root, ignoring: true}
 		if ordinary {
 			v.reason = errGitUnknown
 		}
@@ -249,7 +252,19 @@ type answer struct {
 	err    error
 }
 
-// askEach asks each repository about its folders, a few at a time.
+// slowAfter is how long a question may take before it no longer
+// counts against gitWorkers: a repository that keeps git waiting (its
+// configuration names a named pipe) waits on its own, up to its own
+// limit, while the questions of the other repositories go on.
+var slowAfter = time.Second
+
+// maxWaiting bounds the questions that wait at once.
+const maxWaiting = 64
+
+// askEach asks each repository about its folders, gitWorkers at a time.
+// A question that is slow stops counting as one of them (slowAfter), so
+// that a repository that makes git wait delays the scan by no more than
+// its own limit, however many such repositories there are.
 func askEach(
 	ctx context.Context, asked map[string][]string,
 	ask func(ctx context.Context, root string, folders []string) (map[string]bool, error),
@@ -261,40 +276,56 @@ func askEach(
 		wg sync.WaitGroup
 	)
 
-	work := make(chan string)
+	busy := make(chan struct{}, gitWorkers)
+	running := make(chan struct{}, maxWaiting)
 
-	for range min(gitWorkers, max(len(asked), 1)) {
+	for _, root := range slices.Sorted(maps.Keys(asked)) {
+		busy <- struct{}{}
+
+		running <- struct{}{}
+
 		wg.Go(func() {
-			for root := range work {
-				got, err := ask(ctx, root, slices.Compact(slices.Sorted(slices.Values(asked[root]))))
+			var once sync.Once
 
-				mu.Lock()
-				out[root] = answer{answer: got, err: err}
-				mu.Unlock()
-			}
+			free := func() { once.Do(func() { <-busy }) }
+			slow := time.AfterFunc(slowAfter, free)
+
+			got, err := ask(ctx, root, slices.Compact(slices.Sorted(slices.Values(asked[root]))))
+
+			slow.Stop()
+			free()
+			<-running
+
+			mu.Lock()
+			out[root] = answer{answer: got, err: err}
+			mu.Unlock()
 		})
 	}
 
-	for _, root := range slices.Sorted(maps.Keys(asked)) {
-		work <- root
-	}
-
-	close(work)
 	wg.Wait()
 
 	return out
 }
 
 // gitWarning says what was not offered in a repository git could not
-// answer for.
-func gitWarning(e env.Env, root string, err error) string {
-	if errors.Is(err, ErrNoGit) {
-		return "git was not found, so folders named " + strings.Join(ordinaryNames(), ", ") +
-			" were not offered in repositories"
-	}
+// answer for, and which question it was: what it tracks, what it
+// ignores, or none, because its index is split.
+func gitWarning(e env.Env, v verdict) string {
+	names := strings.Join(ordinaryNames(), ", ")
 
-	return "git could not tell what it tracks in " + e.Tilde(root) + ", so folders named " +
-		strings.Join(ordinaryNames(), ", ") + " were not offered there"
+	switch {
+	case errors.Is(v.why, ErrNoGit):
+		return "git was not found, so folders named " + names + " were not offered in repositories"
+	case errors.Is(v.why, errSplitIndex):
+		return "the repository " + e.Tilde(v.whyIn) + " has a split index, which git changes when it reads it, " +
+			"so git was not asked there, and folders named " + names + " were not offered there"
+	case v.ignoring:
+		return "git could not tell what it ignores in " + e.Tilde(v.whyIn) + ", so folders named " + names +
+			" were not offered there"
+	default:
+		return "git could not tell what it tracks in " + e.Tilde(v.whyIn) + ", so folders named " + names +
+			" were not offered there"
+	}
 }
 
 // ordinaryNames are the folder names of the rows of ordinary names.

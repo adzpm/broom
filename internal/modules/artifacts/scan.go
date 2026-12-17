@@ -521,7 +521,7 @@ func (s *scanner) vouch(ctx context.Context, git Git) ([]candidate, []string) {
 		case v.keep:
 			kept = append(kept, c)
 		case errors.Is(v.reason, errGitUnknown):
-			if w := gitWarning(s.env, v.whyIn, v.why); !slices.Contains(warnings, w) {
+			if w := gitWarning(s.env, v); !slices.Contains(warnings, w) {
 				warnings = append(warnings, w)
 			}
 		}

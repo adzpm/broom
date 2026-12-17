@@ -88,8 +88,17 @@ A folder is offered only when all of this holds:
    shared index every time it reads it), and one where a file git would
    read (the index, `HEAD`, the configuration, an ignore file) is not a
    regular file. Git that writes an error as it answers (an index it
-   cannot read in full) has not answered. Names are compared as a Mac
-   volume compares them: a folder renamed from `Проект` to `проект` is
+   cannot read in full) has not answered. An ignore file that the
+   repository's configuration names elsewhere (`core.excludesFile`) is
+   not read. What broom does not check before git runs can still keep
+   git waiting (a configuration that includes a named pipe through
+   `include.path`): each question then waits until git's limit of 10
+   seconds and counts as not answered. Such repositories wait side by
+   side, not one after another, so together they delay a scan by about
+   that limit once, and the scan can be stopped meanwhile. The scan's
+   warning says what git could not do in which repository: tell what it
+   tracks, tell what it ignores, or be asked at all (a split index).
+   Names are compared as a Mac volume compares them: a folder renamed from `Проект` to `проект` is
    still the folder git tracks files in, in any letter case and with
    accented letters written either way.
 3. **It is a real folder of the home volume, in a place that holds
