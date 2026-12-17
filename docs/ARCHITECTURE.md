@@ -523,7 +523,7 @@ What the engine guarantees, whatever a module hands it:
 | No directory from the home directory down to the entry is a symbolic link, the rule root included | `ErrSymlinkInPath` |
 | Entry and every directory on the way are on the root's filesystem | `ErrCrossDevice` |
 | Entry is the object the scan stamped | `ErrChanged` |
-| A finding is not treated harsher than its rule (permanent under a Trash rule) | `ErrBadDisposal` |
+| A finding is not treated harsher than its rule (permanent under a Trash rule), and nothing goes under a rule that only lists (`DisposalNone`), whatever its roots and the finding say | `ErrBadDisposal` |
 | The volume is writable, and has a Trash when one is asked for | `ErrNoAccess`, `ErrNoTrash` |
 | An entry going to the Trash is not in a Trash already | `ErrAlreadyTrashed` |
 | A directory going to the Trash has no volume mounted inside, holds nothing protected by name, and can be looked through in full | `ErrHoldsMount`, `ErrProtected`, `ErrUnchecked` |
