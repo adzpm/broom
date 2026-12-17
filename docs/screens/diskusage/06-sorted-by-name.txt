@@ -17,8 +17,8 @@
       189 MB   14.0%  ━━╸─────────────  Documents/
 ────────────────────────────────────────────────────────────────────────────────
   Sorted by name.
-  Volume: 494 GB, 331 GB used, 163 GB available (apfs)
-  APFS: approximate totals. Purgeable space and snapshots are not shown.
+   v  Volume: 494 GB, 331 GB used, 163 GB free, 1.8 GB purgeable (apfs)
+  Finder counts 165 GB available, purgeable included · 3 local snapshots
 
    enter  open folder   ⌫  up a folder   t  move to Trash   s  sort   ?  help
 

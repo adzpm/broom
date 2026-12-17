@@ -18,7 +18,7 @@
 ────────────────────────────────────────────────────────────────────────────────
   Taşınmadı: broom ana klasörünüzün en üstündeki gizli öğeleri taşımaz: bunlar
   ayardır; artık temizliği onların önbelleklerini halleder.
-  Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
+   v  Disk: 494 GB, 331 GB kullanılan, 163 GB boş, 1,8 GB boşaltılabilir (apf…
 
    enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala …
 

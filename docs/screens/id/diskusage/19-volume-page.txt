@@ -1,0 +1,24 @@
+
+   BROOM  · PENGGUNAAN DISK                   DIUKUR DALAM 0,0 DTK ·  SANDBOX
+
+  ~ · /System/Volumes/Data · apfs
+
+  Kapasitas       494 GB
+  Terpakai        331 GB  semua volume di kontainer APFS-nya bersama
+  Bebas           163 GB  bisa ditulis saat ini juga (Avail di df)
+  Dpt bersih      1,8 GB  macOS membebaskannya sendiri saat ruang dibutuhkan
+  Tersedia        165 GB  bebas dan dapat dibersihkan bersama, seperti
+                          hitungan Finder
+
+  SNAPSHOT LOKAL · 3
+  14 Des 2026 10:05      Time Machine  dapat dibersihkan
+  14 Des 2026 11:05      Time Machine  dapat dibersihkan
+  tanggal tak diketahui  lain          com.example.bac…· tak dapat dibersihkan
+  Ukuran: tidak dilaporkan macOS.
+  Sistem macOS yang tersegel, di /, juga sebuah snapshot: itu macOS sendiri,
+  bukan ruang untuk diambil kembali, dan tidak dihitung di sini.
+
+  Baris 1 sampai 16 dari 30. Gulir dengan tombol panah.
+
+   esc  kembali   ?  bantuan
+

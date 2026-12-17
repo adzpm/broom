@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 item · enter membukanya
-  Volume: 494 GB, 331 GB terpakai, 163 GB tersedia (apfs)
-  APFS: total perkiraan. Ruang dapat dibersihkan & snapshot tak ditampilkan.
+   v  Volume: 494 GB, 331 GB terpakai, 163 GB bebas, 1,8 GB dapat dibersihkan (apfs)
+  Finder menghitung 165 GB tersedia, termasuk yang dapat dibersihkan · 3 snapshot lokal
 
-   enter  buka folder   ⌫  folder induk   t  ke Tong Sampah   s  urut   ?  bantuan
+   enter  buka folder   ⌫  folder induk   t  ke Tong Sampah   s  urut   v  volume   ?  bantuan
 

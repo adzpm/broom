@@ -421,6 +421,14 @@ func TestScreenViewsFitTheirAreaExactly(t *testing.T) {
 	x.s.say(toneGood, strings.Repeat("a long message that wraps ", 20))
 	check("with a long message")
 
+	x.keys("v")
+	check("the volume")
+
+	x.s.space = Space{SnapshotsKnown: true, Snapshots: []Snapshot{{Name: strings.Repeat("a long name ", 20)}}}
+
+	check("the volume, scrolled")
+	x.keys("esc")
+
 	x.keys("o")
 	check("choosing")
 
@@ -450,7 +458,11 @@ func TestScreenKeysDescribeEachState(t *testing.T) {
 
 	x.open()
 	assert.Subset(t, names(),
-		[]string{"open folder", "up a folder", "move to Trash", "sort", "measure again", "other location"})
+		[]string{"open folder", "up a folder", "move to Trash", "sort", "volume", "measure again", "other location"})
+
+	x.keys("v")
+	assert.Equal(t, []string{"back", "up", "down", "measure again"}, names())
+	x.keys("esc")
 	assert.False(t, x.s.Capturing())
 
 	x.keys("o")

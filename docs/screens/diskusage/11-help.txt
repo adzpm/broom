@@ -3,12 +3,13 @@
 
   KEYS
 
-   enter   open folder
-   ⌫       up a folder                    q       quit
-   t       move to Trash
-   s       sort                           ctrl+c  quit at any time
-   ?       help
+   enter   open folder                    esc     back
+   ⌫       up a folder
+   t       move to Trash                  q       quit
+   s       sort
+   ?       help                           ctrl+c  quit at any time
 
+   v       volume
    ↑/k     up
    ↓/j     down
    pgup    page up
@@ -18,7 +19,6 @@
 
    r       measure again
    o       other location
-   esc     back
 
    ?  or  esc  closes help
 

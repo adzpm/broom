@@ -17,8 +17,8 @@
        13 MB    1.0%  [38;2;255;107;53;1m╸[38;2;62;56;51;22m───────────────[m  .cache/                                 
 [38;2;62;56;51m────────────────────────────────────────────────────────────────────────────────[m
   [38;2;160;151;140m8 items · enter opens it                                                    [m
-  [38;2;160;151;140mVolume: 494 GB, 331 GB used, 163 GB available (apfs)                        [m
-  [38;2;160;151;140mAPFS: approximate totals. Purgeable space and snapshots are not shown.      [m
+  [38;2;243;238;231;1;7m v [m [38;2;160;151;140mVolume: 494 GB, 331 GB used, 163 GB free, 1.8 GB purgeable (apfs)       [m
+  [38;2;160;151;140mFinder counts 165 GB available, purgeable included · 3 local snapshots      [m
 
   [38;2;243;238;231;1;7m enter [m [38;2;160;151;140mopen folder[m  [38;2;243;238;231;1;7m ⌫ [m [38;2;160;151;140mup a folder[m  [38;2;243;238;231;1;7m t [m [38;2;160;151;140mmove to Trash[m  [38;2;243;238;231;1;7m s [m [38;2;160;151;140msort[m  [38;2;243;238;231;1;7m ? [m [38;2;160;151;140mhelp[m
 

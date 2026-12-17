@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 öğe · enter açar
-  Disk: 494 GB, 331 GB kullanılan, 163 GB kullanılabilir (apfs)
-  APFS: toplamlar yaklaşıktır. Boşaltılabilir alan ve anlık görüntüler gösterilmez.
+   v  Disk: 494 GB, 331 GB kullanılan, 163 GB boş, 1,8 GB boşaltılabilir (apfs)
+  Finder 165 GB kullanılabilir sayar, boşaltılabilir dahil · 3 yerel anlık görüntü
 
-   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   ?  yardım
+   enter  klasörü aç   ⌫  bir üst klasör   t  Çöp Sepeti'ne taşı   s  sırala   v  disk   ?  yardım
 

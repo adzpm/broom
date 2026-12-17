@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 elementi · invio lo apre
-  Volume: 494 GB, 331 GB usati, 163 GB disponibili (apfs)
-  APFS: totali approssimativi. Lo spazio disponibile su richiesta e gli snapshot non sono mostrati.
+   v  Volume: 494 GB, 331 GB usati, 163 GB liberi, 1,8 GB liberabili (apfs)
+  Il Finder conta 165 GB disponibili, spazio liberabile compreso · 3 snapshot locali
 
-   enter  apri cartella   ⌫  cartella superiore   t  nel Cestino   s  ordina   ?  aiuto
+   enter  apri cartella   ⌫  cartella superiore   t  nel Cestino   s  ordina   v  volume   ?  aiuto
 

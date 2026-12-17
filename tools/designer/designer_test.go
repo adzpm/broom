@@ -231,7 +231,7 @@ var order = []string{
 	"large-03-by-type", "large-05-in-use", "large-08-limits",
 	"dupes-01-home", "dupes-06-review", "dupes-07-details", "dupes-17-confirm",
 	"startup-02-list", "startup-03-details-pane", "startup-05-confirm-disable",
-	"diskusage/02-home", "diskusage/04-downloads",
+	"diskusage/02-home", "diskusage/04-downloads", "diskusage/19-volume-page",
 	"undo-02-runs", "undo-09-confirm",
 }
 

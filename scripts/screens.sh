@@ -439,6 +439,10 @@ shot diskusage/07-confirm 80 24 "$N" "${K[@]}" Enter @ t @
 shot diskusage/08-summary 80 24 "$N" "${K[@]}" Enter @ t @ y @
 shot diskusage/11-help 80 24 "$N" "${K[@]}" ?
 shot diskusage/18-wide $W "$N" "${K[@]}"
+# v: the volume, what macOS frees by itself, its snapshots (from the
+# sandbox's volume.json), and the commands that give space back.
+shot diskusage/19-volume-page 80 24 "$N" "${K[@]}" v
+shot diskusage/20-volume-page-end 80 24 "$N" "${K[@]}" v Down Down Down Down Down Down Down Down Down Down Down Down
 
 # The special states of disk usage: a large tree being measured, a
 # folder without access, a hard link, a refusal, and another volume (a

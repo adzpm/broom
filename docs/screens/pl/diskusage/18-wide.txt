@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 elementów · enter go otwiera
-  Wolumin: 494 GB, użyte 331 GB, dostępne 163 GB (apfs)
-  APFS: sumy przybliżone. Miejsce do zwolnienia i migawki nie są pokazane.
+   v  Wolumin: 494 GB, użyte 331 GB, wolne 163 GB, do zwolnienia 1,8 GB (apfs)
+  Finder liczy dostępne 165 GB, z miejscem do zwolnienia · 3 lokalne migawki
 
-   enter  otwórz folder   ⌫  folder wyżej   t  do Kosza   s  sortuj   ?  pomoc
+   enter  otwórz folder   ⌫  folder wyżej   t  do Kosza   s  sortuj   v  wolumin   ?  pomoc
 

@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 Objekte · Eingabe öffnet ihn
-  Volume: 494 GB, 331 GB belegt, 163 GB verfügbar (apfs)
-  APFS: ungefähre Summen. Löschbarer Speicher und Schnappschüsse werden nicht gezeigt.
+   v  Volume: 494 GB, 331 GB belegt, 163 GB frei, 1,8 GB löschbar (apfs)
+  Der Finder zählt 165 GB verfügbar, löschbarer Speicher inbegriffen · 3 lokale Schnappschüsse
 
-   enter  Ordner öffnen   ⌫  Ordner hoch   t  in Papierkorb   s  sortieren   ?  Hilfe
+   enter  Ordner öffnen   ⌫  Ordner hoch   t  in Papierkorb   s  sortieren   v  Volume   ?  Hilfe
 

@@ -70,6 +70,12 @@ var allowed = map[string]map[string]string{
 		"codesignPath": "/usr/bin/codesign", "mdlsPath": "/usr/bin/mdls", "mdfindPath": "/usr/bin/mdfind",
 		"launchctlPath": "/bin/launchctl", "pkgutilPath": "/usr/sbin/pkgutil",
 	},
+	// osascript, to ask Foundation how much of a volume macOS frees by
+	// itself, and diskutil, to list the snapshots of an APFS volume.
+	// Both only read.
+	"internal/modules/diskusage/tools.go": {
+		"osascriptPath": "/usr/bin/osascript", "diskutilPath": "/usr/sbin/diskutil",
+	},
 	// launchctl, and codesign, dsmemberutil and open. Removes and moves
 	// no file; a command that changes launchd is written to the removal
 	// log before it runs.
@@ -94,6 +100,25 @@ var onlyWith = map[string]map[string][]string{
 	"internal/modules/uninstall/tools.go": {
 		"launchctlPath": {"list"},
 		"pkgutilPath":   {"--pkgs", "--pkg-info-plist", "--files"},
+	},
+}
+
+// exactly holds a program to one whole command line: every argument,
+// and their number. A word is a string written out at the call;
+// "=name" is the string constant of that name, declared at the top of
+// the file (not a variable or a parameter that shadows it); "&name" is
+// the parameter of that name of the function the call is in, which
+// nothing in the file assigns to (osascript takes "-e<script>" in any
+// place, so a free argument that could be a string written out at the
+// call would be a second script). No "..." spread. The disk usage module runs diskutil, which
+// can also create and remove snapshots, and osascript, which can run
+// any script: anything else than listing snapshots and the one script
+// of the file (capacityScript, which reads the capacities of a volume)
+// is a violation, and so is one argument more.
+var exactly = map[string]map[string][]string{
+	"internal/modules/diskusage/tools.go": {
+		"diskutilPath":  {"apfs", "listSnapshots", "-plist", "&mount"},
+		"osascriptPath": {"-l", "JavaScript", "-e", "=capacityScript", "&mount"},
 	},
 }
 
@@ -162,7 +187,7 @@ func violations(t *testing.T, path, rel string) []string {
 
 	var out []string
 
-	commands, bad := allowedCommands(fset, file, imports, allowed[rel], onlyWith[rel])
+	commands, bad := allowedCommands(fset, file, imports, allowed[rel], onlyWith[rel], exactly[rel])
 	out = append(out, bad...)
 
 	for _, imp := range file.Imports {
@@ -242,7 +267,7 @@ func identName(id *ast.Ident, ok bool) string {
 // as an absolute path. Programs that are not are reported.
 func allowedCommands(
 	fset *token.FileSet, file *ast.File, imports map[string]string, programs map[string]string,
-	verbs map[string][]string,
+	verbs, lines map[string][]string,
 ) (map[*ast.SelectorExpr]bool, []string) {
 	ok := make(map[*ast.SelectorExpr]bool)
 
@@ -280,7 +305,8 @@ func allowedCommands(
 		}
 
 		program, isIdent := call.Args[arg].(*ast.Ident)
-		if want, named := programs[identName(program, isIdent)]; named && paths[program.Name] == want {
+		if want, named := programs[identName(program, isIdent)]; named && paths[program.Name] == want &&
+			fileConst(file, program) {
 			ok[sel] = true
 		} else {
 			bad = append(bad, fset.Position(call.Pos()).String()+": runs a program that is not one of "+
@@ -296,10 +322,98 @@ func allowedCommands(
 				" may only be run here with "+strings.Join(words, ", ")+" as its first argument")
 		}
 
+		// A program held to one command line, argument by argument.
+		if line, held := lines[program.Name]; held && !sameLine(file, call, call.Args[arg+1:], line) {
+			bad = append(bad, fset.Position(call.Pos()).String()+": "+paths[program.Name]+
+				" may only be run here as "+strings.Join(line, " "))
+		}
+
 		return true
 	})
 
 	return ok, bad
+}
+
+// sameLine reports whether the arguments of a call are the command
+// line given, word for word (see exactly). paths are the string
+// constants of the file.
+func sameLine(file *ast.File, call *ast.CallExpr, args []ast.Expr, line []string) bool {
+	if call.Ellipsis.IsValid() || len(args) != len(line) {
+		return false
+	}
+
+	for i, want := range line {
+		id, isIdent := args[i].(*ast.Ident)
+
+		switch {
+		case strings.HasPrefix(want, "="):
+			if !isIdent || id.Name != strings.TrimPrefix(want, "=") || !fileConst(file, id) {
+				return false
+			}
+		case strings.HasPrefix(want, "&"):
+			if !isIdent || id.Name != strings.TrimPrefix(want, "&") || !untouchedParameter(file, id) {
+				return false
+			}
+		case firstWord(args[i:]) != want:
+			return false
+		}
+	}
+
+	return true
+}
+
+// fileConst reports whether id is a string constant declared at the top
+// of file, and not a name of the same spelling declared closer to it.
+func fileConst(file *ast.File, id *ast.Ident) bool {
+	if id.Obj == nil || id.Obj.Kind != ast.Con {
+		return false
+	}
+
+	for _, decl := range file.Decls {
+		gen, isGen := decl.(*ast.GenDecl)
+		if !isGen || gen.Tok != token.CONST {
+			continue
+		}
+
+		for _, spec := range gen.Specs {
+			if spec == id.Obj.Decl {
+				return true
+			}
+		}
+	}
+
+	return false
+}
+
+// untouchedParameter reports whether id is a parameter of a function,
+// which no assignment in file changes.
+func untouchedParameter(file *ast.File, id *ast.Ident) bool {
+	if id.Obj == nil || id.Obj.Kind != ast.Var {
+		return false
+	}
+
+	if _, isField := id.Obj.Decl.(*ast.Field); !isField {
+		return false
+	}
+
+	assigned := false
+
+	ast.Inspect(file, func(n ast.Node) bool {
+		assign, isAssign := n.(*ast.AssignStmt)
+		if !isAssign {
+			return true
+		}
+
+		for _, lhs := range assign.Lhs {
+			if left, isIdent := lhs.(*ast.Ident); isIdent && left.Obj == id.Obj {
+				assigned = true
+			}
+		}
+
+		return true
+	})
+
+	return !assigned
 }
 
 // firstWord returns the first argument of a command when it is written
@@ -533,4 +647,136 @@ const pkgutilPath = "/usr/sbin/pkgutil"
 	}
 
 	assert.NotContains(t, onlyWith[rel]["pkgutilPath"], "--forget")
+}
+
+// The disk usage module lists snapshots with diskutil, which can also
+// remove them: the check holds it to the three words of the listing,
+// and osascript to the language and the script given at the call.
+func TestTheCheckHoldsDiskutilToListingSnapshots(t *testing.T) {
+	const rel = "internal/modules/diskusage/tools.go"
+
+	header := `package diskusage
+
+import (
+	"context"
+	"os/exec"
+)
+
+const (
+	diskutilPath   = "/usr/sbin/diskutil"
+	osascriptPath  = "/usr/bin/osascript"
+	capacityScript = "1"
+	removeScript   = "$.NSFileManager.defaultManager.removeItemAtPathError(argv[0], null)"
+)
+
+`
+
+	for name, tt := range map[string]struct {
+		body string
+		bad  int
+	}{
+		"listing": {
+			`func list(ctx context.Context, mount string) {
+				_ = exec.CommandContext(ctx, diskutilPath, "apfs", "listSnapshots", "-plist", mount)
+			}`, 0,
+		},
+		"asking Foundation": {
+			`func ask(ctx context.Context, mount string) {
+				_ = exec.CommandContext(ctx, osascriptPath, "-l", "JavaScript", "-e", capacityScript, mount)
+			}`, 0,
+		},
+		"removing a snapshot": {
+			`func bad(ctx context.Context) {
+				_ = exec.CommandContext(ctx, diskutilPath, "apfs", "deleteSnapshot", "/", "-name", "x")
+			}`, 1,
+		},
+		"the first word alone": {
+			`func bad(ctx context.Context) { _ = exec.CommandContext(ctx, diskutilPath, "apfs") }`, 1,
+		},
+		"a verb that is not written out": {
+			`func bad(ctx context.Context, verb string) {
+				_ = exec.CommandContext(ctx, diskutilPath, "apfs", verb, "-plist")
+			}`, 1,
+		},
+		"without the language and the script": {
+			`func bad(ctx context.Context) { _ = exec.CommandContext(ctx, osascriptPath, "-e", capacityScript) }`, 1,
+		},
+		"a path written out at the call": {
+			`func bad(ctx context.Context) {
+				_ = exec.CommandContext(ctx, diskutilPath, "apfs", "listSnapshots", "-plist", "/")
+			}`, 1,
+		},
+		"the free argument a second script": {
+			`func bad(ctx context.Context) {
+				_ = exec.CommandContext(ctx, osascriptPath, "-l", "JavaScript", "-e", capacityScript, "-e1")
+			}`, 1,
+		},
+		"a mount parameter that is changed first": {
+			`func bad(ctx context.Context, mount string) {
+				mount = "-eApplication('Finder').emptyTrash()"
+				_ = exec.CommandContext(ctx, osascriptPath, "-l", "JavaScript", "-e", capacityScript, mount)
+			}`, 1,
+		},
+		"a local variable named mount": {
+			`func bad(ctx context.Context) {
+				mount := "-e1"
+				_ = exec.CommandContext(ctx, osascriptPath, "-l", "JavaScript", "-e", capacityScript, mount)
+			}`, 1,
+		},
+		"a script constant declared in the function": {
+			`func bad(ctx context.Context, mount string) {
+				const capacityScript = "$.NSFileManager.defaultManager.removeItemAtPathError(argv[0], null)"
+				_ = exec.CommandContext(ctx, osascriptPath, "-l", "JavaScript", "-e", capacityScript, mount)
+			}`, 1,
+		},
+		"a program path that a local variable shadows": {
+			`func bad(ctx context.Context, mount string) {
+				diskutilPath := "/bin/rm"
+				_ = exec.CommandContext(ctx, diskutilPath, "apfs", "listSnapshots", "-plist", mount)
+			}`, 2,
+		},
+		"one argument more after the listing": {
+			`func bad(ctx context.Context) {
+				_ = exec.CommandContext(ctx, diskutilPath, "apfs", "listSnapshots", "-plist", "/", "-x")
+			}`, 1,
+		},
+		"arguments spread from a slice": {
+			`func bad(ctx context.Context, more []string) {
+				_ = exec.CommandContext(ctx, diskutilPath, append([]string{"apfs", "listSnapshots", "-plist"}, more...)...)
+			}`, 1,
+		},
+		// From the review of pull request 47: the script is held, not only
+		// the words before it.
+		"a script from a variable": {
+			`func bad(ctx context.Context, s string) {
+				_ = exec.CommandContext(ctx, osascriptPath, "-l", "JavaScript", "-e", s, "/")
+			}`, 1,
+		},
+		"another constant script that removes a file": {
+			`func bad(ctx context.Context) {
+				_ = exec.CommandContext(ctx, osascriptPath, "-l", "JavaScript", "-e", removeScript, "/")
+			}`, 1,
+		},
+		"a second -e after the fenced script": {
+			`func bad(ctx context.Context) {
+				_ = exec.CommandContext(ctx, osascriptPath, "-l", "JavaScript", "-e", capacityScript, "-e",
+					"Application('Finder').emptyTrash()")
+			}`, 1,
+		},
+		"a shell through doShellScript": {
+			`func bad(ctx context.Context) {
+				_ = exec.CommandContext(ctx, osascriptPath, "-l", "JavaScript", "-e",
+					"var a=Application.currentApplication();a.includeStandardAdditions=true;a.doShellScript('rm -rf ~/x')")
+			}`, 1,
+		},
+	} {
+		path := filepath.Join(t.TempDir(), "tools.go")
+		require.NoError(t, os.WriteFile(path, []byte(header+tt.body+"\n"), 0o600))
+
+		found := violations(t, path, rel)
+		assert.Len(t, found, tt.bad, "%s: %v", name, found)
+	}
+
+	// The real file is held to the same.
+	assert.Empty(t, violations(t, filepath.Join(moduleRoot(t), filepath.FromSlash(rel)), rel))
 }

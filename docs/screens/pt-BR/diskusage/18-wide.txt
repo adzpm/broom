@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 itens · enter abre
-  Volume: 494 GB, 331 GB usados, 163 GB disponíveis (apfs)
-  APFS: totais aproximados. Espaço purgável e snapshots não são mostrados.
+   v  Volume: 494 GB, 331 GB usados, 163 GB livres, 1,8 GB purgáveis (apfs)
+  O Finder conta 165 GB disponíveis, com o espaço purgável · 3 snapshots locais
 
-   enter  abrir pasta   ⌫  pasta acima   t  para o Lixo   s  ordenar   ?  ajuda
+   enter  abrir pasta   ⌫  pasta acima   t  para o Lixo   s  ordenar   v  volume   ?  ajuda
 

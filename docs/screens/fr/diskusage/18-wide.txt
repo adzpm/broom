@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 éléments · entrée l'ouvre
-  Volume : 494 Go, 331 Go utilisés, 163 Go disponibles (apfs)
-  APFS : totaux approximatifs. L'espace purgeable et les snapshots ne sont pas affichés.
+   v  Volume : 494 Go, 331 Go utilisés, 163 Go libres, 1,8 Go purgeables (apfs)
+  Le Finder compte 165 Go disponibles, espace purgeable compris · 3 snapshots locaux
 
-   enter  ouvrir dossier   ⌫  dossier parent   t  à la Corbeille   s  trier   ?  aide
+   enter  ouvrir dossier   ⌫  dossier parent   t  à la Corbeille   s  trier   v  volume   ?  aide
 

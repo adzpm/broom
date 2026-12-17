@@ -1,0 +1,24 @@
+
+   BROOM  · SPAȚIU PE DISC                         MĂSURAT ÎN 0,0S ·  SANDBOX
+
+  ~ · /System/Volumes/Data · apfs
+
+  Capacitate      494 GB
+  Folosit         331 GB  toate volumele containerului său APFS la un loc
+  Liber           163 GB  se poate scrie chiar acum (Avail în df)
+  Eliberabil      1,8 GB  macOS îl eliberează singur când e nevoie de spațiu
+  Disponibil      165 GB  liber și eliberabil la un loc, cum numără Finder
+
+  INSTANTANEE LOCALE · 3
+  14 dec. 2026 10:05  Time Machine  eliberabil
+  14 dec. 2026 11:05  Time Machine  eliberabil
+  dată necunoscută    altul         com.example.backup.nightly · neeliberabil
+  Dimensiuni: nu sunt raportate de macOS.
+  Sistemul sigilat al macOS, pe /, este și el un instantaneu: este macOS
+  însuși, nu spațiu de recuperat, și nu e numărat aici.
+
+
+  Liniile 1 până la 16 din 29. Derulează cu săgețile.
+
+   esc  înapoi   ?  ajutor
+

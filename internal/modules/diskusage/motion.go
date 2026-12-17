@@ -29,12 +29,12 @@ func (s *Screen) Activity() ui.Activity {
 	return ui.Most(s.band.Activity(), s.pickBand.Activity())
 }
 
-// Working reports whether the screen is measuring, or its
-// confirmation is at work.
+// Working reports whether the screen is measuring, waiting for macOS
+// to say what it knows of the volume, or its confirmation is at work.
 func (s *Screen) Working() bool {
 	if s.child != nil {
 		return s.child.Working()
 	}
 
-	return s.state == stateScanning
+	return s.state == stateScanning || s.space.Asking
 }

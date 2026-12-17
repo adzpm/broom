@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 onderdelen · enter opent hem
-  Volume: 494 GB, 331 GB gebruikt, 163 GB beschikbaar (apfs)
-  APFS: bij benadering. Wisbare ruimte en snapshots worden niet getoond.
+   v  Volume: 494 GB, 331 GB gebruikt, 163 GB vrij, 1,8 GB wisbaar (apfs)
+  De Finder telt 165 GB beschikbaar, wisbare ruimte inbegrepen · 3 lokale snapshots
 
-   enter  open map   ⌫  map omhoog   t  naar Prullenmand   s  sorteer   ?  help
+   enter  open map   ⌫  map omhoog   t  naar Prullenmand   s  sorteer   v  volume   ?  help
 

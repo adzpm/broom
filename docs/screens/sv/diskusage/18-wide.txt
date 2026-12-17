@@ -29,8 +29,8 @@
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   8 objekt · enter öppnar den
-  Volym: 494 GB, 331 GB använt, 163 GB tillgängligt (apfs)
-  APFS: ungefärliga summor. Rensningsbart utrymme och ögonblicksbilder visas inte.
+   v  Volym: 494 GB, 331 GB använt, 163 GB ledigt, 1,8 GB rensningsbart (apfs)
+  Finder räknar 165 GB tillgängligt, rensningsbart medräknat · 3 lokala ögonblicksbilder
 
-   enter  öppna mapp   ⌫  upp en mapp   t  till papperskorg   s  sortera   ?  hjälp
+   enter  öppna mapp   ⌫  upp en mapp   t  till papperskorg   s  sortera   v  volym   ?  hjälp
 

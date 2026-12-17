@@ -7,10 +7,12 @@ import (
 	"io"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
+	"github.com/adzpm/broom/internal/ui"
 )
 
 // entryJSON is one entry of the tree in the JSON report.
@@ -28,22 +30,65 @@ type entryJSON struct {
 	Children []entryJSON `json:"children,omitempty"`
 }
 
+// volumeJSON is the volume of the measured place. A value macOS did
+// not give is null, never zero, and a note says why.
+//
+// The names are those the JSON report had before the view said more
+// than one free figure, and stay for scripts. On the screen: Available
+// (statfs f_bavail, what df calls Avail) is "Free";
+// AvailableWithPurgeable is "Available", as Finder counts; Free
+// (f_bfree, blocks reserved for the system included) is not shown,
+// and Used is Capacity less it. docs/DISK-USAGE.md has the table.
 type volumeJSON struct {
 	Capacity  int64  `json:"capacity"`
 	Free      int64  `json:"free"`
 	Available int64  `json:"available"`
 	Used      int64  `json:"used"`
 	Type      string `json:"type,omitempty"`
+	Mount     string `json:"mount,omitempty"`
 	Note      string `json:"note,omitempty"`
+	// Purgeable is what macOS frees by itself when space is needed;
+	// AvailableWithPurgeable is Available and Purgeable together, what
+	// Finder counts as available.
+	Purgeable              *int64 `json:"purgeable"`
+	AvailableWithPurgeable *int64 `json:"available_with_purgeable"`
+	PurgeableNote          string `json:"purgeable_note,omitempty"`
+	// Snapshots is null when not known, and an empty list when there
+	// are none.
+	Snapshots []snapshotJSON `json:"snapshots"`
+	// SnapshotsTotal is how many diskutil listed, null when not known:
+	// more than are in Snapshots when they were too many to list.
+	SnapshotsTotal *int   `json:"snapshots_total"`
+	SnapshotsNote  string `json:"snapshots_note,omitempty"`
+}
+
+// snapshotJSON is one local snapshot.
+type snapshotJSON struct {
+	Name   string `json:"name"`
+	UUID   string `json:"uuid,omitempty"`
+	Volume string `json:"volume"`
+	// Kind is "time-machine", "macos-update", "macos-system" (the
+	// sealed system on /) or "other".
+	Kind string `json:"kind"`
+	// Date is null when the name of the snapshot does not say it.
+	Date *string `json:"date"`
+	// Purgeable is whether macOS may remove it by itself; null when
+	// diskutil did not say.
+	Purgeable *bool `json:"purgeable"`
+	// Size is always null: macOS does not report it.
+	Size     *int64 `json:"size"`
+	SizeNote string `json:"size_note"`
 }
 
 type reportJSON struct {
-	Root      string      `json:"root"`
-	Depth     int         `json:"depth"`
-	ScannedMS int64       `json:"scanned_ms"`
-	SizeNote  string      `json:"size_note"`
-	Volume    *volumeJSON `json:"volume,omitempty"`
-	Tree      entryJSON   `json:"tree"`
+	Root      string `json:"root"`
+	Depth     int    `json:"depth"`
+	ScannedMS int64  `json:"scanned_ms"`
+	SizeNote  string `json:"size_note"`
+	// Volume is null when the volume could not be read.
+	Volume     *volumeJSON `json:"volume"`
+	VolumeNote string      `json:"volume_note,omitempty"`
+	Tree       entryJSON   `json:"tree"`
 }
 
 const sizeNote = "allocated size on disk, hard links counted once; symbolic links not followed; " +
@@ -70,9 +115,15 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 
 	depth := max(opts.Depth, 0)
 	vol, volErr := VolumeOf(path)
+	known := volErr == nil
+
+	var sp Space
+	if known {
+		sp = Inspect(ctx, e, vol)
+	}
 
 	if opts.JSON {
-		return reportJSONTo(out, res, depth, vol, volErr)
+		return reportJSONTo(out, res, depth, vol, known, sp)
 	}
 
 	// What a person reads: a name with a line feed or an escape sequence
@@ -81,13 +132,10 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 
 	fmt.Fprintln(out, i18n.T("diskusage.report_head", "path", core.Visible(e.Tilde(res.Path)),
 		"size", sizeText(res.Root.Size, res.Root.Unread > 0), "items", items(res.Root.Items), "time", seconds(res.Took)))
+	fmt.Fprintln(out, volumeSummary(vol, known, sp))
 
-	if volErr == nil {
-		fmt.Fprintln(out, volumeLine(vol))
-
-		if vol.APFS() {
-			fmt.Fprintln(out, i18n.Text(apfsNote))
-		}
+	if note := volumeNote(vol, known, sp); note != "" {
+		fmt.Fprintln(out, note)
 	}
 
 	fmt.Fprintln(out)
@@ -97,23 +145,26 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 		fmt.Fprintln(out, "\n"+i18n.N("diskusage.report_unread", res.Root.Unread, "hint", i18n.Text(core.FullDiskAccessHint)))
 	}
 
+	// The volume in full, as the view's page shows it: its title is
+	// the head of the report already.
+	if known {
+		fmt.Fprintln(out)
+		printPage(out, volumePage("", vol, known, sp)[2:])
+	}
+
 	return nil
 }
 
-func reportJSONTo(out io.Writer, res *Result, depth int, vol Volume, volErr error) error {
+func reportJSONTo(out io.Writer, res *Result, depth int, vol Volume, known bool, sp Space) error {
 	report := reportJSON{
 		Root: res.Path, Depth: depth, ScannedMS: res.Took.Milliseconds(), SizeNote: sizeNote,
 		Tree: entry(res.Path, res.Root, depth),
 	}
 
-	if volErr == nil {
-		report.Volume = &volumeJSON{
-			Capacity: vol.Capacity, Free: vol.Free, Available: vol.Available, Used: vol.Used(), Type: vol.Type,
-		}
-
-		if vol.APFS() {
-			report.Volume.Note = apfsNote
-		}
+	if known {
+		report.Volume = volumeReport(vol, sp)
+	} else {
+		report.VolumeNote = whyNoVolume
 	}
 
 	enc := json.NewEncoder(out)
@@ -122,15 +173,73 @@ func reportJSONTo(out io.Writer, res *Result, depth int, vol Volume, volErr erro
 	return enc.Encode(report)
 }
 
-// volumeLine sums up a volume in one line.
-func volumeLine(v Volume) string {
-	line := i18n.T("diskusage.volume", "capacity", i18n.Bytes(v.Capacity), "used", i18n.Bytes(v.Used()),
-		"available", i18n.Bytes(v.Available))
-	if v.Type != "" {
-		line += " (" + v.Type + ")"
+// volumeReport is the volume in the JSON report.
+func volumeReport(vol Volume, sp Space) *volumeJSON {
+	v := &volumeJSON{
+		Capacity: vol.Capacity, Free: vol.Free, Available: vol.Available, Used: vol.Used(), Type: vol.Type,
+		Mount: vol.Mount, PurgeableNote: sp.PurgeableWhy, SnapshotsNote: sp.SnapshotsWhy,
 	}
 
-	return line
+	if vol.APFS() {
+		v.Note = apfsNote
+	}
+
+	if sp.PurgeableKnown {
+		purgeable, with := sp.Purgeable, vol.Available+sp.Purgeable
+		v.Purgeable, v.AvailableWithPurgeable = &purgeable, &with
+	}
+
+	if sp.SnapshotsKnown {
+		total := sp.SnapshotsTotal
+		v.SnapshotsTotal = &total
+		v.Snapshots = make([]snapshotJSON, 0, len(sp.Snapshots))
+
+		for _, s := range sp.Snapshots {
+			j := snapshotJSON{
+				Name: s.Name, UUID: s.UUID, Volume: s.Volume, Kind: s.Kind.String(), SizeNote: whySizeUnknown,
+			}
+
+			if !s.Date.IsZero() {
+				date := s.Date.Format(time.RFC3339)
+				j.Date = &date
+			}
+
+			if s.PurgeableKnown {
+				purgeable := s.Purgeable
+				j.Purgeable = &purgeable
+			}
+
+			v.Snapshots = append(v.Snapshots, j)
+		}
+	}
+
+	return v
+}
+
+// printPage prints the volume page as text, for a person: what the
+// view shows on its page, without styles.
+func printPage(out io.Writer, lines []pageLine) {
+	c := columnsOf(lines)
+
+	for _, l := range lines {
+		switch l.kind {
+		case lineGap:
+			fmt.Fprintln(out)
+		case lineHeading:
+			fmt.Fprintln(out, i18n.Upper(i18n.Lang(), l.text))
+		case lineFact:
+			line := ui.PadRight(l.label, c.label) + "  " + padLeft(l.value, sizeColumn) + "  " + l.text
+			fmt.Fprintln(out, strings.TrimRight(line, " "))
+		case lineSnapshot:
+			line := "  " + ui.PadRight(l.label, c.date) + "  " + ui.PadRight(l.value, c.kind) + "  " + l.text
+			fmt.Fprintln(out, strings.TrimRight(line, " "))
+		case lineCommand:
+			fmt.Fprintln(out, "  "+l.label)
+			fmt.Fprintln(out, "    "+l.text)
+		case lineText, lineTitle:
+			fmt.Fprintln(out, l.text)
+		}
+	}
 }
 
 // sizeText shows a size, as a lower bound when parts were unreadable.
