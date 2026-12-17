@@ -24,6 +24,7 @@ import (
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/shell"
 	"github.com/adzpm/broom/internal/ui"
+	reason "github.com/adzpm/broom/internal/why"
 )
 
 // Errors of the command line.
@@ -303,6 +304,17 @@ func (s session) shown(path string) string {
 // why is the engine's reason for a refusal as one line of output.
 func why(err error) string {
 	return core.OneLine(safedelete.Explain(err))
+}
+
+// whyFor is why for the entry that err stopped: an entry the scan
+// could read only in part, stopped by what could not be read, is
+// "partly readable" here as well (see why.For).
+func whyFor(f core.Finding, err error) string {
+	if reason.PartlyReadable(f, err) {
+		return i18n.T("engine.partly_readable")
+	}
+
+	return why(err)
 }
 
 // Interface opens the terminal interface.

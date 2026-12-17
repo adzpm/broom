@@ -264,7 +264,8 @@ func leaf(f *core.Finding, it item) *ui.Node {
 	case it.state != stateGoes:
 		n.Disabled, n.Badge, n.Tone = true, "stays", ui.ToneMuted
 	case f.Access == core.AccessPartial:
-		n.Badge, n.Tone = "partly readable", ui.ToneWarn
+		// It cannot go whole: taken only when the user points at it.
+		n.Badge, n.Tone, n.Reserved = "partly readable", ui.ToneWarn, true
 	}
 
 	return n
@@ -303,7 +304,7 @@ func groupApp(findings []core.Finding, rules map[string]core.Rule, p plan) []*ui
 		}
 
 		ownRule = rules[f.RuleID]
-		n.Checked = !n.Disabled
+		n.Checked = !n.Disabled && !n.Reserved
 		own = append(own, n)
 	}
 

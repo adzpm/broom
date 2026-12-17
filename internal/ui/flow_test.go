@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -12,6 +13,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"golang.org/x/sys/unix"
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
@@ -433,6 +435,7 @@ func TestFlowSummaryListsFailures(t *testing.T) {
 
 	view := x.view()
 	assert.Contains(t, view, "FINISHED WITH PROBLEMS · ≈ 300 kB freed")
+	assert.NotContains(t, view, "partly readable")
 	assert.Regexp(t, `Removed\s+1 item`, view)
 	assert.Regexp(t, `Trashed\s+1 item\s+≈ 50 kB now in the Trash`, view)
 	assert.Regexp(t, `Skipped\s+1 item\s+already gone`, view)
@@ -441,6 +444,26 @@ func TestFlowSummaryListsFailures(t *testing.T) {
 	assert.Contains(t, view, "~/Library/Caches/com.example.one · no access")
 	assert.Contains(t, view, "Grant Full Disk Access to your terminal")
 	assert.Contains(t, view, "~/Library/Caches/com.example.one · changed since the scan")
+}
+
+// An entry the scan could read only in part, which the system then
+// refused, fails as "partly readable", as the list called it: not as
+// "no access".
+func TestFlowSummaryCallsAPartlyReadableEntrySo(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	partly := x.findings[0]
+	partly.Access = core.AccessPartial
+	item := safedelete.Item{Rule: x.flow.rules["caches"], Finding: partly}
+	refused := fmt.Errorf("%w: %w", safedelete.ErrIncomplete, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, unix.EPERM))
+
+	x.flow.Update(cleanDoneMsg{results: []safedelete.Result{
+		{Item: item, Outcome: safedelete.OutcomeFailed, Err: refused, Freed: 300_000},
+	}})
+
+	view := x.view()
+	assert.Contains(t, view, "~/Library/Caches/com.example.one · partly readable")
+	assert.NotContains(t, view, "no access")
 }
 
 func TestFlowSummaryWhenNothingCouldRun(t *testing.T) {
@@ -609,7 +632,9 @@ func TestGroupByRule(t *testing.T) {
 	partly, blocked := caches.Children[0], caches.Children[1]
 	assert.Equal(t, "com.example.one", partly.Label)
 	assert.Equal(t, "partly readable", partly.Badge)
-	assert.True(t, partly.Checked)
+	assert.False(t, partly.Checked, "what cannot go whole is not ticked for the user")
+	assert.True(t, partly.Reserved, "nor by selecting what is suggested")
+	assert.False(t, partly.Disabled, "the user may tick it")
 
 	assert.Equal(t, "no access", blocked.Badge)
 	assert.True(t, blocked.Disabled)

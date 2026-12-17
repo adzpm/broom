@@ -97,6 +97,11 @@ func (it item) finding(ctx context.Context, links *fsscan.Links) (core.Finding, 
 		return unreadable(f), fsscan.Denied(err)
 	}
 
+	// A folder that cannot be listed itself is not read at all.
+	if usage.Access() == core.AccessNone {
+		return unreadable(f), true
+	}
+
 	f.Stamp = stamp
 	f.Size = usage.Bytes
 	f.Files = usage.Entries

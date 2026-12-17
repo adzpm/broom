@@ -31,9 +31,15 @@ type Usage struct {
 	Denied int64
 }
 
-// Access maps the usage onto the access level of a finding.
+// Access maps the usage onto the access level of a finding. A
+// directory that could not be listed itself (file permissions, or
+// macOS privacy protection) was not read at all: nothing below it was
+// counted, and nothing of it can be told or removed.
 func (u *Usage) Access() core.Access {
-	if u.Denied > 0 {
+	switch {
+	case u.Denied > 0 && u.Entries <= 1:
+		return core.AccessNone
+	case u.Denied > 0:
 		return core.AccessPartial
 	}
 

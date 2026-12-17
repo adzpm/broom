@@ -255,8 +255,10 @@ type Module interface {
 - It calls `emit` (never nil, and safe to call from any goroutine) with
   `Done`/`Total` and each finding as it is ready.
 - Trouble with one path is not an error. An unreadable location becomes a
-  finding with `Access: core.AccessNone` and `Note: core.FullDiskAccessHint`;
-  a partly unreadable one gets `core.AccessPartial`. Permission denied,
+  finding with `Access: core.AccessNone` and `Note: core.FullDiskAccessHint`,
+  and so is a folder that can be seen and not listed; a partly unreadable
+  one gets `core.AccessPartial` (`fsscan.Usage.Access` tells the two
+  apart), and is never preselected. Permission denied,
   including macOS privacy protection (which reports `EPERM`), must never
   abort a scan: use `fsscan.Denied(err)` to recognize it.
 - It returns findings in display order.

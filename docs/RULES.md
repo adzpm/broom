@@ -142,7 +142,10 @@ In `~/Library/Caches` broom preselects only folders named like an
 application's bundle identifier (`com.example.app`). Other folders are
 listed with `check first` and left for you to decide; a few that are known
 not to be caches (Poetry's virtual environments, Deno's storage, browsers
-installed by Playwright and Cypress) are never listed.
+installed by Playwright and Cypress) are never listed. A folder there that
+broom cannot open (one of root's, left by a command run with `sudo`, or
+one macOS protects) is listed as `no access`, and one with such a folder
+inside as `partly readable`; neither is preselected.
 
 ## Safari
 

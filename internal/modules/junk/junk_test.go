@@ -461,6 +461,7 @@ func TestUnreadableLocations(t *testing.T) {
 	assert.Equal(t, core.AccessPartial, partly.Access)
 	assert.Contains(t, partly.Note, "Full Disk Access")
 	assert.True(t, partly.Selectable())
+	assert.False(t, partly.Preselected(), "what cannot go whole is not selected for the user")
 
 	for rule, dir := range map[string]string{"user-logs": logs, "trash": trash} {
 		var blocked []core.Finding
@@ -478,6 +479,46 @@ func TestUnreadableLocations(t *testing.T) {
 		assert.False(t, blocked[0].Selectable())
 		assert.False(t, blocked[0].Preselected())
 	}
+}
+
+// A folder of root's that a command run with sudo left in
+// ~/Library/Caches cannot be listed: it is listed as "no access", as a
+// location the scan could not read is, and it cannot be selected. Not
+// "partly readable", and selected, to fail in every clean.
+func TestEntriesThatCannotBeListed(t *testing.T) {
+	if os.Getuid() == 0 {
+		t.Skip("root ignores file permissions")
+	}
+
+	e := envtest.New(t)
+	tree(t, e, map[string]int{
+		"Library/Caches/com.example.closed/x": 4096,
+		"Library/Logs/Closed Tool/x.log":      4096,
+		"Library/Caches/com.example.open/x":   4096,
+	})
+
+	closed := []string{
+		e.HomePath("Library", "Caches", "com.example.closed"),
+		e.HomePath("Library", "Logs", "Closed Tool"),
+	}
+
+	for _, dir := range closed {
+		require.NoError(t, os.Chmod(dir, 0))
+
+		t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
+	}
+
+	findings := run(t, e, config.Config{})
+
+	for rule, dir := range map[string]string{"user-caches": closed[0], "user-logs": closed[1]} {
+		f := find(t, findings, rule, filepath.Base(dir))
+		assert.Equal(t, core.AccessNone, f.Access, rule)
+		assert.Equal(t, core.FullDiskAccessHint, f.Note, rule)
+		assert.False(t, f.Selectable(), rule)
+		assert.False(t, f.Preselected(), rule)
+	}
+
+	assert.True(t, find(t, findings, "user-caches", "com.example.open").Preselected())
 }
 
 func TestSymbolicLinksAreNotFollowed(t *testing.T) {

@@ -51,7 +51,9 @@ const (
 	// AccessFull means the scan read everything.
 	AccessFull Access = ""
 	// AccessPartial means some directories inside were unreadable, so the
-	// size is a lower bound.
+	// size is a lower bound. Such a finding cannot go whole: what could
+	// not be read stays, and a move to the Trash is refused. It may be
+	// selected, and is never selected for the user.
 	AccessPartial Access = "partial"
 	// AccessNone means the path could not be read at all (file permissions
 	// or macOS privacy protection). Such a finding cannot be selected.
@@ -409,9 +411,9 @@ func (f Finding) Label() string {
 }
 
 // Preselected reports whether the finding is selected without the user
-// asking for it: safe, fully or partly readable, and not in use.
+// asking for it: safe, read in full, and not in use.
 func (f Finding) Preselected() bool {
-	return f.Risk == RiskSafe && f.Selectable() && f.RunningApp == ""
+	return f.Risk == RiskSafe && f.Access == AccessFull && f.RunningApp == ""
 }
 
 // Selectable reports whether the user may select the finding at all.

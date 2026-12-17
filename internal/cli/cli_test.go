@@ -24,13 +24,16 @@ import (
 
 // fixture is a home with a bit of everything: safe junk, caution
 // junk, junk of a running application, and data nothing may touch.
+// chrome is the process that runs in the fixture.
+var chrome = env.Proc{
+	PID: 1, Path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+	Name: "Google Chrome", BundleID: "com.google.Chrome",
+}
+
 func fixture(t *testing.T) env.Env {
 	t.Helper()
 
-	e := envtest.New(t, env.Proc{
-		PID: 1, Path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-		Name: "Google Chrome", BundleID: "com.google.Chrome",
-	})
+	e := envtest.New(t, chrome)
 
 	for rel, size := range map[string]int{
 		"Library/Caches/com.example.app/blob":             64 * 1024,
@@ -321,11 +324,13 @@ func TestCleanReportsWhatFailed(t *testing.T) {
 
 	t.Cleanup(func() { _ = os.Chmod(locked, 0o700) })
 
-	out, err := run(t, e, "", false, "clean", "--yes")
+	// An entry that cannot go whole is taken only when its rule is
+	// named (see TestCachesThatCannotBeReadInFull).
+	out, err := run(t, e, "", false, "clean", "--yes", "--rule", "user-caches", "--rule", "pip-cache")
 
 	require.ErrorIs(t, err, ErrSomeFailed)
-	assert.Regexp(t, `failed\s+.*com\.example\.app\s+\[no access`, out)
-	assert.Contains(t, out, "Cleaned 2 items")
+	assert.Regexp(t, `failed\s+.*com\.example\.app\s+\[partly readable\]`, out)
+	assert.Contains(t, out, "Cleaned 1 item")
 }
 
 func TestExclusionsFromTheConfigAreHonored(t *testing.T) {

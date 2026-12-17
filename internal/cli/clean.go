@@ -284,13 +284,18 @@ func (a *App) list(s session, checks []safedelete.Check) ([]safedelete.Item, int
 	for _, c := range checks {
 		if c.Err != nil {
 			fmt.Fprint(a.out, planLine(i18n.T("cli.clean.leave_alone"), i18n.Bytes(c.Item.Finding.Size),
-				c.Item.Rule.ID, s.shown(c.Item.Finding.Path), why(c.Err)))
+				c.Item.Rule.ID, s.shown(c.Item.Finding.Path), whyFor(c.Item.Finding, c.Err)))
 
 			continue
 		}
 
+		remark := ""
+		if c.Item.Finding.Access == core.AccessPartial {
+			remark = i18n.T("cli.scan.partly_readable")
+		}
+
 		fmt.Fprint(a.out, planLine(verb(c.Item.Finding.Disposal), i18n.Bytes(c.Item.Finding.Size), c.Item.Rule.ID,
-			s.entry(c.Item), ""))
+			s.entry(c.Item), remark))
 		fmt.Fprint(a.out, thenLines(c.Item, ""))
 		fmt.Fprint(a.out, partLines(c.Item.Finding, pad("", actionColumn)+" "))
 
@@ -459,7 +464,9 @@ func choose(findings []core.Finding, rules map[string]core.Rule, only []string, 
 		switch {
 		case len(only) > 0 && !named:
 			continue
-		case len(only) == 0 && f.Risk != core.RiskSafe:
+		case len(only) == 0 && (f.Risk != core.RiskSafe || f.Access == core.AccessPartial):
+			// Not what the interface would preselect: an entry that
+			// is not safe, or that cannot go whole.
 			continue
 		}
 
@@ -530,7 +537,7 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 			note = why(r.Err)
 		case safedelete.OutcomeFailed, safedelete.OutcomeRefused:
 			failed++
-			note = why(r.Err)
+			note = whyFor(r.Item.Finding, r.Err)
 			noAccess = noAccess || errors.Is(r.Err, safedelete.ErrNoAccess)
 		}
 

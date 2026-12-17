@@ -43,6 +43,26 @@ func Explain(err error) string {
 	return explainRestore(err)
 }
 
+// For is Explain for the entry that err stopped. An entry the scan
+// could read only in part, which the system then refused, is called
+// what the scan called it, "partly readable": "no access" would say
+// that nothing of it could be read. A look through it before a move to
+// the Trash says itself which folder it could not read.
+func For(f core.Finding, err error) string {
+	if PartlyReadable(f, err) {
+		return i18n.T("engine.partly_readable")
+	}
+
+	return Explain(err)
+}
+
+// PartlyReadable reports whether the system refused an entry the scan
+// could read only in part (see For).
+func PartlyReadable(f core.Finding, err error) bool {
+	return f.Access == core.AccessPartial && errors.Is(err, safedelete.ErrNoAccess) &&
+		!errors.Is(err, safedelete.ErrUnchecked)
+}
+
 func explainEngine(err error) (string, bool) {
 	cases := []struct {
 		is   error

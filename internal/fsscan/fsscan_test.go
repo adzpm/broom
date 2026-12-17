@@ -115,6 +115,46 @@ func TestMeasureCountsWhatItCannotRead(t *testing.T) {
 	require.NoError(t, Readable(filepath.Join(dir, "tree")))
 }
 
+// A folder that cannot be listed itself (a folder of root's left in
+// ~/Library/Caches by a command run with sudo) was not read at all:
+// it is "no access", not "partly readable".
+func TestAFolderThatCannotBeListedIsNotReadAtAll(t *testing.T) {
+	if os.Getuid() == 0 {
+		t.Skip("root ignores file permissions")
+	}
+
+	closed := filepath.Join(t.TempDir(), "closed")
+
+	envtest.Write(t, filepath.Join(closed, "a"), 4096)
+	require.NoError(t, os.Chmod(closed, 0))
+
+	t.Cleanup(func() { _ = os.Chmod(closed, 0o700) })
+
+	u, err := Measure(context.Background(), closed, nil)
+	require.NoError(t, err, "the folder itself can be examined")
+	assert.Equal(t, int64(1), u.Entries)
+	assert.Equal(t, int64(1), u.Denied)
+	assert.Equal(t, core.AccessNone, u.Access())
+	require.ErrorIs(t, Readable(closed), syscall.EACCES)
+}
+
+func TestAccess(t *testing.T) {
+	for _, c := range []struct {
+		usage Usage
+		want  core.Access
+	}{
+		{Usage{}, core.AccessFull},
+		{Usage{Entries: 1}, core.AccessFull},
+		{Usage{Entries: 3}, core.AccessFull},
+		{Usage{Entries: 3, Denied: 1}, core.AccessPartial},
+		// The folder alone was read: what is in it was refused.
+		{Usage{Entries: 1, Denied: 1}, core.AccessNone},
+		{Usage{Entries: 1, Denied: 4}, core.AccessNone},
+	} {
+		assert.Equal(t, c.want, c.usage.Access(), "%+v", c.usage)
+	}
+}
+
 func TestMeasureErrors(t *testing.T) {
 	dir := t.TempDir()
 

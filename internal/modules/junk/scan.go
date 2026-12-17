@@ -3,6 +3,7 @@ package junk
 import (
 	"cmp"
 	"context"
+	"io/fs"
 	"os"
 	"path"
 	"path/filepath"
@@ -261,7 +262,7 @@ func (c candidate) finding(
 		return c.unreadable(f, err)
 	}
 
-	usage, err := fsscan.Measure(ctx, c.path, links)
+	usage, err := measureEntry(ctx, c.path, links)
 	if err != nil {
 		return c.unreadable(f, err)
 	}
@@ -328,6 +329,18 @@ func (c candidate) tag(f *core.Finding) {
 // bundleID is the shape of an application's bundle identifier, which
 // is how applications name their folder in ~/Library/Caches.
 var bundleID = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9_-]+){2,}$`)
+
+// measureEntry is fsscan.Measure for which a folder that cannot be listed
+// itself was not read at all: it is refused, as a folder the scan
+// cannot examine is.
+func measureEntry(ctx context.Context, path string, links *fsscan.Links) (fsscan.Usage, error) {
+	usage, err := fsscan.Measure(ctx, path, links)
+	if err == nil && usage.Access() == core.AccessNone {
+		return usage, fs.ErrPermission
+	}
+
+	return usage, err
+}
 
 func (c candidate) unreadable(f core.Finding, err error) (core.Finding, bool) {
 	if !fsscan.Denied(err) {

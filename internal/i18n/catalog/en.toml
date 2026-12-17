@@ -361,6 +361,7 @@ changed = "changed since the scan"
 # {reason} is one of data.protection.
 protected = "protected: {reason}"
 no_access = "no access"
+partly_readable = "partly readable"
 cross_device = "on another volume"
 symlink = "reached through a symbolic link"
 no_trash = "no Trash on that volume"

@@ -928,6 +928,63 @@ func TestUnreadableFolderIsReported(t *testing.T) {
 	assert.Contains(t, partial.Note, "its size is a lower bound")
 }
 
+// A leftover that cannot be listed itself is "no access" and cannot be
+// ticked; one that can be read only in part may be ticked, and is not
+// ticked with the rest: it cannot go whole.
+func TestLeftoversThatCannotBeReadInFull(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root reads everything")
+	}
+
+	e := envtest.New(t)
+
+	editor(t, e)
+	leave(t, e, "Logs/com.example.editor", "Caches/com.example.editor/deep", "Preferences/com.example.editor.plist")
+
+	closed := e.HomePath("Library", "Logs", "com.example.editor")
+	inner := e.HomePath("Library", "Caches", "com.example.editor", "deep")
+
+	for _, dir := range []string{closed, inner} {
+		require.NoError(t, os.Chmod(dir, 0o000))
+		t.Cleanup(func() { _ = os.Chmod(dir, 0o755) })
+	}
+
+	r := scan(t, e, &fake{})
+
+	denied := r.find("Logs/com.example.editor")
+	assert.Equal(t, core.AccessNone, denied.Access)
+	assert.Equal(t, core.FullDiskAccessHint, denied.Note)
+
+	partial := r.find("Caches/com.example.editor")
+	assert.Equal(t, core.AccessPartial, partial.Access)
+
+	prefs := r.find("Preferences/com.example.editor.plist")
+
+	var p plan
+	for _, f := range []core.Finding{denied, partial, prefs} {
+		p.items = append(p.items, item{path: f.Path, state: stateGoes, ruleID: f.RuleID})
+	}
+
+	roots := groupApp([]core.Finding{denied, partial, prefs}, r.rules, p)
+	require.Len(t, roots, 1)
+
+	leaves := map[string]*ui.Node{}
+	for _, n := range roots[0].Children {
+		leaves[n.Label] = n
+	}
+
+	assert.True(t, leaves[denied.Label()].Disabled)
+	assert.Equal(t, "no access", leaves[denied.Label()].Badge)
+	assert.False(t, leaves[denied.Label()].Checked)
+
+	assert.False(t, leaves[partial.Label()].Disabled, "the user may tick it")
+	assert.True(t, leaves[partial.Label()].Reserved)
+	assert.False(t, leaves[partial.Label()].Checked)
+	assert.Equal(t, "partly readable", leaves[partial.Label()].Badge)
+
+	assert.True(t, leaves[prefs.Label()].Checked)
+}
+
 func TestScanReportsProgress(t *testing.T) {
 	e := envtest.New(t)
 

@@ -23,7 +23,14 @@ selected for you. Data of an application that is running is marked `in use`
 and is not selected for you either. An entry the scan cannot vouch for is
 marked `check first`; one that is only listed says why it stays (`needs
 admin rights`, `not scanned`, `listed only`, `booted`) and
-has no box. What another program removes (Docker's images and build
+has no box. A folder broom cannot open at all, such as one of root's that
+a command run with `sudo` left in `~/Library/Caches`, is marked
+`no access` and has no box either. One it could read only in part is
+marked `partly readable` and is not selected for you: what it could not
+read would stay, and a move to the Trash refuses it, so it cannot go
+whole. Selected by hand, it is listed as failed, `partly readable`, once
+what can be read of it is removed (or, when it was to go to the Trash,
+with what could not be looked through). What another program removes (Docker's images and build
 cache) shows the command that removes it, in the details and on the
 confirmation, which says that it does not go to the Trash.
 

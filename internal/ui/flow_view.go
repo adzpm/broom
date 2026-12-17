@@ -941,7 +941,7 @@ func reasons(checks []safedelete.Check) string {
 	var order []string
 
 	for _, c := range checks {
-		text := Explain(c.Err)
+		text := ExplainFor(c.Item.Finding, c.Err)
 		if counts[text] == 0 {
 			order = append(order, text)
 		}
@@ -1197,7 +1197,7 @@ func (f *Flow) failures(failed []safedelete.Result, room int) []string {
 		}
 
 		lines = append(lines, margin+margin+th.Bad.Render(f.deps.Env.Tilde(r.Item.Finding.Path))+
-			th.Muted.Render(" · "+Explain(r.Err)))
+			th.Muted.Render(" · "+ExplainFor(r.Item.Finding, r.Err)))
 	}
 
 	return lines
