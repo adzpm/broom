@@ -1,0 +1,24 @@
+
+   BROOM  · PEMBARUAN APLIKASI                         11 APLIKASI ·  SANDBOX
+
+  APLIKASI             TERPASANG     TERSEDIA      SUMBER               STATUS
+  Notes Plus           —             —             —           TIDAK DIKETAHUI
+  Notes Plus           2.0           2.1           App Store         PEMBARUAN
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Sandbox: App Store tidak dibuka dari sini.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: 2.1 ditawarkan, 2.0 terpasang
+  Cara memperbarui: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 pembaruan   3 server ditanyai dalam 0,0 dtk   diurutkan: nama   filter: …
+
+   c  periksa daring   /  filter   s  urut   ?  bantuan
+

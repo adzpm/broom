@@ -13,12 +13,12 @@
   04  File duplicati
   05  Elementi di avvio
   06  Uso del disco
-  07  Annulla
+  07  Aggiornamenti delle applicazioni
+  08  Annulla
 
   ! un'impostazione nella configurazione ha un valore che broom non può usare…
   ! impostazione sconosciuta nella configurazione: "exlude"
   ! Una parte della configurazione non è stata letta: la riga di comando non …
-
 
    ↑/k  su   ↓/j  giù   enter  apri   s  impostazioni   ?  aiuto   q  esci
 

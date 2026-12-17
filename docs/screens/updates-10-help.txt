@@ -1,0 +1,24 @@
+
+   BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
+
+  KEYS
+
+   c       check online                   q       quit
+   /       filter
+   s       sort                           ctrl+c  quit at any time
+   ?       help
+
+   ↑/k     up
+   ↓/j     down
+   pgup    page up
+   pgdn    page down
+   g       top
+   G       bottom
+
+   a       App Store page
+   r       read again
+   esc     back
+
+
+   ?  or  esc  closes help
+

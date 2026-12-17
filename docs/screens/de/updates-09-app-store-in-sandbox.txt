@@ -1,0 +1,24 @@
+
+   BROOM  · PROGRAMM-UPDATES                          11 PROGRAMME ·  SANDBOX
+
+  PROGRAMM              INSTALLIERT   VERFÜGBAR     QUELLE              STATUS
+  Notes Plus            —             —             —                UNBEKANNT
+  Notes Plus            2.0           2.1           App Store           UPDATE
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Sandbox: Der App Store wird von hier nicht geöffnet.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: 2.1 angeboten, 2.0 installiert
+  So aktualisieren: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 Updates   3 Server gefragt in 0,0 s   sortiert nach Name   Filter: notes…
+
+   c  online prüfen   /  filtern   s  sortieren   ?  Hilfe
+

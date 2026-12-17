@@ -1,0 +1,36 @@
+
+   BROOM  · PROGRAMMA-UPDATES                                                               11 PROGRAMMA'S ·  SANDBOX
+
+  PROGRAMMA                                                  GEÏNSTALL.    BESCHIKBAAR   BRON                   STATUS
+▶ Example                                                    —             —             —                    ONBEKEND
+  Example Editor                                             4.2.1         4.3.0         Sparkle                UPDATE
+  Example Viewer                                             1.0           1.2           Homebrew               UPDATE
+  Google Chrome                                              131.0         —             —                    ONBEKEND
+  Locked Tool                                                3.1           —             —                    ONBEKEND
+  Notes Plus                                                 —             —             —                    ONBEKEND
+  Notes Plus                                                 2.0           2.1           App Store              UPDATE
+  Player                                                     —             —             —                    ONBEKEND
+  Safari                                                     18.0          —             —                    ONBEKEND
+  Tool                                                       —             —             —                    ONBEKEND
+  Zed                                                        0.165         0.170         Homebrew               UPDATE
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom kent geen bron van updates hiervoor.
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   4 updates   3 servers gevraagd in 0,0 s   gesorteerd op naam
+
+   c  online controleren   /  filter   s  sorteer   ?  help
+

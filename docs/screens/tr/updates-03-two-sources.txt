@@ -1,0 +1,24 @@
+
+   BROOM  · UYGULAMA GÜNCELLEMELERİ              11 UYGULAMA ·  KORUMALI ALAN
+
+  UYGULAMA            YÜKLÜ         MEVCUT        KAYNAK                 DURUM
+  Example Viewer      1.0           1.2           Homebrew          GÜNCELLEME
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example Viewer.app · com.example.viewer
+  Homebrew (cask example-viewer, 11 Ara 2026 verisi): 1.0 yüklü, 1.2 sunuluyor
+  · bu kopyayı yönetiyor
+  Sparkle (downloads.example.com): henüz denetlenmedi
+  Güncellemek için: brew upgrade --cask example-viewer
+────────────────────────────────────────────────────────────────────────────────
+   2 güncelleme   c, 3 uygulama için en az 3 sunucuya sorar   sıralama: ad   …
+
+   c  çevrimiçi denetle   /  filtre   s  sırala   ?  yardım
+

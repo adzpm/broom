@@ -1,0 +1,24 @@
+
+   BROOM  · PROGRAMUPPDATERINGAR                       11 PROGRAM ·  SANDLÅDA
+
+  PROGRAM           INSTALLERAD   TILLGÄNGLIG   KÄLLA                   STATUS
+  Example           —             —             —                        OKÄND
+  Example Editor    4.2.1         4.3.0         Sparkle            UPPDATERING
+  Example Viewer    1.0           1.2           Homebrew           UPPDATERING
+  Google Chrome     131.0         —             —                        OKÄND
+  Locked Tool       3.1           —             —                        OKÄND
+  Notes Plus        —             —             —                        OKÄND
+  Notes Plus        2.0           2.1           App Store          UPPDATERING
+  Player            —             —             —                        OKÄND
+  Safari            18.0          —             —                        OKÄND
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom känner inte till någon källa för dess uppdateringar.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   4 uppdateringar   frågade 3 servrar på 0,0 s   sorterade efter namn
+
+   c  kontrollera online   /  filtrera   s  sortera   ?  hjälp
+

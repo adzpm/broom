@@ -1,0 +1,24 @@
+
+   BROOM  · ALKALMAZÁSFRISSÍTÉSEK                   11 ALKALMAZÁS ·  HOMOKOZÓ
+
+  BILLENTYŰK
+
+   c       online ellenőrzés              q       kilépés
+   /       szűrő
+   s       rendezés                       ctrl+c  kilépés bármikor
+   ?       súgó
+
+   ↑/k     fel
+   ↓/j     le
+   pgup    lap fel
+   pgdn    lap le
+   g       a tetejére
+   G       az aljára
+
+   a       App Store-oldal
+   r       újraolvasás
+   esc     vissza
+
+
+   ?  vagy  esc  bezárja a súgót
+

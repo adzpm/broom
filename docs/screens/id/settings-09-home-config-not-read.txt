@@ -13,12 +13,12 @@
   04  File duplikat
   05  Item startup
   06  Penggunaan disk
-  07  Urungkan
+  07  Pembaruan aplikasi
+  08  Urungkan
 
   ! pengaturan dalam konfigurasi bernilai yang tidak dapat dipakai broom: rul…
   ! pengaturan tidak dikenal dalam konfigurasi: "exlude"
   ! Sebagian konfigurasi tidak dapat dibaca: baris perintah tidak menghapus a…
-
 
    ↑/k  naik   ↓/j  turun   enter  buka   s  pengaturan   ?  bantuan   q  kel…
 

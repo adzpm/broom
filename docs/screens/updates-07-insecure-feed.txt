@@ -1,0 +1,24 @@
+
+   BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
+
+  APPLICATION           INSTALLED     AVAILABLE     SOURCE              STATUS
+  Zed                   0.165         0.170         Homebrew            UPDATE
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  ~/Applications/Zed.app · dev.zed.Zed
+  Sparkle (zed.example.dev): the feed has no HTTPS, not checked · manages this
+  copy
+  Homebrew (cask zed, data of 11 Dec 2026): 0.165 installed, 0.170 offered
+    The cask says the application updates itself.
+────────────────────────────────────────────────────────────────────────────────
+   4 updates   asked 3 servers in 0.0 s   sorted by name   filter: zed (esc c…
+
+   c  check online   /  filter   s  sort   ?  help
+

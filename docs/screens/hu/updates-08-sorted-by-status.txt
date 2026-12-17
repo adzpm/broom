@@ -1,0 +1,24 @@
+
+   BROOM  · ALKALMAZÁSFRISSÍTÉSEK                   11 ALKALMAZÁS ·  HOMOKOZÓ
+
+  ALKALMAZÁS          TELEPÍTETT    ELÉRHETŐ      FORRÁS               ÁLLAPOT
+  Example Editor      4.2.1         4.3.0         Sparkle            FRISSÍTÉS
+  Example Viewer      1.0           1.2           Homebrew           FRISSÍTÉS
+  Notes Plus          2.0           2.1           App Store          FRISSÍTÉS
+  Zed                 0.165         0.170         Homebrew           FRISSÍTÉS
+  Example             —             —             —                 ISMERETLEN
+  Google Chrome       131.0         —             —                 ISMERETLEN
+  Locked Tool         3.1           —             —                 ISMERETLEN
+  Notes Plus          —             —             —                 ISMERETLEN
+  Player              —             —             —                 ISMERETLEN
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  A broom nem ismer frissítési forrást hozzá.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   4 frissítés   3 szervert kérdezett 0,0 mp alatt   rendezés: állapot
+
+   c  online ellenőrzés   /  szűrő   s  rendezés   ?  súgó
+

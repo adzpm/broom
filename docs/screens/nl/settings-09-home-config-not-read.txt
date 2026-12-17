@@ -13,12 +13,12 @@
   04  Dubbele bestanden
   05  Startonderdelen
   06  Schijfgebruik
-  07  Herstel
+  07  Programma-updates
+  08  Herstel
 
   ! een instelling heeft een waarde die broom niet kan gebruiken: rules: "tra…
   ! onbekende instelling in de instellingen: "exlude"
   ! Een deel van de instellingen kon niet worden gelezen: de opdrachtregel ve…
-
 
    ↑/k  omhoog   ↓/j  omlaag   enter  open   s  instellingen   ?  help   q  s…
 

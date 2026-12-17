@@ -1,0 +1,24 @@
+
+   BROOM  · UYGULAMA GÜNCELLEMELERİ              11 UYGULAMA ·  KORUMALI ALAN
+
+  UYGULAMA            YÜKLÜ         MEVCUT        KAYNAK                 DURUM
+  Zed                 0.165         0.170         Homebrew          GÜNCELLEME
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  ~/Applications/Zed.app · dev.zed.Zed
+  Sparkle (zed.example.dev): akışta HTTPS yok, denetlenmedi · bu kopyayı
+  yönetiyor
+  Homebrew (cask zed, 11 Ara 2026 verisi): 0.165 yüklü, 0.170 sunuluyor
+    Cask, uygulamanın kendini güncellediğini söylüyor.
+────────────────────────────────────────────────────────────────────────────────
+   4 güncelleme   3 sunucuya 0,0 sn içinde soruldu   sıralama: ad   filtre: z…
+
+   c  çevrimiçi denetle   /  filtre   s  sırala   ?  yardım
+

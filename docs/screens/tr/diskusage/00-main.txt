@@ -16,8 +16,8 @@
   05  Başlangıç öğeleri
   06  Disk kullanımı
       Alanı neyin kapladığı, klasör klasör; seçtiklerinizi Çöp Sepeti'ne taşıyın
-  07  Geri al
-
+  07  Uygulama güncellemeleri
+  08  Geri al
 
 
    ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

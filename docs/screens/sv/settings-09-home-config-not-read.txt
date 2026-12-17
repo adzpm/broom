@@ -13,12 +13,12 @@
   04  Dubblettfiler
   05  Startobjekt
   06  Diskanvändning
-  07  Ångra
+  07  Programuppdateringar
+  08  Ångra
 
   ! en inställning har ett värde som broom inte kan använda: rules: "trash"
   ! okänd inställning i inställningarna: "exlude"
   ! En del av inställningarna kunde inte läsas: kommandoraden tar inte bort n…
-
 
    ↑/k  upp   ↓/j  ned   enter  öppna   s  inställningar   ?  hjälp   q  avsl…
 

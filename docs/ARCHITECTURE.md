@@ -31,6 +31,9 @@ internal/modules/dupes the duplicate finder: one copy of each set stays; own scr
 internal/modules/uninstall  the application uninstaller (rules written by its scan)
 internal/modules/startup
                        the startup items module: launch agents, login items
+internal/modules/updates
+                       the list of outdated applications; THE ONLY PLACE THAT GOES ONLINE
+internal/homebrew      reads Homebrew's Caskroom and its cask data on disk (runs no brew)
 internal/ui            theme, motion, checkbox tree, Flow (scan/review/confirm/clean/summary)
 internal/shell         main screen, masthead, key hints, help overlay
 internal/settings      the settings screen
@@ -70,15 +73,17 @@ file destroys what it held: `safedelete.WriteSettings` writes it, to
 atomically and for the user alone (see [Settings](#settings)). It
 changes nothing of the engine.
 
-Running an external program is reserved the same way. Five files may,
+Running an external program is reserved the same way. Six files may,
 and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`),
 `internal/modules/uninstall/tools.go` (`codesign`, `mdls`, `mdfind`,
-`launchctl list`, `pkgutil --pkgs`, `--pkg-info-plist` and `--files`)
-and `internal/modules/diskusage/tools.go` (`osascript -l JavaScript -e`,
+`launchctl list`, `pkgutil --pkgs`, `--pkg-info-plist` and `--files`),
+`internal/modules/diskusage/tools.go` (`osascript -l JavaScript -e`,
 which asks Foundation for the capacities of a volume, and `diskutil apfs
-listSnapshots -plist`), all read-only, and `internal/launchd/system.go`
+listSnapshots -plist`), `internal/modules/updates/open.go` (`open`, for
+an App Store page the user asked for with a key), all read-only, and
+`internal/launchd/system.go`
 (`launchctl`, `codesign`, `dsmemberutil`, `open`), the one place that
 changes what launchd does (see
 [Changing system state](#changing-system-state)). The same test holds the
@@ -183,7 +188,7 @@ Conventions that keep parallel work apart:
 
 - `Info().Order` sorts the main screen. Reserved: junk 10, application
   uninstaller 20, large and old files 30, duplicates 40, startup items 50,
-  disk usage 60, undo 90 (last: it cleans nothing).
+  disk usage 60, application updates 80, undo 90 (last: it cleans nothing).
 - Rule IDs are unique across all modules (`TestRuleIDsAreUniqueAcrossModules`
   checks). Prefix yours with the module: `uninstall-leftovers`,
   `large-files`.
@@ -972,6 +977,77 @@ and takes text where it expects text and nothing otherwise):
   folders when `BROOM_PLIST_CORPUS` names them
   (`TestCorpusReadsLikeTheReferenceLibrary`).
 
+## Going online
+
+broom works from what is on the disk, with one exception: the list of
+outdated applications (`internal/modules/updates`) asks the Sparkle feeds
+the applications name and Apple's App Store lookup, **and only when the
+user asks** (`c` on its screen, `broom updates --check`). Nothing else
+goes online, and nothing goes online on start, in the background, or in
+`broom scan`.
+
+- **One file.** `internal/modules/updates/web.go` is the only production
+  file that imports `net`, `net/http` or `crypto/tls`
+  (`TestOnlyOneFileGoesOnline` reads every source file for it; `net/url`,
+  which only parses, is free). The module asks through one seam,
+  `updates.Fetcher` (`Fetch(ctx, address, limit)`): the real one there,
+  and in a sandbox `<sandbox>/updates.json`, which stands for the servers
+  (an answer from a file, or an error by name) and for the Mac (version of
+  macOS, processor, App Store country). Inside a test binary the real one
+  resolves only `localhost` and connects only to loopback addresses
+  (`ErrTestGuard`): its tests (`web_test.go`) run it against a TLS server
+  of their own, through a resolver and a network of their own where they
+  need other addresses, and fail when the user agent (to the server and
+  to a proxy), the limit of an answer, the lack of a cookie jar, the
+  verification of certificates, the closing of connections or the rules
+  of redirects change. Raw sockets of `unix` and `syscall` (by name, by
+  their `SYS_` numbers, or behind a dot import) are refused by the same
+  test.
+- **What a request carries.** A `GET` of the address and nothing about
+  the user: the user agent `broom`, no cookie jar, no referrer (Go's
+  client adds one on a redirect; `redirect` takes it off). HTTPS only, for
+  the address and for every redirect, at most three of them. Each request
+  has a transport of its own, closed when it is done, and every
+  connection goes through `web.dial`, which resolves the name once and
+  judges the address it is about to connect to: once a request followed a
+  redirect, and its first connection went to a public address, it
+  connects to no loopback, private, unique-local, link-local, unspecified
+  or carrier-grade NAT address (IPv4-mapped forms included). No lookup is
+  made apart from the connection, so DNS answers that change between two
+  lookups change nothing. A feed whose own address is local is the
+  application's choice. Through a proxy every connection is to the
+  proxy, and this says nothing about where the request leads.
+  Certificates are verified by Go as usual, and nothing turns that off.
+  The proxy is the environment's (`http.ProxyFromEnvironment`, Go's
+  default), and sees the user agent `broom` on `CONNECT` too. The servers
+  a request was sent on to are counted with those asked, their names made
+  printable (`reachedHost`).
+- **Bounded.** Four requests at a time, 15 seconds each, 60 for the whole
+  check, which the user can stop (`ctx`). An answer is read up to its
+  limit and refused past it, not cut. A feed is read by `encoding/xml`
+  in strict mode without entities of its own (nothing is fetched for a
+  DTD), with caps on depth, items and tokens; an answer that cannot be
+  read is one application marked `could_not_check`.
+- **Untrusted text.** What comes from a feed, the App Store, an
+  `Info.plist` or Homebrew's files is made printable where it comes in
+  (`untrusted`, `homebrew.Printable`): no control character, line break
+  or mark that turns the text is kept, so no note, line or command built
+  from it can carry one; `explain` passes every line through `printable`
+  once more. Names and paths stay exact for JSON and are printed through
+  `printable` and `core.Visible`. `TestNoTextFromOutsideReachesTheTerminal`
+  walks every field of every source. Release notes are never rendered. The page `a` opens in the App Store is built from the
+  number Apple gave, digits only (`storePage`).
+
+Homebrew is read, never run: `internal/homebrew` reads the records in the
+Caskroom and the cask data Homebrew keeps in its cache (the API data of
+Homebrew 7 through its index, or in one piece) and in the clones of its
+taps. It is meant to be the one reader of the Caskroom: the uninstaller's
+own reading of casks can build on `homebrew.Records`.
+
+The list takes its applications from the uninstaller: `uninstall.Inventory`
+gives what `discover` finds, and the registry (`registry/updates.go`)
+hands it to the module, which imports no other module.
+
 ## The environment
 
 Nothing reads `$HOME`, calls `time.Now` or lists processes directly. All of
@@ -1022,8 +1098,10 @@ snapshots), and
 `<dir>/launchd.json` what launchd "has loaded" there, for every module
 that asks: the uninstaller reads the table the simulated launchd prints
 for `launchctl list`, the startup items its `launchctl print`, so the two
-cannot disagree about an agent. A sandbox never asks the tools of the real
-machine.
+cannot disagree about an agent. `<dir>/updates.json` says what the
+servers the list of outdated applications asks would answer, and which
+Mac the sandbox stands for. A sandbox never asks the tools of the real
+machine, and never goes online.
 Running an external command is reserved like removing is: the same test
 that guards removal lists the files that may call `os/exec`, with the
 reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind`,
@@ -1186,7 +1264,7 @@ Linux counterpart, as `internal/safedelete/rename_*.go` does.
 ### The captures of the screens
 
 `docs/screens` holds what the interface draws: one text file per screen
-and language, 169 screens in English. They are tests. `go test
+and language, 190 screens in English. They are tests. `go test
 ./internal/screens` draws every screen again and fails on any difference
 from the committed file, for every language that has a folder in
 `docs/screens` (so a change of layout, or of a word, shows in the pull
@@ -1205,7 +1283,7 @@ go test ./internal/screens -ansi /tmp/ans           # also the colors, for the d
 `BROOM_SCREENS_ANSI` and `BROOM_SCREENS_FULL` do the same, for a command
 that runs the tests of every package.) A language is *full* when its folder
 has `02-review.txt`, and then has every screen; every other language has
-the 42 screens whose layout depends on its words: confirmations, wide
+the 46 screens whose layout depends on its words: confirmations, wide
 screens, settings (`layout` in `internal/screens/sets_test.go`).
 
 The screen designer (`tools/designer`, [DESIGNER.md](DESIGNER.md)) opens with

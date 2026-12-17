@@ -1,0 +1,24 @@
+
+   BROOM  · ACTUALIZACIONES DE APLICACIONES        11 APLICACIONES ·  PRUEBAS
+
+  APLICACIÓN         INSTALADA     DISPONIBLE    ORIGEN                 ESTADO
+  Notes Plus         —             —             —                 DESCONOCIDO
+  Notes Plus         2.0           2.1           App Store       ACTUALIZACIÓN
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Entorno de pruebas: la App Store no se abre desde aquí.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: se ofrece 2.1, 2.0 instalada
+  Para actualizar: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 actualizaciones   se preguntó a 3 servidores en 0,0 s   ordenadas por no…
+
+   c  comprobar en línea   /  filtrar   s  ordenar   ?  ayuda
+

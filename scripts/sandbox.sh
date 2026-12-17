@@ -184,6 +184,10 @@ ln -s "$HOME_DIR/Documents" "$L/Caches/link-to-documents"
 # Applications, and what they leave behind, for the uninstaller.
 "$(dirname "$0")/sandbox-uninstall.sh" "$ROOT"
 
+# What the list of outdated applications reads, and what stands in for
+# the servers it asks.
+"$(dirname "$0")/sandbox-updates.sh" "$ROOT"
+
 # Startup items: launch agents, daemons and login items. What launchd
 # "has loaded" here is in launchd.json; broom never asks the real
 # launchd about a sandbox.

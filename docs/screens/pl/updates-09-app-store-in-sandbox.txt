@@ -1,0 +1,24 @@
+
+   BROOM  · AKTUALIZACJE PROGRAMÓW                11 PROGRAMÓW ·  PIASKOWNICA
+
+  PROGRAM              OBECNA        DOSTĘPNA      ŹRÓDŁO                 STAN
+  Notes Plus           —             —             —                  NIEZNANY
+  Notes Plus           2.0           2.1           App Store      AKTUALIZACJA
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Piaskownica: App Store nie jest stąd otwierany.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: oferowana 2.1, zainstalowana 2.0
+  Jak zaktualizować: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 aktualizacje   zapytano 3 serwery w 0,0 s   sortowanie wg: nazwy   filtr…
+
+   c  sprawdź w sieci   /  filtruj   s  sortuj   ?  pomoc
+

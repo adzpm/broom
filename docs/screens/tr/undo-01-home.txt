@@ -15,9 +15,9 @@
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri
   06  Disk kullanımı
-  07  Geri al
+  07  Uygulama güncellemeleri
+  08  Geri al
       broom'un Çöp Sepeti'ne taşıdıklarını geri koyun
-
 
 
    ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

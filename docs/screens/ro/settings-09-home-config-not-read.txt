@@ -13,12 +13,12 @@
   04  Fișiere duplicate
   05  Elemente de pornire
   06  Spațiu pe disc
-  07  Anulare
+  07  Actualizări de aplicații
+  08  Anulare
 
   ! o setare din configurație are o valoare pe care broom nu o poate folosi: …
   ! setare necunoscută în configurație: "exlude"
   ! O parte din configurație n-a putut fi citită: linia de comandă nu șterge …
-
 
    ↑/k  sus   ↓/j  jos   enter  deschide   s  setări   ?  ajutor   q  ieșire
 

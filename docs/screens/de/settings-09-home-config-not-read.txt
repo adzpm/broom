@@ -13,12 +13,12 @@
   04  Doppelte Dateien
   05  Startobjekte
   06  Festplattenbelegung
-  07  Rückgängig
+  07  Programm-Updates
+  08  Rückgängig
 
   ! eine Einstellung hat einen Wert, den broom nicht verwenden kann: rules: "…
   ! unbekannte Einstellung in den Einstellungen: "exlude"
   ! Ein Teil der Einstellungen konnte nicht gelesen werden: Die Befehlszeile …
-
 
    ↑/k  hoch   ↓/j  runter   enter  öffnen   s  Einstell.   ?  Hilfe   q  bee…
 

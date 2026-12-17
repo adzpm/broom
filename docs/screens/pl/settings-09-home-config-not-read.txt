@@ -13,12 +13,12 @@
   04  Duplikaty plików
   05  Elementy uruchamiane przy starcie
   06  Użycie dysku
-  07  Cofnij
+  07  Aktualizacje programów
+  08  Cofnij
 
   ! ustawienie w konfiguracji ma wartość, której broom nie może użyć: rules: …
   ! nieznane ustawienie w konfiguracji: "exlude"
   ! Część ustawień nie została odczytana: wiersz poleceń niczego nie usuwa, d…
-
 
    ↑/k  w górę   ↓/j  w dół   enter  otwórz   s  ustawienia   ?  pomoc   q  w…
 

@@ -1,0 +1,24 @@
+
+   BROOM  · AKTUALIZACE APLIKACÍ                    11 APLIKACE ·  PÍSKOVIŠTĚ
+
+  APLIKACE             INSTALOVÁNO   DOSTUPNÉ      ZDROJ                  STAV
+  Notes Plus           —             —             —                   NEZNÁMÉ
+  Notes Plus           2.0           2.1           App Store       AKTUALIZACE
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Pískoviště: App Store se odsud neotevírá.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: nabízeno 2.1, instalováno 2.0
+  Jak aktualizovat: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 aktualizace   dotázáno 3 servery za 0,0 s   řazeno podle: názvu   filtr:…
+
+   c  zkontrolovat online   /  filtr   s  řadit   ?  nápověda
+

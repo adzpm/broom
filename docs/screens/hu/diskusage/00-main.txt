@@ -16,8 +16,8 @@
   05  Indítási elemek
   06  Lemezhasználat
       Mi viszi el a helyet, mappánként; amit kiválaszt, a Kukába kerül
-  07  Visszavonás
-
+  07  Alkalmazásfrissítések
+  08  Visszavonás
 
 
    ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilé…

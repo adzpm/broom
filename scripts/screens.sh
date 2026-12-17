@@ -467,10 +467,25 @@ shot diskusage/15-volume-after 80 24 "$N" "$VOL" "${K[@]}" o Down Down Enter @ D
 shot diskusage/16-whole-disk 80 24 "$N" "$VOL" "${K[@]}" o Down Enter @
 shot diskusage/17-mount-point 80 24 "$N" "$VOL" "${K[@]}" o Down Enter @ s g "$(to Volumes '$S')" Enter @
 
+# Application updates: what is known from disk, then a check, which in
+# the sandbox asks the answers of updates.json and never goes online.
+P=(Down Down Down Down Down Down Enter @)
+shot updates-01-home 80 24 "$N" Down Down Down Down Down Down
+shot updates-02-list 80 24 "$N" "${P[@]}"
+shot updates-03-two-sources 80 24 "$N" "${P[@]}" / =viewer Enter
+shot updates-04-checked 80 24 "$N" "${P[@]}" c @
+shot updates-05-two-sources-checked 80 24 "$N" "${P[@]}" c @ / =viewer Enter
+shot updates-06-needs-newer-macos 80 24 "$N" "${P[@]}" c @ / =editor Enter
+shot updates-07-insecure-feed 80 24 "$N" "${P[@]}" c @ / =zed Enter
+shot updates-08-sorted-by-status 80 24 "$N" "${P[@]}" c @ s s
+shot updates-09-app-store-in-sandbox 80 24 "$N" "${P[@]}" c @ / "=notes plus" Enter Down a
+shot updates-10-help 80 24 "$N" "${P[@]}" ?
+shot updates-11-wide-no-color $W "NO_COLOR=1" "${P[@]}" c @
+
 # Undo: an application goes to the Trash first, so that there is a
 # run to undo.
-R=("${U[@]}" / =viewer Enter Enter @ c y @ Escape @ Escape Escape Down Down Down Down Down Enter @)
-shot undo-01-home 80 24 "$N" Down Down Down Down Down Down
+R=("${U[@]}" / =viewer Enter Enter @ c y @ Escape @ Escape Escape Down Down Down Down Down Down Enter @)
+shot undo-01-home 80 24 "$N" Down Down Down Down Down Down Down
 shot undo-02-runs 80 24 "$N" "${R[@]}"
 shot undo-07-help 80 24 "$N" "${R[@]}" ?
 shot undo-08-selected 80 24 "$N" "${R[@]}" Space
@@ -486,7 +501,7 @@ shot undo-12-list-wide $W "$N" "${R[@]}" Space
 J2=("${J[@]}" / =archives Enter Down Space Escape / =maven Enter Down Space Escape c y @ Escape
 	Enter @ n / =backups Enter Down Space Escape c y @ Escape)
 AFTER='!mkdir -p "$H/.m2/repository/org" && rmdir "$H/Library/Developer/Xcode/Archives" 2>/dev/null; rm -rf "$H/.Trash/00008030-001C29E82E38802E"'
-R2=("${J2[@]}" "$AFTER" Down Down Down Down Down Down Enter @)
+R2=("${J2[@]}" "$AFTER" Down Down Down Down Down Down Down Enter @)
 shot undo-03-older-run 80 24 "$N" "${R2[@]}" Down Down Down Right
 shot undo-04-path-taken 80 24 "$N" "${R2[@]}" Down Down Down Right Down Down
 shot undo-05-gone-from-trash 80 24 "$N" "${R2[@]}" Down Down
@@ -495,12 +510,12 @@ shot undo-10-confirm-keep-both 80 24 "$N" "${R2[@]}" Space Down Down Down Space 
 shot undo-11-confirm-wide 140 34 "$N" "${R2[@]}" Space Down Down Down Space u @ b
 shot undo-14-after-restore 80 24 "$N" "${R2[@]}" Space Down Down Down Space u @ b y @ Enter @
 shot undo-15-no-color 80 24 "NO_COLOR=1" "${R2[@]}" Space Down Down Down Space u @ b y @ Enter @ Down
-shot undo-16-home-short-terminal 79 12 "$N" Down Down Down Down Down Down
+shot undo-16-home-short-terminal 79 12 "$N" Down Down Down Down Down Down Down
 
 # Undo of an entry whose folder went to the Trash after it.
 F=('!mkdir -p "$H/Movies/Project" && dd if=/dev/zero of="$H/Movies/Project/raw.mov" bs=1k count=4 2>/dev/null'
 	"${K[@]}" s g "$(to Movies '$H')" Enter @ g "$(to Project '$H/Movies')" Enter @ t @ y @ Escape @
-	BSpace @ r @ g "$(to Project '$H/Movies')" t @ y @ Escape @ Escape Down Enter @)
+	BSpace @ r @ g "$(to Project '$H/Movies')" t @ y @ Escape @ Escape Down Down Enter @)
 shot undo-17-entry-with-its-folder 80 24 "$N" "${F[@]}" G Right Down
 shot undo-18-confirm-folder-first 80 24 "$N" "${F[@]}" G Right Down Space u @
 shot undo-19-summary-folder-first 80 24 "$N" "${F[@]}" G Right Down Space u @ y @

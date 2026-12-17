@@ -1,0 +1,24 @@
+
+   BROOM  · ALKALMAZÁSFRISSÍTÉSEK                   11 ALKALMAZÁS ·  HOMOKOZÓ
+
+  ALKALMAZÁS          TELEPÍTETT    ELÉRHETŐ      FORRÁS               ÁLLAPOT
+  Notes Plus          —             —             —                 ISMERETLEN
+  Notes Plus          2.0           2.1           App Store          FRISSÍTÉS
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Homokozó: az App Store innen nem nyílik meg.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: kínált 2.1, telepítve 2.0
+  Frissítés: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 frissítés   3 szervert kérdezett 0,0 mp alatt   rendezés: név   szűrő: n…
+
+   c  online ellenőrzés   /  szűrő   s  rendezés   ?  súgó
+

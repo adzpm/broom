@@ -1,0 +1,24 @@
+
+   BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
+
+  APPLICATION           INSTALLED     AVAILABLE     SOURCE              STATUS
+  Example Viewer        1.0           1.2           Homebrew            UPDATE
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example Viewer.app · com.example.viewer
+  Homebrew (cask example-viewer, data of 11 Dec 2026): 1.0 installed, 1.2
+  offered · manages this copy
+  Sparkle (downloads.example.com): not checked yet
+  To update: brew upgrade --cask example-viewer
+────────────────────────────────────────────────────────────────────────────────
+   2 updates   c asks at least 3 servers about 3 applications   sorted by nam…
+
+   c  check online   /  filter   s  sort   ?  help
+

@@ -1,0 +1,337 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <item>
+            <title>5.4.2</title>
+            <pubDate>Wed, 16 Dec 2026 20:09:16 +0100</pubDate>
+            <sparkle:channel>internal</sparkle:channel>
+            <sparkle:releaseNotesLink xml:lang="en">https://betterdisplay.pro/releases/feed/pre/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ar">https://betterdisplay.pro/releases/feed/pre/ar/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="bg">https://betterdisplay.pro/releases/feed/pre/bg/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ca">https://betterdisplay.pro/releases/feed/pre/ca/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="cs">https://betterdisplay.pro/releases/feed/pre/cs/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="da">https://betterdisplay.pro/releases/feed/pre/da/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="de">https://betterdisplay.pro/releases/feed/pre/de/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="el">https://betterdisplay.pro/releases/feed/pre/el/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="en-GB">https://betterdisplay.pro/releases/feed/pre/en-gb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="es">https://betterdisplay.pro/releases/feed/pre/es/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fa">https://betterdisplay.pro/releases/feed/pre/fa/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fi">https://betterdisplay.pro/releases/feed/pre/fi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fr">https://betterdisplay.pro/releases/feed/pre/fr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="he">https://betterdisplay.pro/releases/feed/pre/he/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hi">https://betterdisplay.pro/releases/feed/pre/hi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hr">https://betterdisplay.pro/releases/feed/pre/hr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hu">https://betterdisplay.pro/releases/feed/pre/hu/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="id">https://betterdisplay.pro/releases/feed/pre/id/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="it">https://betterdisplay.pro/releases/feed/pre/it/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja">https://betterdisplay.pro/releases/feed/pre/ja/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ko">https://betterdisplay.pro/releases/feed/pre/ko/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="lv">https://betterdisplay.pro/releases/feed/pre/lv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ms">https://betterdisplay.pro/releases/feed/pre/ms/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nb">https://betterdisplay.pro/releases/feed/pre/nb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nl">https://betterdisplay.pro/releases/feed/pre/nl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pl">https://betterdisplay.pro/releases/feed/pre/pl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-BR">https://betterdisplay.pro/releases/feed/pre/pt-br/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-PT">https://betterdisplay.pro/releases/feed/pre/pt-pt/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ro">https://betterdisplay.pro/releases/feed/pre/ro/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ru">https://betterdisplay.pro/releases/feed/pre/ru/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sk">https://betterdisplay.pro/releases/feed/pre/sk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sl">https://betterdisplay.pro/releases/feed/pre/sl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sv">https://betterdisplay.pro/releases/feed/pre/sv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="th">https://betterdisplay.pro/releases/feed/pre/th/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="tr">https://betterdisplay.pro/releases/feed/pre/tr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="uk">https://betterdisplay.pro/releases/feed/pre/uk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="vi">https://betterdisplay.pro/releases/feed/pre/vi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hans">https://betterdisplay.pro/releases/feed/pre/zh-hans/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hant">https://betterdisplay.pro/releases/feed/pre/zh-hant/</sparkle:releaseNotesLink>
+            <sparkle:version>55002</sparkle:version>
+            <sparkle:shortVersionString>5.4.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.3</sparkle:minimumSystemVersion>
+            <enclosure url="https://downloads.betterdisplay.pro/pre/BetterDisplay-v5.4.2-b55002.zip" length="38544532" type="application/octet-stream" sparkle:edSignature="7P6YfZE297ftp7H0oVJI26dXX0T8jqg4HohyTLH43qoC7H7AH2UolkX5iZziHrp8kGJu7McQpec/v+Tb8VydAQ=="/>
+        </item>
+        <item>
+            <title>5.4.1</title>
+            <pubDate>Sun, 13 Dec 2026 17:20:41 +0100</pubDate>
+            <sparkle:releaseNotesLink xml:lang="en">https://betterdisplay.pro/releases/feed/v5.4.1/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ar">https://betterdisplay.pro/releases/feed/v5.4.1/ar/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="bg">https://betterdisplay.pro/releases/feed/v5.4.1/bg/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ca">https://betterdisplay.pro/releases/feed/v5.4.1/ca/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="cs">https://betterdisplay.pro/releases/feed/v5.4.1/cs/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="da">https://betterdisplay.pro/releases/feed/v5.4.1/da/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="de">https://betterdisplay.pro/releases/feed/v5.4.1/de/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="el">https://betterdisplay.pro/releases/feed/v5.4.1/el/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="en-GB">https://betterdisplay.pro/releases/feed/v5.4.1/en-gb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="es">https://betterdisplay.pro/releases/feed/v5.4.1/es/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fa">https://betterdisplay.pro/releases/feed/v5.4.1/fa/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fi">https://betterdisplay.pro/releases/feed/v5.4.1/fi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fr">https://betterdisplay.pro/releases/feed/v5.4.1/fr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="he">https://betterdisplay.pro/releases/feed/v5.4.1/he/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hi">https://betterdisplay.pro/releases/feed/v5.4.1/hi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hr">https://betterdisplay.pro/releases/feed/v5.4.1/hr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hu">https://betterdisplay.pro/releases/feed/v5.4.1/hu/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="id">https://betterdisplay.pro/releases/feed/v5.4.1/id/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="it">https://betterdisplay.pro/releases/feed/v5.4.1/it/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja">https://betterdisplay.pro/releases/feed/v5.4.1/ja/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ko">https://betterdisplay.pro/releases/feed/v5.4.1/ko/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="lv">https://betterdisplay.pro/releases/feed/v5.4.1/lv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ms">https://betterdisplay.pro/releases/feed/v5.4.1/ms/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nb">https://betterdisplay.pro/releases/feed/v5.4.1/nb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nl">https://betterdisplay.pro/releases/feed/v5.4.1/nl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pl">https://betterdisplay.pro/releases/feed/v5.4.1/pl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-BR">https://betterdisplay.pro/releases/feed/v5.4.1/pt-br/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-PT">https://betterdisplay.pro/releases/feed/v5.4.1/pt-pt/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ro">https://betterdisplay.pro/releases/feed/v5.4.1/ro/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ru">https://betterdisplay.pro/releases/feed/v5.4.1/ru/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sk">https://betterdisplay.pro/releases/feed/v5.4.1/sk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sl">https://betterdisplay.pro/releases/feed/v5.4.1/sl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sv">https://betterdisplay.pro/releases/feed/v5.4.1/sv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="th">https://betterdisplay.pro/releases/feed/v5.4.1/th/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="tr">https://betterdisplay.pro/releases/feed/v5.4.1/tr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="uk">https://betterdisplay.pro/releases/feed/v5.4.1/uk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="vi">https://betterdisplay.pro/releases/feed/v5.4.1/vi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hans">https://betterdisplay.pro/releases/feed/v5.4.1/zh-hans/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hant">https://betterdisplay.pro/releases/feed/v5.4.1/zh-hant/</sparkle:releaseNotesLink>
+            <sparkle:version>54986</sparkle:version>
+            <sparkle:shortVersionString>5.4.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.3</sparkle:minimumSystemVersion>
+            <enclosure url="https://downloads.betterdisplay.pro/v5.4.1/BetterDisplay-v5.4.1.dmg" length="38862502" type="application/octet-stream" sparkle:edSignature="GqU0WdjiWrw8D13HHM8zqfazRz31KaSL0vcNQcBWPc5ATBJuiI2mjDguyMYs8yPBQV4jItNfqS4i/AGISWBPDg=="/>
+        </item>
+        <item>
+            <title>5.4.1</title>
+            <pubDate>Sat, 12 Dec 2026 21:54:46 +0100</pubDate>
+            <sparkle:channel>internal</sparkle:channel>
+            <sparkle:releaseNotesLink xml:lang="en">https://betterdisplay.pro/releases/feed/pre/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ar">https://betterdisplay.pro/releases/feed/pre/ar/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="bg">https://betterdisplay.pro/releases/feed/pre/bg/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ca">https://betterdisplay.pro/releases/feed/pre/ca/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="cs">https://betterdisplay.pro/releases/feed/pre/cs/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="da">https://betterdisplay.pro/releases/feed/pre/da/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="de">https://betterdisplay.pro/releases/feed/pre/de/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="el">https://betterdisplay.pro/releases/feed/pre/el/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="en-GB">https://betterdisplay.pro/releases/feed/pre/en-gb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="es">https://betterdisplay.pro/releases/feed/pre/es/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fa">https://betterdisplay.pro/releases/feed/pre/fa/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fi">https://betterdisplay.pro/releases/feed/pre/fi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fr">https://betterdisplay.pro/releases/feed/pre/fr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="he">https://betterdisplay.pro/releases/feed/pre/he/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hi">https://betterdisplay.pro/releases/feed/pre/hi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hr">https://betterdisplay.pro/releases/feed/pre/hr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hu">https://betterdisplay.pro/releases/feed/pre/hu/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="id">https://betterdisplay.pro/releases/feed/pre/id/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="it">https://betterdisplay.pro/releases/feed/pre/it/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja">https://betterdisplay.pro/releases/feed/pre/ja/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ko">https://betterdisplay.pro/releases/feed/pre/ko/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="lv">https://betterdisplay.pro/releases/feed/pre/lv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ms">https://betterdisplay.pro/releases/feed/pre/ms/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nb">https://betterdisplay.pro/releases/feed/pre/nb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nl">https://betterdisplay.pro/releases/feed/pre/nl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pl">https://betterdisplay.pro/releases/feed/pre/pl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-BR">https://betterdisplay.pro/releases/feed/pre/pt-br/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-PT">https://betterdisplay.pro/releases/feed/pre/pt-pt/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ro">https://betterdisplay.pro/releases/feed/pre/ro/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ru">https://betterdisplay.pro/releases/feed/pre/ru/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sk">https://betterdisplay.pro/releases/feed/pre/sk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sl">https://betterdisplay.pro/releases/feed/pre/sl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sv">https://betterdisplay.pro/releases/feed/pre/sv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="th">https://betterdisplay.pro/releases/feed/pre/th/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="tr">https://betterdisplay.pro/releases/feed/pre/tr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="uk">https://betterdisplay.pro/releases/feed/pre/uk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="vi">https://betterdisplay.pro/releases/feed/pre/vi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hans">https://betterdisplay.pro/releases/feed/pre/zh-hans/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hant">https://betterdisplay.pro/releases/feed/pre/zh-hant/</sparkle:releaseNotesLink>
+            <sparkle:version>54985</sparkle:version>
+            <sparkle:shortVersionString>5.4.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.3</sparkle:minimumSystemVersion>
+            <enclosure url="https://downloads.betterdisplay.pro/pre/BetterDisplay-v5.4.1-b54985.zip" length="38569049" type="application/octet-stream" sparkle:edSignature="vBYd4kZxAW3d26U6d7v3cSpukkheQiTQSJLKL+Op1FmBzDQuIwkzLzANDW8g95iLqVejn8zpGrNHzjoSvo0WBg=="/>
+        </item>
+        <item>
+            <title>5.4.0</title>
+            <pubDate>Tue, 08 Dec 2026 12:36:23 +0100</pubDate>
+            <sparkle:channel>pre</sparkle:channel>
+            <sparkle:releaseNotesLink xml:lang="en">https://betterdisplay.pro/releases/feed/v5.4.0/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ar">https://betterdisplay.pro/releases/feed/v5.4.0/ar/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="bg">https://betterdisplay.pro/releases/feed/v5.4.0/bg/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ca">https://betterdisplay.pro/releases/feed/v5.4.0/ca/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="cs">https://betterdisplay.pro/releases/feed/v5.4.0/cs/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="da">https://betterdisplay.pro/releases/feed/v5.4.0/da/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="de">https://betterdisplay.pro/releases/feed/v5.4.0/de/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="el">https://betterdisplay.pro/releases/feed/v5.4.0/el/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="en-GB">https://betterdisplay.pro/releases/feed/v5.4.0/en-gb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="es">https://betterdisplay.pro/releases/feed/v5.4.0/es/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fa">https://betterdisplay.pro/releases/feed/v5.4.0/fa/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fi">https://betterdisplay.pro/releases/feed/v5.4.0/fi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fr">https://betterdisplay.pro/releases/feed/v5.4.0/fr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="he">https://betterdisplay.pro/releases/feed/v5.4.0/he/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hi">https://betterdisplay.pro/releases/feed/v5.4.0/hi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hr">https://betterdisplay.pro/releases/feed/v5.4.0/hr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hu">https://betterdisplay.pro/releases/feed/v5.4.0/hu/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="id">https://betterdisplay.pro/releases/feed/v5.4.0/id/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="it">https://betterdisplay.pro/releases/feed/v5.4.0/it/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja">https://betterdisplay.pro/releases/feed/v5.4.0/ja/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ko">https://betterdisplay.pro/releases/feed/v5.4.0/ko/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="lv">https://betterdisplay.pro/releases/feed/v5.4.0/lv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ms">https://betterdisplay.pro/releases/feed/v5.4.0/ms/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nb">https://betterdisplay.pro/releases/feed/v5.4.0/nb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nl">https://betterdisplay.pro/releases/feed/v5.4.0/nl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pl">https://betterdisplay.pro/releases/feed/v5.4.0/pl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-BR">https://betterdisplay.pro/releases/feed/v5.4.0/pt-br/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-PT">https://betterdisplay.pro/releases/feed/v5.4.0/pt-pt/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ro">https://betterdisplay.pro/releases/feed/v5.4.0/ro/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ru">https://betterdisplay.pro/releases/feed/v5.4.0/ru/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sk">https://betterdisplay.pro/releases/feed/v5.4.0/sk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sl">https://betterdisplay.pro/releases/feed/v5.4.0/sl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sv">https://betterdisplay.pro/releases/feed/v5.4.0/sv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="th">https://betterdisplay.pro/releases/feed/v5.4.0/th/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="tr">https://betterdisplay.pro/releases/feed/v5.4.0/tr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="uk">https://betterdisplay.pro/releases/feed/v5.4.0/uk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="vi">https://betterdisplay.pro/releases/feed/v5.4.0/vi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hans">https://betterdisplay.pro/releases/feed/v5.4.0/zh-hans/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hant">https://betterdisplay.pro/releases/feed/v5.4.0/zh-hant/</sparkle:releaseNotesLink>
+            <sparkle:version>54828</sparkle:version>
+            <sparkle:shortVersionString>5.4.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.3</sparkle:minimumSystemVersion>
+            <enclosure url="https://downloads.betterdisplay.pro/v5.4.0/BetterDisplay-v5.4.0-pre-release.dmg" length="37615952" type="application/octet-stream" sparkle:edSignature="B0X0QO3gFG7uvw34zSn6FIrIZtvBJtI85IFCR+13pDvEl2k0k9wAUK2QL0egkIbFy04qGdD+nOuwxo/HcQ0WBg=="/>
+        </item>
+        <item>
+            <title>5.3.3</title>
+            <pubDate>Mon, 23 Nov 2026 21:29:54 +0100</pubDate>
+            <sparkle:releaseNotesLink xml:lang="en">https://betterdisplay.pro/releases/feed/v5.3.3/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ar">https://betterdisplay.pro/releases/feed/v5.3.3/ar/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="bg">https://betterdisplay.pro/releases/feed/v5.3.3/bg/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ca">https://betterdisplay.pro/releases/feed/v5.3.3/ca/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="cs">https://betterdisplay.pro/releases/feed/v5.3.3/cs/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="da">https://betterdisplay.pro/releases/feed/v5.3.3/da/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="de">https://betterdisplay.pro/releases/feed/v5.3.3/de/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="el">https://betterdisplay.pro/releases/feed/v5.3.3/el/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="en-GB">https://betterdisplay.pro/releases/feed/v5.3.3/en-gb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="es">https://betterdisplay.pro/releases/feed/v5.3.3/es/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fa">https://betterdisplay.pro/releases/feed/v5.3.3/fa/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fi">https://betterdisplay.pro/releases/feed/v5.3.3/fi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fr">https://betterdisplay.pro/releases/feed/v5.3.3/fr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="he">https://betterdisplay.pro/releases/feed/v5.3.3/he/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hi">https://betterdisplay.pro/releases/feed/v5.3.3/hi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hr">https://betterdisplay.pro/releases/feed/v5.3.3/hr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hu">https://betterdisplay.pro/releases/feed/v5.3.3/hu/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="id">https://betterdisplay.pro/releases/feed/v5.3.3/id/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="it">https://betterdisplay.pro/releases/feed/v5.3.3/it/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja">https://betterdisplay.pro/releases/feed/v5.3.3/ja/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ko">https://betterdisplay.pro/releases/feed/v5.3.3/ko/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="lv">https://betterdisplay.pro/releases/feed/v5.3.3/lv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ms">https://betterdisplay.pro/releases/feed/v5.3.3/ms/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nb">https://betterdisplay.pro/releases/feed/v5.3.3/nb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nl">https://betterdisplay.pro/releases/feed/v5.3.3/nl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pl">https://betterdisplay.pro/releases/feed/v5.3.3/pl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-BR">https://betterdisplay.pro/releases/feed/v5.3.3/pt-br/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-PT">https://betterdisplay.pro/releases/feed/v5.3.3/pt-pt/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ro">https://betterdisplay.pro/releases/feed/v5.3.3/ro/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ru">https://betterdisplay.pro/releases/feed/v5.3.3/ru/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sk">https://betterdisplay.pro/releases/feed/v5.3.3/sk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sl">https://betterdisplay.pro/releases/feed/v5.3.3/sl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sv">https://betterdisplay.pro/releases/feed/v5.3.3/sv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="th">https://betterdisplay.pro/releases/feed/v5.3.3/th/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="tr">https://betterdisplay.pro/releases/feed/v5.3.3/tr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="uk">https://betterdisplay.pro/releases/feed/v5.3.3/uk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="vi">https://betterdisplay.pro/releases/feed/v5.3.3/vi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hans">https://betterdisplay.pro/releases/feed/v5.3.3/zh-hans/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hant">https://betterdisplay.pro/releases/feed/v5.3.3/zh-hant/</sparkle:releaseNotesLink>
+            <sparkle:version>54635</sparkle:version>
+            <sparkle:shortVersionString>5.3.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.3</sparkle:minimumSystemVersion>
+            <enclosure url="https://downloads.betterdisplay.pro/v5.3.3/BetterDisplay-v5.3.3.dmg" length="33749696" type="application/octet-stream" sparkle:edSignature="az4Q2TYH+M2+wi3fbHLRk44XLYuuhUe0hhh9WN9qEk8gEyFz3iAPCma8ZgYbMni2bYmwho4cYISEAMBHDvdpAQ=="/>
+        </item>
+        <item>
+            <title>4.3.7</title>
+            <pubDate>Fri, 11 Sep 2026 15:00:55 +0200</pubDate>
+            <sparkle:releaseNotesLink xml:lang="en">https://betterdisplay.pro/releases/feed/v4.3.7/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ar">https://betterdisplay.pro/releases/feed/v4.3.7/ar/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="bg">https://betterdisplay.pro/releases/feed/v4.3.7/bg/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ca">https://betterdisplay.pro/releases/feed/v4.3.7/ca/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="cs">https://betterdisplay.pro/releases/feed/v4.3.7/cs/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="da">https://betterdisplay.pro/releases/feed/v4.3.7/da/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="de">https://betterdisplay.pro/releases/feed/v4.3.7/de/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="el">https://betterdisplay.pro/releases/feed/v4.3.7/el/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="en-GB">https://betterdisplay.pro/releases/feed/v4.3.7/en-gb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="es">https://betterdisplay.pro/releases/feed/v4.3.7/es/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fa">https://betterdisplay.pro/releases/feed/v4.3.7/fa/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fi">https://betterdisplay.pro/releases/feed/v4.3.7/fi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fr">https://betterdisplay.pro/releases/feed/v4.3.7/fr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="he">https://betterdisplay.pro/releases/feed/v4.3.7/he/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hi">https://betterdisplay.pro/releases/feed/v4.3.7/hi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hr">https://betterdisplay.pro/releases/feed/v4.3.7/hr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hu">https://betterdisplay.pro/releases/feed/v4.3.7/hu/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="id">https://betterdisplay.pro/releases/feed/v4.3.7/id/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="it">https://betterdisplay.pro/releases/feed/v4.3.7/it/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja">https://betterdisplay.pro/releases/feed/v4.3.7/ja/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ko">https://betterdisplay.pro/releases/feed/v4.3.7/ko/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="lv">https://betterdisplay.pro/releases/feed/v4.3.7/lv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ms">https://betterdisplay.pro/releases/feed/v4.3.7/ms/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nb">https://betterdisplay.pro/releases/feed/v4.3.7/nb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nl">https://betterdisplay.pro/releases/feed/v4.3.7/nl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pl">https://betterdisplay.pro/releases/feed/v4.3.7/pl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-BR">https://betterdisplay.pro/releases/feed/v4.3.7/pt-br/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-PT">https://betterdisplay.pro/releases/feed/v4.3.7/pt-pt/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ro">https://betterdisplay.pro/releases/feed/v4.3.7/ro/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ru">https://betterdisplay.pro/releases/feed/v4.3.7/ru/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sk">https://betterdisplay.pro/releases/feed/v4.3.7/sk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sl">https://betterdisplay.pro/releases/feed/v4.3.7/sl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sv">https://betterdisplay.pro/releases/feed/v4.3.7/sv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="th">https://betterdisplay.pro/releases/feed/v4.3.7/th/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="tr">https://betterdisplay.pro/releases/feed/v4.3.7/tr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="uk">https://betterdisplay.pro/releases/feed/v4.3.7/uk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="vi">https://betterdisplay.pro/releases/feed/v4.3.7/vi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hans">https://betterdisplay.pro/releases/feed/v4.3.7/zh-hans/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hant">https://betterdisplay.pro/releases/feed/v4.3.7/zh-hant/</sparkle:releaseNotesLink>
+            <sparkle:version>50131</sparkle:version>
+            <sparkle:shortVersionString>4.3.7</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.2</sparkle:minimumSystemVersion>
+            <enclosure url="https://downloads.betterdisplay.pro/v4.3.7/BetterDisplay-v4.3.7.dmg" length="23977949" type="application/octet-stream" sparkle:edSignature="sMXDW3G88qhB+J9dEWocxvKKWTR8wkYzJhyOxecz3rEVECpC1NsPV2B6QyvPTjzXmw2mxg5uAvIzJUNavF39Ag=="/>
+        </item>
+        <item>
+            <title>2.3.9</title>
+            <sparkle:releaseNotesLink xml:lang="en">https://betterdisplay.pro/releases/feed/v2.3.9/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ar">https://betterdisplay.pro/releases/feed/v2.3.9/ar/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="bg">https://betterdisplay.pro/releases/feed/v2.3.9/bg/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ca">https://betterdisplay.pro/releases/feed/v2.3.9/ca/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="cs">https://betterdisplay.pro/releases/feed/v2.3.9/cs/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="da">https://betterdisplay.pro/releases/feed/v2.3.9/da/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="de">https://betterdisplay.pro/releases/feed/v2.3.9/de/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="el">https://betterdisplay.pro/releases/feed/v2.3.9/el/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="en-GB">https://betterdisplay.pro/releases/feed/v2.3.9/en-gb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="es">https://betterdisplay.pro/releases/feed/v2.3.9/es/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fa">https://betterdisplay.pro/releases/feed/v2.3.9/fa/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fi">https://betterdisplay.pro/releases/feed/v2.3.9/fi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="fr">https://betterdisplay.pro/releases/feed/v2.3.9/fr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="he">https://betterdisplay.pro/releases/feed/v2.3.9/he/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hi">https://betterdisplay.pro/releases/feed/v2.3.9/hi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hr">https://betterdisplay.pro/releases/feed/v2.3.9/hr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="hu">https://betterdisplay.pro/releases/feed/v2.3.9/hu/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="id">https://betterdisplay.pro/releases/feed/v2.3.9/id/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="it">https://betterdisplay.pro/releases/feed/v2.3.9/it/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja">https://betterdisplay.pro/releases/feed/v2.3.9/ja/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ko">https://betterdisplay.pro/releases/feed/v2.3.9/ko/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="lv">https://betterdisplay.pro/releases/feed/v2.3.9/lv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ms">https://betterdisplay.pro/releases/feed/v2.3.9/ms/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nb">https://betterdisplay.pro/releases/feed/v2.3.9/nb/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="nl">https://betterdisplay.pro/releases/feed/v2.3.9/nl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pl">https://betterdisplay.pro/releases/feed/v2.3.9/pl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-BR">https://betterdisplay.pro/releases/feed/v2.3.9/pt-br/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="pt-PT">https://betterdisplay.pro/releases/feed/v2.3.9/pt-pt/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ro">https://betterdisplay.pro/releases/feed/v2.3.9/ro/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ru">https://betterdisplay.pro/releases/feed/v2.3.9/ru/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sk">https://betterdisplay.pro/releases/feed/v2.3.9/sk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sl">https://betterdisplay.pro/releases/feed/v2.3.9/sl/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="sv">https://betterdisplay.pro/releases/feed/v2.3.9/sv/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="th">https://betterdisplay.pro/releases/feed/v2.3.9/th/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="tr">https://betterdisplay.pro/releases/feed/v2.3.9/tr/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="uk">https://betterdisplay.pro/releases/feed/v2.3.9/uk/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="vi">https://betterdisplay.pro/releases/feed/v2.3.9/vi/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hans">https://betterdisplay.pro/releases/feed/v2.3.9/zh-hans/</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="zh-Hant">https://betterdisplay.pro/releases/feed/v2.3.9/zh-hant/</sparkle:releaseNotesLink>
+            <pubDate>Tue, 02 Jul 2024 10:41:01 +0200</pubDate>
+            <sparkle:version>31313</sparkle:version>
+            <sparkle:shortVersionString>2.3.9</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.4</sparkle:minimumSystemVersion>
+            <enclosure url="https://downloads.betterdisplay.pro/v2.3.9/BetterDisplay-v2.3.9.dmg" length="12625095" type="application/octet-stream" sparkle:edSignature="ppID8X+YHUQxQhoHoQAWCzMQp5D675tpGIkRG7pwjyt+Wmx3ivDoxL58GsISNE/DcWhCFOYJOiCSK3D1u/4OBg=="/>
+        </item>
+    </channel>
+</rss>

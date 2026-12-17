@@ -1,0 +1,24 @@
+
+   BROOM  · PEMBARUAN APLIKASI                         11 APLIKASI ·  SANDBOX
+
+  APLIKASI             TERPASANG     TERSEDIA      SUMBER               STATUS
+  Example              —             —             —           TIDAK DIKETAHUI
+  Example Editor       4.2.1         4.3.0         Sparkle           PEMBARUAN
+  Example Viewer       1.0           1.2           Homebrew          PEMBARUAN
+  Google Chrome        131.0         —             —           TIDAK DIKETAHUI
+  Locked Tool          3.1           —             —           TIDAK DIKETAHUI
+  Notes Plus           —             —             —           TIDAK DIKETAHUI
+  Notes Plus           2.0           2.1           App Store         PEMBARUAN
+  Player               —             —             —           TIDAK DIKETAHUI
+  Safari               18.0          —             —           TIDAK DIKETAHUI
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom tidak mengetahui sumber pembaruannya.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   4 pembaruan   3 server ditanyai dalam 0,0 dtk   diurutkan: nama
+
+   c  periksa daring   /  filter   s  urut   ?  bantuan
+

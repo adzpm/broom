@@ -1,0 +1,24 @@
+
+   BROOM  · CẬP NHẬT ỨNG DỤNG                          11 ỨNG DỤNG ·  HỘP CÁT
+
+  ỨNG DỤNG            ĐÃ CÀI        CÓ SẴN        NGUỒN             TRẠNG THÁI
+  Example             —             —             —                   KHÔNG RÕ
+  Example Editor      4.2.1         4.3.0         Sparkle          CÓ CẬP NHẬT
+  Example Viewer      1.0           1.2           Homebrew         CÓ CẬP NHẬT
+  Google Chrome       131.0         —             —                   KHÔNG RÕ
+  Locked Tool         3.1           —             —                   KHÔNG RÕ
+  Notes Plus          —             —             —                   KHÔNG RÕ
+  Notes Plus          2.0           2.1           App Store        CÓ CẬP NHẬT
+  Player              —             —             —                   KHÔNG RÕ
+  Safari              18.0          —             —                   KHÔNG RÕ
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom không biết nguồn cập nhật nào cho nó.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   4 cập nhật   đã hỏi 3 máy chủ trong 0,0 giây   xếp theo tên
+
+   c  kiểm tra trực tuyến   /  lọc   s  sắp xếp   ?  trợ giúp
+

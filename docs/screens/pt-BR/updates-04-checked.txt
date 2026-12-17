@@ -1,0 +1,24 @@
+
+   BROOM  · ATUALIZAÇÕES DE APLICATIVOS            11 APLICATIVOS ·  SIMULADO
+
+  APLICATIVO         INSTALADA     DISPONÍVEL    ORIGEM                 STATUS
+  Example            —             —             —                DESCONHECIDO
+  Example Editor     4.2.1         4.3.0         Sparkle           ATUALIZAÇÃO
+  Example Viewer     1.0           1.2           Homebrew          ATUALIZAÇÃO
+  Google Chrome      131.0         —             —                DESCONHECIDO
+  Locked Tool        3.1           —             —                DESCONHECIDO
+  Notes Plus         —             —             —                DESCONHECIDO
+  Notes Plus         2.0           2.1           App Store         ATUALIZAÇÃO
+  Player             —             —             —                DESCONHECIDO
+  Safari             18.0          —             —                DESCONHECIDO
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  O broom não conhece nenhuma origem de atualizações para ele.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   4 atualizações   3 servidores consultados em 0,0 s   ordenados por nome
+
+   c  verificar online   /  filtrar   s  ordenar   ?  ajuda
+
