@@ -2086,7 +2086,6 @@ full_heading = "Wszystko, co zostanie usunięte, w całości"
 would_run = "uruchom"
 ran = "uruchomiono"
 disposal = "polecenie"
-listed = "na liście"
 stayed = "zostaje"
 stayed_more.one = "i jeszcze {count} zostaje"
 stayed_more.few = "i jeszcze {count} zostają"
@@ -2138,10 +2137,8 @@ simulator_runtimes_description = "Środowiska uruchomieniowe symulatorów, każd
 simulator_runtimes_caution = "simctl runtime delete wyłącza symulatory, które używają środowiska, a Xcode pobierze je ponownie, gdy będzie potrzebne (Ustawienia, Komponenty). Środowisko nie trafia do Kosza."
 
 [data.badge.containers]
-shown_only = "tylko pokazane"
 not_running = "nie działa"
 booted = "uruchomione"
-needs_admin = "wymaga admina"
 not_asked = "nie pytano"
 
 [data.note.containers]

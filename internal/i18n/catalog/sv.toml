@@ -1840,7 +1840,6 @@ full_heading = "Allt som tas bort, i sin helhet"
 would_run = "köra"
 ran = "körd"
 disposal = "kommando"
-listed = "bara lista"
 stayed = "stannar"
 stayed_more.one = "och 1 till stannar"
 stayed_more.other = "och {count} till stannar"
@@ -1886,10 +1885,8 @@ simulator_runtimes_description = "Simulatorernas körmiljöer, flera gigabyte va
 simulator_runtimes_caution = "simctl runtime delete stänger av simulatorerna som använder en körmiljö, och Xcode hämtar den igen när den behövs (Inställningar, Komponenter). En körmiljö hamnar inte i papperskorgen."
 
 [data.badge.containers]
-shown_only = "bara visad"
 not_running = "körs inte"
 booted = "startad"
-needs_admin = "kräver admin"
 not_asked = "inte tillfrågad"
 
 [data.note.containers]

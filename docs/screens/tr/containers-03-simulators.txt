@@ -12,13 +12,13 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Geliştirici
-  25 öğe, 4,6 GB, 20 kural
+  21 öğe, 4,3 GB, 20 kural
 
 
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 3,7 GB   SEÇİLEN 23 / 51   filtre: simulator (esc temizler)
+   ≈ 3,7 GB   SEÇİLEN 23 / 47   filtre: simulator (esc temizler)
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

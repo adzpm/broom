@@ -1716,7 +1716,6 @@ full_heading = "Semua yang dihapus, selengkapnya"
 would_run = "akan berjalan"
 ran = "dijalankan"
 disposal = "perintah"
-listed = "daftar saja"
 stayed = "tetap"
 stayed_more.other = "dan {count} lagi tetap"
 
@@ -1759,10 +1758,8 @@ simulator_runtimes_description = "Runtime simulator, masing-masing beberapa giga
 simulator_runtimes_caution = "simctl runtime delete mematikan simulator yang memakai runtime, dan Xcode mengunduhnya lagi saat diperlukan (Pengaturan, Komponen). Runtime tidak masuk ke Tong Sampah."
 
 [data.badge.containers]
-shown_only = "hanya tampil"
 not_running = "tidak jalan"
 booted = "menyala"
-needs_admin = "perlu admin"
 not_asked = "tidak ditanya"
 
 [data.note.containers]

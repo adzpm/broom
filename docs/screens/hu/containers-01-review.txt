@@ -1,7 +1,7 @@
 
    BROOM  · SZEMÉT ELTAKARÍTÁSA          ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
 
-  ◧ ▾ Fejlesztés                                              6 elem    4,5 GB
+  ◧ ▾ Fejlesztés                                              4 elem    4,2 GB
   ◼   ▾ Docker build-gyorsítótár                              1 elem    3,3 GB
   ◼       Rekordok: 6                                                   3,3 GB
   ◼   ▾ Árva Docker-image-ek                                  1 elem    301 MB
@@ -9,16 +9,16 @@
   ◻   ▾ Nem használt Docker-image-ek             ÓVATOSAN     2 elem    652 MB
   ◻       myapp:1.2, myapp:old · 2026-10-01                             512 MB
   ◻       node:20-alpine · 2026-11-02                                   140 MB
-  ◻   ▾ Leállított Docker-konténerek             ÓVATOSAN     1 elem     24 MB
+  ◻   ▾ Leállított Docker-konténerek        CSAK LISTÁZVA     0 elem    0 bájt
 ────────────────────────────────────────────────────────────────────────────────
   Fejlesztés
-  25 elem, 4,6 GB, 20 szabályban
+  21 elem, 4,3 GB, 20 szabályban
 
 
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 3,7 GB   KIJELÖLVE: 23 / 51   szűrő: docker (esc törli)
+   ≈ 3,7 GB   KIJELÖLVE: 23 / 47   szűrő: docker (esc törli)
 
    space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

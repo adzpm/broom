@@ -10,11 +10,18 @@ empty.
 | `docker-build-cache` | safe | by the Docker daemon | One entry: the records of the build cache no build uses now and no image shares, named by their IDs. |
 | `docker-dangling-images` | safe | by the Docker daemon | Images without a name that no container uses. |
 | `docker-unused-images` | caution | by the Docker daemon | Images no container uses, running or stopped. One by one. |
-| `docker-stopped-containers` | caution | listed only | Containers that are not running. |
-| `docker-volumes` | caution | listed only | Volumes no container uses. |
+| `docker-stopped-containers` | listed only | nothing | Containers that are not running. |
+| `docker-volumes` | listed only | nothing | Volumes no container uses. |
 | `simulator-unavailable` | caution | to Trash | Devices whose runtime is not installed: they cannot boot. One by one. |
 | `simulator-devices` | caution | to Trash | Every other device, with when it last booted. One by one. |
-| `simulator-runtimes` | caution | listed only | Runtimes, with the devices that use each and the command to remove one yourself. |
+| `simulator-runtimes` | listed only | nothing | Runtimes, with the devices that use each and the command to remove one yourself. |
+
+The rules that only list are said and counted as every such rule of
+broom is (the rule of Ollama's models too): `listed only` in the list of
+rules and on their row, each entry `listed only`, toward no total in the
+interface, in `broom scan` or in its JSON, and named with `--rule` they
+answer with one line that they only list what they find. The engine
+refuses every entry of them before anything else.
 
 `broom clean` without `--rule` takes what the interface preselects: the
 build cache and the dangling images. Images and devices are each a
@@ -80,7 +87,12 @@ belongs to root and the group `daemon`, which may write to it). The
 check and the dial are two looks at a path, so the dial asks too: once
 connected, broom asks the kernel which user the process at the other
 end runs as (`LOCAL_PEERCRED`, through `golang.org/x/sys/unix`, without
-cgo), and uses the connection only when that is you or root. Then:
+cgo), and uses the connection only when that is you or root. That proves
+who answers on the socket the dial reached, so it is never another
+user's socket; it does not prove that the socket reached is the very
+file that was checked. The two together hold: only root or you may
+change the path between the two looks (the folders), and whatever it
+leads to, no other user answers there (the peer). Then:
 
 - An endpoint of another kind (`ssh://`, `tcp://`, a socket of another
   user or on a network volume) is one listed line, *Docker here points at

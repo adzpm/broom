@@ -1963,7 +1963,6 @@ full_heading = "Tot ce pleacă, în întregime"
 would_run = "ar rula"
 ran = "rulat"
 disposal = "comandă"
-listed = "doar listă"
 stayed = "rămâne"
 stayed_more.one = "și încă 1 rămâne"
 stayed_more.few = "și încă {count} rămân"
@@ -2012,10 +2011,8 @@ simulator_runtimes_description = "Runtime-urile simulatoarelor, de câțiva giga
 simulator_runtimes_caution = "simctl runtime delete oprește simulatoarele care folosesc un runtime, iar Xcode îl descarcă din nou când e nevoie de el (Configurări, Componente). Un runtime nu ajunge în Coș."
 
 [data.badge.containers]
-shown_only = "doar afișat"
 not_running = "oprit"
 booted = "pornit"
-needs_admin = "cere admin"
 not_asked = "neîntrebat"
 
 [data.note.containers]

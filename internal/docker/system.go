@@ -122,6 +122,10 @@ func send(ctx context.Context, r Request) (Response, error) {
 	return Response{Status: resp.StatusCode, Body: body}, nil
 }
 
+// peerOf asks the kernel who answers on a connection; tests make it say
+// that another user does.
+var peerOf = peerUser //nolint:gochecknoglobals // the seam of the peer check
+
 // checkPeer makes sure that the process at the other end of a
 // connection runs as root or as the user.
 func checkPeer(conn net.Conn) error {
@@ -140,7 +144,7 @@ func checkPeer(conn net.Conn) error {
 		peerErr error
 	)
 
-	err = raw.Control(func(fd uintptr) { uid, peerErr = peerUser(fd) })
+	err = raw.Control(func(fd uintptr) { uid, peerErr = peerOf(fd) })
 
 	switch {
 	case err != nil:

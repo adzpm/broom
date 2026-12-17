@@ -78,10 +78,10 @@ func TestScanListsDockerAndSimulatorsByName(t *testing.T) {
 	assert.Contains(t, out, "docker:build-cache  (Records: 1)")
 	assert.Contains(t, out, "r1  [2/2] RUN make", "every record of the build cache, under it")
 	assert.Contains(t, out, "docker:image/"+cliTagged+"  (node:20-alpine · 2026-11-02)")
-	assert.Contains(t, out, "docker:volume/old-cache  (old-cache)  [stays: shown only]")
+	assert.Contains(t, out, "docker:volume/old-cache  (old-cache)  [stays: listed only]")
 	assert.Contains(t, out, cliDevice+"  (iPhone 16 Pro · iOS 18.4)")
 	assert.Contains(t, out, cliBooted+"  (iPhone 16 Pro · iOS 18.4)  [stays: booted]")
-	assert.Contains(t, out, "simctl:runtime/"+cliRuntime+"  (iOS 17.5 (21F79))  [stays: shown only]")
+	assert.Contains(t, out, "simctl:runtime/"+cliRuntime+"  (iOS 17.5 (21F79))  [stays: listed only]")
 }
 
 // clean without --rule takes what the interface preselects: the records
@@ -164,8 +164,87 @@ func TestRulesSayACommandRemovesThem(t *testing.T) {
 	require.NoError(t, err)
 	assert.Regexp(t, `docker-build-cache\s+safe\s+command`, out)
 	assert.Regexp(t, `simulator-devices\s+caution\s+trash`, out)
-	assert.Regexp(t, `docker-volumes\s+caution\s+listed`, out)
-	assert.Regexp(t, `simulator-runtimes\s+caution\s+listed`, out)
+	assert.Regexp(t, `docker-volumes\s+listed only\s+nothing`, out, "as every rule that only lists")
+	assert.Regexp(t, `docker-stopped-containers\s+listed only\s+nothing`, out)
+	assert.Regexp(t, `simulator-runtimes\s+listed only\s+nothing`, out)
+	assert.Regexp(t, `ollama-models\s+listed only\s+nothing`, out)
+}
+
+// broom scan --json carries the records of the build cache, by ID and
+// size, as the dry run and the removal log do.
+func TestTheJSONOfAScanCarriesTheRecordsOfTheBuildCache(t *testing.T) {
+	e := machinesFixture(t)
+
+	out, err := run(t, e, "", false, "scan", "--json")
+	require.NoError(t, err)
+
+	var scan struct {
+		Findings []struct {
+			Path  string `json:"path"`
+			Parts []struct {
+				ID   string `json:"id"`
+				Name string `json:"name"`
+				Size int64  `json:"size"`
+			} `json:"parts"`
+		} `json:"findings"`
+	}
+
+	require.NoError(t, json.Unmarshal([]byte(out), &scan))
+
+	for _, f := range scan.Findings {
+		if f.Path == "docker:build-cache" {
+			require.Len(t, f.Parts, 1)
+			assert.Equal(t, "r1", f.Parts[0].ID)
+			assert.Equal(t, "[2/2] RUN make", f.Parts[0].Name)
+			assert.Positive(t, f.Parts[0].Size)
+
+			return
+		}
+	}
+
+	t.Fatal("no build cache in the scan")
+}
+
+// A rule that only lists says so as the rule of Ollama's models does:
+// nothing of it counts toward what was found, and naming it with --rule
+// answers with one line.
+func TestRulesThatOnlyListCountForNothing(t *testing.T) {
+	e := machinesFixture(t)
+
+	out, err := run(t, e, "", false, "scan", "--json")
+	require.NoError(t, err)
+
+	var scan struct {
+		TotalSize int64 `json:"total_size"`
+		Findings  []struct {
+			Rule  string `json:"rule"`
+			Size  int64  `json:"size"`
+			Stays string `json:"stays"`
+		} `json:"findings"`
+	}
+
+	require.NoError(t, json.Unmarshal([]byte(out), &scan))
+
+	var counted, listed int64
+
+	for _, f := range scan.Findings {
+		switch f.Rule {
+		case "simulator-runtimes", "docker-volumes", "docker-stopped-containers":
+			listed += f.Size
+			assert.Equal(t, "listed only", f.Stays)
+		default:
+			counted += f.Size
+		}
+	}
+
+	require.Positive(t, listed)
+	assert.Equal(t, counted, scan.TotalSize, "what a rule only lists counts toward no total")
+
+	out, err = run(t, e, "", false, "clean", "--dry-run", "--rule", "simulator-runtimes", "--rule", "docker-volumes")
+	require.NoError(t, err)
+	assert.Contains(t, out, "simulator-runtimes only lists what it finds")
+	assert.Contains(t, out, "docker-volumes only lists what it finds")
+	assert.NotContains(t, out, "leave alone", "one line a rule, not a line an entry")
 }
 
 // The exceptions for a device's own stores are the junk cleanup's, for

@@ -1839,7 +1839,6 @@ full_heading = "जो कुछ हटेगा, पूरा"
 would_run = "चलती"
 ran = "चली"
 disposal = "कमांड"
-listed = "केवल सूची"
 stayed = "बना रहता है"
 stayed_more.one = "और 1 बना रहता है"
 stayed_more.other = "और {count} बने रहते हैं"
@@ -1885,10 +1884,8 @@ simulator_runtimes_description = "सिम्युलेटर के रन�
 simulator_runtimes_caution = "simctl runtime delete उस रनटाइम को इस्तेमाल करने वाले सिम्युलेटर बंद कर देता है, और ज़रूरत पड़ने पर Xcode उसे फिर डाउनलोड करता है (सेटिंग्ज़, घटक)। रनटाइम रद्दी में नहीं जाता।"
 
 [data.badge.containers]
-shown_only = "केवल दिखाया"
 not_running = "नहीं चल रहा"
 booted = "चालू"
-needs_admin = "एडमिन चाहिए"
 not_asked = "पूछा नहीं गया"
 
 [data.note.containers]

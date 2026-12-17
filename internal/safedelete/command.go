@@ -30,7 +30,7 @@ var (
 // program rather than by the engine on disk: its finding or its rule
 // says so. Either is enough to keep the engine's hands off the disk.
 func isCommand(it Item) bool {
-	return !it.Finding.OnDisk() || it.Rule.Disposal == core.DisposalCommand
+	return it.Finding.Disposal == core.DisposalCommand || it.Rule.Disposal == core.DisposalCommand
 }
 
 // Commands returns the commands an item runs, in order, exactly as
@@ -55,6 +55,9 @@ func checkCommand(ctx context.Context, it Item) (*core.Command, [][]string, erro
 	f, rule := it.Finding, it.Rule
 
 	switch {
+	case rule.Disposal == core.DisposalNone, f.Disposal == core.DisposalNone:
+		// A rule that only lists lets nothing go: this comes first.
+		return nil, nil, ErrBadDisposal
 	case f.Path == "" || len(f.Path) > maxCommandPath:
 		return nil, nil, ErrNotClean
 	case rule.RequiresAdmin:

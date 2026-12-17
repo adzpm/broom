@@ -1716,7 +1716,6 @@ full_heading = "Toàn bộ những gì sẽ bị xóa"
 would_run = "sẽ chạy"
 ran = "đã chạy"
 disposal = "lệnh"
-listed = "chỉ liệt kê"
 stayed = "còn lại"
 stayed_more.other = "và {count} mục nữa còn lại"
 
@@ -1759,10 +1758,8 @@ simulator_runtimes_description = "Runtime của các trình mô phỏng, mỗi c
 simulator_runtimes_caution = "simctl runtime delete tắt các trình mô phỏng dùng runtime đó, và Xcode sẽ tải lại khi cần (Cài đặt, Thành phần). Runtime không vào Thùng rác."
 
 [data.badge.containers]
-shown_only = "chỉ hiển thị"
 not_running = "không chạy"
 booted = "đang bật"
-needs_admin = "cần quản trị"
 not_asked = "không hỏi"
 
 [data.note.containers]

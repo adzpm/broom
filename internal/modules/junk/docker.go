@@ -41,9 +41,9 @@ const (
 	dockerVolume     = "docker:volume/"
 )
 
-// Words of the badges of what is only listed.
+// Words of the badges of what is not taken: what is only listed says
+// it as Ollama's models do (stayListed).
 const (
-	staysListed     = "shown only"
 	staysNotRunning = "not running"
 	staysNotAsked   = "not asked"
 )
@@ -96,16 +96,25 @@ func (b *builder) docker() {
 	unused.Separately = true
 	b.add(byCommand(unused, images))
 
-	b.add(byCommand(caution(ruleDockerContainers, "Stopped Docker containers", catDev,
+	b.add(listedOnly(caution(ruleDockerContainers, "Stopped Docker containers", catDev,
 		"Containers that are not running. broom lists them and does not remove them.",
-		"What a container wrote into itself goes with it, and nothing makes it again."), nil))
-	b.add(byCommand(caution(ruleDockerVolumes, "Unused Docker volumes", catDev,
+		"What a container wrote into itself goes with it, and nothing makes it again.")))
+	b.add(listedOnly(caution(ruleDockerVolumes, "Unused Docker volumes", catDev,
 		"Volumes no container uses. broom lists them and does not remove them.",
-		"A volume holds data a container wrote, such as a database, and nothing makes it again."), nil))
+		"A volume holds data a container wrote, such as a database, and nothing makes it again.")))
+}
+
+// listedOnly makes a rule that only lists what it finds, as the rule of
+// Ollama's models does (core.DisposalNone): the engine refuses all of
+// it, and what it lists counts toward no total.
+func listedOnly(s spec) spec {
+	s.Disposal = core.DisposalNone
+
+	return s
 }
 
 // byCommand makes a rule whose findings another program removes, by
-// the command given; without one the rule only lists.
+// the command given.
 func byCommand(s spec, cmd *core.Command) spec {
 	s.Disposal = core.DisposalCommand
 	s.Command = cmd
@@ -432,7 +441,7 @@ func listedDocker(inv docker.Inventory, enabled func(string) bool, place string)
 
 	if enabled(ruleDockerContainers) {
 		for _, c := range inv.Stopped {
-			f := listedOnly(ruleDockerContainers, dockerContainer+c.ID, c.Name+" ("+c.Image+", "+c.State+")",
+			f := listedFinding(ruleDockerContainers, dockerContainer+c.ID, c.Name+" ("+c.Image+", "+c.State+")",
 				c.Size, "docker container rm "+core.ShellWord(c.ID))
 			f.Place = place
 			out = append(out, f)
@@ -441,7 +450,7 @@ func listedDocker(inv docker.Inventory, enabled func(string) bool, place string)
 
 	if enabled(ruleDockerVolumes) {
 		for _, v := range inv.Volumes {
-			f := listedOnly(ruleDockerVolumes, dockerVolume+v.Name, v.Name, v.Size,
+			f := listedFinding(ruleDockerVolumes, dockerVolume+v.Name, v.Name, v.Size,
 				"docker volume rm "+core.ShellWord(v.Name))
 			f.Place = place
 			out = append(out, f)
@@ -491,7 +500,7 @@ func imageFinding(img docker.Image, enabled func(string) bool) (core.Finding, bo
 
 	if img.Odd {
 		// A name broom does not put into a request: listed, never named.
-		f.Stays = staysListed
+		f.Stays = stayListed
 		f.Note = "Its name has characters broom does not put into a command. To remove it yourself: " +
 			"docker image rm " + img.ID
 	}
@@ -499,12 +508,12 @@ func imageFinding(img docker.Image, enabled func(string) bool) (core.Finding, bo
 	return f, true
 }
 
-// listedOnly is a finding broom shows and never removes, with the
+// listedFinding is a finding of a rule that only lists, with the
 // command that removes it, for the user to run.
-func listedOnly(rule, path, name string, size int64, command string) core.Finding {
+func listedFinding(rule, path, name string, size int64, command string) core.Finding {
 	return core.Finding{
 		Module: ModuleID, RuleID: rule, Path: path, Name: name, Size: size, Files: 1,
-		Risk: core.RiskCaution, Disposal: core.DisposalCommand, Stays: staysListed,
+		Risk: core.RiskCaution, Disposal: core.DisposalNone, Stays: stayListed,
 		Note: "broom does not remove this. To remove it yourself: " + command,
 	}
 }

@@ -38,8 +38,6 @@ const runtimePath = "simctl:runtime/"
 // Words of the badges.
 const (
 	staysBooted = "booted"
-	staysInUse  = "in use"
-	staysAdmin  = "needs admin"
 	staysDevice = "stays"
 )
 
@@ -76,11 +74,11 @@ func (b *builder) simulators() {
 		b.add(s)
 	}
 
-	b.add(byCommand(caution(ruleSimRuntimes, "Simulator runtimes", catDev,
+	b.add(listedOnly(caution(ruleSimRuntimes, "Simulator runtimes", catDev,
 		"Runtimes of the simulators, several gigabytes each. broom lists them with the devices that use "+
 			"them, and does not remove them.",
 		"simctl runtime delete shuts down the simulators that use a runtime, and Xcode downloads it again "+
-			"when it is needed (Settings, Components). A runtime does not go to the Trash."), nil))
+			"when it is needed (Settings, Components). A runtime does not go to the Trash.")))
 }
 
 // Why a device stays after all, or simctl is not told to forget it.
@@ -276,7 +274,7 @@ func deviceFinding(
 	switch d.State {
 	case simctl.StateShutdown:
 	case simctl.StateUnknown:
-		f.Stays = staysListed
+		f.Stays = stayListed
 		f.Note = strings.TrimSpace("Its device.plist does not say whether it runs, so broom leaves it alone. " +
 			f.Note)
 	default:
@@ -344,7 +342,7 @@ func runtimeFindings(
 
 		f := core.Finding{
 			Module: ModuleID, RuleID: ruleSimRuntimes, Name: simctl.RuntimeName(r.Runtime), Size: r.Size, Files: 1,
-			Risk: core.RiskCaution, Disposal: core.DisposalCommand, Stays: staysListed,
+			Risk: core.RiskCaution, Disposal: core.DisposalNone, Stays: stayListed,
 		}
 
 		if r.Build != "" {
@@ -354,7 +352,6 @@ func runtimeFindings(
 		used := ""
 		if names := users[r.Runtime]; len(names) > 0 {
 			used = "Used by " + strings.Join(names, ", ") + ". "
-			f.Stays = staysInUse
 		}
 
 		if r.Folder {
@@ -363,7 +360,7 @@ func runtimeFindings(
 				continue
 			}
 
-			f.Path, f.Size, f.Files, f.Stays = r.Path, usage.Bytes, usage.Entries, staysAdmin
+			f.Path, f.Size, f.Files = r.Path, usage.Bytes, usage.Entries
 			f.Note = used + "Installed in /Library, which only an administrator can change. To remove it yourself: " +
 				"sudo rm -rf " + core.ShellWord(r.Path)
 		} else {

@@ -2086,7 +2086,6 @@ full_heading = "Всё, что будет удалено, полностью"
 would_run = "выполнить"
 ran = "выполнено"
 disposal = "командой"
-listed = "в списке"
 stayed = "остаётся"
 stayed_more.one = "и ещё {count} остаётся"
 stayed_more.few = "и ещё {count} остаются"
@@ -2138,10 +2137,8 @@ simulator_runtimes_description = "Среды выполнения симулят
 simulator_runtimes_caution = "simctl runtime delete выключает симуляторы, которые используют среду, а Xcode скачает её заново, когда она понадобится (Настройки, «Компоненты»). Среда выполнения не попадает в Корзину."
 
 [data.badge.containers]
-shown_only = "только показ"
 not_running = "не запущен"
 booted = "запущено"
-needs_admin = "нужен админ"
 not_asked = "не опрошен"
 
 [data.note.containers]

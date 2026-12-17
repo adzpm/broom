@@ -55,7 +55,7 @@
 | `simulator-caches` | safe | for good | Caches of the iOS Simulator runtimes. |
 | `simulator-unavailable` | caution | to Trash | Simulator devices whose runtime is not installed: they cannot boot. Read from disk; then simctl forgets each, so that Xcode no longer lists it. |
 | `simulator-devices` | caution | to Trash | Every other simulator device, with what apps keep in it and when it last booted. Read from disk; a device that is not shut down stays. Then simctl forgets each. |
-| `simulator-runtimes` | caution | listed only | Simulator runtimes, read from disk, with the devices that use each and the command to remove one yourself. |
+| `simulator-runtimes` | listed only | nothing | Simulator runtimes, read from disk, with the devices that use each and the command to remove one yourself. |
 | `homebrew-cache` | safe | for good | Downloaded bottles and source archives. Homebrew downloads them again when needed. |
 | `npm-cache` | safe | for good | Downloaded packages, npx installs and npm logs. npm downloads packages again when needed. |
 | `pnpm-cache` | safe | for good | Package metadata cached by pnpm. pnpm fetches it again when needed. |
@@ -72,8 +72,8 @@
 | `docker-build-cache` | safe | by Docker | One entry: the records of the build cache no build uses and no image shares, pruned by their IDs. The next build makes them again. |
 | `docker-dangling-images` | safe | by Docker | Images without a name that no container uses, removed by ID, never forced. |
 | `docker-unused-images` | caution | by Docker | Images no container uses, one by one, by ID or by every tag. Docker pulls or builds them again when needed. |
-| `docker-stopped-containers` | caution | listed only | Containers that are not running, with the command to remove them yourself. |
-| `docker-volumes` | caution | listed only | Volumes no container uses, with the command to remove them yourself. |
+| `docker-stopped-containers` | listed only | nothing | Containers that are not running, with the command to remove them yourself. |
+| `docker-volumes` | listed only | nothing | Volumes no container uses, with the command to remove them yourself. |
 
 **Local AI models**
 

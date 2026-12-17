@@ -1839,7 +1839,6 @@ full_heading = "Silinecek her şey, eksiksiz"
 would_run = "çalışırdı"
 ran = "çalıştı"
 disposal = "komut"
-listed = "yalnız liste"
 stayed = "kalıyor"
 stayed_more.one = "ve 1 tane daha kalıyor"
 stayed_more.other = "ve {count} tane daha kalıyor"
@@ -1885,10 +1884,8 @@ simulator_runtimes_description = "Simülatörlerin çalışma ortamları, her bi
 simulator_runtimes_caution = "simctl runtime delete bir çalışma ortamını kullanan simülatörleri kapatır ve Xcode gerektiğinde onu yeniden indirir (Ayarlar, Bileşenler). Bir çalışma ortamı Çöp Sepeti'ne gitmez."
 
 [data.badge.containers]
-shown_only = "yalnızca liste"
 not_running = "çalışmıyor"
 booted = "açık"
-needs_admin = "yönetici ister"
 not_asked = "sorulmadı"
 
 [data.note.containers]

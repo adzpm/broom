@@ -1716,7 +1716,6 @@ full_heading = "ทุกอย่างที่จะถูกลบ แบบ
 would_run = "จะเรียกใช้"
 ran = "เรียกใช้แล้ว"
 disposal = "คำสั่ง"
-listed = "แสดงเท่านั้น"
 stayed = "คงอยู่"
 stayed_more.other = "และอีก {count} รายการคงอยู่"
 
@@ -1759,10 +1758,8 @@ simulator_runtimes_description = "รันไทม์ของเครื่�
 simulator_runtimes_caution = "simctl runtime delete ปิดเครื่องจำลองที่ใช้รันไทม์นั้น และ Xcode จะดาวน์โหลดใหม่เมื่อต้องใช้ (การตั้งค่า, ส่วนประกอบ) รันไทม์ไม่ไปที่ถังขยะ"
 
 [data.badge.containers]
-shown_only = "แสดงเท่านั้น"
 not_running = "ไม่ได้ทำงาน"
 booted = "เปิดอยู่"
-needs_admin = "ต้องใช้แอดมิน"
 not_asked = "ไม่ได้ถาม"
 
 [data.note.containers]

@@ -94,7 +94,8 @@ listed and never removed, and simulator runtimes are listed only.
   and nothing is dialed. broom runs no `docker`, no `ssh`, no plugin.
 - The socket and every folder on the way to it belong to you or to root,
   and no other user may change them; once connected, broom asks the
-  kernel which user answers, and goes on only for you or root.
+  kernel which user answers on the socket it reached, and goes on only
+  for you or root: so it is never another user's socket.
 - Every request goes to exactly the socket that was checked, and names
   it, in version 1.44 of the API: the confirmation and both lines of the
   removal log show it as the `curl` command that sends the same request.

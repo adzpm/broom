@@ -1989,7 +1989,6 @@ would_run = "would run"
 ran = "ran"
 # The disposal column of 'broom rules': at most 10 cells.
 disposal = "command"
-listed = "listed"
 # The first column of clean, for a part of an entry still there: at most 13 cells.
 stayed = "stays"
 stayed_more.one = "and 1 more stays"
@@ -2041,10 +2040,8 @@ simulator_runtimes_caution = "simctl runtime delete shuts down the simulators th
 # Names broom gives to what another program keeps, and the marks of
 # what is only listed (badges: at most 16 cells).
 [data.badge.containers]
-shown_only = "shown only"
 not_running = "not running"
 booted = "booted"
-needs_admin = "needs admin"
 not_asked = "not asked"
 
 [data.note.containers]

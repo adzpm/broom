@@ -174,7 +174,8 @@ func TestRules(t *testing.T) {
 		// Ollama's folder is listed only: its rule declares nothing. A
 		// rule says where its entries are, or that another program
 		// removes them, by its own command.
-		if r.ID != "ollama-models" && r.Disposal != string(core.DisposalCommand) {
+		if r.ID != "ollama-models" && r.Disposal != string(core.DisposalCommand) &&
+			r.Disposal != string(core.DisposalNone) {
 			assert.NotEmpty(t, r.Roots, r.ID)
 		}
 

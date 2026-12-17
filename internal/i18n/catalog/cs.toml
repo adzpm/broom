@@ -2086,7 +2086,6 @@ full_heading = "Vše, co bude odstraněno, celé"
 would_run = "spustit"
 ran = "spuštěno"
 disposal = "příkazem"
-listed = "jen seznam"
 stayed = "zůstává"
 stayed_more.one = "a ještě {count} zůstává"
 stayed_more.few = "a ještě {count} zůstávají"
@@ -2138,10 +2137,8 @@ simulator_runtimes_description = "Běhová prostředí simulátorů, každé po 
 simulator_runtimes_caution = "simctl runtime delete vypne simulátory, které prostředí používají, a Xcode ho znovu stáhne, až bude potřeba (Nastavení, Komponenty). Běhové prostředí nejde do Koše."
 
 [data.badge.containers]
-shown_only = "jen zobrazeno"
 not_running = "neběží"
 booted = "spuštěno"
-needs_admin = "vyžaduje admina"
 not_asked = "nedotázán"
 
 [data.note.containers]

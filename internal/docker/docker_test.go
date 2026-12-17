@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -740,6 +741,44 @@ func TestTheFoldersOnTheWayToTheSocketAreChecked(t *testing.T) {
 			require.NoError(t, err, "%o", mode)
 		}
 	}
+}
+
+// errNoPeer is a kernel that cannot say who answers.
+var errNoPeer = errors.New("no answer")
+
+// The sender asks who answers on the socket it reached, and sends
+// nothing when that is another user than root or the user, or when it
+// cannot be told: whatever the path led to, it is not another user's
+// socket.
+func TestTheSenderSendsNothingWhenAnotherUserAnswers(t *testing.T) {
+	d := newDaemon(t, map[string]string{"GET /system/df": recordedAnswer(t, "system-df.json")})
+
+	_, err := System{}.Send(context.Background(), DfRequest(d.socket))
+	require.NoError(t, err, "the test's own daemon runs as the user")
+
+	before := len(d.sent())
+
+	for name, peer := range map[string]func(uintptr) (int, error){
+		"another user": func(uintptr) (int, error) { return os.Getuid() + 1, nil },
+		"nobody knows": func(uintptr) (int, error) { return 0, errNoPeer },
+	} {
+		t.Run(name, func(t *testing.T) {
+			peerOf = peer
+
+			t.Cleanup(func() { peerOf = peerUser })
+
+			_, err := System{}.Send(context.Background(), DfRequest(d.socket))
+			require.ErrorIs(t, err, ErrUnsafeSocket)
+			assert.Len(t, d.sent(), before, "nothing was sent")
+		})
+	}
+
+	peerOf = func(uintptr) (int, error) { return 0, nil }
+
+	t.Cleanup(func() { peerOf = peerUser })
+
+	_, err = System{}.Send(context.Background(), DfRequest(d.socket))
+	require.NoError(t, err, "root answers: the daemon of the system")
 }
 
 // Who answers on a connection is asked of the kernel: a connection that

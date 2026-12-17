@@ -128,3 +128,40 @@ func TestACommandBreaksOnlyBetweenItsWords(t *testing.T) {
 		lines)
 	assert.Equal(t, []string{"$", "curl", "'a b'", "c"}, shellWords("$ curl 'a b' c"))
 }
+
+// An image of more than three references shows three on the
+// confirmation and the key; the page behind the key shows every one of
+// them, and every request that removes them.
+func TestThePageShowsEveryReferenceOfAnImage(t *testing.T) {
+	rule := core.Rule{ID: "images", Disposal: core.DisposalCommand, Command: &core.Command{
+		Argv: func(f core.Finding) [][]string {
+			argvs := make([][]string, 0, len(f.Parts))
+			for _, p := range f.Parts {
+				argvs = append(argvs, []string{"curl", "--unix-socket", "/s", "-X", "DELETE",
+					"http://localhost/v1.44/images/" + p.ID})
+			}
+
+			return argvs
+		},
+	}}
+
+	img := core.Finding{RuleID: "images", Path: "docker:image/sha256:abc", Name: "app:1, …",
+		Disposal: core.DisposalCommand, Size: 5}
+	for i := range 5 {
+		img.Parts = append(img.Parts, core.Part{ID: fmt.Sprintf("app:%d", i)})
+	}
+
+	f := commandFlow(t, 0)
+	f.plan.items = []safedelete.Item{{Rule: rule, Finding: img}}
+
+	confirm := stripANSI(strings.Join(f.confirmLines(), "\n"))
+	assert.Contains(t, confirm, "app:2")
+	assert.NotContains(t, confirm, "app:3", "three on the confirmation")
+	assert.True(t, f.cut())
+
+	page := stripANSI(strings.Join(f.fullLines(), "\n"))
+
+	for i := range 5 {
+		assert.Contains(t, page, fmt.Sprintf("http://localhost/v1.44/images/app:%d", i), "every request is on the page")
+	}
+}

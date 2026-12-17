@@ -52,16 +52,6 @@ func disposalWord(d core.Disposal) string {
 	}
 }
 
-// ruleDisposal is how the entries of a rule go: a rule of another
-// program's entries without a command only lists them.
-func ruleDisposal(r core.Rule) string {
-	if r.Disposal == core.DisposalCommand && r.Command == nil {
-		return i18n.T("cli.commands.listed")
-	}
-
-	return disposalWord(r.Disposal)
-}
-
 // planLine is one line of a plan or a run: what happens, the size, the
 // rule, the path and a remark.
 func planLine(action, size, rule, path, remark string) string {

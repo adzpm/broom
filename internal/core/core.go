@@ -386,10 +386,11 @@ type Finding struct {
 
 // OnDisk reports whether the finding is an entry on disk, which the
 // engine moves or removes itself, rather than something another
-// program removes by its own command (DisposalCommand). The Path of
-// such a finding names it for broom alone: "docker:image/sha256:...".
+// program keeps: one its own command removes (DisposalCommand), or one
+// only listed under a name broom gives it. The Path of such a finding
+// names it for broom alone: "docker:image/sha256:...", not a path.
 func (f Finding) OnDisk() bool {
-	return f.Disposal != DisposalCommand
+	return f.Disposal != DisposalCommand && strings.HasPrefix(f.Path, "/")
 }
 
 // Label returns the name to show for the finding.

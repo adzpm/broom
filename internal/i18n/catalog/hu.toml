@@ -1839,7 +1839,6 @@ full_heading = "Minden, ami törlődik, teljes egészében"
 would_run = "futna"
 ran = "lefutott"
 disposal = "parancs"
-listed = "csak lista"
 stayed = "marad"
 stayed_more.one = "és még 1 marad"
 stayed_more.other = "és még {count} marad"
@@ -1885,10 +1884,8 @@ simulator_runtimes_description = "A szimulátorok futtatókörnyezetei, egyenké
 simulator_runtimes_caution = "A simctl runtime delete leállítja a futtatókörnyezetet használó szimulátorokat, az Xcode pedig újra letölti, ha szükség van rá (Beállítások, Összetevők). A futtatókörnyezet nem kerül a Kukába."
 
 [data.badge.containers]
-shown_only = "csak listázva"
 not_running = "nem fut"
 booted = "elindítva"
-needs_admin = "admin kell"
 not_asked = "nem kérdezett"
 
 [data.note.containers]

@@ -1840,7 +1840,6 @@ full_heading = "Tout ce qui part, en entier"
 would_run = "serait lancé"
 ran = "lancé"
 disposal = "commande"
-listed = "affiché"
 stayed = "reste"
 stayed_more.one = "et 1 autre reste"
 stayed_more.other = "et {count} autres restent"
@@ -1886,10 +1885,8 @@ simulator_runtimes_description = "Runtimes des simulateurs, plusieurs gigaoctets
 simulator_runtimes_caution = "simctl runtime delete éteint les simulateurs qui utilisent un runtime, et Xcode le télécharge de nouveau quand il en a besoin (Réglages, Composants). Un runtime ne va pas dans la Corbeille."
 
 [data.badge.containers]
-shown_only = "affiché seul"
 not_running = "arrêté"
 booted = "démarré"
-needs_admin = "admin requis"
 not_asked = "non interrogé"
 
 [data.note.containers]

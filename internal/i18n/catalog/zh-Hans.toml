@@ -1716,7 +1716,6 @@ full_heading = "将删除的全部内容"
 would_run = "将运行"
 ran = "已运行"
 disposal = "命令"
-listed = "仅列出"
 stayed = "保留"
 stayed_more.other = "另有 {count} 项保留"
 
@@ -1759,10 +1758,8 @@ simulator_runtimes_description = "模拟器的运行时，每个数 GB。broom �
 simulator_runtimes_caution = "simctl runtime delete 会关闭使用该运行时的模拟器，需要时 Xcode 会重新下载（设置，组件）。运行时不会进入废纸篓。"
 
 [data.badge.containers]
-shown_only = "仅列出"
 not_running = "未运行"
 booted = "已启动"
-needs_admin = "需管理员"
 not_asked = "未询问"
 
 [data.note.containers]

@@ -1839,7 +1839,6 @@ full_heading = "Όλα όσα φεύγουν, ολόκληρα"
 would_run = "θα εκτελεστεί"
 ran = "εκτελέστηκε"
 disposal = "εντολή"
-listed = "μόνο λίστα"
 stayed = "μένει"
 stayed_more.one = "και 1 ακόμη μένει"
 stayed_more.other = "και {count} ακόμη μένουν"
@@ -1885,10 +1884,8 @@ simulator_runtimes_description = "Περιβάλλοντα εκτέλεσης τ
 simulator_runtimes_caution = "Το simctl runtime delete κλείνει τους προσομοιωτές που χρησιμοποιούν ένα περιβάλλον εκτέλεσης, και το Xcode το κατεβάζει ξανά όταν χρειαστεί (Ρυθμίσεις, Στοιχεία). Ένα περιβάλλον εκτέλεσης δεν πηγαίνει στον Κάδο."
 
 [data.badge.containers]
-shown_only = "μόνο προβολή"
 not_running = "ανενεργό"
 booted = "ενεργή"
-needs_admin = "θέλει διαχειρ."
 not_asked = "δεν ρωτήθηκε"
 
 [data.note.containers]

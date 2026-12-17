@@ -350,9 +350,7 @@ func (f *Flow) riskLabel(rule core.Rule, risk core.Risk) string {
 // or that they stay, for a rule the engine never executes.
 func fate(rule core.Rule, d core.Disposal) string {
 	switch {
-	// A rule of commands without one only lists: nothing removes its
-	// entries.
-	case rule.RequiresAdmin, rule.Disposal == core.DisposalCommand && rule.Command == nil:
+	case rule.RequiresAdmin:
 		return i18n.T("flow.fate_not_removed")
 	case rule.Disposal == core.DisposalNone:
 		return i18n.T("flow.fate_listed")

@@ -29,11 +29,11 @@ var machines = map[string]core.Disposal{
 	ruleDockerCache:      core.DisposalCommand,
 	ruleDockerDangling:   core.DisposalCommand,
 	ruleDockerImages:     core.DisposalCommand,
-	ruleDockerContainers: core.DisposalCommand,
-	ruleDockerVolumes:    core.DisposalCommand,
+	ruleDockerContainers: core.DisposalNone,
+	ruleDockerVolumes:    core.DisposalNone,
 	ruleSimUnavailable:   core.DisposalTrash,
 	ruleSimDevices:       core.DisposalTrash,
-	ruleSimRuntimes:      core.DisposalCommand,
+	ruleSimRuntimes:      core.DisposalNone,
 }
 
 const (
@@ -276,7 +276,7 @@ func TestDockerIsListedAndOnlyWhatABuildMakesAgainIsPreselected(t *testing.T) {
 	}
 
 	volume := byPath(t, findings, dockerVolume+"old-cache")
-	assert.Equal(t, staysListed, volume.Stays)
+	assert.Equal(t, stayListed, volume.Stays)
 	assert.Contains(t, volume.Note, "docker volume rm old-cache")
 	assert.Empty(t, found[ruleDockerContainers], "a running container is not listed")
 
@@ -435,7 +435,7 @@ func TestStoppedContainersAndVolumesAreOnlyListed(t *testing.T) {
 	findings := run(t, e, config.Config{})
 
 	stopped := byPath(t, findings, dockerContainer+"bb22")
-	assert.Equal(t, staysListed, stopped.Stays)
+	assert.Equal(t, stayListed, stopped.Stays)
 	assert.False(t, stopped.Preselected())
 	assert.Contains(t, stopped.Note, "docker container rm bb22")
 
@@ -446,7 +446,7 @@ func TestStoppedContainersAndVolumesAreOnlyListed(t *testing.T) {
 	// Asked for anyway, the engine refuses them: no rule removes them.
 	for _, it := range itemsOf(e, findings) {
 		if it.Finding.Stays != "" && strings.HasPrefix(it.Finding.Path, "docker:") {
-			require.ErrorIs(t, safedelete.New(e).Plan([]safedelete.Item{it})[0].Err, safedelete.ErrNoCommand)
+			require.ErrorIs(t, safedelete.New(e).Plan([]safedelete.Item{it})[0].Err, safedelete.ErrBadDisposal)
 		}
 	}
 }
@@ -460,7 +460,7 @@ func TestAnImageOfAnOddTagIsHeldBack(t *testing.T) {
 	e, _ := machinesWithSim(t, d)
 
 	odd := byPath(t, run(t, e, config.Config{}), dockerImage+imgTagged)
-	assert.Equal(t, staysListed, odd.Stays)
+	assert.Equal(t, stayListed, odd.Stays)
 	assert.False(t, odd.Preselected())
 
 	results := execute(t, e, odd)
@@ -746,11 +746,11 @@ func TestSimulatorDevicesAndRuntimesAreReadFromDisk(t *testing.T) {
 	}
 
 	used := byPath(t, findings, runtimePath+imgRuntimeUsed)
-	assert.Equal(t, staysInUse, used.Stays)
+	assert.Equal(t, stayListed, used.Stays)
 	assert.Contains(t, used.Note, "Used by iPad Air, iPhone 16 Pro, iPhone SE.")
 
 	unused := byPath(t, findings, runtimePath+imgRuntimeUnused)
-	assert.Equal(t, staysListed, unused.Stays, "broom does not remove a runtime")
+	assert.Equal(t, stayListed, unused.Stays, "broom does not remove a runtime")
 	assert.Equal(t, "iOS 17.5 (21F79)", unused.Name)
 	assert.Contains(t, unused.Note, "No device of the default set uses it")
 	assert.Contains(t, unused.Note, "xcrun simctl runtime delete "+imgRuntimeUnused)
@@ -764,7 +764,7 @@ func TestSimulatorDevicesAndRuntimesAreReadFromDisk(t *testing.T) {
 		}
 	}
 
-	require.ErrorIs(t, safedelete.New(e).Plan(itemsOf(e, []core.Finding{unused}))[0].Err, safedelete.ErrNoCommand)
+	require.ErrorIs(t, safedelete.New(e).Plan(itemsOf(e, []core.Finding{unused}))[0].Err, safedelete.ErrBadDisposal)
 }
 
 // Settings only add protection: an excluded device, and one whose
@@ -829,7 +829,7 @@ func TestADeviceOfUnknownStateIsHeldBackByTheScan(t *testing.T) {
 	writeDevice(t, e, devPhone, "iPhone 16 Pro", ios18, "") // no state
 
 	device := byPath(t, run(t, e, config.Config{}), e.HomePath(filepath.FromSlash(devicesDir), devPhone))
-	assert.Equal(t, staysListed, device.Stays)
+	assert.Equal(t, stayListed, device.Stays)
 	assert.Contains(t, device.Note, "does not say whether it runs")
 	assert.False(t, device.Preselected())
 }
@@ -985,7 +985,7 @@ func TestARuntimeInstalledTheOldWayNeedsAnAdministrator(t *testing.T) {
 	findings := run(t, e, config.Config{})
 	old := byPath(t, findings, bundle)
 
-	assert.Equal(t, staysAdmin, old.Stays)
+	assert.Equal(t, stayListed, old.Stays)
 	assert.Contains(t, old.Note, "sudo rm -rf '"+bundle+"'")
 	assert.Contains(t, old.Note, "Used by iPhone 14.")
 	assert.Equal(t, ruleSimDevices, byPath(t, findings, e.HomePath(filepath.FromSlash(devicesDir), devGone)).RuleID,

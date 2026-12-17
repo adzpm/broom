@@ -1840,7 +1840,6 @@ full_heading = "Alles wat verdwijnt, volledig"
 would_run = "uitvoeren"
 ran = "uitgevoerd"
 disposal = "opdracht"
-listed = "alleen lijst"
 stayed = "blijft"
 stayed_more.one = "en nog 1 blijft"
 stayed_more.other = "en nog {count} blijven"
@@ -1886,10 +1885,8 @@ simulator_runtimes_description = "Runtimes van de simulators, elk enkele gigabyt
 simulator_runtimes_caution = "simctl runtime delete zet de simulators uit die een runtime gebruiken, en Xcode haalt hem opnieuw als die nodig is (Instellingen, Componenten). Een runtime gaat niet naar de Prullenmand."
 
 [data.badge.containers]
-shown_only = "alleen getoond"
 not_running = "draait niet"
 booted = "gestart"
-needs_admin = "admin nodig"
 not_asked = "niet gevraagd"
 
 [data.note.containers]

@@ -1717,7 +1717,6 @@ full_heading = "삭제되는 모든 것, 전체"
 would_run = "실행 예정"
 ran = "실행됨"
 disposal = "명령"
-listed = "목록만"
 stayed = "남음"
 stayed_more.other = "그리고 {count}개 더 남음"
 
@@ -1760,10 +1759,8 @@ simulator_runtimes_description = "시뮬레이터 런타임으로 각각 수 GB�
 simulator_runtimes_caution = "simctl runtime delete는 해당 런타임을 쓰는 시뮬레이터를 종료하며, Xcode는 필요할 때 런타임을 다시 받습니다(설정, 구성 요소). 런타임은 휴지통으로 가지 않습니다."
 
 [data.badge.containers]
-shown_only = "표시만"
 not_running = "실행 안 됨"
 booted = "부팅됨"
-needs_admin = "관리자 필요"
 not_asked = "묻지 않음"
 
 [data.note.containers]

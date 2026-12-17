@@ -1,7 +1,7 @@
 
    BROOM  · ARTIK TEMİZLİĞİ                0,0 SN'DE TARANDI ·  KORUMALI ALAN
 
-  ◧ ▾ Geliştirici                                              6 öğe    4,5 GB
+  ◧ ▾ Geliştirici                                              4 öğe    4,2 GB
   ◼   ▾ Docker derleme önbelleği                               1 öğe    3,3 GB
   ◼       Kayıtlar: 6                                                   3,3 GB
   ◼   ▾ Sahipsiz Docker imajları                               1 öğe    301 MB
@@ -9,7 +9,7 @@
   ◻   ▾ Kullanılmayan Docker imajları               DİKKAT     2 öğe    652 MB
   ◻       myapp:1.2, myapp:old · 2026-10-01                             512 MB
   ◻       node:20-alpine · 2026-11-02                                   140 MB
-  ◻   ▾ Durdurulmuş Docker konteynerleri            DİKKAT     1 öğe     24 MB
+  ◻   ▾ Durdurulmuş Docker konteyner…  YALNIZCA LİSTELENDİ     0 öğe    0 bayt
 ────────────────────────────────────────────────────────────────────────────────
   Docker derleme önbelleği · güvenli · kendi programı kaldırır
   docker:build-cache
@@ -18,7 +18,7 @@
   http://localhost/v1.44/build/prune
     180 MB  b7f2h9d4s1l6j8g3a5e0u2o4i  [3/4] COPY . .
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 3,7 GB   SEÇİLEN 23 / 51   filtre: docker (esc temizler)
+   ≈ 3,7 GB   SEÇİLEN 23 / 47   filtre: docker (esc temizler)
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

@@ -31,6 +31,27 @@ type findingJSON struct {
 	Stays string `json:"stays,omitempty"`
 	// Selected tells whether clean without --rule would take the finding.
 	Selected bool `json:"selected"`
+	// Parts are what an entry another program keeps is made of, each
+	// named in its commands: the records of the build cache, the
+	// references of an image.
+	Parts []partJSON `json:"parts,omitempty"`
+}
+
+// partJSON is one part of an entry.
+type partJSON struct {
+	ID   string `json:"id"`
+	Name string `json:"name,omitempty"`
+	Size int64  `json:"size,omitempty"`
+}
+
+// partsJSON are the parts of a finding, for the JSON output.
+func partsJSON(f core.Finding) []partJSON {
+	out := make([]partJSON, 0, len(f.Parts))
+	for _, p := range f.Parts {
+		out = append(out, partJSON{ID: p.ID, Name: p.Name, Size: p.Size})
+	}
+
+	return out
 }
 
 // scanJSON is the JSON output of scan.
@@ -188,6 +209,7 @@ func (a *App) scanJSON(s session, findings []core.Finding, rules map[string]core
 			Module: f.Module, Rule: f.RuleID, Category: rules[f.RuleID].Category, Path: f.Path,
 			Size: f.Size, Files: f.Files, Risk: string(f.Risk), Disposal: string(f.Disposal),
 			Access: access, RunningApp: f.RunningApp, Note: f.Note, Stays: f.Stays, Selected: taken[f.Path],
+			Parts: partsJSON(f),
 		})
 
 		// What a rule only lists counts toward no total (see scanText).
@@ -389,7 +411,7 @@ func (a *App) Rules(_ context.Context, cmd *cli.Command) error {
 		}
 
 		fmt.Fprintf(a.out, "  %-24s %s %s %s%s\n", r.ID, pad(riskWord(r), riskColumn),
-			pad(ruleDisposal(r), disposalColumn), core.OneLine(i18n.Text(r.Title)), state)
+			pad(disposalWord(r.Disposal), disposalColumn), core.OneLine(i18n.Text(r.Title)), state)
 
 		if r.Risk == core.RiskCaution {
 			fmt.Fprintf(a.out, "  %-24s %s %s %s\n", "", pad("", riskColumn), pad("", disposalColumn),

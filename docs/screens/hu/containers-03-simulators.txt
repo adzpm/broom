@@ -12,13 +12,13 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   Fejlesztés
-  25 elem, 4,6 GB, 20 szabályban
+  21 elem, 4,3 GB, 20 szabályban
 
 
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 3,7 GB   KIJELÖLVE: 23 / 51   szűrő: simulator (esc törli)
+   ≈ 3,7 GB   KIJELÖLVE: 23 / 47   szűrő: simulator (esc törli)
 
    space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 
