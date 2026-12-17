@@ -86,7 +86,7 @@ func (b *builder) ollama() {
 	}
 
 	dir = orHome(b.env, dir, ".ollama", "models")
-	store := &ollamaStore{dir: dir}
+	store := &ollamaStore{dir: dir, home: b.env.Home}
 
 	s.list = store.list
 	s.fill = store.fill
@@ -99,6 +99,11 @@ func (b *builder) ollama() {
 // ollamaStore is what a scan learned of one models folder of Ollama.
 type ollamaStore struct {
 	dir string
+	// home is where the way to dir is checked from: a link on the way
+	// (~/.ollama/models moved to another disk and linked back) is not
+	// followed. Empty when the store is read again by a guard, whose
+	// files the engine checks itself.
+	home string
 
 	// layers lists the layers each manifest names, by path; users the
 	// manifests that name each layer.
@@ -113,7 +118,7 @@ type ollamaStore struct {
 // measured: whether a layer is shared is a question about all of them.
 func (o *ollamaStore) list(s *spec) []candidate {
 	manifests := filepath.Join(o.dir, ollamaManifests)
-	if !isDir(manifests) {
+	if !isDir(manifests) || (o.home != "" && !realDir(o.home, manifests)) {
 		return nil
 	}
 

@@ -807,3 +807,14 @@ func TestWhatTheNewRulesSayIsTranslated(t *testing.T) {
 func withoutNames(s string) string {
 	return regexp.MustCompile(`broom|Ollama|CACHEDIR\.TAG|[A-Z_]+=\S+|\d{4}-\d{2}-\d{2}`).ReplaceAllString(s, "")
 }
+
+// A models folder of Ollama that is a link (moved to another disk and
+// linked back) is not followed.
+func TestOllamaThroughALinkIsNotFollowed(t *testing.T) {
+	e := envtest.New(t)
+	elsewhere := filepath.Join(e.Root, "Volumes", "External", "models")
+	newOllama(t, elsewhere)
+	envtest.Symlink(t, elsewhere, e.HomePath(".ollama", "models"))
+
+	assert.Empty(t, ofRule(run(t, e, config.Config{}), ruleOllama))
+}
