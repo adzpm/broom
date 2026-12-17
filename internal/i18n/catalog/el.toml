@@ -114,6 +114,7 @@ yes_run = "ναι, εκτέλεση"
 volume = "τόμος"
 remove_selected = "αφαίρεση επιλεγμένων"
 yes_remove = "ναι, αφαίρεση"
+stop_the_rest = "διακοπή υπολοίπων"
 
 [cli]
 warning = "Προειδοποίηση: {text}"

@@ -113,6 +113,7 @@ yes_run = "ใช่ ดำเนินการ"
 volume = "ดิสก์โวลุ่ม"
 remove_selected = "ลบที่เลือก"
 yes_remove = "ใช่ ลบ"
+stop_the_rest = "หยุดส่วนที่เหลือ"
 
 [cli]
 warning = "คำเตือน: {text}"

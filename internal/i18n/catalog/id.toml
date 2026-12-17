@@ -113,6 +113,7 @@ yes_run = "ya, jalankan"
 volume = "volume"
 remove_selected = "hapus yang dipilih"
 yes_remove = "ya, hapus"
+stop_the_rest = "hentikan sisanya"
 
 [cli]
 warning = "Peringatan: {text}"

@@ -115,6 +115,7 @@ yes_run = "sì, esegui"
 volume = "volume"
 remove_selected = "rimuovi selezionati"
 yes_remove = "sì, rimuovi"
+stop_the_rest = "ferma il resto"
 
 [cli]
 warning = "Avviso: {text}"

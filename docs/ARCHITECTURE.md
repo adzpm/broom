@@ -1089,7 +1089,11 @@ a launchctl command, in the disk usage module (`snapremove.go`):
   `context.WithoutCancel` at the call, `SysProcAttr{Setpgid: true}`,
   `time.After` of a constant of at least ten minutes, no `Kill` or
   `Signal`). broom handles SIGINT, SIGTERM and SIGHUP alike, so the
-  outcome is written; the wait is said on both routes.
+  outcome is written: on the command line `Execute` returns before broom
+  does; in the interface the work holds the program open (`ui.Hold`),
+  and `cli.Interface` calls `ui.StopAndWait` once the program has ended,
+  however it ended, which stops what would come after the command in
+  hand and waits for it. The wait is said on both routes.
 - **What is gone is what is no longer listed.** After the commands the
   snapshots of each one's own volume are listed again (before them,
   every mounted volume must answer), and that, not tmutil's exit status,

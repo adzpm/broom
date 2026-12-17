@@ -115,6 +115,7 @@ yes_run = "ja, kör"
 volume = "volym"
 remove_selected = "ta bort valda"
 yes_remove = "ja, ta bort"
+stop_the_rest = "stoppa resten"
 
 [cli]
 warning = "Varning: {text}"

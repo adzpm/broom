@@ -4,9 +4,12 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 	"testing"
+	"time"
 
+	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -219,6 +222,9 @@ func TestTheInterfaceSaysTheCommandIsLetFinish(t *testing.T) {
 		}
 		f.progress.set(0, 1, "")
 
+		// The hint says what the key does: it stops what comes after.
+		assert.Equal(t, "stop the rest", f.Keys()[0][0].Help().Desc)
+
 		view := flat(ansi.Strip(f.View(80, 24)))
 		assert.Contains(t, view, "Once started it is let finish", k)
 
@@ -274,4 +280,70 @@ func TestRAsksMacOSAgainOnTheVolumePage(t *testing.T) {
 	x.run(x.keys("r"))
 	assert.NotContains(t, x.page(), "14 Dec 2026 11:05")
 	assert.Contains(t, x.page(), "14 Dec 2026 10:05")
+}
+
+// When the interface ends during a removal (the terminal closed, a
+// signal), the command that runs is let finish and its outcome written
+// to the log before broom exits; nothing runs after it.
+func TestTheInterfaceEndingLetsTheCommandFinishAndWritesItsOutcome(t *testing.T) {
+	started, proceed := make(chan struct{}), make(chan struct{})
+
+	mac := newFakeMac()
+	mac.answer = func(date string) (Output, error) {
+		close(started)
+		<-proceed
+
+		mac.volumes[dataMount] = slices.DeleteFunc(mac.volumes[dataMount], func(s [2]string) bool {
+			return s[0] == timeMachinePrefix+date+timeMachineSuffix
+		})
+
+		return Output{Stdout: "Deleted local snapshot '" + date + "'\n"}, nil
+	}
+
+	w := workOn(t, mac, config.Config{})
+	listed := snapshotsOfMac(t, w)
+	plans := w.Plan(context.Background(), []Snapshot{named(t, listed, tmOld), named(t, listed, tmNew)})
+
+	theme := ui.NewTheme(true)
+	f := &snapFlow{
+		deps: ui.Deps{Env: w.env}, theme: theme, keys: newSnapKeys(), spin: ui.NewSpinner(theme),
+		work: w, plans: plans, progress: &snapProgress{},
+	}
+
+	batch, ok := f.start()().(tea.BatchMsg)
+	require.True(t, ok)
+
+	for _, cmd := range batch {
+		go cmd()
+	}
+
+	<-started
+
+	ended := make(chan struct{})
+
+	go func() {
+		ui.StopAndWait() // what the interface does when it ends, however it ends
+		close(ended)
+	}()
+
+	select {
+	case <-ended:
+		t.Fatal("the interface ended before the command that runs")
+	case <-time.After(100 * time.Millisecond):
+	}
+
+	close(proceed)
+
+	select {
+	case <-ended:
+	case <-time.After(5 * time.Second):
+		t.Fatal("the interface never ended")
+	}
+
+	log, err := os.ReadFile(safedelete.LogPath(w.env))
+	require.NoError(t, err)
+	assert.Equal(t, 1, strings.Count(string(log), `"event":"state-start"`))
+	assert.Equal(t, 1, strings.Count(string(log), `"event":"state-done"`), "the outcome is written")
+	assert.Contains(t, string(log), `"result":"applied"`)
+	assert.Equal(t, []string{dateOld}, mac.asked, "nothing runs after it")
 }

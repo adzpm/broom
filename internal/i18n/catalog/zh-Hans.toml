@@ -113,6 +113,7 @@ yes_run = "是，运行"
 volume = "宗卷"
 remove_selected = "删除所选"
 yes_remove = "是，删除"
+stop_the_rest = "停止其余"
 
 [cli]
 warning = "警告：{text}"

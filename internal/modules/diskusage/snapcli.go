@@ -100,9 +100,15 @@ func removeSnapshots(ctx context.Context, w snapshotWork, req module.SnapshotReq
 
 // interrupts delivers the signals that would stop broom while commands
 // run: a variable for tests.
-var interrupts = func() (<-chan os.Signal, func()) {
+var interrupts = announceInterrupts
+
+// announced are the signals on which the command line says again that
+// the command that runs is let finish: the ones that end broom.
+var announced = []os.Signal{os.Interrupt, syscall.SIGTERM, syscall.SIGHUP}
+
+func announceInterrupts() (<-chan os.Signal, func()) {
 	ch := make(chan os.Signal, 1)
-	signal.Notify(ch, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
+	signal.Notify(ch, announced...)
 
 	return ch, func() { signal.Stop(ch) }
 }

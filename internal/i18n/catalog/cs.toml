@@ -117,6 +117,7 @@ yes_run = "ano, spustit"
 volume = "svazek"
 remove_selected = "odstranit vybrané"
 yes_remove = "ano, odstranit"
+stop_the_rest = "zastavit zbytek"
 
 [cli]
 warning = "Varování: {text}"

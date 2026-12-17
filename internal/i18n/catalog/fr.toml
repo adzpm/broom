@@ -115,6 +115,7 @@ yes_run = "oui, exécuter"
 volume = "volume"
 remove_selected = "supprimer la sélection"
 yes_remove = "oui, supprimer"
+stop_the_rest = "arrêter la suite"
 
 [cli]
 warning = "Avertissement : {text}"

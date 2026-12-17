@@ -68,7 +68,7 @@ func newSnapKeys() snapKeys {
 		Decline: key.NewBinding(key.WithKeys("n", "esc", "enter"), key.WithHelp("n/esc", i18n.T("keys.go_back"))),
 		// During a removal, esc, q and Ctrl-C all say that the command
 		// that runs is let finish, and stop what would come after it.
-		Stop: key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop"))),
+		Stop: key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop_the_rest"))),
 		Done: key.NewBinding(key.WithKeys("enter", "esc"), key.WithHelp("enter", i18n.T("keys.back"))),
 		Back: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
 
@@ -334,6 +334,11 @@ func (f *snapFlow) start() tea.Cmd {
 	prog.set(0, len(todo), "")
 
 	return tea.Batch(ui.SpinnerTick(f.spin), f.tick(), func() tea.Msg {
+		// The program waits for this before it exits, and its end stops
+		// only what would come after the command in hand.
+		release := ui.Hold(cancel)
+		defer release()
+
 		journal, err := safedelete.OpenStateLog(e)
 		if err != nil {
 			return snapDoneMsg{run: run, err: err}

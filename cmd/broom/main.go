@@ -25,11 +25,7 @@ func main() {
 	root := cli.New().Root()
 	root.Version = resolveVersion(version, debug.ReadBuildInfo)
 
-	// An interrupt cancels the context: a running clean finishes the
-	// entry in hand, logs the rest as canceled, and stops.
-	// A closed terminal (SIGHUP) is handled as Ctrl-C and SIGTERM are:
-	// what runs is let finish and its outcome written.
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
+	ctx, stop := stopContext()
 
 	err := root.Run(ctx, os.Args)
 
@@ -41,6 +37,18 @@ func main() {
 		fmt.Fprintln(core.TextWriter(os.Stderr), i18n.T("cli.error", "text", i18n.Text(err.Error())))
 		os.Exit(1)
 	}
+}
+
+// stopSignals end a run. An interrupt cancels the context: a running
+// clean finishes the entry in hand, logs the rest as canceled, and
+// stops. A closed terminal (SIGHUP) is handled as Ctrl-C and SIGTERM
+// are: what runs is let finish and its outcome written.
+var stopSignals = []os.Signal{os.Interrupt, syscall.SIGTERM, syscall.SIGHUP}
+
+// stopContext is canceled by the first of stopSignals; none of them
+// ends the process by itself.
+func stopContext() (context.Context, context.CancelFunc) {
+	return signal.NotifyContext(context.Background(), stopSignals...)
 }
 
 // resolveVersion prefers the stamped version and falls back to the

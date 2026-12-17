@@ -116,6 +116,7 @@ yes_run = "da, rulează"
 volume = "volum"
 remove_selected = "șterge selectate"
 yes_remove = "da, șterge"
+stop_the_rest = "oprește restul"
 
 [cli]
 warning = "Avertisment: {text}"

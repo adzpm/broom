@@ -115,6 +115,7 @@ yes_run = "sim, executar"
 volume = "volume"
 remove_selected = "remover marcados"
 yes_remove = "sim, remover"
+stop_the_rest = "parar o resto"
 
 [cli]
 warning = "Aviso: {text}"

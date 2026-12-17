@@ -114,6 +114,7 @@ yes_run = "हाँ, चलाएँ"
 volume = "वॉल्यूम"
 remove_selected = "चुने हटाएँ"
 yes_remove = "हाँ, हटाएँ"
+stop_the_rest = "बाकी रोकें"
 
 [cli]
 warning = "चेतावनी: {text}"

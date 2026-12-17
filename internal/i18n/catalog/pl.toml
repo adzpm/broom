@@ -117,6 +117,7 @@ yes_run = "tak, uruchom"
 volume = "wolumin"
 remove_selected = "usuń zaznaczone"
 yes_remove = "tak, usuń"
+stop_the_rest = "zatrzymaj resztę"
 
 [cli]
 warning = "Ostrzeżenie: {text}"

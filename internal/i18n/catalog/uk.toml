@@ -116,6 +116,7 @@ yes_run = "так, виконати"
 volume = "том"
 remove_selected = "видалити вибране"
 yes_remove = "так, видалити"
+stop_the_rest = "зупинити решту"
 
 [cli]
 warning = "Увага: {text}"

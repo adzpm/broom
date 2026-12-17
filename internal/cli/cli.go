@@ -322,6 +322,10 @@ func (a *App) Interface(ctx context.Context, cmd *cli.Command) error {
 
 	_, err = tea.NewProgram(app, tea.WithContext(ctx)).Run()
 
+	// However the interface ended (the terminal closed, a signal), a
+	// command that has started is let finish and its outcome written.
+	ui.StopAndWait()
+
 	return err
 }
 

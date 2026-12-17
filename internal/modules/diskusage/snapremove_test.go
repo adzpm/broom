@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"syscall"
 	"testing"
 	"time"
 
@@ -1041,4 +1042,24 @@ func TestAVolumeKeepsItsSnapshotsWhenItsMountPointIsExcluded(t *testing.T) {
 	assert.True(t, volumeExcluded(config.Config{Exclude: []string{external}}, external))
 	assert.True(t, volumeExcluded(config.Config{Exclude: []string{"/Volumes"}}, external))
 	assert.False(t, volumeExcluded(config.Config{Exclude: []string{external + "/Photos"}}, external))
+}
+
+// The command line says the wait again on every signal that ends broom,
+// a closed terminal's SIGHUP included; none of them ends the process by
+// itself while commands run (if one did, this test binary would die).
+func TestEverySignalThatEndsBroomIsAnnounced(t *testing.T) {
+	for _, sig := range []syscall.Signal{syscall.SIGHUP, syscall.SIGTERM, syscall.SIGINT} {
+		signals, stop := announceInterrupts()
+
+		require.NoError(t, syscall.Kill(os.Getpid(), sig))
+
+		select {
+		case got := <-signals:
+			assert.Equal(t, sig, got)
+		case <-time.After(5 * time.Second):
+			t.Fatalf("%v was not announced", sig)
+		}
+
+		stop()
+	}
 }

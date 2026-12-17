@@ -114,6 +114,7 @@ yes_run = "はい、実行"
 volume = "ボリューム"
 remove_selected = "選択を削除"
 yes_remove = "はい、削除"
+stop_the_rest = "残りを中止"
 
 [cli]
 warning = "警告: {text}"

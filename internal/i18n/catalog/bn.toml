@@ -114,6 +114,7 @@ yes_run = "হ্যাঁ, চালান"
 volume = "ভলিউম"
 remove_selected = "নির্বাচিত সরান"
 yes_remove = "হ্যাঁ, সরান"
+stop_the_rest = "বাকিটা থামান"
 
 [cli]
 warning = "সতর্কতা: {text}"

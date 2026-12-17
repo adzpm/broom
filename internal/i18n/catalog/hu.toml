@@ -114,6 +114,7 @@ yes_run = "igen, futtatás"
 volume = "kötet"
 remove_selected = "kijelöltek törlése"
 yes_remove = "igen, törlés"
+stop_the_rest = "többi leállítása"
 
 [cli]
 warning = "Figyelem: {text}"

@@ -114,6 +114,7 @@ yes_run = "예, 실행"
 volume = "볼륨"
 remove_selected = "선택 항목 삭제"
 yes_remove = "예, 삭제"
+stop_the_rest = "나머지 중지"
 
 [cli]
 warning = "경고: {text}"

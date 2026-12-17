@@ -114,6 +114,7 @@ yes_run = "evet, çalıştır"
 volume = "disk"
 remove_selected = "seçilenleri kaldır"
 yes_remove = "evet, kaldır"
+stop_the_rest = "kalanı durdur"
 
 [cli]
 warning = "Uyarı: {text}"

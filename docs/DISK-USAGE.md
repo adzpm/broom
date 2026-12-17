@@ -233,12 +233,15 @@ What is offered, and how it goes:
   return, so a tmutil stopped half way has usually removed it. tmutil
   runs in a process group of its own, which the Ctrl-C of the terminal
   does not reach; Ctrl-C, SIGTERM and a closed terminal (SIGHUP) stop
-  what would come after it, and broom waits for the outcome and writes
-  it; and broom waits for tmutil up to ten minutes, then leaves it
-  running rather than stop it. The wait is said: the command line
+  what would come after it, and broom, on the command line and in the
+  interface alike, waits for the outcome and writes it to the log before
+  it exits (the screen of the interface is gone then; the log has it);
+  and broom waits for tmutil up to ten minutes, then leaves it running
+  rather than stop it. The wait is said: the command line
   prints, before each command, that it runs and is let finish, and again
   on every Ctrl-C; in the interface the page of the removal says it, and
-  `esc`, `q` and Ctrl-C say that the command is being let finish.
+  `esc`, `q` and Ctrl-C (the key hint says "stop the rest") say that the
+  command is being let finish and stop only what would come after it.
 - Afterwards the snapshots are listed again, the volume of each alone
   (another disk attached or ejected meanwhile does not hide the answer),
   and what became of each is what the list says, whatever tmutil

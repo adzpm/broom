@@ -116,6 +116,7 @@ yes_run = "да, выполнить"
 volume = "том"
 remove_selected = "удалить выбранное"
 yes_remove = "да, удалить"
+stop_the_rest = "остановить остальное"
 
 [cli]
 warning = "Внимание: {text}"
