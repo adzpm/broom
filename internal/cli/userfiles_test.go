@@ -379,7 +379,10 @@ func TestOtherScansLeaveAccessTimesAlone(t *testing.T) {
 		{"scan", "--module", "uninstall"},
 		{"scan", "--module", "startup"},
 		{"scan", "--module", "artifacts"},
-		{"clean", "--module", "artifacts", "--dry-run", "--path", e.HomePath("Code", "app", "node_modules")},
+		// --include-running: where there is no lsof (Linux), every
+		// folder counts as possibly in use.
+		{"clean", "--module", "artifacts", "--dry-run", "--include-running", "--path",
+			e.HomePath("Code", "app", "node_modules")},
 		{"clean", "--dry-run"},
 		{"clean", "--module", "diskusage", "--dry-run", "--path", files[0]},
 		{"undo"},
