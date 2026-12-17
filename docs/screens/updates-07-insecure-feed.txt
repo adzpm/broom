@@ -1,8 +1,8 @@
 
    BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
 
-  APPLICATION             INSTALLED     AVAILABLE     SOURCE            STATUS
-  Zed                     0.165         0.170         Homebrew          UPDATE
+  APPLICATION           INSTALLED     AVAILABLE     SOURCE              STATUS
+  Zed                   0.165         0.170         Homebrew            UPDATE
 
 
 

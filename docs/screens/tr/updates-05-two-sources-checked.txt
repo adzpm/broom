@@ -2,7 +2,7 @@
    BROOM  · UYGULAMA GÜNCELLEMELERİ              11 UYGULAMA ·  KORUMALI ALAN
 
   UYGULAMA            YÜKLÜ         MEVCUT        KAYNAK                 DURUM
-  Example Viewer      1.0           1.2           Homebrew          GÜNCELLEME
+  Example Viewer      1.0           1.3           Sparkle           GÜNCELLEME
 
 
 

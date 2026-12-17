@@ -260,6 +260,7 @@ func tally(r *Report) string {
 
 	add(StatusUpdate, i18n.N("updates.updates", counts[StatusUpdate]))
 	add(StatusUpToDate, i18n.N("updates.count_up_to_date", counts[StatusUpToDate]))
+	add(StatusNoneKnown, i18n.N("updates.count_none_known", counts[StatusNoneKnown]))
 	add(StatusUnknown, i18n.N("updates.count_unknown", counts[StatusUnknown]))
 	add(StatusFailed, i18n.N("updates.count_failed", counts[StatusFailed]))
 	add(StatusNotChecked, i18n.N("updates.count_not_checked", counts[StatusNotChecked]))

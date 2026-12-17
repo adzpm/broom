@@ -100,6 +100,7 @@ func (s *screen) statusColumn() int {
 	for _, word := range []string{
 		i18n.T("updates.status_update"), i18n.T("updates.status_up_to_date"), i18n.T("updates.status_unknown"),
 		i18n.T("updates.status_failed"), i18n.T("updates.status_not_checked"), i18n.T("updates.status_insecure"),
+		i18n.T("updates.status_none_known"),
 	} {
 		widest = max(widest, ui.StringWidth(up(word)))
 	}
@@ -167,7 +168,7 @@ func (s *screen) badge(en *Entry) string {
 		return th.Label(word, th.Good)
 	case StatusFailed:
 		return th.Label(word, th.Warn)
-	case StatusNotChecked, StatusUnknown:
+	case StatusNotChecked, StatusUnknown, StatusNoneKnown:
 		return th.Label(word, th.Muted)
 	default:
 		return th.Label(word, th.Muted)

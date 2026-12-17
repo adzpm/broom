@@ -4,7 +4,7 @@
   APPLICAZIONE         INSTALLATA    DISPONIBILE   FONTE                 STATO
   Example              —             —             —               SCONOSCIUTO
   Example Editor       4.2.1         4.3.0         Sparkle       AGGIORNAMENTO
-  Example Viewer       1.0           1.2           Homebrew      AGGIORNAMENTO
+  Example Viewer       1.0           1.3           Sparkle       AGGIORNAMENTO
   Google Chrome        131.0         —             —               SCONOSCIUTO
   Locked Tool          3.1           —             —               SCONOSCIUTO
   Notes Plus           —             —             —               SCONOSCIUTO

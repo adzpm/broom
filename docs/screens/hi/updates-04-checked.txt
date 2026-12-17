@@ -4,7 +4,7 @@
   ऐप्लिकेशन                इंस्टॉल         उपलब्ध         स्रोत                स्थिति
   Example                —             —             —                   अज्ञात
   Example Editor         4.2.1         4.3.0         Sparkle              अपडेट
-  Example Viewer         1.0           1.2           Homebrew             अपडेट
+  Example Viewer         1.0           1.3           Sparkle              अपडेट
   Google Chrome          131.0         —             —                   अज्ञात
   Locked Tool            3.1           —             —                   अज्ञात
   Notes Plus             —             —             —                   अज्ञात

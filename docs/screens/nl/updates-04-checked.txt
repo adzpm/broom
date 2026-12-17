@@ -4,7 +4,7 @@
   PROGRAMMA          GEÏNSTALL.    BESCHIKBAAR   BRON                   STATUS
   Example            —             —             —                    ONBEKEND
   Example Editor     4.2.1         4.3.0         Sparkle                UPDATE
-  Example Viewer     1.0           1.2           Homebrew               UPDATE
+  Example Viewer     1.0           1.3           Sparkle                UPDATE
   Google Chrome      131.0         —             —                    ONBEKEND
   Locked Tool        3.1           —             —                    ONBEKEND
   Notes Plus         —             —             —                    ONBEKEND

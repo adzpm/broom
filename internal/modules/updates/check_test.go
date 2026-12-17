@@ -18,6 +18,7 @@ import (
 
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/i18n"
 )
 
 // errNoRoute is how a network that is not there fails.
@@ -484,4 +485,96 @@ func TestRedirects(t *testing.T) {
 
 	require.ErrorIs(t, failure(t.Context(), &url.Error{Err: ErrRedirects}), ErrRedirects)
 	require.ErrorIs(t, failure(t.Context(), errNoRoute), ErrUnreachable)
+}
+
+// Homebrew's data says what Homebrew offered on the day it was fetched.
+// Nothing newer in data older than a day is not "up to date": no update
+// was known as of that day, and the details say how to look again.
+func TestOldHomebrewDataIsNotUpToDate(t *testing.T) {
+	for _, c := range []struct {
+		age    time.Duration
+		status Status
+	}{
+		{maxDataAge - time.Hour, StatusUpToDate},
+		{maxDataAge - time.Second, StatusUpToDate},
+		{maxDataAge + time.Second, StatusNoneKnown},
+		{maxDataAge + time.Hour, StatusNoneKnown},
+	} {
+		e := envtest.New(t)
+		casks(t, e, `[{"token":"zed","version":"1.32.0"}]`, map[string]string{"zed": "1.32.0"})
+		dated(t, e, e.Now().Add(-c.age))
+
+		r := survey(e, []App{{Path: e.SysPath("Applications", "zed.app"), Name: "zed", Short: "1.32.0"}}, nil)
+		en := r.Entries[0]
+
+		assert.Equal(t, c.status, en.Status(), c.age)
+		assert.Equal(t, c.status == StatusNoneKnown, en.Answers[0].Stale, c.age)
+
+		if c.status == StatusNoneKnown {
+			assert.Contains(t, en.Answers[0].Note, "run brew update", c.age)
+			assert.Equal(t, "Homebrew (cask zed, data of "+i18n.Date(e.Now().Add(-c.age))+
+				"): 1.32.0 installed, no update known as of "+i18n.Date(e.Now().Add(-c.age)),
+				said(e, en.Answers[0], en.App))
+		} else {
+			assert.Empty(t, en.Answers[0].Note, c.age)
+		}
+	}
+}
+
+// An update that old data knows of is still an update.
+func TestOldHomebrewDataStillKnowsAnUpdate(t *testing.T) {
+	e := envtest.New(t)
+	casks(t, e, `[{"token":"zed","version":"1.33.0"}]`, map[string]string{"zed": "1.32.0"})
+	dated(t, e, e.Now().Add(-3*maxDataAge))
+
+	r := survey(e, []App{{Path: e.SysPath("Applications", "zed.app"), Name: "zed", Short: "1.32.0"}}, nil)
+	assert.Equal(t, StatusUpdate, r.Entries[0].Status())
+	assert.True(t, r.Entries[0].Answers[0].Stale)
+}
+
+// A fresh answer of a feed goes before old Homebrew data for the same
+// application, whichever source manages it; fresh Homebrew data stays
+// first.
+func TestAFreshFeedGoesBeforeOldHomebrewData(t *testing.T) {
+	feed := `<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel>
+<item><sparkle:version>1330</sparkle:version><sparkle:shortVersionString>1.33.0</sparkle:shortVersionString></item>
+</channel></rss>`
+
+	for _, c := range []struct {
+		age    time.Duration
+		source Source
+		status Status
+	}{
+		{maxDataAge + time.Hour, SourceSparkle, StatusUpdate},
+		{maxDataAge - time.Hour, SourceHomebrew, StatusUpToDate},
+	} {
+		e := envtest.New(t)
+		casks(t, e, `[{"token":"zed","version":"1.32.0"}]`, map[string]string{"zed": "1.32.0"})
+		dated(t, e, e.Now().Add(-c.age))
+
+		web := &fakeWeb{answers: map[string][]byte{"https://zed.example.com/appcast.xml": []byte(feed)}}
+		apps := []App{{
+			Path: e.SysPath("Applications", "zed.app"), Name: "zed", Short: "1.32.0", Build: "1320",
+			Feed: "https://zed.example.com/appcast.xml",
+		}}
+
+		r := survey(e, apps, nil)
+		en := r.Entries[0]
+		assert.Equal(t, SourceHomebrew, en.Source(), "before the check, Homebrew's is the only answer")
+
+		r.check(t.Context(), web, e.Now, nil)
+
+		assert.Equal(t, c.source, en.Source(), c.age)
+		assert.Equal(t, c.status, en.Status(), c.age)
+		assert.Equal(t, ManagedByHomebrew, en.Manager)
+		assert.Equal(t, "brew upgrade --cask zed", en.How(), "Homebrew still manages the copy")
+	}
+}
+
+// dated gives Homebrew's cask data the moment it was fetched.
+func dated(t *testing.T, e env.Env, at time.Time) {
+	t.Helper()
+
+	api := filepath.Join(e.HomePath("Library", "Caches", "Homebrew", "api"), "cask.jws.json")
+	require.NoError(t, os.Chtimes(api, at, at))
 }

@@ -1,9 +1,9 @@
 
    BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
 
-  APPLICATION             INSTALLED     AVAILABLE     SOURCE            STATUS
-  Notes Plus              —             —             —                UNKNOWN
-  Notes Plus              2.0           2.1           App Store         UPDATE
+  APPLICATION           INSTALLED     AVAILABLE     SOURCE              STATUS
+  Notes Plus            —             —             —                  UNKNOWN
+  Notes Plus            2.0           2.1           App Store           UPDATE
 
 
 

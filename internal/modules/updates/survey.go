@@ -58,7 +58,16 @@ const (
 	StatusUnknown    Status = "unknown"
 	StatusFailed     Status = "could_not_check"
 	StatusNotChecked Status = "not_checked"
+	// StatusNoneKnown is what Homebrew's data says when it offers
+	// nothing newer and is older than maxDataAge: no update was known
+	// on the day of that data, which says little about today.
+	StatusNoneKnown Status = "no_update_known"
 )
+
+// maxDataAge is how old Homebrew's data may be for its "nothing newer"
+// to read as up to date. Applications release within a day (Zed did,
+// the day after the data of the Mac this was built on).
+const maxDataAge = 24 * time.Hour
 
 // Manager is who keeps the installed copy up to date.
 type Manager string
@@ -95,6 +104,9 @@ type Answer struct {
 	// Greedy is set for a cask that updates itself, which brew upgrade
 	// leaves alone unless asked with --greedy.
 	Greedy bool
+	// Stale is set when Homebrew's data is older than maxDataAge, or of
+	// an unknown date.
+	Stale bool
 
 	// Address is what is asked online, Host the server asked, and
 	// Asked whether a check did ask it.
@@ -155,8 +167,10 @@ func (e *Entry) Available() string {
 func (e *Entry) How() string {
 	switch e.Manager {
 	case ManagedByHomebrew:
-		if a := e.primary(); a != nil && a.Command != "" {
-			return a.Command
+		for _, a := range e.Answers {
+			if a.Source == SourceHomebrew && a.Command != "" {
+				return a.Command
+			}
 		}
 	case ManagedByAppStore:
 		return howAppStore
@@ -172,15 +186,21 @@ func (e *Entry) How() string {
 
 // primary is the answer the list goes by: that of the source that
 // manages the installed copy, unless it could not tell (not asked yet,
-// not reachable, not comparable) and another source could.
+// not reachable, not comparable) and another source could. A fresh
+// answer, from a feed or the App Store, goes before one that rests on
+// old Homebrew data.
 func (e *Entry) primary() *Answer {
 	if len(e.Answers) == 0 {
 		return nil
 	}
 
-	for i := range e.Answers {
-		if s := e.Answers[i].Status; s == StatusUpdate || s == StatusUpToDate {
-			return &e.Answers[i]
+	for _, fresh := range []bool{true, false} {
+		for i := range e.Answers {
+			a := &e.Answers[i]
+			if s := a.Status; (s == StatusUpdate || s == StatusUpToDate || s == StatusNoneKnown) &&
+				(!fresh || !a.Stale) {
+				return a
+			}
 		}
 	}
 
@@ -206,6 +226,7 @@ const (
 	noteBrewOutside  = "Homebrew's record says {version}: the application was updated outside Homebrew."
 	noteBrewNewer    = "The application ({version}) is newer than Homebrew's data."
 	noteBrewSelf     = "The cask says the application updates itself."
+	noteBrewRefresh  = "Homebrew's data is more than a day old: run brew update, then look again."
 	noteFeedNoMatch  = "The feed numbers its versions in a way that cannot be compared with the installed one."
 	noteFeedNothing  = "The feed lists nothing this Mac can install."
 	noteNeedsSystem  = "{version} needs macOS {system}."
@@ -406,6 +427,7 @@ func brewAnswer(e env.Env, a App, rec *homebrew.Record, catalog *homebrew.Catalo
 	}
 
 	ans.Available, ans.Updated = offer.Version, offer.Updated
+	ans.Stale = offer.Updated.IsZero() || e.Now().Sub(offer.Updated) > maxDataAge
 
 	if offer.AutoUpdates {
 		ans.Greedy = true
@@ -422,6 +444,12 @@ func brewAnswer(e env.Env, a App, rec *homebrew.Record, catalog *homebrew.Catalo
 
 	if offer.AutoUpdates && ans.Note == "" {
 		ans.Note = noteBrewSelf
+	}
+
+	// Nothing newer in old data is not "up to date": it says so as of
+	// the day of the data, and how to look again.
+	if ans.Stale && ans.Status == StatusUpToDate {
+		ans.Status, ans.Note = StatusNoneKnown, joinNotes(ans.Note, noteBrewRefresh)
 	}
 
 	return ans
@@ -447,6 +475,15 @@ func brewStatus(offered, recorded, mine string, auto bool) (Status, string) {
 	default:
 		return StatusUpdate, ""
 	}
+}
+
+// joinNotes puts two notes one after the other.
+func joinNotes(first, second string) string {
+	if first == "" {
+		return second
+	}
+
+	return first + " " + second
 }
 
 // sparkleAnswer is the feed an application names, not asked yet.

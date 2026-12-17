@@ -3,7 +3,7 @@
 
   ПРОГРАММА             УСТАНОВЛЕНА   ДОСТУПНА      ИСТОЧНИК         СОСТОЯНИЕ
   Example Editor        4.2.1         4.3.0         Sparkle         ОБНОВЛЕНИЕ
-  Example Viewer        1.0           1.2           Homebrew        ОБНОВЛЕНИЕ
+  Example Viewer        1.0           1.3           Sparkle         ОБНОВЛЕНИЕ
   Notes Plus            2.0           2.1           App Store       ОБНОВЛЕНИЕ
   Zed                   0.165         0.170         Homebrew        ОБНОВЛЕНИЕ
   Example               —             —             —               НЕИЗВЕСТНО

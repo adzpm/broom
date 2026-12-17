@@ -470,7 +470,9 @@ func (s *screen) arrange() {
 var sourceOrder = []Source{SourceHomebrew, SourceAppStore, SourceSparkle, ""}
 
 // statusOrder puts what needs doing first.
-var statusOrder = []Status{StatusUpdate, StatusFailed, StatusNotChecked, StatusUnknown, StatusUpToDate}
+var statusOrder = []Status{
+	StatusUpdate, StatusFailed, StatusNotChecked, StatusUnknown, StatusNoneKnown, StatusUpToDate,
+}
 
 // less orders two applications by the current sort key. The list
 // arrives sorted by name, which breaks every tie.

@@ -1,18 +1,18 @@
 
    BROOM  · APPLICATION UPDATES                                                            11 APPLICATIONS ·  SANDBOX
 
-  APPLICATION                                                     INSTALLED     AVAILABLE     SOURCE            STATUS
-▶ Example                                                         —             —             —                UNKNOWN
-  Example Editor                                                  4.2.1         4.3.0         Sparkle           UPDATE
-  Example Viewer                                                  1.0           1.2           Homebrew          UPDATE
-  Google Chrome                                                   131.0         —             —                UNKNOWN
-  Locked Tool                                                     3.1           —             —                UNKNOWN
-  Notes Plus                                                      —             —             —                UNKNOWN
-  Notes Plus                                                      2.0           2.1           App Store         UPDATE
-  Player                                                          —             —             —                UNKNOWN
-  Safari                                                          18.0          —             —                UNKNOWN
-  Tool                                                            —             —             —                UNKNOWN
-  Zed                                                             0.165         0.170         Homebrew          UPDATE
+  APPLICATION                                                   INSTALLED     AVAILABLE     SOURCE              STATUS
+▶ Example                                                       —             —             —                  UNKNOWN
+  Example Editor                                                4.2.1         4.3.0         Sparkle             UPDATE
+  Example Viewer                                                1.0           1.3           Sparkle             UPDATE
+  Google Chrome                                                 131.0         —             —                  UNKNOWN
+  Locked Tool                                                   3.1           —             —                  UNKNOWN
+  Notes Plus                                                    —             —             —                  UNKNOWN
+  Notes Plus                                                    2.0           2.1           App Store           UPDATE
+  Player                                                        —             —             —                  UNKNOWN
+  Safari                                                        18.0          —             —                  UNKNOWN
+  Tool                                                          —             —             —                  UNKNOWN
+  Zed                                                           0.165         0.170         Homebrew            UPDATE
 
 
 

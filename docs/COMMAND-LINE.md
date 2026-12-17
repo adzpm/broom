@@ -46,6 +46,7 @@ and holds every name exactly, in the escapes of JSON.
 Apple's App Store lookup, over HTTPS, and nothing else (see
 [Application updates](UPDATES.md#privacy)). Without `--check` it prints
 what is known from disk. `--json` gives each application a `status` of
-`update_available`, `up_to_date`, `unknown`, `could_not_check` or
+`update_available`, `up_to_date`, `no_update_known` (old Homebrew
+data offers nothing newer), `unknown`, `could_not_check` or
 `not_checked`. `broom scan`, `clean` and `rules` refuse the module and
 point at `broom updates`.

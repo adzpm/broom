@@ -23,6 +23,8 @@ func statusWord(s Status) string {
 		return i18n.T("updates.status_failed")
 	case StatusNotChecked:
 		return i18n.T("updates.status_not_checked")
+	case StatusNoneKnown:
+		return i18n.T("updates.status_none_known")
 	case StatusUnknown:
 		return i18n.T("updates.status_unknown")
 	default:
@@ -104,6 +106,9 @@ func said(e env.Env, a Answer, app App) string {
 		return i18n.T("updates.said_insecure", "source", source)
 	case a.Status == StatusFailed:
 		return i18n.T("updates.said_failed", "source", source, "reason", i18n.Text(reason(a.Err)))
+	case a.Status == StatusNoneKnown && !a.Updated.IsZero():
+		return i18n.T("updates.said_brew_none_known", "source", source, "installed", printable(a.Installed),
+			"date", i18n.Date(a.Updated.In(e.Now().Location())))
 	case a.Source == SourceHomebrew && a.Available != "":
 		return i18n.T("updates.said_brew", "source", source, "installed", printable(a.Installed),
 			"available", printable(a.Available))

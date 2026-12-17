@@ -1,8 +1,8 @@
 
    BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
 
-  APPLICATION             INSTALLED     AVAILABLE     SOURCE            STATUS
-  Example Editor          4.2.1         4.3.0         Sparkle           UPDATE
+  APPLICATION           INSTALLED     AVAILABLE     SOURCE              STATUS
+  Example Editor        4.2.1         4.3.0         Sparkle             UPDATE
 
 
 

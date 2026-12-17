@@ -47,7 +47,12 @@ cask data in Homebrew's cache (`~/Library/Caches/Homebrew`, or where
 `HOMEBREW_CACHE` and `brew.env` put it). `brew` may update itself when it
 starts, and broom must not. So the answer is as fresh as Homebrew's last
 update: the list says the date of that data, and `brew update` refreshes
-it. A cask whose definition gives no single version (one per processor,
+it. When that data is more than a day old and offers nothing newer, the
+status is not `up to date` but `no update known`: none was known on the
+day of the data, and the details say to run `brew update` and look again.
+An update that old data knows of is still an update. A fresh answer of a
+Sparkle feed or of the App Store for the same application goes before old
+Homebrew data. A cask whose definition gives no single version (one per processor,
 say, or `version :latest`) is `unknown`. Homebrew says a cask is outdated
 when its record differs from its data; broom also looks at the
 application itself, and calls it up to date when the application already
@@ -124,7 +129,7 @@ to be asked), `app_store_country`, `homebrew` (`data`, `data_updated`,
 
 | Field | |
 |---|---|
-| `status` | `update_available`, `up_to_date`, `unknown`, `could_not_check`, or `not_checked` (without `--check`, or when the check was stopped before it got there) |
+| `status` | `update_available`, `up_to_date`, `no_update_known` (Homebrew's data offers nothing newer and is more than a day old), `unknown`, `could_not_check`, or `not_checked` (without `--check`, or when the check was stopped before it got there) |
 | `installed`, `installed_build` | `CFBundleShortVersionString` and `CFBundleVersion` |
 | `available`, `source` | what the source the list goes by offers, and which source that is: `homebrew`, `sparkle`, `app_store` |
 | `managed_by` | who keeps the installed copy up to date: `homebrew`, `app_store`, `application`, `macos`, or nothing |
