@@ -1,0 +1,50 @@
+name: e2e-tap
+
+# The released broom, as a user gets it: `brew install --cask
+# adzpm/tap/broom` on a GitHub-hosted macOS runner, then `broom --version`
+# and a scan of the runner's real home (scripts/e2e.sh tap). It tests what
+# is published (the cask in adzpm/homebrew-tap, the release archive, the
+# step of the cask that strips the quarantine flag), not the code of a pull
+# request, so it does not run on pull requests:
+#
+# - after every successful release, when the cask has just been pushed;
+# - every Monday, because what it depends on changes without a release
+#   here: Homebrew, the runner images, macOS's Gatekeeper;
+# - by hand (workflow_dispatch).
+#
+# workflow_run runs this file from the default branch; nothing of the
+# triggering run is checked out or run, and the token can only read.
+on:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tap:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ macos-26, macos-15, macos-26-intel ]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install from the tap, check the version, scan
+        env:
+          BROOM_E2E: on-a-disposable-runner
+        run: scripts/e2e.sh tap
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: e2e-tap-${{ matrix.os }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/broom-e2e
+          retention-days: 14
