@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"sync"
 	"testing"
@@ -377,10 +378,11 @@ func TestHomebrewFromDisk(t *testing.T) {
 	e := envtest.New(t)
 	casks(t, e, `[{"token":"viewer","version":"1.2"},{"token":"zed","version":"0.170","auto_updates":true},
 		{"token":"current","version":"2.0"},{"token":"moved","version":"3.1"},{"token":"ahead","version":"5.0"},
-		{"token":"nightly","version":"latest"},{"token":"build","version":"3.9.0,5736"}]`,
+		{"token":"nightly","version":"latest"},{"token":"build","version":"3.9.0,5736"},
+		{"token":"built","version":"3.9.0,5736"}]`,
 		map[string]string{
 			"viewer": "1.0", "zed": "0.165", "current": "2.0", "moved": "3.0", "ahead": "4.0", "nightly": "latest",
-			"build": "3.8.0,5600", "gone": "1.0",
+			"build": "3.8.0,5600", "built": "3.8.0,5600", "gone": "1.0",
 		})
 
 	app := func(token, short string, feed ...string) App {
@@ -400,6 +402,7 @@ func TestHomebrewFromDisk(t *testing.T) {
 		app("ahead", "5.1"),
 		app("nightly", "1.0"),
 		app("build", "3.8.0"),
+		app("built", "3.9.0"),
 	}, nil)
 
 	byName := map[string]*Entry{}
@@ -430,8 +433,10 @@ func TestHomebrewFromDisk(t *testing.T) {
 	assert.Equal(t, StatusUpToDate, byName["ahead"].Status(), "newer than Homebrew's data")
 	assert.Equal(t, StatusUnknown, byName["nightly"].Status())
 	assert.Equal(t, StatusUpdate, byName["build"].Status())
+	assert.Equal(t, StatusUpToDate, byName["built"].Status(),
+		"3.9.0 installed is what \"3.9.0,5736\" offers: the build after the comma is not part of the release")
 
-	assert.Equal(t, 8, r.Homebrew.Casks)
+	assert.Equal(t, 9, r.Homebrew.Casks)
 	assert.NotEmpty(t, r.Homebrew.Data)
 }
 
@@ -468,20 +473,39 @@ func TestRedirects(t *testing.T) {
 	req := func(address string) *http.Request {
 		r, err := http.NewRequestWithContext(t.Context(), http.MethodGet, address, nil)
 		require.NoError(t, err)
-		r.Header.Set("Referer", "https://example.com/from")
+		r.Header.Set("Referer", "https://127.0.0.1/from")
 
 		return r
 	}
 
-	next := req("https://cdn.example.com/a.xml")
-	require.NoError(t, redirect(next, []*http.Request{req("https://example.com/a.xml")}))
+	next := req("https://127.0.0.2/a.xml")
+	require.NoError(t, redirect(next, []*http.Request{req("https://127.0.0.1/a.xml")}))
 	assert.Empty(t, next.Header.Get("Referer"), "no referrer goes with a redirect")
 
-	require.ErrorIs(t, redirect(req("http://cdn.example.com/a.xml"), []*http.Request{req("https://example.com/")}),
+	require.ErrorIs(t, redirect(req("http://127.0.0.2/a.xml"), []*http.Request{req("https://127.0.0.1/")}),
 		ErrRedirectHTTP)
 
 	via := make([]*http.Request, maxRedirects+1)
-	require.ErrorIs(t, redirect(req("https://example.com/"), via), ErrRedirects)
+	require.ErrorIs(t, redirect(req("https://127.0.0.1/"), via), ErrRedirects)
+
+	// From a public server to this Mac or its network: refused. A feed
+	// whose own address is local may go on locally: that is the
+	// application's own choice.
+	require.ErrorIs(t, redirect(req("https://127.0.0.1/a.xml"), []*http.Request{req("https://93.184.216.34/")}),
+		ErrRedirectLocal)
+	require.NoError(t, redirect(req("https://127.0.0.1/a.xml"), []*http.Request{req("https://192.168.1.10/")}))
+
+	for host, want := range map[string]bool{
+		"127.0.0.1": true, "10.1.2.3": true, "172.16.0.1": true, "192.168.0.1": true, "169.254.1.1": true,
+		"::1": true, "fe80::1": true, "fd00::1": true, "0.0.0.0": true, "::ffff:192.168.0.1": true,
+		"printer.local": true, "localhost": true, "a.localhost": true,
+		"93.184.216.34": false, "2606:4700::1111": false, "example.com": false,
+	} {
+		assert.Equal(t, want, local(t.Context(), host), host)
+	}
+
+	// Inside a test a redirect is held to loopback addresses.
+	require.ErrorIs(t, redirect(req("https://example.com/"), []*http.Request{req("https://127.0.0.1/")}), ErrTestGuard)
 
 	require.ErrorIs(t, failure(t.Context(), &url.Error{Err: ErrRedirects}), ErrRedirects)
 	require.ErrorIs(t, failure(t.Context(), errNoRoute), ErrUnreachable)
@@ -532,27 +556,35 @@ func TestOldHomebrewDataStillKnowsAnUpdate(t *testing.T) {
 	assert.True(t, r.Entries[0].Answers[0].Stale)
 }
 
-// A fresh answer of a feed goes before old Homebrew data for the same
-// application, whichever source manages it; fresh Homebrew data stays
-// first.
-func TestAFreshFeedGoesBeforeOldHomebrewData(t *testing.T) {
-	feed := `<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel>
-<item><sparkle:version>1330</sparkle:version><sparkle:shortVersionString>1.33.0</sparkle:shortVersionString></item>
-</channel></rss>`
+// A source that knows of a newer version wins, whichever source it is
+// and however fresh Homebrew's data: in the hours after a release the
+// vendor's feed has it and Homebrew's data may not. Among sources that
+// know of nothing newer, a fresh answer goes before old Homebrew data.
+// Homebrew still manages the copy, and its command is the way.
+func TestASourceThatKnowsANewerVersionWins(t *testing.T) {
+	feed := func(short, build string) []byte {
+		return []byte(`<rss xmlns:sparkle="` + sparkleNS + `"><channel><item><sparkle:version>` + build +
+			`</sparkle:version><sparkle:shortVersionString>` + short + `</sparkle:shortVersionString></item>
+</channel></rss>`)
+	}
 
 	for _, c := range []struct {
-		age    time.Duration
-		source Source
-		status Status
+		age        time.Duration
+		feed       []byte
+		source     Source
+		status     Status
+		notYetLine bool
 	}{
-		{maxDataAge + time.Hour, SourceSparkle, StatusUpdate},
-		{maxDataAge - time.Hour, SourceHomebrew, StatusUpToDate},
+		{maxDataAge + time.Hour, feed("1.33.0", "1330"), SourceSparkle, StatusUpdate, true},
+		{maxDataAge - time.Hour, feed("1.33.0", "1330"), SourceSparkle, StatusUpdate, true},
+		{maxDataAge - time.Hour, feed("1.32.0", "1320"), SourceHomebrew, StatusUpToDate, false},
+		{maxDataAge + time.Hour, feed("1.32.0", "1320"), SourceSparkle, StatusUpToDate, false},
 	} {
 		e := envtest.New(t)
 		casks(t, e, `[{"token":"zed","version":"1.32.0"}]`, map[string]string{"zed": "1.32.0"})
 		dated(t, e, e.Now().Add(-c.age))
 
-		web := &fakeWeb{answers: map[string][]byte{"https://zed.example.com/appcast.xml": []byte(feed)}}
+		web := &fakeWeb{answers: map[string][]byte{"https://zed.example.com/appcast.xml": c.feed}}
 		apps := []App{{
 			Path: e.SysPath("Applications", "zed.app"), Name: "zed", Short: "1.32.0", Build: "1320",
 			Feed: "https://zed.example.com/appcast.xml",
@@ -564,10 +596,12 @@ func TestAFreshFeedGoesBeforeOldHomebrewData(t *testing.T) {
 
 		r.check(t.Context(), web, e.Now, nil)
 
-		assert.Equal(t, c.source, en.Source(), c.age)
-		assert.Equal(t, c.status, en.Status(), c.age)
+		assert.Equal(t, c.source, en.Source(), "%v %s", c.age, c.feed)
+		assert.Equal(t, c.status, en.Status(), "%v %s", c.age, c.feed)
 		assert.Equal(t, ManagedByHomebrew, en.Manager)
 		assert.Equal(t, "brew upgrade --cask zed", en.How(), "Homebrew still manages the copy")
+		assert.Equal(t, c.notYetLine, slices.Contains(explain(e, en, false),
+			"Homebrew does not offer it yet: run brew update first."), "%v %s", c.age, c.feed)
 	}
 }
 

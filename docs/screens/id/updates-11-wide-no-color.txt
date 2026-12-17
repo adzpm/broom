@@ -4,7 +4,7 @@
   APLIKASI                                                     TERPASANG     TERSEDIA      SUMBER               STATUS
 ▶ Example                                                      —             —             —           TIDAK DIKETAHUI
   Example Editor                                               4.2.1         4.3.0         Sparkle           PEMBARUAN
-  Example Viewer                                               1.0           1.3           Sparkle           PEMBARUAN
+  Example Viewer                                               1.0           1.2           Homebrew          PEMBARUAN
   Google Chrome                                                131.0         —             —           TIDAK DIKETAHUI
   Locked Tool                                                  3.1           —             —           TIDAK DIKETAHUI
   Notes Plus                                                   —             —             —           TIDAK DIKETAHUI

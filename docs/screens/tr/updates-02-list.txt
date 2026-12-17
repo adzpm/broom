@@ -18,7 +18,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-   2 güncelleme   c, 3 uygulama için 3 sunucuya sorar   sıralama: ad
+   2 güncelleme   c, 3 uygulama için en az 3 sunucuya sorar   sıralama: ad
 
    c  çevrimiçi denetle   /  filtre   s  sırala   ?  yardım
 

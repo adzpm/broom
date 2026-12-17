@@ -3,7 +3,7 @@
 
   ÅÞÞĹÍÇÁŢÍÖÑ~~…  ÎÑŠŢÁĹĹÉĐ~~…  ÅṼÁÍĹÁɃĹÉ~~…  ŠÖÜŔÇÉ~~~              ŠŢÁŢÜŠ~~~
   Example Editor  4.2.1         4.3.0         Sparkle                ÜÞĐÁŢÉ~~~
-  Example Viewer  1.0           1.3           Sparkle                ÜÞĐÁŢÉ~~~
+  Example Viewer  1.0           1.2           Homebrew               ÜÞĐÁŢÉ~~~
   Notes Plus      2.0           2.1           App Store              ÜÞĐÁŢÉ~~~
   Zed             0.165         0.170         Homebrew               ÜÞĐÁŢÉ~~~
   Example         —             —             —                     ÜÑĶÑÖŴÑ~~~

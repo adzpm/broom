@@ -2,7 +2,7 @@
    BROOM  · ALKALMAZÁSFRISSÍTÉSEK                   11 ALKALMAZÁS ·  HOMOKOZÓ
 
   ALKALMAZÁS          TELEPÍTETT    ELÉRHETŐ      FORRÁS               ÁLLAPOT
-  Example Viewer      1.0           1.3           Sparkle            FRISSÍTÉS
+  Example Viewer      1.0           1.2           Homebrew           FRISSÍTÉS
 
 
 

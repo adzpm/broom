@@ -3,7 +3,7 @@
 
   ПРОГРАМА            ВСТАНОВЛЕНА   ДОСТУПНА      ДЖЕРЕЛО                 СТАН
   Example Editor      4.2.1         4.3.0         Sparkle            ОНОВЛЕННЯ
-  Example Viewer      1.0           1.3           Sparkle            ОНОВЛЕННЯ
+  Example Viewer      1.0           1.2           Homebrew           ОНОВЛЕННЯ
   Notes Plus          2.0           2.1           App Store          ОНОВЛЕННЯ
   Zed                 0.165         0.170         Homebrew           ОНОВЛЕННЯ
   Example             —             —             —                   НЕВІДОМО

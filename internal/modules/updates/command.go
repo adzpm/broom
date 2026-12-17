@@ -83,11 +83,13 @@ type answerJSON struct {
 	Token     string `json:"token,omitempty"`
 	Command   string `json:"command,omitempty"`
 	// DataUpdated is when Homebrew last fetched the data of this answer.
-	DataUpdated  *time.Time `json:"data_updated,omitempty"`
-	Address      string     `json:"address,omitempty"`
-	Server       string     `json:"server,omitempty"`
-	StorePage    string     `json:"store_page,omitempty"`
-	ReleaseNotes string     `json:"release_notes,omitempty"`
+	DataUpdated *time.Time `json:"data_updated,omitempty"`
+	Address     string     `json:"address,omitempty"`
+	Server      string     `json:"server,omitempty"`
+	// Via are the servers the request was sent on to.
+	Via          []string `json:"via,omitempty"`
+	StorePage    string   `json:"store_page,omitempty"`
+	ReleaseNotes string   `json:"release_notes,omitempty"`
 }
 
 // entryJSON is one application in the JSON output.
@@ -113,7 +115,8 @@ type entryJSON struct {
 type reportJSON struct {
 	Checked bool `json:"checked"`
 	Stopped bool `json:"stopped,omitempty"`
-	// Servers are the servers a check asks (or asked).
+	// Servers are the servers a check asks first, or, after a check,
+	// every server it reached, redirects included.
 	Servers    []string `json:"servers"`
 	DurationMS int64    `json:"duration_ms,omitempty"`
 	Country    string   `json:"app_store_country"`
@@ -149,7 +152,7 @@ func writeJSON(out io.Writer, e env.Env, r *Report) error {
 			aj := answerJSON{
 				Source: a.Source, Status: a.Status, Installed: a.Installed, Available: a.Available,
 				Note: a.Note, Token: a.Token, Command: a.Command, DataUpdated: timeOrNil(a.Updated),
-				Address: a.Address, Server: a.Host, StorePage: storePage(a.TrackID), ReleaseNotes: a.Notes,
+				Address: a.Address, Server: a.Host, Via: a.Via, StorePage: storePage(a.TrackID), ReleaseNotes: a.Notes,
 			}
 			if a.Err != nil {
 				aj.Error = a.Err.Error()
@@ -177,7 +180,8 @@ func timeOrNil(t time.Time) *time.Time {
 	return &u
 }
 
-// servers are the servers the check asked, or a check would ask.
+// servers are the servers the check reached, those it asked and those
+// they sent it on to; before a check, those a check asks first.
 func (r *Report) servers() []string {
 	if !r.Checked {
 		return r.Hosts()
@@ -187,8 +191,14 @@ func (r *Report) servers() []string {
 
 	for _, en := range r.Entries {
 		for _, a := range en.Answers {
-			if a.Asked && !slices.Contains(asked, a.Host) {
-				asked = append(asked, a.Host)
+			if !a.Asked {
+				continue
+			}
+
+			for _, host := range append([]string{a.Host}, a.Via...) {
+				if !slices.Contains(asked, host) {
+					asked = append(asked, host)
+				}
 			}
 		}
 	}
@@ -202,25 +212,38 @@ func (r *Report) servers() []string {
 const (
 	cliStatusColumn  = 16
 	cliNameColumn    = 24
-	cliVersionColumn = 24
+	cliVersionColumn = 16
+	// cliMaxColumn bounds how wide a column grows for one long entry.
+	cliMaxColumn = 40
 )
 
 // writeText prints the list for a person.
 func writeText(out io.Writer, deps ui.Deps, r *Report) {
 	e := deps.Env
 
-	for _, en := range r.Entries {
+	// The columns are as wide as their widest entry, within a bound: a
+	// long name does not run into the version.
+	nameColumn, versionColumn := cliNameColumn, cliVersionColumn
+	rows := make([][2]string, len(r.Entries))
+
+	for i, en := range r.Entries {
 		versions := shownVersion(en.App.Version())
 		if avail := en.Available(); avail != "" && avail != en.App.Version() {
 			versions += " → " + printable(avail)
 		}
 
-		fmt.Fprintln(out, strings.TrimRight("  "+ui.PadRight(statusWord(en.Status()), cliStatusColumn)+" "+
-			ui.PadRight(core.Visible(en.App.Name), cliNameColumn)+" "+ui.PadRight(versions, cliVersionColumn)+" "+
+		rows[i] = [2]string{core.Visible(en.App.Name), versions}
+		nameColumn = min(max(nameColumn, ui.StringWidth(rows[i][0])), cliMaxColumn)
+		versionColumn = min(max(versionColumn, ui.StringWidth(versions)), cliMaxColumn)
+	}
+
+	for i, en := range r.Entries {
+		fmt.Fprintln(out, strings.TrimRight("  "+ui.PadRight(statusWord(en.Status()), cliStatusColumn)+"  "+
+			ui.PadRight(rows[i][0], nameColumn)+"  "+ui.PadRight(rows[i][1], versionColumn)+"  "+
 			sourceName(en.Source()), " "))
 
 		for _, line := range explain(e, en, false) {
-			fmt.Fprintln(out, "  "+strings.Repeat(" ", cliStatusColumn)+" "+line)
+			fmt.Fprintln(out, "  "+strings.Repeat(" ", cliStatusColumn)+"  "+line)
 		}
 	}
 
@@ -297,7 +320,7 @@ func networkLine(r *Report) string {
 	case r.Pending() == 0:
 		return i18n.T("updates.cli_nothing_online")
 	default:
-		return i18n.T("updates.cli_would_ask", "applications", i18n.N("updates.applications", r.Pending()),
+		return i18n.T("updates.cli_would_ask", "applications", i18n.N("updates.about_applications", r.Pending()),
 			"servers", i18n.N("updates.servers", len(r.Hosts())))
 	}
 }

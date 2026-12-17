@@ -4,7 +4,7 @@
   应用程序                 已安装        可用          来源               状态
   Example                  —             —             —                  未知
   Example Editor           4.2.1         4.3.0         Sparkle          有更新
-  Example Viewer           1.0           1.3           Sparkle          有更新
+  Example Viewer           1.0           1.2           Homebrew         有更新
   Google Chrome            131.0         —             —                  未知
   Locked Tool              3.1           —             —                  未知
   Notes Plus               —             —             —                  未知

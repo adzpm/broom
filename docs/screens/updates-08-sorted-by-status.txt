@@ -3,7 +3,7 @@
 
   APPLICATION           INSTALLED     AVAILABLE     SOURCE              STATUS
   Example Editor        4.2.1         4.3.0         Sparkle             UPDATE
-  Example Viewer        1.0           1.3           Sparkle             UPDATE
+  Example Viewer        1.0           1.2           Homebrew            UPDATE
   Notes Plus            2.0           2.1           App Store           UPDATE
   Zed                   0.165         0.170         Homebrew            UPDATE
   Example               —             —             —                  UNKNOWN

@@ -2,7 +2,7 @@
    BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
 
   APPLICATION           INSTALLED     AVAILABLE     SOURCE              STATUS
-  Example Viewer        1.0           1.3           Sparkle             UPDATE
+  Example Viewer        1.0           1.2           Homebrew            UPDATE
 
 
 

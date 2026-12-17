@@ -4,7 +4,7 @@
   แอป                                                               ที่ติดตั้ง         ที่มีให้          แหล่ง             สถานะ
 ▶ Example                                                           —             —             —               ไม่ทราบ
   Example Editor                                                    4.2.1         4.3.0         Sparkle         มีอัปเดต
-  Example Viewer                                                    1.0           1.3           Sparkle         มีอัปเดต
+  Example Viewer                                                    1.0           1.2           Homebrew        มีอัปเดต
   Google Chrome                                                     131.0         —             —               ไม่ทราบ
   Locked Tool                                                       3.1           —             —               ไม่ทราบ
   Notes Plus                                                        —             —             —               ไม่ทราบ

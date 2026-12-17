@@ -144,8 +144,8 @@ func TestTextOfAFeedIsBoundedAndPrintedSafely(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, items, 1)
 	assert.Empty(t, items[0].Version, "a text over the limit is not kept")
-	assert.Equal(t, "1.0\u202e\u0085b", items[0].Short)
-	assert.Equal(t, "1.0  b", printable(items[0].Short), "a mark that turns the text and a control character")
+	assert.Equal(t, "1.0  b", items[0].Short,
+		"a mark that turns the text and a control character, made spaces as they come in")
 	assert.Equal(t, "1.0 [2J ", printable("1.0\x1b[2J\x07"))
 
 	// The XML reader refuses control characters outright.
@@ -161,4 +161,20 @@ func TestReleaseNotesAreALinkAtMost(t *testing.T) {
 	assert.Empty(t, clipNotes("javascript:alert(1)"))
 	assert.Empty(t, clipNotes("http://example.com/notes.html"))
 	assert.Empty(t, clipNotes("https://example.com/"+strings.Repeat("a", maxNotesLink)))
+}
+
+// A feed within its size can still be made of countless tokens.
+func TestAFeedOfTooManyTokens(t *testing.T) {
+	_, err := parseAppcast([]byte("<rss>" + strings.Repeat("<a/>", maxFeedTokens/2+1) + "</rss>"))
+	require.ErrorIs(t, err, errFeedLimits)
+}
+
+// open is given a page of the App Store and nothing else.
+func TestOnlyAnAppStorePageIsOpened(t *testing.T) {
+	for _, page := range []string{
+		"https://apps.apple.com/app/id42", "file:///Applications/Calculator.app", "/bin/sh",
+		"macappstore://evil.example/app/id42", "", "-a Terminal",
+	} {
+		require.ErrorIs(t, openStorePage(t.Context(), page), ErrBadAddress, page)
+	}
 }

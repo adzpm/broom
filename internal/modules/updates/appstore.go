@@ -87,7 +87,7 @@ func parseLookup(data []byte, id string) (storeItem, bool, error) {
 		}
 
 		return storeItem{
-			Version: r.Version, MinSystem: clipVersion(r.MinSystem), TrackID: max(r.TrackID, 0),
+			Version: clipVersion(r.Version), MinSystem: clipVersion(r.MinSystem), TrackID: max(r.TrackID, 0),
 		}, true, nil
 	}
 

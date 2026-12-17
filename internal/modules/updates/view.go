@@ -240,7 +240,7 @@ func (s *screen) totals() string {
 			"seconds", i18n.Decimal(r.Took.Seconds(), 1)))
 	case r.Pending() > 0:
 		line += th.Muted.Render(i18n.T("updates.would_ask", "servers", i18n.N("updates.servers", len(r.Hosts())),
-			"applications", i18n.N("updates.applications", r.Pending())))
+			"applications", i18n.N("updates.about_applications", r.Pending())))
 	default:
 		line += th.Muted.Render(i18n.T("updates.nothing_to_ask"))
 	}

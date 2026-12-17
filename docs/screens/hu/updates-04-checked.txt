@@ -4,7 +4,7 @@
   ALKALMAZÁS          TELEPÍTETT    ELÉRHETŐ      FORRÁS               ÁLLAPOT
   Example             —             —             —                 ISMERETLEN
   Example Editor      4.2.1         4.3.0         Sparkle            FRISSÍTÉS
-  Example Viewer      1.0           1.3           Sparkle            FRISSÍTÉS
+  Example Viewer      1.0           1.2           Homebrew           FRISSÍTÉS
   Google Chrome       131.0         —             —                 ISMERETLEN
   Locked Tool         3.1           —             —                 ISMERETLEN
   Notes Plus          —             —             —                 ISMERETLEN

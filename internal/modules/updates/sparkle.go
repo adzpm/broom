@@ -155,7 +155,7 @@ func (r *feedReader) end() error {
 		r.items = append(r.items, *r.item)
 		r.item = nil
 	case sparkle(name):
-		element(r.item, name.Local, strings.TrimSpace(r.text.String()))
+		element(r.item, name.Local, untrusted(r.text.String()))
 	}
 
 	r.text.Reset()
@@ -204,7 +204,7 @@ func enclosure(item *appcastItem, attrs []xml.Attr) {
 			continue
 		}
 
-		value := strings.TrimSpace(a.Value)
+		value := untrusted(a.Value)
 		if len(value) > maxFeedText {
 			continue
 		}
@@ -277,17 +277,21 @@ type sparkleVerdict struct {
 }
 
 // judge compares the items of a feed with an installed application,
-// like with like: sparkle:version with CFBundleVersion, and only where
-// an item has none, the short version with CFBundleShortVersionString.
+// like with like: sparkle:version with CFBundleVersion when the feed
+// numbers its items so, and only when none of its items has a
+// sparkle:version, the short version with CFBundleShortVersionString.
+// Items are ordered among themselves by the same version, so that a
+// build number never outranks a marketing version.
 func judge(items []appcastItem, build, short string, m machine) sparkleVerdict {
 	var (
 		v    sparkleVerdict
 		held *appcastItem
+		key  = likeWithLike(items, build, short)
 	)
 
 	for i := range items {
 		it := &items[i]
-		if _, _, ok := compareKey(*it, build, short); !ok {
+		if _, _, ok := key(*it); !ok {
 			continue
 		}
 
@@ -295,38 +299,55 @@ func judge(items []appcastItem, build, short string, m machine) sparkleVerdict {
 
 		switch fit, needs := it.fits(m); {
 		case fit:
-			v.best = newest(v.best, it)
+			v.best = newest(v.best, it, key)
 		case needs != "":
-			held = newest(held, it)
+			held = newest(held, it, key)
 		}
 	}
 
 	if v.best != nil {
-		mine, installed, _ := compareKey(*v.best, build, short)
+		mine, installed, _ := key(*v.best)
 		v.newer = compareVersions(mine, installed) > 0
 	}
 
-	v.needs, v.needsShown = heldBack(held, v.best, build, short)
+	v.needs, v.needsShown = heldBack(held, v.best, key)
 
 	return v
 }
 
-// compareKey is the version of an item and the installed version it is
-// compared with: like with like, and only versions with numbers.
-func compareKey(it appcastItem, build, short string) (string, string, bool) {
-	switch {
-	case it.Version != "" && build != "" && numbered(it.Version) && numbered(build):
-		return it.Version, build, true
-	case it.Version == "" && it.Short != "" && short != "" && numbered(it.Short) && numbered(short):
-		return it.Short, short, true
-	default:
-		return "", "", false
+// versionKey gives the version an item is compared by, and the
+// installed version it is compared with; false for an item that has no
+// such version.
+type versionKey func(it appcastItem) (string, string, bool)
+
+// likeWithLike chooses what a feed is compared by: sparkle:version
+// against CFBundleVersion when the application has one and an item of
+// the feed has one, the short versions otherwise.
+func likeWithLike(items []appcastItem, build, short string) versionKey {
+	byBuild := numbered(build) && slices.ContainsFunc(items, func(it appcastItem) bool { return numbered(it.Version) })
+
+	return func(it appcastItem) (string, string, bool) {
+		switch {
+		case byBuild && numbered(it.Version):
+			return it.Version, build, true
+		case !byBuild && numbered(it.Short) && numbered(short):
+			return it.Short, short, true
+		default:
+			return "", "", false
+		}
 	}
 }
 
 // newest is the newer of two items, either of which may be nil.
-func newest(a, b *appcastItem) *appcastItem {
-	if a == nil || compareVersions(firstKey(*b), firstKey(*a)) > 0 {
+func newest(a, b *appcastItem, key versionKey) *appcastItem {
+	if a == nil {
+		return b
+	}
+
+	kb, _, _ := key(*b)
+	ka, _, _ := key(*a)
+
+	if compareVersions(kb, ka) > 0 {
 		return b
 	}
 
@@ -336,23 +357,22 @@ func newest(a, b *appcastItem) *appcastItem {
 // heldBack names the newest item this Mac cannot run for its version of
 // macOS, when it is newer than both the best item and the installed
 // copy: the version of macOS it needs, and its version.
-func heldBack(held, best *appcastItem, build, short string) (string, string) {
-	if held == nil || best != nil && compareVersions(firstKey(*held), firstKey(*best)) <= 0 {
+func heldBack(held, best *appcastItem, key versionKey) (string, string) {
+	if held == nil {
 		return "", ""
 	}
 
-	if _, installed, ok := compareKey(*held, build, short); ok && compareVersions(firstKey(*held), installed) > 0 {
+	kh, installed, _ := key(*held)
+
+	if best != nil {
+		if kb, _, _ := key(*best); compareVersions(kh, kb) <= 0 {
+			return "", ""
+		}
+	}
+
+	if compareVersions(kh, installed) > 0 {
 		return held.MinSystem, held.shown()
 	}
 
 	return "", ""
-}
-
-// firstKey is the version an item is ordered by among the others.
-func firstKey(it appcastItem) string {
-	if it.Version != "" {
-		return it.Version
-	}
-
-	return it.Short
 }

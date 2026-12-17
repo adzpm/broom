@@ -63,7 +63,7 @@ func TestTheCommandGoesOnlineOnlyWithCheck(t *testing.T) {
 
 	out := run(t, e, apps, web)
 	assert.Zero(t, web.count(), "without --check nothing is asked")
-	assert.Contains(t, out, "'broom updates --check' asks 2 servers about 2 applications.")
+	assert.Contains(t, out, "'broom updates --check' asks at least 2 servers about 2 applications.")
 	assert.Contains(t, out, "brew upgrade --cask viewer")
 	assert.Contains(t, out, "Homebrew's cask data is from")
 

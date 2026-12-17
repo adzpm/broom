@@ -64,6 +64,8 @@ func (r *Report) Pending() int {
 type fetched struct {
 	data []byte
 	err  error
+	// via are the servers the request was sent on to.
+	via []string
 }
 
 // check asks every address and fills in the answers. progress is
@@ -73,6 +75,11 @@ func (r *Report) check(ctx context.Context, f Fetcher, now func() time.Time, pro
 	start := now()
 	addresses := r.addresses()
 	results := fetchAll(ctx, f, addresses, progress)
+
+	// The connections of a check are not kept for the next one.
+	if c, ok := f.(interface{ CloseIdleConnections() }); ok {
+		c.CloseIdleConnections()
+	}
 
 	r.Checked = true
 	r.Stopped = errors.Is(ctx.Err(), context.Canceled)
@@ -97,7 +104,7 @@ func (r *Report) check(ctx context.Context, f Fetcher, now func() time.Time, pro
 				res = fetched{err: ErrTimeout}
 			}
 
-			a.Asked = ok
+			a.Asked, a.Via = ok, res.via
 			apply(en.App, a, res, r.Machine, r.Country)
 		}
 	}
@@ -156,6 +163,7 @@ func (b *batch) work(ctx context.Context, jobs <-chan string) {
 		}
 
 		one, stop := context.WithTimeout(ctx, perRequest)
+		one, via := withReached(one)
 		data, err := b.fetcher.Fetch(one, address, limitOf(address))
 
 		stop()
@@ -169,7 +177,7 @@ func (b *batch) work(ctx context.Context, jobs <-chan string) {
 		// A check that was stopped leaves what it did not get unasked,
 		// not failed.
 		if !errors.Is(err, context.Canceled) {
-			b.results[address] = fetched{data: data, err: err}
+			b.results[address] = fetched{data: data, err: err, via: via.list()}
 		}
 
 		b.done++

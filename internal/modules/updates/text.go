@@ -84,12 +84,24 @@ func explain(e env.Env, en *Entry, withPath bool) []string {
 		}
 	}
 
+	// Another source knows of a version Homebrew does not offer yet.
+	if en.Manager == ManagedByHomebrew && en.Status() == StatusUpdate && en.Source() != SourceHomebrew {
+		lines = append(lines, i18n.T("updates.brew_not_yet"))
+	}
+
 	if how := en.How(); how != "" && en.Status() == StatusUpdate {
-		lines = append(lines, i18n.T("updates.how", "how", printable(i18n.Text(how))))
+		lines = append(lines, i18n.T("updates.how", "how", i18n.Text(how)))
 	}
 
 	if en.Note != "" {
 		lines = append(lines, i18n.Text(en.Note))
+	}
+
+	// What came from outside was made printable where it came in; this
+	// is the net under that, for every line the screen and the command
+	// line print.
+	for i := range lines {
+		lines[i] = printable(lines[i])
 	}
 
 	return lines
@@ -151,7 +163,7 @@ func sourceLabel(e env.Env, a Answer) string {
 // may hold what a server said.
 func reason(err error) string {
 	for _, known := range []error{
-		ErrInsecure, ErrBadAddress, ErrTooLarge, ErrStatus, ErrRedirects, ErrRedirectHTTP,
+		ErrInsecure, ErrBadAddress, ErrTooLarge, ErrStatus, ErrRedirects, ErrRedirectHTTP, ErrRedirectLocal,
 		ErrUnreachable, ErrTimeout, ErrCertificate, errFeed, errNotLookup, ErrTestGuard,
 	} {
 		if errors.Is(err, known) {

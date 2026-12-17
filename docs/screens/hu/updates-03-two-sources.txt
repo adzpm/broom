@@ -18,7 +18,7 @@
   Sparkle (downloads.example.com): még nincs ellenőrizve
   Frissítés: brew upgrade --cask example-viewer
 ────────────────────────────────────────────────────────────────────────────────
-   2 frissítés   a c 3 szervert kérdez 3 alkalmazás ügyében   rendezés: név  …
+   2 frissítés   a c legalább 3 szervert kérdez 3 alkalmazás ügyében   rendez…
 
    c  online ellenőrzés   /  szűrő   s  rendezés   ?  súgó
 

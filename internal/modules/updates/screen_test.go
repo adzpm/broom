@@ -137,7 +137,7 @@ func TestTheScreenAsksOnlyOnItsKey(t *testing.T) {
 	view := d.view()
 
 	assert.Zero(t, web.count(), "opening the list asks nobody")
-	assert.Contains(t, view, "c asks 2 servers about 2 applications")
+	assert.Contains(t, view, "c asks at least 2 servers about 2 applications")
 	assert.Contains(t, view, "NOT CHECKED")
 	assert.Contains(t, view, "1 update")
 

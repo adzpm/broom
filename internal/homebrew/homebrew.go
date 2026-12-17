@@ -25,6 +25,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode"
 
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/plist"
@@ -184,6 +185,10 @@ func readRecord(e env.Env, prefix, room, name string) (*Record, bool) {
 	r.Artifacts, r.Read = definition(r.Caskfile, rec, recRead)
 	r.AppDir = appDir(e, filepath.Join(meta, configName))
 	r.Staged = staged(filepath.Join(r.Path, r.Version))
+
+	// What is shown of a record is made printable here, where it comes
+	// in: the name of a folder may hold any character.
+	r.Version, r.Tap = Printable(r.Version), Printable(r.Tap)
 
 	return r, true
 }
@@ -384,6 +389,20 @@ func readJSON(path string, v any) bool {
 	}
 
 	return json.Unmarshal(data, v) == nil
+}
+
+// Printable is a text from Homebrew's files as broom keeps it: every
+// character that does not print (controls, escape sequences, line
+// breaks, marks that turn the text) becomes a space, and invalid UTF-8
+// too.
+func Printable(s string) string {
+	return strings.TrimSpace(strings.Map(func(r rune) rune {
+		if !unicode.IsPrint(r) {
+			return ' '
+		}
+
+		return r
+	}, strings.ToValidUTF8(s, " ")))
 }
 
 // RealPath places a path Homebrew wrote below the root of the

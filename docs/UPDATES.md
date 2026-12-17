@@ -50,10 +50,9 @@ update: the list says the date of that data, and `brew update` refreshes
 it. When that data is more than a day old and offers nothing newer, the
 status is not `up to date` but `no update known`: none was known on the
 day of the data, and the details say to run `brew update` and look again.
-An update that old data knows of is still an update. A fresh answer of a
-Sparkle feed or of the App Store for the same application goes before old
-Homebrew data. A cask whose definition gives no single version (one per processor,
-say, or `version :latest`) is `unknown`. Homebrew says a cask is outdated
+An update that old data knows of is still an update. A cask whose
+definition gives no single version (one per processor, say, or
+`version :latest`) is `unknown`. Homebrew says a cask is outdated
 when its record differs from its data; broom also looks at the
 application itself, and calls it up to date when the application already
 is the version Homebrew offers, or a newer one (it updated itself). A cask
@@ -80,6 +79,11 @@ for the iPhone and iPad is not taken for the Mac's.
 Where two sources know one application (a cask that also names a Sparkle
 feed), both are shown, and the one that manages the installed copy is
 marked: Homebrew, unless the cask says the application updates itself.
+The list goes by the source that knows of a newer version, whichever it
+is: in the hours after a release the vendor's feed has it and Homebrew's
+data may not, and the details then say that Homebrew does not offer it
+yet (`brew update` first). Where no source knows of a newer version, a
+fresh answer goes before one from old Homebrew data.
 
 Versions are compared part by part, numbers by value (`1.10` is newer
 than `1.9`); a word for a prerelease (`1.0b2`, `2.0-beta`, `3.1 RC1`) is
@@ -97,10 +101,15 @@ This is the one part of broom that goes online, and only when you ask.
 - **What is contacted.** The server of each Sparkle feed an installed
   application names in its `Info.plist`, each asked only about its own
   feed; and `itunes.apple.com`, once for each application from the App
-  Store. The list says how many servers a check asks before you press `c`
-  (a server may send the request on to another, up to three times, and
-  only over HTTPS). Homebrew's data is read from disk; nothing of Homebrew
-  is fetched.
+  Store. Before you press `c` the list says how many servers a check asks
+  at least: a server may send the request on to another, up to three
+  times, only over HTTPS, and never from a public address to this Mac,
+  its network or a link-local address (a feed whose own address is local
+  is asked: the application chose it). After the check the count, and
+  `servers` in `--json`, are of every server reached, those it was sent
+  on to included. Apple sees the requests about your App Store
+  applications come together, from one address, within a second.
+  Homebrew's data is read from disk; nothing of Homebrew is fetched.
 - **What is sent.** A plain HTTPS `GET` of the address: for a feed, the
   address the application names; for the App Store, the bundle identifier
   of the application and the two letters of the country (`bundleId=…&
@@ -111,15 +120,20 @@ This is the one part of broom that goes online, and only when you ask.
 - **How.** HTTPS only: a feed whose address is `http://` is not fetched
   and is listed as an insecure feed. Certificates are verified as usual,
   and there is no way to skip that. The proxy is the one the environment
-  names (`HTTPS_PROXY`, `NO_PROXY`), as Go's HTTP client takes it.
-  Requests run four at a time, each within 15 seconds, the whole check
-  within 60; a check can be stopped.
+  names (`HTTPS_PROXY`, `NO_PROXY`), as Go's HTTP client takes it, and it
+  sees the same user agent. Requests run four at a time, each within 15
+  seconds, the whole check within 60; a check can be stopped, and its
+  connections are closed when it ends.
 - **What comes back is not trusted.** An answer is read up to a limit (4
   MB for a feed, 1 MB for the App Store), XML without entities of its own,
   with limits on nesting and on the number of items. A feed that cannot be
   read safely makes one application `check failed`, never the whole check.
-  Versions are shown without characters that would move the cursor;
-  release notes are never shown, only the link to them in `--json`.
+  Every text that comes in (from a feed, the App Store, an `Info.plist`
+  or Homebrew's files) is made printable as it comes in: no control
+  character, escape sequence, line break or mark that turns the text
+  reaches the screen, the command line or `--json`, nor a note or a
+  command built from it. Release notes are never shown, only the link to
+  them in `--json`.
 
 ## The JSON
 

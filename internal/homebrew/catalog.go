@@ -549,14 +549,14 @@ func tapOffer(e env.Env, r *Record) (Offer, bool) {
 		}
 	}
 
-	return Offer{Version: versions[0], File: file, Updated: updated, FromTap: true}, true
+	return Offer{Version: clip(versions[0]), File: file, Updated: updated, FromTap: true}, true
 }
 
-// clip bounds a version read from a file.
+// clip bounds a version read from a file, and makes it printable.
 func clip(v string) string {
 	if len(v) > maxVersion {
 		return ""
 	}
 
-	return v
+	return Printable(v)
 }

@@ -18,7 +18,7 @@
   Sparkle (downloads.example.com): henüz denetlenmedi
   Güncellemek için: brew upgrade --cask example-viewer
 ────────────────────────────────────────────────────────────────────────────────
-   2 güncelleme   c, 3 uygulama için 3 sunucuya sorar   sıralama: ad   filtre…
+   2 güncelleme   c, 3 uygulama için en az 3 sunucuya sorar   sıralama: ad   …
 
    c  çevrimiçi denetle   /  filtre   s  sırala   ?  yardım
 

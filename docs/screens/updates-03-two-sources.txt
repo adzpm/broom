@@ -18,7 +18,7 @@
   Sparkle (downloads.example.com): not checked yet
   To update: brew upgrade --cask example-viewer
 ────────────────────────────────────────────────────────────────────────────────
-   2 updates   c asks 3 servers about 3 applications   sorted by name   filte…
+   2 updates   c asks at least 3 servers about 3 applications   sorted by nam…
 
    c  check online   /  filter   s  sort   ?  help
 

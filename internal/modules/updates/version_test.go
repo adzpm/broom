@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestVersionsCompareLikeAnUpdaterDoes(t *testing.T) {
@@ -22,6 +23,10 @@ func TestVersionsCompareLikeAnUpdaterDoes(t *testing.T) {
 		{"2.0-beta", "2.0-rc1", -1},
 		{"2.0b2", "2.0b10", -1},
 		{"1.0a1", "1.0b1", -1},
+		{"1.0preview1", "1.0rc1", -1}, // the stages of a prerelease have an order
+		{"1.0dev", "1.0alpha", -1},
+		{"1.0beta", "1.0preview", -1},
+		{"1.0rc2", "1.0", -1},
 		{"1.0b1", "1.0.1", -1},
 		{"3.1 RC1", "3.1", -1},
 		{"3.1.0-rc.2", "3.1.0-RC.2", 0},
@@ -83,4 +88,16 @@ func sign(n int) int {
 	default:
 		return 0
 	}
+}
+
+// A feed in which some items lack sparkle:version is compared by it all
+// the same: a build number such as 4210 never outranks a short version
+// such as 4.3, nor the other way round.
+func TestAMixedFeedIsComparedLikeWithLike(t *testing.T) {
+	items := []appcastItem{{Short: "4.3"}, {Version: "4210", Short: "4.2.1"}}
+
+	v := judge(items, "4200", "4.2", machine{})
+	require.NotNil(t, v.best)
+	assert.Equal(t, "4.2.1", v.best.shown())
+	assert.True(t, v.newer)
 }

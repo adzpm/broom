@@ -1,6 +1,7 @@
 package updates
 
 import (
+	"go/ast"
 	"go/parser"
 	"go/token"
 	"io/fs"
@@ -21,11 +22,52 @@ var online = []string{"net", "crypto/tls", "golang.org/x/net"}
 // offline are packages below those that only parse or hold values.
 var offline = []string{"net/url", "net/netip", "net/mail", "net/textproto"}
 
+// sockets are the calls of the system that open a way to a network
+// without net: a raw socket.
+var sockets = []string{"Socket", "Socketpair", "Connect", "Sendto", "Sendmsg", "SendmsgN"}
+
+// socketCalls finds the calls of unix and syscall that open a socket.
+func socketCalls(file *ast.File) []string {
+	names := map[string]bool{}
+
+	for _, imp := range file.Imports {
+		path, _ := strconv.Unquote(imp.Path.Value)
+		if path != "syscall" && path != "golang.org/x/sys/unix" {
+			continue
+		}
+
+		name := filepath.Base(path)
+		if imp.Name != nil {
+			name = imp.Name.Name
+		}
+
+		names[name] = true
+	}
+
+	var calls []string
+
+	ast.Inspect(file, func(n ast.Node) bool {
+		sel, ok := n.(*ast.SelectorExpr)
+		if !ok {
+			return true
+		}
+
+		if pkg, ok := sel.X.(*ast.Ident); ok && names[pkg.Name] && slices.Contains(sockets, sel.Sel.Name) {
+			calls = append(calls, pkg.Name+"."+sel.Sel.Name)
+		}
+
+		return true
+	})
+
+	return calls
+}
+
 // goesOnline is the one file of broom that may import them.
 const goesOnline = "internal/modules/updates/web.go"
 
 // TestOnlyOneFileGoesOnline reads every production source file and
-// fails when one other than web.go can reach a network: whatever broom
+// fails when one other than web.go can reach a network (by import, or
+// by a raw socket of unix or syscall): whatever broom
 // asks online, it asks through the Fetcher, and the Fetcher of the real
 // machine is in that file.
 func TestOnlyOneFileGoesOnline(t *testing.T) {
@@ -55,8 +97,12 @@ func TestOnlyOneFileGoesOnline(t *testing.T) {
 		rel, _ := filepath.Rel(root, path)
 		checked++
 
-		file, err := parser.ParseFile(token.NewFileSet(), path, nil, parser.ImportsOnly)
+		file, err := parser.ParseFile(token.NewFileSet(), path, nil, 0)
 		require.NoError(t, err)
+
+		for _, call := range socketCalls(file) {
+			t.Errorf("%s calls %s: only %s goes online, through net/http", rel, call, goesOnline)
+		}
 
 		for _, imp := range file.Imports {
 			name, _ := strconv.Unquote(imp.Path.Value)
@@ -76,4 +122,12 @@ func TestOnlyOneFileGoesOnline(t *testing.T) {
 	require.NoError(t, err)
 
 	assert.Greater(t, checked, 100, "the walk found the source tree")
+}
+
+func TestTheFenceSeesARawSocket(t *testing.T) {
+	file, err := parser.ParseFile(token.NewFileSet(), "x.go", `package x
+import sys "golang.org/x/sys/unix"
+func f() { fd, _ := sys.Socket(2, 1, 0); _ = sys.Connect(fd, nil) }`, 0)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"sys.Socket", "sys.Connect"}, socketCalls(file))
 }

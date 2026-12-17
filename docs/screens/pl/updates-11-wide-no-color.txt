@@ -4,7 +4,7 @@
   PROGRAM                                                      OBECNA        DOSTĘPNA      ŹRÓDŁO                 STAN
 ▶ Example                                                      —             —             —                  NIEZNANY
   Example Editor                                               4.2.1         4.3.0         Sparkle        AKTUALIZACJA
-  Example Viewer                                               1.0           1.3           Sparkle        AKTUALIZACJA
+  Example Viewer                                               1.0           1.2           Homebrew       AKTUALIZACJA
   Google Chrome                                                131.0         —             —                  NIEZNANY
   Locked Tool                                                  3.1           —             —                  NIEZNANY
   Notes Plus                                                   —             —             —                  NIEZNANY

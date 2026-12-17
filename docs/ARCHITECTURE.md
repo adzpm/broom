@@ -994,22 +994,35 @@ goes online, and nothing goes online on start, in the background, or in
   and in a sandbox `<sandbox>/updates.json`, which stands for the servers
   (an answer from a file, or an error by name) and for the Mac (version of
   macOS, processor, App Store country). Inside a test binary the real one
-  refuses (`ErrTestGuard`), like the engine.
+  reaches loopback addresses and nothing else (`ErrTestGuard`): its tests
+  (`web_test.go`) run it against a TLS server of their own, and fail when
+  the user agent, the limit of an answer, the lack of a cookie jar, the
+  verification of certificates or the rules of redirects change. Raw
+  sockets of `unix` and `syscall` are refused by the same test.
 - **What a request carries.** A `GET` of the address and nothing about
   the user: the user agent `broom`, no cookie jar, no referrer (Go's
   client adds one on a redirect; `redirect` takes it off). HTTPS only, for
-  the address and for every redirect, at most three of them; certificates
-  are verified by Go as usual, and nothing turns that off. The proxy is
-  the environment's (`http.ProxyFromEnvironment`, Go's default).
+  the address and for every redirect, at most three of them, never from a
+  public server to a local address (loopback, private, link-local; a
+  feed whose own address is local is the application's choice);
+  certificates are verified by Go as usual, and nothing turns that off.
+  The proxy is the environment's (`http.ProxyFromEnvironment`, Go's
+  default), and sees the user agent `broom` on `CONNECT` too. The servers
+  a request was sent on to are counted with those asked.
 - **Bounded.** Four requests at a time, 15 seconds each, 60 for the whole
   check, which the user can stop (`ctx`). An answer is read up to its
   limit and refused past it, not cut. A feed is read by `encoding/xml`
   in strict mode without entities of its own (nothing is fetched for a
   DTD), with caps on depth, items and tokens; an answer that cannot be
   read is one application marked `could_not_check`.
-- **Untrusted text.** Versions and hosts are shown through `printable`
-  (no control characters, no marks that turn the text); release notes are
-  never rendered. The page `a` opens in the App Store is built from the
+- **Untrusted text.** What comes from a feed, the App Store, an
+  `Info.plist` or Homebrew's files is made printable where it comes in
+  (`untrusted`, `homebrew.Printable`): no control character, line break
+  or mark that turns the text is kept, so no note, line or command built
+  from it can carry one; `explain` passes every line through `printable`
+  once more. Names and paths stay exact for JSON and are printed through
+  `printable` and `core.Visible`. `TestNoTextFromOutsideReachesTheTerminal`
+  walks every field of every source. Release notes are never rendered. The page `a` opens in the App Store is built from the
   number Apple gave, digits only (`storePage`).
 
 Homebrew is read, never run: `internal/homebrew` reads the records in the

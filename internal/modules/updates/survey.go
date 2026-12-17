@@ -9,7 +9,6 @@ import (
 	"strings"
 	"time"
 	"unicode"
-	"unicode/utf8"
 
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/homebrew"
@@ -113,6 +112,8 @@ type Answer struct {
 	Address string
 	Host    string
 	Asked   bool
+	// Via are the servers the request was sent on to.
+	Via []string
 	// TrackID is the App Store's number of the application.
 	TrackID int64
 	// Notes is where the feed keeps the release notes (a link, shown
@@ -184,22 +185,26 @@ func (e *Entry) How() string {
 	return ""
 }
 
-// primary is the answer the list goes by: that of the source that
-// manages the installed copy, unless it could not tell (not asked yet,
-// not reachable, not comparable) and another source could. A fresh
-// answer, from a feed or the App Store, goes before one that rests on
-// old Homebrew data.
+// primary is the answer the list goes by. A source that knows of a
+// newer version wins, whichever it is: Homebrew's data may not have it
+// yet when the vendor's feed already offers it. Then a source that says
+// up to date on fresh data; then one that says so on old Homebrew data
+// ("no update known"). The source that manages the installed copy goes
+// first among equals; when no source could tell, it is that source's
+// answer (not asked yet, not reachable, not comparable).
 func (e *Entry) primary() *Answer {
 	if len(e.Answers) == 0 {
 		return nil
 	}
 
-	for _, fresh := range []bool{true, false} {
+	for _, wins := range []func(a *Answer) bool{
+		func(a *Answer) bool { return a.Status == StatusUpdate },
+		func(a *Answer) bool { return a.Status == StatusUpToDate && !a.Stale },
+		func(a *Answer) bool { return a.Status == StatusUpToDate || a.Status == StatusNoneKnown },
+	} {
 		for i := range e.Answers {
-			a := &e.Answers[i]
-			if s := a.Status; (s == StatusUpdate || s == StatusUpToDate || s == StatusNoneKnown) &&
-				(!fresh || !a.Stale) {
-				return a
+			if wins(&e.Answers[i]) {
+				return &e.Answers[i]
 			}
 		}
 	}
@@ -284,6 +289,7 @@ func survey(e env.Env, apps []App, fixture *sandboxFile) *Report {
 			continue
 		}
 
+		a = a.trusted()
 		r.Entries = append(r.Entries, entry(e, a, casksOf(e, a, records), catalog, brew, r.Country))
 	}
 
@@ -306,7 +312,7 @@ func brewCommands(e env.Env, records []*homebrew.Record) map[string]string {
 	for _, p := range prefixes {
 		names[p] = "brew"
 		if len(prefixes) > 1 {
-			names[p] = shownPath(e, filepath.Join(p, "bin", "brew"))
+			names[p] = untrusted(shownPath(e, filepath.Join(p, "bin", "brew")))
 		}
 	}
 
@@ -569,15 +575,34 @@ func updater(a App) string {
 // maxVersionLength bounds a version taken from what a server said.
 const maxVersionLength = 128
 
-// clipVersion is a version from an answer, or nothing when it is too
-// long to be one.
+// clipVersion is a version from outside, made printable, or nothing
+// when it is too long to be one.
 func clipVersion(v string) string {
-	v = strings.TrimSpace(v)
-	if len(v) > maxVersionLength || !utf8.ValidString(v) {
+	v = untrusted(v)
+	if len(v) > maxVersionLength {
 		return ""
 	}
 
 	return v
+}
+
+// untrusted is a text from outside broom (a feed, an answer of the App
+// Store, an Info.plist, Homebrew's files) as the module keeps it: made
+// printable once, where it comes in, so that nothing built from it later
+// (a note, a line of the details, the command line) can carry a control
+// character, an escape sequence, a line break or a mark that turns the
+// text to the terminal.
+func untrusted(s string) string {
+	return strings.TrimSpace(printable(s))
+}
+
+// trusted is an application of the inventory with what its Info.plist
+// says made printable. Its name and path stay exact: JSON gives them so,
+// and they are printed through printable and core.Visible.
+func (a App) trusted() App {
+	a.ID, a.Short, a.Build, a.Feed = untrusted(a.ID), untrusted(a.Short), untrusted(a.Build), untrusted(a.Feed)
+
+	return a
 }
 
 // printable is a text from outside as the terminal may show it:
