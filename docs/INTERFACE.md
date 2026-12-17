@@ -1,0 +1,52 @@
+# The interface
+
+Run `broom`.
+
+| Key | Action |
+|---|---|
+| `↑` `↓` or `k` `j` | move |
+| `space` | select or deselect an entry, a rule or a category |
+| `enter` | expand or collapse |
+| `←` `→` or `h` `l` | collapse, expand |
+| `/` | filter by name or path |
+| `a` / `n` | select what broom suggests / nothing |
+| `c` | clean what is selected (lists every entry and asks first) |
+| `r` | scan again |
+| `s` | settings (on the main screen) |
+| `?` | help |
+| `esc` | back |
+| `q` | quit |
+
+What is preselected: rules marked **safe**, whose data regenerates. Rules
+marked **caution** are listed with what you would lose and are never
+selected for you. Data of an application that is running is marked `in use`
+and is not selected for you either.
+
+Sizes are what the files occupy on disk, hard links counted once. Freed
+space is an estimate: APFS can share blocks between files.
+
+## Motion
+
+The interface moves where it helps: the cursor glides between rows, a
+checkbox flashes when it changes, the selected total counts to its new
+value, the bar of a scan fills smoothly, and freed space counts up with a
+burst of dust. Screens switch at once. Animation never slows a scan or a
+clean and never holds a key back; on the main screen it rests after 45
+seconds without a key, and then costs nothing.
+
+`BROOM_REDUCED_MOTION=1` turns all of it off: springs jump to where they
+go, and no frame is drawn that a key or the work did not ask for. Output
+that is not a terminal never animates. The setting *Motion* (see
+[Settings](CONFIGURATION.md)) is Automatic, On or Off:
+Automatic also stops all motion when *Reduce motion* is on in the
+Accessibility settings of macOS; `BROOM_REDUCED_MOTION=1` wins over the
+setting. With `NO_COLOR` the cursor is a
+reversed band with a `▶` in its first cell (the band alone shows it with colors), and every state is a word or a shape, not only
+a color.
+
+A terminal of 80x24 is enough. Every screen has the masthead at the top:
+the broom chip at the left with what is open, and at the right what it is
+doing, then a `SANDBOX` chip when broom runs on a sandbox. On the main
+screen, from 80x24, the facts follow under it: home, the volume's free
+space, the last run, the configuration. The keys are always in the line
+at the foot of the screen.

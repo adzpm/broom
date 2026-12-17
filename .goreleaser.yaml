@@ -33,6 +33,8 @@ archives:
     files:
       - LICENSE
       - README.md
+      # The README is short and links the reference in docs/.
+      - docs/*.md
 
 checksum:
   name_template: checksums.txt
