@@ -31,6 +31,10 @@ const (
 	// DisposalTrash moves the data to the user's Trash. It is meant for
 	// anything a user made.
 	DisposalTrash Disposal = "trash"
+	// DisposalNone is the disposal of a rule that only lists what it
+	// finds: nothing of it goes anywhere, and the engine refuses it
+	// (ErrBadDisposal), whatever else the rule declares.
+	DisposalNone Disposal = "none"
 )
 
 // Access describes how much of a finding the scan could read.

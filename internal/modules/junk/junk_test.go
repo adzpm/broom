@@ -88,6 +88,10 @@ func TestRulesAreWellFormed(t *testing.T) {
 			assert.False(t, s.RequiresAdmin, "this stage is user-level only")
 
 			switch {
+			case s.ID == ruleOllama:
+				// Listed only: nothing goes anywhere.
+				assert.Equal(t, core.DisposalNone, s.Disposal)
+				assert.Equal(t, core.RiskCaution, s.Risk, "and never preselected")
 			case slices.Contains(trashed, s.ID):
 				assert.Equal(t, core.DisposalTrash, s.Disposal, "what does not come back goes to the Trash")
 				assert.Equal(t, core.RiskCaution, s.Risk)

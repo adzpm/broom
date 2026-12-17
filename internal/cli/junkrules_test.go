@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -181,4 +182,47 @@ func TestCleanHelpSaysHowEntriesAreTakenOneByOne(t *testing.T) {
 	flat := strings.Join(strings.Fields(out), " ")
 	assert.Contains(t, flat, "take nothing by --rule: name each entry with --path")
 	assert.Contains(t, flat, "local AI models, macOS installers and the entries of ~/.cache")
+}
+
+// Ollama's rule says the same everywhere: it only lists and moves
+// nothing, and its folder counts toward no total, in the text and in
+// the JSON.
+func TestARuleThatOnlyListsSaysSoEverywhere(t *testing.T) {
+	e := envtest.New(t)
+	store := e.HomePath(".ollama", "models")
+	envtest.Write(t, filepath.Join(store, "blobs", "sha256-"+strings.Repeat("a", 64)), 512*1024)
+	envtest.Write(t, filepath.Join(store, "manifests", "registry.ollama.ai", "library", "qwen3", "latest"), 400)
+	envtest.Write(t, e.HomePath("Library", "Caches", "com.example.app", "blob"), 4096)
+
+	out, err := run(t, e, "", false, "rules")
+	require.NoError(t, err, out)
+
+	line := ""
+
+	for l := range strings.SplitSeq(out, "\n") {
+		if strings.Contains(l, "ollama-models") {
+			line = l
+		}
+	}
+
+	assert.Contains(t, line, "listed only")
+	assert.Contains(t, line, "nothing")
+	assert.NotContains(t, line, "trash")
+	assert.NotContains(t, line, "caution")
+
+	out, err = run(t, e, "", false, "scan")
+	require.NoError(t, err, out)
+	assert.Contains(t, out, "Ollama models (ollama-models) · listed only · 0 items, 0 B")
+	assert.Contains(t, out, "[stays: listed only]")
+	assert.Contains(t, out, "Found 1 item,", "the folder is shown, not found to clean")
+
+	out, err = run(t, e, "", false, "scan", "--json")
+	require.NoError(t, err, out)
+
+	var scanned struct {
+		TotalSize int64 `json:"total_size"`
+	}
+
+	require.NoError(t, json.Unmarshal([]byte(out), &scanned))
+	assert.Less(t, scanned.TotalSize, int64(512*1024))
 }

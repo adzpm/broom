@@ -9,6 +9,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"os/exec"
 	"strings"
 	"time"
@@ -53,20 +54,44 @@ func systemHolders(ctx context.Context, paths []string) (map[string]string, erro
 	// names; -F pcn: process id, command and file name fields.
 	args := append([]string{"-n", "-P", "-w", "+c", "0", "-F", "pcn", "--"}, paths...)
 
-	out, err := exec.CommandContext(ctx, lsofPath, args...).Output() //nolint:gosec // a fixed program; paths are arguments
+	var stdout, stderr bytes.Buffer
+
+	cmd := exec.CommandContext(ctx, lsofPath, args...) //nolint:gosec // a fixed program; paths are arguments
+	cmd.Stdout, cmd.Stderr = &stdout, &stderr
+
+	err := cmd.Run()
+
+	code := 0
 
 	var exit *exec.ExitError
 
 	switch {
-	case err == nil:
-	case errors.As(err, &exit) && exit.ExitCode() == 1 && len(out) == 0 && ctx.Err() == nil:
-		// lsof says 1 when no process has any of the files open.
-		return map[string]string{}, nil
-	default:
-		return nil, errors.Join(errNoOpenFiles, err)
+	case ctx.Err() != nil:
+		code = -1
+	case errors.As(err, &exit):
+		code = exit.ExitCode()
+	case err != nil:
+		code = -1
 	}
 
-	return parseHolders(out), nil
+	return lsofAnswer(code, stdout.Bytes(), stderr.Bytes())
+}
+
+// lsofAnswer reads what lsof said. Exit 0 lists the holders. Exit 1
+// with nothing printed at all is how lsof says that no process holds
+// any of the files; exit 1 with a message (a file it could not look
+// at, a usage error) and any other failure leave the question open,
+// which counts as held.
+func lsofAnswer(code int, stdout, stderr []byte) (map[string]string, error) {
+	switch {
+	case code == 0:
+		return parseHolders(stdout), nil
+	case code == 1 && len(bytes.TrimSpace(stdout)) == 0 && len(bytes.TrimSpace(stderr)) == 0:
+		return map[string]string{}, nil
+	default:
+		return nil, fmt.Errorf("%w: lsof ended with %d: %s", errNoOpenFiles, code,
+			printable(string(bytes.TrimSpace(stderr))))
+	}
 }
 
 // maxHolderName bounds the name of a process kept from lsof's output.

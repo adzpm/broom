@@ -71,7 +71,7 @@
 
 | Rule | Risk | Goes | What it removes |
 |---|---|---|---|
-| `ollama-models` | listed only | nowhere | The folder where Ollama keeps its models, listed with its size and the number of models. broom does not remove them: Ollama does, with ollama rm. |
+| `ollama-models` | listed only | nothing | The folder where Ollama keeps its models, listed with its size and the number of models. broom does not remove them: Ollama does, with ollama rm. |
 | `lmstudio-models` | caution | to Trash | Models LM Studio downloaded, one folder per model, in ~/.lmstudio/models and, from older versions, ~/.cache/lm-studio/models. |
 | `huggingface-models` | caution | to Trash | Models in the cache of the Hugging Face hub, which Transformers, MLX and other tools share: one folder per model, with every revision of it. Links inside are moved with the folder, never followed. |
 | `gpt4all-models` | caution | to Trash | Model files (.gguf) GPT4All downloaded to its folder in ~/Library/Application Support. |
@@ -180,7 +180,11 @@ model still needs breaks that model, so it leaves removal to Ollama. The
 count comes from the folder entries of both trees (a model named in both
 once, `.DS_Store` and other dot names never); no file in the folder is
 opened. A folder whose layout broom does not recognize is still shown, with
-its size.
+its size. The row is the only place the folder appears: a rule that lists a
+whole folder (`~/.cache`, `~/Library/Caches`) leaves out the entry that is,
+holds or lies inside it, and the folder counts toward no total, in the
+interface and on the command line. `broom rules` shows the rule as
+`listed only`, going `nothing`.
 
 LM Studio, the Hugging Face hub and GPT4All: one entry per model, never
 preselected, always to the Trash: a model may be one you made or
@@ -215,7 +219,9 @@ the home folder itself, on its volume, with no symbolic link on the way,
 neither at nor above anything broom protects (`~/.ssh`, the keychains, …)
 nor inside a place whose content it protects (Documents, Desktop,
 Downloads, Movies, Music, Pictures, iCloud Drive, `~/Library/CloudStorage`,
-mail and messages, keys) nor inside a library package. Otherwise nothing
+mail and messages, keys) nor inside a library package. `XDG_CACHE_HOME` set
+to `~/Library/Caches` is not looked at either: the rule over application
+caches looks through that folder already. Otherwise nothing
 there or in the default place is declared, listed or opened, and broom
 says so with the variable and the reason: one row in the interface, a
 warning on the command line.

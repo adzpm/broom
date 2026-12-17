@@ -44,6 +44,9 @@ type Node struct {
 	// even through their direct parent. Entries in use by a running
 	// application are solo: taking one is a decision about that entry.
 	Solo bool
+	// Uncounted leaves are shown and count toward no total: what a
+	// rule only lists.
+	Uncounted bool
 	// Checked is the state of a leaf.
 	Checked bool
 	// Expanded tells whether a group shows its children.
@@ -65,6 +68,10 @@ func (n *Node) IsGroup() bool { return len(n.Children) > 0 }
 //nolint:nonamedreturns // four values of two types read better named
 func (n *Node) Totals() (checked, total int, checkedSize, totalSize int64) {
 	n.leaves(func(l *Node) {
+		if l.Uncounted {
+			return
+		}
+
 		total++
 		totalSize += l.Size
 
@@ -372,7 +379,7 @@ func (t *Tree) visible(l *Node) bool {
 //nolint:nonamedreturns // two counts and a size read better named
 func (t *Tree) shownTotals(n *Node) (checked, total int, size int64) {
 	n.leaves(func(l *Node) {
-		if !t.visible(l) {
+		if !t.visible(l) || l.Uncounted {
 			return
 		}
 

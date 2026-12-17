@@ -51,7 +51,7 @@ func (b *builder) ollama() {
 		"The folder where Ollama keeps its models, listed with its size and the number of models. "+
 			"broom does not remove them: Ollama does, with ollama rm.",
 		"Nothing: broom only lists this folder.")
-	s.Disposal = core.DisposalTrash
+	s.Disposal = core.DisposalNone
 
 	dir, why := fromVar(b.env, "OLLAMA_MODELS")
 	if why != nil {
@@ -62,6 +62,9 @@ func (b *builder) ollama() {
 	}
 
 	store := orHome(b.env, dir, ".ollama", "models")
+	// The folder is this rule's to show, and no other rule's to take:
+	// the catch-all rules leave it out, and what holds it (claimed).
+	s.listed = []string{store}
 	s.list = func(s *spec) []candidate {
 		if !realDir(b.env.Home, store) {
 			return nil

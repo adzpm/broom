@@ -190,7 +190,10 @@ func (a *App) scanJSON(s session, findings []core.Finding, rules map[string]core
 			Access: access, RunningApp: f.RunningApp, Note: f.Note, Stays: f.Stays, Selected: taken[f.Path],
 		})
 
-		out.TotalSize += f.Size
+		// What a rule only lists counts toward no total (see scanText).
+		if rules[f.RuleID].Disposal != core.DisposalNone {
+			out.TotalSize += f.Size
+		}
 
 		if taken[f.Path] {
 			out.SelectedSize += f.Size
@@ -215,6 +218,7 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 		category, rule       string
 		total, selected      int64
 		selectedCount, blind int
+		found                int
 	)
 
 	for i, f := range findings {
@@ -234,35 +238,46 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 			rule = f.RuleID
 
 			count, size := ruleTotals(findings, rule)
-			fmt.Fprintf(a.out, "  %s (%s) · %s · %s, %s\n", core.OneLine(i18n.Text(r.Title)), r.ID, riskWord(r.Risk),
+			fmt.Fprintf(a.out, "  %s (%s) · %s · %s, %s\n", core.OneLine(i18n.Text(r.Title)), r.ID, riskWord(r),
 				i18n.N("flow.items", count), i18n.Bytes(size))
 		}
 
 		fmt.Fprintf(a.out, "    %s  %s%s\n", padLeft(i18n.Bytes(f.Size), sizeColumn), s.shown(f.Path), remark(f, r))
 
-		total += f.Size
-
-		if taken[f.Path] {
-			selected += f.Size
-			selectedCount++
-		}
-
-		if f.Access == core.AccessNone {
-			blind++
+		// What a rule only lists (it moves nothing) is shown, and is
+		// not something found to clean: it counts toward no total.
+		if r.Disposal != core.DisposalNone {
+			found, total = found+1, total+f.Size
+			selected, selectedCount, blind = tally(f, taken, selected, selectedCount, blind)
 		}
 	}
 
 	if s.module != nil && s.module.Info().Explicit {
-		fmt.Fprintln(a.out, "\n"+i18n.N("cli.scan.found_explicit", len(findings), "size", i18n.Bytes(total),
+		fmt.Fprintln(a.out, "\n"+i18n.N("cli.scan.found_explicit", found, "size", i18n.Bytes(total),
 			"module", s.module.Info().ID))
 	} else {
-		fmt.Fprintln(a.out, "\n"+i18n.N("cli.scan.found", len(findings), "size", i18n.Bytes(total),
+		fmt.Fprintln(a.out, "\n"+i18n.N("cli.scan.found", found, "size", i18n.Bytes(total),
 			"taken", i18n.N("flow.items", selectedCount), "taken_size", i18n.Bytes(selected)))
 	}
 
 	if blind > 0 {
 		fmt.Fprintln(a.out, i18n.N("cli.scan.unreadable", blind, "hint", i18n.Text(core.FullDiskAccessHint)))
 	}
+}
+
+// tally adds a finding to what the scan would take and to what it could
+// not read.
+func tally(f core.Finding, taken map[string]bool, selected int64, count, blind int) (int64, int, int) {
+	if taken[f.Path] {
+		selected += f.Size
+		count++
+	}
+
+	if f.Access == core.AccessNone {
+		blind++
+	}
+
+	return selected, count, blind
 }
 
 func ruleTotals(findings []core.Finding, rule string) (int, int64) {
@@ -360,7 +375,7 @@ func (a *App) Rules(_ context.Context, cmd *cli.Command) error {
 			state = "  [" + i18n.T("cli.rules.off") + "]"
 		}
 
-		fmt.Fprintf(a.out, "  %-24s %s %s %s%s\n", r.ID, pad(riskWord(r.Risk), riskColumn),
+		fmt.Fprintf(a.out, "  %-24s %s %s %s%s\n", r.ID, pad(riskWord(r), riskColumn),
 			pad(disposalWord(r.Disposal), disposalColumn), core.OneLine(i18n.Text(r.Title)), state)
 
 		if r.Risk == core.RiskCaution {

@@ -24,8 +24,12 @@ func pad(s string, width int) string { return ui.PadRight(s, width) }
 func padLeft(s string, width int) string { return ui.PadLeft(s, width) }
 
 // riskWord is a risk in the language in force.
-func riskWord(r core.Risk) string {
-	if r == core.RiskCaution {
+func riskWord(rule core.Rule) string {
+	if rule.Disposal == core.DisposalNone {
+		return i18n.T("flow.risk_listed")
+	}
+
+	if rule.Risk == core.RiskCaution {
 		return i18n.T("flow.risk_caution")
 	}
 
@@ -34,8 +38,12 @@ func riskWord(r core.Risk) string {
 
 // disposalWord says where the entries of a rule go.
 func disposalWord(d core.Disposal) string {
-	if d == core.DisposalTrash {
+	switch d {
+	case core.DisposalTrash:
 		return i18n.T("cli.disposal_trash")
+	case core.DisposalNone:
+		return i18n.T("cli.disposal_none")
+	case core.DisposalPermanent:
 	}
 
 	return i18n.T("cli.disposal_permanent")

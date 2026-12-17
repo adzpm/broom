@@ -854,7 +854,11 @@ func GroupByRule(findings []core.Finding, rules map[string]core.Rule) []*Node {
 		group, ok := groups[rule.ID]
 		if !ok {
 			group = &Node{Label: i18n.Text(rule.Title), Data: &rule}
-			if rule.Risk == core.RiskCaution {
+
+			switch {
+			case rule.Disposal == core.DisposalNone:
+				group.Badge, group.Tone = "listed only", ToneMuted
+			case rule.Risk == core.RiskCaution:
 				group.Badge, group.Tone = "caution", ToneWarn
 			}
 
@@ -885,9 +889,11 @@ func findingNode(f *core.Finding, rule core.Rule) *Node {
 	switch {
 	case f.Stays != "":
 		// Listed for the user to see, and never taken: a row, not a
-		// convention.
+		// convention. What a rule only lists is not something found to
+		// clean, and counts toward no total.
 		n.Disabled, n.Checked, n.Reserved = true, false, true
 		n.Badge, n.Tone = f.Stays, ToneMuted
+		n.Uncounted = rule.Disposal == core.DisposalNone
 	case f.Access == core.AccessNone:
 		n.Badge, n.Tone = "no access", ToneBad
 	case f.RunningApp != "":

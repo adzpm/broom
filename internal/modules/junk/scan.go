@@ -412,7 +412,7 @@ func label(root, p string) string {
 }
 
 // claimed reports whether another rule declares the path, or anything
-// around it, as its own.
+// around it, as its own, or lists such a folder without declaring it.
 func claimed(p string, self *spec, all []spec) bool {
 	for i := range all {
 		other := &all[i]
@@ -422,6 +422,12 @@ func claimed(p string, self *spec, all []spec) bool {
 
 		for _, root := range other.Roots {
 			if p == root.Path || below(p, root.Path) || below(root.Path, p) {
+				return true
+			}
+		}
+
+		for _, dir := range other.listed {
+			if p == dir || below(p, dir) || below(dir, p) {
 				return true
 			}
 		}

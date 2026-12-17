@@ -653,6 +653,40 @@ func TestARowThatStaysHasNoBox(t *testing.T) {
 	assert.False(t, stays.Checked, "nor does its rule")
 }
 
+// A rule that only lists (core.DisposalNone) says so, and its row
+// counts toward no total: not its rule's, not its category's, not the
+// tree's.
+func TestARuleThatOnlyListsCountsTowardNothing(t *testing.T) {
+	rule := core.Rule{
+		ID: "listed", Title: "Listed", Category: "Models", Risk: core.RiskCaution, Caution: "Nothing.",
+		Disposal: core.DisposalNone,
+	}
+	other := core.Rule{ID: "other", Title: "Other", Category: "Models", Risk: core.RiskSafe, Disposal: core.DisposalTrash}
+	rules := map[string]core.Rule{rule.ID: rule, other.ID: other}
+
+	findings := []core.Finding{
+		{RuleID: rule.ID, Path: "/x/models", Size: 12_000_000, Risk: core.RiskCaution, Stays: "listed only"},
+		{RuleID: other.ID, Path: "/x/other", Size: 1000, Risk: core.RiskSafe},
+	}
+
+	roots := GroupByRule(findings, rules)
+	require.Len(t, roots, 1)
+
+	listed := roots[0].Children[0]
+	assert.Equal(t, "listed only", listed.Badge, "not caution")
+
+	_, total, _, size := roots[0].Totals()
+	assert.Equal(t, 1, total)
+	assert.Equal(t, int64(1000), size)
+
+	_, total, _, size = listed.Totals()
+	assert.Zero(t, total)
+	assert.Zero(t, size)
+
+	assert.Equal(t, "nothing is moved", fate(rule, rule.Disposal))
+	assert.Equal(t, "moved to Trash", fate(other, other.Disposal))
+}
+
 func TestThemeHelpers(t *testing.T) {
 	assert.Equal(t, "abc  ", Fit("abc", 5))
 	assert.Equal(t, "ab…", Fit("abcdef", 3))

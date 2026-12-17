@@ -62,6 +62,10 @@ type spec struct {
 	list    func(s *spec) []candidate
 	fill    func(ctx context.Context, c candidate, f *core.Finding, links *fsscan.Links) bool
 	inspect func(ctx context.Context, c candidate, f *core.Finding, running env.Snapshot)
+	// listed are folders the rule lists and declares to nobody: a
+	// catch-all rule leaves out what is, holds or lies inside one, so
+	// that the listing rule's row is the only place it appears.
+	listed []string
 	// unscanned are places the rule would look at and does not, with
 	// the reason: listed for the user, never taken.
 	unscanned []unscanned

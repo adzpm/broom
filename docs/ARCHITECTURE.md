@@ -73,7 +73,7 @@ file destroys what it held: `safedelete.WriteSettings` writes it, to
 atomically and for the user alone (see [Settings](#settings)). It
 changes nothing of the engine.
 
-Running an external program is reserved the same way. Six files may,
+Running an external program is reserved the same way. Seven files may,
 and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`),
@@ -290,7 +290,7 @@ type Rule struct {
     ID, Title, Description, Category string
     Risk          Risk      // RiskSafe: preselected. RiskCaution: shown, never preselected
     Caution       string    // what the user loses; required for RiskCaution
-    Disposal      Disposal  // DisposalPermanent or DisposalTrash
+    Disposal      Disposal  // DisposalPermanent, DisposalTrash, or DisposalNone: listed only, refused by the engine
     RequiresAdmin bool      // reserved: such rules are refused for now
     Roots         []Root    // the ONLY directories the rule may touch
     Apps          []App     // owners, to detect a running application

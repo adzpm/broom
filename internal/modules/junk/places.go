@@ -23,6 +23,8 @@ const (
 	varLink        = "{var} leads through a symbolic link, so broom does not look there"
 	varOtherVolume = "{var} points to another volume than your home folder, so broom does not look there"
 	varProtected   = "{var} points to a folder broom protects ({why}), so broom does not look there"
+	varCovered     = "{var} is a folder another rule of broom already looks through, " +
+		"so broom does not look there a second time"
 )
 
 // notScanned is what a place broom does not look at says, in place of
@@ -82,6 +84,16 @@ func place(e env.Env, name, value string, elem ...string) (string, *unscanned) {
 
 	if why := onHomeVolume(e.Home, clean); why != "" {
 		return refuse(why, "")
+	}
+
+	// ~/Library/Caches and ~/Library/Logs are on the denylist (they are
+	// never removed themselves) and are what the rules over application
+	// caches and logs look through, entry by entry: a model cache below
+	// them would be listed by those rules already.
+	for _, covered := range [][]string{{"Library", "Caches"}, {"Library", "Logs"}} {
+		if strings.EqualFold(clean, e.HomePath(covered...)) {
+			return refuse(varCovered, "")
+		}
 	}
 
 	for _, p := range []string{clean, dir} {
