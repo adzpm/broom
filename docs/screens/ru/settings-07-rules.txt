@@ -13,8 +13,8 @@
   ◼     Кэши в ~/.cache
   ◼     Корзина
   ◼     Кэш Safari
-  ◼     История Safari
-  ◼     Cookie Safari
+  ◼     История Safari (основной профиль)
+  ◼     Файлы cookie Safari (основной профиль)
   ◼     Кэш Chrome
   ◼     История Chrome
   ◼     Файлы cookie Chrome

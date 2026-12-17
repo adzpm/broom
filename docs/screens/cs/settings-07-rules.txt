@@ -13,8 +13,8 @@
   ◼     Mezipaměti v ~/.cache
   ◼     Koš
   ◼     Mezipaměť Safari
-  ◼     Historie Safari
-  ◼     Cookies Safari
+  ◼     Historie Safari (výchozí profil)
+  ◼     Cookies Safari (výchozí profil)
   ◼     Mezipaměť Chrome
   ◼     Historie Chrome
   ◼     Soubory cookie Chrome

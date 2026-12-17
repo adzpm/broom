@@ -13,8 +13,8 @@
   ◼     ~/.cache의 캐시
   ◼     휴지통
   ◼     Safari 캐시
-  ◼     Safari 방문 기록
-  ◼     Safari 쿠키
+  ◼     Safari 방문 기록(기본 프로필)
+  ◼     Safari 쿠키(기본 프로필)
   ◼     Chrome 캐시
   ◼     Chrome 기록
   ◼     Chrome 쿠키

@@ -13,8 +13,8 @@
   ◼     Caches em ~/.cache
   ◼     Lixo
   ◼     Cache do Safari
-  ◼     Histórico do Safari
-  ◼     Cookies do Safari
+  ◼     Histórico do Safari (perfil padrão)
+  ◼     Cookies do Safari (perfil padrão)
   ◼     Cache do Chrome
   ◼     Histórico do Chrome
   ◼     Cookies do Chrome

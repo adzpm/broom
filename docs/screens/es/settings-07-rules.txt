@@ -13,8 +13,8 @@
   ◼     Cachés en ~/.cache
   ◼     Papelera
   ◼     Caché de Safari
-  ◼     Historial de Safari
-  ◼     Cookies de Safari
+  ◼     Historial de Safari (perfil predeterminado)
+  ◼     Cookies de Safari (perfil predeterminado)
   ◼     Caché de Chrome
   ◼     Historial de Chrome
   ◼     Cookies de Chrome

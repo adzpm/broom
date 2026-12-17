@@ -13,8 +13,8 @@
   ◼     Кеші в ~/.cache
   ◼     Смітник
   ◼     Кеш Safari
-  ◼     Історія Safari
-  ◼     Cookie Safari
+  ◼     Історія Safari (основний профіль)
+  ◼     Файли cookie Safari (основний профіль)
   ◼     Кеш Chrome
   ◼     Історія Chrome
   ◼     Файли cookie Chrome

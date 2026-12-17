@@ -13,8 +13,8 @@
   ◼     Bộ nhớ đệm trong ~/.cache
   ◼     Thùng rác
   ◼     Bộ nhớ đệm Safari
-  ◼     Lịch sử Safari
-  ◼     Cookie của Safari
+  ◼     Lịch sử Safari (hồ sơ mặc định)
+  ◼     Cookie của Safari (hồ sơ mặc định)
   ◼     Bộ nhớ đệm Chrome
   ◼     Lịch sử Chrome
   ◼     Cookie Chrome

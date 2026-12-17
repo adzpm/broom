@@ -13,8 +13,8 @@
   ◼     Κρυφές μνήμες στο ~/.cache
   ◼     Κάδος
   ◼     Κρυφή μνήμη Safari
-  ◼     Ιστορικό Safari
-  ◼     Cookies του Safari
+  ◼     Ιστορικό Safari (προεπιλεγμένο προφίλ)
+  ◼     Cookies του Safari (προεπιλεγμένο προφίλ)
   ◼     Κρυφή μνήμη Chrome
   ◼     Ιστορικό Chrome
   ◼     Cookies Chrome

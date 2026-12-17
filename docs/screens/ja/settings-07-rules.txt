@@ -13,8 +13,8 @@
   ◼     ~/.cache のキャッシュ
   ◼     ゴミ箱
   ◼     Safari のキャッシュ
-  ◼     Safari の履歴
-  ◼     Safari の Cookie
+  ◼     Safari の履歴（デフォルトのプロファイル）
+  ◼     Safari の Cookie（デフォルトのプロファイル）
   ◼     Chrome のキャッシュ
   ◼     Chrome の履歴
   ◼     Chrome の Cookie

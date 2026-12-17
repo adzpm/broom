@@ -12,8 +12,8 @@
   ◼     ~/.cache 中的缓存
   ◼     废纸篓
   ◼     Safari 缓存
-  ◼     Safari 历史记录
-  ◼     Safari Cookie
+  ◼     Safari 历史记录（默认描述文件）
+  ◼     Safari Cookie（默认描述文件）
   ◼     Chrome 缓存
   ◼     Chrome 历史记录
   ◼     Chrome Cookie

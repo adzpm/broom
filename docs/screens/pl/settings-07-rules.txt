@@ -13,8 +13,8 @@
   ◼     Pamięci podręczne w ~/.cache
   ◼     Kosz
   ◼     Pamięć podręczna Safari
-  ◼     Historia Safari
-  ◼     Ciasteczka Safari
+  ◼     Historia Safari (profil domyślny)
+  ◼     Ciasteczka Safari (profil domyślny)
   ◼     Pamięć podręczna Chrome
   ◼     Historia Chrome
   ◼     Ciasteczka Chrome

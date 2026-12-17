@@ -13,8 +13,8 @@
   ◼     ~/.cache में कैश
   ◼     रद्दी
   ◼     Safari कैश
-  ◼     Safari इतिहास
-  ◼     Safari कुकी
+  ◼     Safari इतिहास (डिफ़ॉल्ट प्रोफ़ाइल)
+  ◼     Safari कुकी (डिफ़ॉल्ट प्रोफ़ाइल)
   ◼     Chrome कैश
   ◼     Chrome इतिहास
   ◼     Chrome कुकी

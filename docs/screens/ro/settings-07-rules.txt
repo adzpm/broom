@@ -13,8 +13,8 @@
   ◼     Cache-uri din ~/.cache
   ◼     Coș de gunoi
   ◼     Cache-ul Safari
-  ◼     Istoricul Safari
-  ◼     Cookie-urile Safari
+  ◼     Istoricul Safari (profilul implicit)
+  ◼     Cookie-urile Safari (profilul implicit)
   ◼     Cache-ul Chrome
   ◼     Istoricul Chrome
   ◼     Cookie-urile Chrome

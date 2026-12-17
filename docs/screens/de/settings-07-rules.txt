@@ -13,8 +13,8 @@
   ◼     Caches in ~/.cache
   ◼     Papierkorb
   ◼     Safari-Cache
-  ◼     Safari-Verlauf
-  ◼     Safari-Cookies
+  ◼     Safari-Verlauf (Standardprofil)
+  ◼     Safari-Cookies (Standardprofil)
   ◼     Chrome-Cache
   ◼     Chrome-Verlauf
   ◼     Chrome-Cookies

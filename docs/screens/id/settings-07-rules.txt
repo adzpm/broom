@@ -13,8 +13,8 @@
   ◼     Cache di ~/.cache
   ◼     Tong Sampah
   ◼     Cache Safari
-  ◼     Riwayat Safari
-  ◼     Cookie Safari
+  ◼     Riwayat Safari (profil default)
+  ◼     Cookie Safari (profil default)
   ◼     Cache Chrome
   ◼     Riwayat Chrome
   ◼     Cookie Chrome

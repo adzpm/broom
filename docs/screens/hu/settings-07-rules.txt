@@ -13,8 +13,8 @@
   ◼     Gyorsítótárak a ~/.cache mappában
   ◼     Kuka
   ◼     Safari gyorsítótár
-  ◼     Safari-előzmények
-  ◼     Safari-sütik
+  ◼     Safari-előzmények (alapértelmezett profil)
+  ◼     Safari-sütik (alapértelmezett profil)
   ◼     Chrome gyorsítótár
   ◼     Chrome előzmények
   ◼     Chrome sütik

@@ -13,8 +13,8 @@
   ◼     Caches de ~/.cache
   ◼     Corbeille
   ◼     Cache de Safari
-  ◼     Historique de Safari
-  ◼     Cookies de Safari
+  ◼     Historique de Safari (profil par défaut)
+  ◼     Cookies de Safari (profil par défaut)
   ◼     Cache de Chrome
   ◼     Historique de Chrome
   ◼     Cookies de Chrome

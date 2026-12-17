@@ -13,8 +13,8 @@
   ◼     ~/.cache içindeki önbellekler
   ◼     Çöp Sepeti
   ◼     Safari önbelleği
-  ◼     Safari geçmişi
-  ◼     Safari çerezleri
+  ◼     Safari geçmişi (varsayılan profil)
+  ◼     Safari çerezleri (varsayılan profil)
   ◼     Chrome önbelleği
   ◼     Chrome geçmişi
   ◼     Chrome çerezleri

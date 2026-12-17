@@ -13,8 +13,8 @@
   ◼     Cacheminnen i ~/.cache
   ◼     Papperskorgen
   ◼     Safari-cache
-  ◼     Safari-historik
-  ◼     Safari-cookies
+  ◼     Safari-historik (standardprofil)
+  ◼     Safari-cookies (standardprofil)
   ◼     Chrome-cache
   ◼     Chrome-historik
   ◼     Chrome-cookies

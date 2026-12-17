@@ -13,8 +13,8 @@
   ◼     ~/.cache-এ ক্যাশ
   ◼     ট্র্যাশ
   ◼     Safari ক্যাশ
-  ◼     Safari ইতিহাস
-  ◼     Safari কুকি
+  ◼     Safari ইতিহাস (ডিফল্ট প্রোফাইল)
+  ◼     Safari কুকি (ডিফল্ট প্রোফাইল)
   ◼     Chrome ক্যাশ
   ◼     Chrome ইতিহাস
   ◼     Chrome কুকি

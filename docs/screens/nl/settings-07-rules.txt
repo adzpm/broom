@@ -13,8 +13,8 @@
   ◼     Caches in ~/.cache
   ◼     Prullenmand
   ◼     Safari-cache
-  ◼     Safari-geschiedenis
-  ◼     Safari-cookies
+  ◼     Safari-geschiedenis (standaardprofiel)
+  ◼     Safari-cookies (standaardprofiel)
   ◼     Chrome-cache
   ◼     Chrome-geschiedenis
   ◼     Chrome-cookies

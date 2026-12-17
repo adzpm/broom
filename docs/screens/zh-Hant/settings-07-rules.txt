@@ -12,8 +12,8 @@
   ◼     ~/.cache 中的快取
   ◼     垃圾桶
   ◼     Safari 快取
-  ◼     Safari 瀏覽記錄
-  ◼     Safari Cookie
+  ◼     Safari 瀏覽記錄（預設描述檔）
+  ◼     Safari Cookie（預設描述檔）
   ◼     Chrome 快取
   ◼     Chrome 瀏覽記錄
   ◼     Chrome Cookie
