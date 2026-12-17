@@ -39,7 +39,10 @@ A folder is offered only when all of this holds:
    with a `package.json` beside it, `target` only with a `Cargo.toml`,
    `pom.xml` or `build.sbt`. A `CACHEDIR.TAG` in the folder (the mark a
    tool leaves in a cache it made) is shown as extra evidence, never
-   counted as the only one.
+   counted as the only one. It is recognized by its presence, a regular
+   file at least as long as its signature line, and its content is not
+   read: the scan opens no file of yours, so that not even an access time
+   changes, and nothing offered depends on the tag anyway.
 2. **Git tracks no file in it.** In a git repository a committed
    `vendor`, `dist` or `build` is source, and stays. broom asks git
    itself, read-only (`git ls-files`), with nothing of the repository's
@@ -47,10 +50,15 @@ A folder is offered only when all of this holds:
    hooks). Folders of common names (`build`, `dist`, `vendor`, `deps`,
    `out`, `bin`, `obj`) are offered in a repository only when git
    answered: when git is not installed or cannot tell, they are left out
-   and the scan says so. Rows marked *repository only* are offered only
-   inside a git repository: outside one, nothing tells what a project
-   built from what it ships (an unpacked npm package has its `dist` next
-   to its `package.json`).
+   and the scan says so. Rows marked *repository only* (`dist` and `build`
+   next to `package.json`, `vendor` next to `composer.json` or `go.mod`,
+   .NET `bin` and `obj`) are offered only inside a git repository that
+   says it tracks nothing in them: outside one, nothing tells what a
+   project built from what it ships (an unpacked npm package in
+   `~/Downloads` has its `dist` next to its `package.json`), so they are
+   not offered there. In a Mercurial, Subversion, Jujutsu or Bazaar
+   working tree without `.git`, folders of common names are not offered
+   either: only git is asked.
 3. **It is a real folder of the home volume, in a place that holds
    projects.** Never a symbolic link, never on another volume, never in
    `~/Library`, the Trash, an application bundle or package, a hidden

@@ -234,6 +234,7 @@ var order = []string{
 	"diskusage/02-home", "diskusage/04-downloads", "diskusage/19-volume-page",
 	"updates-04-checked", "updates-05-two-sources-checked",
 	"undo-02-runs", "undo-09-confirm",
+	"artifacts-02-review", "artifacts-03-details", "artifacts-09-confirm",
 }
 
 // resized are captures of screens of order in a larger terminal that
