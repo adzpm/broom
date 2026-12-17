@@ -13,8 +13,8 @@
   04  Fichiers en double
   05  Éléments de démarrage
   06  Utilisation du disque
-  07  Mises à jour des applications
-  08  Annuler
+  07  Artefacts de projets
+  08  Mises à jour des applications                                ↓ 1 de plus
 
   ! ~/Library/Application Support/broom/config.json : un réglage de la config…
   ! ~/Library/Application Support/broom/config.json : réglage inconnu dans la…

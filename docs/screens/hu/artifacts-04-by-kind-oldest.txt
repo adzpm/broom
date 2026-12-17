@@ -1,0 +1,24 @@
+
+   BROOM   PROJEKTMELLÉKTERMÉKEK  FAJTA SZERINT, A LEGRÉGEBBI ELÖL   HOMOKOZÓ
+
+  ◻ ▾ Node.js                                                 2 elem     40 MB
+  ◻        2n  ~/Developer/web-shop/node_modules                         36 MB
+  ◻        2n  ~/Developer/web-shop/dist                                3,7 MB
+  ◻ ▾ Rust                                                    1 elem     36 MB
+  ◻      1,5é  ~/Developer/cli-tool/target                               36 MB
+  ◻ ▾ Python                                                  2 elem     22 MB
+  ◻      2,8é  ~/Developer/ml-notebook/.venv                             22 MB
+  ◻      2,8é  ~/Developer/ml-notebook/src/model/__pycache__            184 kB
+  ◻ ▾ Gradle                                                  2 elem     18 MB
+────────────────────────────────────────────────────────────────────────────────
+  Node.js
+  2 mappa, 40 MB
+  Semmi sincs kiválasztva Ön helyett. Amit kiválaszt, a Kukába kerül; a hely a
+  Kuka kiürítése után szabadul fel.
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bájt   KIJELÖLVE: 0 / 9
+
+   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet…
+

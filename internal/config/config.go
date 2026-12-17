@@ -12,6 +12,7 @@
 //	  "exclude": ["~/Library/Caches/com.example.keep"],
 //	  "rules": {"trash": false},
 //	  "duplicates": {"folders": ["~/Pictures", "/Volumes/Archive"], "min_size": 1000000},
+//	  "artifacts": {"folders": ["~/Projects"]},
 //	  "modules": {"large": {"min-size": "1GB", "older-than": "2y"}}
 //	}
 //
@@ -72,6 +73,9 @@ var (
 	ErrDuplicatesFolder = errors.New("folder to search for duplicates is not an absolute path")
 	// ErrDuplicatesMinSize: the smallest file to compare is negative.
 	ErrDuplicatesMinSize = errors.New("smallest duplicate size is negative")
+	// ErrArtifactsFolder: a folder to search for project artifacts is
+	// neither absolute nor starts with ~/.
+	ErrArtifactsFolder = errors.New("folder to search for project artifacts is not an absolute path")
 	// ErrUnreadable: the file exists and cannot be read.
 	ErrUnreadable = errors.New("the configuration cannot be read")
 	// ErrNotJSON: the file is not JSON, so nothing in it is used.
@@ -135,6 +139,8 @@ type Config struct {
 	Rules map[string]bool
 	// Duplicates configures the duplicate finder.
 	Duplicates Duplicates
+	// Artifacts configures the project-artifacts module.
+	Artifacts Artifacts
 	// Modules holds the settings of the modules' scans, by module and
 	// name, as the flags of scan and clean take them (module.Tunable):
 	// {"large": {"min-size": "1GB"}}.
@@ -172,6 +178,14 @@ type Duplicates struct {
 	// MinSize is the size in bytes of the smallest file compared.
 	// Zero means the default.
 	MinSize int64 `json:"min_size,omitempty"`
+}
+
+// Artifacts is where the project-artifacts module looks. The zero
+// value is the default: the home directory.
+type Artifacts struct {
+	// Folders are searched instead of the home directory. A leading ~
+	// means the home directory. To leave a folder out, exclude it.
+	Folders []string `json:"folders,omitempty"`
 }
 
 // Inherited is the protection the files of earlier versions add to the
@@ -287,7 +301,7 @@ func readFile(e env.Env, path string) (Config, bool) {
 }
 
 // fields are the top-level keys of the file.
-var fields = []string{"version", "language", "motion", "exclude", "rules", "duplicates", "modules"}
+var fields = []string{"version", "language", "motion", "exclude", "rules", "duplicates", "modules", "artifacts"}
 
 var errValue = errors.New("value")
 
@@ -425,6 +439,7 @@ type file struct {
 	Rules      map[string]bool              `json:"rules,omitempty"`
 	Duplicates Duplicates                   `json:"duplicates,omitzero"`
 	Modules    map[string]map[string]string `json:"modules,omitempty"`
+	Artifacts  Artifacts                    `json:"artifacts,omitzero"`
 }
 
 // Encode is the text of the configuration as it is saved: its own
@@ -446,6 +461,10 @@ func (c Config) Encode(e env.Env) ([]byte, error) {
 	f.Duplicates.Folders = nil
 	for _, folder := range c.Duplicates.Folders {
 		f.Duplicates.Folders = append(f.Duplicates.Folders, e.Tilde(folder))
+	}
+
+	for _, folder := range c.Artifacts.Folders {
+		f.Artifacts.Folders = append(f.Artifacts.Folders, e.Tilde(folder))
 	}
 
 	for id, on := range c.Rules {
@@ -567,6 +586,7 @@ func (c Config) Clone() Config {
 	out.Exclude = slices.Clone(c.Exclude)
 	out.Rules = maps.Clone(c.Rules)
 	out.Duplicates.Folders = slices.Clone(c.Duplicates.Folders)
+	out.Artifacts.Folders = slices.Clone(c.Artifacts.Folders)
 	out.Absent = slices.Clone(c.Absent)
 	out.Problems = slices.Clone(c.Problems)
 	out.Inherited.Exclude = slices.Clone(c.Inherited.Exclude)
@@ -667,6 +687,7 @@ func (c *Config) parse(e env.Env, path string, data []byte) {
 	}
 
 	c.parseDuplicates(e, path, raw["duplicates"])
+	c.parseArtifacts(e, path, raw["artifacts"])
 	c.parseModules(path, raw["modules"])
 }
 
@@ -812,6 +833,35 @@ func (c *Config) parseDuplicates(e env.Env, path string, raw json.RawMessage) {
 		c.problemf(false, "%s: %w: %d", path, ErrDuplicatesMinSize, d.MinSize)
 	} else {
 		c.Duplicates.MinSize = d.MinSize
+	}
+}
+
+func (c *Config) parseArtifacts(e env.Env, path string, raw json.RawMessage) {
+	if raw == nil {
+		return
+	}
+
+	var a Artifacts
+
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+
+	err := dec.Decode(&a)
+	if err != nil {
+		c.problemf(false, "%s: %w: artifacts (%w)", path, ErrBadValue, err)
+
+		return
+	}
+
+	for _, folder := range a.Folders {
+		expanded := e.Expand(folder)
+		if !filepath.IsAbs(expanded) {
+			c.problemf(false, "%s: %w: %q", path, ErrArtifactsFolder, folder)
+
+			continue
+		}
+
+		c.Artifacts.Folders = append(c.Artifacts.Folders, filepath.Clean(expanded))
 	}
 }
 

@@ -368,6 +368,8 @@ func TestOtherScansLeaveAccessTimesAlone(t *testing.T) {
 	files := []string{
 		put("Documents/a/film.mov"), put("Documents/b/film.mov"),
 		put("Library/Caches/com.example.app/blob"), put("Library/Logs/Example/app.log"),
+		put("Code/app/package.json"), put("Code/app/node_modules/lib/index.js"),
+		put("Code/crate/Cargo.toml"), put("Code/crate/target/CACHEDIR.TAG"),
 	}
 
 	for _, args := range [][]string{
@@ -376,6 +378,11 @@ func TestOtherScansLeaveAccessTimesAlone(t *testing.T) {
 		{"scan", "--module", "diskusage", "--depth", "3"},
 		{"scan", "--module", "uninstall"},
 		{"scan", "--module", "startup"},
+		{"scan", "--module", "artifacts"},
+		// --include-running: where there is no lsof (Linux), every
+		// folder counts as possibly in use.
+		{"clean", "--module", "artifacts", "--dry-run", "--include-running", "--path",
+			e.HomePath("Code", "app", "node_modules")},
 		{"clean", "--dry-run"},
 		{"clean", "--module", "diskusage", "--dry-run", "--path", files[0]},
 		{"undo"},

@@ -1,0 +1,24 @@
+
+  BROOM   PROJEKTMELLÉKTERMÉKEK  PROJEKT SZERINT, A LEGNAGYOBB ELÖL   HOMOKOZÓ
+
+  ◻ ▾    2n  ~/Developer/web-shop                             3 elem     51 MB
+  ◻     Node.js    node_modules                                          36 MB
+  ◻     Next.js    .next                                                 11 MB
+  ◻     Node.js    dist                                                 3,7 MB
+  ◻ ▾  1,5é  ~/Developer/cli-tool                             1 elem     36 MB
+  ◻     Rust       target                                                36 MB
+  ◻ ▾  2,8é  ~/Developer/ml-notebook                          2 elem     22 MB
+  ◻     Python     .venv                                                 22 MB
+  ◻     Python     src/model/__pycache__                                184 kB
+────────────────────────────────────────────────────────────────────────────────
+  ~/Developer/web-shop
+  3 mappa, 51 MB
+  A projekt utoljára 2 nap ezelőtt változott (2026. dec. 12.).
+  Semmi sincs kiválasztva Ön helyett. Amit kiválaszt, a Kukába kerül; a hely a
+  Kuka kiürítése után szabadul fel.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bájt   KIJELÖLVE: 0 / 9
+
+   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet…
+

@@ -1,0 +1,36 @@
+
+   BROOM  · PROJEKTMELLÉKTERMÉKEK                                      PROJEKT SZERINT, A LEGNAGYOBB ELÖL ·  HOMOKOZÓ
+
+  ◻ ▾    2n  ~/Developer/web-shop                       3 elem     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 elem · Kukába kerül
+  ◻     Next.js    .next                                           11 MB    A projekt utoljára 2 nap ezelőtt változott
+  ◻     Node.js    dist                                           3,7 MB    (2026. dec. 12.).
+  ◻ ▾  1,5é  ~/Developer/cli-tool                       1 elem     36 MB    Azért kínálja fel, mert mellette van:
+  ◻     Rust       target                                          36 MB    package.json.
+  ◻ ▾  2,8é  ~/Developer/ml-notebook                    2 elem     22 MB    A Git figyelmen kívül hagyja.
+  ◻     Python     .venv                                           22 MB    Újra létrehozza: npm install.
+  ◻     Python     src/model/__pycache__                          184 kB
+  ◻ ▾  1,1é  ~/Developer/android-app/app                1 elem     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾  3,3é  ~/Developer/ios-app                        1 elem    9,4 MB
+  ◻     CocoaPods  Pods                                           9,4 MB
+  ◻ ▾  1,1é  ~/Developer/android-app                    1 elem    2,9 MB
+  ◻     Gradle     .gradle                                        2,9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bájt   KIJELÖLVE: 0 / 9
+
+   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet   ?  súgó
+

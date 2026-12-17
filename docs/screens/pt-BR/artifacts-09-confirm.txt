@@ -1,0 +1,24 @@
+
+   BROOM  · ARTEFATOS DE PROJETOS                       CONFIRMAR ·  SIMULADO
+
+  LIMPAR 2 ITENS · ≈ 47 MB
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Movido para o Lixo  2 itens  ≈ 47 MB
+  ! Dependências de projetos: Uma nova instalação pode trazer outras versões.
+    Eles esperam no Lixo e ocupam espaço até ele ser esvaziado; 'broom undo'
+    os traz de volta.
+  ! Saídas de build e caches de projetos: O próximo build os cria de novo.
+    Eles esperam no Lixo e ocupam espaço até ele ser esvaziado; 'broom undo'
+    os traz de volta.
+
+     36 MB  p/ Lixo  ~/Developer/web-shop/node_modules
+  Mostrando de 1 a 1 de 2. Use as setas para ver todos.
+
+  ┌─────────────────┐   ┌───────────┐
+
+   y  sim, limpar   n/esc  voltar   ?  ajuda
+

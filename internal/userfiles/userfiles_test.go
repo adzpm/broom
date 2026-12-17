@@ -158,3 +158,16 @@ func TestOwnersHaveNames(t *testing.T) {
 		seen[name] = true
 	}
 }
+
+func TestToolHome(t *testing.T) {
+	for rel, want := range map[string]bool{
+		".nvm": true, ".nvm/versions/node/v22.1.0/lib/node_modules": true, ".cargo/registry": true,
+		"go": true, "go/src/example.com/app": true, ".vscode/extensions/ms-python/node_modules": true,
+		"development/flutter/packages": true, "miniconda3": true, "homebrew/Library": true, ".Trash": true,
+
+		"Projects": false, "gopher": false, "development": false, "development/app": false,
+		"code/.nvm": false, "Documents/go": false, ".nvmrc": false, "": false,
+	} {
+		assert.Equal(t, want, ToolHome(rel), rel)
+	}
+}

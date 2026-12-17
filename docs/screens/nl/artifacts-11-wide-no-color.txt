@@ -1,0 +1,36 @@
+
+   BROOM  · PROJECTARTEFACTEN                                                   OP PROJECT, GROOTSTE EERST ·  SANDBOX
+
+  ◻ ▾    2d  ~/Developer/web-shop                 3 onderdelen     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 onderdelen · naar
+  ◻     Next.js    .next                                           11 MB    Prullenmand
+  ◻     Node.js    dist                                           3,7 MB    Het project is voor het laatst gewijzigd 2
+  ◻ ▾  1,5j  ~/Developer/cli-tool                  1 onderdeel     36 MB    dagen geleden (12 dec. 2026).
+  ◻     Rust       target                                          36 MB    Aangeboden omdat package.json ernaast
+  ◻ ▾  2,8j  ~/Developer/ml-notebook              2 onderdelen     22 MB    staat.
+  ◻     Python     .venv                                           22 MB    Git negeert hem.
+  ◻     Python     src/model/__pycache__                          184 kB    Wordt opnieuw gemaakt met npm install.
+  ◻ ▾  1,1j  ~/Developer/android-app/app           1 onderdeel     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾  3,3j  ~/Developer/ios-app                   1 onderdeel    9,4 MB
+  ◻     CocoaPods  Pods                                           9,4 MB
+  ◻ ▾  1,1j  ~/Developer/android-app               1 onderdeel    2,9 MB
+  ◻     Gradle     .gradle                                        2,9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bytes   0 VAN 9 GEKOZEN
+
+   space  kies   /  filter   c  opruimen   s  sorteer   v  weergave   ?  help
+

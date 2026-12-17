@@ -1,0 +1,24 @@
+
+   BROOM  · PROJECT ARTIFACTS            BY PROJECT, LARGEST FIRST ·  SANDBOX
+
+  ◻ ▾    2d  ~/Developer/web-shop                            3 items     51 MB
+  ◻     Node.js    node_modules                                          36 MB
+  ◻     Next.js    .next                                                 11 MB
+  ◻     Node.js    dist                                                 3.7 MB
+  ◻ ▾  1.5y  ~/Developer/cli-tool                             1 item     36 MB
+  ◻     Rust       target                                                36 MB
+  ◻ ▾  2.8y  ~/Developer/ml-notebook                         2 items     22 MB
+  ◻     Python     .venv                                                 22 MB
+  ◻     Python     src/model/__pycache__                                184 kB
+────────────────────────────────────────────────────────────────────────────────
+  ~/Developer/web-shop
+  3 folders, 51 MB
+  The project last changed 2 days ago (12 Dec 2026).
+  Nothing is selected for you. What you select goes to the Trash; the space is
+  free once the Trash is emptied.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 B   SELECTED 0 OF 9
+
+   space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+

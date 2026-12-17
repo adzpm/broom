@@ -1,0 +1,24 @@
+
+   BROOM  · ARTEFAK PROYEK                              KONFIRMASI ·  SANDBOX
+
+  BERSIHKAN 2 ITEM · ≈ 47 MB
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Dipindah ke Tong Sampah  2 item  ≈ 47 MB
+  ! Dependensi proyek: Pemasangan baru bisa membawa versi lain. Semuanya
+    menunggu di Tong Sampah dan memakan ruang sampai dikosongkan; 'broom undo'
+    mengembalikannya.
+  ! Hasil build dan cache proyek: Build berikutnya membuatnya lagi. Semuanya
+    menunggu di Tong Sampah dan memakan ruang sampai dikosongkan; 'broom undo'
+    mengembalikannya.
+
+     36 MB  ke Sampah  ~/Developer/web-shop/node_modules
+  Tampil 1–1 dari 2. Gulir dengan panah untuk melihat semua.
+
+  ┌──────────────┐   ┌────────────┐
+
+   y  ya, bersihkan   n/esc  kembali   ?  bantuan
+

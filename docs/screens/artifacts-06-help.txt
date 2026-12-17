@@ -1,0 +1,24 @@
+
+   BROOM  · PROJECT ARTIFACTS            BY PROJECT, LARGEST FIRST ·  SANDBOX
+
+  KEYS
+
+   space   select                         a       select suggested
+   /       filter                         n       select none
+   c       clean selected                 r       scan again
+   s       sort                           esc     back
+   v       view
+   ?       help                           enter   expand
+                                          o       show in Finder
+   ↑/k     up
+   ↓/j     down                           q       quit
+   pgup    page up
+   pgdn    page down                      ctrl+c  quit at any time
+   g       top
+   G       bottom
+   →/l     open
+   ←/h     close
+
+
+   ?  or  esc  closes help
+

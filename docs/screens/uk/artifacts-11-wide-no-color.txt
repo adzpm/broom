@@ -1,0 +1,36 @@
+
+   BROOM  · АРТЕФАКТИ ПРОЄКТІВ                                           ЗА ПРОЄКТАМИ, НАЙБІЛЬШІ ПЕРШИМИ ·  ПІСОЧНИЦЯ
+
+  ◻ ▾  2 д.  ~/Developer/web-shop                   3 елементи     51 МБ    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 МБ    Node.js · 36 МБ · 9 елементів · до
+  ◻     Next.js    .next                                           11 МБ    Смітника
+  ◻     Node.js    dist                                           3,7 МБ    Проєкт востаннє змінювався 2 дні тому (12
+  ◻ ▾ 1,5 р.  ~/Developer/cli-tool                   1 елемент     36 МБ    груд. 2026 р.).
+  ◻     Rust       target                                          36 МБ    Запропоновано, бо поруч лежить
+  ◻ ▾ 2,8 р.  ~/Developer/ml-notebook               2 елементи     22 МБ    package.json.
+  ◻     Python     .venv                                           22 МБ    Git її ігнорує.
+  ◻     Python     src/model/__pycache__                          184 КБ    Створюється знову командою npm install.
+  ◻ ▾ 1,1 р.  ~/Developer/android-app/app            1 елемент     15 МБ
+  ◻     Gradle     build                                           15 МБ
+  ◻ ▾ 3,3 р.  ~/Developer/ios-app                    1 елемент    9,4 МБ
+  ◻     CocoaPods  Pods                                           9,4 МБ
+  ◻ ▾ 1,1 р.  ~/Developer/android-app                1 елемент    2,9 МБ
+  ◻     Gradle     .gradle                                        2,9 МБ
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 байтів   ВИБРАНО 0 З 9
+
+   space  вибрати   /  фільтр   c  очистити вибране   s  сортувати   v  вигляд   ?  довідка
+

@@ -10,6 +10,7 @@ What the [README](../README.md) only names, in full.
 | [Rules](RULES.md) | every rule of the junk cleanup, with its risk |
 | [Duplicate files](DUPLICATES.md) | how copies are found, and which never are |
 | [Large and old files](LARGE-FILES.md) | what counts as old, what is left out |
+| [Project artifacts](ARTIFACTS.md) | dependency and build folders, and what git says of them |
 | [Disk usage](DISK-USAGE.md) | the folder by folder view |
 | [Uninstalling applications](UNINSTALL.md) | what counts as a leftover, what is refused |
 | [Startup items](STARTUP.md) | launch agents and login items |

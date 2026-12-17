@@ -1,0 +1,24 @@
+
+   BROOM  · PROJE ÇIKTILARI      PROJEYE GÖRE, EN BÜYÜK ÖNCE ·  KORUMALI ALAN
+
+  TUŞLAR
+
+   space   seç                            a       önerileni seç
+   /       filtre                         n       seçimi kaldır
+   c       seçileni temizle               r       yeniden tara
+   s       sırala                         esc     geri
+   v       görünüm
+   ?       yardım                         enter   genişlet
+                                          o       Finder'da göster
+   ↑/k     yukarı
+   ↓/j     aşağı                          q       çık
+   pgup    sayfa yukarı
+   pgdn    sayfa aşağı                    ctrl+c  istediğiniz an çıkın
+   g       başa git
+   G       sona git
+   →/l     aç
+   ←/h     kapat
+
+
+   ?  veya  esc  yardımı kapatır
+

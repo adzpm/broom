@@ -21,7 +21,7 @@ import (
 var (
 	// ErrNeedPaths is returned when a module that never chooses for the
 	// user is asked to clean without --path.
-	ErrNeedPaths = errors.New("nothing was cleaned: this module takes only the files you name with --path")
+	ErrNeedPaths = errors.New("nothing was cleaned: this module takes only the entries you name with --path")
 	// ErrPathsRefused is returned when a named path cannot be cleaned.
 	ErrPathsRefused = errors.New("nothing was cleaned: a path named with --path was refused, see the reason above")
 	// ErrPathNotHere is returned for --path with a module that chooses
@@ -101,7 +101,7 @@ var pathFlag = &cli.StringSliceFlag{
 	Name:    pathName,
 	Aliases: []string{"p"},
 	Usage: "clean exactly this entry, by absolute path; repeat for several. Required by modules " +
-		"that never choose for you (large, dupes, diskusage), and for the leftovers of removed " +
+		"that never choose for you (large, dupes, diskusage, artifacts), and for the leftovers of removed " +
 		"applications the uninstaller finds. Also for local AI models, macOS installers and the " +
 		"entries of ~/.cache in the junk cleanup",
 }

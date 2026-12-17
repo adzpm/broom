@@ -15,10 +15,10 @@
   04  Duplicate files
   05  Startup items
   06  Disk usage
-  07  Application updates
+  07  Project artifacts
+  08  Application updates
       Which applications have a newer version, and how to get it
-  08  Undo
-
+  09  Undo
 
    ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit
 

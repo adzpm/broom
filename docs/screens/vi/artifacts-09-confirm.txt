@@ -1,0 +1,24 @@
+
+   BROOM  · SẢN PHẨM PHỤ CỦA DỰ ÁN                        XÁC NHẬN ·  HỘP CÁT
+
+  DỌN 2 MỤC · ≈ 47 MB
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Vào Thùng rác  2 mục  ≈ 47 MB
+  ! Phụ thuộc của dự án: Lần cài mới có thể mang phiên bản khác. Chúng nằm
+    trong Thùng rác và vẫn chiếm chỗ cho đến khi dọn; 'broom undo' đưa chúng
+    về.
+  ! Kết quả build và bộ nhớ đệm của dự án: Lần build sau sẽ tạo lại chúng.
+    Chúng nằm trong Thùng rác và vẫn chiếm chỗ cho đến khi dọn; 'broom undo'
+    đưa chúng về.
+
+     36 MB  vào rác  ~/Developer/web-shop/node_modules
+  Hiển thị 1 đến 1 trên 2. Dùng phím mũi tên để cuộn xem tất cả.
+
+  ┌─────────────┐   ┌─────────────┐
+
+   y  có, dọn   n/esc  quay lại   ?  trợ giúp
+

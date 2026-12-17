@@ -13,8 +13,8 @@
   04  Duplicitní soubory
   05  Položky spouštění
   06  Využití disku
-  07  Aktualizace aplikací
-  08  Zpět
+  07  Artefakty projektů
+  08  Aktualizace aplikací                                           ↓ ještě 1
 
   ! nastavení v konfiguraci má hodnotu, kterou broom nemůže použít: rules: "t…
   ! neznámé nastavení v konfiguraci: "exlude"

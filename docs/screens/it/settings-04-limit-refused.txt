@@ -11,7 +11,7 @@
     File vecchi: almeno         10 MB
     Duplicati: almeno           1,0 MB
     Esclusioni                  0 percorsi
-    Regole                      77 di 77 attive
+    Regole                      79 di 79 attive
 
   i file di almeno questa dimensione sono grandi. Predefinito: 100 MB.
   Dimensioni come 100MB o 1.5GB, età come 1y, 18m (mesi), 6w o 90d.

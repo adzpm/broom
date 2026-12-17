@@ -29,6 +29,7 @@ Support/broom/config.json`, written atomically and readable by you alone
   "exclude": ["~/Library/Caches/com.example.keep"],
   "rules": {"trash": false},
   "duplicates": {"folders": ["~/Pictures", "/Volumes/Archive"], "min_size": 1000000},
+  "artifacts": {"folders": ["~/Projects"]},
   "modules": {"large": {"min-size": "1GB", "older-than": "2y", "old-min-size": "10MB"}}
 }
 ```
@@ -40,6 +41,9 @@ Support/broom/config.json`, written atomically and readable by you alone
 - `duplicates.folders`: the folders the duplicate finder searches instead
   of the home directory. `duplicates.min_size`: the smallest file it
   compares, in bytes (default 1000000).
+- `artifacts.folders`: the folders the project-artifacts module searches
+  instead of the home directory, each inside the home folder (see
+  [Project artifacts](ARTIFACTS.md)).
 - `modules`: the limits of a module's scan, as its flags take them; a
   flag given on the command line wins.
 

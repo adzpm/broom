@@ -13,8 +13,8 @@
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri
   06  Disk kullanımı
-  07  Uygulama güncellemeleri
-  08  Geri al
+  07  Proje çıktıları
+  08  Uygulama güncellemeleri                                    ↓ 1 tane daha
 
   ! yapılandırmadaki bir ayarın değeri broom'un kullanamayacağı türden: rules…
   ! yapılandırmada bilinmeyen ayar: "exlude"

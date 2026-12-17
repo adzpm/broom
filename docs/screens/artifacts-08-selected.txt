@@ -1,0 +1,24 @@
+
+   BROOM  · PROJECT ARTIFACTS            BY PROJECT, LARGEST FIRST ·  SANDBOX
+
+  ◧ ▾    2d  ~/Developer/web-shop                            3 items     51 MB
+  ◼     Node.js    node_modules                                          36 MB
+  ◼     Next.js    .next                                                 11 MB
+  ◻     Node.js    dist                                                 3.7 MB
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  .next  ~/Developer/web-shop
+  Next.js · 11 MB · 5 items · moved to Trash
+  The project last changed 2 days ago (12 Dec 2026).
+  Offered because package.json lies next to it.
+  Git ignores it.
+  Made again by next build.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 47 MB   SELECTED 2 OF 9   filter: web-shop (esc clears)
+
+   space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+

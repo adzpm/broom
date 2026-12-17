@@ -1,0 +1,24 @@
+
+   BROOM  · PROJECT ARTIFACTS                BY KIND, OLDEST FIRST ·  SANDBOX
+
+  ◻ ▾ Node.js                                                2 items     40 MB
+  ◻        2d  ~/Developer/web-shop/node_modules                         36 MB
+  ◻        2d  ~/Developer/web-shop/dist                                3.7 MB
+  ◻ ▾ Rust                                                    1 item     36 MB
+  ◻      1.5y  ~/Developer/cli-tool/target                               36 MB
+  ◻ ▾ Python                                                 2 items     22 MB
+  ◻      2.8y  ~/Developer/ml-notebook/.venv                             22 MB
+  ◻      2.8y  ~/Developer/ml-notebook/src/model/__pycache__            184 kB
+  ◻ ▾ Gradle                                                 2 items     18 MB
+────────────────────────────────────────────────────────────────────────────────
+  Node.js
+  2 folders, 40 MB
+  Nothing is selected for you. What you select goes to the Trash; the space is
+  free once the Trash is emptied.
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 B   SELECTED 0 OF 9
+
+   space  select   /  filter   c  clean selected   s  sort   v  view   ?  help
+

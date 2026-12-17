@@ -25,6 +25,7 @@ var layout = []string{
 	"07-confirm-one", "08-confirm", "09-confirm-scrolled", "12-confirm-with-warnings",
 	"14-wide-no-color", "16-confirm-wide", "17-summary-wide",
 	"diskusage/07-confirm", "diskusage/14-volume-confirm", "diskusage/18-wide", "diskusage/19-volume-page",
+	"artifacts-09-confirm", "artifacts-11-wide-no-color",
 	"dupes-17-confirm", "dupes-18-confirm-small-scrolled", "dupes-21-confirm-before-change",
 	"dupes-23-wide-no-color", "dupes-24-wide-confirm",
 	"large-12-confirm", "large-15-wide-no-color",

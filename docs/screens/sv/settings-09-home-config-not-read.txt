@@ -13,8 +13,8 @@
   04  Dubblettfiler
   05  Startobjekt
   06  Diskanvändning
-  07  Programuppdateringar
-  08  Ångra
+  07  Projektartefakter
+  08  Programuppdateringar                                            ↓ 1 till
 
   ! en inställning har ett värde som broom inte kan använda: rules: "trash"
   ! okänd inställning i inställningarna: "exlude"

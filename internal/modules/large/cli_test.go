@@ -69,7 +69,7 @@ func TestCommandLine(t *testing.T) {
 	} {
 		out, err := clean(args...)
 		require.ErrorIs(t, err, cli.ErrNeedPaths, args)
-		assert.Contains(t, out, "Name each file with --path <absolute path>", args)
+		assert.Contains(t, out, "Name each entry with --path <absolute path>", args)
 		assert.NotContains(t, out, "would trash", args)
 		assert.FileExists(t, movie)
 		assert.FileExists(t, report)

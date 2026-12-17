@@ -13,8 +13,8 @@
   04  Duplicate files
   05  Startup items
   06  Disk usage
-  07  Application updates
-  08  Undo
+  07  Project artifacts
+  08  Application updates                                             ↓ 1 more
 
   ! a setting in the configuration has a value broom cannot use: rules: "tras…
   ! unknown setting in the configuration: "exlude"

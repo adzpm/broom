@@ -1,0 +1,24 @@
+
+   BROOM  · PROJE ÇIKTILARI                            BİTTİ ·  KORUMALI ALAN
+
+  BİTTİ · ≈ 47 MB Çöp Sepeti'ne
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Çöp Sepeti'ne taşındı  2 öğe  ≈ 47 MB şimdi Çöp Sepeti'nde
+
+  Fikrinizi mi değiştirdiniz? broom undo, bu çalıştırmanın Çöp Sepeti'ne
+  koyduklarını, hâlâ orada olduğu sürece geri taşır.
+
+  Alan, Çöp Sepeti boşaltılınca serbest kalır.
+
+  Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+   enter  yeniden tara   esc  geri   ?  yardım
+

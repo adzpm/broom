@@ -1,9 +1,9 @@
 
    BROOM  · UNDO                                            2 RUNS ·  SANDBOX
 
-  ◻ ▾ 2026-12-14 12:00:39 · diskusage                         1 item       0 B
+  ◻ ▾ 2026-12-14 12:00:40 · diskusage                         1 item       0 B
   ◻     ~/Movies/Project                                                   0 B
-  ◻ ▾ 2026-12-14 12:00:30 · diskusage                         1 item    4.1 kB
+  ◻ ▾ 2026-12-14 12:00:31 · diskusage                         1 item    4.1 kB
   ◻     ~/Movies/Project/raw.mov                      WITH ITS FOLDER   4.1 kB
 
 
@@ -15,7 +15,7 @@
   with everything in it.
   Was at  ~/Movies/Project/raw.mov
   Went to ~/.Trash/raw.mov
-  Moved to the Trash on 2026-12-14 12:00:30 by diskusage (diskusage-trash)
+  Moved to the Trash on 2026-12-14 12:00:31 by diskusage (diskusage-trash)
 
 ────────────────────────────────────────────────────────────────────────────────
    ≈ 0 B   SELECTED 0 OF 2 THAT CAN BE RESTORED

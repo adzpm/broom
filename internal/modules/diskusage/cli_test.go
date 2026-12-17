@@ -96,7 +96,7 @@ func TestCleanWithoutPathsTakesNothing(t *testing.T) {
 	} {
 		out, err := run(t, e, args...)
 		require.ErrorIs(t, err, cli.ErrNeedPaths, args)
-		assert.Contains(t, out, "Name each file with --path <absolute path>", args)
+		assert.Contains(t, out, "Name each entry with --path <absolute path>", args)
 	}
 
 	assertUntouched(t, e)

@@ -1,0 +1,24 @@
+
+   BROOM  · PROJEKTMELLÉKTERMÉKEK                            KÉSZ ·  HOMOKOZÓ
+
+  KÉSZ · ≈ 47 MB a Kukába
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  Kukába került  2 elem  ≈ 47 MB most a Kukában
+
+  Meggondolta magát? A broom undo visszahozza a Kukából, amit ez a futtatás
+  oda tett, amíg még ott van.
+
+  A hely a Kuka kiürítése után szabadul fel.
+
+  A felszabadított hely becslés. Napló: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+   enter  újraellenőrzés   esc  vissza   ?  súgó
+

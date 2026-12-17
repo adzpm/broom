@@ -13,8 +13,8 @@
   04  File duplicati
   05  Elementi di avvio
   06  Uso del disco
-  07  Aggiornamenti delle applicazioni
-  08  Annulla
+  07  Artefatti dei progetti
+  08  Aggiornamenti delle applicazioni                               ↓ altri 1
 
   ! un'impostazione nella configurazione ha un valore che broom non può usare…
   ! impostazione sconosciuta nella configurazione: "exlude"

@@ -16,9 +16,9 @@
   05  Başlangıç öğeleri
       Kendiliğinden başlayanlar: başlatma aracıları, daemon'lar ve oturum açm…
   06  Disk kullanımı
-  07  Uygulama güncellemeleri
-  08  Geri al
-
+  07  Proje çıktıları
+  08  Uygulama güncellemeleri
+  09  Geri al
 
    ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık
 

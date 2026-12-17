@@ -1,0 +1,36 @@
+
+   BROOM  · 项目产物                                                                       按项目，最大的在前 ·  沙盒
+
+  ◻ ▾   2天  ~/Developer/web-shop                         3 项     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 项 · 移到废纸篓
+  ◻     Next.js    .next                                           11 MB    项目上次更改：2 天前（2026年12月12日）。
+  ◻     Node.js    dist                                           3.7 MB    列出的原因：旁边有 package.json。
+  ◻ ▾ 1.5年  ~/Developer/cli-tool                         1 项     36 MB    Git 忽略它。
+  ◻     Rust       target                                          36 MB    可用 npm install 重新生成。
+  ◻ ▾ 2.8年  ~/Developer/ml-notebook                      2 项     22 MB
+  ◻     Python     .venv                                           22 MB
+  ◻     Python     src/model/__pycache__                          184 KB
+  ◻ ▾ 1.1年  ~/Developer/android-app/app                  1 项     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾ 3.3年  ~/Developer/ios-app                          1 项    9.4 MB
+  ◻     CocoaPods  Pods                                           9.4 MB
+  ◻ ▾ 1.1年  ~/Developer/android-app                      1 项    2.9 MB
+  ◻     Gradle     .gradle                                        2.9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 字节   已选 0/9
+
+   space  选择   /  筛选   c  清理所选   s  排序   v  查看   ?  帮助
+

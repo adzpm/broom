@@ -176,6 +176,48 @@ const documents = "Documents"
 // that hold what a tool downloaded and the junk module cleans.
 var toolCaches = []string{"go/pkg"}
 
+// toolHomes are folders below the home directory, relative to it,
+// where tools keep themselves: version managers, language toolchains
+// and their package stores, editors with their extensions, Homebrew
+// and conda installed in the home folder. What is inside is the tool,
+// or a cache another rule covers: a node_modules there belongs to an
+// extension or to a global install, not to a project of the user.
+// Most of them are hidden, and the modules that walk the home folder
+// do not enter hidden folders anyway; they are named so that a folder
+// chosen inside one is refused too.
+var toolHomes = []string{
+	// Version managers and toolchains.
+	".nvm", ".fnm", ".volta", ".nodenv", ".n", ".bun", ".deno", ".cargo", ".rustup", ".pyenv", ".rbenv",
+	".rvm", ".gem", ".sdkman", ".asdf", ".mise", ".jenv", ".goenv", ".ghcup", ".cabal", ".stack", ".opam",
+	".julia", ".nimble", ".juliaup", ".dotnet", ".nuget", ".swiftpm", ".pub-cache", ".fvm", ".gradle", ".m2",
+	".ivy2", ".sbt", ".coursier", ".konan", ".android", ".espressif", ".platformio", ".arduino15",
+	".conda", ".mamba", ".pixi", ".poetry", ".pdm", ".uv",
+	"go", "sdk", "flutter", "development/flutter", "miniconda3", "anaconda3", "miniforge3", "mambaforge",
+	"micromamba", "homebrew", ".linuxbrew",
+	// Package stores and caches of tools.
+	".npm", ".pnpm-store", ".yarn", ".node-gyp", ".electron-gyp", ".cache", ".local", ".config",
+	// Editors and their extensions.
+	".vscode", ".vscode-insiders", ".vscode-server", ".cursor", ".windsurf", ".zed", ".vim", ".emacs.d",
+	".oh-my-zsh", ".docker", ".colima", ".lima", ".orbstack", ".vagrant.d", ".minikube", ".kube",
+	// The Trash.
+	".Trash",
+}
+
+// ToolHome reports whether a folder, given by its path below the home
+// directory with forward slashes, is where a tool keeps itself, or
+// lies inside one (see toolHomes). The project-artifacts module asks
+// it: dependencies and build output found there are the tool's.
+func ToolHome(rel string) bool {
+	for _, home := range toolHomes {
+		if len(rel) >= len(home) && strings.EqualFold(rel[:len(home)], home) &&
+			(len(rel) == len(home) || rel[len(home)] == '/') {
+			return true
+		}
+	}
+
+	return false
+}
+
 // repositoryMarks are what a folder holds when it is the working tree
 // of a repository: a folder of that name, or, in a linked working
 // tree or a submodule, a file.

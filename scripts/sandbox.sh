@@ -178,6 +178,73 @@ copy "$HOME_DIR/Documents/taxes/2025-return.pdf" "$HOME_DIR/.cache/tool/blob.bin
 copy "$HOME_DIR/Movies/trip-2024.mov" "$L/Application Support/Player/demo.mov"
 ln -s "$HOME_DIR/Movies" "$HOME_DIR/Desktop/link-to-movies"
 
+# Project artifacts: dependency and build folders next to the files of
+# their projects. A repository is made by hand (git reads it, and its
+# index is empty: it tracks nothing), so that building the sandbox
+# needs no git; its .gitignore says what git ignores (a folder of an
+# ordinary name, such as dist or build, is offered only when git
+# ignores it). Each project gets the date it last changed; what is
+# next to the artifacts is dated so, the artifacts are not.
+P="$HOME_DIR/Developer"
+repo() {
+	mkdir -p "$1/.git/objects" "$1/.git/refs/heads"
+	echo "ref: refs/heads/main" >"$1/.git/HEAD"
+}
+# dated <date> <project> <artifact>...: the project and what is in it,
+# outside its artifacts and its hidden folders, last changed then.
+dated() {
+	when=$1 project=$2
+	shift 2
+	prune=""
+	for a in "$@"; do prune="$prune -path $project/$a -prune -o"; done
+	# shellcheck disable=SC2086
+	find "$project" -path "$project/.git" -prune -o $prune -exec touch -h -t "$when" {} +
+}
+repo "$P/web-shop"
+printf 'node_modules/\n.next/\n/dist/\n' >"$P/web-shop/.gitignore"
+fill "$P/web-shop/package.json" 2
+fill "$P/web-shop/src/app.tsx" 12
+fill "$P/web-shop/node_modules/react-dom/cjs/react-dom.development.js" 19000
+fill "$P/web-shop/node_modules/typescript/lib/typescript.js" 16000
+fill "$P/web-shop/node_modules/.bin/tsc" 4
+fill "$P/web-shop/.next/cache/webpack/client-development/0.pack" 11000
+fill "$P/web-shop/dist/assets/index.js" 3600
+dated 202612121000 "$P/web-shop" node_modules .next dist
+fill "$P/ml-notebook/pyproject.toml" 2
+fill "$P/ml-notebook/src/model/train.py" 8
+fill "$P/ml-notebook/src/model/__pycache__/train.cpython-312.pyc" 180
+mkdir -p "$P/ml-notebook/.venv"
+printf 'home = /usr/local/bin\nversion = 3.12.4\n' >"$P/ml-notebook/.venv/pyvenv.cfg"
+fill "$P/ml-notebook/.venv/lib/python3.12/site-packages/numpy/core/_multiarray_umath.so" 21000
+dated 202403151200 "$P/ml-notebook" .venv src/model/__pycache__
+repo "$P/cli-tool"
+fill "$P/cli-tool/Cargo.toml" 1
+fill "$P/cli-tool/src/main.rs" 6
+mkdir -p "$P/cli-tool/target"
+printf 'Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.\n' \
+	>"$P/cli-tool/target/CACHEDIR.TAG"
+fill "$P/cli-tool/target/debug/deps/libclap-4f2a.rlib" 26000
+fill "$P/cli-tool/target/debug/cli-tool" 9000
+dated 202506101200 "$P/cli-tool" target
+repo "$P/ios-app"
+printf 'Pods/\n' >"$P/ios-app/.gitignore"
+fill "$P/ios-app/Podfile" 1
+fill "$P/ios-app/App.xcodeproj/project.pbxproj" 30
+fill "$P/ios-app/Pods/Alamofire/Source/Session.swift" 9200
+dated 202309011200 "$P/ios-app" Pods
+repo "$P/android-app"
+printf 'build/\n.gradle/\n' >"$P/android-app/.gitignore"
+fill "$P/android-app/settings.gradle.kts" 1
+fill "$P/android-app/app/build.gradle.kts" 2
+fill "$P/android-app/app/src/main/kotlin/Main.kt" 4
+fill "$P/android-app/app/build/outputs/apk/debug/app-debug.apk" 15000
+fill "$P/android-app/.gradle/8.10/executionHistory/executionHistory.bin" 2800
+dated 202511201200 "$P/android-app" app/build .gradle
+# Not artifacts: a node_modules without its package.json, and a
+# project file without its folder.
+fill "$P/scratch/node_modules/left-pad/index.js" 2
+fill "$P/notes/package.json" 1
+
 # A link out of the caches: the link may go, its target must stay.
 ln -s "$HOME_DIR/Documents" "$L/Caches/link-to-documents"
 

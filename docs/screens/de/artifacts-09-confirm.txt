@@ -1,0 +1,24 @@
+
+   BROOM  · PROJEKTARTEFAKTE                            BESTÄTIGEN ·  SANDBOX
+
+  2 OBJEKTE BEREINIGEN · ≈ 47 MB
+
+    █ █ ▀▀█
+  ≈ ▀▀█   █
+      ▀   ▀ MB
+
+  In den Papierkorb  2 Objekte  ≈ 47 MB
+  ! Abhängigkeiten von Projekten: Eine neue Installation bringt vielleicht
+    andere Versionen. Sie warten im Papierkorb und belegen Platz, bis er
+    geleert ist; „broom undo“ legt sie zurück.
+  ! Build-Ausgaben und Caches von Projekten: Der nächste Build erzeugt sie
+    neu. Sie warten im Papierkorb und belegen Platz, bis er geleert ist;
+    „broom undo“ legt sie zurück.
+
+     36 MB  Papierkorb  ~/Developer/web-shop/node_modules
+  Zeige 1 bis 1 von 2. Mit den Pfeiltasten blättern, um alle zu sehen.
+
+  ┌─────────────────────┐   ┌───────────┐
+
+   y  ja, bereinigen   n/esc  zurück   ?  Hilfe
+

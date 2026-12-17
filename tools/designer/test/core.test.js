@@ -86,7 +86,7 @@ test('a block moved in its component moves on every screen; moved on one instanc
   assert.equal(C.moveBy(byDef(doc, s, 'status'), -3, 0, 'master', s), 'master');
   const edge = (x) => { const r = byDef(doc, x, 'status'); return r && r.text ? x.cols - r.rect.x - r.rect.w : null; };
   const moved = doc.screens.map(edge).filter((v) => v !== null);
-  assert.equal(moved.length, 32, 'every screen with a status');
+  assert.equal(moved.length, 35, 'every screen with a status');
   assert.deepEqual([...new Set(moved)], [17]);
   doc.screens.forEach((x, i) => { if (edge(x) === null) assert.equal(text(doc, x), before[i], x.name); });
 
@@ -272,7 +272,7 @@ test('the brief names the Go code of every changed block, with offsets and ancho
   C.moveBy(byDef(doc, s, 'brand'), 0, 0, 'instance', s);
   C.setProps(byDef(doc, s, 'brand'), { style: 'hot' }, 'instance', s);
   const md = C.brief(doc);
-  assert.match(md, /### Change Masthead \(`internal\/shell\/frame\.go: App\.masthead`\): affects 38 screens/);
+  assert.match(md, /### Change Masthead \(`internal\/shell\/frame\.go: App\.masthead`\): affects 41 screens/);
   assert.match(md, /\*\*Status \(`status`\)\*\*, drawn by `internal\/shell\/frame\.go: App\.topRow — th\.Muted\.Render\(th\.Upper\(screen\.Status\(\)\)\)`: offset −3,±0 cells/);
   assert.match(md, /Masthead \(instance `02-review-1`\), \*\*Brand chip \(`brand`\)\*\*, drawn by `[^`]+Band[^`]+`: `style` `band` → `hot` \(this screen only\)/);
   const tree = C.exportTree(doc);

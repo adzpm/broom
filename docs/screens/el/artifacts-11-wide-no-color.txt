@@ -1,0 +1,36 @@
+
+   BROOM  · ΠΑΡΑΓΩΓΑ ΕΡΓΩΝ                                               ΑΝΑ ΕΡΓΟ, ΤΑ ΜΕΓΑΛΥΤΕΡΑ ΠΡΩΤΑ ·  ΔΟΚΙΜΑΣΤΙΚΟ
+
+  ◻ ▾   2ημ  ~/Developer/web-shop                   3 στοιχεία     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 στοιχεία ·
+  ◻     Next.js    .next                                           11 MB    μετακινείται στον Κάδο
+  ◻     Node.js    dist                                           3,7 MB    Το έργο άλλαξε τελευταία φορά πριν από 2
+  ◻ ▾ 1,5χρ  ~/Developer/cli-tool                   1 στοιχείο     36 MB    ημέρες (12 Δεκ 2026).
+  ◻     Rust       target                                          36 MB    Προτείνεται επειδή δίπλα βρίσκεται το
+  ◻ ▾ 2,8χρ  ~/Developer/ml-notebook                2 στοιχεία     22 MB    package.json.
+  ◻     Python     .venv                                           22 MB    Το git τον αγνοεί.
+  ◻     Python     src/model/__pycache__                          184 KB    Ξαναδημιουργείται με npm install.
+  ◻ ▾ 1,1χρ  ~/Developer/android-app/app            1 στοιχείο     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾ 3,3χρ  ~/Developer/ios-app                    1 στοιχείο    9,4 MB
+  ◻     CocoaPods  Pods                                           9,4 MB
+  ◻ ▾ 1,1χρ  ~/Developer/android-app                1 στοιχείο    2,9 MB
+  ◻     Gradle     .gradle                                        2,9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 byte   ΕΠΙΛΕΧΘΗΚΑΝ 0 ΑΠΟ 9
+
+   space  επιλογή   /  φίλτρο   c  καθαρ. επιλεγ.   s  ταξινόμηση   v  προβολή   ?  βοήθεια
+

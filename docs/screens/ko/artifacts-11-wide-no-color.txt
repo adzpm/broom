@@ -1,0 +1,36 @@
+
+   BROOM  · 프로젝트 산출물                                                             프로젝트별, 큰 순 ·  샌드박스
+
+  ◻ ▾   2일  ~/Developer/web-shop                     항목 3개     51 MB    node_modules  ~/Developer/web-shop
+▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 항목 9개 · 휴지통으로
+  ◻     Next.js    .next                                           11 MB    프로젝트를 마지막으로 변경한 시점: 2일 전
+  ◻     Node.js    dist                                           3.7 MB    (2026년 12월 12일).
+  ◻ ▾ 1.5년  ~/Developer/cli-tool                     항목 1개     36 MB    옆에 package.json 파일이 있어 후보로
+  ◻     Rust       target                                          36 MB    올렸습니다.
+  ◻ ▾ 2.8년  ~/Developer/ml-notebook                  항목 2개     22 MB    Git이 무시합니다.
+  ◻     Python     .venv                                           22 MB    npm install 명령으로 다시 만들어집니다.
+  ◻     Python     src/model/__pycache__                          184 KB
+  ◻ ▾ 1.1년  ~/Developer/android-app/app              항목 1개     15 MB
+  ◻     Gradle     build                                           15 MB
+  ◻ ▾ 3.3년  ~/Developer/ios-app                      항목 1개    9.4 MB
+  ◻     CocoaPods  Pods                                           9.4 MB
+  ◻ ▾ 1.1년  ~/Developer/android-app                  항목 1개    2.9 MB
+  ◻     Gradle     .gradle                                        2.9 MB
+
+
+
+
+
+
+
+
+
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0바이트   9개 중 0개 선택됨
+
+   space  선택   /  필터   c  선택 항목 정리   s  정렬   v  보기   ?  도움말
+

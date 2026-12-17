@@ -66,6 +66,17 @@ var allowed = map[string]map[string]string{
 	// lsof, read-only, to tell which processes hold the files of
 	// Safari's history and cookies open.
 	"internal/modules/junk/commands.go": {"lsofPath": "/usr/sbin/lsof"},
+	// git ls-files, to tell what a repository tracks (by the full path
+	// of one of the gits macOS and Homebrew install, never the stub in
+	// /usr/bin, which asks to install developer tools); lsof, to tell
+	// what is open and where processes work; open -R, to show a folder
+	// in Finder. All read-only.
+	"internal/modules/artifacts/commands.go": {
+		"gitCLTPath":   "/Library/Developer/CommandLineTools/usr/bin/git",
+		"gitXcodePath": "/Applications/Xcode.app/Contents/Developer/usr/bin/git",
+		"gitBrewPath":  "/opt/homebrew/bin/git", "gitLocalPath": "/usr/local/bin/git",
+		"lsofPath": "/usr/sbin/lsof", "openPath": "/usr/bin/open",
+	},
 	// codesign, mdls, mdfind and launchctl list, all read-only, to
 	// tell what an application is and whether anything of it runs;
 	// pkgutil, read-only too, for what an installer package put where.

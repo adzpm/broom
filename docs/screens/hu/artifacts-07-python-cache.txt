@@ -1,0 +1,24 @@
+
+  BROOM   PROJEKTMELLÉKTERMÉKEK  PROJEKT SZERINT, A LEGNAGYOBB ELÖL   HOMOKOZÓ
+
+  ◻ ▾  2,8é  ~/Developer/ml-notebook                          1 elem    184 kB
+  ◻     Python     src/model/__pycache__                                184 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  src/model/__pycache__  ~/Developer/ml-notebook
+  Python · 184 kB · 2 elem · Kukába kerül
+  A projekt utoljára 2,8 év ezelőtt változott (2024. márc. 15.).
+  Azért kínálja fel, mert egy Python-projektben van.
+  Nincs egyetlen git-tárolóban sem, ezért a git nem lett megkérdezve.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bájt   KIJELÖLVE: 0 / 9   szűrő: __pycache__ (esc törli)
+
+   space  kijelölés   /  szűrő   c  kijelölt törlése   s  rendezés   v  nézet…
+
