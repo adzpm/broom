@@ -1,15 +1,15 @@
 
    BROOM  · ANNULER                                  CONFIRMER ·  BAC À SABLE
 
-  RESTAURER 1 ÉLÉMENT · ≈ 4,1 Mo
+  RESTAURER 2 ÉLÉMENTS · ≈ 4,1 Mo
 
     4,1 Mo  /sandbox/Applications/Example Viewer.app
+     12 Ko  /sandbox/opt/homebrew/Caskroom/example-viewer
   Rien n'est remplacé. Chaque restauration est écrite dans le journal.
 
   ┌──────────────┐   ┌────────────┐
   │ y  RESTAURER │   │ n  REVENIR │
   └──────────────┘   └────────────┘
-
 
 
 

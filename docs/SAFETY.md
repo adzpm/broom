@@ -25,6 +25,19 @@ it checks that:
   root or sits in a folder you cannot write to, and anything locked in
   Finder, is refused in the dry run already, not only when the move fails.
 
+Nothing in `/System`, `/usr`, `/bin`, `/sbin` and the other trees of the
+system is ever touched, with one exception: Homebrew's record of a cask
+in `/usr/local/Caskroom`, Intel's Caskroom. The uninstaller moves the
+record of a cask (`<prefix>/Caskroom/<token>`) with the application
+the cask installed, so that Homebrew no longer lists it, and
+`internal/safedelete/caskroom.go` is where the protection of `/usr` is
+lifted for exactly that: the folder of one cask, a direct child of the
+Caskroom, named by the rule letter for letter, to the Trash and back.
+Nothing deeper in a Caskroom goes, nothing goes from it for good, the
+Caskroom itself never goes, and every other check above holds for the
+record as well. The same holds in `/opt/homebrew/Caskroom`. A Homebrew
+elsewhere, named only by `HOMEBREW_PREFIX`, is shown and never moved.
+
 Every removal is recorded in `~/Library/Logs/broom/removals.jsonl`, with
 the original path and, for what went to the Trash, the exact path it has
 there. A line is written before an entry is touched and another after; if

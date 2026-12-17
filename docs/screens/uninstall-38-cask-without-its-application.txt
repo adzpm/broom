@@ -1,0 +1,24 @@
+
+   BROOM  · UNINSTALL › LEFTOVERS OF REMOVED APPS  SCANNED IN 0.0S ·  SANDBOX
+
+  · ▾ Homebrew casks whose application is gone                1 item     12 kB
+  ·     /opt/homebrew/Caskroom/sketchbook                       STAYS    12 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Leftovers of removed applications · caution · moved to Trash
+  /sandbox/opt/homebrew/Caskroom/sketchbook
+  If one of these applications is only installed where broom does not look, it
+  loses its settings and data.
+  Homebrew still lists the cask sketchbook; its application is gone. brew
+  uninstall --cask --force sketchbook clears the record.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 B   SELECTED 0 OF 5   filter: caskroom (esc clears)
+
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

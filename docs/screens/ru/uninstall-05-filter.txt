@@ -4,7 +4,7 @@
   ПРОГРАММА         ВЕРСИЯ          РАЗМЕР  ЗАПУСК                   СОСТОЯНИЕ
   Example           —                20 КБ  —
   Example Editor    4.2.1            22 МБ  2026-11-30
-  Example Viewer    1.0             4,1 МБ  —
+  Example Viewer    1.0             4,1 МБ  —              cask example-viewer
 
 
 

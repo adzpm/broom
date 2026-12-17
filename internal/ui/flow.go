@@ -46,6 +46,11 @@ type FlowConfig struct {
 	// before the one at the right. Nil, or a nil result, gives the
 	// standard pane.
 	Details func(n *Node, width int) []string
+	// GrowDetails lets the details pane under the tree take the rows the
+	// tree does not use, as many as its text needs, where the standard
+	// pane has a fixed height. For a flow whose details are long and
+	// whose tree is short (the uninstaller's).
+	GrowDetails bool
 
 	// ScanRules, when set, is asked after every scan for the rules the
 	// findings of that scan refer to; they replace Rules. It is for a

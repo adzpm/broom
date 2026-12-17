@@ -1,15 +1,15 @@
 
    BROOM  · GERİ AL                                     ONAY ·  KORUMALI ALAN
 
-  1 ÖĞEYİ GERİ AL · ≈ 4,1 MB
+  2 ÖĞEYİ GERİ AL · ≈ 4,1 MB
 
     4,1 MB  /sandbox/Applications/Example Viewer.app
+     12 KB  /sandbox/opt/homebrew/Caskroom/example-viewer
   Hiçbir şeyin yerine yazılmaz. Her geri alma günlüğe yazılır.
 
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ GERİ AL │   │ n  GERİ DÖN │
   └──────────────────┘   └─────────────┘
-
 
 
 

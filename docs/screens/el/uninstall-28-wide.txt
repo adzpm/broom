@@ -1,14 +1,17 @@
 
    BROOM  · ΑΠΕΓΚΑΤΑΣΤΑΣΗ › EXAMPLE VIEWER                                              ΣΑΡΩΣΗ ΣΕ 0,0Δ ·  ΔΟΚΙΜΑΣΤΙΚΟ
 
-  ◧ ▾ Example Viewer                                2 στοιχεία    4,8 MB    Example Viewer · προσοχή · μετακινείται
+  ◧ ▾ Example Viewer                                3 στοιχεία    4,8 MB    Example Viewer · προσοχή · μετακινείται
   ◼     Example Viewer.app                                        4,1 MB    στον Κάδο
   ·     Group Containers/EXAMPLE123.com.example.suite     ΜΕΝΕΙ   717 KB    Example Viewer 1.0 · com.example.viewer ·
-                                                                            /sandbox/Applications/Exampl
-                                                                            e Viewer.app.
+  ◼     /opt/homebrew/Caskroom/example-viewer                      12 KB    /sandbox/Applications/Exampl
+                                                                            e Viewer.app. Εγκαταστάθηκε με το Homebrew
+                                                                            ως cask example-viewer.
                                                                             Οι ρυθμίσεις, οι συνδέσεις και τα δεδομένα
                                                                             που αποθηκεύονται σε αυτούς τους φακέλους
                                                                             φεύγουν μαζί της.
+                                                                            /sandbox/opt/homebrew/Caskro
+                                                                            om
                                                                             /sandbox/Applications
 
 
@@ -26,11 +29,8 @@
 
 
 
-
-
-
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 4,1 MB   ΕΠΙΛΕΧΘΗΚΑΝ 1 ΑΠΟ 2
+   ≈ 4,1 MB   ΕΠΙΛΕΧΘΗΚΑΝ 2 ΑΠΟ 3
 
    space  επιλογή   enter  ανάπτυξη   /  φίλτρο   c  καθαρ. επιλεγ.   ?  βοήθεια
 

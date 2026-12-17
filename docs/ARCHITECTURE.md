@@ -75,12 +75,15 @@ and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`) and
 `internal/modules/uninstall/tools.go` (`codesign`, `mdls`, `mdfind`,
-`launchctl list`), all read-only, and `internal/launchd/system.go`
+`launchctl list`, `pkgutil --pkgs`, `--pkg-info-plist` and `--files`),
+all read-only, and `internal/launchd/system.go`
 (`launchctl`, `codesign`, `dsmemberutil`, `open`), the one place that
 changes what launchd does (see
 [Changing system state](#changing-system-state)). The same test holds the
 uninstaller's `launchctl` to its first argument: `list`, written out at
-the call, and nothing else. Every one of these tools has a limit of time;
+the call, and nothing else; and its `pkgutil` to `--pkgs`,
+`--pkg-info-plist` and `--files` (never `--forget`, which needs an
+administrator). Every one of these tools has a limit of time;
 one that hangs is stopped, and its answer counts as unknown.
 
 A module describes what should go; the engine decides whether it may, and
@@ -505,6 +508,7 @@ What the engine guarantees, whatever a module hands it:
 | A directory going to the Trash has no volume mounted inside, holds nothing protected by name, and can be looked through in full | `ErrHoldsMount`, `ErrProtected`, `ErrUnchecked` |
 | Entry still exists | `ErrVanished` (outcome `skipped`, not a failure) |
 | Hard denylist and user exclusions, by name and by file identity | `ErrProtected` (`*DeniedError` says which and why) |
+| Inside a Caskroom of Homebrew, only the record of one cask goes: a direct child, to the Trash, under a root that is the Caskroom with literal entries | `ErrProtected` |
 | Entry is not a symbolic link into a `ProtectTree` (by spelling, and by where it really leads) | `ErrProtected` |
 | For the Trash: the user may write to the folder of the entry and, for a directory, to the directory itself; in a sticky folder owns one of the two; neither the entry nor its folder is locked (`uchg` and its kin) | `ErrNotMovable` (the wrapping error says which) |
 | Rule does not need administrator rights | `ErrRequiresAdmin` |
@@ -570,6 +574,26 @@ with that home's `Library`, and everything in a home's `.ssh` and
 
 Do not add entries from a module. If something of yours needs protecting,
 propose it for the hard list.
+
+The Caskrooms of Homebrew (`/opt/homebrew/Caskroom`,
+`/usr/local/Caskroom`) are `ProtectSelf`, and `safedelete/caskroom.go` is
+the one place where a `ProtectTree` of the system is lifted: `/usr`, for
+the record of one cask in Intel's Caskroom. (The engine never refused
+paths outside the home folder as such: a rule root may lie anywhere in
+the environment that the denylist allows, and the disk usage, large
+files and duplicate modules act on other volumes.) Homebrew counts a cask as
+installed while its record, `<Caskroom>/<token>`, is there; the
+uninstaller moves that record to the Trash with the application, so that
+Homebrew forgets the cask, and `broom undo` brings it back. Intel's
+Caskroom lies in `/usr`, a `ProtectTree`. For an entry that is a direct
+child of a Caskroom, going to the Trash, under a rule root that is the
+Caskroom itself with literal `Entries` (no pattern), and for the same
+path as the destination of a restore, the engine judges by the denylist
+without the parts of the system the Caskroom lies in (`/usr`); the
+user's exclusions and every other entry stay. Anything deeper in a
+Caskroom, anything permanent, a root above the Caskroom or a pattern is
+refused, and a record is never restored under another name (Homebrew
+would read it as another cask).
 
 ### Trash
 
@@ -670,7 +694,7 @@ What the engine guarantees, whatever it is handed:
 | Something is at the logged Trash path | `ErrNotInTrash` (outcome `skipped`, not a failure) |
 | It is the same object: the inode on the volume of the Trash folder and the creation time. Device numbers are not compared with the log: they change between restarts | `ErrReplaced` |
 | The log line has the creation time, where the filesystem records one: an inode number alone does not name an object | `ErrNoIdentity` |
-| The original path passes the hard denylist as a destination, by name and by the identity of every directory on the way; `ProtectTree` stays untouchable. The user's exclusions are not part of this check: an exclusion keeps broom from removing, and an entry goes back to where it was even if that place is excluded now | `ErrProtected` |
+| The original path passes the hard denylist as a destination, by name and by the identity of every directory on the way; `ProtectTree` stays untouchable. The user's exclusions are not part of this check: an exclusion keeps broom from removing, and an entry goes back to where it was even if that place is excluded now. The record of a cask goes back into its Caskroom as it left it (see [The denylist](#the-denylist)) | `ErrProtected` |
 | A folder on the way that is missing is not in the Trash itself. If the log has it there, the engine does not make an empty one in its place: the real folder goes back first (`*FolderInTrashError` names it), in the same plan or before | `ErrFolderInTrash` |
 | No directory from the home directory (or the filesystem root) down to the destination is a symbolic link; the Trash folder is not one either | `ErrSymlinkInPath` |
 | The directory the entry goes into is on the volume the entry is on: an entry never changes volumes | `ErrCrossDevice` |
@@ -977,7 +1001,9 @@ fixed clock (`envtest.Epoch`) and the processes you pass. `envtest.Write`,
 By hand: `scripts/sandbox.sh <dir>` builds a fixture home, and
 `BROOM_SANDBOX=<dir> broom` runs against it (the masthead says `SANDBOX`).
 `<dir>/processes.json` lists what "runs" there, `<dir>/uninstall.json`
-says what `codesign` and Spotlight would say about its applications, and
+says what `codesign`, Spotlight and `pkgutil` would say about its
+applications (Homebrew's records are files: the sandbox has a Caskroom
+in `<dir>/opt/homebrew`), and
 `<dir>/launchd.json` what launchd "has loaded" there, for every module
 that asks: the uninstaller reads the table the simulated launchd prints
 for `launchctl list`, the startup items its `launchctl print`, so the two
@@ -985,8 +1011,9 @@ cannot disagree about an agent. A sandbox never asks the tools of the real
 machine.
 Running an external command is reserved like removing is: the same test
 that guards removal lists the files that may call `os/exec`, with the
-reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind` and
-`launchctl list` in the uninstaller, all of them only reading; and
+reason (`ps` and `lsappinfo` in `env`; `codesign`, `mdls`, `mdfind`,
+`launchctl list` and `pkgutil` in the uninstaller, all of them only
+reading; and
 `internal/launchd`, the one place that runs a launchctl command that
 changes anything).
 

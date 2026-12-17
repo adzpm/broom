@@ -1,12 +1,15 @@
 
    BROOM  · アンインストール › EXAMPLE VIEWER                                       0.0秒でスキャン ·  サンドボックス
 
-  ◧ ▾ Example Viewer                                       2件    4.8 MB    Example Viewer · 注意 · ゴミ箱へ
+  ◧ ▾ Example Viewer                                       3件    4.8 MB    Example Viewer · 注意 · ゴミ箱へ
   ◼     Example Viewer.app                                        4.1 MB    Example Viewer 1.0 · com.example.viewer ·
   ·     Group Containers/EXAMPLE123.com.example.suite      残す   717 KB    /sandbox/Applications/Exampl
-                                                                            e Viewer.app.
+  ◼     /opt/homebrew/Caskroom/example-viewer                      12 KB    e Viewer.app. Homebrew で cask example-
+                                                                            viewer としてインストールされました。
                                                                             これらのフォルダに保存された設定、サインイ
                                                                             ン情報、データも一緒になくなります。
+                                                                            /sandbox/opt/homebrew/Caskro
+                                                                            om
                                                                             /sandbox/Applications
 
 
@@ -26,11 +29,8 @@
 
 
 
-
-
-
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 4.1 MB   2件中 1件を選択
+   ≈ 4.1 MB   3件中 2件を選択
 
    space  選択   enter  展開   /  絞り込み   c  選択を整理   ?  ヘルプ
 

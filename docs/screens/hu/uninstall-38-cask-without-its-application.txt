@@ -1,0 +1,24 @@
+
+ BROOM   ELTÁVOLÍTÁS › ELTÁVOLÍTOTT ALKALMA… ELLENŐRIZVE 0,0 MP ALATT  HOMOKOZÓ
+
+  · ▾ Homebrew caskok, amelyek alkalmazása már nincs meg      1 elem     12 kB
+  ·     /opt/homebrew/Caskroom/sketchbook                       MARAD    12 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Eltávolított alkalmazások maradékai · óvatosan · Kukába kerül
+  /sandbox/opt/homebrew/Caskroom/sketchbook
+  Ha egy ilyen alkalmazás csak olyan helyen van telepítve, ahol a broom nem
+  keres, elveszíti a beállításait és az adatait.
+  A Homebrew még felsorolja a(z) sketchbook caskot; az alkalmazása már nincs
+  meg. A bejegyzést a brew uninstall --cask --force sketchbook törli.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bájt   KIJELÖLVE: 0 / 5   szűrő: caskroom (esc törli)
+
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
+

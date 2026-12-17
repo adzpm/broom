@@ -1,24 +1,24 @@
 
    BROOM  · UNINSTALL › LOCKED TOOL                SCANNED IN 0.0S ·  SANDBOX
 
-  ◻ ▾ Locked Tool                     NEEDS ADMIN RIGHTS      1 item    4.1 kB
+  ◻ ▾ Locked Tool                     NEEDS ADMIN RIGHTS     2 items     45 kB
   ·     Preferences/com.vendor.lockedtool.plist                 STAYS   4.1 kB
-  ◻ ▾ Needs administrator rights, not removed                 1 item    2.1 MB
+  ·     /Library/Application Support/Locked Tool/Uninstall Lo…  STAYS    41 kB
+  ◻ ▾ Needs administrator rights, not removed                4 items    3.3 MB
   ·     Locked Tool.app                            NEEDS ADMIN RIGHTS   2.1 MB
-
-
-
-
-
+  ·     /Library/Application Support/Locked Tool   NEEDS ADMIN RIGHTS   348 kB
+  ·     /private/var/db/receipts/com.vendor.lock…  NEEDS ADMIN RIGHTS   4.1 kB
+  ·     /Library/Audio/Plug-Ins/VST3/Locked Tool…  NEEDS ADMIN RIGHTS   922 kB
 ────────────────────────────────────────────────────────────────────────────────
   Locked Tool · caution · moved to Trash
   Locked Tool 3.1 · com.vendor.lockedtool ·
-  /sandbox/Applications/Locked Tool.app. You have no right to
-  move it: it belongs to another user, usually root. Finder can move it to the
-  Trash, and asks for the password.
+  /sandbox/Applications/Locked Tool.app. Installed by the
+  package com.vendor.lockedtool.pkg. You have no right to move it: it belongs
+  to another user, usually root. Finder can move it to the Trash, and asks for
+  the password.
   Settings, sign-ins and data stored in these folders go with it.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 0 B   SELECTED 0 OF 2
+   ≈ 0 B   SELECTED 0 OF 6
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

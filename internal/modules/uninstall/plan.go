@@ -76,6 +76,13 @@ type item struct {
 	agent string
 	// stays says in a word or two why a listed item will not go.
 	stays string
+	// receipt is set for what only the receipt of a package names: it
+	// is listed, and no rule ever declares it.
+	receipt bool
+	// cask is set for the record of a Homebrew cask whose application is
+	// gone: listed with the leftovers of removed applications, and left
+	// to Homebrew.
+	cask bool
 }
 
 // note is the remark shown with the finding.
@@ -104,7 +111,7 @@ const (
 func (s *survey) appItems(a *app) []item {
 	bundle := item{
 		path: a.path, label: a.file(), ruleID: a.ruleID, bundle: true, home: a.path, owner: a.owner(),
-		why: "The application itself, in " + s.env.Tilde(filepath.Dir(a.path)) + ".",
+		why: s.bundleWhy(a),
 	}
 
 	switch a.block {
@@ -142,12 +149,59 @@ func (s *survey) appItems(a *app) []item {
 		}
 	}
 
+	items, admin = s.installedWith(a, items, admin)
+
 	if bundle.state == stateAdmin {
 		// Keep what needs administrator rights together, at the end.
 		return append(items[1:], append([]item{bundle}, admin...)...)
 	}
 
 	return append(items, admin...)
+}
+
+// installedWith adds what the installer of an application keeps of
+// it: the record of its Homebrew cask, and what its package installed
+// besides it, as the receipt says (listed, never declared). What is
+// listed already, or lies inside what is, is not listed twice; an
+// uninstaller of the vendor is named all the same.
+func (s *survey) installedWith(a *app, items, admin []item) ([]item, []item) {
+	for _, c := range a.casks {
+		if !s.cfg.Excludes(c.record) {
+			items = append(items, s.caskItem(a, c))
+		}
+	}
+
+	listed := func(path string, within bool) bool {
+		has := func(it item) bool {
+			return strings.EqualFold(it.path, path) || (within && insideFold(path, it.path))
+		}
+
+		return slices.ContainsFunc(items, has) || slices.ContainsFunc(admin, has)
+	}
+
+	for _, it := range s.packageItems(a) {
+		switch {
+		case listed(it.path, it.stays != vendorStays) || s.cfg.Excludes(it.path) || s.ix.listed(it.path) ||
+			s.othersOwn(a, it.path):
+		case it.state == stateAdmin:
+			admin = append(admin, it)
+		default:
+			items = append(items, it)
+		}
+	}
+
+	return items, admin
+}
+
+// othersOwn reports whether a path is, or lies inside, what the
+// leftover rules give to another application, or the record of a cask
+// of another: a receipt never takes the place of what a rule finds.
+func (s *survey) othersOwn(a *app, path string) bool {
+	return slices.ContainsFunc(s.claims, func(c claim) bool {
+		return !slices.Contains(c.owners, a) && (strings.EqualFold(c.entry.path, path) || insideFold(path, c.entry.path))
+	}) || slices.ContainsFunc(s.casks, func(c *cask) bool {
+		return !slices.Contains(a.casks, c) && strings.EqualFold(c.record, path)
+	})
 }
 
 // leftover turns a claim into an item of the application.
@@ -237,6 +291,21 @@ func (s *survey) appRule(a *app, items []item) core.Rule {
 		description += " From the App Store, which can install it again."
 	}
 
+	var b strings.Builder
+
+	b.WriteString(description)
+
+	for _, c := range a.casks {
+		b.WriteString(" Installed with Homebrew as the cask " + c.token + ".")
+		b.WriteString(s.recordExcluded(c))
+	}
+
+	for _, r := range s.packagesOf(a) {
+		b.WriteString(" Installed by the package " + r.id + ".")
+	}
+
+	description = b.String()
+
 	if a.block != blockNone {
 		description += " " + a.reason
 	}
@@ -299,7 +368,9 @@ func declare(items []item, ruleID string) []core.Root {
 	index := make(map[string]int)
 
 	for _, it := range items {
-		if it.ruleID != ruleID || (it.state != stateGoes && it.state != stateAdmin) {
+		// What only a receipt names is never declared, whatever state
+		// it is shown in: a receipt is a claim, not a reason to move.
+		if it.ruleID != ruleID || it.receipt || it.cask || (it.state != stateGoes && it.state != stateAdmin) {
 			continue
 		}
 
@@ -359,6 +430,7 @@ func (s *survey) appPlan(a *app) plan {
 // orphanPlan is what the screen of the orphans shows.
 func (s *survey) orphanPlan() plan {
 	items := s.orphanItems()
+	items = append(items, s.orphanCasks()...)
 	items = append(items, s.deniedItems(orphansID)...)
 
 	return plan{items: items, rules: []core.Rule{orphanRule(items, true)}}
@@ -374,27 +446,48 @@ func (s *survey) everything() plan {
 	)
 
 	// What several applications share is reported once, with the first
-	// of them: a path is one finding.
+	// of them that reports it: a path is one finding. What only a
+	// receipt names is not reported where any application's own rule
+	// finds the same path, whichever application comes first; that rule
+	// reports it. (othersOwn drops such an item before it gets here;
+	// this holds the same for a whole scan, should anything else let one
+	// through.)
 	seen := make(map[string]bool)
+	all := make([][]item, len(s.apps))
 
-	for _, a := range s.apps {
-		items := s.appItems(a)
+	for i, a := range s.apps {
+		all[i] = s.appItems(a)
+
+		for _, it := range all[i] {
+			if !it.receipt {
+				seen[it.path] = true
+			}
+		}
+	}
+
+	taken := make(map[string]bool)
+
+	for i, a := range s.apps {
 		if a.block == blockSystem || a.block == blockLink {
 			continue // no rule: there is nothing broom could ever do
 		}
 
+		items := all[i]
+
 		p.rules = append(p.rules, s.appRule(a, items))
 
 		for _, it := range items {
-			switch {
-			case seen[it.path]:
-			case it.ruleID == adminID:
-				admin = append(admin, it)
-			default:
-				p.items = append(p.items, it)
+			if taken[it.path] || (it.receipt && seen[it.path]) {
+				continue
 			}
 
-			seen[it.path] = true
+			taken[it.path] = true
+
+			if it.ruleID == adminID {
+				admin = append(admin, it)
+			} else {
+				p.items = append(p.items, it)
+			}
 		}
 	}
 
@@ -404,7 +497,7 @@ func (s *survey) everything() plan {
 	// like any other: what they would report is then not looked for.
 	// Rules, which asks nothing but the disk, has no use for them.
 	if s.depth > onDisk && s.cfg.Enabled(orphansID) {
-		orphans = append(s.orphanItems(), s.deniedItems(orphansID)...)
+		orphans = slices.Concat(s.orphanItems(), s.orphanCasks(), s.deniedItems(orphansID))
 	}
 
 	if !s.cfg.Enabled(adminID) {

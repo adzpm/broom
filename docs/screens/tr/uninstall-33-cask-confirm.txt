@@ -1,0 +1,24 @@
+
+   BROOM  · KALDIR › EXAMPLE VİEWER                     ONAY ·  KORUMALI ALAN
+
+  2 ÖĞEYİ TEMİZLE · ≈ 4,1 MB
+
+    █ █   ▀█
+  ≈ ▀▀█    █
+      ▀ ▜ ▀▀▀ MB
+
+  Çöp Sepeti'ne taşınır  2 öğe  ≈ 4,1 MB
+  ! Example Viewer: Bu klasörlerde saklanan ayarlar, oturumlar ve veriler
+    onunla birlikte gider.
+
+    4,1 MB  Çöp Sepeti  /sandbox/Applications/Example Viewer.app
+     12 KB  Çöp Sepeti  /private/tmp/bs.0000/…homebrew/Caskroom/example-viewer
+  Boyutlar tahminidir. Her kaldırma günlüğe yazılır.
+
+  ┌──────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
+  └──────────────────┘   └─────────────┘
+
+
+   y  evet, temizle   n/esc  geri dön   ?  yardım
+

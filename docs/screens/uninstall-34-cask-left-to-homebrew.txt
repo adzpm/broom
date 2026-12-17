@@ -1,0 +1,24 @@
+
+   BROOM  · UNINSTALL › ZED                        SCANNED IN 0.0S ·  SANDBOX
+
+  ◻ ▾ Zed                                                     1 item     12 kB
+  ·     /opt/homebrew/Caskroom/zed                              STAYS    12 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Zed · caution · moved to Trash
+  /sandbox/opt/homebrew/Caskroom/zed
+  Settings, sign-ins and data stored in these folders go with it.
+  The complete way is brew uninstall --cask zed; once the application is gone,
+  it needs --force. broom does not remove what else the cask put in place:
+  command links and shell completions.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 11 MB   SELECTED 3 OF 4   filter: caskroom (esc clears)
+
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

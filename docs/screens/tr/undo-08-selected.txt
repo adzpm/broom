@@ -1,9 +1,9 @@
 
    BROOM  · GERİ AL                             1 ÇALIŞTIRMA ·  KORUMALI ALAN
 
-  ◼ ▾ 2026-12-14 12:00:08 · uninstall                          1 öğe    4,1 MB
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall                          2 öğe    4,1 MB
   ◼     /private/tmp/b…ions/Example Viewer.app                          4,1 MB
-
+  ◼     /private/tmp/b…Caskroom/example-viewer                           12 KB
 
 
 
@@ -12,13 +12,13 @@
 
 ────────────────────────────────────────────────────────────────────────────────
   2026-12-14 12:00:08 çalıştırması · uninstall
-  1 öğe Çöp Sepeti'ne taşındı, 4,1 MB. Hâlâ orada: 1 öğe, 4,1 MB.
+  2 öğe Çöp Sepeti'ne taşındı, 4,1 MB. Hâlâ orada: 2 öğe, 4,1 MB.
   20261214T120008.000000000Z-12345
 
 
 
 ────────────────────────────────────────────────────────────────────────────────
-   ≈ 4,1 MB   GERİ ALINABİLEN 1 ÖĞEDEN 1 SEÇİLDİ
+   ≈ 4,1 MB   GERİ ALINABİLEN 2 ÖĞEDEN 2 SEÇİLDİ
 
    space  seç   enter  genişlet   u  seçileni geri al   ?  yardım
 

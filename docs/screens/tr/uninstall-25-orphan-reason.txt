@@ -18,7 +18,7 @@
   Kurulu hiçbir uygulamanın ve yardımcılarının com.gone.painter paket kimliği
   yok ve Spotlight bu Mac'te onunla ilgili hiçbir şey bilmiyor.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 0 bayt   SEÇİLEN 0 / 4   filtre: painter (esc temizler)
+   ≈ 0 bayt   SEÇİLEN 0 / 5   filtre: painter (esc temizler)
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

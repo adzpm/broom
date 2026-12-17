@@ -1,0 +1,24 @@
+
+   BROOM  · ELTÁVOLÍTÁS › LOCKED TOOL    ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
+
+  ◻ ▾ Rendszergazdai jog kell, nem törlődik                   1 elem    922 kB
+  ·     /Library/Audio/Plug-Ins/VST3/Locked…  RENDSZERGAZDAI JOG KELL   922 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Rendszerszintű maradékok és zárolt alkalmazások · óvatosan · nem törlődik
+  /sandbox/Library/Audio/Plug-Ins/VST3/Locked Tool.vst3
+  A broom nem használ rendszergazdai jogot: ebből semmi sem törlődik.
+  A(z) com.vendor.lockedtool.pkg csomag nyugtája felsorolja. Rendszerszintű
+  mappában van, amelyhez rendszergazdai jog kell. A broom nem használja
+  ezeket.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bájt   KIJELÖLVE: 0 / 6   szűrő: vst3 (esc törli)
+
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
+

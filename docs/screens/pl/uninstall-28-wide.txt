@@ -1,12 +1,15 @@
 
    BROOM  · ODINSTALOWANIE › EXAMPLE VIEWER                                         ZESKANOWANO W 0,0S ·  PIASKOWNICA
 
-  ◧ ▾ Example Viewer                                2 elementy    4,8 MB    Example Viewer · ostrożnie · do Kosza
+  ◧ ▾ Example Viewer                                3 elementy    4,8 MB    Example Viewer · ostrożnie · do Kosza
   ◼     Example Viewer.app                                        4,1 MB    Example Viewer 1.0 · com.example.viewer ·
   ·     Group Containers/EXAMPLE123.com.example.suite   ZOSTAJE   717 KB    /sandbox/Applications/Exampl
-                                                                            e Viewer.app.
+  ◼     /opt/homebrew/Caskroom/example-viewer                      12 KB    e Viewer.app. Zainstalowany przez Homebrew
+                                                                            jako cask example-viewer.
                                                                             Ustawienia, logowania i dane przechowywane
                                                                             w tych folderach odchodzą razem z nim.
+                                                                            /sandbox/opt/homebrew/Caskro
+                                                                            om
                                                                             /sandbox/Applications
 
 
@@ -26,11 +29,8 @@
 
 
 
-
-
-
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 4,1 MB   WYBRANO 1 Z 2
+   ≈ 4,1 MB   WYBRANO 2 Z 3
 
    space  wybierz   enter  rozwiń   /  filtruj   c  wyczyść wybrane   ?  pomoc
 

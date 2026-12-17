@@ -1,0 +1,24 @@
+
+   BROOM  · ELTÁVOLÍTÁS › EXAMPLE VIEWER ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
+
+  ◼ ▾ Example Viewer                                          1 elem     12 kB
+  ◼     /opt/homebrew/Caskroom/example-viewer                            12 kB
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Example Viewer · óvatosan · Kukába kerül
+  /sandbox/opt/homebrew/Caskroom/example-viewer
+  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
+  együtt eltűnnek.
+  A Homebrew bejegyzése arról, hogy a(z) example-viewer cask telepítve van.
+  Nélküle a Homebrew már nem sorolja fel a caskot, a broom undo pedig az
+  alkalmazással együtt visszateszi.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 4,1 MB   KIJELÖLVE: 2 / 3   szűrő: caskroom (esc törli)
+
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
+

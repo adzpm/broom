@@ -114,6 +114,39 @@ fill "$L/Preferences/net.portable.tool.plist" 4
 fill "$L/Preferences/com.example.retired.plist" 4
 fill "$L/HTTPStorages/dev.clitools.fetcher/httpstorages.sqlite" 40
 
+# Homebrew on Apple silicon, with three casks: Example Viewer, which is
+# nothing but its application; Zed, which also links a command and its
+# completions, so that its record is left to Homebrew; and Sketchbook,
+# whose application is gone while Homebrew still lists it. A record is
+# what Homebrew 7 keeps: an installed caskfile, and in the receipt what
+# uninstalling does.
+# cask <token> <version> <app> <uninstall_artifacts>
+cask() {
+	R="$ROOT/opt/homebrew/Caskroom/$1"
+	mkdir -p "$R/.metadata/$2/20261201120000.000/Casks" "$R/$2"
+	echo '{}' > "$R/.metadata/$2/20261201120000.000/Casks/$1.json"
+	printf '{"homebrew_version":"7.0.20","loaded_from_api":true,"uninstall_flight_blocks":false,"uninstall_artifacts":%s}\n' \
+		"$4" > "$R/.metadata/INSTALL_RECEIPT.json"
+	printf '{"default":{"appdir":"/Applications"},"env":{},"explicit":{}}\n' > "$R/.metadata/config.json"
+	ln -s "/Applications/$3" "$R/$2/$3"
+}
+cask example-viewer 1.0 "Example Viewer.app" '[{"app":["Example Viewer.app"]},{"zap":[{"trash":"~/Library/Preferences/com.example.viewer.plist"}]}]'
+cask zed 0.165 Zed.app '[{"uninstall":[{"quit":"dev.zed.Zed"}]},{"app":["Zed.app",{"target":"~/Applications/Zed.app"}]},{"binary":["/Applications/Zed.app/Contents/MacOS/cli",{"target":"zed"}]}]'
+cask sketchbook 2.4 Sketchbook.app '[{"app":["Sketchbook.app"]}]'
+
+# Locked Tool came in an installer package, with a helper and a support
+# folder in /Library that only an administrator may change, and the
+# vendor's own uninstaller there. Its receipt is in the installer
+# database (see packages below).
+fill "$ROOT/Library/Application Support/Locked Tool/helper.db" 300
+mkdir -p "$ROOT/Library/Application Support/Locked Tool/Uninstall Locked Tool.app/Contents/MacOS"
+fill "$ROOT/Library/Application Support/Locked Tool/Uninstall Locked Tool.app/Contents/MacOS/uninstall" 40
+chmod a-w "$ROOT/Library/Application Support/Locked Tool"
+fill "$ROOT/Library/Audio/Plug-Ins/VST3/Locked Tool.vst3/Contents/MacOS/Locked Tool" 900
+chmod -R a-w "$ROOT/Library/Audio/Plug-Ins/VST3/Locked Tool.vst3"
+fill "$ROOT/private/var/db/receipts/com.vendor.lockedtool.pkg.plist" 4
+fill "$ROOT/private/var/db/receipts/com.vendor.lockedtool.pkg.bom" 12
+
 # What codesign, Spotlight and mdls would say here. What launchd has
 # loaded is in launchd.json (scripts/sandbox.sh writes it), for the
 # uninstaller as for the startup items: com.example.editor.sync runs.
@@ -132,6 +165,25 @@ cat > "$ROOT/uninstall.json" <<JSON
     "Users/sandbox/Applications/Zed.app": "2026-12-01T08:00:00Z"
   },
   "elsewhere": ["net.portable.tool"],
-  "commands": ["fetcher"]
+  "commands": ["fetcher"],
+  "packages": [
+    {"id": "com.apple.pkg.CLTools_Executables", "version": "16.0", "location": "/", "files": ["Library/Developer"]},
+    {"id": "com.vendor.lockedtool.pkg", "version": "3.1", "location": "/", "files": [
+      "Applications", "Applications/Locked Tool.app", "Applications/Locked Tool.app/Contents",
+      "Applications/Locked Tool.app/Contents/Info.plist", "Applications/Locked Tool.app/Contents/MacOS",
+      "Library", "Library/Application Support", "Library/Application Support/Locked Tool",
+      "Library/Application Support/Locked Tool/helper.db",
+      "Library/Application Support/Locked Tool/Uninstall Locked Tool.app",
+      "Library/Application Support/Locked Tool/Uninstall Locked Tool.app/Contents",
+      "Library/Application Support/Locked Tool/Uninstall Locked Tool.app/Contents/MacOS",
+      "Library/Application Support/Locked Tool/Uninstall Locked Tool.app/Contents/MacOS/uninstall",
+      "Library/LaunchDaemons", "Library/LaunchDaemons/com.vendor.lockedtool.helper.plist",
+      "Library/Audio", "Library/Audio/Plug-Ins", "Library/Audio/Plug-Ins/VST3",
+      "Library/Audio/Plug-Ins/VST3/Locked Tool.vst3", "Library/Audio/Plug-Ins/VST3/Locked Tool.vst3/Contents",
+      "Library/Audio/Plug-Ins/VST3/Locked Tool.vst3/Contents/MacOS",
+      "Library/Audio/Plug-Ins/VST3/Locked Tool.vst3/Contents/MacOS/Locked Tool",
+      "Library/Extensions/LockedTool.kext"
+    ]}
+  ]
 }
 JSON

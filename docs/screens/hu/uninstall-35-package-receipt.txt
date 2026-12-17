@@ -1,0 +1,24 @@
+
+   BROOM  · ELTÁVOLÍTÁS › LOCKED TOOL    ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
+
+  ◻ ▾ Rendszergazdai jog kell, nem törlődik                   1 elem    4,1 kB
+  ·     /private/var/db/receipts/com.vendor…  RENDSZERGAZDAI JOG KELL   4,1 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Rendszerszintű maradékok és zárolt alkalmazások · óvatosan · nem törlődik
+  /sandbox/private/var/db/receipts/com.vendor.lockedtool.pkg.pli
+  st
+  A broom nem használ rendszergazdai jogot: ebből semmi sem törlődik.
+  A macOS nyugtája a(z) com.vendor.lockedtool.pkg csomagról. Csak
+  rendszergazda törölheti, és nem árt.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bájt   KIJELÖLVE: 0 / 6   szűrő: receipts (esc törli)
+
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
+

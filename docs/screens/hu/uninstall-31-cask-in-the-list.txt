@@ -1,0 +1,24 @@
+
+   BROOM  · ALKALMAZÁSOK ELTÁVOLÍTÁSA               11 ALKALMAZÁS ·  HOMOKOZÓ
+
+  ALKALMAZÁS              VERZIÓ           MÉRET  UTOLJÁRA             ÁLLAPOT
+  Example Viewer          1.0             4,1 MB  —           cask example-vi…
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /sandbox/Applications/Example Viewer.app · com.example.viewer
+  A Homebrew telepítette example-viewer caskként: a Homebrew bejegyzése vele
+  együtt a Kukába kerül. Az enter megmutatja, mi menne.
+────────────────────────────────────────────────────────────────────────────────
+   ≈ 4,1 MB   1 ALKALMAZÁS   rendezés: név   szűrő: viewer (esc törli)
+
+   enter  megnyitás   /  szűrő   s  rendezés   o  maradékok   ?  súgó
+

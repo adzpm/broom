@@ -387,6 +387,7 @@ library = "inside a library package or a backup store"
 link_into = "a link into {path}, which is {reason}"
 holds_never_moved = "it holds {path}, which broom never moves ({reason})"
 holds_protected = "it holds {path}, which is {protected} ({reason})"
+caskroom = "Homebrew's records of casks: only the record of one cask, named exactly, may go to the Trash"
 
 [data.engine]
 holds_mount = "another volume is mounted inside it: {path}"
@@ -1187,8 +1188,16 @@ status_admin = "needs admin rights"
 status_locked = "locked in Finder"
 status_unread = "Info.plist not read"
 status_app_store = "App Store"
+# The status of an application Homebrew installed as a cask: the word
+# for a cask, and its token, which stays as it is.
+status_cask = "cask {token}"
 remark = "Press enter to see what would go to the Trash. Nothing is removed before you confirm."
 remark_app_store = "From the App Store, which can install it again. Press enter to see what would go to the Trash. Nothing is removed before you confirm."
+# An application Homebrew installed. {token} is the name of the cask,
+# {command} the brew command that removes it, both as they are.
+remark_cask = "Installed with Homebrew as the cask {token}: Homebrew's record of it goes to the Trash with it. Press enter to see what would go."
+remark_cask_more = "Installed with Homebrew as the cask {token}, which put more in place than the application: {command} removes all of it."
+remark_cask_stays = "Installed with Homebrew as the cask {token}. Its record stays with Homebrew: press enter to see why."
 # A label in capitals: how many applications.
 applications.one = "{count} application"
 applications.other = "{count} applications"
@@ -1205,6 +1214,8 @@ status_measuring = "measuring {done} of {total}"
 orphans_off = "The rule {rule} is switched off in the configuration: leftovers of removed applications are not looked for."
 orphans_unread = "Leftovers of removed applications are not offered while {name} is installed: broom could not read its Info.plist, and one of them may be its own."
 unreadable_folders = "Folders broom could not read"
+# A group of the leftovers of removed applications.
+cask_records = "Homebrew casks whose application is gone"
 in_trash_now = "In the Trash now:"
 
 [data.uninstall]
@@ -1267,6 +1278,49 @@ link_to = "A link to {path}, which is in this list."
 link_elsewhere = "A link to an application that lies somewhere else. broom leaves the link, and what the application keeps, alone."
 apple_signed = "Part of macOS: Apple signed it as a piece of the system."
 apple_unread = "Apple's own, and its signature could not be read: treated as part of macOS."
+# Homebrew casks. {token} is the name of a cask, {command} a brew
+# command; both stay as they are.
+cask_record = "Homebrew's record that the cask {token} is installed."
+cask_goes = "Without it Homebrew no longer lists the cask, and broom undo puts it back with the application."
+cask_unread = "broom could not read what Homebrew keeps of the cask, so it cannot tell what else removing it takes."
+# {what} is a list of the parts below.
+cask_more = "broom does not remove what else the cask put in place: {what}."
+cask_twice = "More than one Homebrew lists this application."
+cask_stuck = "You have no right to move this record."
+cask_others = "Another application of this cask stays installed."
+cask_env = "broom moves records only in Homebrew's standard places, and this one comes from HOMEBREW_PREFIX."
+cask_complete = "The complete way is {command}; once the application is gone, it needs --force."
+cask_installed = "Installed with Homebrew as the cask {token}."
+cask_excluded = "Homebrew's record of the cask {token} is excluded in the configuration, and stays."
+cask_gone = "Homebrew still lists the cask {token}; its application is gone."
+cask_clear = "{command} clears the record."
+# Why a record stays, in a word or two.
+left_to_brew = "left to Homebrew"
+# The parts of a cask broom does not remove. {stanza} is a word of
+# Homebrew's, as it is.
+more_commands = "command links and shell completions"
+more_installer = "what an installer or a script put on the system"
+more_services = "background items"
+more_other = "what its {stanza} stanza installed"
+# Installer packages. {id} is the identifier of a package, as it is.
+pkg_installed = "Installed by the package {id}."
+pkg_receipt = "macOS's receipt of the package {id}."
+pkg_receipt_stays = "Only an administrator can remove it; it does no harm."
+pkg_more = "The receipt lists {count} more entries outside the application, not shown."
+pkg_hidden = "Some of what it lists lies where broom never looks, and is not shown."
+pkg_unread = "broom could not read the receipts of installer packages."
+pkg_entry = "The receipt of the package {id} lists it."
+pkg_entry_word = "A receipt is the word of whoever built the package: broom does not take anything on that alone."
+# hold_admin, sentence by sentence, for where it follows another sentence.
+hold_admin_where = "It is in a system-wide folder, which needs administrator rights."
+hold_admin_unused = "broom does not use them."
+# Why an entry a receipt names stays, in a word or two.
+by_receipt = "named only by a receipt"
+vendor_inside = "Its vendor's own uninstaller is {path}."
+vendor_not_run = "broom does not run it."
+vendor_own = "The vendor's own uninstaller of this application."
+# Why an uninstaller of the vendor stays, in a word or two.
+vendor_stays = "the vendor's uninstaller"
 
 # Startup items.
 [startup]

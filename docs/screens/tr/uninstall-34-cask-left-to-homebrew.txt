@@ -1,0 +1,24 @@
+
+   BROOM  · KALDIR › ZED                   0,0 SN'DE TARANDI ·  KORUMALI ALAN
+
+  ◻ ▾ Zed                                                      1 öğe     12 KB
+  ·     /opt/homebrew/Caskroom/zed                              KALIR    12 KB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Zed · dikkat · Çöp Sepeti'ne taşınır
+  /sandbox/opt/homebrew/Caskroom/zed
+  Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
+  Eksiksiz yol brew uninstall --cask zed komutudur; uygulama gittikten sonra -
+  -force gerekir. broom, cask'ın yerleştirdiği diğer şeyleri kaldırmaz: komut
+  bağlantıları ve kabuk tamamlamaları.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 11 MB   SEÇİLEN 3 / 4   filtre: caskroom (esc temizler)
+
+   space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+

@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Notes Plus · dikkat · Çöp Sepeti'ne taşınır
   Notes Plus 2.0 · com.vendor.notesplus ·
@@ -17,6 +16,7 @@
   yeniden kurabilir.
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
   ~/Library/Containers
+  /sandbox/Applications/Utilities
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 7,7 MB   SEÇİLEN 2 / 2
 

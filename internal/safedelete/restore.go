@@ -871,7 +871,12 @@ func (e *Engine) destination(
 	// that nothing may touch. The user's exclusions are not part of
 	// that check: an exclusion keeps broom from removing, and an entry
 	// goes back to where it was even if that place is excluded now.
-	err := e.hard.byName(entry.Path, core.DisposalTrash)
+	//
+	// The record of a cask goes back into its Caskroom as it left it
+	// (see caskroom.go).
+	hard := e.recordDenylist(e.hard, entry.Path, core.DisposalTrash)
+
+	err := hard.byName(entry.Path, core.DisposalTrash)
 	if err != nil {
 		return nil, err
 	}
@@ -893,9 +898,9 @@ func (e *Engine) destination(
 
 	asked := core.Finding{Path: entry.Path, Disposal: core.DisposalTrash}
 
-	err = denyResolvedIn(e.hard, asked, filepath.Join(realBase, rel))
+	err = denyResolvedIn(hard, asked, filepath.Join(realBase, rel))
 	if err == nil {
-		err = e.hard.abovePath(realBase, core.DisposalTrash)
+		err = hard.abovePath(realBase, core.DisposalTrash)
 	}
 
 	if err != nil {
@@ -905,6 +910,7 @@ func (e *Engine) destination(
 	// Missing directories are made inside the home directory only.
 	walk := parentWalk{
 		create: create && base == e.env.Home, note: !create && base == e.env.Home, run: run, entry: entry,
+		deny: hard,
 	}
 
 	d, err := e.openParent(base, realBase, rel, walk)
@@ -938,6 +944,9 @@ type parentWalk struct {
 	// entry is the entry the walk is made for: a folder that is missing
 	// is looked for in the Trash as the folder this entry was in.
 	entry Trashed
+	// deny is the denylist every directory on the way is checked
+	// against: the hard one, or a cask record's (see caskroom.go).
+	deny *denylist
 }
 
 // openParent walks from the base directory down to the directory the
@@ -994,7 +1003,7 @@ func (e *Engine) openParent(base, realBase, rel string, walk parentWalk) (*resto
 // made, or that an earlier item makes it.
 func (e *Engine) enter(d *restoreDest, comp, at string, walk parentWalk) (int, bool, error) {
 	if !d.absent {
-		next, _, _, err := e.descendIn(e.hard, d.dir, comp, core.DisposalTrash)
+		next, _, _, err := e.descendIn(walk.deny, d.dir, comp, core.DisposalTrash)
 
 		switch {
 		case errors.Is(err, unix.ENOTDIR):
@@ -1183,6 +1192,11 @@ func (e *Engine) pickName(d *restoreDest, keepBoth bool, run *restoreRun) error 
 // nextName moves on to the next numbered name that is free and that
 // the denylist allows.
 func (e *Engine) nextName(d *restoreDest, run *restoreRun) error {
+	// A record of Homebrew under another name would be another cask.
+	if _, ok := e.caskroomOf(d.path()); ok {
+		return ErrOccupied
+	}
+
 	for d.attempt < maxRestoreNames {
 		d.attempt++
 		d.name = restoreName(d.original, d.attempt)

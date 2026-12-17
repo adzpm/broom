@@ -14,8 +14,8 @@
   Rendszerszintű maradékok és zárolt alkalmazások · óvatosan · nem törlődik
   /sandbox/Library/Application Support/Example Editor
   A broom nem használ rendszergazdai jogot: ebből semmi sem törlődik.
-  Az alkalmazásról kapta a nevét. It is in a system-wide folder, which needs
-  administrator rights. broom does not use them.
+  Az alkalmazásról kapta a nevét. Rendszerszintű mappában van, amelyhez
+  rendszergazdai jog kell. A broom nem használja ezeket.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 32 MB   KIJELÖLVE: 15 / 21   szűrő: support/example editor (esc törli)

@@ -9,7 +9,6 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Example Editor · обережно · до Смітника
   ~/Library/LaunchAgents/com.example.editor.sync.plist
@@ -17,6 +16,7 @@
   нею.
   Його назва починається з ідентифікатора пакета com.example.editor. launchd
   has the agent com.example.editor.sync running (process 4714). Quit the
+  application or switch it off in the startup items first, then scan again.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 32 МБ   ВИБРАНО 15 З 21   фільтр: editor.sync (esc скидає)
 

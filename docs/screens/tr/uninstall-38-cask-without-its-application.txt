@@ -1,0 +1,24 @@
+
+ BROOM   KALDIR › KALDIRILAN UYGULAMALARIN AR… 0,0 SN'DE TARANDI  KORUMALI ALAN
+
+  · ▾ Uygulaması artık olmayan Homebrew cask'ları              1 öğe     12 KB
+  ·     /opt/homebrew/Caskroom/sketchbook                       KALIR    12 KB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Kaldırılan uygulamaların artıkları · dikkat · Çöp Sepeti'ne taşınır
+  /sandbox/opt/homebrew/Caskroom/sketchbook
+  Bu uygulamalardan biri yalnızca broom'un bakmadığı bir yere kuruluysa
+  ayarlarını ve verilerini kaybeder.
+  Homebrew sketchbook cask'ını hâlâ listeliyor; uygulaması artık yok. Kaydı
+  brew uninstall --cask --force sketchbook temizler.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bayt   SEÇİLEN 0 / 5   filtre: caskroom (esc temizler)
+
+   space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+

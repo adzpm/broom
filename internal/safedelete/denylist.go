@@ -52,7 +52,21 @@ func HardDenylist(root, home string) []Protected {
 	sys := func(elem ...string) string { return filepath.Join(append([]string{root}, elem...)...) }
 	usr := func(elem ...string) string { return filepath.Join(append([]string{home}, elem...)...) }
 
-	return slices.Concat(containers(sys, usr), userData(usr), trees(sys, usr))
+	return slices.Concat(containers(sys, usr), userData(usr), trees(sys, usr), caskroomFolders(root))
+}
+
+// caskroomFolders protect Homebrew's Caskrooms themselves: only the
+// record of one cask inside goes, never the folder of all of them
+// (see caskroom.go).
+func caskroomFolders(root string) []Protected {
+	rooms := caskrooms(root)
+	list := make([]Protected, 0, len(rooms))
+
+	for _, room := range rooms {
+		list = append(list, Protected{Path: room, Level: ProtectSelf, Reason: reasonCaskroom})
+	}
+
+	return list
 }
 
 // join builds a path below a base directory.

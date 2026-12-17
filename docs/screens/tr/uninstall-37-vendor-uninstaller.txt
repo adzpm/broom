@@ -1,0 +1,24 @@
+
+   BROOM  · KALDIR › LOCKED TOOL           0,0 SN'DE TARANDI ·  KORUMALI ALAN
+
+  ◻ ▾ Locked Tool                 YÖNETİCİ HAKLARI GEREKİR     1 öğe     41 KB
+  ·     /Library/Application Support/Locked Tool/Uninstall Lo…  KALIR    41 KB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Locked Tool · dikkat · Çöp Sepeti'ne taşınır
+  /sandbox/Library/Application Support/Locked Tool/Uninstall
+  Locked Tool.app
+  Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
+  Bu uygulama için üreticinin kendi kaldırıcısı. broom onu çalıştırmaz.
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bayt   SEÇİLEN 0 / 6   filtre: uninstall locked (esc temizler)
+
+   space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
+

@@ -1,0 +1,24 @@
+
+   BROOM  · UNINSTALL APPLICATIONS                 11 APPLICATIONS ·  SANDBOX
+
+  APPLICATION         VERSION           SIZE  LAST USED                 STATUS
+  Example Viewer      1.0             4.1 MB  —            cask example-viewer
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /sandbox/Applications/Example Viewer.app · com.example.viewer
+  Installed with Homebrew as the cask example-viewer: Homebrew's record of it
+  goes to the Trash with it. Press enter to see what would go.
+────────────────────────────────────────────────────────────────────────────────
+   ≈ 4.1 MB   1 APPLICATION   sorted by name   filter: viewer (esc clears)
+
+   enter  open   /  filter   s  sort   o  orphaned leftovers   ?  help
+

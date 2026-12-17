@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"errors"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -17,13 +18,16 @@ import (
 
 // The tools below ship with macOS. Each one is called only in a way
 // that reads: codesign displays a signature, mdls and mdfind query
-// Spotlight, launchctl lists what is loaded. None of them is given a
-// verb that changes anything.
+// Spotlight, launchctl lists what is loaded, pkgutil reads the
+// receipts of installer packages. None of them is given a verb that
+// changes anything, and none needs administrator rights for what it is
+// asked.
 const (
 	codesignPath  = "/usr/bin/codesign"
 	mdlsPath      = "/usr/bin/mdls"
 	mdfindPath    = "/usr/bin/mdfind"
 	launchctlPath = "/bin/launchctl"
+	pkgutilPath   = "/usr/sbin/pkgutil"
 )
 
 // How long a tool gets to answer.
@@ -285,3 +289,66 @@ func listNames(dir string, folders bool, names map[string]bool) {
 		}
 	}
 }
+
+// packages lists the packages the installer database knows.
+func (systemFacts) packages(ctx context.Context) ([]byte, bool) {
+	ctx, cancel := context.WithTimeout(ctx, quickTool)
+	defer cancel()
+
+	return capped(exec.CommandContext(ctx, pkgutilPath, "--pkgs"), maxReceiptBytes)
+}
+
+// packageInfo describes one package: where it was installed, and its
+// version.
+func (systemFacts) packageInfo(ctx context.Context, id string) ([]byte, bool) {
+	ctx, cancel := context.WithTimeout(ctx, quickTool)
+	defer cancel()
+
+	//nolint:gosec // a fixed program; the identifier was checked to be one (packageID)
+	return capped(exec.CommandContext(ctx, pkgutilPath, "--pkg-info-plist", id), maxPlist)
+}
+
+// packageFiles lists the paths a package installed, relative to where
+// it installed them.
+func (systemFacts) packageFiles(ctx context.Context, id string) ([]byte, bool) {
+	ctx, cancel := context.WithTimeout(ctx, quickTool)
+	defer cancel()
+
+	//nolint:gosec // a fixed program; the identifier was checked to be one (packageID)
+	return capped(exec.CommandContext(ctx, pkgutilPath, "--files", id), maxReceiptBytes)
+}
+
+// capped runs a prepared command and returns what it printed, when it
+// succeeded and printed no more than limit bytes. A command that
+// prints more is stopped: its answer counts as none.
+func capped(cmd *exec.Cmd, limit int) ([]byte, bool) {
+	out := &capBuffer{limit: limit}
+	cmd.Stdout = out
+
+	if cmd.Run() != nil || out.over {
+		return nil, false
+	}
+
+	return out.buf.Bytes(), true
+}
+
+// capBuffer keeps what is written to it up to a limit, and fails the
+// write that goes past it, which ends the command's output.
+type capBuffer struct {
+	buf   bytes.Buffer
+	limit int
+	over  bool
+}
+
+func (b *capBuffer) Write(p []byte) (int, error) {
+	if b.buf.Len()+len(p) > b.limit {
+		b.over = true
+
+		return 0, errOutputTooLong
+	}
+
+	return b.buf.Write(p)
+}
+
+// errOutputTooLong stops a tool that prints more than broom reads.
+var errOutputTooLong = errors.New("the output is longer than broom reads")

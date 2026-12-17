@@ -1,0 +1,24 @@
+
+   BROOM  · UNINSTALL › EXAMPLE VIEWER                     CONFIRM ·  SANDBOX
+
+  CLEAN 2 ITEMS · ≈ 4.1 MB
+
+    █ █   ▀█
+  ≈ ▀▀█    █
+      ▀ ▀ ▀▀▀ MB
+
+  Moved to Trash  2 items  ≈ 4.1 MB
+  ! Example Viewer: Settings, sign-ins and data stored in these folders go
+    with it.
+
+    4.1 MB  to Trash  /sandbox/Applications/Example Viewer.app
+     12 kB  to Trash  /sandbox…/homebrew/Caskroom/example-viewer
+  Sizes are estimates. Every removal is written to the log.
+
+  ┌──────────────┐   ┌────────────┐
+  │ y  CLEAN NOW │   │ n  GO BACK │
+  └──────────────┘   └────────────┘
+
+
+   y  yes, clean   n/esc  go back   ?  help
+

@@ -1,10 +1,10 @@
 
    BROOM  · DESHACER                                                                           1 EJECUCIÓN ·  PRUEBAS
 
-  ◼ ▾ 2026-12-14 12:00:08 · uninstall               1 elemento    4,1 MB    Ejecución del 2026-12-14 12:00:08 ·
+  ◼ ▾ 2026-12-14 12:00:08 · uninstall              2 elementos    4,1 MB    Ejecución del 2026-12-14 12:00:08 ·
   ◼     /private/tmp/b…ions/Example Viewer.app                    4,1 MB    uninstall
-                                                                            Se movieron 1 elemento a la Papelera, 4,1
-                                                                            MB. Siguen allí: 1 elemento, 4,1 MB.
+  ◼     /private/tmp/b…Caskroom/example-viewer                     12 KB    Se movieron 2 elementos a la Papelera, 4,1
+                                                                            MB. Siguen allí: 2 elementos, 4,1 MB.
                                                                             20261214T120008.000000000Z-12345
 
 
@@ -30,7 +30,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   ≈ 4,1 MB   ELEGIDOS 1 DE 1 RECUPERABLE
+   ≈ 4,1 MB   ELEGIDOS 2 DE 2 RECUPERABLES
 
    space  elegir   enter  expandir   u  recuperar elegidos   ?  ayuda
 

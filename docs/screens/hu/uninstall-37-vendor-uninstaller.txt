@@ -1,0 +1,24 @@
+
+   BROOM  · ELTÁVOLÍTÁS › LOCKED TOOL    ELLENŐRIZVE 0,0 MP ALATT ·  HOMOKOZÓ
+
+  ◻ ▾ Locked Tool                 RENDSZERGAZDAI JOG KELL     1 elem     41 kB
+  ·     /Library/Application Support/Locked Tool/Uninstall Lo…  MARAD    41 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Locked Tool · óvatosan · Kukába kerül
+  /sandbox/Library/Application Support/Locked Tool/Uninstall
+  Locked Tool.app
+  Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
+  együtt eltűnnek.
+  A gyártó saját eltávolítója ehhez az alkalmazáshoz. A broom nem futtatja.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 bájt   KIJELÖLVE: 0 / 6   szűrő: uninstall locked (esc törli)
+
+   space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
+

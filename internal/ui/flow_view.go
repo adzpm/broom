@@ -156,7 +156,16 @@ func (f *Flow) viewReview() string {
 	const minTree = 3
 
 	avail := max(f.height-len(bottom)-1, 1)
-	treeHeight := max(avail-detailRows, min(avail, minTree))
+
+	// A flow that asks for it gives the details the rows its tree does
+	// not use, as many as they need: never fewer than detailRows, and
+	// never one of a row of the tree.
+	want := detailRows
+	if f.cfg.GrowDetails {
+		want = min(max(len(f.paneLines(f.width)), detailRows), max(avail-f.tree.Len(), detailRows))
+	}
+
+	treeHeight := max(avail-want, min(avail, minTree))
 	detailHeight := avail - treeHeight
 
 	f.tree.SetSize(f.width, treeHeight)

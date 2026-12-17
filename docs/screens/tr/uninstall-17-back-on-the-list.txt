@@ -3,7 +3,7 @@
 
   UYGULAMA                SÜRÜM            BOYUT  SON KULL.              DURUM
   Example                 —                20 KB  —
-  Example Viewer          1.0             4,1 MB  —
+  Example Viewer          1.0             4,1 MB  —           cask example-vi…
   Google Chrome           131.0           9,2 MB  2026-12-12         ÇALIŞIYOR
   Locked Tool             3.1             2,1 MB  —           YÖNETİCİ GEREKİR
   Notes Plus              —               4,1 KB  —
@@ -11,7 +11,7 @@
   Player                  —                25 MB  —
   Safari                  18.0                 —  —           MACOS'UN PARÇASI
   Tool                    —                12 MB  —
-  Zed                     0.165           8,2 MB  2026-12-01
+  Zed                     0.165           8,2 MB  2026-12-01          cask zed
 
 ────────────────────────────────────────────────────────────────────────────────
   /sandbox/Applications/Example.app

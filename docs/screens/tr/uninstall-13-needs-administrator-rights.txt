@@ -14,8 +14,8 @@
   Sistem genelindeki artıklar ve kilitli uygulamalar · dikkat · kaldırılmaz
   /sandbox/Library/LaunchDaemons/com.example.editor.daemon.plist
   broom yönetici haklarını kullanmaz: bunların hiçbiri kaldırılmaz.
-  Adı com.example.editor. It is in a system-wide folder, which needs
-  administrator rights. broom does not use them paket kimliğiyle başlıyor.
+  Adı com.example.editor paket kimliğiyle başlıyor. Sistem genelindeki bir
+  klasörde ve bu yönetici hakları gerektirir. broom bunları kullanmaz.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 32 MB   SEÇİLEN 15 / 21   filtre: daemon (esc temizler)

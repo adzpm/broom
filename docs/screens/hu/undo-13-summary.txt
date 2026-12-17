@@ -3,7 +3,7 @@
 
   KÉSZ · ≈ 4,1 MB visszatéve
 
-  Visszaállítva 1 elem
+  Visszaállítva 2 elem
 
   Napló: ~/Library/Logs/broom/removals.jsonl
 

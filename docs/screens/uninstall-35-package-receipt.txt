@@ -1,0 +1,24 @@
+
+   BROOM  · UNINSTALL › LOCKED TOOL                SCANNED IN 0.0S ·  SANDBOX
+
+  ◻ ▾ Needs administrator rights, not removed                 1 item    4.1 kB
+  ·     /private/var/db/receipts/com.vendor.lock…  NEEDS ADMIN RIGHTS   4.1 kB
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  System-wide leftovers and locked applications · caution · not removed
+  /sandbox/private/var/db/receipts/com.vendor.lockedtool.pkg.pli
+  st
+  broom does not use administrator rights: none of this is removed.
+  macOS's receipt of the package com.vendor.lockedtool.pkg. Only an
+  administrator can remove it; it does no harm.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 0 B   SELECTED 0 OF 6   filter: receipts (esc clears)
+
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

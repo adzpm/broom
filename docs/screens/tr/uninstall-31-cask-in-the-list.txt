@@ -1,0 +1,24 @@
+
+   BROOM  · UYGULAMA KALDIRMA                    11 UYGULAMA ·  KORUMALI ALAN
+
+  UYGULAMA                SÜRÜM            BOYUT  SON KULL.              DURUM
+  Example Viewer          1.0             4,1 MB  —           cask example-vi…
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /sandbox/Applications/Example Viewer.app · com.example.viewer
+  Homebrew ile example-viewer cask'ı olarak kuruldu: Homebrew'un kaydı da
+  onunla Çöp Sepeti'ne gider. Neyin gideceğini görmek için enter'a basın.
+────────────────────────────────────────────────────────────────────────────────
+   ≈ 4,1 MB   1 UYGULAMA   sıralama: ad   filtre: viewer (esc temizler)
+
+   enter  aç   /  filtre   s  sırala   o  artık dosyalar   ?  yardım
+
