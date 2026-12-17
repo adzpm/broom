@@ -7,6 +7,8 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -60,35 +62,45 @@ var ErrVolumeHeld = errors.New("the volume is still in use")
 // that is attached all the same.
 var ErrStillAttached = errors.New("the disk image is still attached")
 
-// DetachImage takes off the disk image mounted at mount; see above. A
-// mount point that no image is mounted at is left as it is.
+// ErrNoImage is a volume that is not on a disk image hdiutil knows.
+var ErrNoImage = errors.New("no disk image hdiutil knows")
+
+// DetachImage takes off the disk image mounted at mount; see above.
+// Where nothing is mounted at mount, there is nothing to do.
 func DetachImage(tb testing.TB, mount string) {
 	tb.Helper()
 
-	if err := detachImage(tb, mount); err != nil {
+	image, err := detachImage(tb, mount)
+	if err != nil {
 		// What the test leaves behind is cleaned up all the same: a
 		// failed test must not leave an image attached on the machine.
-		if _, device, _ := imageAt(mount); device != "" {
-			_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", device).Run()
+		if len(image.devices) > 0 {
+			_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force",
+				image.devices[0]).Run()
 		}
 
 		tb.Fatalf("detach the disk image at %s: %v", mount, err)
 	}
 }
 
-func detachImage(tb testing.TB, mount string) error {
-	image, device, err := imageAt(mount)
-	if err != nil || image == "" {
-		return err
+func detachImage(tb testing.TB, mount string) (attachedImage, error) {
+	tb.Helper()
+
+	image, err := imageAt(mount)
+	if err != nil || len(image.devices) == 0 {
+		return image, err
 	}
 
 	if held := heldOn(mount); len(held) > 0 {
-		return fmt.Errorf("%w: this test process has descriptors open on it: %s", ErrVolumeHeld,
+		return image, fmt.Errorf("%w: this test process has descriptors open on it: %s", ErrVolumeHeld,
 			strings.Join(held, ", "))
 	}
 
+	device := image.devices[0]
+
 	detach := func() error {
-		out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", device).CombinedOutput()
+		out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force",
+			device).CombinedOutput()
 		if err != nil {
 			return fmt.Errorf("hdiutil detach %s: %w: %s", device, err, strings.TrimSpace(string(out)))
 		}
@@ -103,8 +115,6 @@ func detachImage(tb testing.TB, mount string) error {
 		defer func() { noteWait(tb, start, first, err) }() // TEMPORARY
 	}
 
-	diagnosed := false // TEMPORARY
-
 	for deadline := time.Now().Add(imageRelease); err != nil && time.Now().Before(deadline); {
 		attached, mounted := imageState(image)
 
@@ -112,36 +122,28 @@ func detachImage(tb testing.TB, mount string) error {
 		case !attached:
 			err = nil
 
-			return nil
-		case mounted || !busy(err):
-			// Not even force unmounted it, or it is not the system
-			// holding the disk: not something to wait for.
-			if mounted {
-				return fmt.Errorf("%w: %w", ErrVolumeHeld, err)
-			}
-
-			return err
+			return image, nil
+		case mounted:
+			return image, fmt.Errorf("%w: %w", ErrVolumeHeld, err)
+		case !busy(err):
+			return image, err
 		}
 
-		if !diagnosed { // TEMPORARY
-			diagnosed = true
-			BusyDiag(tb, "eject (helper)", []byte(err.Error()), err, false)
-		}
-
+		// Unmounted, attached, and the disk busy: the system has it.
 		time.Sleep(imagePoll)
 
 		err = detach()
 	}
 
 	if err != nil {
-		return fmt.Errorf("the disk stayed busy for %v after its volume was unmounted: %w", imageRelease, err)
+		return image, fmt.Errorf("the disk stayed busy for %v after its volume was unmounted: %w", imageRelease, err)
 	}
 
 	if attached, _ := imageState(image); attached {
-		return fmt.Errorf("%w: hdiutil detach %s reported success", ErrStillAttached, device)
+		return image, fmt.Errorf("%w: hdiutil detach %s reported success", ErrStillAttached, device)
 	}
 
-	return nil
+	return image, nil
 }
 
 // busy reports whether hdiutil failed because something still uses the
@@ -183,11 +185,11 @@ func heldOn(mount string) []string {
 	return held
 }
 
-// attachedImage is one disk image in the list hdiutil keeps.
+// attachedImage is one disk image in the list hdiutil keeps: its file
+// and its devices, the whole image first.
 type attachedImage struct {
-	path     string
-	devices  []string
-	mountsAt []string
+	path    string
+	devices []string
 }
 
 // attachedImages lists the disk images attached now.
@@ -217,10 +219,6 @@ func attachedImages() ([]attachedImage, error) {
 			if device, ok := e["dev-entry"].(string); ok {
 				image.devices = append(image.devices, device)
 			}
-
-			if at, ok := e["mount-point"].(string); ok {
-				image.mountsAt = append(image.mountsAt, at)
-			}
 		}
 
 		images = append(images, image)
@@ -229,43 +227,80 @@ func attachedImages() ([]attachedImage, error) {
 	return images, nil
 }
 
-// imageAt returns the path and the whole-disk device of the image whose
-// volume is mounted at mount, or no path when there is none.
-func imageAt(mount string) (string, string, error) {
-	want := resolved(mount)
+// wholeDisk is the whole-disk device of a device: /dev/disk5 of
+// /dev/disk5s1.
+var wholeDisk = regexp.MustCompile(`^/dev/disk\d+`)
+
+// imageAt returns the image whose volume is mounted at mount, or none
+// when nothing is mounted there. What is mounted is asked of the
+// kernel: the list hdiutil keeps says where a volume is mounted only
+// once Disk Arbitration has caught up, a moment after an attach.
+func imageAt(mount string) (attachedImage, error) {
+	var st unix.Statfs_t
+
+	switch err := unix.Statfs(mount, &st); {
+	case errors.Is(err, unix.ENOENT):
+		// The mount point itself is gone: nothing is mounted there.
+		return attachedImage{}, nil
+	case err != nil:
+		return attachedImage{}, fmt.Errorf("statfs %s: %w", mount, err)
+	case resolved(unix.ByteSliceToString(st.Mntonname[:])) != resolved(mount):
+		return attachedImage{}, nil
+	}
+
+	from := unix.ByteSliceToString(st.Mntfromname[:])
+	disk := wholeDisk.FindString(from)
 
 	images, err := attachedImages()
 	if err != nil {
-		return "", "", err
+		return attachedImage{}, err
 	}
 
 	for _, image := range images {
-		for _, at := range image.mountsAt {
-			if resolved(at) == want && image.path != "" && len(image.devices) > 0 {
-				return image.path, image.devices[0], nil
-			}
+		if disk != "" && slices.Contains(image.devices, disk) {
+			return image, nil
 		}
 	}
 
-	return "", "", nil
+	return attachedImage{}, fmt.Errorf("%w: %s is mounted from %s", ErrNoImage, mount, from)
 }
 
-// imageState says whether an image is attached, and whether any of its
-// volumes is mounted. When the list cannot be read it says attached and
-// mounted, which ends a wait.
-func imageState(path string) (bool, bool) {
+// imageState says whether an image is still attached, and whether any
+// of its volumes is still mounted. When that cannot be read it says
+// attached and mounted, which ends a wait.
+func imageState(image attachedImage) (bool, bool) {
 	images, err := attachedImages()
 	if err != nil {
 		return true, true
 	}
 
-	for _, image := range images {
-		if image.path == path {
-			return true, len(image.mountsAt) > 0
+	attached := slices.ContainsFunc(images, func(i attachedImage) bool {
+		return i.path == image.path && len(i.devices) > 0 && i.devices[0] == image.devices[0]
+	})
+	if !attached {
+		return false, false
+	}
+
+	n, err := unix.Getfsstat(nil, unix.MNT_NOWAIT)
+	if err != nil {
+		return true, true
+	}
+
+	mounts := make([]unix.Statfs_t, n)
+
+	n, err = unix.Getfsstat(mounts, unix.MNT_NOWAIT)
+	if err != nil {
+		return true, true
+	}
+
+	for _, m := range mounts[:n] {
+		disk := wholeDisk.FindString(unix.ByteSliceToString(m.Mntfromname[:]))
+		if disk != "" && slices.Contains(image.devices, disk) {
+			return true, true
 		}
 	}
 
-	return false, false
+	return true, false
 }
 
 func resolved(path string) string {

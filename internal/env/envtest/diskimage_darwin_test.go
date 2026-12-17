@@ -6,41 +6,47 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-// attachImage creates and mounts a small disk image at dir/mnt.
-func attachImage(t *testing.T) (string, string) {
+// attachImage creates and mounts a small disk image at <temp>/mnt.
+func attachImage(t *testing.T) (attachedImage, string) {
 	t.Helper()
 
-	if runtime.GOOS != "darwin" || testing.Short() {
+	if testing.Short() {
 		t.Skip("mounts a disk image with hdiutil")
 	}
 
 	dir := t.TempDir()
-	image := filepath.Join(dir, "held.dmg")
+	file := filepath.Join(dir, "held.dmg")
 	mount := filepath.Join(dir, "mnt")
 	Mkdir(t, mount)
 
 	out, err := exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "create", "-size", "8m", "-fs", "HFS+",
-		"-volname", "broomtest", image).CombinedOutput()
+		"-volname", "broomtest", file).CombinedOutput()
 	if err != nil {
 		t.Skipf("cannot create a disk image: %v: %s", err, out)
 	}
 
 	out, err = exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "attach", "-nobrowse",
-		"-mountpoint", mount, image).CombinedOutput()
+		"-mountpoint", mount, file).CombinedOutput()
 	if err != nil {
 		t.Skipf("cannot mount a disk image: %v: %s", err, out)
 	}
 
+	image, err := imageAt(mount)
+	require.NoError(t, err)
+	require.NotEmpty(t, image.devices, "the image is found by what is mounted at once")
+
+	// Whatever is mounted there when the test ends goes, even when the
+	// test failed half-way.
 	t.Cleanup(func() {
-		if _, device, _ := imageAt(mount); device != "" {
-			_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", device).Run()
+		if now, err := imageAt(mount); err == nil && len(now.devices) > 0 {
+			_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force",
+				now.devices[0]).Run()
 		}
 	})
 
@@ -57,7 +63,7 @@ func TestADescriptorLeftOpenOnTheVolumeIsNamed(t *testing.T) {
 	held, err := os.Open(filepath.Join(mount, "held.bin"))
 	require.NoError(t, err)
 
-	err = detachImage(t, mount)
+	_, err = detachImage(t, mount)
 	require.ErrorIs(t, err, ErrVolumeHeld)
 	assert.Contains(t, err.Error(), "this test process")
 
@@ -65,7 +71,9 @@ func TestADescriptorLeftOpenOnTheVolumeIsNamed(t *testing.T) {
 	assert.True(t, attached && mounted, "nothing was forced")
 
 	require.NoError(t, held.Close())
-	require.NoError(t, detachImage(t, mount))
+
+	_, err = detachImage(t, mount)
+	require.NoError(t, err)
 
 	attached, _ = imageState(image)
 	assert.False(t, attached, "once let go of, it detaches")
@@ -99,17 +107,40 @@ func TestAVolumeHeldByAnotherProcessIsDetached(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, "open\n", line, "the holder opened the file")
 
-	require.NoError(t, detachImage(t, mount))
+	_, err = detachImage(t, mount)
+	require.NoError(t, err)
 
 	attached, _ := imageState(image)
 	assert.False(t, attached)
 }
 
-// A mount point where no image is mounted is nothing to do.
+// Right after an attach, the image is found from what the kernel says
+// is mounted, before the list of hdiutil says where.
+func TestAnImageIsFoundAtOnceAfterItIsAttachedAgain(t *testing.T) {
+	image, mount := attachImage(t)
+
+	_, err := detachImage(t, mount)
+	require.NoError(t, err)
+
+	out, err := exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "attach", "-nobrowse",
+		"-mountpoint", mount, image.path).CombinedOutput()
+	require.NoError(t, err, string(out))
+
+	again, err := detachImage(t, mount)
+	require.NoError(t, err)
+	assert.Equal(t, image.path, again.path)
+
+	attached, _ := imageState(again)
+	assert.False(t, attached)
+}
+
+// A folder where nothing is mounted is nothing to do.
 func TestNoImageAtTheMountPoint(t *testing.T) {
-	if runtime.GOOS != "darwin" || testing.Short() {
+	if testing.Short() {
 		t.Skip("runs hdiutil")
 	}
 
-	require.NoError(t, detachImage(t, t.TempDir()))
+	image, err := detachImage(t, t.TempDir())
+	require.NoError(t, err)
+	assert.Empty(t, image.devices)
 }
