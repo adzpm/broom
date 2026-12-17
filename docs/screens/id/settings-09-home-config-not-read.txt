@@ -13,8 +13,8 @@
   04  File duplikat
   05  Item startup
   06  Penggunaan disk
-  07  Pembaruan aplikasi
-  08  Urungkan
+  07  Artefak proyek
+  08  Pembaruan aplikasi                                              ↓ 1 lagi
 
   ! pengaturan dalam konfigurasi bernilai yang tidak dapat dipakai broom: rul…
   ! pengaturan tidak dikenal dalam konfigurasi: "exlude"

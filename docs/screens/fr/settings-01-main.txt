@@ -11,7 +11,7 @@
     Fichiers anciens : au moins          10 Mo
     Doublons : au moins                  1,0 Mo
     Exclusions                           0 chemin
-    Règles                               77 sur 77 activées
+    Règles                               79 sur 79 activées
 
   Automatique suit la langue de macOS et le LANG du terminal. L'option --lang
   et BROOM_LANG l'emportent sur ce réglage.

@@ -13,8 +13,8 @@
   04  Doppelte Dateien
   05  Startobjekte
   06  Festplattenbelegung
-  07  Programm-Updates
-  08  Rückgängig
+  07  Projektartefakte
+  08  Programm-Updates                                            ↓ 1 weiteres
 
   ! eine Einstellung hat einen Wert, den broom nicht verwenden kann: rules: "…
   ! unbekannte Einstellung in den Einstellungen: "exlude"

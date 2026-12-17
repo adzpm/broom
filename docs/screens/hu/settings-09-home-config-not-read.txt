@@ -13,8 +13,8 @@
   04  Duplikált fájlok
   05  Indítási elemek
   06  Lemezhasználat
-  07  Alkalmazásfrissítések
-  08  Visszavonás
+  07  Projektmelléktermékek
+  08  Alkalmazásfrissítések                                            ↓ még 1
 
   ! a beállítások egyikének olyan értéke van, amit a broom nem tud használni:…
   ! ismeretlen beállítás a beállításokban: "exlude"

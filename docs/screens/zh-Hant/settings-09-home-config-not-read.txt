@@ -13,8 +13,8 @@
   04  重複檔案
   05  啟動項目
   06  磁碟使用量
-  07  應用程式更新
-  08  還原
+  07  專案產物
+  08  應用程式更新                                                 ↓ 還有 1 項
 
   ! ~/Library/Application Support/broom/config.json：設定中有一個設定的值 bro…
   ! ~/Library/Application Support/broom/config.json：設定中有未知設定："exlud…

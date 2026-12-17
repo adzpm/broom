@@ -1,10 +1,10 @@
    BROOM                                                       KORUMALI ALAN
 
-  04  Yinelenen dosyalar                                        ↑ 3 tane daha
-  05  Başlangıç öğeleri
+  05  Başlangıç öğeleri                                         ↑ 4 tane daha
   06  Disk kullanımı
-  07  Uygulama güncellemeleri
-  08  Geri al
+  07  Proje çıktıları
+  08  Uygulama güncellemeleri
+  09  Geri al
       broom'un Çöp Sepeti'ne taşıdıklarını geri koyun
 
   Yapılandırma: yok

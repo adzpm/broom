@@ -13,8 +13,8 @@
   04  Fișiere duplicate
   05  Elemente de pornire
   06  Spațiu pe disc
-  07  Actualizări de aplicații
-  08  Anulare
+  07  Artefacte de proiect
+  08  Actualizări de aplicații                                        ↓ încă 1
 
   ! o setare din configurație are o valoare pe care broom nu o poate folosi: …
   ! setare necunoscută în configurație: "exlude"

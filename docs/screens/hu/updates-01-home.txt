@@ -15,10 +15,10 @@
   04  Duplikált fájlok
   05  Indítási elemek
   06  Lemezhasználat
-  07  Alkalmazásfrissítések
+  07  Projektmelléktermékek
+  08  Alkalmazásfrissítések
       Mely alkalmazásoknak van újabb verziója, és hogyan kapható meg
-  08  Visszavonás
-
+  09  Visszavonás
 
    ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilé…
 

@@ -11,7 +11,7 @@
     Oude bestanden: minstens      10 MB
     Dubbele bestanden: minstens   1,0 MB
     Uitsluitingen                 0 paden
-    Regels                        77 van 77 aan
+    Regels                        79 van 79 aan
 
   bestanden van minstens deze grootte zijn groot. Standaard: 100 MB. Groottes
   zoals 100MB of 1.5GB, leeftijden zoals 1y, 18m (maanden), 6w of 90d.

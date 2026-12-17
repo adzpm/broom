@@ -17,8 +17,8 @@
   06  Lemezhasználat
   07  Projektmelléktermékek
       Függőségek és buildkimenetek a projektjeiben: node_modules, target, build
-  08  Visszavonás
-
+  08  Alkalmazásfrissítések
+  09  Visszavonás
 
    ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilé…
 

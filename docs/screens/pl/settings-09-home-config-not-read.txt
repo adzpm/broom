@@ -13,8 +13,8 @@
   04  Duplikaty plików
   05  Elementy uruchamiane przy starcie
   06  Użycie dysku
-  07  Aktualizacje programów
-  08  Cofnij
+  07  Artefakty projektów
+  08  Aktualizacje programów                                       ↓ jeszcze 1
 
   ! ustawienie w konfiguracji ma wartość, której broom nie może użyć: rules: …
   ! nieznane ustawienie w konfiguracji: "exlude"

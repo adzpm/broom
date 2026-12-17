@@ -11,7 +11,7 @@
     Oude bestanden: minstens      10 MB
     Dubbele bestanden: minstens   1,0 MB
     Uitsluitingen                 0 paden
-    Regels                        77 van 77 aan
+    Regels                        79 van 79 aan
 
   Automatisch beweegt in een terminal, tenzij 'Verminder beweging' aan staat in de instellingen voor Toegankelijkheid
   van macOS. BROOM_REDUCED_MOTION=1 stopt altijd alle beweging.

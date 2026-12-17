@@ -17,8 +17,8 @@
   06  Disk kullanımı
   07  Proje çıktıları
       Projelerinizdeki bağımlılıklar ve derleme çıktıları: node_modules, targ…
-  08  Geri al
-
+  08  Uygulama güncellemeleri
+  09  Geri al
 
    ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık
 

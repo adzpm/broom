@@ -13,8 +13,8 @@
   04  Archivos duplicados
   05  Ítems de inicio
   06  Uso del disco
-  07  Actualizaciones de aplicaciones
-  08  Deshacer
+  07  Artefactos de proyectos
+  08  Actualizaciones de aplicaciones                                  ↓ 1 más
 
   ! un ajuste de la configuración tiene un valor que broom no puede usar: rul…
   ! ajuste desconocido en la configuración: "exlude"

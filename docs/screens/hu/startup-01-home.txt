@@ -16,9 +16,9 @@
   05  Indítási elemek
       Ami magától indul: indítóügynökök, démonok és indítóelemek
   06  Lemezhasználat
-  07  Alkalmazásfrissítések
-  08  Visszavonás
-
+  07  Projektmelléktermékek
+  08  Alkalmazásfrissítések
+  09  Visszavonás
 
    ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilé…
 

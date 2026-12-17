@@ -17,8 +17,8 @@
   06  Disk usage
   07  Project artifacts
       Dependencies and build output in your projects: node_modules, target, b…
-  08  Undo
-
+  08  Application updates
+  09  Undo
 
    ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit
 

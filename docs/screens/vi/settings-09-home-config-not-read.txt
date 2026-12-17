@@ -13,8 +13,8 @@
   04  Tệp trùng lặp
   05  Mục khởi động
   06  Dung lượng đĩa
-  07  Cập nhật ứng dụng
-  08  Hoàn tác
+  07  Sản phẩm phụ của dự án
+  08  Cập nhật ứng dụng                                                ↓ còn 1
 
   ! một cài đặt trong cấu hình có giá trị broom không dùng được: rules: "tras…
   ! cài đặt không rõ trong cấu hình: "exlude"
