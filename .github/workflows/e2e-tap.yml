@@ -1,11 +1,19 @@
 name: e2e-tap
 
-# The released broom, as a user gets it: `brew install --cask
-# adzpm/tap/broom` on a GitHub-hosted macOS runner, then `broom --version`
-# and a scan of the runner's real home (scripts/e2e.sh tap). It tests what
-# is published (the cask in adzpm/homebrew-tap, the release archive, the
-# step of the cask that strips the quarantine flag), not the code of a pull
-# request, so it does not run on pull requests:
+# What depends on others, on GitHub-hosted macOS runners:
+#
+# - the released broom, as a user gets it: `brew install --cask
+#   adzpm/tap/broom`, then `broom --version` and a scan of the runner's real
+#   home (scripts/e2e.sh tap). It tests what is published (the cask in
+#   adzpm/homebrew-tap, the release archive, the step of the cask that
+#   strips the quarantine flag), not the code of a pull request;
+# - broom of the default branch uninstalling a real third-party cask,
+#   itsycal, downloaded from its vendor (scripts/e2e.sh <binary>
+#   uninstall-itsycal): the one case that needs the network and someone
+#   else's cask, kept out of the e2e job that gates pull requests and
+#   releases.
+#
+# So it does not run on pull requests:
 #
 # - after every successful release, when the cask has just been pushed;
 # - every Monday, because what it depends on changes without a release
@@ -27,17 +35,41 @@ permissions:
 
 jobs:
   tap:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # After a release only: a successful run of release, started by a tag
+    # pushed to this repository (not a workflow of that name a fork adds).
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     strategy:
       fail-fast: false
       matrix:
         os: [ macos-26, macos-15, macos-26-intel ]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Build
+        run: go build -o "$RUNNER_TEMP/broom" ./cmd/broom
+
+      - name: Uninstall a real third-party cask, and undo
+        timeout-minutes: 8
+        env:
+          BROOM_E2E: on-a-disposable-runner
+        run: scripts/e2e.sh "$RUNNER_TEMP/broom" uninstall-itsycal
 
       - name: Install from the tap, check the version, scan
+        if: success() || failure()
+        timeout-minutes: 8
         env:
           BROOM_E2E: on-a-disposable-runner
         run: scripts/e2e.sh tap
