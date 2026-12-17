@@ -35,9 +35,7 @@ func volumeFixture(t *testing.T, fs string) (*undoFixture, string, string) {
 func detach(t *testing.T, mount string) {
 	t.Helper()
 
-	out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
-	envtest.BusyDiag(t, "detach", out, err, true)
-	require.NoError(t, err, string(out))
+	envtest.DetachImage(t, mount)
 }
 
 func attach(t *testing.T, mount, image string) {
@@ -148,10 +146,7 @@ func TestRestoreStaysOnTheVolumeOfTheEntry(t *testing.T) {
 
 		detach(t, mount)
 		attach(t, elsewhere, image)
-		t.Cleanup(func() {
-			out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", elsewhere).CombinedOutput()
-			envtest.BusyDiag(t, "cleanup elsewhere", out, err, true)
-		})
+		t.Cleanup(func() { envtest.DetachImage(t, elsewhere) })
 
 		u.both(ErrNotMounted, RestoreItem{Entry: entry})
 

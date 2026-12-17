@@ -47,11 +47,7 @@ func volume(t *testing.T, f *fixture, fs string) (string, string) {
 		t.Skipf("cannot mount a disk image: %v: %s", err, out)
 	}
 
-	t.Cleanup(func() {
-		// The test's context is already canceled during cleanup.
-		out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
-		envtest.BusyDiag(t, "cleanup", out, err, true)
-	})
+	t.Cleanup(func() { envtest.DetachImage(t, mount) })
 
 	return mount, image
 }
@@ -60,16 +56,12 @@ func volume(t *testing.T, f *fixture, fs string) (string, string) {
 func remount(t *testing.T, mount, image string, options ...string) {
 	t.Helper()
 
-	// Also runs during cleanup, when the test's own context is done.
-	ctx := context.Background()
-
-	out, err := exec.CommandContext(ctx, "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
-	envtest.BusyDiag(t, "remount", out, err, true)
-	require.NoError(t, err, string(out))
+	envtest.DetachImage(t, mount)
 
 	args := append([]string{"attach", "-nobrowse", "-mountpoint", mount}, options...)
 
-	out, err = exec.CommandContext(ctx, "/usr/bin/hdiutil", append(args, image)...).CombinedOutput()
+	// Also runs during cleanup, when the test's own context is done.
+	out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", append(args, image)...).CombinedOutput()
 	require.NoError(t, err, string(out))
 }
 

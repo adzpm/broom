@@ -143,10 +143,7 @@ func mountAt(t *testing.T, f *fixture, mount, fs string) {
 		t.Skipf("cannot mount a disk image: %v: %s", err, out)
 	}
 
-	t.Cleanup(func() {
-		out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
-		envtest.BusyDiag(t, "cleanup", out, err, true)
-	})
+	t.Cleanup(func() { envtest.DetachImage(t, mount) })
 }
 
 func TestTrashRefusesAFolderWithARealVolumeInside(t *testing.T) {

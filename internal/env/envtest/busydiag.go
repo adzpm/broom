@@ -42,10 +42,22 @@ func BusyDiag(t testing.TB, what string, out []byte, err error, settle bool) {
 		sh("mounts of "+disk, "/sbin/mount | grep -E '/dev/"+disk+"(s[0-9]+)? '")
 		sh("lsof of "+disk, "sudo -n /usr/sbin/lsof -n -P +c 0 2>/dev/null | grep -E '/dev/r?"+disk+"(s[0-9]+)?$'")
 		sh("hdiutil info", "/usr/bin/hdiutil info | grep -B2 -A6 '/dev/"+disk+"' | head -40")
+
+		// Who holds the volume, when it is still mounted: every file open
+		// on that filesystem, of any process, and those of this one.
+		out, _ := exec.Command("/bin/sh", "-c", "/sbin/mount | grep -E '^/dev/"+disk+"(s[0-9]+)? on ' | sed -E 's/^[^ ]+ on (.*) \\([^)]*\\)$/\\1/'").Output()
+		for _, at := range strings.Split(strings.TrimSpace(string(out)), "\n") {
+			if at == "" {
+				continue
+			}
+
+			sh("lsof of the volume at "+at, "sudo -n /usr/sbin/lsof -n -P +c 0 +f -- '"+at+"' 2>&1 | head -40")
+			fmt.Fprintf(&b, "--- descriptors of this test process on it: %v\n", heldOn(at))
+		}
 	}
 
 	sh("processes", "ps -axo pid,ppid,etime,%cpu,command | grep -Ei 'fsck|mdworker|mds|fseventsd|diskimages|apfs|hdiutil|diskarb|DiskImages' | grep -v grep")
-	sh("log", `/usr/bin/log show --last 20s --style compact --predicate 'process == "diskarbitrationd" OR process == "diskimagesiod" OR process == "hdiutil" OR process == "diskimagescontroller" OR eventMessage CONTAINS[c] "dissent"' 2>&1 | tail -120`)
+	sh("log", `/usr/bin/log show --last 20s --style compact --predicate 'process == "diskarbitrationd" OR process == "diskimagesiod" OR process == "hdiutil" OR process == "diskimagescontroller" OR eventMessage CONTAINS[c] "dissent"' 2>&1 | grep -iE 'dissent|unmount|eject|claim|busy' | tail -60`)
 
 	if settle && disk != "" {
 		start := time.Now()
@@ -74,6 +86,21 @@ func BusyDiag(t testing.TB, what string, out []byte, err error, settle bool) {
 		f, ferr := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
 		if ferr == nil {
 			_, _ = f.WriteString(b.String() + "\n")
+			_ = f.Close()
+		}
+	}
+}
+
+// noteWait records how long a detach waited for the disk (TEMPORARY).
+func noteWait(t testing.TB, start time.Time, first, last error) {
+	line := fmt.Sprintf("WAITDIAG %s: first detach failed (%v); %v later, last error: %v\n", t.Name(), first,
+		time.Since(start), last)
+	t.Log(line)
+
+	if path := os.Getenv("BUSYDIAG_FILE"); path != "" {
+		f, ferr := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+		if ferr == nil {
+			_, _ = f.WriteString(line)
 			_ = f.Close()
 		}
 	}

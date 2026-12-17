@@ -57,8 +57,8 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4, 5, 6, 7, 8]
     env:
-      PKGS: ./internal/safedelete ./internal/modules/diskusage ./internal/modules/artifacts ./internal/modules/large
-      RUN: '^(TestAnArtifactOnAnotherVolume|TestAFolderWithAVolumeMountedInsideIsNotMovedToTheTrash|TestATreeOfOneVolumeDoesNotActOnAnotherMountedInItsPlace|TestAVolumeMountedAfterTheScanIsNoticedByTheEngine|TestAVolumeThatCannotRenameExclusivelyIsRefusedUpFront|TestAVolumeWithoutATrash|TestAnotherInstallationOnAVolume|TestAnotherVolume|TestDetachGetsPastABusyVolume|TestDetachReportsWhatIsNotBusy|TestJunkStillWorksOnAHomeOnAnotherVolume|TestResolveRefusesAFolderWithAVolumeMountedInside|TestTheInterfaceDoesNotMoveAFolderWithAVolumeInside|TestScanStaysOffAMountedVolume|TestRealMountPoint|TestOtherInstallationOnAVolume|TestTrashOnAVolumeRefusesItsOwnTrash|TestTrashOnlyOnFilesystemsThatRenameSafely|TestTrashRefusesWhatIsInTheTrashAlready|TestTrashRefusesAFolderWithARealVolumeInside|TestRestoreOnAnotherVolume|TestRestorePlanOnACaseSensitiveVolume|TestRestoreStaysOnTheVolumeOfTheEntry|TestLinkToAVolumeIsRemovedAsALink|TestVolumeTrash|TestVolumeWithoutExclusiveRenameHasNoTrash)$'
+      PKGS: ./internal/safedelete ./internal/modules/diskusage ./internal/modules/artifacts ./internal/modules/large ./internal/env/envtest
+      RUN: '^(TestADescriptorLeftOpenOnTheVolumeIsNamed|TestAVolumeHeldByAnotherProcessIsDetached|TestNoImageAtTheMountPoint|TestAnArtifactOnAnotherVolume|TestAFolderWithAVolumeMountedInsideIsNotMovedToTheTrash|TestATreeOfOneVolumeDoesNotActOnAnotherMountedInItsPlace|TestAVolumeMountedAfterTheScanIsNoticedByTheEngine|TestAVolumeThatCannotRenameExclusivelyIsRefusedUpFront|TestAVolumeWithoutATrash|TestAnotherInstallationOnAVolume|TestAnotherVolume|TestDetachGetsPastABusyVolume|TestDetachReportsWhatIsNotBusy|TestJunkStillWorksOnAHomeOnAnotherVolume|TestResolveRefusesAFolderWithAVolumeMountedInside|TestTheInterfaceDoesNotMoveAFolderWithAVolumeInside|TestScanStaysOffAMountedVolume|TestRealMountPoint|TestOtherInstallationOnAVolume|TestTrashOnAVolumeRefusesItsOwnTrash|TestTrashOnlyOnFilesystemsThatRenameSafely|TestTrashRefusesWhatIsInTheTrashAlready|TestTrashRefusesAFolderWithARealVolumeInside|TestRestoreOnAnotherVolume|TestRestorePlanOnACaseSensitiveVolume|TestRestoreStaysOnTheVolumeOfTheEntry|TestLinkToAVolumeIsRemovedAsALink|TestVolumeTrash|TestVolumeWithoutExclusiveRenameHasNoTrash)$'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -71,7 +71,7 @@ jobs:
           BUSYDIAG_FILE: ${{ runner.temp }}/busy.txt
         run: |
           go test -count=1 -run XXX ./... >/dev/null
-          (go test -count=1 -timeout 30m $(go list ./... | grep -v -E '/safedelete$|/diskusage$|/artifacts$|/large$') >/dev/null 2>&1 || true) &
+          (go test -count=1 -timeout 30m $(go list ./... | grep -v -E '/safedelete$|/diskusage$|/artifacts$|/large$|/envtest$') >/dev/null 2>&1 || true) &
           go test -count=6 -v -timeout 35m -run "$RUN" $PKGS > out.txt 2>&1 || true
           wait
           {
@@ -82,8 +82,10 @@ jobs:
             done
             echo
             echo "busy detaches seen: $(grep -c '^BUSYDIAG' "$BUSYDIAG_FILE" 2>/dev/null || echo 0)"
+            echo "detaches that waited for the disk: $(grep -c '^WAITDIAG' "$BUSYDIAG_FILE" 2>/dev/null || echo 0)"
             echo "test images left attached: $(hdiutil info | grep image-path | grep -c /Test || true)"
           } | tee -a "$GITHUB_STEP_SUMMARY"
           grep -B2 -A14 -- '--- FAIL' out.txt | head -200 || true
+          hdiutil info | grep image-path || true
           cat "$BUSYDIAG_FILE" 2>/dev/null || true
           ! grep -q -- '^--- FAIL' out.txt

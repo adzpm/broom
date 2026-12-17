@@ -4,7 +4,6 @@ package large
 // sudo), detached and deleted inside the test's temporary directory.
 
 import (
-	"context"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -45,8 +44,8 @@ func TestScanStaysOffAMountedVolume(t *testing.T) {
 	}
 
 	t.Cleanup(func() {
-		out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
-		envtest.BusyDiag(t, "cleanup", out, err, true)
+		envtest.DetachImage(t, mount)
+
 		_ = os.Remove(image)
 	})
 
