@@ -8,9 +8,9 @@
   ◻ ▾ 1,5th  ~/Developer/cli-tool                       1 item     36 MB    Des 2026).
   ◻     Rust       target                                          36 MB    Ditawarkan karena package.json ada di
   ◻ ▾ 2,8th  ~/Developer/ml-notebook                    2 item     22 MB    sebelahnya.
-  ◻     Python     .venv                                           22 MB    Git tidak melacak file apa pun di
-  ◻     Python     src/model/__pycache__                          184 KB    dalamnya.
-  ◻ ▾ 1,1th  ~/Developer/android-app/app                1 item     15 MB    Dibuat lagi oleh npm install.
+  ◻     Python     .venv                                           22 MB    Git mengabaikannya.
+  ◻     Python     src/model/__pycache__                          184 KB    Dibuat lagi oleh npm install.
+  ◻ ▾ 1,1th  ~/Developer/android-app/app                1 item     15 MB
   ◻     Gradle     build                                           15 MB
   ◻ ▾ 3,3th  ~/Developer/ios-app                        1 item    9,4 MB
   ◻     CocoaPods  Pods                                           9,4 MB

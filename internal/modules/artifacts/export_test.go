@@ -23,5 +23,8 @@ type FakeGit = fakeGit
 // Track says that git tracks a path of a repository.
 func (g *fakeGit) Track(root, rel string) { g.track(root, rel) }
 
+// Ignore says that git ignores folders of a repository.
+func (g *fakeGit) Ignore(root string, rels ...string) { g.ignore(root, rels...) }
+
 // Opened is a list of open files with these in it.
 var Opened = opened

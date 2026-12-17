@@ -152,7 +152,7 @@ func (m Module) RuleFor(e env.Env, f core.Finding) core.Rule {
 	}
 
 	rule.Roots = []core.Root{{Path: filepath.Dir(f.Path), Entries: []string{escapePattern(filepath.Base(f.Path))}}}
-	rule.Guard = guard(e, m.git(e))
+	rule.Guard = guard(e, m.git(e), m.openFiles(e))
 
 	return rule
 }
@@ -173,13 +173,17 @@ func ofRule(name, rule string) bool {
 // is the Library or the applications at the top of the home folder, a
 // tool's home, a bundle, a sync folder, version control's own, or the
 // dependencies of a project (a project inside node_modules is not a
-// project). The folder itself is not asked: it is the artifact.
+// project). Nothing directly in the home folder is an artifact, and
+// the folder itself must be one the user owns (see ownFolder).
 func inScope(rel string) bool {
 	if rel == "" || rel == "." || rel == ".." || strings.HasPrefix(rel, "../") || filepath.IsAbs(rel) {
 		return false
 	}
 
 	comps := strings.Split(rel, "/")
+	if len(comps) < 2 { //nolint:mnd // a folder of a folder of the home folder, at least
+		return false
+	}
 
 	for i, c := range comps[:len(comps)-1] {
 		if c == "" || !enters(strings.Join(comps[:i+1], "/")) {
@@ -187,7 +191,33 @@ func inScope(rel string) bool {
 		}
 	}
 
-	return comps[len(comps)-1] != ""
+	return comps[len(comps)-1] != "" && ownFolder(rel)
+}
+
+// ownFolder reports whether a folder that fits the table is the user's
+// own to judge, by its own name and place, as the folders on the way to
+// it are judged (see enters): never the home of a tool (~/.gradle, with
+// its gradle.properties, is Gradle's, whatever lies next to it), a
+// folder of a sync client or of an application in Documents, a bundle
+// or package, version control's own, or anything directly in the home
+// folder.
+func ownFolder(rel string) bool {
+	name := rel[strings.LastIndexByte(rel, '/')+1:]
+
+	switch {
+	case !strings.Contains(rel, "/"):
+		return false
+	case userfiles.ToolHome(rel), userfiles.AtHome(rel) != userfiles.User:
+		return false
+	}
+
+	switch userfiles.ByName(name) {
+	case userfiles.Package, userfiles.Sync, userfiles.VersionControl:
+		return false
+	case userfiles.User, userfiles.Project, userfiles.Application, userfiles.Repository, userfiles.ToolCache:
+	}
+
+	return true
 }
 
 // topLevel are folders directly in the home directory that are never

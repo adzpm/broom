@@ -8,7 +8,7 @@
   ◻ ▾  1,5a  ~/Developer/cli-tool                    1 élément     36 Mo    il y a 2 jours (12 déc. 2026).
   ◻     Rust       target                                          36 Mo    Proposé parce que package.json se trouve à
   ◻ ▾  2,8a  ~/Developer/ml-notebook                2 éléments     22 Mo    côté.
-  ◻     Python     .venv                                           22 Mo    Git n'y suit aucun fichier.
+  ◻     Python     .venv                                           22 Mo    Git l'ignore.
   ◻     Python     src/model/__pycache__                          184 Ko    Recréé par npm install.
   ◻ ▾  1,1a  ~/Developer/android-app/app             1 élément     15 Mo
   ◻     Gradle     build                                           15 Mo

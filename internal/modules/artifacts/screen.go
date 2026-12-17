@@ -45,6 +45,9 @@ type Screen struct {
 	mu       sync.Mutex
 	meta     map[string]*Artifact
 	warnings []string
+	// unsearched are the folders of the configuration that were not
+	// searched, with the reason.
+	unsearched map[string]string
 
 	message string
 }
@@ -194,11 +197,25 @@ func (s *Screen) scan(ctx context.Context, emit func(ui.ScanEvent)) ([]core.Find
 		meta[res.artifacts[i].Finding.Path] = &res.artifacts[i]
 	}
 
+	unsearched := make(map[string]string, len(res.unsearched))
+	findings := res.findings()
+
+	// A folder of the configuration that was not searched is listed,
+	// with the reason, so that an empty list is never the answer to
+	// a folder nobody looked in. It cannot be selected.
+	for _, u := range res.unsearched {
+		unsearched[u.path] = u.why
+		findings = append(findings, core.Finding{
+			Module: ModuleID, RuleID: RuleBuild, Path: u.path, Name: s.deps.Env.Tilde(u.path),
+			Risk: core.RiskCaution, Disposal: core.DisposalTrash, Access: core.AccessNone,
+		})
+	}
+
 	s.mu.Lock()
-	s.meta, s.warnings = meta, res.warnings
+	s.meta, s.warnings, s.unsearched = meta, res.warnings, unsearched
 	s.mu.Unlock()
 
-	return res.findings(), nil
+	return findings, nil
 }
 
 // artifact returns what the scan knows about a finding.
@@ -213,12 +230,19 @@ func (s *Screen) artifact(f *core.Finding) *Artifact {
 // works in the project of.
 func (s *Screen) inUse(ctx context.Context, findings []core.Finding) (map[string]string, error) {
 	opens, err := s.m.openFiles(s.deps.Env)(ctx)
-	if err != nil {
-		return nil, err
-	}
-
 	index := newOpenIndex(opens)
 	holders := make(map[string]string)
+
+	// When the list cannot be had, every folder may be in use: each is
+	// marked so and left out, and the error is said on the
+	// confirmation. "Could not be checked" is never "not in use".
+	if err != nil {
+		for _, f := range findings {
+			holders[f.Path] = unknownHolder
+		}
+
+		return holders, err
+	}
 
 	for i := range findings {
 		f := &findings[i]

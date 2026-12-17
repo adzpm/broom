@@ -15,7 +15,7 @@
   Node.js · 36 MB · 9 elem · Kukába kerül
   A projekt utoljára 2 nap ezelőtt változott (2026. dec. 12.).
   Azért kínálja fel, mert mellette van: package.json.
-  A Git egyetlen fájlt sem követ benne.
+  A Git figyelmen kívül hagyja.
   Újra létrehozza: npm install.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bájt   KIJELÖLVE: 0 / 9

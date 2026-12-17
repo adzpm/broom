@@ -7,7 +7,7 @@
   ◻     Node.js    dist                                           3,7 MB    (12. pro 2026).
   ◻ ▾  1,5r  ~/Developer/cli-tool                    1 položka     36 MB    Nabídnuto, protože vedle leží
   ◻     Rust       target                                          36 MB    package.json.
-  ◻ ▾  2,8r  ~/Developer/ml-notebook                 2 položky     22 MB    Git v ní nesleduje žádný soubor.
+  ◻ ▾  2,8r  ~/Developer/ml-notebook                 2 položky     22 MB    Git ji ignoruje.
   ◻     Python     .venv                                           22 MB    Znovu ji vytvoří npm install.
   ◻     Python     src/model/__pycache__                          184 kB
   ◻ ▾  1,1r  ~/Developer/android-app/app             1 položka     15 MB

@@ -2,7 +2,7 @@
    BROOM  · UTILISATION DU DISQUE                                                      MESURÉ EN 0,0 S ·  BAC À SABLE
 
   ~
-   1,5 Go  · 434 éléments · triés par taille
+   1,5 Go  · 442 éléments · triés par taille
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       348 Mo   23.5%  ━━━━━━──────────────────  Downloads/
       301 Mo   20.3%  ━━━━━───────────────────  Movies/

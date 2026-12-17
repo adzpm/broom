@@ -8,7 +8,7 @@
   ◻ ▾  1,5a  ~/Developer/cli-tool                    1 element     36 MB    zile (12 dec. 2026).
   ◻     Rust       target                                          36 MB    Oferit pentru că alături se află
   ◻ ▾  2,8a  ~/Developer/ml-notebook                2 elemente     22 MB    package.json.
-  ◻     Python     .venv                                           22 MB    Git nu urmărește niciun fișier în el.
+  ◻     Python     .venv                                           22 MB    Git îl ignoră.
   ◻     Python     src/model/__pycache__                          184 KB    Creat din nou de npm install.
   ◻ ▾  1,1a  ~/Developer/android-app/app             1 element     15 MB
   ◻     Gradle     build                                           15 MB

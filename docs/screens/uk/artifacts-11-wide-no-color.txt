@@ -8,7 +8,7 @@
   ◻ ▾ 1,5 р.  ~/Developer/cli-tool                   1 елемент     36 МБ    груд. 2026 р.).
   ◻     Rust       target                                          36 МБ    Запропоновано, бо поруч лежить
   ◻ ▾ 2,8 р.  ~/Developer/ml-notebook               2 елементи     22 МБ    package.json.
-  ◻     Python     .venv                                           22 МБ    Git не відстежує в ній жодного файлу.
+  ◻     Python     .venv                                           22 МБ    Git її ігнорує.
   ◻     Python     src/model/__pycache__                          184 КБ    Створюється знову командою npm install.
   ◻ ▾ 1,1 р.  ~/Developer/android-app/app            1 елемент     15 МБ
   ◻     Gradle     build                                           15 МБ

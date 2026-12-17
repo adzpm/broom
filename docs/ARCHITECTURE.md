@@ -223,7 +223,10 @@ type Module interface {
   duplicate finder reads the files it compares, and the system then
   moves their access times. It is not worked around; the screen where
   the folders are chosen and the README say so. No other scan opens a
-  file of the user (`TestOtherScansLeaveAccessTimesAlone`).
+  file of the user (`TestOtherScansLeaveAccessTimesAlone`); the
+  project-artifacts module has git read what a repository keeps for git
+  (its index, its configuration, and the `.gitignore` files on the way
+  to a folder it is asked about), and git writes nothing.
   `CACHEDIR.TAG` files are recognized by a look, never opened.
 - It honors `ctx`: return `ctx.Err()` promptly when it ends.
 - It calls `emit` (never nil, and safe to call from any goroutine) with

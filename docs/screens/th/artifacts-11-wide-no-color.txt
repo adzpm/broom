@@ -6,7 +6,7 @@
   ◻     Next.js    .next                                           11 MB    โปรเจกต์เปลี่ยนแปลงล่าสุด 2 วันที่แล้ว (12 ธ.ค.
   ◻     Node.js    dist                                           3.7 MB    2026)
   ◻ ▾  1.5ปี  ~/Developer/cli-tool                     1 รายการ     36 MB    เสนอเพราะมี package.json อยู่ข้างๆ
-  ◻     Rust       target                                          36 MB    Git ไม่ได้ติดตามไฟล์ใดในนี้
+  ◻     Rust       target                                          36 MB    Git ละเว้นโฟลเดอร์นี้
   ◻ ▾  2.8ปี  ~/Developer/ml-notebook                  2 รายการ     22 MB    สร้างใหม่ได้ด้วย npm install
   ◻     Python     .venv                                           22 MB
   ◻     Python     src/model/__pycache__                          184 KB

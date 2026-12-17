@@ -7,7 +7,7 @@
   ◻     Node.js    dist                                           3.7 MB    2日前（2026年12月12日）。
   ◻ ▾ 1.5年  ~/Developer/cli-tool                          1件     36 MB    隣に package.json
   ◻     Rust       target                                          36 MB    があるため候補にしました。
-  ◻ ▾ 2.8年  ~/Developer/ml-notebook                       2件     22 MB    Git はこの中のファイルを追跡していません。
+  ◻ ▾ 2.8年  ~/Developer/ml-notebook                       2件     22 MB    Git が無視しています。
   ◻     Python     .venv                                           22 MB    npm install で作り直されます。
   ◻     Python     src/model/__pycache__                          184 KB
   ◻ ▾ 1.1年  ~/Developer/android-app/app                   1件     15 MB

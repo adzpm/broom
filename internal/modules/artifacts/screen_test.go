@@ -224,3 +224,56 @@ func TestScreenRevealsInFinder(t *testing.T) {
 	assert.Equal(t, []string{x.env.HomePath("code", "old"), x.env.HomePath("code", "old", "node_modules")},
 		x.revealed)
 }
+
+// The details say what git established, and no more.
+func TestScreenDetailsSayWhatGitEstablished(t *testing.T) {
+	for state, want := range map[GitState]string{
+		GitIgnored:         "Git ignores it.",
+		GitNotTracked:      "No file in it is tracked by git.",
+		GitUnanswered:      "Git could not answer for its repository",
+		GitOtherRepository: "is not a git repository, so git was not asked",
+		GitNoRepository:    "It is in no git repository, so git was not asked.",
+	} {
+		assert.Contains(t, gitLine(state), want)
+
+		for other := range GitIgnored + 1 {
+			if other != state {
+				assert.NotEqual(t, gitLine(other), gitLine(state))
+			}
+		}
+	}
+}
+
+// A folder of the configuration that was not searched is listed with
+// its reason, even when nothing else is: an empty list is never the
+// answer to a folder nobody looked in.
+func TestScreenListsWhatWasNotSearched(t *testing.T) {
+	x := newScreenFixture(t)
+	x.screen.deps.Config.Artifacts.Folders = []string{x.env.HomePath("Projets")}
+	x.scanned()
+
+	view := x.view()
+	assert.Contains(t, view, "Not searched")
+	assert.Contains(t, view, "~/Projets")
+
+	x.keys("down")
+	assert.Contains(t, x.view(), "Not searched: not found.")
+}
+
+// When the list of open files cannot be had before the confirmation,
+// every folder may be in use: none is taken silently.
+func TestScreenTakesNothingWhenOpenFilesCannotBeRead(t *testing.T) {
+	x := newScreenFixture(t)
+	x.fixtures()
+	x.scanned()
+
+	x.screen.m.openFiles = func(env.Env) OpenFiles {
+		return func(context.Context) ([]Open, error) { return nil, ErrNoOpenFiles }
+	}
+
+	x.keys("down", "space", "c")
+
+	view := x.view()
+	assert.NotContains(t, view, "CLEAN 1 ITEM")
+	assert.Contains(t, view, "1 item will be left alone")
+}

@@ -15,7 +15,7 @@
   Node.js · 36 MB · 9 öğe · Çöp Sepeti'ne taşınır
   Proje en son 2 gün önce değişti (12 Ara 2026).
   Yanında package.json olduğu için önerildi.
-  Git içinde hiçbir dosyayı izlemiyor.
+  Git onu yok sayıyor.
   npm install ile yeniden oluşturulur.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bayt   SEÇİLEN 0 / 9

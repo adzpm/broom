@@ -3,6 +3,7 @@ package artifacts
 import (
 	"errors"
 	"io/fs"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -100,16 +101,68 @@ func resolveFolder(e env.Env, dev uint64, folder string) (string, string) {
 		return "", whyMissing
 	}
 
+	// Compared as the volume compares names: /users/x is the home
+	// folder /Users/x.
 	switch {
-	case path == home:
+	case fold(path) == fold(home):
 		return e.Home, ""
-	case !strings.HasPrefix(path, home+string(filepath.Separator)):
+	case len(path) <= len(home) || path[len(home)] != filepath.Separator || fold(path[:len(home)]) != fold(home):
 		return "", whyOutside
 	}
 
-	path = filepath.Join(e.Home, strings.TrimPrefix(path, home))
+	path = spelledOnDisk(e.Home, path[len(home)+1:])
 
 	return path, checkFolder(e, dev, path)
+}
+
+// spelledOnDisk is a folder below the home directory, spelled as the
+// volume spells it: "~/developer" names ~/Developer on a Mac volume,
+// and what is compared with the folder later (the paths lsof prints,
+// the exclusions) has the volume's spelling. Each name is replaced by
+// the entry of its folder that is the same object.
+func spelledOnDisk(home, rel string) string {
+	path := home
+
+	for c := range strings.SplitSeq(rel, string(filepath.Separator)) {
+		if c == "" {
+			continue
+		}
+
+		path = filepath.Join(path, sameEntry(path, c))
+	}
+
+	return path
+}
+
+// sameEntry is the name under which a folder lists the entry it finds
+// under name, or name.
+func sameEntry(dir, name string) string {
+	var want unix.Stat_t
+	if unix.Lstat(filepath.Join(dir, name), &want) != nil {
+		return name
+	}
+
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return name
+	}
+
+	for _, entry := range entries {
+		if entry.Name() == name {
+			return name
+		}
+	}
+
+	for _, entry := range entries {
+		var st unix.Stat_t
+
+		if fold(entry.Name()) == fold(name) && unix.Lstat(filepath.Join(dir, entry.Name()), &st) == nil &&
+			st.Ino == want.Ino && st.Dev == want.Dev {
+			return entry.Name()
+		}
+	}
+
+	return name
 }
 
 // checkFolder says why a folder inside the home directory is not

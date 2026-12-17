@@ -15,7 +15,7 @@
   Python · 184 KB · 2 öğe · Çöp Sepeti'ne taşınır
   Proje en son 2,8 yıl önce değişti (15 Mar 2024).
   Bir Python projesinde olduğu için önerildi.
-
+  Hiçbir git deposunda değil, bu yüzden git'e sorulmadı.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bayt   SEÇİLEN 0 / 9   filtre: __pycache__ (esc temizler)

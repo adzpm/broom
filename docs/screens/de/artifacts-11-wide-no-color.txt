@@ -8,7 +8,7 @@
   ◻ ▾  1,5J  ~/Developer/cli-tool                     1 Objekt     36 MB    geändert (12. Dez. 2026).
   ◻     Rust       target                                          36 MB    Angeboten, weil package.json daneben
   ◻ ▾  2,8J  ~/Developer/ml-notebook                 2 Objekte     22 MB    liegt.
-  ◻     Python     .venv                                           22 MB    Git verfolgt darin keine Datei.
+  ◻     Python     .venv                                           22 MB    Git ignoriert ihn.
   ◻     Python     src/model/__pycache__                          184 KB    Wird mit npm install neu erzeugt.
   ◻ ▾  1,1J  ~/Developer/android-app/app              1 Objekt     15 MB
   ◻     Gradle     build                                           15 MB

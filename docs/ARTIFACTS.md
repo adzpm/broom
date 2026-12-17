@@ -37,72 +37,111 @@ A folder is offered only when all of this holds:
 1. **Its name and the project file next to it fit a row of the table
    below.** A name alone is not enough: `node_modules` is offered only
    with a `package.json` beside it, `target` only with a `Cargo.toml`,
-   `pom.xml` or `build.sbt`. A `CACHEDIR.TAG` in the folder (the mark a
-   tool leaves in a cache it made) is shown as extra evidence, never
-   counted as the only one. It is recognized by its presence, a regular
-   file at least as long as its signature line, and its content is not
-   read: the scan opens no file of yours, so that not even an access time
-   changes, and nothing offered depends on the tag anyway.
-2. **Git tracks no file in it.** In a git repository a committed
-   `vendor`, `dist` or `build` is source, and stays. broom asks git
-   itself, read-only (`git ls-files`), with nothing of the repository's
-   configuration that would run a program (its file system monitor, its
-   hooks). Folders of common names (`build`, `dist`, `vendor`, `deps`,
-   `out`, `bin`, `obj`) are offered in a repository only when git
-   answered: when git is not installed or cannot tell, they are left out
-   and the scan says so. Rows marked *repository only* (`dist` and `build`
-   next to `package.json`, `vendor` next to `composer.json` or `go.mod`,
-   .NET `bin` and `obj`) are offered only inside a git repository that
-   says it tracks nothing in them: outside one, nothing tells what a
-   project built from what it ships (an unpacked npm package in
-   `~/Downloads` has its `dist` next to its `package.json`), so they are
-   not offered there. In a Mercurial, Subversion, Jujutsu or Bazaar
-   working tree without `.git`, folders of common names are not offered
-   either: only git is asked.
+   `pom.xml` or `build.sbt`. The project file is a regular file: a link
+   of that name, or a folder, is not one (the packages Xcode keeps as
+   folders, `*.xcodeproj` and `*.xcworkspace`, excepted). A
+   `CACHEDIR.TAG` in the folder (the mark a tool leaves in a cache it
+   made) is shown as extra evidence, never counted as the only one. It
+   is recognized by its presence, a regular file at least as long as
+   its signature line, and its content is not read: the scan opens no
+   file of yours, so that not even an access time changes, and nothing
+   offered depends on the tag anyway.
+2. **Git vouches for it.** No git repository the folder lies in (its
+   own, and every one above it) tracks a file in it: a committed
+   `vendor`, `dist` or `build` is source, and stays. What more is asked
+   depends on the name, as the column *Git* of the table says:
+   - **ignored**: the name is an ordinary word (`build`, `dist`,
+     `vendor`, `deps`, `bin`, `obj`, `Pods`). New work that is not
+     committed yet is not tracked either, so such a folder is offered
+     only when its own repository, a git one, ignores it (its
+     `.gitignore` or `.git/info/exclude` names it). Outside a git
+     repository, in a Mercurial, Subversion, Jujutsu or Bazaar working
+     tree, and when git cannot answer, it is not offered (an unpacked
+     npm package in `~/Downloads` has its `dist` next to its
+     `package.json`), and the scan says in which repositories git could
+     not answer.
+   - **not tracked**: the name is unmistakable with its project file
+     (`node_modules`, a virtual environment holding `pyvenv.cfg`,
+     `target` next to `Cargo.toml`, the folders tools name with a dot).
+     It is offered when no repository tracks a file in it, outside any
+     repository on the project file alone, and also when git could not
+     answer.
+
+   The details of each folder say what was established: "Git ignores
+   it", "No file in it is tracked by git", "Git could not answer for its
+   repository", or that git was not asked (no repository, or one of
+   another kind). Your own global ignore file (`~/.config/git/ignore`)
+   is not read, so what only it ignores is not taken for ignored.
+
+   broom asks git itself (`git ls-files` and `git check-ignore`), and
+   git reads what it reads for that: the index, the repository's
+   configuration and its ignore files. Nothing of the repository's
+   configuration that would run a program is let run: its file system
+   monitor and hooks are switched off, and git may use no transport and
+   fetch nothing, so a repository that names a remote program (an
+   `ext::` remote, `uploadpack`, `core.sshCommand`) cannot make a
+   missing object run it, whatever the version of git. No configuration
+   of yours or of the system is read, and git runs with nothing of
+   broom's own environment. A repository git could not be asked about
+   without changing it or waiting on it is not asked, and counts as git
+   not answering: one with a split index (git sets the date of the
+   shared index every time it reads it), and one where a file git would
+   read (the index, `HEAD`, the configuration, an ignore file) is not a
+   regular file. Git that writes an error as it answers (an index it
+   cannot read in full) has not answered. Names are compared as a Mac
+   volume compares them: a folder renamed from `Проект` to `проект` is
+   still the folder git tracks files in, in any letter case and with
+   accented letters written either way.
 3. **It is a real folder of the home volume, in a place that holds
    projects.** Never a symbolic link, never on another volume, never in
    `~/Library`, the Trash, an application bundle or package, a hidden
    folder, synced storage, or the home of a tool (`~/.nvm`, `~/.cargo`,
    `~/.rustup`, `~/go`, `~/.pyenv`, `~/.gradle`, `~/.m2`, `~/.vscode`,
    Homebrew and conda in the home folder, and the like: those are the
-   tools themselves, or caches the junk cleanup's rules cover).
+   tools themselves, or caches the junk cleanup's rules cover). This is
+   asked of the folder itself as well as of the folders on the way:
+   `~/.gradle` is Gradle's own, whatever lies next to it. Nothing
+   directly in the home folder is offered, and the home folder is no
+   project: a stray `package.json` or `requirements.txt` there does not
+   make the folders below part of "the project ~".
 
 A folder inside an artifact is never looked at: a `node_modules` inside
 a `node_modules` is part of the outer one, and a project inside another
 project's artifact is not a project.
 
-| Kind | Folder | Next to it, or in it | Rule | Comes back with |
-|---|---|---|---|---|
-| Node.js | `node_modules` | `package.json` | dependencies | `npm install` |
-| Next.js | `.next` | `package.json` | build | `next build` |
-| Nuxt | `.nuxt` | `package.json` | build | `nuxt build` |
-| SvelteKit | `.svelte-kit` | `package.json` | build | `vite build` |
-| Turborepo | `.turbo` | `package.json` | build | |
-| Parcel | `.parcel-cache` | `package.json` | build | |
-| Angular | `.angular` | `angular.json` | build | |
-| Docusaurus | `.docusaurus` | `package.json` | build | |
-| Node.js | `dist`, `build` | `package.json`, repository only | build | `npm run build` |
-| Rust | `target` | `Cargo.toml` | build | `cargo build` |
-| Maven | `target` | `pom.xml` | build | `mvn package` |
-| sbt | `target` | `build.sbt` | build | `sbt compile` |
-| Swift | `.build` | `Package.swift` | build | `swift build` |
-| Gradle | `build`, `.gradle`, `.cxx`, `.externalNativeBuild` | `build.gradle`, `build.gradle.kts`, `settings.gradle`, `settings.gradle.kts` | build | `gradle build` |
-| CocoaPods | `Pods` | `Podfile` | dependencies | `pod install` |
-| Python | `.venv`, `venv` | `pyvenv.cfg` inside it | dependencies | `python3 -m venv` |
-| Python | `__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.tox`, `.nox` | in a Python project: `pyproject.toml`, `setup.py`, `setup.cfg`, `requirements.txt`, `Pipfile`, `tox.ini`, `noxfile.py`, `poetry.lock` or `uv.lock` next to it or in a folder above | build | |
-| Dart | `.dart_tool` | `pubspec.yaml` | build | `dart pub get` |
-| Flutter | `build` | `pubspec.yaml` | build | `flutter build` |
-| Terraform | `.terraform` | a `*.tf` file | dependencies | `terraform init` |
-| Xcode | `DerivedData` | a `*.xcodeproj` or `*.xcworkspace` | build | |
-| Zig | `zig-cache`, `.zig-cache`, `zig-out` | `build.zig` | build | `zig build` |
-| Elixir | `_build` | `mix.exs` | build | `mix compile` |
-| Elixir | `deps` | `mix.exs` | dependencies | `mix deps.get` |
-| PHP | `vendor` | `composer.json`, repository only | dependencies | `composer install` |
-| Go | `vendor` | `go.mod`, repository only | dependencies | `go mod vendor` |
-| .NET | `bin`, `obj` | a `*.csproj`, `*.fsproj` or `*.vbproj`, repository only | build | `dotnet build` |
-| Haskell | `.stack-work` | `stack.yaml` | build | `stack build` |
-| Haskell | `dist-newstyle` | `cabal.project` or a `*.cabal` | build | `cabal build` |
-| Elm | `elm-stuff` | `elm.json` | dependencies | |
+| Kind | Folder | Next to it, or in it | Git | Rule | Comes back with |
+|---|---|---|---|---|---|
+| Node.js | `node_modules` | `package.json` | not tracked | dependencies | `npm install` |
+| Next.js | `.next` | `package.json` | not tracked | build | `next build` |
+| Nuxt | `.nuxt` | `package.json` | not tracked | build | `nuxt build` |
+| SvelteKit | `.svelte-kit` | `package.json` | not tracked | build | `vite build` |
+| Turborepo | `.turbo` | `package.json` | not tracked | build | |
+| Parcel | `.parcel-cache` | `package.json` | not tracked | build | |
+| Angular | `.angular` | `angular.json` | not tracked | build | |
+| Docusaurus | `.docusaurus` | `package.json` | not tracked | build | |
+| Node.js | `dist`, `build` | `package.json` | ignored | build | `npm run build` |
+| Rust | `target` | `Cargo.toml` | not tracked | build | `cargo build` |
+| Maven | `target` | `pom.xml` | not tracked | build | `mvn package` |
+| sbt | `target` | `build.sbt` | not tracked | build | `sbt compile` |
+| Swift | `.build` | `Package.swift` | not tracked | build | `swift build` |
+| Gradle | `build` | `build.gradle`, `build.gradle.kts`, `settings.gradle`, `settings.gradle.kts` | ignored | build | `gradle build` |
+| Gradle | `.gradle`, `.cxx`, `.externalNativeBuild` | `build.gradle`, `build.gradle.kts`, `settings.gradle`, `settings.gradle.kts` | not tracked | build | `gradle build` |
+| CocoaPods | `Pods` | `Podfile` | ignored | dependencies | `pod install` |
+| Python | `.venv`, `venv` | `pyvenv.cfg` inside it | not tracked | dependencies | `python3 -m venv` |
+| Python | `__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.tox`, `.nox` | in a Python project: `pyproject.toml`, `setup.py`, `setup.cfg`, `requirements.txt`, `Pipfile`, `tox.ini`, `noxfile.py`, `poetry.lock` or `uv.lock` next to it or in a folder above | not tracked | build | |
+| Dart | `.dart_tool` | `pubspec.yaml` | not tracked | build | `dart pub get` |
+| Flutter | `build` | `pubspec.yaml` | ignored | build | `flutter build` |
+| Terraform | `.terraform` | a `*.tf` file | not tracked | dependencies | `terraform init` |
+| Xcode | `DerivedData` | a `*.xcodeproj` or `*.xcworkspace` | not tracked | build | |
+| Zig | `zig-cache`, `.zig-cache`, `zig-out` | `build.zig` | not tracked | build | `zig build` |
+| Elixir | `_build` | `mix.exs` | not tracked | build | `mix compile` |
+| Elixir | `deps` | `mix.exs` | ignored | dependencies | `mix deps.get` |
+| PHP | `vendor` | `composer.json` | ignored | dependencies | `composer install` |
+| Go | `vendor` | `go.mod` | ignored | dependencies | `go mod vendor` |
+| .NET | `bin`, `obj` | a `*.csproj`, `*.fsproj` or `*.vbproj` | ignored | build | `dotnet build` |
+| Haskell | `.stack-work` | `stack.yaml` | not tracked | build | `stack build` |
+| Haskell | `dist-newstyle` | `cabal.project` or a `*.cabal` | not tracked | build | `cabal build` |
+| Elm | `elm-stuff` | `elm.json` | not tracked | dependencies | |
 
 The table is `kinds` in `internal/modules/artifacts/kinds.go`, and a
 test keeps this page and it together. When a folder name stands in
@@ -121,12 +160,20 @@ several rows, the first row whose project file is there decides.
   project in which a program works (a shell whose current folder is the
   project), is marked `in use` and is not selected for you; it is taken
   only if you select it on its own row. This is asked with `lsof` again
-  right before the confirmation. When the list of open files cannot be
-  read, every folder counts as possibly in use.
+  right before the confirmation, and once more right before each folder
+  moves. lsof runs with a UTF-8 locale whatever broom was started with,
+  and the names it prints are decoded (`\xNN`, `\t`, `\\`, `^A`); a name
+  it printed that cannot be decoded counts for every folder it may lie
+  in. When the list of open files cannot be had in full (lsof failed,
+  was stopped at its time limit, or printed what broom cannot read),
+  every folder counts as possibly in use, never as free.
 - **Checked again right before it moves.** The folder must still be the
   one the scan saw (a package installed into it since leaves it where it
-  is), its project file must still be next to it, and git must still
-  track nothing in it.
+  is), its project file must still be next to it, git must still vouch
+  for it as at the scan, and no running program may have opened it or
+  started working in its project since the confirmation (a folder that
+  was in use at the confirmation goes only because you selected it on
+  its own row).
 - **Age.** A project's age is when a file in it last changed, outside its
   artifacts and its hidden folders: installing `node_modules` again does
   not make an old project new.
@@ -136,21 +183,28 @@ several rows, the first row whose project file is there decides.
 The home folder, unless the configuration names other folders, without
 entering what is left out above, and without entering a folder you
 excluded (`exclude` in the configuration): a folder that is excluded,
-lies in an exclusion or holds one is never offered.
+lies in an exclusion or holds one is never offered, whatever the letter
+case the exclusion is written in.
 
 ```json
 {"artifacts": {"folders": ["~/Projects", "~/work"]}}
 ```
 
-`artifacts.folders` takes folders inside the home folder. One that
-cannot be searched (missing, outside the home folder, on another volume,
-in `~/Library` or another place that holds no projects) is named with
-the reason, by `scan` and `clean` (`Warning: the folder ~/Projets was not
-searched: not found`) and in the details pane of the interface.
+`artifacts.folders` takes folders inside the home folder, spelled as the
+volume spells them whatever the letter case they are written in. One
+that cannot be searched (missing, outside the home folder, on another
+volume, in `~/Library` or another place that holds no projects) is named
+with the reason, by `scan` and `clean` (`Warning: the folder ~/Projets
+was not searched: not found`) and on the screen, in a group "Not
+searched" at the end of the list. A folder that is searched is searched
+whatever it holds: a home folder with Dropbox's settings in
+`~/.dropbox` is still the home folder.
 
-The scan reads folders and the attributes of files, never a file's
-contents, so it changes nothing on disk, not even access times; git reads
-its own index. A folder that is offered is walked once to measure it,
+The scan reads folders and the attributes of files, never the contents
+of a file of yours, and changes nothing on disk. Git reads what it needs
+to answer: the index and configuration of a repository, and the
+repository's ignore files on the way to the folders it is asked about
+(which moves their access times, as any read does), and writes nothing. A folder that is offered is walked once to measure it,
 and nothing inside it is judged; a project's other folders are walked
 for their dates.
 

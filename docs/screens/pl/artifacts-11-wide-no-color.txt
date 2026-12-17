@@ -6,7 +6,7 @@
   ◻     Next.js    .next                                           11 MB    Projekt ostatnio zmieniono 2 dni temu (12
   ◻     Node.js    dist                                           3,7 MB    gru 2026).
   ◻ ▾  1,5r  ~/Developer/cli-tool                    1 element     36 MB    Zaproponowany, bo obok leży package.json.
-  ◻     Rust       target                                          36 MB    Git nie śledzi w nim żadnego pliku.
+  ◻     Rust       target                                          36 MB    Git go ignoruje.
   ◻ ▾  2,8r  ~/Developer/ml-notebook                2 elementy     22 MB    Tworzony ponownie przez npm install.
   ◻     Python     .venv                                           22 MB
   ◻     Python     src/model/__pycache__                          184 KB

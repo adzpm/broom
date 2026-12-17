@@ -92,7 +92,7 @@ func TestCommandLineScanListsTheExtraCopies(t *testing.T) {
 	assert.Contains(t, out, "~/Downloads/trip (1).mov")
 	assert.NotContains(t, out, "~/Movies/trip.mov", "the copy that stays is not a finding")
 	assert.NotContains(t, out, "thesis")
-	assert.Contains(t, out, "Nothing is chosen for you: clean a file by naming it")
+	assert.Contains(t, out, "Nothing is chosen for you: clean an entry by naming it")
 	assert.Contains(t, out, "'broom clean --module dupes --path <path>'")
 
 	untouched(t, e, paths)
@@ -140,7 +140,7 @@ func TestCommandLineCleanTakesNothingWithoutPaths(t *testing.T) {
 	} {
 		out, err := run(t, e, args...)
 		require.ErrorIs(t, err, cli.ErrNeedPaths, "%v", args)
-		assert.Contains(t, out, "This module never chooses for you. Name each file with --path")
+		assert.Contains(t, out, "This module never chooses for you. Name each entry with --path")
 		assert.NotContains(t, out, "trashed")
 
 		untouched(t, e, paths)

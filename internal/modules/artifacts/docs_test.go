@@ -20,7 +20,7 @@ func TestThePageListsTheTable(t *testing.T) {
 	var rows []string
 
 	for line := range strings.SplitSeq(string(data), "\n") {
-		if strings.HasPrefix(line, "| ") && strings.Count(line, "|") == 6 && !strings.HasPrefix(line, "| Kind") {
+		if strings.HasPrefix(line, "| ") && strings.Count(line, "|") == 7 && !strings.HasPrefix(line, "| Kind") {
 			rows = append(rows, line)
 		}
 	}
@@ -29,7 +29,7 @@ func TestThePageListsTheTable(t *testing.T) {
 
 	for i, k := range kinds {
 		cells := strings.Split(rows[i], "|")
-		require.Len(t, cells, 7, rows[i])
+		require.Len(t, cells, 8, rows[i])
 
 		assert.Equal(t, k.Tool, strings.TrimSpace(cells[1]), rows[i])
 
@@ -47,11 +47,16 @@ func TestThePageListsTheTable(t *testing.T) {
 			}
 		}
 
-		assert.Equal(t, k.InRepo, strings.Contains(cells[3], "repository only"), rows[i])
-		assert.Equal(t, strings.TrimPrefix(k.Rule, "artifacts-"), strings.TrimSpace(cells[4]), rows[i])
+		git := "not tracked"
+		if k.Ordinary {
+			git = "ignored"
+		}
+
+		assert.Equal(t, git, strings.TrimSpace(cells[4]), rows[i])
+		assert.Equal(t, strings.TrimPrefix(k.Rule, "artifacts-"), strings.TrimSpace(cells[5]), rows[i])
 
 		if k.Again != "" {
-			assert.Equal(t, "`"+k.Again+"`", strings.TrimSpace(cells[5]), rows[i])
+			assert.Equal(t, "`"+k.Again+"`", strings.TrimSpace(cells[6]), rows[i])
 		}
 	}
 }

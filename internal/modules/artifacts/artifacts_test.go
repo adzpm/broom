@@ -23,12 +23,16 @@ import (
 	"github.com/adzpm/broom/internal/ui"
 )
 
-// fakeGit stands for git: per repository root, the paths it tracks.
+// fakeGit stands for git: per repository root, the paths it tracks
+// and the folders it ignores.
 type fakeGit struct {
-	mu      sync.Mutex
-	tracked map[string][]string
-	err     error
-	asked   int
+	mu        sync.Mutex
+	tracked   map[string][]string
+	ignored   map[string][]string
+	err       error
+	ignoreErr error
+	asked     int
+	questions [][2]string
 }
 
 func (g *fakeGit) Tracked(_ context.Context, root string, folders []string) (map[string]bool, error) {
@@ -36,6 +40,10 @@ func (g *fakeGit) Tracked(_ context.Context, root string, folders []string) (map
 	defer g.mu.Unlock()
 
 	g.asked++
+
+	for _, f := range folders {
+		g.questions = append(g.questions, [2]string{root, f})
+	}
 
 	if g.err != nil {
 		return nil, g.err
@@ -54,6 +62,27 @@ func (g *fakeGit) Tracked(_ context.Context, root string, folders []string) (map
 	return out, nil
 }
 
+func (g *fakeGit) Ignored(_ context.Context, root string, folders []string) (map[string]bool, error) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+
+	if g.err != nil {
+		return nil, g.err
+	}
+
+	if g.ignoreErr != nil {
+		return nil, g.ignoreErr
+	}
+
+	out := make(map[string]bool)
+
+	for _, f := range folders {
+		out[f] = slices.Contains(g.ignored[root], f)
+	}
+
+	return out, nil
+}
+
 // track says that git tracks a path of a repository.
 func (g *fakeGit) track(root, rel string) {
 	g.mu.Lock()
@@ -64,6 +93,18 @@ func (g *fakeGit) track(root, rel string) {
 	}
 
 	g.tracked[root] = append(g.tracked[root], rel)
+}
+
+// ignore says that git ignores a folder of a repository.
+func (g *fakeGit) ignore(root string, rels ...string) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+
+	if g.ignored == nil {
+		g.ignored = make(map[string][]string)
+	}
+
+	g.ignored[root] = append(g.ignored[root], rels...)
 }
 
 var (
@@ -159,7 +200,7 @@ func sample(pattern string) string {
 // project file (or holding its file, or in a Python project) is found,
 // under the row's rule and tool, and is a folder the engine accepts
 // under the rule RuleFor gives it.
-func TestEveryRowOfTheTable(t *testing.T) {
+func TestEveryRowOfTheTable(t *testing.T) { //nolint:cyclop // a fixture for each kind of row
 	e := envtest.New(t)
 	git := &fakeGit{}
 
@@ -172,6 +213,8 @@ func TestEveryRowOfTheTable(t *testing.T) {
 			project := fmt.Sprintf("code/kind%d/name%d", i, j)
 
 			switch {
+			case len(k.Next) > 0 && slices.Contains(folderPatterns, k.Next[0]):
+				envtest.Mkdir(t, e.HomePath(filepath.FromSlash(project), sample(k.Next[0])))
 			case len(k.Next) > 0:
 				put(t, e, project+"/"+sample(k.Next[0]))
 			case len(k.Holds) > 0:
@@ -180,14 +223,16 @@ func TestEveryRowOfTheTable(t *testing.T) {
 				put(t, e, project+"/pyproject.toml")
 			}
 
-			if k.InRepo || Generic(name) {
-				repoAt(t, e, project)
+			// A folder of an ordinary name is offered only when git
+			// ignores it.
+			if k.Ordinary {
+				git.ignore(repoAt(t, e, project), name)
 			}
 
 			put(t, e, project+"/"+name+"/content.bin")
 
 			// A row whose name another row has first is not this row's.
-			if first := match(name, listing{sample(k.Next0())}, k.Python, func(string) bool { return true }); first != nil &&
+			if first := match(name, files(sample(k.Next0())), k.Python, func(string) bool { return true }); first != nil &&
 				first.Tool != k.Tool && len(k.Next) > 0 {
 				expect[project+"/"+name] = want{first.Tool, first.Rule}
 
@@ -212,6 +257,13 @@ func TestEveryRowOfTheTable(t *testing.T) {
 		}
 
 		assert.Equal(t, w.tool, a.Kind.Tool, rel)
+
+		if a.Kind.Ordinary {
+			assert.Equal(t, GitIgnored, a.Git, rel)
+		} else {
+			assert.Equal(t, GitNoRepository, a.Git, rel)
+		}
+
 		assert.Equal(t, w.rule, a.Finding.RuleID, rel)
 		assert.Equal(t, core.DisposalTrash, a.Finding.Disposal, rel)
 		assert.Equal(t, core.RiskCaution, a.Finding.Risk, "nothing is preselected: %s", rel)
@@ -225,6 +277,18 @@ func TestEveryRowOfTheTable(t *testing.T) {
 	for _, c := range safedelete.New(e).Plan(items) {
 		assert.NoError(t, c.Err, c.Item.Finding.Path)
 	}
+}
+
+// files is a listing of regular files.
+func files(names ...string) listing {
+	l := listing{}
+
+	for _, n := range slices.Sorted(slices.Values(names)) {
+		l.names = append(l.names, n)
+		l.types = append(l.types, 0)
+	}
+
+	return l
 }
 
 // Next0 is the first project file of a row, empty when it has none.
@@ -286,11 +350,48 @@ func TestWhatGitTracksStays(t *testing.T) {
 	)
 	git.track(app, "dist/app.js")
 	git.track(app, "svc/vendor/modules.txt")
+	git.ignore(app, "dist", "build", "node_modules", "svc/vendor", "php/vendor")
 
 	res := scanHome(t, e, git)
 
-	assert.Equal(t, []string{"code/app/build", "code/app/node_modules", "code/app/php/vendor"}, rels(e, res))
+	assert.Equal(t, []string{"code/app/build", "code/app/node_modules", "code/app/php/vendor"}, rels(e, res),
+		"what git tracks a file in stays, ignored or not")
 	assert.Equal(t, 1, git.asked, "one question per repository")
+}
+
+// A folder of an ordinary name is offered only when git ignores it:
+// that git tracks no file in it is not enough, since new work is not
+// tracked yet either. One of an unmistakable name needs no more than
+// that, and the details say which.
+func TestAnOrdinaryNameNeedsGitToIgnoreIt(t *testing.T) {
+	e := envtest.New(t)
+	git := &fakeGit{}
+
+	app := repoAt(t, e, "code/app")
+	put(t, e,
+		"code/app/package.json", "code/app/dist/app.js", "code/app/build/release.sh",
+		"code/app/node_modules/x/index.js", "code/app/.next/cache/x",
+		"code/app/svc/mix.exs", "code/app/svc/deps/x/mix.exs",
+		"code/app/ios/Podfile", "code/app/ios/Pods/x/a.swift",
+		"code/app/net/App.csproj", "code/app/net/bin/App.dll", "code/app/net/obj/x",
+	)
+	git.ignore(app, "dist", "node_modules")
+
+	res := scanHome(t, e, git)
+
+	assert.Equal(t, []string{"code/app/.next", "code/app/dist", "code/app/node_modules"}, rels(e, res),
+		"build, deps, Pods, bin and obj are not ignored, so they are someone's work")
+	assert.Equal(t, GitIgnored, artifactAt(t, e, res, "code/app/dist").Git)
+	assert.Equal(t, GitIgnored, artifactAt(t, e, res, "code/app/node_modules").Git)
+	assert.Equal(t, GitNotTracked, artifactAt(t, e, res, "code/app/.next").Git)
+
+	// When git cannot say whether it ignores them, ordinary names stay
+	// and the scan says so.
+	res = scanHome(t, e, &fakeGit{ignoreErr: errNotARepository})
+	assert.Equal(t, []string{"code/app/.next", "code/app/node_modules"}, rels(e, res))
+	assert.Equal(t, GitNotTracked, artifactAt(t, e, res, "code/app/node_modules").Git)
+	require.Len(t, res.warnings, 1)
+	assert.Contains(t, res.warnings[0], "~/code/app")
 }
 
 func TestGenericNamesNeedGit(t *testing.T) {
@@ -308,6 +409,8 @@ func TestGenericNamesNeedGit(t *testing.T) {
 		"build and dist need git's word; node_modules and .gradle do not")
 	require.Len(t, res.warnings, 1)
 	assert.Contains(t, res.warnings[0], "git was not found")
+	assert.Equal(t, GitUnanswered, artifactAt(t, e, res, "code/app/node_modules").Git,
+		"the details say git could not answer")
 
 	res = scanHome(t, e, &fakeGit{err: errNotARepository})
 	assert.Equal(t, []string{"code/app/android/.gradle", "code/app/node_modules"}, rels(e, res))
@@ -327,12 +430,15 @@ func TestRowsThatNeedARepository(t *testing.T) {
 		"code/tool/go.mod", "code/tool/vendor/modules.txt",
 		"code/android/build.gradle", "code/android/build/out.dex",
 		"code/hg/.hg/store/data", "code/hg/package.json", "code/hg/build/app.js", "code/hg/node_modules/x/i.js",
+		"code/android/.gradle/x",
 	)
 
 	res := scanHome(t, e, &fakeGit{})
 
-	assert.Equal(t, []string{"code/android/build", "code/hg/node_modules"}, rels(e, res),
-		"a Gradle build folder needs no repository; a dist or a vendor does, and only git is asked")
+	assert.Equal(t, []string{"code/android/.gradle", "code/hg/node_modules"}, rels(e, res),
+		"no folder of an ordinary name is offered without git ignoring it; only git is asked")
+	assert.Equal(t, GitNoRepository, artifactAt(t, e, res, "code/android/.gradle").Git)
+	assert.Equal(t, GitOtherRepository, artifactAt(t, e, res, "code/hg/node_modules").Git)
 }
 
 func TestASymbolicLinkIsNeverAnArtifact(t *testing.T) {
@@ -514,12 +620,10 @@ func TestTheAgeOfAProject(t *testing.T) {
 
 	assert.WithinDuration(t, recent, a.Changed, time.Second)
 
-	put(t, e, "code/empty/Cargo.toml", "code/empty/target/x")
-	require.NoError(t, os.Remove(e.HomePath("code", "empty", "Cargo.toml")))
-	envtest.Mkdir(t, e.HomePath("code", "empty", "Cargo.toml"))
+	put(t, e, "code/empty/.venv/pyvenv.cfg", "code/empty/.hidden")
 
 	res = scanHome(t, e, &fakeGit{})
-	assert.True(t, artifactAt(t, e, res, "code/empty/target").Changed.IsZero(), "no file tells")
+	assert.True(t, artifactAt(t, e, res, "code/empty/.venv").Changed.IsZero(), "no file tells")
 }
 
 func TestRuleForNarrowsToTheFolder(t *testing.T) {
@@ -568,6 +672,7 @@ func TestChangedAfterTheConfirmation(t *testing.T) {
 		"code/app/package.json", "code/app/node_modules/x/index.js", "code/app/dist/app.js",
 		"code/b/package.json", "code/b/node_modules/y/index.js",
 	)
+	git.ignore(app, "dist")
 
 	res := scanHome(t, e, git)
 	require.Len(t, res.artifacts, 3)

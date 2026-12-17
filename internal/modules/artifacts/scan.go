@@ -5,7 +5,6 @@ import (
 	"context"
 	"errors"
 	"io/fs"
-	"maps"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -47,9 +46,11 @@ type Artifact struct {
 	// Changed is when anything in the project, outside its artifacts
 	// and hidden folders, last changed; zero when nothing tells.
 	Changed time.Time
-	// Repo is the root of the git repository that holds the project,
-	// empty outside one.
+	// Repo is the root of the repository the folder lies in, the
+	// nearest one; empty outside any.
 	Repo string
+	// Git is what git established about the folder.
+	Git GitState
 	// Evidence is the project file next to the folder, or the file in
 	// it, that made it fit its row; empty for a Python folder that a
 	// project above vouches for.
@@ -71,7 +72,9 @@ type result struct {
 	denied []string
 	// warnings are what the scan says besides its findings.
 	warnings []string
-	env      env.Env
+	// unsearched are the folders to search that were not searched.
+	unsearched []unsearched
+	env        env.Env
 }
 
 // findings returns the findings in display order: by rule, largest
@@ -103,29 +106,24 @@ type candidate struct {
 	path     string
 	kind     *Kind
 	project  string
-	repo     repo
+	repos    []repo
 	stamp    core.Stamp
 	evidence string
 	tagged   bool
 	usage    fsscan.Usage
-}
-
-// repo is the repository a folder lies in.
-type repo struct {
-	// root is the folder the repository's mark is in; empty outside
-	// any repository.
-	root string
-	// git tells a git repository from one of another kind (Mercurial,
-	// Subversion), which git cannot answer for.
-	git bool
+	git      verdict
 }
 
 // frame is what the walk knows about a folder from the folders above.
 type frame struct {
 	// rel is the folder's path below the home directory.
 	rel string
-	// repo is the nearest repository at or above.
-	repo repo
+	// repos are the repositories at or above, the outermost first.
+	repos []repo
+	// top tells the folder that is searched: it is walked whatever it
+	// holds (Dropbox keeps its settings in ~/.dropbox, which would make
+	// the home folder look like the root of a sync folder).
+	top bool
 	// python is the nearest Python project at or above, up to the
 	// folder searched; empty outside one.
 	python string
@@ -180,7 +178,11 @@ func scan(ctx context.Context, e env.Env, cfg config.Config, probes Probes, emit
 		latest: make(map[string]time.Time),
 	}
 
-	res.warnings = s.walkAll()
+	res.unsearched = s.walkAll()
+
+	for _, u := range res.unsearched {
+		res.warnings = append(res.warnings, "the folder "+e.Tilde(u.path)+" was not searched: "+u.why)
+	}
 
 	if ctx.Err() != nil {
 		return result{}, ctx.Err()
@@ -214,13 +216,8 @@ func scan(ctx context.Context, e env.Env, cfg config.Config, probes Probes, emit
 
 // walkAll walks every folder to search, and says which of those the
 // configuration names were not searched, and why.
-func (s *scanner) walkAll() []string {
+func (s *scanner) walkAll() []unsearched {
 	folders, unsearched := resolve(s.env, s.cfg, s.dev)
-
-	warnings := make([]string, 0, len(unsearched))
-	for _, u := range unsearched {
-		warnings = append(warnings, "the folder "+s.env.Tilde(u.path)+" was not searched: "+u.why)
-	}
 
 	for _, folder := range folders {
 		rel, _ := filepath.Rel(s.env.Home, folder)
@@ -232,12 +229,12 @@ func (s *scanner) walkAll() []string {
 		s.dirs++
 		s.mu.Unlock()
 
-		s.walk(folder, frame{rel: filepath.ToSlash(rel), repo: repoAbove(s.env, folder)})
+		s.walk(folder, frame{rel: filepath.ToSlash(rel), repos: reposAbove(s.env, folder), top: true})
 	}
 
 	s.wg.Wait()
 
-	return warnings
+	return unsearched
 }
 
 // walk reads one folder: what in it fits the table is a candidate, and
@@ -262,23 +259,35 @@ func (s *scanner) walk(dir string, fr frame) {
 			return // a repository without a working tree holds no project
 		}
 
-		fr.repo = repo{root: dir, git: names.has(".git")}
+		if !fr.top {
+			fr.repos = append(slices.Clone(fr.repos), repo{root: dir, git: names.has(".git")})
+		}
 	case userfiles.Project, userfiles.Sync:
-		s.finished(dir)
+		if !fr.top {
+			s.finished(dir)
 
-		return
+			return
+		}
 	case userfiles.User, userfiles.Package, userfiles.Application, userfiles.VersionControl, userfiles.ToolCache:
 	}
 
-	if names.python() {
+	// The home folder is not a project, whatever lies in it: a stray
+	// package.json or requirements.txt there would make every folder
+	// below part of "the project ~".
+	home := dir == s.env.Home
+
+	if names.python() && !home {
 		fr.python = dir
 	}
 
-	if !fr.project && projectHere(dir, names) {
+	if !fr.project && !home && projectHere(dir, names) {
 		fr.project = true
 	}
 
-	latest := s.entries(dir, entries, names, fr)
+	child := fr
+	child.top = false
+
+	latest := s.entries(dir, entries, names, child)
 
 	s.mu.Lock()
 	s.latest[dir] = latest
@@ -286,10 +295,6 @@ func (s *scanner) walk(dir string, fr frame) {
 
 	s.finished(dir)
 }
-
-// otherMarks are what the working tree of a repository of another
-// kind than git holds.
-var otherMarks = []string{".hg", ".svn", ".jj", ".bzr"}
 
 // read lists a folder. One the scan may not read is noted, and is
 // empty.
@@ -301,14 +306,7 @@ func (s *scanner) read(dir string) ([]os.DirEntry, listing) {
 		s.mu.Unlock()
 	}
 
-	names := make(listing, 0, len(entries))
-	for _, entry := range entries {
-		names = append(names, entry.Name())
-	}
-
-	slices.Sort(names)
-
-	return entries, names
+	return entries, listOf(entries)
 }
 
 // entries looks at what a folder holds: a folder that fits the table
@@ -345,7 +343,10 @@ func (s *scanner) entries(dir string, entries []os.DirEntry, names listing, fr f
 				latest = info.ModTime()
 			}
 		case t.IsDir():
-			if !s.fits(full, name, dir, names, fr) {
+			// Nothing directly in the home folder is an artifact: what
+			// stands there under such a name (~/.gradle, ~/build) is a
+			// tool's home or the user's own.
+			if dir == s.env.Home || !s.fits(full, name, dir, names, fr) {
 				s.enter(full, name, fr)
 			}
 		}
@@ -391,13 +392,18 @@ func (s *scanner) finished(dir string) {
 // lies next to the exclusion is not excluded. (A candidate that holds
 // one is not offered, see candidate.)
 func (s *scanner) excluded(path string) bool {
-	for _, ex := range s.cfg.Exclude {
-		if path == ex || strings.HasPrefix(path, ex+string(filepath.Separator)) {
-			return true
-		}
-	}
+	return slices.ContainsFunc(s.cfg.Exclude, func(ex string) bool { return within(fold(path), fold(ex)) })
+}
 
-	return false
+// holdsExclusion reports whether a path is excluded, lies below an
+// exclusion or holds one. Names are compared as the volume compares
+// them: an exclusion written in another letter case excludes too.
+func (s *scanner) holdsExclusion(path string) bool {
+	return slices.ContainsFunc(s.cfg.Exclude, func(ex string) bool {
+		p, x := fold(path), fold(ex)
+
+		return within(p, x) || within(x, p)
+	})
 }
 
 // enter walks a folder when the scan goes there.
@@ -456,7 +462,7 @@ func (s *scanner) candidate(full string, k *Kind, dir string, fr frame, evidence
 	var st unix.Stat_t
 
 	if unix.Lstat(full, &st) != nil || st.Mode&unix.S_IFMT != unix.S_IFDIR || devOf(&st) != s.dev || dataless(&st) ||
-		userfiles.Packaged(full) || s.cfg.Excludes(full) {
+		userfiles.Packaged(full) || s.holdsExclusion(full) || !ownFolder(rel(s.env.Home, full)) {
 		return
 	}
 
@@ -479,133 +485,51 @@ func (s *scanner) candidate(full string, k *Kind, dir string, fr frame, evidence
 
 	s.mu.Lock()
 	s.candidates = append(s.candidates, candidate{
-		path: full, kind: k, project: project, repo: fr.repo, stamp: stamp, evidence: evidence, tagged: tagged,
+		path: full, kind: k, project: project, repos: fr.repos, stamp: stamp, evidence: evidence, tagged: tagged,
 	})
 	s.mu.Unlock()
 }
 
-// vouch keeps the candidates whose repository vouches for them: git
-// tracks nothing in them. A folder of a common name (build, dist,
-// vendor), and every row that needs a repository, goes only when git
-// said so; any other goes when git could not be asked.
+// vouch keeps the candidates git vouches for (see vouchFor), and
+// says in which repositories git could not answer.
 func (s *scanner) vouch(ctx context.Context, git Git) ([]candidate, []string) {
-	byRepo := make(map[string][]int)
+	var asked []candidate
 
-	var kept []candidate
-
-	for i, c := range s.candidates {
-		if !s.cfg.Enabled(c.kind.Rule) {
-			continue
-		}
-
-		strict := Generic(filepath.Base(c.path)) || c.kind.InRepo
-
-		switch {
-		case c.repo.root == "" && c.kind.InRepo:
-			continue // what a project ships is not told from what it built
-		case c.repo.root == "":
-			kept = append(kept, c)
-		case !c.repo.git && strict:
-			continue // only git is asked
-		case !c.repo.git:
-			kept = append(kept, c)
-		default:
-			byRepo[c.repo.root] = append(byRepo[c.repo.root], i)
+	for _, c := range s.candidates {
+		if s.cfg.Enabled(c.kind.Rule) {
+			asked = append(asked, c)
 		}
 	}
 
-	asked, warnings := s.askAll(ctx, git, byRepo)
+	qs := make([]question, len(asked))
+	for i, c := range asked {
+		qs[i] = question{path: c.path, kind: c.kind, repos: c.repos}
+	}
 
-	return append(kept, asked...), warnings
-}
+	verdicts := vouchFor(ctx, git, qs)
 
-// gitWorkers bounds how many repositories git is asked about at once.
-const gitWorkers = 4
-
-// askAll asks git about the candidates of each repository, a few
-// repositories at a time.
-func (s *scanner) askAll(ctx context.Context, git Git, byRepo map[string][]int) ([]candidate, []string) {
 	var (
-		mu       sync.Mutex
-		wg       sync.WaitGroup
 		kept     []candidate
 		warnings []string
 	)
 
-	work := make(chan string)
+	for i, c := range asked {
+		v := verdicts[i]
+		c.git = v
 
-	for range min(gitWorkers, max(len(byRepo), 1)) {
-		wg.Go(func() {
-			for root := range work {
-				ok, warning := s.ask(ctx, git, root, byRepo[root])
-
-				mu.Lock()
-
-				kept = append(kept, ok...)
-				if warning != "" {
-					warnings = append(warnings, warning)
-				}
-
-				mu.Unlock()
+		switch {
+		case v.keep:
+			kept = append(kept, c)
+		case errors.Is(v.reason, errGitUnknown):
+			if w := gitWarning(s.env, v.whyIn, v.why); !slices.Contains(warnings, w) {
+				warnings = append(warnings, w)
 			}
-		})
+		}
 	}
-
-	for _, root := range slices.Sorted(maps.Keys(byRepo)) {
-		work <- root
-	}
-
-	close(work)
-	wg.Wait()
 
 	slices.Sort(warnings)
 
 	return kept, warnings
-}
-
-// ask asks git about the candidates of one repository.
-func (s *scanner) ask(ctx context.Context, git Git, root string, idx []int) ([]candidate, string) {
-	folders := make([]string, 0, len(idx))
-
-	for _, i := range idx {
-		rel, _ := filepath.Rel(root, s.candidates[i].path)
-		folders = append(folders, filepath.ToSlash(rel))
-	}
-
-	tracked, err := git.Tracked(ctx, root, folders)
-
-	var (
-		kept    []candidate
-		warning string
-	)
-
-	for n, i := range idx {
-		c := s.candidates[i]
-
-		switch {
-		case err != nil && (Generic(filepath.Base(c.path)) || c.kind.InRepo):
-			warning = gitWarning(s.env, root, err)
-		case err != nil:
-			kept = append(kept, c)
-		case !tracked[folders[n]]:
-			kept = append(kept, c)
-		}
-	}
-
-	return kept, warning
-}
-
-// gitWarning says what was not offered in a repository git could not
-// be asked about.
-func gitWarning(e env.Env, root string, err error) string {
-	names := strings.Join(generic, ", ")
-
-	if errors.Is(err, ErrNoGit) {
-		return "git was not found, so folders named " + names + " were not offered in repositories"
-	}
-
-	return "git could not tell what it tracks in " + e.Tilde(root) + ", so folders named " + names +
-		" were not offered there"
 }
 
 // measure sizes the candidates, several at a time. A folder is walked
@@ -679,14 +603,9 @@ func (s *scanner) artifacts(found []candidate) []Artifact {
 			Risk: core.RiskCaution, Disposal: core.DisposalTrash, Access: c.usage.Access(), Stamp: c.stamp,
 		}
 
-		repoRoot := ""
-		if c.repo.git {
-			repoRoot = c.repo.root
-		}
-
 		out = append(out, Artifact{
-			Finding: f, Kind: *c.kind, Project: c.project, Changed: s.changed(dirs, c.project), Repo: repoRoot,
-			Evidence: c.evidence, Tagged: c.tagged,
+			Finding: f, Kind: *c.kind, Project: c.project, Changed: s.changed(dirs, c.project),
+			Repo: nearest(c.repos).root, Git: c.git.state, Evidence: c.evidence, Tagged: c.tagged,
 		})
 	}
 
@@ -713,28 +632,6 @@ func (s *scanner) changed(dirs []string, project string) time.Time {
 	}
 
 	return latest
-}
-
-// repoAbove finds the repository a folder lies in, from the marks in
-// it and in the folders above it, up to the root of the environment.
-func repoAbove(e env.Env, folder string) repo {
-	for dir := folder; ; dir = filepath.Dir(dir) {
-		var st unix.Stat_t
-
-		if unix.Lstat(filepath.Join(dir, ".git"), &st) == nil {
-			return repo{root: dir, git: true}
-		}
-
-		for _, mark := range []string{".hg", ".svn", ".jj", ".bzr"} {
-			if unix.Lstat(filepath.Join(dir, mark), &st) == nil {
-				return repo{root: dir}
-			}
-		}
-
-		if dir == e.Root || dir == filepath.Dir(dir) {
-			return repo{}
-		}
-	}
 }
 
 // note is the remark of a finding, for the command line: in English,

@@ -5,7 +5,7 @@
 ▶ ◻     Node.js    node_modules                                    36 MB    Node.js · 36 MB · 9 项 · 移到废纸篓
   ◻     Next.js    .next                                           11 MB    项目上次更改：2 天前（2026年12月12日）。
   ◻     Node.js    dist                                           3.7 MB    列出的原因：旁边有 package.json。
-  ◻ ▾ 1.5年  ~/Developer/cli-tool                         1 项     36 MB    Git 未跟踪其中任何文件。
+  ◻ ▾ 1.5年  ~/Developer/cli-tool                         1 项     36 MB    Git 忽略它。
   ◻     Rust       target                                          36 MB    可用 npm install 重新生成。
   ◻ ▾ 2.8年  ~/Developer/ml-notebook                      2 项     22 MB
   ◻     Python     .venv                                           22 MB

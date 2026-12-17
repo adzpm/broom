@@ -7,7 +7,7 @@
   ◻     Node.js    dist                                           3.7 MB    Dec 2026).
   ◻ ▾  1.5y  ~/Developer/cli-tool                       1 item     36 MB    Offered because package.json lies next to
   ◻     Rust       target                                          36 MB    it.
-  ◻ ▾  2.8y  ~/Developer/ml-notebook                   2 items     22 MB    Git tracks no file in it.
+  ◻ ▾  2.8y  ~/Developer/ml-notebook                   2 items     22 MB    Git ignores it.
   ◻     Python     .venv                                           22 MB    Made again by npm install.
   ◻     Python     src/model/__pycache__                          184 kB
   ◻ ▾  1.1y  ~/Developer/android-app/app                1 item     15 MB

@@ -7,7 +7,7 @@
   ◻     Node.js    dist                                           3,7 МБ    (12 дек. 2026 г.).
   ◻ ▾ 1,5 г  ~/Developer/cli-tool                     1 объект     36 МБ    Предложено, потому что рядом лежит
   ◻     Rust       target                                          36 МБ    package.json.
-  ◻ ▾ 2,8 г  ~/Developer/ml-notebook                 2 объекта     22 МБ    Git не отслеживает в ней ни одного файла.
+  ◻ ▾ 2,8 г  ~/Developer/ml-notebook                 2 объекта     22 МБ    Git её игнорирует.
   ◻     Python     .venv                                           22 МБ    Создаётся снова командой npm install.
   ◻     Python     src/model/__pycache__                          184 КБ
   ◻ ▾ 1,1 г  ~/Developer/android-app/app              1 объект     15 МБ

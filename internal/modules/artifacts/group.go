@@ -27,6 +27,9 @@ type (
 	kindGroup string
 	// deniedGroup is the group of places that could not be read.
 	deniedGroup struct{}
+	// unsearchedGroup is the group of folders of the configuration
+	// that were not searched.
+	unsearchedGroup struct{}
 )
 
 // listed is a finding on its way into the tree.
@@ -39,16 +42,21 @@ type listed struct {
 // tool, largest or oldest first. Places that could not be read come
 // last.
 func (s *Screen) group(findings []core.Finding, _ map[string]core.Rule) []*ui.Node {
-	var (
-		items  []listed
-		denied []*core.Finding
-	)
+	var denied, unsearched []*core.Finding
+
+	items := make([]listed, 0, len(findings))
 
 	for i := range findings {
 		f := &findings[i]
 
 		a := s.artifact(f)
-		if f.Access == core.AccessNone || a == nil {
+
+		switch {
+		case s.whyNotSearched(f.Path) != "":
+			unsearched = append(unsearched, f)
+
+			continue
+		case f.Access == core.AccessNone || a == nil:
 			denied = append(denied, f)
 
 			continue
@@ -68,6 +76,14 @@ func (s *Screen) group(findings []core.Finding, _ map[string]core.Rule) []*ui.No
 		g.Expanded = len(items) <= expandAllUpTo || i < expandFirst
 	}
 
+	return append(roots, s.leftOut(denied, unsearched)...)
+}
+
+// leftOut are the groups of places that could not be read and of
+// folders of the configuration that were not searched.
+func (s *Screen) leftOut(denied, unsearched []*core.Finding) []*ui.Node {
+	var roots []*ui.Node
+
 	if len(denied) > 0 {
 		group := &ui.Node{Label: i18n.T("large.could_not_be_read"), Expanded: true, Data: deniedGroup{}}
 
@@ -75,6 +91,19 @@ func (s *Screen) group(findings []core.Finding, _ map[string]core.Rule) []*ui.No
 			group.Children = append(group.Children, &ui.Node{
 				Label: s.deps.Env.Tilde(f.Path), Search: f.Path, Data: f, Disabled: true, Reserved: true,
 				Badge: "no access", Tone: ui.ToneBad,
+			})
+		}
+
+		roots = append(roots, group)
+	}
+
+	if len(unsearched) > 0 {
+		group := &ui.Node{Label: i18n.T("dupes.not_searched"), Expanded: true, Data: unsearchedGroup{}}
+
+		for _, f := range unsearched {
+			group.Children = append(group.Children, &ui.Node{
+				Label: s.deps.Env.Tilde(f.Path), Search: f.Path, Data: f, Disabled: true, Reserved: true,
+				Tone: ui.ToneWarn,
 			})
 		}
 
@@ -232,6 +261,13 @@ func (s *Screen) details(n *ui.Node, width int) []string {
 
 	switch data := n.Data.(type) {
 	case *core.Finding:
+		if why := s.whyNotSearched(data.Path); why != "" {
+			add(th.Title.Render(s.deps.Env.Tilde(data.Path)))
+			add(th.Warn.Render(i18n.T("dupes.not_searched_why", "why", i18n.Text(why))))
+
+			return lines
+		}
+
 		a := s.artifact(data)
 		if a == nil {
 			add(th.Title.Render(s.deps.Env.Tilde(data.Path)))
@@ -241,7 +277,7 @@ func (s *Screen) details(n *ui.Node, width int) []string {
 		}
 
 		s.artifactDetails(add, a)
-	case projectGroup, kindGroup, deniedGroup:
+	case projectGroup, kindGroup, deniedGroup, unsearchedGroup:
 		s.groupDetails(add, n, data)
 	default:
 		return nil
@@ -289,9 +325,7 @@ func (s *Screen) artifactDetails(add func(string), a *Artifact) {
 		why = append(why, i18n.T("artifacts.why_python"))
 	}
 
-	if a.Repo != "" {
-		why = append(why, i18n.T("artifacts.why_untracked"))
-	}
+	why = append(why, gitLine(a.Git))
 
 	if a.Tagged {
 		why = append(why, i18n.T("artifacts.why_tagged"))
@@ -304,6 +338,33 @@ func (s *Screen) artifactDetails(add func(string), a *Artifact) {
 	if a.Kind.Again != "" {
 		add(th.Muted.Render(i18n.T("artifacts.made_again", "command", a.Kind.Again)))
 	}
+}
+
+// gitLine says what git established about a folder, and no more.
+func gitLine(state GitState) string {
+	switch state {
+	case GitIgnored:
+		return i18n.T("artifacts.why_ignored")
+	case GitNotTracked:
+		return i18n.T("artifacts.why_not_tracked")
+	case GitUnanswered:
+		return i18n.T("artifacts.why_git_unanswered")
+	case GitOtherRepository:
+		return i18n.T("artifacts.why_other_repository")
+	case GitNoRepository:
+		return i18n.T("artifacts.why_no_repository")
+	default:
+		return i18n.T("artifacts.why_no_repository")
+	}
+}
+
+// whyNotSearched says why a folder of the configuration was not
+// searched, or nothing.
+func (s *Screen) whyNotSearched(path string) string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	return s.unsearched[path]
 }
 
 // changedLine says when the project of an artifact last changed.
@@ -335,6 +396,18 @@ func (s *Screen) groupDetails(add func(string), n *ui.Node, data any) {
 		add(th.Title.Render(string(d)))
 	default:
 		add(th.Title.Render(n.Label))
+	}
+
+	if _, ok := data.(unsearchedGroup); ok {
+		s.mu.Lock()
+		warnings := slices.Clone(s.warnings)
+		s.mu.Unlock()
+
+		for _, w := range warnings {
+			add(th.Warn.Render(i18n.Text(w) + "."))
+		}
+
+		return
 	}
 
 	add(th.Muted.Render(i18n.N("artifacts.folders_size", total, "size", i18n.Bytes(size))))

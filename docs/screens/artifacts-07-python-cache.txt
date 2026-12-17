@@ -15,7 +15,7 @@
   Python · 184 kB · 2 items · moved to Trash
   The project last changed 2.8 years ago (15 Mar 2024).
   Offered because it lies in a Python project.
-
+  It is in no git repository, so git was not asked.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 B   SELECTED 0 OF 9   filter: __pycache__ (esc clears)

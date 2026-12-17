@@ -2,7 +2,7 @@
    BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
 
   ~
-   1.5 GB  · 434 items · sorted by size
+   1.5 GB  · 442 items · sorted by size
 ────────────────────────────────────────────────────────────────────────────────
       348 MB   23.5%  ━━━━────────────  Downloads/
       301 MB   20.3%  ━━━╸────────────  Movies/

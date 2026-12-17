@@ -3,9 +3,9 @@ package artifacts
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
-	"slices"
 
 	"golang.org/x/sys/unix"
 
@@ -16,32 +16,51 @@ import (
 // Why the guard holds a folder back, right before it would move.
 var (
 	errNoLongerArtifact = errors.New("it no longer lies next to the file of its project")
-	errTracked          = errors.New("git tracks files in it now")
-	errGitUnknown       = errors.New("git could not tell whether it tracks files in it")
-	errNotInRepo        = errors.New("it is no longer in a git repository that vouches for it")
+	errInUseNow         = errors.New("a running process opened it, or works in its project, since it was confirmed")
+	errInUseUnknown     = errors.New("whether a running process holds it could not be checked")
 )
 
 // guard checks a folder again right before the engine moves it: it
-// still fits a row of the table, and git, where it is asked, still
-// tracks nothing in it. A file of the project removed, or a "git add"
-// since the scan, keeps the folder where it is. Whether a process
-// holds it is not asked here: the interface and the command line
-// asked right before the confirmation, and a folder in use goes only
-// when the user insisted on it.
-func guard(e env.Env, git Git) func(ctx context.Context, f core.Finding) error {
+// still fits a row of the table, git still vouches for it as at the
+// scan (no repository tracks a file in it; one of an ordinary name is
+// still ignored), and no running process opened it or started working
+// in its project since the confirmation. A file of the project removed,
+// a "git add", or a program started in the project since keeps the
+// folder where it is. A folder that was in use at the confirmation
+// goes only because the user insisted on it, so it is not asked about
+// again; one whose use cannot be checked now stays.
+func guard(e env.Env, git Git, openFiles OpenFiles) func(ctx context.Context, f core.Finding) error {
 	return func(ctx context.Context, f core.Finding) error {
-		k, _ := qualify(e, f.Path)
+		k, project := qualify(e, f.Path)
 		if k == nil {
 			return errNoLongerArtifact
 		}
 
-		return vouched(ctx, e, git, f.Path, k)
+		v := vouchFor(ctx, git, []question{{path: f.Path, kind: k, repos: reposAbove(e, filepath.Dir(f.Path))}})[0]
+		if !v.keep {
+			return v.reason
+		}
+
+		if f.RunningApp != "" || openFiles == nil {
+			return nil
+		}
+
+		opens, err := openFiles(ctx)
+		if err != nil {
+			return errInUseUnknown
+		}
+
+		if holder, _ := newOpenIndex(opens).holder(f.Path, project); holder != "" {
+			return fmt.Errorf("%w: %s", errInUseNow, holder)
+		}
+
+		return nil
 	}
 }
 
 // qualify finds the row of the table a folder fits now, by what lies
 // next to it, in it, and, for a Python folder, in the folders above it
-// up to the home directory; and the project it belongs to.
+// below the home directory; and the project it belongs to.
 func qualify(e env.Env, path string) (*Kind, string) {
 	var st unix.Stat_t
 
@@ -58,15 +77,11 @@ func qualify(e env.Env, path string) (*Kind, string) {
 
 	python := ""
 
-	for above := dir; ; above = filepath.Dir(above) {
+	for above := dir; above != e.Home && above != filepath.Dir(above); above = filepath.Dir(above) {
 		names, err := list(above)
 		if err == nil && names.python() {
 			python = above
 
-			break
-		}
-
-		if above == e.Home || above == filepath.Dir(above) {
 			break
 		}
 	}
@@ -89,56 +104,12 @@ func qualify(e env.Env, path string) (*Kind, string) {
 	return k, dir
 }
 
-// list is what a folder holds directly, sorted.
+// list is what a folder holds directly.
 func list(dir string) (listing, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
-		return nil, err
+		return listing{}, err
 	}
 
-	names := make(listing, 0, len(entries))
-	for _, entry := range entries {
-		names = append(names, entry.Name())
-	}
-
-	slices.Sort(names)
-
-	return names, nil
-}
-
-// vouched applies the git condition to one folder: what the scan
-// applies to all of them at once (see scanner.vouch).
-func vouched(ctx context.Context, e env.Env, git Git, path string, k *Kind) error {
-	strict := Generic(filepath.Base(path)) || k.InRepo
-	r := repoAbove(e, filepath.Dir(path))
-
-	switch {
-	case r.root == "" && k.InRepo:
-		return errNotInRepo
-	case r.root == "":
-		return nil
-	case !r.git && strict:
-		return errNotInRepo
-	case !r.git:
-		return nil
-	}
-
-	rel, err := filepath.Rel(r.root, path)
-	if err != nil {
-		return errGitUnknown
-	}
-
-	rel = filepath.ToSlash(rel)
-
-	tracked, err := git.Tracked(ctx, r.root, []string{rel})
-	if err != nil && strict {
-		return errGitUnknown
-	}
-
-	// A name git need not vouch for goes when git cannot tell.
-	if tracked[rel] {
-		return errTracked
-	}
-
-	return nil
+	return listOf(entries), nil
 }

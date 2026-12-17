@@ -7,7 +7,7 @@
   ◻     Node.js    dist                                           ৩.৭ MB    2026)।
   ◻ ▾ ১.৫ব.  ~/Developer/cli-tool                    ১টি আইটেম     ৩৬ MB    প্রস্তাব করা হয়েছে, কারণ এর পাশে
   ◻     Rust       target                                          ৩৬ MB    package.json আছে।
-  ◻ ▾ ২.৮ব.  ~/Developer/ml-notebook                 ২টি আইটেম     ২২ MB    Git এর ভেতরে কোনো ফাইল ট্র্যাক করে না।
+  ◻ ▾ ২.৮ব.  ~/Developer/ml-notebook                 ২টি আইটেম     ২২ MB    Git এটিকে উপেক্ষা করে।
   ◻     Python     .venv                                           ২২ MB    npm install দিয়ে আবার তৈরি হয়।
   ◻     Python     src/model/__pycache__                          ১৮৪ KB
   ◻ ▾ ১.১ব.  ~/Developer/android-app/app             ১টি আইটেম     ১৫ MB

@@ -181,7 +181,9 @@ ln -s "$HOME_DIR/Movies" "$HOME_DIR/Desktop/link-to-movies"
 # Project artifacts: dependency and build folders next to the files of
 # their projects. A repository is made by hand (git reads it, and its
 # index is empty: it tracks nothing), so that building the sandbox
-# needs no git. Each project gets the date it last changed; what is
+# needs no git; its .gitignore says what git ignores (a folder of an
+# ordinary name, such as dist or build, is offered only when git
+# ignores it). Each project gets the date it last changed; what is
 # next to the artifacts is dated so, the artifacts are not.
 P="$HOME_DIR/Developer"
 repo() {
@@ -199,6 +201,7 @@ dated() {
 	find "$project" -path "$project/.git" -prune -o $prune -exec touch -h -t "$when" {} +
 }
 repo "$P/web-shop"
+printf 'node_modules/\n.next/\n/dist/\n' >"$P/web-shop/.gitignore"
 fill "$P/web-shop/package.json" 2
 fill "$P/web-shop/src/app.tsx" 12
 fill "$P/web-shop/node_modules/react-dom/cjs/react-dom.development.js" 19000
@@ -223,11 +226,14 @@ printf 'Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache dire
 fill "$P/cli-tool/target/debug/deps/libclap-4f2a.rlib" 26000
 fill "$P/cli-tool/target/debug/cli-tool" 9000
 dated 202506101200 "$P/cli-tool" target
+repo "$P/ios-app"
+printf 'Pods/\n' >"$P/ios-app/.gitignore"
 fill "$P/ios-app/Podfile" 1
 fill "$P/ios-app/App.xcodeproj/project.pbxproj" 30
 fill "$P/ios-app/Pods/Alamofire/Source/Session.swift" 9200
 dated 202309011200 "$P/ios-app" Pods
 repo "$P/android-app"
+printf 'build/\n.gradle/\n' >"$P/android-app/.gitignore"
 fill "$P/android-app/settings.gradle.kts" 1
 fill "$P/android-app/app/build.gradle.kts" 2
 fill "$P/android-app/app/src/main/kotlin/Main.kt" 4

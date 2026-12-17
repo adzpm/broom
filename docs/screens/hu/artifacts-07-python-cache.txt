@@ -15,7 +15,7 @@
   Python · 184 kB · 2 elem · Kukába kerül
   A projekt utoljára 2,8 év ezelőtt változott (2024. márc. 15.).
   Azért kínálja fel, mert egy Python-projektben van.
-
+  Nincs egyetlen git-tárolóban sem, ezért a git nem lett megkérdezve.
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bájt   KIJELÖLVE: 0 / 9   szűrő: __pycache__ (esc törli)

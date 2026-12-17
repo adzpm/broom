@@ -7,7 +7,7 @@
   ◻     Node.js    dist                                           3,7 MB    Proje en son 2 gün önce değişti (12 Ara
   ◻ ▾  1,5y  ~/Developer/cli-tool                        1 öğe     36 MB    2026).
   ◻     Rust       target                                          36 MB    Yanında package.json olduğu için önerildi.
-  ◻ ▾  2,8y  ~/Developer/ml-notebook                     2 öğe     22 MB    Git içinde hiçbir dosyayı izlemiyor.
+  ◻ ▾  2,8y  ~/Developer/ml-notebook                     2 öğe     22 MB    Git onu yok sayıyor.
   ◻     Python     .venv                                           22 MB    npm install ile yeniden oluşturulur.
   ◻     Python     src/model/__pycache__                          184 KB
   ◻ ▾  1,1y  ~/Developer/android-app/app                 1 öğe     15 MB

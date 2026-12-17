@@ -7,7 +7,7 @@
   ◻     Node.js    dist                                           3,7 MB    Il progetto è cambiato l'ultima volta 2
   ◻ ▾  1,5a  ~/Developer/cli-tool                   1 elemento     36 MB    giorni fa (12 dic 2026).
   ◻     Rust       target                                          36 MB    Proposta perché accanto c'è package.json.
-  ◻ ▾  2,8a  ~/Developer/ml-notebook                2 elementi     22 MB    Git non vi traccia alcun file.
+  ◻ ▾  2,8a  ~/Developer/ml-notebook                2 elementi     22 MB    Git la ignora.
   ◻     Python     .venv                                           22 MB    Ricreata da npm install.
   ◻     Python     src/model/__pycache__                          184 KB
   ◻ ▾  1,1a  ~/Developer/android-app/app            1 elemento     15 MB
