@@ -36,6 +36,7 @@ func detach(t *testing.T, mount string) {
 	t.Helper()
 
 	out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
+	envtest.BusyDiag(t, "detach", out, err, true)
 	require.NoError(t, err, string(out))
 }
 
@@ -148,7 +149,8 @@ func TestRestoreStaysOnTheVolumeOfTheEntry(t *testing.T) {
 		detach(t, mount)
 		attach(t, elsewhere, image)
 		t.Cleanup(func() {
-			_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", elsewhere).Run()
+			out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", elsewhere).CombinedOutput()
+			envtest.BusyDiag(t, "cleanup elsewhere", out, err, true)
 		})
 
 		u.both(ErrNotMounted, RestoreItem{Entry: entry})

@@ -1,0 +1,80 @@
+package envtest
+
+// TEMPORARY: what holds a disk image that hdiutil cannot detach, for the
+// measuring job of the pull request. Removed before it merges.
+
+import (
+	"errors"
+	"fmt"
+	"os"
+	"os/exec"
+	"regexp"
+	"strings"
+	"testing"
+	"time"
+)
+
+var busyDisk = regexp.MustCompile(`disk\d+`)
+
+// BusyDiag records a failed hdiutil detach: who holds the disk, what
+// Disk Arbitration said, and, when settle is set, how long the disk
+// stays busy (detaching it by force until it goes).
+func BusyDiag(t testing.TB, what string, out []byte, err error, settle bool) {
+	t.Helper()
+
+	var exit *exec.ExitError
+	if !errors.As(err, &exit) || exit.ExitCode() != 16 {
+		return
+	}
+
+	var b strings.Builder
+
+	sh := func(title, cmd string) {
+		o, _ := exec.Command("/bin/sh", "-c", cmd).CombinedOutput()
+		fmt.Fprintf(&b, "--- %s\n%s\n", title, o)
+	}
+
+	fmt.Fprintf(&b, "BUSYDIAG %s %s: %s: %v: %s\n", time.Now().Format(time.RFC3339Nano), t.Name(), what, err,
+		strings.TrimSpace(string(out)))
+
+	disk := busyDisk.FindString(string(out))
+	if disk != "" {
+		sh("mounts of "+disk, "/sbin/mount | grep -E '/dev/"+disk+"(s[0-9]+)? '")
+		sh("lsof of "+disk, "sudo -n /usr/sbin/lsof -n -P +c 0 2>/dev/null | grep -E '/dev/r?"+disk+"(s[0-9]+)?$'")
+		sh("hdiutil info", "/usr/bin/hdiutil info | grep -B2 -A6 '/dev/"+disk+"' | head -40")
+	}
+
+	sh("processes", "ps -axo pid,ppid,etime,%cpu,command | grep -Ei 'fsck|mdworker|mds|fseventsd|diskimages|apfs|hdiutil|diskarb|DiskImages' | grep -v grep")
+	sh("log", `/usr/bin/log show --last 20s --style compact --predicate 'process == "diskarbitrationd" OR process == "diskimagesiod" OR process == "hdiutil" OR process == "diskimagescontroller" OR eventMessage CONTAINS[c] "dissent"' 2>&1 | tail -120`)
+
+	if settle && disk != "" {
+		start := time.Now()
+
+		for {
+			o, e := exec.Command("/usr/bin/hdiutil", "detach", "-force", "/dev/"+disk).CombinedOutput()
+			if e == nil {
+				fmt.Fprintf(&b, "--- detached by force after %v\n", time.Since(start))
+
+				break
+			}
+
+			if time.Since(start) > 60*time.Second {
+				fmt.Fprintf(&b, "--- still not detached after %v: %v: %s\n", time.Since(start), e, o)
+
+				break
+			}
+
+			time.Sleep(100 * time.Millisecond)
+		}
+	}
+
+	t.Log(b.String())
+
+	if path := os.Getenv("BUSYDIAG_FILE"); path != "" {
+		f, ferr := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+		if ferr == nil {
+			_, _ = f.WriteString(b.String() + "\n")
+			_ = f.Close()
+		}
+	}
+}

@@ -42,7 +42,8 @@ func mountImage(t *testing.T, e env.Env, mount string) {
 	}
 
 	t.Cleanup(func() {
-		_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).Run()
+		out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
+		envtest.BusyDiag(t, "cleanup", out, err, true)
 		_ = os.Remove(image)
 	})
 }

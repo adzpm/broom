@@ -1,0 +1,89 @@
+name: flaky
+
+# TEMPORARY: measures how often two tests fail at random, before and
+# after their fix. Removed before the pull request merges.
+on:
+  pull_request:
+
+concurrency:
+  group: flaky-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # TestTheProxySeesTheSameUserAgent, as the check job runs it (with a
+  # coverage profile) and with the race detector, while the other
+  # packages are tested at the same time, as in the check job.
+  proxy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Runs
+        run: |
+          go test -count=1 -run XXX ./... >/dev/null
+          (go test -count=3 $(go list ./... | grep -v /modules/updates) >/dev/null 2>&1 || true) &
+          run='^(TestTheProxySeesTheSameUserAgent|TestZZProxyDiag)$'
+          go test -count=50 -v -coverprofile="$RUNNER_TEMP/c.out" -run "$run" ./internal/modules/updates/ > cover.txt 2>&1 || true
+          go test -count=50 -v -race -run "$run" ./internal/modules/updates/ > race.txt 2>&1 || true
+          wait
+          for f in cover race; do
+            pass=$(grep -c -- '^--- PASS: TestTheProxySeesTheSameUserAgent' $f.txt || true)
+            fail=$(grep -c -- '^--- FAIL: TestTheProxySeesTheSameUserAgent' $f.txt || true)
+            echo "$f: TestTheProxySeesTheSameUserAgent passed $pass, failed $fail" | tee -a "$GITHUB_STEP_SUMMARY"
+            grep -A8 -- '--- FAIL' $f.txt || true
+            grep PROXYDIAG $f.txt | sort | uniq -c || true
+          done
+          ! grep -q -- '^--- FAIL' cover.txt race.txt
+
+  # Every test that attaches a disk image, as the macos job runs them
+  # (the whole suite at the same time).
+  volumes:
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      PKGS: ./internal/safedelete ./internal/modules/diskusage ./internal/modules/artifacts ./internal/modules/large
+      RUN: '^(TestAnArtifactOnAnotherVolume|TestAFolderWithAVolumeMountedInsideIsNotMovedToTheTrash|TestATreeOfOneVolumeDoesNotActOnAnotherMountedInItsPlace|TestAVolumeMountedAfterTheScanIsNoticedByTheEngine|TestAVolumeThatCannotRenameExclusivelyIsRefusedUpFront|TestAVolumeWithoutATrash|TestAnotherInstallationOnAVolume|TestAnotherVolume|TestDetachGetsPastABusyVolume|TestDetachReportsWhatIsNotBusy|TestJunkStillWorksOnAHomeOnAnotherVolume|TestResolveRefusesAFolderWithAVolumeMountedInside|TestTheInterfaceDoesNotMoveAFolderWithAVolumeInside|TestScanStaysOffAMountedVolume|TestRealMountPoint|TestOtherInstallationOnAVolume|TestTrashOnAVolumeRefusesItsOwnTrash|TestTrashOnlyOnFilesystemsThatRenameSafely|TestTrashRefusesWhatIsInTheTrashAlready|TestTrashRefusesAFolderWithARealVolumeInside|TestRestoreOnAnotherVolume|TestRestorePlanOnACaseSensitiveVolume|TestRestoreStaysOnTheVolumeOfTheEntry|TestLinkToAVolumeIsRemovedAsALink|TestVolumeTrash|TestVolumeWithoutExclusiveRenameHasNoTrash)$'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Runs
+        env:
+          BUSYDIAG_FILE: ${{ runner.temp }}/busy.txt
+        run: |
+          go test -count=1 -run XXX ./... >/dev/null
+          (go test -count=1 -timeout 30m $(go list ./... | grep -v -E '/safedelete$|/diskusage$|/artifacts$|/large$') >/dev/null 2>&1 || true) &
+          go test -count=6 -v -timeout 35m -run "$RUN" $PKGS > out.txt 2>&1 || true
+          wait
+          {
+            echo "| test | passed | failed |"
+            echo "|---|---|---|"
+            for t in $(grep -oE -- '^--- (PASS|FAIL): Test[A-Za-z]+' out.txt | awk '{print $3}' | sort -u); do
+              echo "| $t | $(grep -c -- "^--- PASS: $t " out.txt) | $(grep -c -- "^--- FAIL: $t " out.txt) |"
+            done
+            echo
+            echo "busy detaches seen: $(grep -c '^BUSYDIAG' "$BUSYDIAG_FILE" 2>/dev/null || echo 0)"
+            echo "test images left attached: $(hdiutil info | grep image-path | grep -c /Test || true)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          grep -B2 -A14 -- '--- FAIL' out.txt | head -200 || true
+          cat "$BUSYDIAG_FILE" 2>/dev/null || true
+          ! grep -q -- '^--- FAIL' out.txt

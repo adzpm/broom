@@ -146,7 +146,8 @@ func TestRealMountPoint(t *testing.T) {
 
 	t.Cleanup(func() {
 		// The test's context is already canceled during cleanup.
-		_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).Run()
+		out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
+		envtest.BusyDiag(t, "cleanup", out, err, true)
 	})
 
 	onVolume := filepath.Join(mount, "on-the-volume")

@@ -49,7 +49,8 @@ func volume(t *testing.T, f *fixture, fs string) (string, string) {
 
 	t.Cleanup(func() {
 		// The test's context is already canceled during cleanup.
-		_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).Run()
+		out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
+		envtest.BusyDiag(t, "cleanup", out, err, true)
 	})
 
 	return mount, image
@@ -63,6 +64,7 @@ func remount(t *testing.T, mount, image string, options ...string) {
 	ctx := context.Background()
 
 	out, err := exec.CommandContext(ctx, "/usr/bin/hdiutil", "detach", "-force", mount).CombinedOutput()
+	envtest.BusyDiag(t, "remount", out, err, true)
 	require.NoError(t, err, string(out))
 
 	args := append([]string{"attach", "-nobrowse", "-mountpoint", mount}, options...)
