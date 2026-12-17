@@ -144,6 +144,10 @@ type Screen struct {
 	snapFollow  bool
 	snaps       *snapFlow
 
+	// fromPage tells that the folder is measured again from the page of
+	// the volume, which is shown again when it is done.
+	fromPage bool
+
 	// The cursor's bands, gliding between rows: of the folder, and of
 	// the places to choose from.
 	band, pickBand ui.Glide
@@ -493,6 +497,11 @@ func (s *Screen) measureDone(msg measureDoneMsg) (ui.Screen, tea.Cmd) {
 
 	s.state = stateBrowse
 
+	// Measured again from the page of the volume: back on that page.
+	if s.fromPage {
+		s.state, s.fromPage = stateVolume, false
+	}
+
 	if msg.err != nil {
 		s.say(toneBad, i18n.T("diskusage.remeasure_failed", "error", i18n.Text(msg.err.Error())))
 
@@ -574,11 +583,26 @@ func (s *Screen) volumeKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 	case key.Matches(msg, s.keys.Back, s.keys.Volume):
 		s.state = stateBrowse
 	case key.Matches(msg, s.keys.Rescan):
-		// As in the list: the page may say that r asks macOS again.
-		return s, s.measureAgain()
+		return s, s.measurePage()
 	}
 
 	return s, nil
+}
+
+// measurePage measures the folder again from the page of the volume,
+// and asks macOS again about the volume, its snapshots included: the
+// page never shows a list read earlier.
+func (s *Screen) measurePage() tea.Cmd {
+	cmd := s.measure()
+	s.fromPage = true
+
+	if asked := s.q.renew(s.deps.Env); asked != nil {
+		s.sync()
+
+		cmd = tea.Batch(cmd, asked)
+	}
+
+	return cmd
 }
 
 // removable are the snapshots the page offers for removal: Time
@@ -611,8 +635,14 @@ func (s *Screen) offer(snap Snapshot) (bool, string) {
 		return false, ""
 	}
 
-	if s.deps.Config.Excludes(snap.Volume) {
+	if volumeExcluded(s.deps.Config, snap.Volume) {
 		return false, i18n.T("diskusage.snap_not_offered_excluded", "volume", core.Visible(snap.Volume))
+	}
+
+	// The other volumes could not be listed: whether tmutil would take
+	// a snapshot of theirs too is not known, and the plan would refuse.
+	if !s.space.OthersKnown {
+		return false, i18n.T("diskusage.snap_not_offered_unknown")
 	}
 
 	all := slices.Concat(s.space.Snapshots, s.space.Others)

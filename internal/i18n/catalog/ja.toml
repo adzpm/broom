@@ -1184,6 +1184,13 @@ snap_word_unchecked = "未確認"
 snap_partly = "あるスナップショットは、別のものが再確認で拒否される前に削除されました。「すべてか、何もしないか」は計画についてのもので、削除されたものは戻りません。"
 snap_not_offered_excluded = "対象外: {volume} は broom の設定で除外されています。"
 snap_not_offered_same = "対象外: tmutil は日付をマウント中のすべてのディスクで削除し、{volume} には同じ時点のスナップショットがあります。"
+snap_unchecked_count.other = "{count} 件は確認できませんでした（削除されたかもしれません）"
+snap_kept_count.other = "{count} 件は削除されませんでした"
+snap_let_finish = "tmutil は 5〜30 秒、長くて 10 分かかります。一度始まったら最後まで実行させます。止めても削除は止まりません。"
+snap_letting_finish = "停止中: 実行中のコマンドは最後まで実行させ、その後は何も実行しません。"
+snap_not_offered_unknown = "対象外: ほかのマウント中のボリュームを一覧にできなかったため、tmutil がほかも削除しないかは分かりません。"
+cli_running = "{command} を実行中です。5〜30 秒、長くて 10 分、最後まで実行させます。Ctrl-C では止まりません。"
+cli_let_finish = "tmutil はまだ実行中で、最後まで実行させます。その後は何も実行しません。"
 
 [data.diskusage]
 apfs = "APFS: 同じコンテナのボリュームは容量を共有するため、使用済みはそのすべてを数えます。削除可能な領域は、容量が必要なとき macOS が自動で解放する領域で、Finder は使用可能として数えます。"

@@ -1183,6 +1183,13 @@ snap_word_unchecked = "未检查"
 snap_partly = "一个快照已删除后，另一个在再次检查时被拒绝：“全部或全不”针对的是计划，已删除的不会回来。"
 snap_not_offered_excluded = "不提供：{volume} 在 broom 配置中被排除。"
 snap_not_offered_same = "不提供：tmutil 会在每个已装载的磁盘上删除同一日期，而 {volume} 有相同时刻的快照。"
+snap_unchecked_count.other = "{count} 个无法检查：可能已删除"
+snap_kept_count.other = "{count} 个未删除"
+snap_let_finish = "tmutil 需要 5 到 30 秒，最多十分钟。一旦开始就让它运行完：停止它也不会停止删除。"
+snap_letting_finish = "正在停止：正在运行的命令会运行完，之后不再运行任何命令。"
+snap_not_offered_unknown = "不提供：无法列出其他已装载的宗卷，因此不知道 tmutil 是否会删除更多。"
+cli_running = "正在运行 {command}：会让它运行完，5 到 30 秒，最多十分钟。Ctrl-C 不会停止它。"
+cli_let_finish = "tmutil 仍在运行，会让它运行完；之后不再运行任何命令。"
 
 [data.diskusage]
 apfs = "APFS：同一容器中的宗卷共享其空间，因此已用计入所有宗卷。可清除空间是需要空间时 macOS 自行释放的空间；访达把它计为可用。"

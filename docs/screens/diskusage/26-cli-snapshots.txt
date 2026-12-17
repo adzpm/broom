@@ -33,11 +33,13 @@ No Time Machine disk is set up.
 14 Dec 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local  on /System/Volumes/Data
   would run    tmutil deletelocalsnapshots 2026-12-14-100512
 
+Running tmutil deletelocalsnapshots 2026-12-14-100512: it is let finish, 5 to 30 seconds, at most ten minutes. Ctrl-C does not stop it.
+
 14 Dec 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local  on /System/Volumes/Data
   ran          tmutil deletelocalsnapshots 2026-12-14-100512
   removed      no longer listed: it is gone
 
-Free space on /System/Volumes/Data: 121 GB before, 121 GB after. macOS does not say what a snapshot held: the difference counts whatever else was written meanwhile, and APFS may give space back a little later.
+Free space on /System/Volumes/Data: 120 GB before, 120 GB after. macOS does not say what a snapshot held: the difference counts whatever else was written meanwhile, and APFS may give space back a little later.
 1 local snapshot removed for good. Log: ~/Library/Logs/broom/removals.jsonl
 
 $ broom undo
@@ -46,6 +48,6 @@ Configuration: none (~/Library/Application Support/broom/config.json does not ex
 Nothing to undo: broom has not moved anything to the Trash.
 
 1 local snapshot was removed for good: it did not go to the Trash, and nothing can bring it back.
-  2026-12-18 01:46:14  com.apple.TimeMachine.2026-12-14-100512.local  on /System/Volumes/Data
+  2026-12-18 02:21:44  com.apple.TimeMachine.2026-12-14-100512.local  on /System/Volumes/Data
 
 1 line of the log could not be read and was skipped.

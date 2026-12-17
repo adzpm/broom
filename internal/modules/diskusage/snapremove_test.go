@@ -375,7 +375,7 @@ func TestTheSealedSystemAndUpdatesAreOfferedByNoRoute(t *testing.T) {
 	}
 
 	s := &Screen{volKnown: true, vol: Volume{Type: apfsType, Mount: dataMount},
-		space: Space{SnapshotsKnown: true, Snapshots: listed}}
+		space: Space{SnapshotsKnown: true, Snapshots: listed, OthersKnown: true}}
 	for _, offered := range s.removable() {
 		assert.Contains(t, []string{tmOld, tmNew}, offered.Name)
 	}
@@ -736,6 +736,11 @@ func TestTheConfirmationSaysOnlyWhatBroomEstablishedOfABackup(t *testing.T) {
 				`<string>Backup</string></dict></array></dict></plist>`,
 			want: unknown,
 		},
+		"an empty list beside another key": {
+			out: `<plist version="1.0"><dict><key>Destinations</key><array/><key>Other</key>` +
+				`<string>x</string></dict></plist>`,
+			want: unknown,
+		},
 		"something else": {
 			out: `<plist version="1.0"><dict><key>Other</key><string>x</string></dict></plist>`, want: unknown,
 		},
@@ -842,14 +847,15 @@ func TestTheCountOfRemovedFollowsTheList(t *testing.T) {
 
 	// The list cannot be read again: neither removed nor kept.
 	out, err = run(t, func(m *fakeMac, _ string) (Output, error) {
-		m.listFail[systemMount] = errKilled
+		m.listFail[dataMount] = errKilled
 
 		return Output{}, nil
 	})
 	require.ErrorIs(t, err, ErrSnapshotsUnchecked)
 	assert.Contains(t, out,
 		"not checked  may have been removed: could not be checked, the snapshots could not be listed again")
-	assert.Contains(t, out, "No snapshot was removed.")
+	assert.Contains(t, out, "1 could not be checked: it may have been removed. Log:")
+	assert.NotContains(t, out, "No snapshot was removed")
 }
 
 // "All or none" is the plan's: once commands run, a later snapshot may
@@ -917,4 +923,122 @@ func TestTheCommandLineKeepsTheSnapshotsOfAnExcludedVolume(t *testing.T) {
 	require.ErrorIs(t, err, ErrSnapshotsRefused)
 	assert.Contains(t, buf.String(), "leave alone  2026-12-14-100512: excluded in the broom configuration")
 	assert.Empty(t, mac.asked)
+}
+
+// syncBuffer is a buffer written by more than one goroutine.
+type syncBuffer struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (b *syncBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+
+	return b.buf.Write(p)
+}
+
+func (b *syncBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+
+	return b.buf.String()
+}
+
+// The wait is said: before the command, that tmutil runs and is let
+// finish; on every signal that would stop broom, the same again.
+func TestTheCommandLineSaysTheWait(t *testing.T) {
+	signals := make(chan os.Signal, 1)
+
+	before := interrupts
+	interrupts = func() (<-chan os.Signal, func()) { return signals, func() {} }
+
+	t.Cleanup(func() { interrupts = before })
+
+	var out syncBuffer
+
+	const said = "tmutil is still running and is let finish; nothing runs after it."
+
+	mac := newFakeMac()
+	mac.answer = func(date string) (Output, error) {
+		for range 2 { // Ctrl-C, twice
+			n := strings.Count(out.String(), said)
+
+			signals <- os.Interrupt
+
+			require.Eventually(t, func() bool { return strings.Count(out.String(), said) > n }, time.Second, time.Millisecond)
+		}
+
+		mac.volumes[dataMount] = mac.volumes[dataMount][1:]
+
+		return Output{Stdout: "Deleted local snapshot '" + date + "'\n"}, nil
+	}
+
+	w := workOn(t, mac, config.Config{})
+
+	err := removeSnapshots(context.Background(), w, module.SnapshotRequest{
+		Env: w.env, Dates: []string{dateOld}, Yes: true, Out: &out,
+	})
+	require.NoError(t, err)
+
+	text := out.String()
+	assert.Contains(t, text, "Running tmutil deletelocalsnapshots "+dateOld+
+		": it is let finish, 5 to 30 seconds, at most ten minutes. Ctrl-C does not stop it.")
+	assert.Equal(t, 2, strings.Count(text, said), "said on each Ctrl-C:\n%s", text)
+	assert.Less(t, strings.Index(text, "Running tmutil"), strings.Index(text, said), "before the command")
+	assert.Contains(t, text, "1 local snapshot removed for good.")
+}
+
+// The free space is said of each volume a snapshot was removed from.
+func TestTheFreeSpaceIsSaidOfEachVolume(t *testing.T) {
+	const other = "com.apple.TimeMachine.2026-12-15-090000.local"
+
+	mac := newFakeMac()
+	mac.mounts = append(mac.mounts, Mount{On: external, From: "/dev/disk5s1", Type: apfsType})
+	mac.volumes[external] = [][2]string{{other, "UUID-EXT"}}
+
+	w := workOn(t, mac, config.Config{})
+	w.free = func(mount string) (int64, error) {
+		if mount == external {
+			return 2e9, nil
+		}
+
+		return 163e9, nil
+	}
+
+	var buf bytes.Buffer
+
+	err := removeSnapshots(context.Background(), w, module.SnapshotRequest{
+		Env: w.env, Dates: []string{dateOld, "2026-12-15-090000"}, Yes: true, Out: &buf,
+	})
+	require.NoError(t, err)
+
+	out := buf.String()
+	assert.Contains(t, out, "Free space on /System/Volumes/Data: 163 GB before, 163 GB after.")
+	assert.Contains(t, out, "Free space on /Volumes/Backup: 2.0 GB before, 2.0 GB after.")
+	assert.Contains(t, out, "2 local snapshots removed for good.")
+}
+
+// The rule of exclusions, exactly: a volume keeps its snapshots when
+// its own mount point is at or below an excluded path. An exclusion of
+// something inside a volume does not keep that volume's snapshots.
+func TestAVolumeKeepsItsSnapshotsWhenItsMountPointIsExcluded(t *testing.T) {
+	for exclusion, kept := range map[string]bool{
+		"/":                            true,
+		"/System":                      true,
+		"/System/Volumes/Data":         true,
+		"/System/Volumes/Data/Users":   false,
+		"/Users/test/Projects":         false,
+		"/System/Volumes/Data2":        false,
+		"/Volumes/Backup/Archive":      false,
+		"/System/Volumes/Data/../Data": true,
+	} {
+		got := volumeExcluded(config.Config{Exclude: []string{exclusion}}, dataMount)
+		assert.Equal(t, kept, got, exclusion)
+	}
+
+	// An external disk: the same rule.
+	assert.True(t, volumeExcluded(config.Config{Exclude: []string{external}}, external))
+	assert.True(t, volumeExcluded(config.Config{Exclude: []string{"/Volumes"}}, external))
+	assert.False(t, volumeExcluded(config.Config{Exclude: []string{external + "/Photos"}}, external))
 }

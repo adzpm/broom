@@ -699,3 +699,28 @@ func TestScreenLongConfirmationScrolls(t *testing.T) {
 	require.NoError(t, err)
 	assert.Empty(t, o.Runs[0].Restorable())
 }
+
+// The details of a snapshot whose command did not end well, or whose
+// outcome was never written, say that it may have been removed.
+func TestTheUndoScreenSaysASnapshotMayHaveBeenRemoved(t *testing.T) {
+	s := NewScreen(ui.Deps{Env: envtest.New(t)})
+
+	snap := safedelete.RemovedSnapshot{
+		Name: "com.apple.TimeMachine.2026-12-14-100512.local", Volume: "/System/Volumes/Data",
+		Command: []string{"tmutil", "deletelocalsnapshots", "2026-12-14-100512"},
+	}
+
+	text := func(snap safedelete.RemovedSnapshot) string {
+		return ansi.Strip(strings.Join(s.snapshotDetails(&snap), "\n"))
+	}
+
+	plain := text(snap)
+	assert.Contains(t, plain, "Local snapshot removed for good · cannot be restored")
+	assert.NotContains(t, plain, "may have been removed")
+
+	snap.Failed = true
+	assert.Contains(t, text(snap), "tmutil did not end well: it may have been removed")
+
+	snap.Failed, snap.Unfinished = false, true
+	assert.Contains(t, text(snap), "the outcome was not written: it may still be there")
+}

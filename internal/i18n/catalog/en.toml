@@ -1352,6 +1352,19 @@ snap_progress.other = "{done} of {count} snapshots"
 snap_done.one = "{count} local snapshot removed for good"
 snap_done.other = "{count} local snapshots removed for good"
 snap_none_removed = "no snapshot was removed"
+# With snap_done, joined by "; ": what could not be checked, and what
+# was not removed, after a removal of which one could not be checked.
+snap_unchecked_count.one = "{count} could not be checked: it may have been removed"
+snap_unchecked_count.other = "{count} could not be checked: they may have been removed"
+snap_kept_count.one = "{count} not removed"
+snap_kept_count.other = "{count} not removed"
+# While tmutil runs: in the interface, and once a stop is asked.
+snap_let_finish = "tmutil takes 5 to 30 seconds, at most ten minutes. Once started it is let finish: stopping it would not stop the removal."
+snap_letting_finish = "Stopping: the command that runs is let finish, and nothing runs after it."
+snap_not_offered_unknown = "Not offered: the other mounted volumes could not be listed, so whether tmutil would take more is not known."
+# On the command line, before each command, and on each Ctrl-C.
+cli_running = "Running {command}: it is let finish, 5 to 30 seconds, at most ten minutes. Ctrl-C does not stop it."
+cli_let_finish = "tmutil is still running and is let finish; nothing runs after it."
 snap_gone = "no longer listed: it is gone"
 snap_listed = "it is still listed"
 snap_still_listed = "tmutil reported success, but the snapshot is still listed"

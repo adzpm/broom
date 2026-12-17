@@ -66,9 +66,11 @@ func newSnapKeys() snapKeys {
 		// The answer that is taken without a word is no: enter goes
 		// back too.
 		Decline: key.NewBinding(key.WithKeys("n", "esc", "enter"), key.WithHelp("n/esc", i18n.T("keys.go_back"))),
-		Stop:    key.NewBinding(key.WithKeys("esc", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop"))),
-		Done:    key.NewBinding(key.WithKeys("enter", "esc"), key.WithHelp("enter", i18n.T("keys.back"))),
-		Back:    key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
+		// During a removal, esc, q and Ctrl-C all say that the command
+		// that runs is let finish, and stop what would come after it.
+		Stop: key.NewBinding(key.WithKeys("esc", "q", "ctrl+c"), key.WithHelp("esc", i18n.T("keys.stop"))),
+		Done: key.NewBinding(key.WithKeys("enter", "esc"), key.WithHelp("enter", i18n.T("keys.back"))),
+		Back: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", i18n.T("keys.back"))),
 
 		Up:       key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑/k", i18n.T("keys.scroll_up"))),
 		Down:     key.NewBinding(key.WithKeys("down", "j"), key.WithHelp("↓/j", i18n.T("keys.scroll_down"))),
@@ -121,6 +123,9 @@ type snapFlow struct {
 
 	listTop   int
 	scrollMax int
+	// letting tells that a stop was asked during the removal: the
+	// command that runs is let finish, and the screen says so.
+	letting bool
 }
 
 // snapshotWorkFor builds the work of a removal: a variable for tests.
@@ -275,8 +280,9 @@ func (f *snapFlow) key(msg tea.KeyPressMsg) tea.Cmd {
 	case snapWorking:
 		if key.Matches(msg, k.Stop) && f.cancel != nil {
 			// A command that has started is let finish; what would
-			// come after it does not run.
+			// come after it does not run. Said on the screen.
 			f.cancel()
+			f.letting = true
 		}
 	case snapSummary:
 		if key.Matches(msg, k.Done) {
@@ -486,15 +492,26 @@ func (f *snapFlow) viewWorking() []string {
 
 	const share = 2 // the bar takes half the width
 
-	return []string{
+	lines := make([]string, 0, 12) //nolint:mnd // the lines of progress and the note
+	lines = append(lines,
 		"",
-		margin + f.spin.View() + " " + th.Heading(i18n.T("diskusage.snap_working")),
+		margin+f.spin.View()+" "+th.Heading(i18n.T("diskusage.snap_working")),
 		"",
-		margin + th.Lane(max(f.textWidth()/share, 1), fraction),
-		margin + th.Muted.Render(i18n.N("diskusage.snap_progress", total, "done", done)),
+		margin+th.Lane(max(f.textWidth()/share, 1), fraction),
+		margin+th.Muted.Render(i18n.N("diskusage.snap_progress", total, "done", done)),
 		"",
-		margin + th.Muted.Render(current),
+		margin+th.Muted.Render(current),
+		"",
+	)
+
+	// tmutil takes 5 to 30 s, at most ten minutes, and is let finish:
+	// said all along, and more firmly once a stop was asked.
+	note, style := i18n.T("diskusage.snap_let_finish"), th.Muted
+	if f.letting {
+		note, style = i18n.T("diskusage.snap_letting_finish"), th.Warn
 	}
+
+	return append(lines, f.wrapped(note, f.textWidth(), style.Render)...)
 }
 
 // resultLines say what became of one snapshot: the command that ran,
@@ -551,10 +568,10 @@ func (f *snapFlow) viewSummary() []string {
 
 	c := countResults(f.outcome)
 
-	head := th.Heading(i18n.T("flow.done")) + th.Muted.Render(" · ") + th.Accent.Render(snapDone(c.removed))
+	head := th.Heading(i18n.T("flow.done")) + th.Muted.Render(" · ") + th.Accent.Render(c.sentence())
 	if c.failed+c.unchecked > 0 {
 		head = th.Label(i18n.T("flow.done_with_problems"), th.Warn) + th.Muted.Render(" · ") +
-			th.Accent.Render(snapDone(c.removed))
+			th.Accent.Render(c.sentence())
 	}
 
 	var free []string

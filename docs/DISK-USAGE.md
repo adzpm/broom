@@ -11,7 +11,7 @@ Measuring a home folder of two million entries takes about ten seconds.
 | `enter` `→` `l` | open the folder |
 | `⌫` `←` `h` | go up a folder |
 | `s` | sort by size, name or number of items |
-| `r` | measure the current folder again |
+| `r` | measure the current folder again; on the volume page, ask macOS about the volume and its snapshots again too |
 | `t` | move the entry to the Trash (lists it and asks first) |
 | `o` | measure another location |
 | `v` | the volume: free and purgeable space, local snapshots |
@@ -189,10 +189,14 @@ What is offered, and how it goes:
   `com.apple.TimeMachine.<date>.local`, on the volume the page shows. The
   sealed system of macOS, the snapshots of macOS updates and those of
   other applications are listed and never offered, by any route.
-- Exclusions hold here too: the snapshots of a volume whose mount point
-  is at or below a path the configuration excludes are listed, cannot be
-  selected, and the page says why; the command line refuses them with
-  "excluded in the broom configuration".
+- Exclusions hold here too, by one rule: the snapshots of a volume are
+  kept when the volume's own mount point is at or below a path the
+  configuration excludes (for the startup disk: `/`,
+  `/System/Volumes/Data`, or a folder above it such as `/System`). They
+  are listed, cannot be selected, and the page says why; the command
+  line refuses them with "excluded in the broom configuration". An
+  exclusion of something inside a volume (`~/Projects`,
+  `/Volumes/Backup/Photos`) does not keep that volume's snapshots.
 - One command per snapshot: `tmutil deletelocalsnapshots <date>`, the
   date exactly as in the name. Never `tmutil thinlocalsnapshots` (it
   picks the snapshots itself), never a mount point (it takes every
@@ -225,18 +229,25 @@ What is offered, and how it goes:
   `delete-snapshot`); a command that cannot be written does not run, and
   none runs after it. An outcome that cannot be written is said.
 - A command that has started is let finish. The snapshot is gone a
-  second or two after tmutil starts, while tmutil takes 5 to 10 s to
+  second or two after tmutil starts, while tmutil takes 5 to 30 s to
   return, so a tmutil stopped half way has usually removed it. tmutil
   runs in a process group of its own, which the Ctrl-C of the terminal
-  does not reach; stopping broom stops what would come after it; and
-  broom waits for it up to ten minutes, then leaves it running rather
-  than stop it.
-- Afterwards the snapshots are listed again, and what became of each is
-  what the list says, whatever tmutil answered: one no longer listed is
-  removed (with what tmutil said, if it failed); one still listed is
-  not; one whose list could not be read again, or whose disk is no
-  longer mounted, "may have been removed: could not be checked", and is
-  counted as neither.
+  does not reach; Ctrl-C, SIGTERM and a closed terminal (SIGHUP) stop
+  what would come after it, and broom waits for the outcome and writes
+  it; and broom waits for tmutil up to ten minutes, then leaves it
+  running rather than stop it. The wait is said: the command line
+  prints, before each command, that it runs and is let finish, and again
+  on every Ctrl-C; in the interface the page of the removal says it, and
+  `esc`, `q` and Ctrl-C say that the command is being let finish.
+- Afterwards the snapshots are listed again, the volume of each alone
+  (another disk attached or ejected meanwhile does not hide the answer),
+  and what became of each is what the list says, whatever tmutil
+  answered: one no longer listed is removed (with what tmutil said, if
+  it failed); one still listed is not; one whose volume could not be
+  listed again, or whose disk is no longer mounted, "may have been
+  removed: could not be checked", and is counted as neither. The last
+  line says all three counts: it never says that none was removed while
+  one could not be checked.
 - "If one cannot go, none is removed" holds for the plan. Once commands
   run, a later snapshot may be refused at its second look after an
   earlier one went; the summary says so.

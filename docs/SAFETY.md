@@ -151,7 +151,8 @@ command is:
   mount point and no thinning ever reaches it;
 - tmutil takes the date on every mounted disk, so a date any other
   mounted volume has a snapshot of is refused, whatever its UUID;
-- a volume at or below an excluded path keeps its snapshots;
+- a volume whose own mount point is at or below an excluded path keeps
+  its snapshots (an exclusion inside a volume does not);
 - right before each command broom looks again: still listed, still Time
   Machine's, no backup running, nothing restoring from Time Machine, not
   mounted; what cannot be read keeps the snapshot;

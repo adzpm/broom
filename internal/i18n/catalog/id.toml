@@ -1183,6 +1183,13 @@ snap_word_unchecked = "belum diperiksa"
 snap_partly = "Satu snapshot terhapus sebelum yang lain ditolak saat diperiksa lagi: semua atau tidak sama sekali berlaku untuk rencana, dan yang terhapus tetap hilang."
 snap_not_offered_excluded = "Tidak ditawarkan: {volume} dikecualikan di konfigurasi broom."
 snap_not_offered_same = "Tidak ditawarkan: tmutil menghapus satu tanggal di setiap disk yang terpasang, dan {volume} punya snapshot dari momen yang sama."
+snap_unchecked_count.other = "{count} tidak bisa diperiksa: mungkin sudah dihapus"
+snap_kept_count.other = "{count} tidak dihapus"
+snap_let_finish = "tmutil butuh 5 sampai 30 detik, paling lama sepuluh menit. Setelah dimulai, ia dibiarkan selesai: menghentikannya tidak menghentikan penghapusan."
+snap_letting_finish = "Menghentikan: perintah yang berjalan dibiarkan selesai, dan tidak ada yang berjalan sesudahnya."
+snap_not_offered_unknown = "Tidak ditawarkan: volume terpasang lainnya tidak bisa didaftar, jadi tidak diketahui apakah tmutil akan menghapus lebih banyak."
+cli_running = "Menjalankan {command}: dibiarkan selesai, 5 sampai 30 detik, paling lama sepuluh menit. Ctrl-C tidak menghentikannya."
+cli_let_finish = "tmutil masih berjalan dan dibiarkan selesai; tidak ada yang berjalan sesudahnya."
 
 [data.diskusage]
 apfs = "APFS: volume dalam satu kontainer berbagi ruangnya, jadi terpakai menghitung semuanya. Ruang yang dapat dibersihkan adalah yang dibebaskan macOS sendiri saat ruang dibutuhkan; Finder menghitungnya sebagai tersedia."

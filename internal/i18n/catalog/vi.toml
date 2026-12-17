@@ -1183,6 +1183,13 @@ snap_word_unchecked = "chưa kiểm tra"
 snap_partly = "Một ảnh chụp nhanh đã bị xóa trước khi một cái khác bị từ chối khi xem lại: tất cả hoặc không áp dụng cho kế hoạch, và cái đã xóa không quay lại."
 snap_not_offered_excluded = "Không đề xuất: {volume} bị loại trừ trong cấu hình broom."
 snap_not_offered_same = "Không đề xuất: tmutil xóa một ngày trên mọi đĩa được gắn, và {volume} có ảnh chụp nhanh của cùng thời điểm."
+snap_unchecked_count.other = "{count} không kiểm tra được: có thể đã bị xóa"
+snap_kept_count.other = "{count} không bị xóa"
+snap_let_finish = "tmutil mất 5 đến 30 giây, tối đa mười phút. Đã bắt đầu thì được để chạy xong: dừng nó cũng không dừng được việc xóa."
+snap_letting_finish = "Đang dừng: lệnh đang chạy được để chạy xong, và sau đó không chạy gì nữa."
+snap_not_offered_unknown = "Không đề xuất: không liệt kê được các ổ đĩa đang gắn khác, nên không biết tmutil có xóa thêm không."
+cli_running = "Đang chạy {command}: được để chạy xong, 5 đến 30 giây, tối đa mười phút. Ctrl-C không dừng được."
+cli_let_finish = "tmutil vẫn đang chạy và được để chạy xong; sau đó không chạy gì nữa."
 
 [data.diskusage]
 apfs = "APFS: các ổ đĩa của một container dùng chung dung lượng của nó, nên đã dùng tính tất cả. Dung lượng có thể xóa là phần macOS tự giải phóng khi cần chỗ; Finder tính nó là khả dụng."

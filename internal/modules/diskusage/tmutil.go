@@ -89,11 +89,12 @@ func (systemRemover) DeleteSnapshot(ctx context.Context, date string) (Output, e
 	stdout, stderr := &capped{limit: messageLimit}, &capped{limit: messageLimit}
 
 	// A context that is never canceled: once started, nothing of broom
-	// stops it. The snapshot
-	// is gone a second or two after tmutil starts, while tmutil takes 5
-	// to 10 s to return; stopped in between, it has removed the snapshot
-	// all the same, and nobody would be told. In a process group of its
-	// own, the Ctrl-C of the terminal does not reach it either.
+	// stops it. The snapshot is gone a second or two after tmutil
+	// starts, while tmutil takes 5 to 30 s to return; stopped in
+	// between, it has removed the snapshot all the same, and nobody
+	// would be told. In a process group of its own, the Ctrl-C of the
+	// terminal does not reach it either. The check of the engine holds
+	// all three: the context, the process group and the wait.
 	//nolint:gosec // a fixed program and verb; the one variable argument is a date checked above
 	cmd := exec.CommandContext(context.WithoutCancel(ctx), tmutilPath, "deletelocalsnapshots", date)
 	cmd.Stdout, cmd.Stderr = stdout, stderr

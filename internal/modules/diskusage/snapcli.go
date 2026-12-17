@@ -6,7 +6,11 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
+	"os/signal"
 	"strings"
+	"sync"
+	"syscall"
 	"unicode/utf8"
 
 	"github.com/adzpm/broom/internal/core"
@@ -91,7 +95,57 @@ func removeSnapshots(ctx context.Context, w snapshotWork, req module.SnapshotReq
 
 	fmt.Fprintln(out)
 
-	return printOutcome(out, req, w.Execute(ctx, todo, journal, nil))
+	return printOutcome(out, req, executeSaid(ctx, w, todo, journal, out))
+}
+
+// interrupts delivers the signals that would stop broom while commands
+// run: a variable for tests.
+var interrupts = func() (<-chan os.Signal, func()) {
+	ch := make(chan os.Signal, 1)
+	signal.Notify(ch, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
+
+	return ch, func() { signal.Stop(ch) }
+}
+
+// executeSaid runs the commands and says what the wait is: before each
+// command that it runs and is let finish, and again each time a signal
+// asks to stop, instead of nothing.
+func executeSaid(ctx context.Context, w snapshotWork, todo []SnapPlan, journal Journal, out io.Writer) SnapOutcome {
+	var mu sync.Mutex
+
+	say := func(text string) {
+		mu.Lock()
+		defer mu.Unlock()
+
+		fmt.Fprintln(out, text)
+	}
+
+	signals, stop := interrupts()
+	defer stop()
+
+	done := make(chan struct{})
+	defer close(done)
+
+	go func() {
+		for {
+			select {
+			case <-done:
+				return
+			case <-signals:
+				say(i18n.T("diskusage.cli_let_finish"))
+			}
+		}
+	}()
+
+	w.starting = func(p SnapPlan) {
+		say(i18n.T("diskusage.cli_running", "command", core.OneLine(p.String())))
+	}
+
+	outcome := w.Execute(ctx, todo, journal, nil)
+
+	say("")
+
+	return outcome
 }
 
 // printOutcome says what became of each snapshot, the free space
@@ -114,7 +168,7 @@ func printOutcome(out io.Writer, req module.SnapshotRequest, outcome SnapOutcome
 		fmt.Fprintln(out, line)
 	}
 
-	fmt.Fprintln(out, i18n.T("diskusage.cli_done", "done", capitalFirst(snapDone(c.removed)),
+	fmt.Fprintln(out, i18n.T("diskusage.cli_done", "done", capitalFirst(c.sentence()),
 		"log", core.Visible(req.Env.Tilde(safedelete.LogPath(req.Env)))))
 
 	switch {
@@ -360,6 +414,30 @@ func resultCore(r SnapResult) (string, string) {
 // be read again is not counted, as removed or as kept.
 func snapRemoved(r SnapResult) bool {
 	return r.Ran && r.GoneKnown && r.Gone
+}
+
+// sentence sums up a removal from all three counts: what was removed,
+// what could not be checked, and what was not removed. With one that
+// could not be checked, it never says that none was removed: nobody
+// established that.
+func (c resultCount) sentence() string {
+	if c.unchecked == 0 {
+		return snapDone(c.removed)
+	}
+
+	parts := make([]string, 0, 3) //nolint:mnd // the three counts
+
+	if c.removed > 0 {
+		parts = append(parts, i18n.N("diskusage.snap_done", c.removed))
+	}
+
+	parts = append(parts, i18n.N("diskusage.snap_unchecked_count", c.unchecked))
+
+	if c.failed > 0 {
+		parts = append(parts, i18n.N("diskusage.snap_kept_count", c.failed))
+	}
+
+	return strings.Join(parts, "; ")
 }
 
 // snapDone says how many snapshots were removed.

@@ -1,6 +1,7 @@
 package diskusage
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"strings"
@@ -12,8 +13,10 @@ import (
 
 	"github.com/adzpm/broom/internal/config"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/env/envtest"
 	"github.com/adzpm/broom/internal/history"
 	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/ui"
 )
 
 // withRemovableFixture gives the sandbox two Time Machine snapshots,
@@ -203,4 +206,72 @@ func TestThePageOffersNoBoxItWouldThenRefuse(t *testing.T) {
 			assert.Nil(t, x.s.snaps, "nothing to remove")
 		})
 	}
+}
+
+// During a removal, esc, q and Ctrl-C say that the command that runs is
+// let finish, and stop what would come after it.
+func TestTheInterfaceSaysTheCommandIsLetFinish(t *testing.T) {
+	for _, k := range []string{"esc", "q", "ctrl+c"} {
+		ctx, cancel := context.WithCancel(context.Background())
+		f := &snapFlow{
+			deps: ui.Deps{Env: envtest.New(t)}, theme: ui.NewTheme(true), keys: newSnapKeys(),
+			state: snapWorking, progress: &snapProgress{}, cancel: cancel,
+		}
+		f.progress.set(0, 1, "")
+
+		view := flat(ansi.Strip(f.View(80, 24)))
+		assert.Contains(t, view, "Once started it is let finish", k)
+
+		f.Update(press(k))
+
+		view = flat(ansi.Strip(f.View(80, 24)))
+		assert.Contains(t, view, "Stopping: the command that runs is let finish, and nothing runs after it.", k)
+		require.Error(t, ctx.Err(), "what would come after it is stopped: %s", k)
+		assert.Equal(t, snapWorking, f.state, "the screen waits for the command: %s", k)
+	}
+}
+
+// When the other mounted volumes could not be listed, the page offers no
+// box the plan would then refuse, and says why.
+func TestThePageOffersNothingWhenTheOtherVolumesAreNotKnown(t *testing.T) {
+	mac := newFakeMac()
+	w := workOn(t, mac, config.Config{})
+	listed := snapshotsOfMac(t, w)
+
+	s := &Screen{
+		deps: ui.Deps{Env: w.env}, volKnown: true, vol: Volume{Type: apfsType, Mount: dataMount},
+		space: Space{SnapshotsKnown: true, Snapshots: listed, OthersKnown: false}, snapChecked: map[string]bool{},
+	}
+
+	assert.Empty(t, s.removable())
+
+	ok, why := s.offer(named(t, listed, tmOld))
+	assert.False(t, ok)
+	assert.Equal(t, "Not offered: the other mounted volumes could not be listed, so whether tmutil would take "+
+		"more is not known.", why)
+
+	s.space.OthersKnown = true
+	assert.Len(t, s.removable(), 2)
+}
+
+// r on the volume page asks macOS again for the snapshots as well: a
+// snapshot removed meanwhile by something else is no longer shown.
+func TestRAsksMacOSAgainOnTheVolumePage(t *testing.T) {
+	onVolume(t, apfs, nil)
+
+	x := newScreenFixture(t, config.Config{})
+	withRemovableFixture(t, x.env, false)
+	x.open()
+	x.keys("v")
+	require.Contains(t, x.page(), "14 Dec 2026 11:05")
+
+	// Something else removes it.
+	data := fmt.Sprintf(`{"capacities": %q, "snapshots": %q, "system_snapshots": %q, "backup_status": %q}`,
+		recordedCapacities, listing(snapshotItem(tmOld, "U1", true)), listing(snapshotItem(sealed, "U4", false)),
+		statusPlist(false))
+	require.NoError(t, os.WriteFile(x.env.SysPath(VolumeFile), []byte(data), 0o600))
+
+	x.run(x.keys("r"))
+	assert.NotContains(t, x.page(), "14 Dec 2026 11:05")
+	assert.Contains(t, x.page(), "14 Dec 2026 10:05")
 }

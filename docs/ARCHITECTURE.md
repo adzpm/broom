@@ -1064,8 +1064,10 @@ a launchctl command, in the disk usage module (`snapremove.go`):
   (an `asr` copy has the names and UUIDs of its source). The page asks
   the same of every mounted volume (`Space.Others`) and offers no box it
   would then refuse.
-- **Exclusions hold.** A volume at or below an excluded path keeps its
-  snapshots, on the page and on the command line.
+- **Exclusions hold.** A volume whose own mount point is at or below an
+  excluded path keeps its snapshots, on the page and on the command line
+  (`volumeExcluded`); an exclusion inside a volume does not. Where the
+  other volumes could not be listed, the page offers nothing either.
 - **Looked at twice.** When the confirmation is made and again right
   before each command: still listed (same name, volume and UUID), still
   Time Machine's, the rule on and the configuration read in full, no
@@ -1079,13 +1081,19 @@ a launchctl command, in the disk usage module (`snapremove.go`):
   start cannot be written does not run, and none runs after it; an
   outcome that cannot be written is said.
 - **Let finish.** The snapshot is gone a second or two after tmutil
-  starts; tmutil returns 5 to 10 s later. So once started it is never
+  starts; tmutil returns 5 to 30 s later. So once started it is never
   stopped: no cancelable context, a process group of its own (the
   terminal's Ctrl-C goes to broom's group only), and broom waits up to
-  ten minutes, then leaves it running and reports from the list.
+  ten minutes, then leaves it running and reports from the list. The
+  check of the engine holds all three in `tmutil.go` (`letFinish`:
+  `context.WithoutCancel` at the call, `SysProcAttr{Setpgid: true}`,
+  `time.After` of a constant of at least ten minutes, no `Kill` or
+  `Signal`). broom handles SIGINT, SIGTERM and SIGHUP alike, so the
+  outcome is written; the wait is said on both routes.
 - **What is gone is what is no longer listed.** After the commands the
-  snapshots are listed again, and that, not tmutil's exit status, is the
-  outcome: gone, still listed, or not checked (the list could not be
+  snapshots of each one's own volume are listed again (before them,
+  every mounted volume must answer), and that, not tmutil's exit status,
+  is the outcome: gone, still listed, or not checked (the list could not be
   read, or the disk is no longer mounted), which counts as neither. The
   free space of each volume is measured before and after and reported
   as such, never as what a snapshot held: macOS does not say that.

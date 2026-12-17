@@ -27,7 +27,9 @@ func main() {
 
 	// An interrupt cancels the context: a running clean finishes the
 	// entry in hand, logs the rest as canceled, and stops.
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	// A closed terminal (SIGHUP) is handled as Ctrl-C and SIGTERM are:
+	// what runs is let finish and its outcome written.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 
 	err := root.Run(ctx, os.Args)
 

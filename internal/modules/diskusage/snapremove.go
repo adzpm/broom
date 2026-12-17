@@ -155,6 +155,9 @@ type snapshotWork struct {
 	loc *time.Location
 	// free measures the free space of a volume: a variable for tests.
 	free func(mount string) (int64, error)
+	// starting, when set, is told right before a command runs, once it
+	// is logged.
+	starting func(p SnapPlan)
 }
 
 // newSnapshotWork works on the real machine, or inside a sandbox on
@@ -306,6 +309,21 @@ func checkInUse(date string, sv survey) error {
 	return nil
 }
 
+// volumeExcluded reports whether the configuration keeps the snapshots
+// of the volume mounted at mount: its own mount point is at or below an
+// excluded path (for the startup disk, / or /System/Volumes/Data). An
+// exclusion of something inside a volume does not keep its snapshots.
+func volumeExcluded(cfg config.Config, mount string) bool {
+	for _, ex := range cfg.Exclude {
+		ex = filepath.Clean(ex)
+		if mount == ex || ex == "/" || strings.HasPrefix(mount, ex+"/") {
+			return true
+		}
+	}
+
+	return false
+}
+
 // find returns the snapshot of the same name on the same volume.
 func find(all []Snapshot, s Snapshot) (Snapshot, bool) {
 	for _, other := range all {
@@ -411,7 +429,7 @@ func (w snapshotWork) checkWhose(s Snapshot, sv survey) error {
 		return errSnapshotConfig
 	case !Removable(s) || !tmDate(date):
 		return errNotTimeMachine
-	case w.cfg.Excludes(s.Volume):
+	case volumeExcluded(w.cfg, s.Volume):
 		return errExcluded
 	case sv.listErr != nil:
 		return fmt.Errorf("%w: %w", errNotListed, sv.listErr)
@@ -546,6 +564,10 @@ func (w snapshotWork) removeOne(ctx context.Context, p SnapPlan, journal Journal
 
 	res.Ran = true
 
+	if w.starting != nil {
+		w.starting(p)
+	}
+
 	// Started, the command is let finish, whatever stops the run: a
 	// tmutil stopped half way has usually removed the snapshot already.
 	// What became of it, the list read afterwards says.
@@ -593,28 +615,59 @@ func (w snapshotWork) afterwards(ctx context.Context, out *SnapOutcome) {
 	ctx, cancel := context.WithTimeout(ctx, toolTimeout)
 	defer cancel()
 
-	mounts, err := w.watch.Mounts()
-
-	var all []Snapshot
-	if err == nil {
-		all, err = w.listAll(ctx, mounts)
-	}
+	// Whether a snapshot is gone is a question about its own volume:
+	// only that volume is asked. Another disk being attached or ejected
+	// meanwhile does not hide a known outcome.
+	mounts, mountErr := w.watch.Mounts()
+	lists := make(map[string][]Snapshot)
+	listErr := make(map[string]error)
 
 	for i := range out.Results {
 		r := &out.Results[i]
+		vol := r.Plan.Snapshot.Volume
 
 		switch {
 		case !r.Ran:
-		case err != nil:
+			continue
+		case mountErr != nil:
 			r.Unchecked = errListUnread
-		case !mountedAt(mounts, r.Plan.Snapshot.Volume):
+
+			continue
+		case !mountedAt(mounts, vol):
 			// A disk pulled out lists nothing: that is not "gone".
 			r.Unchecked = errVolumeGone
-		default:
-			_, listed := find(all, r.Plan.Snapshot)
-			r.Gone, r.GoneKnown = !listed, true
+
+			continue
 		}
+
+		if _, asked := lists[vol]; !asked && listErr[vol] == nil {
+			lists[vol], listErr[vol] = w.listVolume(ctx, vol)
+		}
+
+		if listErr[vol] != nil {
+			r.Unchecked = errListUnread
+
+			continue
+		}
+
+		_, listed := find(lists[vol], r.Plan.Snapshot)
+		r.Gone, r.GoneKnown = !listed, true
 	}
+}
+
+// listVolume lists the snapshots of one mounted volume.
+func (w snapshotWork) listVolume(ctx context.Context, on string) ([]Snapshot, error) {
+	out, err := w.tools.Snapshots(ctx, on)
+	if err != nil {
+		return nil, err
+	}
+
+	list, err := parseSnapshots(out, on, w.loc)
+	if list == nil && err == nil {
+		list = []Snapshot{}
+	}
+
+	return list, err
 }
 
 // mountedAt reports whether an APFS volume is mounted at on.
