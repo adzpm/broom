@@ -189,7 +189,7 @@ func (s *Screen) Keys() [][]key.Binding {
 	case s.state == stateScanning:
 		return [][]key.Binding{{k.Stop}}
 	case s.state == stateVolume:
-		return [][]key.Binding{{k.Back}, {k.Up, k.Down}}
+		return [][]key.Binding{{k.Back}, {k.Up, k.Down}, {k.Rescan}}
 	case s.width >= wideKeys:
 		// Room for the key of the volume page in the line of keys too.
 		return [][]key.Binding{
@@ -383,7 +383,7 @@ func (s *Screen) begin() context.Context {
 	ctx, cancel := context.WithCancel(context.Background())
 
 	s.cancel = cancel
-	s.run++
+	s.run = number()
 	s.state = stateScanning
 	s.progress = &Progress{}
 	s.started = s.deps.Env.Now()
@@ -448,7 +448,7 @@ func (s *Screen) key(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 	case stateScanning:
 		if key.Matches(msg, s.keys.Stop) {
 			s.cancel()
-			s.run++
+			s.run = number()
 
 			switch {
 			case s.again != nil:
@@ -482,6 +482,9 @@ func (s *Screen) volumeKey(msg tea.KeyPressMsg) (ui.Screen, tea.Cmd) {
 		s.pageTop++
 	case key.Matches(msg, s.keys.Back, s.keys.Volume):
 		s.state = stateBrowse
+	case key.Matches(msg, s.keys.Rescan):
+		// As in the list: the page may say that r asks macOS again.
+		return s, s.measureAgain()
 	}
 
 	return s, nil

@@ -2,6 +2,7 @@ package diskusage
 
 import (
 	"context"
+	"sync/atomic"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -50,7 +51,6 @@ import (
 // result on screen is asking, and an answer is only ever shown for the
 // place it was asked about.
 type questions struct {
-	seq         int
 	shown, next *question
 	// ask starts a question: a variable for the tests.
 	ask func(ctx context.Context, e env.Env, path string) Space
@@ -81,6 +81,16 @@ type volumeMsg struct {
 	space Space
 }
 
+// numbers counts the measures and the questions of every disk usage
+// view the program opens. The shell hands a message to whatever screen
+// is open when it comes, so the answer to a question, or the end of a
+// measure, of a view that was closed can reach the next one: a number
+// is never used twice, so it is never taken for that view's own.
+var numbers atomic.Int64
+
+// number is a number no measure or question has had.
+func number() int { return int(numbers.Add(1)) }
+
 // whyStopped says why a place has no answer: the question was given up
 // for another place, and can be asked again.
 const whyStopped = "not asked to the end: another place was measured meanwhile; r asks again"
@@ -102,8 +112,7 @@ func askVolume(ctx context.Context, e env.Env, path string) Space {
 func (q *questions) newQuestion(e env.Env, path string) (*question, tea.Cmd) {
 	ctx, cancel := context.WithCancel(context.Background())
 
-	q.seq++
-	one := &question{id: q.seq, path: path, cancel: cancel, state: asking, space: Space{Asking: true}}
+	one := &question{id: number(), path: path, cancel: cancel, state: asking, space: Space{Asking: true}}
 
 	ask := q.ask
 	if ask == nil {

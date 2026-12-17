@@ -461,7 +461,7 @@ func TestScreenKeysDescribeEachState(t *testing.T) {
 		[]string{"open folder", "up a folder", "move to Trash", "sort", "volume", "measure again", "other location"})
 
 	x.keys("v")
-	assert.Equal(t, []string{"back", "up", "down"}, names())
+	assert.Equal(t, []string{"back", "up", "down", "measure again"}, names())
 	x.keys("esc")
 	assert.False(t, x.s.Capturing())
 

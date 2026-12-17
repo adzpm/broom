@@ -271,3 +271,24 @@ func TestTheVolumePageIsFoundFromTheScreen(t *testing.T) {
 	assert.Contains(t, first(), "v", "the line of keys of a wide terminal has it")
 	assert.Contains(t, first(), "⌫")
 }
+
+// From the third review of pull request 47: the volume page may say
+// that r asks again, so r does there what it does in the list.
+func TestRAsksAgainFromTheVolumePage(t *testing.T) {
+	onVolume(t, apfs, nil)
+	inspectByCtx(t, 2_000_000_000)
+
+	x := newScreenFixture(t, config.Config{})
+	done, _ := split(t, x.s.Init())
+	x.s.Update(done)
+
+	x.keys("o", "down")
+	split(t, x.keys("enter"))
+	x.keys("esc", "v")
+	require.Equal(t, stateVolume, x.s.state)
+	assert.Contains(t, x.view(), "r asks again")
+
+	x.run(x.keys("r"))
+	assert.Contains(t, x.view(), "2.0 GB purgeable")
+	assert.False(t, x.s.Working())
+}
