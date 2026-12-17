@@ -158,6 +158,13 @@ func TestNoTextFromOutsideReachesTheTerminal(t *testing.T) {
 			`"version":"9.0\u001b[2J","minimumOsVersion":"99\u001b]0;owned\u0007\nFORGED","trackId":42}]}`),
 	}}
 
+	// The feed's server sends the request on, with hosts in its Location
+	// headers that a terminal would turn or take for a control.
+	web.locations = map[string][]string{feedURL: {
+		"https://evil%E2%80%AEmoc.example.com/next", "https://a\u0085b.example.com/next",
+		"https://c%C2%9Bd.example.com/next",
+	}}
+
 	apps := []App{
 		{
 			Path: e.SysPath("Applications", "Editor.app"), Name: "Ed" + esc + "\u202eitor" + forged,

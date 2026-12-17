@@ -994,21 +994,34 @@ goes online, and nothing goes online on start, in the background, or in
   and in a sandbox `<sandbox>/updates.json`, which stands for the servers
   (an answer from a file, or an error by name) and for the Mac (version of
   macOS, processor, App Store country). Inside a test binary the real one
-  reaches loopback addresses and nothing else (`ErrTestGuard`): its tests
-  (`web_test.go`) run it against a TLS server of their own, and fail when
-  the user agent, the limit of an answer, the lack of a cookie jar, the
-  verification of certificates or the rules of redirects change. Raw
-  sockets of `unix` and `syscall` are refused by the same test.
+  resolves only `localhost` and connects only to loopback addresses
+  (`ErrTestGuard`): its tests (`web_test.go`) run it against a TLS server
+  of their own, through a resolver and a network of their own where they
+  need other addresses, and fail when the user agent (to the server and
+  to a proxy), the limit of an answer, the lack of a cookie jar, the
+  verification of certificates, the closing of connections or the rules
+  of redirects change. Raw sockets of `unix` and `syscall` (by name, by
+  their `SYS_` numbers, or behind a dot import) are refused by the same
+  test.
 - **What a request carries.** A `GET` of the address and nothing about
   the user: the user agent `broom`, no cookie jar, no referrer (Go's
   client adds one on a redirect; `redirect` takes it off). HTTPS only, for
-  the address and for every redirect, at most three of them, never from a
-  public server to a local address (loopback, private, link-local; a
-  feed whose own address is local is the application's choice);
-  certificates are verified by Go as usual, and nothing turns that off.
+  the address and for every redirect, at most three of them. Each request
+  has a transport of its own, closed when it is done, and every
+  connection goes through `web.dial`, which resolves the name once and
+  judges the address it is about to connect to: once a request followed a
+  redirect, and its first connection went to a public address, it
+  connects to no loopback, private, unique-local, link-local, unspecified
+  or carrier-grade NAT address (IPv4-mapped forms included). No lookup is
+  made apart from the connection, so DNS answers that change between two
+  lookups change nothing. A feed whose own address is local is the
+  application's choice. Through a proxy every connection is to the
+  proxy, and this says nothing about where the request leads.
+  Certificates are verified by Go as usual, and nothing turns that off.
   The proxy is the environment's (`http.ProxyFromEnvironment`, Go's
   default), and sees the user agent `broom` on `CONNECT` too. The servers
-  a request was sent on to are counted with those asked.
+  a request was sent on to are counted with those asked, their names made
+  printable (`reachedHost`).
 - **Bounded.** Four requests at a time, 15 seconds each, 60 for the whole
   check, which the user can stop (`ctx`). An answer is read up to its
   limit and refused past it, not cut. A feed is read by `encoding/xml`

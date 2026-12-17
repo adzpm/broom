@@ -8,8 +8,9 @@ package updates
 // one the environment names (HTTPS_PROXY, NO_PROXY), as Go's client
 // takes it by default; the proxy sees the same user agent.
 //
-// Inside a test binary it reaches loopback addresses and nothing else:
-// the tests run it against a TLS server of their own (web_test.go).
+// Inside a test binary it resolves only localhost and connects only to
+// loopback addresses: the tests run it against a TLS server of their own
+// (web_test.go), or give it a resolver and a network of their own.
 
 import (
 	"context"
@@ -20,11 +21,11 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
-	"slices"
+	"net/url"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
-	"time"
 )
 
 // userAgent says what asks, and nothing about who.
@@ -32,10 +33,6 @@ const userAgent = "broom"
 
 // maxHeaders bounds the headers of an answer.
 const maxHeaders = 64 << 10
-
-// lookupTimeout bounds the name lookup that decides whether a redirect
-// leads to a local address.
-const lookupTimeout = 5 * time.Second
 
 // ErrRedirectLocal is a public server that sent a request on to this
 // Mac, its network or a link-local address.
@@ -46,7 +43,13 @@ var ErrCertificate = errors.New("the server's certificate could not be verified"
 
 // web is the real way online.
 type web struct {
-	client *http.Client
+	roots *x509.CertPool
+	// proxy is the proxy of a request: the environment's.
+	proxy func(*http.Request) (*url.URL, error)
+	// lookup resolves a name, and connect opens a connection to an
+	// address. Tests put their own in; nothing else does.
+	lookup  func(ctx context.Context, host string) ([]netip.Addr, error)
+	connect func(ctx context.Context, addr netip.AddrPort) (net.Conn, error)
 }
 
 // newWeb is the way online of the real machine.
@@ -55,27 +58,13 @@ func newWeb() *web { return newWebFor(nil) }
 // newWebFor is the way online with the certificates of roots, or the
 // system's when roots is nil.
 func newWebFor(roots *x509.CertPool) *web {
-	transport := http.DefaultTransport.(*http.Transport).Clone() //nolint:forcetypeassert // the standard library's own
-	transport.TLSClientConfig = &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: roots}
-	transport.MaxResponseHeaderBytes = maxHeaders
-	transport.ResponseHeaderTimeout = perRequest
-	transport.ProxyConnectHeader = http.Header{"User-Agent": {userAgent}}
-
-	return &web{client: &http.Client{
-		Transport: transport,
-		Timeout:   perRequest,
-		// No cookie jar: nothing a server sets is sent back.
-		Jar:           nil,
-		CheckRedirect: redirect,
-	}}
+	return &web{roots: roots, proxy: http.ProxyFromEnvironment, lookup: resolveHost, connect: connectTo}
 }
 
-// CloseIdleConnections lets go of the connections a check kept open.
-func (w *web) CloseIdleConnections() { w.client.CloseIdleConnections() }
-
-// redirect follows a redirect only to HTTPS, only a few times, never
-// from a public server to a local address, and without the referrer
-// Go's client would add. It notes every server the request goes on to.
+// redirect follows a redirect only to HTTPS, only a few times, and
+// without the referrer Go's client would add. It notes every server the
+// request goes on to; where the connection then goes is judged when it
+// is made (dial).
 func redirect(req *http.Request, via []*http.Request) error {
 	if len(via) > maxRedirects {
 		return ErrRedirects
@@ -85,42 +74,33 @@ func redirect(req *http.Request, via []*http.Request) error {
 		return ErrRedirectHTTP
 	}
 
-	host := req.URL.Hostname()
-	if testing.Testing() && !loopback(host) {
-		return ErrTestGuard
-	}
-
-	if len(via) > 0 && !local(req.Context(), via[0].URL.Hostname()) && local(req.Context(), host) {
-		return ErrRedirectLocal
-	}
-
 	req.Header.Del("Referer")
-	reachedHost(req.Context(), host)
+	reachedHost(req.Context(), req.URL.Hostname())
+
+	if p := policyOf(req.Context()); p != nil {
+		p.redirect()
+	}
 
 	return nil
 }
 
 // Fetch asks for one document.
 func (w *web) Fetch(ctx context.Context, address string, limit int64) ([]byte, error) {
-	host, err := secure(address)
-	if err != nil {
+	if _, err := secure(address); err != nil {
 		return nil, err
 	}
 
-	// A test never goes online, whatever environment it builds: it may
-	// reach a server of its own on this Mac, and nothing else.
-	if testing.Testing() && !loopback(host) {
-		return nil, ErrTestGuard
-	}
-
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, address, nil)
+	req, err := http.NewRequestWithContext(withPolicy(ctx), http.MethodGet, address, nil)
 	if err != nil {
 		return nil, ErrBadAddress
 	}
 
 	req.Header.Set("User-Agent", userAgent)
 
-	resp, err := w.client.Do(req)
+	client, transport := w.client()
+	defer transport.CloseIdleConnections()
+
+	resp, err := client.Do(req)
 	if err != nil {
 		return nil, failure(ctx, err)
 	}
@@ -145,6 +125,153 @@ func (w *web) Fetch(ctx context.Context, address string, limit int64) ([]byte, e
 	}
 
 	return data, nil
+}
+
+// client is the client of one request and its redirects. Each request
+// has a transport of its own, closed when it is done: no connection is
+// kept from one request to the next, so that every connection a request
+// uses was opened, and judged, for that request.
+func (w *web) client() (*http.Client, *http.Transport) {
+	transport := http.DefaultTransport.(*http.Transport).Clone() //nolint:forcetypeassert // the standard library's own
+	transport.TLSClientConfig = &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: w.roots}
+	transport.MaxResponseHeaderBytes = maxHeaders
+	transport.ResponseHeaderTimeout = perRequest
+	transport.ProxyConnectHeader = http.Header{"User-Agent": {userAgent}}
+	transport.Proxy = w.proxy
+	transport.DialContext = w.dial
+
+	return &http.Client{
+		Transport: transport,
+		Timeout:   perRequest,
+		// No cookie jar: nothing a server sets is sent back.
+		Jar:           nil,
+		CheckRedirect: redirect,
+	}, transport
+}
+
+// dial opens the connection of a request. It resolves the name once,
+// and judges each address it is about to connect to: a request that
+// followed a redirect from a public server does not connect to this
+// Mac, its network or a link-local address. Whether the server first
+// asked was public is where its own connection really went. Through a
+// proxy the connection is to the proxy, and this says nothing about
+// where the request leads.
+func (w *web) dial(ctx context.Context, _, address string) (net.Conn, error) {
+	host, port, err := net.SplitHostPort(address)
+	if err != nil {
+		return nil, err
+	}
+
+	portNumber, err := strconv.ParseUint(port, 10, 16)
+	if err != nil {
+		return nil, err
+	}
+
+	addrs := []netip.Addr{}
+	if ip, err := netip.ParseAddr(host); err == nil {
+		addrs = append(addrs, ip)
+	} else if addrs, err = w.lookup(ctx, host); err != nil {
+		return nil, err
+	}
+
+	p := policyOf(ctx)
+	failed := ErrUnreachable
+
+	for _, ip := range addrs {
+		if p != nil && !p.allows(ip) {
+			failed = ErrRedirectLocal
+
+			continue
+		}
+
+		conn, err := w.connect(ctx, netip.AddrPortFrom(ip, uint16(portNumber)))
+		if err != nil {
+			failed = err
+
+			continue
+		}
+
+		if p != nil {
+			p.connected(ip)
+		}
+
+		return conn, nil
+	}
+
+	return nil, failed
+}
+
+// resolveHost resolves a name as the system does. A test resolves only
+// localhost.
+func resolveHost(ctx context.Context, host string) ([]netip.Addr, error) {
+	if testing.Testing() {
+		if strings.EqualFold(host, "localhost") {
+			return []netip.Addr{netip.MustParseAddr("127.0.0.1")}, nil
+		}
+
+		return nil, ErrTestGuard
+	}
+
+	return net.DefaultResolver.LookupNetIP(ctx, "ip", host)
+}
+
+// connectTo opens a connection. A test reaches loopback addresses and
+// nothing else.
+func connectTo(ctx context.Context, addr netip.AddrPort) (net.Conn, error) {
+	if testing.Testing() && !addr.Addr().Unmap().IsLoopback() {
+		return nil, ErrTestGuard
+	}
+
+	d := net.Dialer{Timeout: perRequest, KeepAlive: perRequest}
+
+	return d.DialContext(ctx, "tcp", addr.String())
+}
+
+// dialPolicy is what the connections of one request and its redirects
+// are judged by.
+type dialPolicy struct {
+	mu         sync.Mutex
+	redirected bool
+	// decided is set once the first connection was made, before any
+	// redirect; public says whether it went to a public address.
+	decided, public bool
+}
+
+type policyKey struct{}
+
+func withPolicy(ctx context.Context) context.Context {
+	return context.WithValue(ctx, policyKey{}, &dialPolicy{})
+}
+
+func policyOf(ctx context.Context) *dialPolicy {
+	p, _ := ctx.Value(policyKey{}).(*dialPolicy)
+
+	return p
+}
+
+func (p *dialPolicy) redirect() {
+	p.mu.Lock()
+	p.redirected = true
+	p.mu.Unlock()
+}
+
+// allows reports whether the request may connect to an address.
+func (p *dialPolicy) allows(ip netip.Addr) bool {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
+	return !p.redirected || !p.public || !localAddr(ip)
+}
+
+// connected notes where a connection went: the first one is the
+// server first asked.
+func (p *dialPolicy) connected(ip netip.Addr) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
+	if !p.decided && !p.redirected {
+		p.decided, p.public = true, !localAddr(ip)
+	}
 }
 
 // failure names what went wrong in the words of the module; a
@@ -172,52 +299,18 @@ func failure(ctx context.Context, err error) error {
 	}
 }
 
-// loopback reports whether a host is this Mac: the name localhost or a
-// loopback address.
-func loopback(host string) bool {
-	if strings.EqualFold(host, "localhost") {
-		return true
-	}
+// carrierNAT is the shared address space of carrier-grade NAT, which
+// also holds the addresses of networks like Tailscale's.
+var carrierNAT = netip.MustParsePrefix("100.64.0.0/10")
 
-	ip, err := netip.ParseAddr(host)
-
-	return err == nil && ip.IsLoopback()
-}
-
-// local reports whether a host is this Mac, its network or a
-// link-local address, by its name or by what the name resolves to. A
-// name that cannot be resolved here (behind a proxy, say) is not taken
-// for local.
-func local(ctx context.Context, host string) bool {
-	if ip, err := netip.ParseAddr(host); err == nil {
-		return localAddr(ip)
-	}
-
-	lower := strings.ToLower(strings.TrimSuffix(host, "."))
-	if lower == "localhost" || strings.HasSuffix(lower, ".localhost") || strings.HasSuffix(lower, ".local") {
-		return true
-	}
-
-	if testing.Testing() {
-		return false // a test resolves nothing
-	}
-
-	ctx, cancel := context.WithTimeout(ctx, lookupTimeout)
-	defer cancel()
-
-	addrs, err := net.DefaultResolver.LookupNetIP(ctx, "ip", host)
-	if err != nil {
-		return false
-	}
-
-	return slices.ContainsFunc(addrs, localAddr)
-}
-
+// localAddr reports whether an address is this Mac, its network or a
+// link-local address: loopback, private, unique-local, link-local,
+// unspecified, or carrier-grade NAT, in IPv4-mapped form too.
 func localAddr(ip netip.Addr) bool {
 	ip = ip.Unmap()
 
 	return ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
-		ip.IsUnspecified() || ip.IsInterfaceLocalMulticast()
+		ip.IsUnspecified() || ip.IsInterfaceLocalMulticast() || carrierNAT.Contains(ip)
 }
 
 // reached records the servers a request went on to.
@@ -235,11 +328,12 @@ func withReached(ctx context.Context) (context.Context, *reached) {
 	return context.WithValue(ctx, reachedKey{}, r), r
 }
 
-// reachedHost notes a server a request went on to.
+// reachedHost notes a server a request went on to, as the Location
+// header of a server named it: untrusted text, made printable here.
 func reachedHost(ctx context.Context, host string) {
 	if r, ok := ctx.Value(reachedKey{}).(*reached); ok {
 		r.mu.Lock()
-		r.hosts = append(r.hosts, strings.ToLower(host))
+		r.hosts = append(r.hosts, strings.ToLower(untrusted(host)))
 		r.mu.Unlock()
 	}
 }

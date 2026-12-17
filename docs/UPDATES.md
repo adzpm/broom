@@ -103,11 +103,17 @@ This is the one part of broom that goes online, and only when you ask.
   feed; and `itunes.apple.com`, once for each application from the App
   Store. Before you press `c` the list says how many servers a check asks
   at least: a server may send the request on to another, up to three
-  times, only over HTTPS, and never from a public address to this Mac,
-  its network or a link-local address (a feed whose own address is local
-  is asked: the application chose it). After the check the count, and
-  `servers` in `--json`, are of every server reached, those it was sent
-  on to included. Apple sees the requests about your App Store
+  times, and only over HTTPS. A request that a public server sent on
+  never connects to this Mac, its network, a link-local or a
+  carrier-grade NAT address: broom judges the address each connection
+  really goes to, when it is made, so a server that answers its DNS one
+  way and then another gets nowhere. A feed whose own address is local is
+  asked, and may send the request on locally: the application chose it.
+  Through a proxy broom connects only to the proxy, which decides where
+  the request goes; then only the proxy's own rules hold for redirects to
+  local addresses. After the check the count, and `servers` in `--json`,
+  are of every server reached, those it was sent on to included, their
+  names made printable like any text from outside. Apple sees the requests about your App Store
   applications come together, from one address, within a second.
   Homebrew's data is read from disk; nothing of Homebrew is fetched.
 - **What is sent.** A plain HTTPS `GET` of the address: for a feed, the

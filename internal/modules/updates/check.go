@@ -76,11 +76,6 @@ func (r *Report) check(ctx context.Context, f Fetcher, now func() time.Time, pro
 	addresses := r.addresses()
 	results := fetchAll(ctx, f, addresses, progress)
 
-	// The connections of a check are not kept for the next one.
-	if c, ok := f.(interface{ CloseIdleConnections() }); ok {
-		c.CloseIdleConnections()
-	}
-
 	r.Checked = true
 	r.Stopped = errors.Is(ctx.Err(), context.Canceled)
 	r.Took = now().Sub(start)

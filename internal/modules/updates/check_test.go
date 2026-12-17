@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -36,11 +37,20 @@ type fakeWeb struct {
 	most    int
 	// hang makes every request wait until it is given up.
 	hang bool
+	// locations are where a server sends a request on to, by address:
+	// what its Location headers say, noted as the real client notes it.
+	locations map[string][]string
 }
 
 func (f *fakeWeb) Fetch(ctx context.Context, address string, limit int64) ([]byte, error) {
 	if _, err := secure(address); err != nil {
 		return nil, err
+	}
+
+	for _, location := range f.locations[address] {
+		if u, err := url.Parse(location); err == nil {
+			reachedHost(ctx, u.Hostname())
+		}
 	}
 
 	f.mu.Lock()
@@ -488,24 +498,15 @@ func TestRedirects(t *testing.T) {
 	via := make([]*http.Request, maxRedirects+1)
 	require.ErrorIs(t, redirect(req("https://127.0.0.1/"), via), ErrRedirects)
 
-	// From a public server to this Mac or its network: refused. A feed
-	// whose own address is local may go on locally: that is the
-	// application's own choice.
-	require.ErrorIs(t, redirect(req("https://127.0.0.1/a.xml"), []*http.Request{req("https://93.184.216.34/")}),
-		ErrRedirectLocal)
-	require.NoError(t, redirect(req("https://127.0.0.1/a.xml"), []*http.Request{req("https://192.168.1.10/")}))
-
 	for host, want := range map[string]bool{
 		"127.0.0.1": true, "10.1.2.3": true, "172.16.0.1": true, "192.168.0.1": true, "169.254.1.1": true,
-		"::1": true, "fe80::1": true, "fd00::1": true, "0.0.0.0": true, "::ffff:192.168.0.1": true,
-		"printer.local": true, "localhost": true, "a.localhost": true,
-		"93.184.216.34": false, "2606:4700::1111": false, "example.com": false,
+		"::1": true, "fe80::1": true, "fd00::1": true, "fc00::1": true, "0.0.0.0": true, "::": true,
+		"::ffff:192.168.0.1": true, "::ffff:127.0.0.1": true, "100.64.0.1": true, "100.127.255.254": true,
+		"::ffff:100.64.0.1": true,
+		"93.184.216.34":     false, "2606:4700::1111": false, "100.128.0.1": false, "100.63.255.255": false,
 	} {
-		assert.Equal(t, want, local(t.Context(), host), host)
+		assert.Equal(t, want, localAddr(netip.MustParseAddr(host)), host)
 	}
-
-	// Inside a test a redirect is held to loopback addresses.
-	require.ErrorIs(t, redirect(req("https://example.com/"), []*http.Request{req("https://127.0.0.1/")}), ErrTestGuard)
 
 	require.ErrorIs(t, failure(t.Context(), &url.Error{Err: ErrRedirects}), ErrRedirects)
 	require.ErrorIs(t, failure(t.Context(), errNoRoute), ErrUnreachable)

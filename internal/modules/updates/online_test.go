@@ -23,8 +23,12 @@ var online = []string{"net", "crypto/tls", "golang.org/x/net"}
 var offline = []string{"net/url", "net/netip", "net/mail", "net/textproto"}
 
 // sockets are the calls of the system that open a way to a network
-// without net: a raw socket.
-var sockets = []string{"Socket", "Socketpair", "Connect", "Sendto", "Sendmsg", "SendmsgN"}
+// without net: a raw socket, and the numbers of the same system calls
+// for Syscall and RawSyscall.
+var sockets = []string{
+	"Socket", "Socketpair", "Connect", "Sendto", "Sendmsg", "SendmsgN",
+	"SYS_SOCKET", "SYS_SOCKETPAIR", "SYS_CONNECT", "SYS_SENDTO", "SYS_SENDMSG",
+}
 
 // socketCalls finds the calls of unix and syscall that open a socket.
 func socketCalls(file *ast.File) []string {
@@ -45,6 +49,11 @@ func socketCalls(file *ast.File) []string {
 	}
 
 	var calls []string
+
+	// A dot import hides the package name this check goes by.
+	if names["."] {
+		calls = append(calls, "a dot import of syscall or unix")
+	}
 
 	ast.Inspect(file, func(n ast.Node) bool {
 		sel, ok := n.(*ast.SelectorExpr)
