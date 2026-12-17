@@ -63,6 +63,27 @@ func find(t *testing.T, findings []core.Finding, rule, label string) core.Findin
 	return core.Finding{}
 }
 
+// machineRule checks a rule of what Docker and simctl list, which is not
+// found by a pattern on disk (its rules are checked in
+// machines_test.go), and reports whether it was one.
+func machineRule(t *testing.T, s spec) bool {
+	t.Helper()
+
+	want, ok := machines[s.ID]
+	if !ok {
+		return false
+	}
+
+	assert.Equal(t, want, s.Disposal)
+	assert.Empty(t, s.targets)
+
+	if s.Risk == core.RiskCaution {
+		assert.NotEmpty(t, s.Caution)
+	}
+
+	return true
+}
+
 func TestRulesAreWellFormed(t *testing.T) {
 	e := envtest.New(t)
 	all := specs(e)
@@ -86,6 +107,10 @@ func TestRulesAreWellFormed(t *testing.T) {
 			assert.NotEmpty(t, s.Description)
 			assert.Contains(t, categories, s.Category)
 			assert.False(t, s.RequiresAdmin, "this stage is user-level only")
+
+			if machineRule(t, s) {
+				return
+			}
 
 			switch {
 			case s.ID == ruleOllama:
@@ -189,7 +214,9 @@ func TestEveryRuleCanActOnWhatItFinds(t *testing.T) {
 	for _, s := range specs(e) {
 		rules[s.ID] = s.Rule
 
-		assert.NotEmpty(t, found[s.ID], "rule %s found nothing in its own fixture", s.ID)
+		if _, ok := machines[s.ID]; !ok {
+			assert.NotEmpty(t, found[s.ID], "rule %s found nothing in its own fixture", s.ID)
+		}
 	}
 
 	items := make([]safedelete.Item, 0, len(findings))

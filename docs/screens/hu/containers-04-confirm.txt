@@ -1,0 +1,24 @@
+
+   BROOM  · SZEMÉT ELTAKARÍTÁSA                       MEGERŐSÍTÉS ·  HOMOKOZÓ
+
+  3 ELEM TÖRLÉSE · ≈ 3,8 GB
+
+  Kukába kerül        1 elem  ≈ 3,5 MB
+  A programjuk törli  2 elem  ≈ 3,8 GB
+  ! 2 elemet az őket tároló programok parancsai törölnek (lásd a listát). Nem
+    kerülnek a Kukába, és a broom undo nem tudja visszahozni őket.
+  ! Szimulátoreszközök: Egy eszköz tárolhatja egy Ön által fejlesztett app
+    adatait, és semmi sem hozza létre újra. A broom undo visszahozza az
+    eszközt; az Xcode a Mac újraindítása után mutatja újra.
+  ! Nem használt Docker-image-ek: A Docker újra letölti vagy felépíti az
+    image-et, amikor szükség van rá, ami időbe telik és hálózatot igényel. A
+    Docker-image-ek nem kerülnek a Kukába: a broom undo nem tudja visszahozni
+    őket.
+
+    3,5 MB  Kukába  ~/Library/Developer/Co…B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            utána  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+  14 közül 1–3 látható. A nyilakkal görgetve mind megnézheti.
+
+   y  igen, törlés   n/esc  vissza   v  mind   ?  súgó
+

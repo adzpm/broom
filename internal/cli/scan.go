@@ -242,7 +242,9 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 				i18n.N("flow.items", count), i18n.Bytes(size))
 		}
 
-		fmt.Fprintf(a.out, "    %s  %s%s\n", padLeft(i18n.Bytes(f.Size), sizeColumn), s.shown(f.Path), remark(f, r))
+		fmt.Fprintf(a.out, "    %s  %s%s%s\n", padLeft(i18n.Bytes(f.Size), sizeColumn), s.shown(f.Path),
+			alias(f, r), remark(f, r))
+		fmt.Fprint(a.out, partLines(f, "      "))
 
 		// What a rule only lists (it moves nothing) is shown, and is
 		// not something found to clean: it counts toward no total.
@@ -295,6 +297,17 @@ func ruleTotals(findings []core.Finding, rule string) (int, int64) {
 	}
 
 	return count, size
+}
+
+// alias is what an entry is called besides its path, for the entries
+// whose path says little to a person: an image of Docker by its tags,
+// a simulator device by its name.
+func alias(f core.Finding, rule core.Rule) string {
+	if f.Name == "" || (f.OnDisk() && rule.Then == nil) {
+		return ""
+	}
+
+	return "  (" + core.OneLine(i18n.Text(f.Name)) + ")"
 }
 
 // remark is the bracketed note after a path.
@@ -376,7 +389,7 @@ func (a *App) Rules(_ context.Context, cmd *cli.Command) error {
 		}
 
 		fmt.Fprintf(a.out, "  %-24s %s %s %s%s\n", r.ID, pad(riskWord(r), riskColumn),
-			pad(disposalWord(r.Disposal), disposalColumn), core.OneLine(i18n.Text(r.Title)), state)
+			pad(ruleDisposal(r), disposalColumn), core.OneLine(i18n.Text(r.Title)), state)
 
 		if r.Risk == core.RiskCaution {
 			fmt.Fprintf(a.out, "  %-24s %s %s %s\n", "", pad("", riskColumn), pad("", disposalColumn),

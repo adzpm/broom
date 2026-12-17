@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Locked Tool · caution · moved to Trash
+  Locked Tool · caution · not removed
   /sandbox/Library/Application Support/Locked Tool/Uninstall
   Locked Tool.app
   Settings, sign-ins and data stored in these folders go with it.

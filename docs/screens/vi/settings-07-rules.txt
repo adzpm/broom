@@ -6,7 +6,7 @@
   Quy tắc đang tắt không bao giờ được quét và không có gì dưới nó bị xóa. Tắt
   một quy tắc chỉ thêm sự bảo vệ.
 
-  ◼ ▾ Dọn rác                                                           59 mục
+  ◼ ▾ Dọn rác                                                           67 mục
   ◼     Bộ nhớ đệm ứng dụng
   ◼     Nhật ký ứng dụng
   ◼     Báo cáo sự cố và chẩn đoán

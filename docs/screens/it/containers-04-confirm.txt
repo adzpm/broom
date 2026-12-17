@@ -1,0 +1,24 @@
+
+   BROOM  · PULIZIA DEI FILE INUTILI                      CONFERMA ·  SANDBOX
+
+  PULISCI 3 ELEMENTI · ≈ 3,8 GB
+
+  Spostato nel Cestino        1 elemento  ≈ 3,5 MB
+  Rimossi dal loro programma  2 elementi  ≈ 3,8 GB
+  ! 2 elementi vengono rimossi da comandi dei programmi che li conservano
+    (vedi l'elenco). Non vanno nel Cestino, e broom undo non può riportarli
+    indietro.
+  ! Dispositivi del simulatore: Un dispositivo può contenere dati di un'app
+    che sviluppi, e niente li ricrea. broom undo riporta indietro il
+    dispositivo; Xcode lo mostra di nuovo dopo un riavvio del Mac.
+  ! Immagini Docker inutilizzate: Docker scarica o ricostruisce un'immagine
+    quando serve, il che richiede tempo e una connessione di rete. Le immagini
+    Docker non vanno nel Cestino: broom undo non può riportarle indietro.
+
+    3,5 MB  nel Cestino  ~/Library/Developer/…6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            poi  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+  Mostrati da 1 a 3 di 14. Scorri con le frecce per vederli tutti.
+
+   y  sì, pulisci   n/esc  torna indietro   v  vedi tutto   ?  aiuto
+

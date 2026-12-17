@@ -1,0 +1,24 @@
+
+   BROOM  · CURĂȚAREA GUNOIULUI                           CONFIRMĂ ·  SANDBOX
+
+  CURĂȚĂ 3 ELEMENTE · ≈ 3,8 GB
+
+  Mutat în Coș             1 element   ≈ 3,5 MB
+  Șterse de programul lor  2 elemente  ≈ 3,8 GB
+  ! 2 elemente sunt șterse de comenzi ale programelor care le păstrează (vezi
+    lista). Nu ajung în Coș, iar broom undo nu le poate aduce înapoi.
+  ! Dispozitive de simulator: Un dispozitiv poate păstra date ale unei
+    aplicații pe care o dezvolți, și nimic nu le creează din nou. broom undo
+    aduce dispozitivul înapoi; Xcode îl arată din nou după o repornire a Mac-
+    ului.
+  ! Imagini Docker nefolosite: Docker descarcă sau construiește din nou o
+    imagine când e nevoie de ea, ceea ce durează și cere o conexiune la rețea.
+    Imaginile Docker nu ajung în Coș: broom undo nu le poate aduce înapoi.
+
+    3,5 MB  în Coș  ~/Library/Developer/Co…B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            apoi  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+  Se arată de la 1 la 3 din 14. Derulează cu săgețile ca să le vezi pe toate.
+
+   y  da, curăță   n/esc  înapoi   v  vezi tot   ?  ajutor
+

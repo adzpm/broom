@@ -16,7 +16,7 @@
     Gamla filer: minst      10 MB
     Dubbletter: minst       1,0 MB
     Undantag                0 sökvägar
-    Regler                  79 av 79 på
+    Regler                  87 av 87 på
 
   Automatiskt följer språket i macOS och LANG i terminalen. Alternativet --
 

@@ -15,6 +15,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
 	"github.com/adzpm/broom/internal/history/historytest"
@@ -170,8 +171,10 @@ func TestRules(t *testing.T) {
 	for _, r := range rules {
 		assert.NotEmpty(t, r.ID)
 
-		// Ollama's folder is listed only: its rule declares nothing.
-		if r.ID != "ollama-models" {
+		// Ollama's folder is listed only: its rule declares nothing. A
+		// rule says where its entries are, or that another program
+		// removes them, by its own command.
+		if r.ID != "ollama-models" && r.Disposal != string(core.DisposalCommand) {
 			assert.NotEmpty(t, r.Roots, r.ID)
 		}
 

@@ -1,0 +1,24 @@
+
+   BROOM  · MÜLL BEREINIGEN                             BESTÄTIGEN ·  SANDBOX
+
+  3 OBJEKTE BEREINIGEN · ≈ 3,8 GB
+
+  In den Papierkorb            1 Objekt   ≈ 3,5 MB
+  Von ihrem Programm entfernt  2 Objekte  ≈ 3,8 GB
+  ! 2 Objekte entfernen Befehle der Programme, die sie verwalten (siehe
+    Liste). Sie kommen nicht in den Papierkorb, und broom undo kann sie nicht
+    zurückholen.
+  ! Simulatorgeräte: Ein Gerät kann Daten einer App enthalten, die Sie
+    entwickeln, und nichts erzeugt sie wieder. broom undo holt das Gerät
+    zurück; Xcode zeigt es nach einem Neustart des Mac wieder an.
+  ! Ungenutzte Docker-Images: Docker lädt oder baut ein Image erneut, wenn es
+    gebraucht wird, was Zeit und eine Netzwerkverbindung kostet. Docker-Images
+    kommen nicht in den Papierkorb: broom undo kann sie nicht zurückholen.
+
+    3,5 MB  Papierkorb  ~/Library/Developer/C…6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            danach  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+  Zeige 1 bis 3 von 14. Mit den Pfeiltasten blättern, um alle zu sehen.
+
+   y  ja, bereinigen   n/esc  zurück   v  alles zeigen   ?  Hilfe
+

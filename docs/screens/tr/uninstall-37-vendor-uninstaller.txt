@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Locked Tool · dikkat · Çöp Sepeti'ne taşınır
+  Locked Tool · dikkat · kaldırılmaz
   /sandbox/Library/Application Support/Locked Tool/Uninstall
   Locked Tool.app
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.

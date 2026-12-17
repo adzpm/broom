@@ -3,10 +3,6 @@
 
   2 ONDERDELEN OPRUIMEN · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Naar de Prullenmand  2 onderdelen  ≈ 47 MB
   ! Afhankelijkheden van projecten: Een nieuwe installatie kan andere versies
     geven. Ze wachten in de Prullenmand en nemen ruimte in tot die is geleegd;
@@ -16,9 +12,13 @@
     undo' zet ze terug.
 
      36 MB  Prullenm.  ~/Developer/web-shop/node_modules
-  1 tot 1 van 2 getoond. Scroll met de pijltoetsen om alles te zien.
+     11 MB  Prullenm.  ~/Developer/web-shop/.next
+  Groottes zijn schattingen. Elke verwijdering wordt in het log vastgelegd.
 
   ┌────────────────┐   ┌──────────┐
+  │ y  NU OPRUIMEN │   │ n  TERUG │
+  └────────────────┘   └──────────┘
+
 
    y  ja, opruimen   n/esc  terug   ?  help
 

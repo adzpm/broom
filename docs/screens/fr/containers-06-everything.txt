@@ -1,0 +1,24 @@
+
+   BROOM  · NETTOYAGE DES FICHIERS INUTILES          CONFIRMER ·  BAC À SABLE
+
+  TOUT CE QUI PART, EN ENTIER · 3 éléments · ≈ 3,8 Go
+
+    3,5 Mo  Corbeille  ~/Library/Developer/C…E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            puis  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 Go  Enregistrements : 6
+              180 Mo  b7f2h9d4s1l6j8g3a5e0u2o4i  [3/4] COPY . .
+              640 Mo  m4n8b2v6c0x3z7l1k5j9h2g6f  mount / from exec /bin/sh -c
+                                                 npm ci
+               41 Mo  g8h2j6k0l4z9x3c7v1b5n8m2q  [3/3] RUN go build ./...
+              220 Mo  w3e7r1t5y9u2i6o0p4a8s3d7f  mount /root/.cache/go-build
+                                                 from exec /bin/sh -c go build
+                                                 ./...
+              2,1 Go  k3x9q2m7v1c8p4w6z0r5t2y8n  [2/4] RUN npm ci
+               96 Mo  t5r9e3w7q1y6u0i4o8p2a5s9d  [2/3] RUN go mod download
+            $ curl --unix-socket /var/run/docker.sock -X POST -G
+            --data-urlencode
+  Affichage de 1 à 14 sur 22. Faites défiler avec les flèches pour tout voir.
+
+
+   esc  retour   ?  aide
+

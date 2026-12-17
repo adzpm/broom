@@ -9,6 +9,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
+	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
 )
@@ -55,6 +56,29 @@ func explainEngine(err error) (string, bool) {
 		{safedelete.ErrIncomplete, i18n.T("engine.incomplete")},
 		{safedelete.ErrNotDeclared, i18n.T("engine.not_declared")},
 		{safedelete.ErrLog, i18n.T("engine.log")},
+		{safedelete.ErrNoCommand, i18n.T("engine.commands.only_listed")},
+		{safedelete.ErrStillThere, i18n.T("engine.commands.still_there")},
+	}
+
+	if partly, ok := errors.AsType[*safedelete.PartlyError](err); ok {
+		return i18n.T("engine.commands.partly", "ran", len(partly.Ran), "total", partly.Total,
+			"detail", commandFailure(partly.Err)), true
+	}
+
+	if stayed, ok := errors.AsType[*safedelete.StayedError](err); ok {
+		if stayed.Count == 1 {
+			return i18n.T("engine.commands.stayed_one", "reason", i18n.Text(stayed.First.Reason)), true
+		}
+
+		return i18n.N("engine.commands.stayed", stayed.Count, "reason", i18n.Text(stayed.First.Reason)), true
+	}
+
+	if errors.Is(err, safedelete.ErrStayed) {
+		return i18n.T("engine.commands.unread"), true
+	}
+
+	if errors.Is(err, safedelete.ErrCommand) {
+		return i18n.T("engine.commands.failed", "detail", commandFailure(err)), true
 	}
 
 	for _, c := range cases {
@@ -114,4 +138,10 @@ func explainRestore(err error) string {
 	}
 
 	return i18n.Text(err.Error())
+}
+
+// commandFailure is what a program said when its command failed, in
+// the language in force where the catalog knows the words.
+func commandFailure(err error) string {
+	return core.OneLine(i18n.Text(strings.TrimPrefix(err.Error(), safedelete.ErrCommand.Error()+": ")))
 }

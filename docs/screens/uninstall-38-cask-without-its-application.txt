@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Leftovers of removed applications · caution · moved to Trash
+  Leftovers of removed applications · caution · not removed
   /sandbox/opt/homebrew/Caskroom/sketchbook
   If one of these applications is only installed where broom does not look, it
   loses its settings and data.

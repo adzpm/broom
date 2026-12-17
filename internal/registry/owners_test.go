@@ -46,6 +46,20 @@ var ownedByNoApplication = map[string]string{
 	"huggingface-models": "a cache every program of the Hugging Face hub library shares",
 	"dot-cache":          "command line tools, which no process list names as an application",
 	"ollama-models":      "only listed: the rule declares nothing, and the engine refuses every entry",
+	// Docker answers only while it runs: an owner that runs would hold
+	// back everything, and nothing would ever be taken. Docker itself
+	// refuses an image a container uses, and broom asks it right before.
+	"docker-build-cache":        "objects inside Docker's machine, which needs Docker running",
+	"docker-dangling-images":    "objects inside Docker's machine, which needs Docker running",
+	"docker-unused-images":      "objects inside Docker's machine, which needs Docker running",
+	"docker-stopped-containers": "only listed: the engine refuses every entry",
+	"docker-volumes":            "only listed: the engine refuses every entry",
+	// Xcode is open most of the day for whoever has devices; what keeps
+	// a device from being moved is its being booted, which the rule's
+	// guard asks simctl right before.
+	"simulator-unavailable": "a device of CoreSimulator, held back while booted",
+	"simulator-devices":     "a device of CoreSimulator, held back while booted",
+	"simulator-runtimes":    "a runtime image, which simctl deletes only when no device uses it",
 }
 
 // From the integration review of pull request 8. The flow used to take

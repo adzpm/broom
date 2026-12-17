@@ -6,7 +6,7 @@
   Vypnuté pravidlo se nikdy neskenuje a nic pod ním se neodstraňuje. Vypnutí
   pravidla jen přidává ochranu.
 
-  ◼ ▾ Čištění odpadu                                                59 položek
+  ◼ ▾ Čištění odpadu                                                67 položek
   ◼     Mezipaměti aplikací
   ◼     Logy aplikací
   ◼     Zprávy o pádech a diagnostické zprávy

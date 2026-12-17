@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Example Editor · caution · moved to Trash
+  Example Editor · caution · not removed
   ~/Library/Group Containers/EXAMPLE123.com.example.suite
   Settings, sign-ins and data stored in these folders go with it.
   The application group EXAMPLE123.com.example.suite of this developer. Also

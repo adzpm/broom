@@ -1,0 +1,24 @@
+
+   BROOM  · JUNK CLEANUP                           SCANNED IN 0.0S ·  SANDBOX
+
+  ◧ ▾ Developer                                              6 items    4.5 GB
+  ◼   ▾ Docker build cache                                    1 item    3.3 GB
+  ◼       Records: 6                                                    3.3 GB
+  ◼   ▾ Dangling Docker images                                1 item    301 MB
+  ◼       sha256:444444444444 · 2026-12-01                              301 MB
+  ◻   ▾ Unused Docker images                     CAUTION     2 items    652 MB
+  ◻       myapp:1.2, myapp:old · 2026-10-01                             512 MB
+  ◻       node:20-alpine · 2026-11-02                                   140 MB
+  ◻   ▾ Stopped Docker containers                CAUTION      1 item     24 MB
+────────────────────────────────────────────────────────────────────────────────
+  Developer
+  25 items, 4.6 GB in 20 rules
+
+
+
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+   ≈ 3.7 GB   SELECTED 23 OF 51   filter: docker (esc clears)
+
+   space  select   enter  expand   /  filter   c  clean selected   ?  help
+

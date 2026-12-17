@@ -50,6 +50,9 @@ type Trashed struct {
 	// the same place in the Trash again (it had been taken out by
 	// hand in between): that later item is the one to undo.
 	Superseded bool
+	// Followed are the actions of the commands that ran after the move
+	// and reported success ("simctl delete"), as the log has them.
+	Followed []string
 
 	// line is the line of the log the entry was read from: the outcome
 	// of its move or, without one, its announcement. The log is only
@@ -140,6 +143,7 @@ func parseHistory(r io.Reader) (History, error) {
 	p := historyParser{
 		runs:     make(map[string]*loggedRun),
 		restores: make(map[itemKey]Restoration),
+		applied:  make(map[itemKey][]string),
 	}
 
 	reader := bufio.NewReader(r)
@@ -192,6 +196,7 @@ type historyParser struct {
 	order    []string // run IDs in order of appearance
 	runs     map[string]*loggedRun
 	restores map[itemKey]Restoration
+	applied  map[itemKey][]string
 	unread   int
 	// lines counts the lines taken so far.
 	lines int
@@ -230,15 +235,31 @@ func (p *historyParser) line(line []byte) {
 		it := p.item(&rec)
 		it.done, it.doneLine = &rec, p.lines
 	case EventRestore:
-		if rec.Result == string(RestoreDone) && rec.UndoRun != "" && rec.UndoSeq != nil {
-			p.restores[itemKey{run: rec.UndoRun, seq: *rec.UndoSeq}] = Restoration{Time: rec.Time, To: rec.RestoredTo}
-		}
+		p.restore(&rec)
+	case EventStateDone:
+		p.stateDone(&rec)
 	default:
 		// The log is shared: other operations write their own events
 		// to it (a restore that is under way, a change of system
 		// state). Whatever such a line says, it is not a removal and
 		// not a move to the Trash, and it is not this reader's to
 		// judge. Only the events named above make history.
+	}
+}
+
+// restore takes a restore that put an item back.
+func (p *historyParser) restore(rec *LogRecord) {
+	if rec.Result == string(RestoreDone) && rec.UndoRun != "" && rec.UndoSeq != nil {
+		p.restores[itemKey{run: rec.UndoRun, seq: *rec.UndoSeq}] = Restoration{Time: rec.Time, To: rec.RestoredTo}
+	}
+}
+
+// stateDone takes a command that ran after an item: when it succeeded,
+// it is not a removal, only what followed one (simctl forgot a device).
+func (p *historyParser) stateDone(rec *LogRecord) {
+	if rec.Result == StateApplied && rec.Run != "" {
+		key := itemKey{run: rec.Run, seq: rec.Seq}
+		p.applied[key] = append(p.applied[key], rec.Action)
 	}
 }
 
@@ -296,6 +317,8 @@ func (p *historyParser) history() History {
 				if r, restored := p.restores[itemKey{run: id, seq: seq}]; restored {
 					entry.Restored = &r
 				}
+
+				entry.Followed = p.applied[itemKey{run: id, seq: seq}]
 
 				out.Trashed = append(out.Trashed, entry)
 			} else if gone, ok := it.removed(); ok {

@@ -1,0 +1,24 @@
+
+   BROOM  · ARTIK TEMİZLİĞİ                            BİTTİ ·  KORUMALI ALAN
+
+  BİTTİ · ≈ 3,8 GB boşaltıldı, ≈ 3,5 MB Çöp Sepeti'ne
+
+    ▀▀█   █▀█
+  ≈  ▀█   █▀█
+    ▀▀▀ ▜ ▀▀▀ GB
+
+  Kaldırıldı             2 öğe
+  Çöp Sepeti'ne taşındı  1 öğe  ≈ 3,5 MB şimdi Çöp Sepeti'nde
+
+  Fikrinizi mi değiştirdiniz? broom undo, bu çalıştırmanın Çöp Sepeti'ne
+  koyduklarını, hâlâ orada olduğu sürece geri taşır.
+
+  Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+   enter  yeniden tara   esc  geri   ?  yardım
+

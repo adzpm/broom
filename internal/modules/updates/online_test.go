@@ -1,6 +1,7 @@
 package updates
 
 import (
+	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -71,8 +72,92 @@ func socketCalls(file *ast.File) []string {
 	return calls
 }
 
-// goesOnline is the one file of broom that may import them.
+// goesOnline is the one file of broom that may import them to go
+// online.
 const goesOnline = "internal/modules/updates/web.go"
+
+// staysLocal is the one other file that may import net and net/http:
+// it speaks HTTP to a Docker daemon of this Mac over a unix socket, and
+// dials nothing else (unixOnly holds it to that, call by call).
+const staysLocal = "internal/docker/system.go"
+
+// unixOnly lists the dials of a file that may be of another network
+// than "unix", written out at the call: a dial, or a listener, of any
+// other network reaches beyond this Mac.
+func unixOnly(file *ast.File) []string {
+	var wrong []string
+
+	ast.Inspect(file, func(n ast.Node) bool {
+		call, ok := n.(*ast.CallExpr)
+		if !ok {
+			return true
+		}
+
+		sel, ok := call.Fun.(*ast.SelectorExpr)
+		if !ok {
+			return true
+		}
+
+		at := -1
+
+		switch sel.Sel.Name {
+		case "Dial", "Listen", "ListenPacket", "DialTimeout":
+			at = 0
+		case "DialContext", "ListenContext":
+			at = 1
+		}
+
+		if at < 0 {
+			return true
+		}
+
+		if len(call.Args) <= at {
+			wrong = append(wrong, sel.Sel.Name)
+
+			return true
+		}
+
+		lit, ok := call.Args[at].(*ast.BasicLit)
+		if !ok || lit.Value != `"unix"` {
+			wrong = append(wrong, sel.Sel.Name)
+		}
+
+		return true
+	})
+
+	return wrong
+}
+
+// fenced says how a source file can reach a network when it may not.
+func fenced(rel string, file *ast.File) []string {
+	var problems []string
+
+	for _, call := range socketCalls(file) {
+		problems = append(problems, fmt.Sprintf("%s calls %s: only %s goes online, through net/http", rel, call, goesOnline))
+	}
+
+	if rel == staysLocal {
+		for _, dial := range unixOnly(file) {
+			problems = append(problems,
+				fmt.Sprintf("%s calls %s of another network than unix: it speaks to a socket of this Mac only", rel, dial))
+		}
+	}
+
+	for _, imp := range file.Imports {
+		name, _ := strconv.Unquote(imp.Path.Value)
+		if slices.Contains(offline, name) || rel == goesOnline || rel == staysLocal && (name == "net" || name == "net/http") {
+			continue
+		}
+
+		for _, pkg := range online {
+			if name == pkg || strings.HasPrefix(name, pkg+"/") {
+				problems = append(problems, fmt.Sprintf("%s imports %s: only %s goes online", rel, name, goesOnline))
+			}
+		}
+	}
+
+	return problems
+}
 
 // TestOnlyOneFileGoesOnline reads every production source file and
 // fails when one other than web.go can reach a network (by import, or
@@ -109,21 +194,8 @@ func TestOnlyOneFileGoesOnline(t *testing.T) {
 		file, err := parser.ParseFile(token.NewFileSet(), path, nil, 0)
 		require.NoError(t, err)
 
-		for _, call := range socketCalls(file) {
-			t.Errorf("%s calls %s: only %s goes online, through net/http", rel, call, goesOnline)
-		}
-
-		for _, imp := range file.Imports {
-			name, _ := strconv.Unquote(imp.Path.Value)
-			if slices.Contains(offline, name) {
-				continue
-			}
-
-			for _, pkg := range online {
-				if (name == pkg || strings.HasPrefix(name, pkg+"/")) && filepath.ToSlash(rel) != goesOnline {
-					t.Errorf("%s imports %s: only %s goes online", rel, name, goesOnline)
-				}
-			}
+		for _, problem := range fenced(filepath.ToSlash(rel), file) {
+			t.Error(problem)
 		}
 
 		return nil
@@ -131,6 +203,18 @@ func TestOnlyOneFileGoesOnline(t *testing.T) {
 	require.NoError(t, err)
 
 	assert.Greater(t, checked, 100, "the walk found the source tree")
+}
+
+// The file that speaks to the Docker daemon dials a unix socket and
+// nothing else: a dial of another network is seen.
+func TestTheFenceSeesADialOfAnotherNetwork(t *testing.T) {
+	file, err := parser.ParseFile(token.NewFileSet(), "x.go", `package x
+import "net"
+func f() { var d net.Dialer; _, _ = d.DialContext(ctx, "unix", p); _, _ = d.DialContext(ctx, "tcp", a);
+	_, _ = net.Dial(network, a) }`, 0)
+	require.NoError(t, err)
+
+	assert.Equal(t, []string{"DialContext", "Dial"}, unixOnly(file))
 }
 
 func TestTheFenceSeesARawSocket(t *testing.T) {

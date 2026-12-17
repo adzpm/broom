@@ -38,6 +38,7 @@ tasks:
     cmds:
       - "{{.ROOT_DIR}}/scripts/sandbox.sh {{.SANDBOX}}"
       - "{{.ROOT_DIR}}/scripts/sandbox-more-junk.sh {{.SANDBOX}}"
+      - "{{.ROOT_DIR}}/scripts/sandbox-containers.sh {{.SANDBOX}}"
       - cmd: echo "run it with BROOM_SANDBOX={{.SANDBOX}} go run ./cmd/broom"
         silent: true
 

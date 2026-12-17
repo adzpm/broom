@@ -689,3 +689,21 @@ func Items(entries []Entry, keepBoth bool) []safedelete.RestoreItem {
 func When(e env.Env, t time.Time) string {
 	return t.In(e.Now().Location()).Format("2006-01-02 15:04:05")
 }
+
+// Forgotten counts the entries that were put back and that another
+// program was made to forget when they went: a simulator device is back
+// in its folder, and CoreSimulator, which simctl told to forget it,
+// knows it again only once its service starts anew. An entry whose
+// forgetting did not run or failed is not counted: nothing was
+// forgotten.
+func Forgotten(results []safedelete.RestoreResult) int {
+	n := 0
+
+	for _, r := range results {
+		if r.Outcome == safedelete.RestoreDone && slices.Contains(r.Item.Entry.Followed, "simctl delete") {
+			n++
+		}
+	}
+
+	return n
+}

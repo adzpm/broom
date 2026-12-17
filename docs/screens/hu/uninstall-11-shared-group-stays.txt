@@ -11,7 +11,7 @@
 
 
 ────────────────────────────────────────────────────────────────────────────────
-  Example Editor · óvatosan · Kukába kerül
+  Example Editor · óvatosan · nem törlődik
   ~/Library/Group Containers/EXAMPLE123.com.example.suite
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
   együtt eltűnnek.

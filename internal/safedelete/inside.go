@@ -77,6 +77,9 @@ type looking struct {
 	ctx      context.Context //nolint:containedctx // one call of Plan or Execute
 	progress func(entries int)
 	entries  int
+	// stores are the places below the item being judged where a
+	// protected name may go with it (deviceStores), for this item only.
+	stores []string
 }
 
 // lookInside goes through the directory fd, named rel, and every
@@ -98,7 +101,7 @@ func (e *Engine) lookInside(fd int, rel string, dev uint64) error {
 
 		path := rel + "/" + name
 
-		if protectedName(name) {
+		if protectedName(name) && !e.sheltered(fd, name, path, dev) {
 			return &DeniedError{Path: path, Reason: "it holds " + path + ", which broom never moves (" +
 				reasonLibrary + ")"}
 		}

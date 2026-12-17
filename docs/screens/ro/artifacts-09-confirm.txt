@@ -3,10 +3,6 @@
 
   CURĂȚĂ 2 ELEMENTE · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Mutat în Coș  2 elemente  ≈ 47 MB
   ! Dependențele proiectelor: O instalare nouă poate aduce alte versiuni.
     Așteaptă în Coș și ocupă spațiu până când e golit; 'broom undo' le
@@ -16,9 +12,13 @@
     'broom undo' le readuce.
 
      36 MB  în Coș  ~/Developer/web-shop/node_modules
-  Se arată de la 1 la 1 din 2. Derulează cu săgețile ca să le vezi pe toate.
+     11 MB  în Coș  ~/Developer/web-shop/.next
+  Mărimile sunt estimări. Fiecare ștergere e scrisă în jurnal.
 
   ┌────────────────┐   ┌───────────┐
+  │ y  CURĂȚĂ ACUM │   │ n  ÎNAPOI │
+  └────────────────┘   └───────────┘
+
 
    y  da, curăță   n/esc  înapoi   ?  ajutor
 

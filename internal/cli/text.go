@@ -43,10 +43,23 @@ func disposalWord(d core.Disposal) string {
 		return i18n.T("cli.disposal_trash")
 	case core.DisposalNone:
 		return i18n.T("cli.disposal_none")
+	case core.DisposalCommand:
+		return i18n.T("cli.commands.disposal")
 	case core.DisposalPermanent:
+		return i18n.T("cli.disposal_permanent")
+	default:
+		return i18n.T("cli.disposal_permanent")
+	}
+}
+
+// ruleDisposal is how the entries of a rule go: a rule of another
+// program's entries without a command only lists them.
+func ruleDisposal(r core.Rule) string {
+	if r.Disposal == core.DisposalCommand && r.Command == nil {
+		return i18n.T("cli.commands.listed")
 	}
 
-	return i18n.T("cli.disposal_permanent")
+	return disposalWord(r.Disposal)
 }
 
 // planLine is one line of a plan or a run: what happens, the size, the

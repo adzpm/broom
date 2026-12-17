@@ -3,10 +3,6 @@
 
   PULISCI 2 ELEMENTI · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Spostato nel Cestino  2 elementi  ≈ 47 MB
   ! Dipendenze dei progetti: Una nuova installazione può portare altre
     versioni. Restano nel Cestino e occupano spazio finché non viene svuotato;
@@ -16,9 +12,13 @@
     undo' li rimette a posto.
 
      36 MB  nel Cestino  ~/Developer/web-shop/node_modules
-  Mostrati da 1 a 1 di 2. Scorri con le frecce per vederli tutti.
+     11 MB  nel Cestino  ~/Developer/web-shop/.next
+  Le dimensioni sono stime. Ogni rimozione viene scritta nel registro.
 
   ┌────────────────┐   ┌─────────────┐
+  │ y  PULISCI ORA │   │ n  INDIETRO │
+  └────────────────┘   └─────────────┘
+
 
    y  sì, pulisci   n/esc  torna indietro   ?  aiuto
 

@@ -35,7 +35,8 @@ broom
 
 - **[Junk cleanup](docs/RULES.md)**: caches, logs, crash reports, the
   Trash, browser data, leftovers of developer tools, local AI models,
-  macOS installers and device software.
+  macOS installers, device software, and
+  [Docker and Xcode simulators](docs/DOCKER-AND-SIMULATORS.md).
 - **[Uninstall applications](docs/UNINSTALL.md)**, with what they left in
   `~/Library`, and Homebrew's record of a cask; what an installer
   package put elsewhere is listed.
@@ -97,7 +98,11 @@ Settings and the configuration file:
 - **What does not come back goes to the Trash.** Only data that
   regenerates by itself (caches, logs) is removed for good; everything
   else, from duplicates to applications and their leftovers, is moved to
-  the Trash.
+  the Trash. One exception: Docker images and build cache live inside
+  Docker and cannot go to the Trash. broom has the Docker daemon of this
+  Mac remove them (only what a build or a pull makes again), shows the
+  exact requests first, and says that `broom undo` cannot bring them
+  back.
 - **Undo.** `broom undo` puts back what broom moved to the Trash, to the
   path it came from (Finder's "Put Back" does not know it). See
   [Undo](docs/UNDO.md).
@@ -136,6 +141,7 @@ your terminal in System Settings > Privacy & Security, and scan again.
 | [The interface](docs/INTERFACE.md) | keys, what is preselected, motion and `NO_COLOR` |
 | [Command line](docs/COMMAND-LINE.md) | `scan`, `clean`, `rules`, `undo`, `config` |
 | [Rules](docs/RULES.md) | every rule of the junk cleanup, with its risk |
+| [Docker and Xcode simulators](docs/DOCKER-AND-SIMULATORS.md) | images, build cache, simulator devices; runtimes listed |
 | [Duplicate files](docs/DUPLICATES.md) | how copies are found, and which never are |
 | [Large and old files](docs/LARGE-FILES.md) | what counts as old, what is left out |
 | [Project artifacts](docs/ARTIFACTS.md) | dependency and build folders, and what git says of them |

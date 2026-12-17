@@ -22,7 +22,10 @@ marked **caution** are listed with what you would lose and are never
 selected for you. Data of an application that is running is marked `in use`
 and is not selected for you either. An entry the scan cannot vouch for is
 marked `check first`; one that is only listed says why it stays (`needs
-admin rights`, `not scanned`, `listed only`) and has no box.
+admin rights`, `not scanned`, `listed only`, `shown only`, `booted`) and
+has no box. What another program removes (Docker's images and build
+cache) shows the command that removes it, in the details and on the
+confirmation, which says that it does not go to the Trash.
 
 Sizes are what the files occupy on disk, hard links counted once. Freed
 space is an estimate: APFS can share blocks between files.

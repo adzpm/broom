@@ -1,0 +1,24 @@
+
+   BROOM  · জঞ্জাল পরিষ্কার                              নিশ্চিত করুন ·  স্যান্ডবক্স
+
+  যা কিছু মুছবে, পুরোটা · ৩টি আইটেম · ≈ ৩.৮ GB
+
+    ৩.৫ MB  ট্র্যাশে  ~/Library/Developer/Co…B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            তারপর  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    ৩.৩ GB  রেকর্ড: 6
+              ১৮০ MB  b7f2h9d4s1l6j8g3a5e0u2o4i  [3/4] COPY . .
+              ৬৪০ MB  m4n8b2v6c0x3z7l1k5j9h2g6f  mount / from exec /bin/sh -c
+                                                 npm ci
+               ৪১ MB  g8h2j6k0l4z9x3c7v1b5n8m2q  [3/3] RUN go build ./...
+              ২২০ MB  w3e7r1t5y9u2i6o0p4a8s3d7f  mount /root/.cache/go-build
+                                                 from exec /bin/sh -c go build
+                                                 ./...
+              ২.১ GB  k3x9q2m7v1c8p4w6z0r5t2y8n  [2/4] RUN npm ci
+               ৯৬ MB  t5r9e3w7q1y6u0i4o8p2a5s9d  [2/3] RUN go mod download
+            $ curl --unix-socket /var/run/docker.sock -X POST -G
+            --data-urlencode
+  ২২-এর ১ থেকে ১৪ দেখানো হচ্ছে। সব দেখতে তীর কী দিয়ে স্ক্রল করুন।
+
+
+   esc  পিছনে   ?  সহায়তা
+

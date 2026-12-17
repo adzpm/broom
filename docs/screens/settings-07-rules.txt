@@ -6,7 +6,7 @@
   A rule that is off is never scanned and nothing under it is removed.
   Switching a rule off only adds protection.
 
-  ◼ ▾ Junk cleanup                                                    59 items
+  ◼ ▾ Junk cleanup                                                    67 items
   ◼     Application caches
   ◼     Application logs
   ◼     Crash and diagnostic reports

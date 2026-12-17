@@ -64,3 +64,11 @@ again.
   back is not offered again.
 - Without `--yes` and without a terminal to answer in, `undo` restores
   nothing and exits with an error.
+
+What another program removed is not in the Trash and cannot be put back:
+Docker images and records of the build cache (the confirmation said so
+before they went). A simulator device goes to the Trash and comes
+back with its data; CoreSimulator was told to forget it when it went, so
+Xcode and simctl list it again only once the simulator service starts
+anew, which a restart of the Mac does. `broom undo` says so after putting
+a device back. A phone paired with a watch comes back unpaired. See [Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md).

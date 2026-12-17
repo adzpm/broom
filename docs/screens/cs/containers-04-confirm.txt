@@ -1,0 +1,24 @@
+
+   BROOM  · ČIŠTĚNÍ ODPADU                             POTVRDIT ·  PÍSKOVIŠTĚ
+
+  VYČISTIT 3 POLOŽKY · ≈ 3,8 GB
+
+  Do Koše                     1 položka  ≈ 3,5 MB
+  Odstraní je jejich program  2 položky  ≈ 3,8 GB
+  ! 2 položky odstraní příkazy programů, které je uchovávají (jsou v seznamu).
+    Nejdou do Koše a broom undo je nemůže vrátit.
+  ! Zařízení simulátoru: Zařízení může obsahovat data aplikace, kterou
+    vyvíjíte, a nic je znovu nevytvoří. broom undo zařízení vrátí; Xcode ho
+    znovu ukáže po restartu Macu.
+  ! Nepoužívané obrazy Dockeru: Docker obraz znovu stáhne nebo sestaví, až
+    bude potřeba, což zabere čas a vyžaduje síť. Obrazy Dockeru nejdou do
+    Koše: broom undo je nemůže vrátit.
+
+    3,5 MB  do Koše  ~/Library/Developer/Co…4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            potom  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+            --data-urlencode
+  Zobrazeno 1 až 4 z 14. Šipkami rolujte, abyste viděli všechny.
+
+   y  ano, vyčistit   n/esc  zpět   v  zobrazit vše   ?  nápověda
+

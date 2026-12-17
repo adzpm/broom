@@ -11,7 +11,7 @@
     File vecchi: almeno         10 MB
     Duplicati: almeno           1,0 MB
     Esclusioni                  0 percorsi
-    Regole                      79 di 79 attive
+    Regole                      87 di 87 attive
 
   Automatica si muove in un terminale, a meno che Riduci movimento non sia attivo nelle impostazioni di Accessibilità
   di macOS. BROOM_REDUCED_MOTION=1 ferma sempre ogni movimento.

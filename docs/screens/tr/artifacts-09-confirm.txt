@@ -3,10 +3,6 @@
 
   2 ÖĞEYİ TEMİZLE · ≈ 47 MB
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ MB
-
   Çöp Sepeti'ne taşınır  2 öğe  ≈ 47 MB
   ! Projelerin bağımlılıkları: Yeni bir kurulum başka sürümler getirebilir.
     Boşaltılana kadar Çöp Sepeti'nde bekler ve yer kaplarlar; 'broom undo'
@@ -16,9 +12,13 @@
     kaplarlar; 'broom undo' onları geri getirir.
 
      36 MB  Çöp Sepeti  ~/Developer/web-shop/node_modules
-  2 öğeden 1–1 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+     11 MB  Çöp Sepeti  ~/Developer/web-shop/.next
+  Boyutlar tahminidir. Her kaldırma günlüğe yazılır.
 
   ┌──────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │
+  └──────────────────┘   └─────────────┘
+
 
    y  evet, temizle   n/esc  geri dön   ?  yardım
 

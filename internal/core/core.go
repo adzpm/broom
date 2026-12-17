@@ -5,6 +5,7 @@ package core
 
 import (
 	"context"
+	"errors"
 	"io/fs"
 	"path"
 	"strings"
@@ -35,6 +36,12 @@ const (
 	// finds: nothing of it goes anywhere, and the engine refuses it
 	// (ErrBadDisposal), whatever else the rule declares.
 	DisposalNone Disposal = "none"
+	// DisposalCommand leaves the removal to the program that keeps the
+	// entry, through the command its rule gives (Rule.Command): Docker
+	// removes an image, simctl a simulator runtime. Nothing goes to the
+	// Trash, and broom undo cannot bring it back. It is meant only for
+	// what a build, a pull or a download makes again.
+	DisposalCommand Disposal = "command"
 )
 
 // Access describes how much of a finding the scan could read.
@@ -166,6 +173,145 @@ type Rule struct {
 	// sure the entry is still the one it validated. A dry run does not
 	// ask it.
 	Guard func(ctx context.Context, f Finding) error
+	// Command removes a finding of a rule whose disposal is
+	// DisposalCommand: the entry is not a file broom may move, and the
+	// program that keeps it removes it. The engine runs it only
+	// through the removal log, a line before and a line after, and the
+	// confirmation shows the command it runs. A rule of that disposal
+	// without a command only lists its entries: the engine refuses
+	// every one of them.
+	Command *Command
+	// SimulatorDevices says that each entry of the rule is a whole
+	// simulator device: a folder of CoreSimulator's device set, which is
+	// the file system of a simulated iPhone. Only for such an entry, and
+	// only where safedelete says, does the engine let a name it protects
+	// everywhere else go with the device: the simulated system's own
+	// stores (see safedelete.DeviceStores).
+	SimulatorDevices bool
+	// Separately says that each entry of the rule is a judgment of its
+	// own: never preselected, never taken by naming the rule (only by
+	// --path), and in the interface checked only on its own row, never
+	// together with the rest of the rule.
+	Separately bool
+	// Then is a command that follows a move to the Trash, once the
+	// move is done and logged: simctl forgets a simulator device whose
+	// folder went to the Trash. It never runs when the move did not
+	// happen, and its failure does not undo the move.
+	Then *Command
+}
+
+// Command is a command of another program that a rule runs on a
+// finding. What Argv returns is what the confirmation shows, what the
+// removal log records and what Run is given: the same words.
+type Command struct {
+	// Action names what the command does, for the removal log:
+	// "image rm", "build prune".
+	Action string
+	// Argv gives the exact commands for a finding, in the order they
+	// run, each program first, as a person would type it. Most findings
+	// take one; an image of several tags takes one a tag.
+	Argv func(f Finding) [][]string
+	// Check looks once more, right before the commands run, whether the
+	// entry may still go: an image a container started using since the
+	// scan stays. An error leaves the entry alone and is the reason
+	// given. It reads and changes nothing. Nil checks nothing.
+	Check func(ctx context.Context, f Finding) error
+	// Run runs one of the commands Argv gave. It returns an error when
+	// the command could not run or reported failure, and what it freed
+	// when the program says.
+	Run func(ctx context.Context, argv []string) (Ran, error)
+	// Repeat says that a command may take more when it is sent again
+	// after others took something: the Docker daemon keeps a record of
+	// its build cache while a record built on it is there. The engine
+	// then sends again, in order, each command that left something it
+	// named (Ran.Kept), until a pass takes nothing.
+	Repeat bool
+	// Verify looks, once the commands ran, at what is still there of
+	// the entry, and says why each part stayed: what the run reports is
+	// what is true, not what the commands answered. Nil looks at
+	// nothing, and the commands' answers stand.
+	Verify func(ctx context.Context, f Finding) ([]Stayed, error)
+	// Shown gives, for an entry of many parts, the form of its
+	// commands to show where the space is short: the first of them with
+	// its long list cut, never run. The full commands are in the dry
+	// run, on the page of the full list and in the removal log. Nil
+	// shows the commands themselves.
+	Shown func(f Finding) []string
+}
+
+// Ran is what a command reported when it ran.
+type Ran struct {
+	// Freed is the space the program says it freed, in bytes, when
+	// Reported is set; otherwise the finding's size stands for it.
+	Freed    int64
+	Reported bool
+	// Went is how many things the command removed, as the program
+	// says: the records of the build cache a prune took.
+	Went int
+	// Kept is how many of the things the command named it did not
+	// remove: the records a prune left, or that were gone already.
+	Kept int
+}
+
+// ErrStopRun says, wrapped by the error of a command, that what the
+// program answered is not to be trusted with another command: the run
+// stops after the entry, and nothing more is sent. A Docker daemon that
+// removed records the request did not name answers so.
+var ErrStopRun = errors.New("the run stops here")
+
+// Stayed is a part of an entry that is still there after its commands
+// ran, and why.
+type Stayed struct {
+	// Name says which part: an ID and what it is.
+	Name string
+	// Reason says why it stayed, in English; the interface words it.
+	Reason string
+}
+
+// Part is one of the things an entry another program keeps is made
+// of, each named in its commands: a record of the build cache, a
+// reference of an image.
+type Part struct {
+	// ID is how the commands name it.
+	ID string
+	// Name is what it is, for a person; empty when the ID says it.
+	Name string
+	// Size is what it takes, when the program says; zero otherwise.
+	Size int64
+}
+
+// CommandLine writes a command as a shell takes it: each word as it
+// is when a shell would read it so, and in single quotes otherwise.
+// It is how a command is shown; the command runs as its words.
+func CommandLine(argv []string) string {
+	words := make([]string, 0, len(argv))
+
+	for _, word := range argv {
+		words = append(words, ShellWord(word))
+	}
+
+	return OneLine(strings.Join(words, " "))
+}
+
+// ShellWord writes a word so that a shell takes it as one word, as it
+// is: in single quotes when it has anything a shell would read.
+func ShellWord(word string) string {
+	plain := word != ""
+
+	for _, r := range word {
+		if (r < 'a' || r > 'z') && (r < 'A' || r > 'Z') && (r < '0' || r > '9') &&
+			!strings.ContainsRune("_./:@%+=,-", r) {
+			plain = false
+
+			break
+		}
+	}
+
+	if plain {
+		return word
+	}
+
+	return "'" + strings.ReplaceAll(word, "'", `'\''`) + "'"
 }
 
 // Stamp is the identity of a filesystem entry at scan time. The engine
@@ -226,8 +372,24 @@ type Finding struct {
 	// scan reports such an entry for the user to see, and no rule
 	// declares it.
 	Stays string
+	// Place, for an entry another program keeps, is where broom found
+	// it and where its commands go: the socket of the Docker daemon
+	// that was asked ("unix:///Users/me/.docker/run/docker.sock").
+	Place string
+	// Parts, for an entry another program keeps, are what it is made
+	// of, each named in its commands: the records of the build cache,
+	// the references of an image. The commands are made from them.
+	Parts []Part
 	// Stamp is the identity taken at scan time.
 	Stamp Stamp
+}
+
+// OnDisk reports whether the finding is an entry on disk, which the
+// engine moves or removes itself, rather than something another
+// program removes by its own command (DisposalCommand). The Path of
+// such a finding names it for broom alone: "docker:image/sha256:...".
+func (f Finding) OnDisk() bool {
+	return f.Disposal != DisposalCommand
 }
 
 // Label returns the name to show for the finding.

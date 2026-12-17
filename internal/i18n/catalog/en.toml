@@ -1928,7 +1928,7 @@ without_rule_cleans_what_the_interface_w = "Without --rule, cleans what the inte
 list_what_would_be_removed_and_remove_no = "list what would be removed and remove nothing"
 remove_without_asking = "remove without asking"
 clean_only_this_rule_repeat_for_several = "clean only this rule; repeat for several (see 'broom rules')"
-clean_exactly_this_entry_by_absolute_pat = "clean exactly this entry, by absolute path; repeat for several. Required by modules that never choose for you (large, dupes, diskusage, artifacts), and for the leftovers of removed applications the uninstaller finds. Also for local AI models, macOS installers and the entries of ~/.cache in the junk cleanup"
+clean_exactly_this_entry_by_absolute_pat = "clean exactly this entry, by absolute path or by the name broom scan prints (docker:image/...); repeat for several. Required by modules that never choose for you (large, dupes, diskusage, artifacts), for the leftovers of removed applications the uninstaller finds, and for Docker images and simulator devices. Also for local AI models, macOS installers and the entries of ~/.cache in the junk cleanup"
 also_clean_data_of_applications_that_are = "also clean data of applications that are running (never of macOS services)"
 list_the_rules = "list the rules"
 put_back_what_broom_moved_to_the_trash = "put back what broom moved to the Trash"
@@ -1961,3 +1961,142 @@ run = "restore what this run moved to the Trash: an identifier from the list, or
 show_help = "show help"
 print_the_version = "print the version"
 help_command = "Shows a list of commands or help for one command"
+
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
+[flow.commands]
+# After the risk in the details pane, as fate_trash and fate_permanent.
+fate = "removed by its own program"
+# A row of the confirmation, next to confirm_permanent and confirm_trash.
+confirm = "Removed by their program"
+not_undone.one = "1 entry is removed by a command of the program that keeps it, shown in the list. It does not go to the Trash, and broom undo cannot bring it back."
+not_undone.other = "{count} entries are removed by commands of the programs that keep them, shown in the list. They do not go to the Trash, and broom undo cannot bring them back."
+# A mark before the command that follows a move to the Trash: at most 10 cells.
+then = "then"
+then_failed.one = "simctl did not forget 1 device that went to the Trash: Xcode and simctl may still list it until the simulator service starts again, which a restart of the Mac does."
+then_failed.other = "simctl did not forget {count} devices that went to the Trash: Xcode and simctl may still list them until the simulator service starts again, which a restart of the Mac does."
+more.one = "… and 1 more"
+more.other = "… and {count} more"
+# {key} is the key that opens the page of everything in full, as it is.
+more_key.one = "… and 1 more: {key} shows all of it"
+more_key.other = "… and {count} more: {key} shows all of it"
+full_heading = "Everything that goes, in full"
+
+[cli.commands]
+# The first column of clean: at most 13 cells.
+would_run = "would run"
+ran = "ran"
+# The disposal column of 'broom rules': at most 10 cells.
+disposal = "command"
+listed = "listed"
+# The first column of clean, for a part of an entry still there: at most 13 cells.
+stayed = "stays"
+stayed_more.one = "and 1 more stays"
+stayed_more.other = "and {count} more stay"
+
+[engine.commands]
+only_listed = "only listed: broom does not remove it"
+still_there = "still in its place, so the command after the move did not run"
+# {detail} is what the program said, in its own words.
+failed = "the command failed: {detail}"
+# {ran} and {total} are numbers of commands; {detail} is what the program said.
+partly = "only part of it went: {ran} of {total} commands ran, then one failed: {detail}"
+# {reason} is why a part stayed, as worded under data.error.containers.
+stayed_one = "not all of it went: {reason}"
+stayed.one = "not all of it went: 1 of its parts is still there, because {reason}"
+stayed.other = "not all of it went: {count} of its parts are still there, the first because {reason}"
+unread = "its commands ran, and what is left of it could not be read"
+
+[keys.commands]
+see_all = "see all of it"
+
+[undo.simulators]
+back.one = "1 simulator device is back in its folder. Xcode and simctl list it again once the simulator service starts anew, which a restart of the Mac does."
+back.other = "{count} simulator devices are back in their folder. Xcode and simctl list them again once the simulator service starts anew, which a restart of the Mac does."
+
+[data.rule.containers]
+docker_build_cache = "Docker build cache"
+docker_build_cache_description = "Records of the build cache of the Docker daemon of this Mac that no build uses now and no image shares, named by their IDs. The next build makes them again."
+dangling_images = "Dangling Docker images"
+dangling_images_description = "Images without a name that no container uses, left behind when a newer build took their name. Nothing refers to them."
+unused_images = "Unused Docker images"
+unused_images_description = "Images no container uses, running or stopped."
+unused_images_caution = "Docker pulls or builds an image again when it is needed, which takes time and a network connection. Docker images do not go to the Trash: broom undo cannot bring them back."
+stopped_containers = "Stopped Docker containers"
+stopped_containers_description = "Containers that are not running. broom lists them and does not remove them."
+stopped_containers_caution = "What a container wrote into itself goes with it, and nothing makes it again."
+volumes = "Unused Docker volumes"
+volumes_description = "Volumes no container uses. broom lists them and does not remove them."
+volumes_caution = "A volume holds data a container wrote, such as a database, and nothing makes it again."
+unavailable_simulators = "Unavailable simulators"
+unavailable_simulators_description = "Simulator devices whose runtime is gone: they cannot boot. A device goes to the Trash, and then simctl forgets it, so that Xcode no longer lists it."
+simulator_devices = "Simulator devices"
+simulator_devices_description = "Simulator devices, with what apps keep in them. A device goes to the Trash, and then simctl forgets it, so that Xcode no longer lists it."
+device_caution = "Data of an app you develop may be kept in a device, and nothing makes it again. broom undo puts the device back; Xcode lists it again after a restart of the Mac."
+simulator_runtimes = "Simulator runtimes"
+simulator_runtimes_description = "Runtimes of the simulators, several gigabytes each. broom lists them with the devices that use them, and does not remove them."
+simulator_runtimes_caution = "simctl runtime delete shuts down the simulators that use a runtime, and Xcode downloads it again when it is needed (Settings, Components). A runtime does not go to the Trash."
+
+# Names broom gives to what another program keeps, and the marks of
+# what is only listed (badges: at most 16 cells).
+[data.badge.containers]
+shown_only = "shown only"
+not_running = "not running"
+booted = "booted"
+needs_admin = "needs admin"
+not_asked = "not asked"
+
+[data.note.containers]
+records = "Records: {count}"
+docker_not_running = "Docker is not running"
+docker_no_answer = "Docker did not answer"
+docker_elsewhere = "Docker here points at another machine"
+docker_could_not = "Docker could not be asked"
+# {socket} and {host} are where Docker is set to listen, as they are.
+docker_down_note = "Nothing answers on {socket}. broom does not start Docker."
+docker_elsewhere_note = "Docker is set to use {host}. broom asks only a Docker daemon of this Mac, and asked nothing."
+docker_config_note = "broom could not read Docker's configuration: {reason}"
+docker_not_asked = "broom could not ask Docker: {reason}"
+# {command} is a command to type in a terminal, as it is.
+remove_yourself = "broom does not remove this. To remove it yourself: {command}"
+odd_name = "Its name has characters broom does not put into a command. To remove it yourself: {command}"
+# {date} is a day, written as 2026-12-17.
+last_booted = "Last booted {date}."
+booted = "It is not shut down: broom leaves it alone."
+unknown_state = "Its device.plist does not say whether it runs, so broom leaves it alone."
+holds = "It holds {path}, which broom does not move with the device."
+# {devices} lists names of simulator devices, as they are.
+used_by = "Used by {devices}."
+runtime_remove = "To remove it yourself: xcrun simctl runtime delete {id} (it shuts down the simulators that use it)."
+runtime_unused = "No device of the default set uses it; devices of other sets, such as Xcode Previews, are not counted."
+needs_admin = "Installed in /Library, which only an administrator can change. To remove it yourself: {command}"
+simulators_not_listed = "Simulators are not listed"
+# {home} and {account} are folders.
+other_home = "HOME is {home}, and the home folder of this account is {account}. CoreSimulator keeps the simulators of the account there, so broom does not list them."
+no_home = "broom could not read the home folder of this account, where CoreSimulator keeps the simulators, so it does not list them."
+
+[data.error.containers]
+image_used = "a container uses this image now"
+image_gone = "Docker no longer has this image"
+image_retagged = "the references of this image changed since the scan"
+records_gone = "Docker no longer has any of these records"
+other_records = "the Docker daemon removed records the request did not name: {ids}"
+stayed_used = "a build uses it"
+stayed_shared = "an image shares it"
+stayed_parent = "a record built on it stays"
+stayed_kept = "the Docker daemon kept it"
+# {refs} are the references of an image, as they are.
+stayed_image = "the image is still there, under {refs}"
+device_booted = "the device is not shut down now"
+device_unknown = "the device is no longer in the device set on disk"
+device_running = "a simulator runs off this device now"
+device_not_known = "simctl does not list this device, so it was not told to forget it"
+data_elsewhere = "simctl keeps this device's data elsewhere, so it was not told to forget it"
+data_there = "the device's data is still in place, so simctl was not told to forget it"
+first_launch = "xcodebuild -checkFirstLaunchStatus did not report Xcode ready (status {status})"
+# {status} is a number, {detail} what the program said.
+docker_refused = "the Docker daemon refused with status {status}: {detail}"
+docker_down = "the Docker daemon is not running: {detail}"
+docker_late = "the Docker daemon did not answer in time"
+simctl_failed = "simctl failed with status {status}: {detail}"

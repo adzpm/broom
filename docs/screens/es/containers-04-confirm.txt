@@ -1,0 +1,24 @@
+
+   BROOM  · LIMPIEZA DE BASURA                           CONFIRMAR ·  PRUEBAS
+
+  LIMPIAR 3 ELEMENTOS · ≈ 3,8 GB
+
+  Movido a la Papelera     1 elemento   ≈ 3,5 MB
+  Los elimina su programa  2 elementos  ≈ 3,8 GB
+  ! 2 elementos los eliminan comandos de los programas que los guardan (ver la
+    lista). No van a la Papelera, y broom undo no puede recuperarlos.
+  ! Dispositivos de simulador: Un dispositivo puede guardar datos de una app
+    que desarrollas, y nada los vuelve a crear. broom undo recupera el
+    dispositivo; Xcode lo muestra de nuevo tras reiniciar el Mac.
+  ! Imágenes de Docker sin usar: Docker descarga o compila de nuevo una imagen
+    cuando hace falta, lo que lleva tiempo y conexión a la red. Las imágenes
+    de Docker no van a la Papelera: broom undo no puede recuperarlas.
+
+    3,5 MB  a Papelera  ~/Library/Developer/C…6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            después  $ xcrun simctl delete
+                     9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+  Mostrando del 1 al 4 de 15. Usa las flechas para verlos todos.
+
+   y  sí, limpiar   n/esc  volver   v  ver todo   ?  ayuda
+

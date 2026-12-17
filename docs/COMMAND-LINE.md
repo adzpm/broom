@@ -18,7 +18,14 @@ broom --lang ru scan       # in Russian this once
 broom --version
 ```
 
-`broom clean` without `--rule` takes what the interface would preselect.
+`broom clean` without `--rule` takes what the interface would preselect
+(in the junk cleanup that includes Docker's build cache and dangling
+images, which Docker removes by the commands the listing shows; see
+[Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md)).
+Docker images, simulator devices and simulator runtimes are never
+preselected: naming their rule takes nothing, and `--path` takes them by
+the name `broom scan` prints (`docker:image/sha256:...`,
+`simctl:runtime/...`, a device's folder), all of them or none.
 With `--rule` it takes exactly those rules, caution ones included. Data of
 running applications is skipped unless `--include-running` is given.
 Entries a scan holds back on its own (caches of macOS services, folders it

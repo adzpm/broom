@@ -3,10 +3,6 @@
 
   NETTOYER 2 ÉLÉMENTS · ≈ 47 Mo
 
-    █ █ ▀▀█
-  ≈ ▀▀█   █
-      ▀   ▀ Mo
-
   Mis à la Corbeille  2 éléments  ≈ 47 Mo
   ! Dépendances des projets: Une nouvelle installation peut apporter d'autres
     versions. Ils attendent dans la Corbeille et occupent de la place jusqu'à
@@ -16,9 +12,13 @@
     soit vidée ; 'broom undo' les remet.
 
      36 Mo  Corbeille  ~/Developer/web-shop/node_modules
-  Affichage de 1 à 1 sur 2. Faites défiler avec les flèches pour tout voir.
+     11 Mo  Corbeille  ~/Developer/web-shop/.next
+  Les tailles sont des estimations. Chaque suppression est écrite dans le jou…
 
   ┌─────────────┐   ┌────────────┐
+  │ y  NETTOYER │   │ n  REVENIR │
+  └─────────────┘   └────────────┘
+
 
    y  oui, nettoyer   n/esc  revenir   ?  aide
 

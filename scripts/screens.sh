@@ -292,6 +292,22 @@ shot 13-summary-with-problems 80 24 "$N" "${J[@]}" n / "=profile 1" Enter G Spac
 	'!chmod 000 "$H/Library/Caches/Google/Chrome/Profile 1"' c y @
 shot 15-resized-to-80x24 120 36 "$N" "${J[@]}" / =old-installer Enter G ^80x24
 shot 18-scanning 80 24 "BROOM_DEMO_PACE=150" Enter %2
+
+# Docker and the simulators, in a sandbox with a simulated Docker and a
+# simulated Xcode: the rules, the request an entry is removed by, a
+# confirmation that lists the requests and the command after a move to
+# the Trash, every word of them (the build cache by the form of its
+# requests and its first records), the page of everything in full, and
+# the summary.
+CONTAINERS='sh "$(git rev-parse --show-toplevel)/scripts/sandbox-containers.sh" "$S"'
+D=(n / =myapp:1.2 Enter G Space Escape / "=iPhone 16" Enter G Space Escape
+	/ =docker:build-cache Enter g Down Space Escape)
+BEFORE="$CONTAINERS" shot containers-01-review 80 24 "$N" "${J[@]}" / =Docker Enter
+BEFORE="$CONTAINERS" shot containers-02-build-cache 80 24 "$N" "${J[@]}" / =Docker Enter Down Down
+BEFORE="$CONTAINERS" shot containers-03-simulators 80 24 "$N" "${J[@]}" / =Simulator Enter
+BEFORE="$CONTAINERS" shot containers-04-confirm 80 24 "$N" "${J[@]}" "${D[@]}" c
+BEFORE="$CONTAINERS" shot containers-05-summary 80 24 "$N" "${J[@]}" "${D[@]}" c y @
+BEFORE="$CONTAINERS" shot containers-06-everything 80 24 "$N" "${J[@]}" "${D[@]}" c v
 shot 19-home-wider 120 36 "$N"
 shot 21-review-wider 100 28 "$N" "${J[@]}"
 shot 22-confirm-wider 100 28 "$N" "${J[@]}" c

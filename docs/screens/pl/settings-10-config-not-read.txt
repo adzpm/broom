@@ -16,7 +16,7 @@
     Stare pliki: co najmniej   10 MB
     Duplikaty: co najmniej     1,0 MB
     Wykluczenia                0 ścieżek
-    Reguły                     79 z 79 włączonych
+    Reguły                     87 z 87 włączonych
 
   Automatycznie podąża za językiem macOS i zmienną LANG terminala. Opcja --
 

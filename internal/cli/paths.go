@@ -100,9 +100,10 @@ func notByPathReason(f core.Finding, rule core.Rule) string {
 var pathFlag = &cli.StringSliceFlag{
 	Name:    pathName,
 	Aliases: []string{"p"},
-	Usage: "clean exactly this entry, by absolute path; repeat for several. Required by modules " +
-		"that never choose for you (large, dupes, diskusage, artifacts), and for the leftovers of removed " +
-		"applications the uninstaller finds. Also for local AI models, macOS installers and the " +
+	Usage: "clean exactly this entry, by absolute path or by the name broom scan prints " +
+		"(docker:image/...); repeat for several. Required by modules that never choose for you " +
+		"(large, dupes, diskusage, artifacts), for the leftovers of removed applications the uninstaller finds, " +
+		"and for Docker images and simulator devices. Also for local AI models, macOS installers and the " +
 		"entries of ~/.cache in the junk cleanup",
 }
 
@@ -196,11 +197,20 @@ func (a *App) pickNamed(
 	ctx context.Context, s session, p string, byPath map[string]core.Finding, rules map[string]core.Rule,
 	only []string, includeRunning bool,
 ) (safedelete.Item, string) {
-	if reason := unnamed(p); reason != "" {
-		return safedelete.Item{}, reason
-	}
+	// An entry another program removes is named by what broom calls
+	// it ("docker:image/sha256:..."), exactly; every other name is a
+	// path, taken as it is written.
+	if f, named := byPath[p]; !named || f.OnDisk() {
+		if !named && schemed(p) {
+			return safedelete.Item{}, i18n.T("cli.paths.not_found") // a name like broom's, of nothing it found
+		}
 
-	p = trimSlash(p)
+		if reason := unnamed(p); reason != "" {
+			return safedelete.Item{}, reason
+		}
+
+		p = trimSlash(p)
+	}
 
 	f, reason := pick(p, byPath, only, includeRunning)
 	if reason == "" {
@@ -236,6 +246,15 @@ func unnamed(p string) string {
 	default:
 		return ""
 	}
+}
+
+// schemed reports whether a name is written the way broom names what
+// another program keeps ("docker:image/...", "simctl:runtime/..."):
+// a word and a colon before any slash.
+func schemed(p string) bool {
+	colon := strings.Index(p, ":")
+
+	return colon > 0 && !strings.Contains(p[:colon], "/")
 }
 
 // trimSlash drops the slashes a shell's completion leaves at the end.
@@ -279,6 +298,10 @@ func (a *App) nested(s session, items []safedelete.Item) int {
 // the folders above inner are also compared with outer by what they
 // are, the same object on disk, which no spelling can hide.
 func within(inner, outer core.Finding) bool {
+	if !inner.OnDisk() || !outer.OnDisk() {
+		return false // no file of this Mac: nothing lies inside it
+	}
+
 	if strings.HasPrefix(inner.Path, outer.Path+"/") {
 		return true
 	}
@@ -303,11 +326,15 @@ func within(inner, outer core.Finding) bool {
 // pick finds the finding a named path stands for, or says why there is
 // none to take.
 func pick(p string, byPath map[string]core.Finding, only []string, includeRunning bool) (core.Finding, string) {
-	if !filepath.IsAbs(p) {
-		return core.Finding{}, i18n.T("cli.paths.not_absolute")
-	}
+	f, ok := byPath[p]
 
-	f, ok := byPath[filepath.Clean(p)]
+	switch {
+	case ok && !f.OnDisk():
+	case !filepath.IsAbs(p):
+		return core.Finding{}, i18n.T("cli.paths.not_absolute")
+	default:
+		f, ok = byPath[filepath.Clean(p)]
+	}
 
 	switch {
 	case !ok:

@@ -1,0 +1,24 @@
+
+   BROOM  · CZYSZCZENIE ŚMIECI                       POTWIERDŹ ·  PIASKOWNICA
+
+  WYCZYŚĆ 3 ELEMENTY · ≈ 3,8 GB
+
+  Do Kosza              1 element   ≈ 3,5 MB
+  Usuwa je ich program  2 elementy  ≈ 3,8 GB
+  ! 2 obiekty usuwają polecenia programów, które je przechowują (są na
+    liście). Nie trafiają do Kosza, a broom undo nie może ich przywrócić.
+  ! Urządzenia symulatora: Urządzenie może przechowywać dane aplikacji, którą
+    tworzysz, i nic ich nie odtworzy. broom undo przywraca urządzenie; Xcode
+    pokaże je znowu po ponownym uruchomieniu Maca.
+  ! Nieużywane obrazy Dockera: Docker pobierze lub zbuduje obraz ponownie, gdy
+    będzie potrzebny, co zajmuje czas i wymaga sieci. Obrazy Dockera nie
+    trafiają do Kosza: broom undo nie może ich przywrócić.
+
+    3,5 MB  do Kosza  ~/Library/Developer/Co…E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            potem  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3,3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+            --data-urlencode
+  Pokazano od 1 do 4 z 14. Przewijaj strzałkami, aby zobaczyć wszystkie.
+
+   y  tak, wyczyść   n/esc  wróć   v  pokaż wszystko   ?  pomoc
+

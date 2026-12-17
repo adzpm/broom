@@ -21,6 +21,8 @@ internal/macprefs      what the user chose in macOS: languages, Reduce motion (r
 internal/module        the Module interface
 internal/registry      the list of modules, one file per module
 internal/launchd       THE ONLY PLACE THAT CHANGES WHAT launchd DOES (launchctl; codesign, open)
+internal/docker        THE ONLY PLACE THAT SPEAKS TO A DOCKER DAEMON (Engine API over a unix socket of this Mac)
+internal/simctl        simulators read from disk; THE ONLY PLACE THAT RUNS xcrun simctl (list, delete)
 internal/plist         reads property lists from files nobody vouches for
 internal/userfiles     what in a home folder is not the user's own file (shared by large and dupes)
 internal/modules/junk  the junk cleanup module (the reference module)
@@ -41,6 +43,7 @@ internal/shell         main screen, masthead, key hints, help overlay
 internal/settings      the settings screen
 internal/cli           command tree: scan, clean, rules, the interface
 scripts/sandbox.sh     builds a fixture home to try broom on
+scripts/sandbox-containers.sh  adds a simulated Docker and Xcode to one
 scripts/screens.sh     lists the screens of docs/screens; captures them in tmux (slow)
 internal/screens       captures docs/screens in the process, in seconds (tests only)
 ```
@@ -75,7 +78,7 @@ file destroys what it held: `safedelete.WriteSettings` writes it, to
 atomically and for the user alone (see [Settings](#settings)). It
 changes nothing of the engine.
 
-Running an external program is reserved the same way. Eight files may,
+Running an external program is reserved the same way. Nine files may,
 and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`),
@@ -94,7 +97,12 @@ tools; `lsof`; `open -R`), all read-only, and
 `internal/launchd/system.go`
 (`launchctl`, `codesign`, `dsmemberutil`, `open`), the one place that
 changes what launchd does (see
-[Changing system state](#changing-system-state)). The same test holds the
+[Changing system state](#changing-system-state)). `internal/simctl/system.go`
+runs `xcrun` and `xcodebuild` after a confirmation, and `id -P` and `ps`
+(read-only), only the exact commands its package's `Allowed` takes (see
+[What another program removes](#what-another-program-removes)).
+`internal/docker` runs no program: it sends the Docker Engine API's
+requests over a unix socket of this Mac. The same test holds the
 uninstaller's `launchctl` to its first argument: `list`, written out at
 the call, and nothing else; its `pkgutil` to `--pkgs`,
 `--pkg-info-plist` and `--files` (never `--forget`, which needs an
@@ -515,6 +523,77 @@ the default; the large-files module reads both with `FromConfig(cfg)
 and the module parses them. A setting given to a module that does not
 take it is an error, and a saved one is a warning.
 
+### What another program removes
+
+Docker's images and the records of its build cache live inside Docker:
+nothing of them is a file broom could move to the Trash.
+`core.DisposalCommand` marks such a finding, and its rule's `Command`
+(`core.Command`: an `Action` for the log, the exact `Argv` for a finding,
+a `Check` that looks once more right before, and `Run`) is how it goes.
+The finding's `Path` names it for broom alone (`docker:image/sha256:...`),
+and `Finding.OnDisk()` tells such a name from a path. The engine never
+touches the disk for it: it checks that the finding and its rule both say
+`command`, that the rule has a command and needs no administrator rights,
+asks the `Check` (in `Plan` too, so a dry run lists what still stands),
+writes a `state-start` line with the exact command, runs it, and writes
+`state-done` with how it went. A rule of that disposal without a command
+only lists (`ErrNoCommand`): stopped containers and volumes. Only what a
+build, a pull or a download makes again may get a command.
+
+An entry may be made of parts (`Finding.Parts`: the records of the build
+cache, the references of an image), which its commands name. A command
+reports what it removed and what it left of what it named (`core.Ran`:
+`Freed`, `Went`, `Kept`); with `Command.Repeat` the engine sends again
+each command that left something, while a pass takes something (the
+daemon keeps a record while another is built on it). Once the commands
+ran, `Command.Verify` looks at what is still there of the entry, and the
+engine reports that: an entry still there in part is a failure
+(`safedelete.StayedError`, with `Result.Left` naming each part and why it
+stayed), not a removal. A command whose error wraps `core.ErrStopRun`
+(a Docker daemon that removed records it was not asked to) stops the
+run after its entry: nothing more is sent. `Command.Shown` is the form of commands too long
+to read on a screen: the confirmation shows it with the first parts, and
+a page of its own (`v`) shows everything in full.
+
+`core.Rule.Then` is a command that follows a move to the Trash: the
+rule of simulator devices has simctl forget a device whose folder went.
+The engine runs it once the move is done and its `done` line written,
+only when nothing stands at the entry's place any more, between its own
+two state lines; its failure is `Result.Then` and leaves the entry in the
+Trash. `safedelete.Commands(item)` gives the commands an item runs, as
+they run: the confirmation and `clean` print them from it.
+
+`core.Rule.SimulatorDevices` marks the one rule whose whole entries may
+carry the stores a simulated iPhone keeps (`safedelete.DeviceStores`, the
+two exceptions to the names protected everywhere; see
+[SAFETY.md](SAFETY.md#the-exceptions-for-simulator-devices)). The engine
+grants them only to a device folder of the device set, at those places,
+and `safedelete.DeviceExceptions` switches them off.
+
+`internal/docker` and `internal/simctl` are fenced in as
+`internal/launchd` is: a `Runner` seam, a `System` that refuses every
+request or command its package's `Allowed` does not take, and a `Sim` for
+every environment that is not the real machine (`For(env)`), which
+replays a sandbox's removal log. `docker.System` finds the endpoint
+`docker` would use by reading files only (`docker.Resolve`), accepts only
+a unix socket of this Mac in folders no other user may change
+(`docker.CheckSocket`), sends each request to the socket it names over
+Go's HTTP client, and uses a connection only when the kernel says the
+process at the other end runs as the user or root (`LOCAL_PEERCRED`,
+without cgo). Every request names version 1.44 of the API, which the
+daemon is asked once a run that it speaks. The command a finding shows
+and logs is the `curl` form of that request, and `docker.ParseArgv` reads
+it back. Inside a test binary it reaches no socket outside the temporary
+folder. The stand-in daemon (`docker.Sim`) writes its answers from
+answers of a real daemon recorded byte for byte (`internal/docker/recorded`),
+so that the tests read what Docker writes. `simctl.System` runs programs
+by full path, and inside a test
+binary runs nothing. The scan reads the simulators from disk
+(`simctl.ReadSet`, `simctl.ReadRuntimes`) and runs no simctl. What a
+daemon or a program answers is untrusted: bounded, parsed field by
+field, identifiers checked against their form before they go into
+another request.
+
 ## The safe-delete engine
 
 ```go
@@ -554,6 +633,8 @@ What the engine guarantees, whatever a module hands it:
 | For the Trash: the user may write to the folder of the entry and, for a directory, to the directory itself; in a sticky folder owns one of the two; neither the entry nor its folder is locked (`uchg` and its kin) | `ErrNotMovable` (the wrapping error says which) |
 | Rule does not need administrator rights | `ErrRequiresAdmin` |
 | The rule's `Guard`, if any, agrees (`Execute` only) | `ErrGuard` |
+| A finding another program removes (`DisposalCommand`): its rule says so too, has a command and its `Check` agrees; nothing on disk is touched | `ErrBadDisposal`, `ErrNoCommand`, `ErrGuard` |
+| The command after a move (`Rule.Then`) runs only once the move is done and logged and nothing stands at the entry's place | `ErrStillThere` (in `Result.Then`) |
 | Entry is still the object the scan stamped once the guard has run | `ErrChanged` |
 | System allows the operation | `ErrNoAccess` |
 
@@ -764,6 +845,7 @@ change is two lines, one before and one after:
 | a removal or a move to the Trash | `start` | `done` | `Engine.Execute` |
 | an entry put back from the Trash | `restore_start` | `restore` | `Engine.Restore` |
 | a change of system state that is not a file (a launch agent switched off or on) | `state-start` | `state-done` | `StateLog`, for `launchd.Client.Apply` |
+| a request to the Docker daemon that removes (an image, a record of the build cache) or a command that follows a move (simctl forgets a device) | `state-start` | `state-done` | `Engine.Execute`, with the run and number of the item |
 
 Every item of a run gets its "after" line with the outcome; an item the
 engine went on to act on has its "before" line first, so a run that was
@@ -804,7 +886,7 @@ reads `start`, `done` and `restore`, and skips `state-start` and
 | `undo_run`, `undo_seq` | restores | the `run` and `seq` of the item that moved the entry to the Trash |
 | `restored_to` | restores | the exact path the entry was given, or is about to get: the original path, or a new name next to it when that was taken |
 | `created` | `restore` | the directories that were missing and were made for the entry |
-| `action` | state changes | what the command does: `disable`, `enable`, `bootout`, `bootstrap` |
+| `action` | state changes | what the command does: `disable`, `enable`, `bootout`, `bootstrap`; `image rm`, `build prune`, `simctl delete` |
 | `target` | state changes | what it acts on, in the tool's own words: `gui/501/com.example.agent` |
 | `command` | state changes | the exact argument vector, program first: `["launchctl","disable","gui/501/com.example.agent"]` |
 
@@ -1010,7 +1092,8 @@ goes online, and nothing goes online on start, in the background, or in
 `broom scan`.
 
 - **One file.** `internal/modules/updates/web.go` is the only production
-  file that imports `net`, `net/http` or `crypto/tls`
+  file that goes online: the only one that imports `net`, `net/http` or
+  `crypto/tls` to reach beyond this Mac
   (`TestOnlyOneFileGoesOnline` reads every source file for it; `net/url`,
   which only parses, is free). The module asks through one seam,
   `updates.Fetcher` (`Fetch(ctx, address, limit)`): the real one there,
@@ -1025,7 +1108,10 @@ goes online, and nothing goes online on start, in the background, or in
   verification of certificates, the closing of connections or the rules
   of redirects change. Raw sockets of `unix` and `syscall` (by name, by
   their `SYS_` numbers, or behind a dot import) are refused by the same
-  test.
+  test. One other file imports `net` and `net/http` and goes nowhere:
+  `internal/docker/system.go` speaks HTTP to a Docker daemon of this Mac
+  over its unix socket, and the same test holds every dial and listener
+  in it to the network `"unix"`, written out at the call.
 - **What a request carries.** A `GET` of the address and nothing about
   the user: the user agent `broom`, no cookie jar, no referrer (Go's
   client adds one on a redirect; `redirect` takes it off). HTTPS only, for
@@ -1300,7 +1386,7 @@ Linux counterpart, as `internal/safedelete/rename_*.go` does.
 ### The captures of the screens
 
 `docs/screens` holds what the interface draws: one text file per screen
-and language, 201 screens in English. They are tests. `go test
+and language, 207 screens in English. They are tests. `go test
 ./internal/screens` draws every screen again and fails on any difference
 from the committed file, for every language that has a folder in
 `docs/screens` (so a change of layout, or of a word, shows in the pull
@@ -1319,7 +1405,7 @@ go test ./internal/screens -ansi /tmp/ans           # also the colors, for the d
 `BROOM_SCREENS_ANSI` and `BROOM_SCREENS_FULL` do the same, for a command
 that runs the tests of every package.) A language is *full* when its folder
 has `02-review.txt`, and then has every screen; every other language has
-the 48 screens whose layout depends on its words: confirmations, wide
+the 50 screens whose layout depends on its words: confirmations, wide
 screens, settings (`layout` in `internal/screens/sets_test.go`).
 
 The screen designer (`tools/designer`, [DESIGNER.md](DESIGNER.md)) opens with

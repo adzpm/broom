@@ -49,6 +49,81 @@ one rule outside the home folder, the macOS installers in `/Applications`,
 names `Install macOS *.app` and takes only a bundle whose identifier is
 Apple's installer's.
 
+## The exceptions for simulator devices
+
+The names above that are protected wherever they are have two exceptions,
+both in one place (`internal/safedelete/devices.go`), approved by the
+owner, and for one thing only: a whole simulator device moved to the
+Trash by the rule of simulator devices of the junk cleanup. A device is a
+folder of CoreSimulator's device set, and under `data` the file system of
+a simulated iPhone, which keeps its own stores there:
+
+- `.DocumentRevisions-V100`, `.Spotlight-V100` and `.fseventsd` standing
+  directly in `~/Library/Developer/CoreSimulator/Devices/<UDID>/data/`;
+- a `.photoslibrary` standing directly in
+  `~/Library/Developer/CoreSimulator/Devices/<UDID>/data/Library/Photos/Libraries/`.
+
+They hold only when the entry is the whole device folder, its name a UDID
+of the form CoreSimulator gives, directly in the device set; the device
+is one that scan read from the device set on disk (its `device.plist`),
+and its `device.plist` still says it is shut down right before the move,
+with no simulator running off it; and
+each excepted entry is a real directory on the device's volume, reached
+through real directories (the look through the device never follows a
+link). The same names deeper in a device, directly in the device folder,
+in `Devices` itself, anywhere else on disk, and for every other module
+and rule stay protected; a path named on the command line for another
+module never reaches them. A device that holds anything else the engine
+protects is refused, and the scan lists it as staying, with the reason
+and the command to remove it yourself. Switched off
+(`safedelete.DeviceExceptions`), every device that ran is listed so.
+
+## What another program removes
+
+Docker's images and records of its build cache are not files of this Mac
+broom can move to the Trash. The Docker daemon that keeps them removes
+them, and nothing brings them back: this is the one exception to "what
+does not come back goes to the Trash", and it is written into the
+confirmation, above the exact requests. It is held to what a build or a
+pull makes again; what holds data (stopped containers, volumes) is
+listed and never removed, and simulator runtimes are listed only.
+
+- broom speaks only to a Docker daemon of this Mac, over its unix socket,
+  found the way `docker` finds it but by reading files, without
+  connecting anywhere. An endpoint of another machine is one listed line,
+  and nothing is dialed. broom runs no `docker`, no `ssh`, no plugin.
+- The socket and every folder on the way to it belong to you or to root,
+  and no other user may change them; once connected, broom asks the
+  kernel which user answers, and goes on only for you or root.
+- Every request goes to exactly the socket that was checked, and names
+  it, in version 1.44 of the API: the confirmation and both lines of the
+  removal log show it as the `curl` command that sends the same request.
+- The requests are a short list of exact shapes, checked before a
+  connection is made: one image by ID or one reference of it, never
+  forced; records of the build cache by their IDs, anchored so that the
+  daemon's pattern match takes those records and no other. A prune whose
+  answer names any other record stops the run. Never a prune of images,
+  containers, volumes or the system.
+- Right before the requests broom asks once more whether the entry may
+  still go: an image a container started using, or whose references
+  changed, stays; a record a build started using, or an image started
+  sharing, the daemon keeps.
+- What the run reports is read from the daemon after it: an image still
+  there is not called removed, and records still there are named with
+  why they stayed.
+- What the daemon answers is untrusted: bounded, decoded field by field,
+  and no name of the wrong form ever goes into a request.
+
+Each request is written to the removal log before it is sent and again
+after, and one whose first line cannot be written is not sent.
+
+The scan runs no other program to list the simulators: it reads them
+from disk. After you confirmed, `xcrun simctl delete` makes
+CoreSimulator forget a device broom already moved to the Trash, and only
+when simctl's own idea of where the device keeps its data is exactly the
+folder that moved and nothing is there any more: simctl deletes what it
+finds there for good. See [Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md).
+
 Every removal is recorded in `~/Library/Logs/broom/removals.jsonl`, with
 the original path and, for what went to the Trash, the exact path it has
 there. A line is written before an entry is touched and another after; if
@@ -60,6 +135,7 @@ a link, the entry must be the object the log describes, the original path
 is checked against the denylist again, and the move refuses to replace
 anything.
 
-In the interface the confirmation names every entry that is about to go.
+In the interface the confirmation names every entry that is about to go,
+and every command that is about to run.
 
 More in [ARCHITECTURE.md](ARCHITECTURE.md).

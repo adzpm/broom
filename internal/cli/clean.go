@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/urfave/cli/v3"
 
@@ -13,6 +14,7 @@ import (
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/ui"
 )
 
 // Clean handles the clean command.
@@ -268,8 +270,9 @@ func prepare(m module.Module, s session, checks []safedelete.Check) []safedelete
 // their total size.
 func (a *App) list(s session, checks []safedelete.Check) ([]safedelete.Item, int64) {
 	var (
-		accepted []safedelete.Item
-		size     int64
+		accepted  []safedelete.Item
+		size      int64
+		commanded int
 	)
 
 	for _, c := range checks {
@@ -281,13 +284,151 @@ func (a *App) list(s session, checks []safedelete.Check) ([]safedelete.Item, int
 		}
 
 		fmt.Fprint(a.out, planLine(verb(c.Item.Finding.Disposal), i18n.Bytes(c.Item.Finding.Size), c.Item.Rule.ID,
-			s.shown(c.Item.Finding.Path), ""))
+			s.entry(c.Item), ""))
+		fmt.Fprint(a.out, thenLines(c.Item, ""))
+		fmt.Fprint(a.out, partLines(c.Item.Finding, pad("", actionColumn)+" "))
 
 		accepted = append(accepted, c.Item)
 		size += c.Item.Finding.Size
+
+		if !c.Item.Finding.OnDisk() {
+			commanded++
+		}
+	}
+
+	if commanded > 0 {
+		fmt.Fprintln(a.out, "\n"+i18n.N("flow.commands.not_undone", commanded))
 	}
 
 	return accepted, size
+}
+
+// printMore prints how the further commands of an entry another
+// program removes went: an image of several tags takes one a tag, and
+// when one fails, the ones before it ran and the ones after did not.
+func (a *App) printMore(r safedelete.Result) {
+	commands := safedelete.Commands(r.Item)
+	if r.Item.Finding.OnDisk() || len(commands) < 2 {
+		return
+	}
+
+	ran := len(commands)
+	if r.Outcome != safedelete.OutcomeRemoved {
+		ran = 0
+	}
+
+	if partly, ok := errors.AsType[*safedelete.PartlyError](r.Err); ok {
+		ran = len(partly.Ran)
+	}
+
+	for i, argv := range commands[1:] {
+		word := i18n.T("cli.commands.ran")
+
+		switch {
+		case i+1 == ran:
+			word = i18n.T("cli.outcome.failed")
+		case i+1 > ran:
+			word = i18n.T("cli.outcome.skipped")
+		}
+
+		fmt.Fprint(a.out, planLine(word, "", "", "$ "+core.CommandLine(argv), ""))
+	}
+}
+
+// printStayed prints, of an entry another program removes, what is
+// still there once its commands ran, and why: what the look after the
+// run found.
+func (a *App) printStayed(r safedelete.Result) {
+	if r.Item.Finding.OnDisk() {
+		return
+	}
+
+	for _, left := range r.Left {
+		fmt.Fprint(a.out, planLine(i18n.T("cli.commands.stayed"), "", "", left.Path, i18n.Text(left.Reason)))
+	}
+
+	if r.LeftMore > 0 {
+		fmt.Fprint(a.out, planLine("", "", "", i18n.N("cli.commands.stayed_more", r.LeftMore), ""))
+	}
+}
+
+// partLines are the lines under an entry another program keeps that
+// name each of its parts (the records of the build cache), its size
+// when known, its ID and what it is: the full list, which the
+// interface shows only in part.
+func partLines(f core.Finding, indent string) string {
+	// The references of an image are its name already.
+	if f.OnDisk() || !slices.ContainsFunc(f.Parts, func(p core.Part) bool { return p.Name != "" }) {
+		return ""
+	}
+
+	var b strings.Builder
+
+	for _, p := range f.Parts {
+		size := ""
+		if p.Size > 0 {
+			size = i18n.Bytes(p.Size)
+		}
+
+		line := indent + ui.PadLeft(size, sizeColumn) + "  " + p.ID
+		if p.Name != "" {
+			line += "  " + core.OneLine(p.Name)
+		}
+
+		b.WriteString(line + "\n")
+	}
+
+	return b.String()
+}
+
+// printThen prints how the command that follows a move to the Trash
+// went, and reports whether it failed.
+func (a *App) printThen(r safedelete.Result) bool {
+	if r.Outcome != safedelete.OutcomeTrashed || r.Item.Rule.Then == nil {
+		return false
+	}
+
+	if r.Then == nil {
+		fmt.Fprint(a.out, thenLines(r.Item, i18n.T("cli.commands.ran")))
+
+		return false
+	}
+
+	fmt.Fprint(a.out, strings.TrimSuffix(thenLines(r.Item, i18n.T("cli.outcome.failed")), "\n")+
+		"  ["+why(r.Then)+"]\n")
+
+	return true
+}
+
+// entry is how a line of clean names an entry: by its path, and one
+// that another program removes by the command that removes it.
+func (s session) entry(it safedelete.Item) string {
+	if commands := safedelete.Commands(it); !it.Finding.OnDisk() && len(commands) > 0 {
+		return "$ " + core.CommandLine(commands[0])
+	}
+
+	return s.shown(it.Finding.Path)
+}
+
+// thenLines are the lines under an entry that name the commands after
+// the one its line shows: the command that follows its move to the
+// Trash, or the further commands of an entry another program removes
+// (one a tag of an image), with how they went when that is known.
+func thenLines(it safedelete.Item, outcome string) string {
+	commands := safedelete.Commands(it)
+	mark := i18n.T("flow.commands.then") + " "
+
+	if !it.Finding.OnDisk() {
+		commands, mark = commands[min(1, len(commands)):], ""
+	}
+
+	var b strings.Builder
+
+	for _, argv := range commands {
+		b.WriteString(planLine(outcome, "", "", mark+"$ "+core.CommandLine(argv), ""))
+	}
+
+	return b.String()
 }
 
 // choose picks the findings to clean: the named rules when any are
@@ -323,11 +464,16 @@ func choose(findings []core.Finding, rules map[string]core.Rule, only []string, 
 }
 
 func verb(d core.Disposal) string {
-	if d == core.DisposalTrash {
+	switch d {
+	case core.DisposalTrash:
 		return i18n.T("cli.clean.would_trash")
+	case core.DisposalCommand:
+		return i18n.T("cli.commands.would_run")
+	case core.DisposalPermanent, core.DisposalNone:
+		return i18n.T("cli.clean.would_remove")
+	default:
+		return i18n.T("cli.clean.would_remove")
 	}
-
-	return i18n.T("cli.clean.would_remove")
 }
 
 // ask gets a yes from the terminal, or explains why it cannot. An
@@ -360,10 +506,11 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 	fmt.Fprintln(a.out)
 
 	var (
-		freed    int64
-		done     int
-		failed   int
-		noAccess bool
+		freed      int64
+		done       int
+		failed     int
+		thenFailed int
+		noAccess   bool
 	)
 
 	_, err := s.engine.Execute(ctx, items, func(r safedelete.Result) {
@@ -385,7 +532,13 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 			freed += r.Freed
 		}
 
-		fmt.Fprint(a.out, planLine(label, i18n.Bytes(r.Freed), r.Item.Rule.ID, s.shown(r.Item.Finding.Path), note))
+		fmt.Fprint(a.out, planLine(label, i18n.Bytes(r.Freed), r.Item.Rule.ID, s.entry(r.Item), note))
+		a.printMore(r)
+		a.printStayed(r)
+
+		if a.printThen(r) {
+			thenFailed++
+		}
 	})
 	if err != nil {
 		return err
@@ -398,8 +551,12 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 		fmt.Fprintln(a.out, i18n.Text(core.FullDiskAccessHint))
 	}
 
-	if failed > 0 {
-		return fmt.Errorf("%w: %d", ErrSomeFailed, failed)
+	if thenFailed > 0 {
+		fmt.Fprintln(a.out, i18n.N("flow.commands.then_failed", thenFailed))
+	}
+
+	if failed+thenFailed > 0 {
+		return fmt.Errorf("%w: %d", ErrSomeFailed, failed+thenFailed)
 	}
 
 	return nil

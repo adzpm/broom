@@ -1,0 +1,24 @@
+
+   BROOM  · 垃圾清理                                             確認 ·  沙盒
+
+  清理 3 個項目 · ≈ 3.8 GB
+
+  移到垃圾桶    1 個項目  ≈ 3.5 MB
+  由其程式刪除  2 個項目  ≈ 3.8 GB
+  ! 2 個項目由保存它們的程式之命令刪除（見列表）。它們不會進入垃圾桶，broom
+    undo 也無法還原。
+  ! 模擬器裝置: 裝置中可能保存著你正在開發的 App 的資料，且不會重新產生。broom
+    undo 會放回裝置；重新開機 Mac 後 Xcode 會再次顯示它。
+  ! 未使用的 Docker 映像檔: 需要時 Docker
+    會重新拉取或建置映像檔，這需要時間和網路連線。Docker
+    映像檔不會進入垃圾桶：broom undo 無法還原。
+
+    3.5 MB  移到垃圾桶  ~/Library/Developer/C…6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+            隨後  $ xcrun simctl delete 9B4E6D12-7A3C-4F05-8E91-2C5A7B0D3E64
+    3.3 GB  $ curl --unix-socket /var/run/docker.sock -X POST -G
+            --data-urlencode
+            'filters={"id":["^(b7f2h9d4s1l6j8g3a5e0u2o4i|…)$"]}'
+  顯示第 1 至 5 項，共 14 項。用方向鍵捲動可檢視全部。
+
+   y  是，清理   n/esc  返回   v  檢視全部   ?  輔助說明
+
