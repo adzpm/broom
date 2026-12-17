@@ -214,7 +214,11 @@ type Module interface {
   duplicate finder reads the files it compares, and the system then
   moves their access times. It is not worked around; the screen where
   the folders are chosen and the README say so. No other scan opens a
-  file of the user (`TestOtherScansLeaveAccessTimesAlone`).
+  file of the user (`TestOtherScansLeaveAccessTimesAlone`). The junk
+  cleanup opens the manifests of Ollama, which Ollama writes, to learn
+  which layers the models share (`plist.ReadRegular`, a regular file and
+  no more than a megabyte); `CACHEDIR.TAG` files are recognized by a look,
+  never opened.
 - It honors `ctx`: return `ctx.Err()` promptly when it ends.
 - It calls `emit` (never nil, and safe to call from any goroutine) with
   `Done`/`Total` and each finding as it is ready.
@@ -390,7 +394,10 @@ How to fill a finding:
   `snapshot.AnyApp(rule.Apps)` or `snapshot.Owner(dirName)`. A finding with
   `RunningApp` set is never selected silently, in the interface or on the
   command line. If the process list is unavailable, treat application data
-  as possibly in use (see `junk/scan.go`).
+  as possibly in use (see `junk/scan.go`). A `core.App` names an
+  application by bundle identifier or bundle name, and a program that runs
+  outside a bundle by `Executables`, the last element of its path
+  (`ollama`, as Homebrew installs it).
 - Who owns an entry is the rule's to say: `Rule.Apps` names the owners,
   and `Rule.OwnerByName` says that the entries of the rule are named
   after theirs (a folder in `~/Library/Caches` is, and so is a leftover
@@ -405,6 +412,30 @@ How to fill a finding:
 
 `Finding.Preselected()` and `Finding.Selectable()` are the single source of
 truth for selection; the interface and `broom clean` both use them.
+
+### Entries of several files
+
+An entry that is several files lying apart (an Ollama model: its manifest,
+and its layers in a folder every model shares) is one finding, the row the
+user sees, with the other files as `Finding.Parts`. Each part is stamped
+like a finding; `Part.Shared` names the other entries, by path, that use the
+part too. `Size` and `Files` of the entry count the parts that are its
+alone: what removing it frees.
+
+```go
+items = safedelete.Expand(items)   // the parts become items of their own
+```
+
+The flow (`startCheck`) and `broom clean` (`items`) call it on what the
+user chose, before the engine is asked, so the confirmation and a dry run
+name every file. A part goes before its entry, under the entry's rule, and
+only when every entry that shares it is among the items; it carries
+`PartOf`, the paths of those entries. The engine knows nothing of parts:
+each is an entry, checked like any other. What keeps an entry and its parts
+together is the module's `Preparer` and `Rule.Guard` (`junk/prepare.go`): a
+part goes only when all of its entries do, an entry only when every part
+that goes with it was accepted, and the guards read the manifests again
+right before each file moves.
 
 ### Rules narrowed at scan time
 
@@ -1062,6 +1093,7 @@ type Env struct {
     Procs     ProcessLister  // running processes
     Now       func() time.Time
     Sandboxed bool
+    Vars      func(string) string  // environment variables of the session; nil reads none
 }
 ```
 
@@ -1075,6 +1107,11 @@ type Env struct {
   tells when applications run but none could be identified (no graphical
   session): treat application data as possibly in use then.
 - `e.Tilde(path)` shortens a path for display.
+- `e.Var(name)` reads an environment variable of the session
+  (`OLLAMA_MODELS`, `HF_HOME`). Only the real machine has them: a sandbox
+  and a test read none, unless a test sets `Vars`. A folder taken from one
+  is looked at only inside the home folder, on its volume, with no link on
+  the way (`junk/places.go`).
 
 In tests:
 

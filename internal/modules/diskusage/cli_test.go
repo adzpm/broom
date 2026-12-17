@@ -197,8 +197,10 @@ func TestDepthAndPathAreForTheAnalyzerOnly(t *testing.T) {
 	_, err = run(t, e, "scan", "--module", "junk", "--path", e.Home)
 	require.ErrorIs(t, err, cli.ErrNotAReport)
 
+	// Junk chooses by rule, and takes by path only the entries it never
+	// chooses for the user: a folder of the user is none.
 	_, err = run(t, e, "clean", "--module", "junk", "--dry-run", "--path", e.HomePath("Movies"))
-	require.ErrorIs(t, err, cli.ErrPathNotHere, "junk chooses by rule")
+	require.ErrorIs(t, err, cli.ErrPathsRefused, "junk chooses by rule")
 }
 
 func TestRulesListsTheTrashRule(t *testing.T) {

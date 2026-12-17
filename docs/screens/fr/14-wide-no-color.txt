@@ -30,7 +30,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 83 Mo   COCHÉS 21 SUR 39   filtre : old-installer (échap l'efface)
+   ≈ 83 Mo   COCHÉS 21 SUR 40   filtre : old-installer (échap l'efface)
 
    space  cocher   enter  déplier   /  filtrer   c  nettoyer sélection   ?  aide
 

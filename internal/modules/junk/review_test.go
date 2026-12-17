@@ -282,15 +282,38 @@ func TestDisabledRuleIsNotSwallowedByTheCatchAll(t *testing.T) {
 }
 
 // No rule declares a root at or above a protected folder, and no root
-// is the home directory or, with two exceptions, a top-level folder of
-// it.
+// is the home directory or, with three exceptions, a top-level folder of
+// it. The installers are the one rule outside the home folder.
 func TestRootsStayBelowTheirContainers(t *testing.T) {
 	e := envtest.New(t)
 
+	// The containers of applications hold their data. Two of Apple's
+	// keep something of a rule there, and the rule names it exactly:
+	// Safari its cookie file, Apple Configurator its software images.
+	inContainer := map[string]string{
+		"safari-cookies":  "Library/Containers/com.apple.Safari/Data/Library/Cookies",
+		"device-firmware": "Library/Group Containers/K36BKF7T3D.group.com.apple.configurator/Library/Caches/Firmware",
+	}
+
 	for _, r := range New().Rules(e) {
 		for _, root := range r.Roots {
+			if r.ID == ruleInstallers {
+				assert.Equal(t, e.SysPath("Applications"), root.Path)
+				assert.Equal(t, []string{"Install macOS *.app"}, root.Entries)
+
+				continue
+			}
+
 			rel, err := filepath.Rel(e.Home, root.Path)
 			require.NoError(t, err)
+
+			if inContainer[r.ID] == rel {
+				for _, entry := range root.Entries {
+					assert.NotContains(t, entry, "/", "%s: one level, no deeper", r.ID)
+				}
+
+				continue
+			}
 
 			depth := len(strings.Split(rel, string(filepath.Separator)))
 
@@ -298,8 +321,8 @@ func TestRootsStayBelowTheirContainers(t *testing.T) {
 			assert.NotEqual(t, ".", rel, "%s: the home directory is nobody's root", r.ID)
 
 			if depth == 1 {
-				// Only ~/.Trash and ~/.npm sit directly in the home.
-				assert.Contains(t, []string{".Trash", ".npm"}, rel, "%s: root %s", r.ID, root.Path)
+				// Only ~/.Trash, ~/.npm and ~/.cache sit directly in the home.
+				assert.Contains(t, []string{".Trash", ".npm", ".cache"}, rel, "%s: root %s", r.ID, root.Path)
 			}
 
 			for _, bad := range []string{

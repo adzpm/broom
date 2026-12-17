@@ -195,7 +195,8 @@ func (a *App) items(
 		items = choose(byRule, rules, ruleIDs(cmd), cmd.Bool(includeRunningFlag.Name))
 	}
 
-	return scoped(s, items), nil
+	// What goes along with an entry is listed and handed over with it.
+	return safedelete.Expand(scoped(s, items)), nil
 }
 
 // prepare lets a module that has a say of its own judge what the

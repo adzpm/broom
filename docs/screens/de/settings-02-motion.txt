@@ -11,7 +11,7 @@
     Alte Dateien: ab          10 MB
     Duplikate: ab             1,0 MB
     Ausschlüsse               0 Pfade
-    Regeln                    68 von 68 an
+    Regeln                    77 von 77 an
 
   Automatisch bewegt sich im Terminal, außer „Bewegung reduzieren“ ist in den
   Bedienungshilfen von macOS an. BROOM_REDUCED_MOTION=1 stoppt jede Bewegung.

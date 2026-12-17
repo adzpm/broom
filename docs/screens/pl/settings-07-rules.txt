@@ -6,19 +6,19 @@
   Wyłączona reguła nigdy nie jest skanowana i nic pod nią nie jest usuwane.
   Wyłączenie reguły tylko dodaje ochronę.
 
-  ◼ ▾ Czyszczenie śmieci                                          50 elementów
+  ◼ ▾ Czyszczenie śmieci                                          59 elementów
   ◼     Pamięci podręczne programów
   ◼     Logi programów
   ◼     Raporty awarii i diagnostyczne
+  ◼     Pamięci podręczne w ~/.cache
   ◼     Kosz
   ◼     Pamięć podręczna Safari
+  ◼     Historia Safari
+  ◼     Ciasteczka Safari
   ◼     Pamięć podręczna Chrome
   ◼     Historia Chrome
   ◼     Ciasteczka Chrome
   ◼     Sesje Chrome
-  ◼     Pamięć podręczna Edge
-  ◼     Historia Edge
-  ◼     Ciasteczka Edge
 
    space  wł./wył.   enter  rozwiń   esc  wstecz   ?  pomoc
 

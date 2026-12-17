@@ -6,19 +6,19 @@
   O regulă dezactivată nu e scanată niciodată și nimic din ce îi aparține nu e
   șters. Dezactivarea unei reguli adaugă doar protecție.
 
-  ◼ ▾ Curățarea gunoiului                                       50 de elemente
+  ◼ ▾ Curățarea gunoiului                                       59 de elemente
   ◼     Cache-uri ale aplicațiilor
   ◼     Jurnale ale aplicațiilor
   ◼     Rapoarte de blocare și de diagnostic
+  ◼     Cache-uri din ~/.cache
   ◼     Coș de gunoi
   ◼     Cache-ul Safari
+  ◼     Istoricul Safari
+  ◼     Cookie-urile Safari
   ◼     Cache-ul Chrome
   ◼     Istoricul Chrome
   ◼     Cookie-urile Chrome
   ◼     Sesiunile Chrome
-  ◼     Cache-ul Edge
-  ◼     Istoricul Edge
-  ◼     Cookie-urile Edge
 
    space  pornit/oprit   enter  extinde   esc  înapoi   ?  ajutor
 

@@ -36,6 +36,9 @@ type candidate struct {
 	// denied is set when the entry stands for a directory the scan was
 	// not allowed to list.
 	denied bool
+	// unscanned is set for a place the rule does not look at: it is
+	// listed with the reason, and never measured.
+	unscanned *unscanned
 }
 
 // scan runs every enabled rule and returns the findings in display
@@ -167,6 +170,22 @@ func (c candidate) finding(
 		return f, true
 	}
 
+	if c.unscanned != nil {
+		f.Stays, f.Note = notScanned, c.unscanned.reason
+
+		return f, true
+	}
+
+	if c.spec.fill != nil {
+		if !c.spec.fill(ctx, c, &f, links) {
+			return f, false
+		}
+
+		c.judge(&f, running, blind)
+
+		return f, true
+	}
+
 	stamp, err := safedelete.Stamp(c.path)
 	if err != nil {
 		return c.unreadable(f, err)
@@ -216,6 +235,23 @@ func (c candidate) judge(f *core.Finding, running env.Snapshot, blind bool) {
 		f.Risk = core.RiskCaution
 		f.Note = "This folder is not named after an application, so broom cannot tell whether it holds " +
 			"only a cache. Check what it is before selecting it."
+		c.tag(f)
+	case c.spec.checkFirst:
+		f.Risk = core.RiskCaution
+		f.Note = noteDotCache
+		c.tag(f)
+	}
+
+	if c.spec.inspect != nil {
+		c.spec.inspect(c, f, running)
+	}
+}
+
+// tag adds to the note of a folder held back for the user that it
+// carries a cache directory tag, when the rule looks for one.
+func (c candidate) tag(f *core.Finding) {
+	if c.spec.tagged && isDir(c.path) && tagged(c.path) {
+		f.Note = joinNote(f.Note, noteTagged)
 	}
 }
 
@@ -265,13 +301,23 @@ func (c candidate) owner(running env.Snapshot) string {
 
 // candidates lists the entries a rule finds right now.
 func (s *spec) candidates(e env.Env, all []spec) []candidate {
-	var out []candidate
+	out := make([]candidate, 0, len(s.unscanned))
+
+	for i := range s.unscanned {
+		u := &s.unscanned[i]
+		out = append(out, candidate{spec: s, path: u.path, name: u.name, unscanned: u})
+	}
+
+	if s.list != nil {
+		return append(out, s.list(s)...)
+	}
 
 	for _, t := range s.targets {
 		// Only a real directory, reached through real directories: a
 		// symbolic link in the place of a rule's folder, or on the way
-		// to it, leads somewhere the rule knows nothing about.
-		if !realDir(e.Home, t.root) {
+		// to it, leads somewhere the rule knows nothing about. What is
+		// only declared is found through another target.
+		if t.declared || !realDir(base(e, t.root), t.root) {
 			continue
 		}
 
@@ -284,6 +330,12 @@ func (s *spec) candidates(e env.Env, all []spec) []candidate {
 		paths, denied := expand(t.root, strings.Split(t.pattern, "/"))
 
 		for _, dir := range denied {
+			// Several patterns below one root meet the same closed door:
+			// it is listed once.
+			if slices.ContainsFunc(out, func(c candidate) bool { return c.denied && c.path == dir }) {
+				continue
+			}
+
 			out = append(out, candidate{spec: s, path: dir, name: label(t.root, dir), denied: true})
 		}
 
@@ -301,6 +353,16 @@ func (s *spec) candidates(e env.Env, all []spec) []candidate {
 	}
 
 	return out
+}
+
+// base is where the way to a rule's folder is checked from: the home
+// folder for a folder inside it, the filesystem root for the others.
+func base(e env.Env, dir string) string {
+	if below(dir, e.Home) {
+		return e.Home
+	}
+
+	return e.Root
 }
 
 // realDir reports whether dir, below home, is a directory and no

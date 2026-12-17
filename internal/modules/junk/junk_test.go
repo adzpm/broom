@@ -68,8 +68,11 @@ func TestRulesAreWellFormed(t *testing.T) {
 	all := specs(e)
 	idForm := regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)
 	seen := make(map[string]bool)
-	categories := []string{catSystem, catBrowsers, catDev, catOther}
-	trashed := []string{"xcode-archives", "maven-repository", "ios-backups"}
+	categories := []string{catSystem, catBrowsers, catDev, catModels, catOther}
+
+	trashed := append([]string{"xcode-archives", "maven-repository", "ios-backups", ruleInstallers}, modelRules...)
+	// Rules outside the home folder: the installers in /Applications.
+	outside := []string{ruleInstallers}
 
 	require.NotEmpty(t, all)
 
@@ -84,10 +87,16 @@ func TestRulesAreWellFormed(t *testing.T) {
 			assert.Contains(t, categories, s.Category)
 			assert.False(t, s.RequiresAdmin, "this stage is user-level only")
 
-			if slices.Contains(trashed, s.ID) {
+			switch {
+			case slices.Contains(trashed, s.ID):
 				assert.Equal(t, core.DisposalTrash, s.Disposal, "what does not come back goes to the Trash")
 				assert.Equal(t, core.RiskCaution, s.Risk)
-			} else {
+			case s.ID == "dot-cache":
+				// Safe as a rule, and every entry held back: nobody knows
+				// what a tool keeps in ~/.cache.
+				assert.Equal(t, core.DisposalTrash, s.Disposal)
+				assert.True(t, s.checkFirst)
+			default:
 				assert.Equal(t, core.DisposalPermanent, s.Disposal)
 			}
 
@@ -102,7 +111,10 @@ func TestRulesAreWellFormed(t *testing.T) {
 			require.NotEmpty(t, s.targets)
 
 			for _, root := range s.Roots {
-				assert.True(t, strings.HasPrefix(root.Path, e.Home+"/"), "roots stay below the home directory: %s", root.Path)
+				if !slices.Contains(outside, s.ID) {
+					assert.True(t, strings.HasPrefix(root.Path, e.Home+"/"), "roots stay below the home directory: %s", root.Path)
+				}
+
 				assert.Equal(t, filepath.Clean(root.Path), root.Path)
 			}
 

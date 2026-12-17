@@ -5,20 +5,20 @@
 
   已關閉的規則不會被掃描，其下的項目也不會被刪除。關閉規則只會增加保護。
 
-  ◼ ▾ 垃圾清理                                                       50 個項目
+  ◼ ▾ 垃圾清理                                                       59 個項目
   ◼     應用程式快取
   ◼     應用程式記錄
   ◼     當機與診斷報告
+  ◼     ~/.cache 中的快取
   ◼     垃圾桶
   ◼     Safari 快取
+  ◼     Safari 瀏覽記錄
+  ◼     Safari Cookie
   ◼     Chrome 快取
   ◼     Chrome 瀏覽記錄
   ◼     Chrome Cookie
   ◼     Chrome 工作階段
   ◼     Edge 快取
-  ◼     Edge 瀏覽記錄
-  ◼     Edge Cookie
-  ◼     Edge 工作階段
 
    space  開/關   enter  展開   esc  返回   ?  輔助說明
 

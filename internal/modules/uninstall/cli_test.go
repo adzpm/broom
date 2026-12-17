@@ -425,9 +425,13 @@ func TestOrphansAreTakenByNamedPath(t *testing.T) {
 		}
 	})
 
-	t.Run("a module without such a rule still refuses --path", func(t *testing.T) {
-		_, err := run(t, e, "clean", "--path", cache, "--yes")
-		require.ErrorIs(t, err, cli.ErrPathNotHere)
+	t.Run("a cache of the junk cleanup is not taken by --path", func(t *testing.T) {
+		envtest.Write(t, filepath.Join(cache, "blob"), 4096)
+
+		out, err := run(t, e, "clean", "--path", cache, "--yes")
+		require.ErrorIs(t, err, cli.ErrPathsRefused)
+		assert.Contains(t, out, "user-caches")
+		assert.True(t, envtest.Exists(t, cache))
 	})
 }
 

@@ -6,19 +6,19 @@
   Een regel die uit staat wordt nooit gescand en niets eronder wordt
   verwijderd. Een regel uitzetten voegt alleen bescherming toe.
 
-  ◼ ▾ Rommel opruimen                                            50 onderdelen
+  ◼ ▾ Rommel opruimen                                            59 onderdelen
   ◼     Programmacaches
   ◼     Programmalogs
   ◼     Crash- en diagnoserapporten
+  ◼     Caches in ~/.cache
   ◼     Prullenmand
   ◼     Safari-cache
+  ◼     Safari-geschiedenis
+  ◼     Safari-cookies
   ◼     Chrome-cache
   ◼     Chrome-geschiedenis
   ◼     Chrome-cookies
   ◼     Chrome-sessies
-  ◼     Edge-cache
-  ◼     Edge-geschiedenis
-  ◼     Edge-cookies
 
    space  aan/uit   enter  uitklappen   esc  terug   ?  help
 

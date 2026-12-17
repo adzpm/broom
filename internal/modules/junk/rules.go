@@ -1,10 +1,12 @@
 package junk
 
 import (
+	"context"
 	"path/filepath"
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
+	"github.com/adzpm/broom/internal/fsscan"
 )
 
 // Categories, in display order.
@@ -23,6 +25,9 @@ const (
 type target struct {
 	root    string
 	pattern string
+	// declared targets are told to the engine and never listed: the
+	// layers of an Ollama model, which go as parts of the model.
+	declared bool
 }
 
 // wholeDir is the pattern of a target that reports its root directory
@@ -43,6 +48,27 @@ type spec struct {
 	knownOwnersOnly bool
 	// skip lists entry names the rule never reports.
 	skip []string
+	// checkFirst rules hold every entry back for the user to judge
+	// (core.RiskCaution on the finding), whatever its name.
+	checkFirst bool
+	// tagged rules read the CACHEDIR.TAG of an entry they hold back,
+	// and say so when it is valid. A tag is never a reason to select.
+	tagged bool
+
+	// list, when set, finds the entries instead of the targets'
+	// patterns; fill, when set, measures one instead of fsscan.Measure.
+	// inspect has a last say about a measured finding.
+	list    func(s *spec) []candidate
+	fill    func(ctx context.Context, c candidate, f *core.Finding, links *fsscan.Links) bool
+	inspect func(c candidate, f *core.Finding, running env.Snapshot)
+	// unscanned are places the rule would look at and does not, with
+	// the reason: listed for the user, never taken.
+	unscanned []unscanned
+}
+
+// unscanned is a place a rule does not look at, and why.
+type unscanned struct {
+	name, path, reason string
 }
 
 // toTrash makes a rule move its entries to the Trash: for data that
@@ -61,6 +87,11 @@ type builder struct {
 // at builds a target below the home directory.
 func (b *builder) at(root, pattern string) target {
 	return target{root: b.env.HomePath(filepath.FromSlash(root)), pattern: pattern}
+}
+
+// sys builds a target below the filesystem root.
+func (b *builder) sys(root, pattern string) target {
+	return target{root: b.env.SysPath(filepath.FromSlash(root)), pattern: pattern}
 }
 
 // whole builds a target that is one directory below the home
@@ -127,6 +158,7 @@ func specs(e env.Env) []spec {
 	b.xcode()
 	b.packageManagers()
 	b.ides()
+	b.models()
 	b.other()
 
 	return b.specs
@@ -143,6 +175,7 @@ func (b *builder) system() {
 	// storage, browsers installed by Playwright and Cypress, and the
 	// working files of running programs.
 	caches.skip = []string{"pypoetry", "deno", "ms-playwright", "Cypress", "TemporaryItems"}
+	caches.tagged = true
 	b.add(caches, b.at("Library/Caches", "*"))
 
 	logs := safe("user-logs", "Application logs", catSystem,
@@ -156,6 +189,8 @@ func (b *builder) system() {
 		"Reports written when an application crashed or hung. Useful only while investigating that crash."),
 		b.at("Library/Logs/DiagnosticReports", "*"),
 		b.at("Library/Logs/CrashReporter", "*"))
+
+	b.dotCache()
 
 	b.add(caution("trash", "Trash", catSystem,
 		"Everything in the Trash of your home volume.",
@@ -177,6 +212,7 @@ func (b *builder) browsers() {
 	b.add(safe("safari-cache", "Safari cache", catBrowsers,
 		"Copies of pages, images and scripts Safari keeps to load sites faster.", safari),
 		b.at("Library/Caches/com.apple.Safari", "*"))
+	b.safari(safari)
 
 	for _, c := range []chromium{
 		{"chrome", "Chrome", "Google/Chrome", app("Google Chrome", "com.google.Chrome", "Google Chrome.app")},
@@ -338,4 +374,7 @@ func (b *builder) other() {
 		"A backup that is gone cannot restore a device. Check that the device is backed up elsewhere first. "+
 			"Backups go to the Trash, not away.")),
 		b.at("Library/Application Support/MobileSync/Backup", "*"))
+
+	b.firmware()
+	b.installers()
 }

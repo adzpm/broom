@@ -16,7 +16,7 @@
     Arquivos antigos: pelo menos   10 MB
     Duplicatas: pelo menos         1,0 MB
     Exclusões                      0 caminho
-    Regras                         68 de 68 ativadas
+    Regras                         77 de 77 ativadas
 
   Automático segue o idioma do macOS e o LANG do terminal. A opção --lang e
 

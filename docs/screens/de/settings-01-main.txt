@@ -11,7 +11,7 @@
     Alte Dateien: ab          10 MB
     Duplikate: ab             1,0 MB
     Ausschlüsse               0 Pfade
-    Regeln                    68 von 68 an
+    Regeln                    77 von 77 an
 
   Automatisch folgt der Sprache von macOS und LANG des Terminals. Die Option -
   -lang und BROOM_LANG gehen dieser Einstellung vor.

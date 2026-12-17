@@ -705,6 +705,10 @@ func (f *Flow) startCheck() tea.Cmd {
 		}
 	}
 
+	// What goes along with a checked entry is asked about, and named
+	// on the confirmation, like the entry.
+	in.items = safedelete.Expand(in.items)
+
 	f.checking = &checkProgress{items: len(in.items)}
 
 	run, progress, env, engine := f.run, f.checking, f.deps.Env, f.deps.Engine
@@ -883,6 +887,11 @@ func findingNode(f *core.Finding, rule core.Rule) *Node {
 	}
 
 	switch {
+	case f.Stays != "":
+		// Listed for the user to see, and never taken: a row, not a
+		// convention.
+		n.Disabled, n.Checked, n.Reserved = true, false, true
+		n.Badge, n.Tone = f.Stays, ToneMuted
 	case f.Access == core.AccessNone:
 		n.Badge, n.Tone = "no access", ToneBad
 	case f.RunningApp != "":

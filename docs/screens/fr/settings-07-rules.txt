@@ -6,19 +6,19 @@
   Une règle désactivée n'est jamais analysée et rien de ce qui en relève n'est
   supprimé. Désactiver une règle n'ajoute que de la protection.
 
-  ◼ ▾ Nettoyage des fichiers inutiles                              50 éléments
+  ◼ ▾ Nettoyage des fichiers inutiles                              59 éléments
   ◼     Caches des applications
   ◼     Journaux des applications
   ◼     Rapports d'incident et de diagnostic
+  ◼     Caches de ~/.cache
   ◼     Corbeille
   ◼     Cache de Safari
+  ◼     Historique de Safari
+  ◼     Cookies de Safari
   ◼     Cache de Chrome
   ◼     Historique de Chrome
   ◼     Cookies de Chrome
   ◼     Sessions de Chrome
-  ◼     Cache d'Edge
-  ◼     Historique d'Edge
-  ◼     Cookies d'Edge
 
    space  oui/non   enter  déplier   esc  retour   ?  aide
 

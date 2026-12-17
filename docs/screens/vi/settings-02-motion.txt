@@ -11,7 +11,7 @@
     Tệp cũ: tối thiểu                       10 MB
     Bản trùng: tối thiểu                    1,0 MB
     Loại trừ                                0 đường dẫn
-    Quy tắc                                 68/68 đang bật
+    Quy tắc                                 77/77 đang bật
 
   Tự động có chuyển động trên terminal, trừ khi bật Giảm chuyển động trong cài
   đặt Trợ năng của macOS. BROOM_REDUCED_MOTION=1 luôn tắt mọi chuyển động.

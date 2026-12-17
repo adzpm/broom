@@ -20,7 +20,10 @@ Run `broom`.
 What is preselected: rules marked **safe**, whose data regenerates. Rules
 marked **caution** are listed with what you would lose and are never
 selected for you. Data of an application that is running is marked `in use`
-and is not selected for you either.
+and is not selected for you either. An entry the scan cannot vouch for is
+marked `check first`; one that is only listed says why it stays (`needs
+admin rights`, `not scanned`, `not read`) and has no box. An Ollama model
+is one row; the confirmation names each of its files that goes.
 
 Sizes are what the files occupy on disk, hard links counted once. Freed
 space is an estimate: APFS can share blocks between files.

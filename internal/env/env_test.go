@@ -254,3 +254,12 @@ func TestAToolThatHangsIsNotWaitedFor(t *testing.T) {
 
 	assert.LessOrEqual(t, processTimeout, 30*time.Second, "the limit is one a person would wait")
 }
+
+func TestVarsAndExecutables(t *testing.T) {
+	assert.Empty(t, Env{}.Var("OLLAMA_MODELS"), "no variables unless the environment reads them")
+	assert.Equal(t, "/x", Env{Vars: func(string) string { return "/x" }}.Var("OLLAMA_MODELS"))
+
+	s := NewSnapshot([]Proc{{PID: 1, Path: "/opt/homebrew/Cellar/ollama/0.5.7/bin/ollama"}})
+	assert.True(t, s.App(core.App{Name: "Ollama", Executables: []string{"ollama"}}))
+	assert.False(t, s.App(core.App{Name: "Llama", Executables: []string{"llama"}}))
+}

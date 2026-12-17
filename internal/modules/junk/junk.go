@@ -9,6 +9,7 @@ import (
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/module"
+	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
 
@@ -42,6 +43,19 @@ func (Module) Rules(e env.Env) []core.Rule {
 	return rules
 }
 
+// PathRules lists the rules none of whose entries is taken by naming
+// the rule: each model, each installer and each entry of ~/.cache is a
+// judgment of its own, taken only when named with --path.
+func (Module) PathRules() []string {
+	return append([]string{ruleInstallers, "dot-cache"}, modelRules...)
+}
+
+// Prepare keeps the layers of an Ollama model together with it, and
+// guards them; see prepare.
+func (Module) Prepare(_ module.ScanOptions, items []safedelete.Item) []safedelete.Check {
+	return prepare(items)
+}
+
 // Scan looks for junk.
 func (Module) Scan(
 	ctx context.Context, opts module.ScanOptions, emit func(ui.ScanEvent),
@@ -57,5 +71,6 @@ func (m Module) Screen(deps ui.Deps) ui.Screen {
 		Scan: func(ctx context.Context, emit func(ui.ScanEvent)) ([]core.Finding, error) {
 			return scan(ctx, deps.Env, deps.Config, emit)
 		},
+		Prepare: prepare,
 	}, deps)
 }
