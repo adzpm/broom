@@ -1,0 +1,24 @@
+
+   BROOM  · ALKALMAZÁSFRISSÍTÉSEK                   11 ALKALMAZÁS ·  HOMOKOZÓ
+
+  ALKALMAZÁS          TELEPÍTETT    ELÉRHETŐ      FORRÁS               ÁLLAPOT
+  Zed                 0.165         0.170         Homebrew           FRISSÍTÉS
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  ~/Applications/Zed.app · dev.zed.Zed
+  Sparkle (zed.example.dev): a csatorna HTTPS nélküli, nincs ellenőrizve · ez
+  kezeli ezt a példányt
+  Homebrew (cask zed, adatok: 2026. dec. 11.): telepítve 0.165, kínált 0.170
+    A cask szerint az alkalmazás magát frissíti.
+────────────────────────────────────────────────────────────────────────────────
+   4 frissítés   3 szervert kérdezett 0,0 mp alatt   rendezés: név   szűrő: z…
+
+   c  online ellenőrzés   /  szűrő   s  rendezés   ?  súgó
+

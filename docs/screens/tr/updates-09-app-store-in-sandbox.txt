@@ -1,0 +1,24 @@
+
+   BROOM  · UYGULAMA GÜNCELLEMELERİ              11 UYGULAMA ·  KORUMALI ALAN
+
+  UYGULAMA            YÜKLÜ         MEVCUT        KAYNAK                 DURUM
+  Notes Plus          —             —             —                 BİLİNMİYOR
+  Notes Plus          2.0           2.1           App Store         GÜNCELLEME
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Korumalı alan: App Store buradan açılmaz.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: 2.1 sunuluyor, 2.0 yüklü
+  Güncellemek için: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 güncelleme   3 sunucuya 0,0 sn içinde soruldu   sıralama: ad   filtre: n…
+
+   c  çevrimiçi denetle   /  filtre   s  sırala   ?  yardım
+

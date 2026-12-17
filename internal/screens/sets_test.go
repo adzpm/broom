@@ -36,6 +36,7 @@ var layout = []string{
 	"undo-09-confirm", "undo-10-confirm-keep-both", "undo-11-confirm-wide", "undo-12-list-wide",
 	"undo-18-confirm-folder-first",
 	"uninstall-14-confirm", "uninstall-15-confirm-scrolled", "uninstall-26-orphans-confirm", "uninstall-28-wide",
+	"updates-04-checked", "updates-09-app-store-in-sandbox", "updates-11-wide-no-color",
 }
 
 // ByHand are the captures in docs/screens that no script makes: the

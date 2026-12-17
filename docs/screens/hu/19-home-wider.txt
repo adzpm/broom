@@ -15,8 +15,8 @@
   04  Duplikált fájlok
   05  Indítási elemek
   06  Lemezhasználat
-  07  Visszavonás
-
+  07  Alkalmazásfrissítések
+  08  Visszavonás
 
 
 

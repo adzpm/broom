@@ -13,12 +13,12 @@
   04  Arquivos duplicados
   05  Itens de inicialização
   06  Uso do disco
-  07  Desfazer
+  07  Atualizações de aplicativos
+  08  Desfazer
 
   ! um ajuste da configuração tem um valor que o broom não consegue usar: rul…
   ! ajuste desconhecido na configuração: "exlude"
   ! Parte da configuração não pôde ser lida: a linha de comando não remove na…
-
 
    ↑/k  para cima   ↓/j  para baixo   enter  abrir   s  ajustes   ?  ajuda   …
 

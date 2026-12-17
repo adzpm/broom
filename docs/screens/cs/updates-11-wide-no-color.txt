@@ -1,0 +1,36 @@
+
+   BROOM  · AKTUALIZACE APLIKACÍ                                                            11 APLIKACE ·  PÍSKOVIŠTĚ
+
+  APLIKACE                                                     INSTALOVÁNO   DOSTUPNÉ      ZDROJ                  STAV
+▶ Example                                                      —             —             —                   NEZNÁMÉ
+  Example Editor                                               4.2.1         4.3.0         Sparkle         AKTUALIZACE
+  Example Viewer                                               1.0           1.2           Homebrew        AKTUALIZACE
+  Google Chrome                                                131.0         —             —                   NEZNÁMÉ
+  Locked Tool                                                  3.1           —             —                   NEZNÁMÉ
+  Notes Plus                                                   —             —             —                   NEZNÁMÉ
+  Notes Plus                                                   2.0           2.1           App Store       AKTUALIZACE
+  Player                                                       —             —             —                   NEZNÁMÉ
+  Safari                                                       18.0          —             —                   NEZNÁMÉ
+  Tool                                                         —             —             —                   NEZNÁMÉ
+  Zed                                                          0.165         0.170         Homebrew        AKTUALIZACE
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom nezná zdroj jejích aktualizací.
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   4 aktualizace   dotázáno 3 servery za 0,0 s   řazeno podle: názvu
+
+   c  zkontrolovat online   /  filtr   s  řadit   ?  nápověda
+

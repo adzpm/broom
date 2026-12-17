@@ -1,0 +1,36 @@
+
+   BROOM  · ACTUALIZACIONES DE APLICACIONES                                                11 APLICACIONES ·  PRUEBAS
+
+  APLICACIÓN                                                 INSTALADA     DISPONIBLE    ORIGEN                 ESTADO
+▶ Example                                                    —             —             —                 DESCONOCIDO
+  Example Editor                                             4.2.1         4.3.0         Sparkle         ACTUALIZACIÓN
+  Example Viewer                                             1.0           1.2           Homebrew        ACTUALIZACIÓN
+  Google Chrome                                              131.0         —             —                 DESCONOCIDO
+  Locked Tool                                                3.1           —             —                 DESCONOCIDO
+  Notes Plus                                                 —             —             —                 DESCONOCIDO
+  Notes Plus                                                 2.0           2.1           App Store       ACTUALIZACIÓN
+  Player                                                     —             —             —                 DESCONOCIDO
+  Safari                                                     18.0          —             —                 DESCONOCIDO
+  Tool                                                       —             —             —                 DESCONOCIDO
+  Zed                                                        0.165         0.170         Homebrew        ACTUALIZACIÓN
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom no conoce ningún origen de actualizaciones para ella.
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   4 actualizaciones   se preguntó a 3 servidores en 0,0 s   ordenadas por nombre
+
+   c  comprobar en línea   /  filtrar   s  ordenar   ?  ayuda
+

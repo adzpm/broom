@@ -1,0 +1,24 @@
+
+   BROOM  · ALKALMAZÁSFRISSÍTÉSEK                   11 ALKALMAZÁS ·  HOMOKOZÓ
+
+  ALKALMAZÁS          TELEPÍTETT    ELÉRHETŐ      FORRÁS               ÁLLAPOT
+  Example Editor      4.2.1         4.3.0         Sparkle            FRISSÍTÉS
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example Editor.app · com.example.editor
+  Sparkle (updates.example.com): kínált 4.3.0, telepítve 4.2.1
+    A(z) 5.0 macOS 16.0 rendszert igényel.
+  Frissítés: az alkalmazás saját frissítője
+
+────────────────────────────────────────────────────────────────────────────────
+   4 frissítés   3 szervert kérdezett 0,0 mp alatt   rendezés: név   szűrő: e…
+
+   c  online ellenőrzés   /  szűrő   s  rendezés   ?  súgó
+

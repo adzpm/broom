@@ -1,0 +1,24 @@
+
+   BROOM  · PROGRAMMA-UPDATES                       11 PROGRAMMA'S ·  SANDBOX
+
+  PROGRAMMA          GEÏNSTALL.    BESCHIKBAAR   BRON                   STATUS
+  Notes Plus         —             —             —                    ONBEKEND
+  Notes Plus         2.0           2.1           App Store              UPDATE
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Sandbox: de App Store wordt hier niet geopend.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: 2.1 aangeboden, 2.0 geïnstalleerd
+  Bijwerken: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 updates   3 servers gevraagd in 0,0 s   gesorteerd op naam   filter: not…
+
+   c  online controleren   /  filter   s  sorteer   ?  help
+

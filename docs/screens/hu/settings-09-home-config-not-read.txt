@@ -13,12 +13,12 @@
   04  Duplikált fájlok
   05  Indítási elemek
   06  Lemezhasználat
-  07  Visszavonás
+  07  Alkalmazásfrissítések
+  08  Visszavonás
 
   ! a beállítások egyikének olyan értéke van, amit a broom nem tud használni:…
   ! ismeretlen beállítás a beállításokban: "exlude"
   ! A beállítások egy része nem olvasható: a parancssor addig nem töröl semmi…
-
 
    ↑/k  fel   ↓/j  le   enter  megnyitás   s  beállítások   ?  súgó   q  kilé…
 

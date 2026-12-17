@@ -1,0 +1,24 @@
+
+   BROOM  · ACTUALIZĂRI DE APLICAȚII                  11 APLICAȚII ·  SANDBOX
+
+  APLICAȚIE           INSTALATĂ     DISPONIBILĂ   SURSĂ                  STARE
+  Notes Plus          —             —             —                 NECUNOSCUT
+  Notes Plus          2.0           2.1           App Store        ACTUALIZARE
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Sandbox: App Store nu se deschide de aici.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: 2.1 oferită, 2.0 instalată
+  Ca să actualizezi: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 actualizări   am întrebat 3 servere în 0,0 s   sortate după nume   filtr…
+
+   c  verifică online   /  filtrează   s  sortează   ?  ajutor
+

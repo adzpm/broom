@@ -285,7 +285,7 @@ draws exactly what was captured; the rest is text.
 
 **Export → Brief** writes a Markdown file for whoever builds the screens.
 It puts the changes to the components first, block by block: *Change
-Masthead (`internal/shell/frame.go: App.masthead`): affects 35 screens*, then
+Masthead (`internal/shell/frame.go: App.masthead`): affects 38 screens*, then
 for each changed block the Go code that draws it and the change in cells
 (*offset −3,±0 cells, anchored right*; a width, a style, words). Then each
 screen: its text as a terminal shows it, the overrides of its instances

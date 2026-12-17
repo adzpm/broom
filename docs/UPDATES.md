@@ -1,0 +1,135 @@
+# Application updates
+
+Which of your applications have a newer version, where that answer comes
+from, and how to get it. It lists the applications the uninstaller lists
+(`/Applications`, `~/Applications` and the folders inside them). It
+installs nothing and changes nothing. Where broom does not know, it says
+`unknown`, and what it does know.
+
+```sh
+broom updates                # what is known from disk; goes nowhere
+broom updates --check        # also asks the Sparkle feeds and the App Store, over HTTPS
+broom updates --check --json # for scripts
+```
+
+In the interface, open **Application updates** on the main screen. The
+list shows what is known from disk at once, and under it how many
+servers a check would ask; `c` checks, `esc` stops a check, `s` sorts by
+name, by source or by status, `/` filters by name, bundle identifier or
+source. The pane under the list says what each source said, which one
+manages the installed copy, and how to update: the `brew upgrade` command,
+the App Store, or the application's own updater. `a` opens the
+application's page in the App Store, for an application from there, once a
+check has learned which page that is. Nothing in the list can be selected
+for removal.
+
+The command is named after the module, as `broom startup` is: it lists
+every application, up to date or not, which a name like `outdated` would
+not say.
+
+## Where the answers come from
+
+| Source | Installed | Available | Asked |
+|---|---|---|---|
+| **Homebrew** (a cask) | the version in Homebrew's record of the cask (`<prefix>/Caskroom/<token>`) | the cask data Homebrew keeps on disk: its API cache, or the clone of the cask's tap | never: it is read from disk |
+| **Sparkle** | `CFBundleVersion` and `CFBundleShortVersionString` of the application | the feed the application names in `Info.plist` (`SUFeedURL`) | with `c` or `--check` |
+| **App Store** (the application has the App Store's receipt) | `CFBundleShortVersionString` | Apple's public lookup, by bundle identifier, in the App Store's country of this Mac | with `c` or `--check` |
+
+Everything else is `unknown`, with what is known: an application that
+updates itself another way (Squirrel, electron-updater, Google's or
+Microsoft's updater, Mozilla's) is listed as updating itself; one that
+ships with macOS as kept up to date by Software Update; one that names no
+source as having none broom knows.
+
+**Homebrew.** broom runs no `brew` command: it reads the records in the
+Caskroom of `/opt/homebrew`, `/usr/local` and `$HOMEBREW_PREFIX`, and the
+cask data in Homebrew's cache (`~/Library/Caches/Homebrew`, or where
+`HOMEBREW_CACHE` and `brew.env` put it). `brew` may update itself when it
+starts, and broom must not. So the answer is as fresh as Homebrew's last
+update: the list says the date of that data, and `brew update` refreshes
+it. A cask whose definition gives no single version (one per processor,
+say, or `version :latest`) is `unknown`. Homebrew says a cask is outdated
+when its record differs from its data; broom also looks at the
+application itself, and calls it up to date when the application already
+is the version Homebrew offers, or a newer one (it updated itself). A cask
+that says its application updates itself (`auto_updates`) is listed as
+managed by that application; `brew upgrade --cask --greedy <token>` is the
+way through Homebrew.
+
+**Sparkle.** broom judges the feed as Sparkle would: the newest item of
+the default channel, for macOS, that this Mac can run (the minimum and
+maximum version of macOS an item names, and `arm64` among its hardware
+requirements), its `sparkle:version` compared with the application's
+`CFBundleVersion`. Only an item without `sparkle:version` is compared by
+its short version, with `CFBundleShortVersionString`: a build number is
+never put against a marketing version. A newer version that needs a newer
+macOS is named, and not offered. An application may change its feed at
+run time, which `Info.plist` does not show; then the feed broom asks may
+be an old one.
+
+**App Store.** Apple's lookup sometimes lags behind the App Store by a
+day, and does not list every application of the Mac App Store in every
+country (Apple's own applications are missing from some). An answer meant
+for the iPhone and iPad is not taken for the Mac's.
+
+Where two sources know one application (a cask that also names a Sparkle
+feed), both are shown, and the one that manages the installed copy is
+marked: Homebrew, unless the cask says the application updates itself.
+
+Versions are compared part by part, numbers by value (`1.10` is newer
+than `1.9`); a word for a prerelease (`1.0b2`, `2.0-beta`, `3.1 RC1`) is
+older than the release; trailing zeros are equal (`1.0` is `1.0.0`). A
+version with no number in it (`latest`) is not compared.
+
+## Privacy
+
+This is the one part of broom that goes online, and only when you ask.
+
+- **When.** Only on `c` in this list, or `broom updates --check`. Opening
+  the list, the main screen, `broom scan`, `broom clean` and every other
+  command never go online; there is no check in the background and none
+  on start.
+- **What is contacted.** The server of each Sparkle feed an installed
+  application names in its `Info.plist`, each asked only about its own
+  feed; and `itunes.apple.com`, once for each application from the App
+  Store. The list says how many servers a check asks before you press `c`
+  (a server may send the request on to another, up to three times, and
+  only over HTTPS). Homebrew's data is read from disk; nothing of Homebrew
+  is fetched.
+- **What is sent.** A plain HTTPS `GET` of the address: for a feed, the
+  address the application names; for the App Store, the bundle identifier
+  of the application and the two letters of the country (`bundleId=…&
+  country=am&entity=macSoftware`), which broom reads from the store
+  agent's preferences, or from the region of the Mac. The user agent is
+  `broom`; there are no cookies, no referrer, no identifier of you or of
+  the Mac, and nothing about the other applications.
+- **How.** HTTPS only: a feed whose address is `http://` is not fetched
+  and is listed as an insecure feed. Certificates are verified as usual,
+  and there is no way to skip that. The proxy is the one the environment
+  names (`HTTPS_PROXY`, `NO_PROXY`), as Go's HTTP client takes it.
+  Requests run four at a time, each within 15 seconds, the whole check
+  within 60; a check can be stopped.
+- **What comes back is not trusted.** An answer is read up to a limit (4
+  MB for a feed, 1 MB for the App Store), XML without entities of its own,
+  with limits on nesting and on the number of items. A feed that cannot be
+  read safely makes one application `check failed`, never the whole check.
+  Versions are shown without characters that would move the cursor;
+  release notes are never shown, only the link to them in `--json`.
+
+## The JSON
+
+`broom updates --json` prints one object: `checked`, `servers` (asked, or
+to be asked), `app_store_country`, `homebrew` (`data`, `data_updated`,
+`casks`), and `applications`, each with:
+
+| Field | |
+|---|---|
+| `status` | `update_available`, `up_to_date`, `unknown`, `could_not_check`, or `not_checked` (without `--check`, or when the check was stopped before it got there) |
+| `installed`, `installed_build` | `CFBundleShortVersionString` and `CFBundleVersion` |
+| `available`, `source` | what the source the list goes by offers, and which source that is: `homebrew`, `sparkle`, `app_store` |
+| `managed_by` | who keeps the installed copy up to date: `homebrew`, `app_store`, `application`, `macos`, or nothing |
+| `how` | the command (`brew upgrade --cask zed`), `App Store`, `the application's own updater` or `Software Update` |
+| `updater`, `note` | how it updates itself, where it does (`Squirrel`); what is known where no source answers |
+| `sources` | every source that knows the application, the one that manages it first: `status`, `installed`, `available`, `note`, `error`, and for Homebrew `token`, `command` and `data_updated`, for the others `address` and `server`, for the App Store `store_page` |
+
+The names and versions are exact; the notes and errors are in English.

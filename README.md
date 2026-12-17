@@ -23,7 +23,8 @@ home.
 </p>
 
 It runs in a terminal on macOS (Apple silicon and Intel), needs no
-administrator rights, and speaks [25 languages](docs/LANGUAGES.md).
+administrator rights, goes online only when you ask it to check for
+updates, and speaks [25 languages](docs/LANGUAGES.md).
 
 ```sh
 brew install adzpm/tap/broom
@@ -44,6 +45,9 @@ broom
   Time Machine snapshots.
 - **[Startup items](docs/STARTUP.md)**: launch agents and login items,
   disabled or removed.
+- **[Application updates](docs/UPDATES.md)**: which applications have a
+  newer version (Homebrew, Sparkle, the App Store) and how to get it;
+  installs nothing.
 - **[Undo](docs/UNDO.md)**: put back what broom moved to the Trash.
 
 ## Installation
@@ -133,6 +137,7 @@ your terminal in System Settings > Privacy & Security, and scan again.
 | [Disk usage](docs/DISK-USAGE.md) | the folder by folder view; free and purgeable space, local snapshots |
 | [Uninstalling applications](docs/UNINSTALL.md) | what counts as a leftover, what is refused, Homebrew casks and installer packages |
 | [Startup items](docs/STARTUP.md) | launch agents and login items |
+| [Application updates](docs/UPDATES.md) | where each answer comes from; what goes online, when, and what is sent |
 | [Undo](docs/UNDO.md) | putting back what went to the Trash |
 | [Settings and configuration](docs/CONFIGURATION.md) | the settings screen and `config.json` |
 | [Languages](docs/LANGUAGES.md) | the 25 languages and how one is chosen |

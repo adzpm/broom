@@ -13,6 +13,7 @@ What the [README](../README.md) only names, in full.
 | [Disk usage](DISK-USAGE.md) | the folder by folder view |
 | [Uninstalling applications](UNINSTALL.md) | what counts as a leftover, what is refused |
 | [Startup items](STARTUP.md) | launch agents and login items |
+| [Application updates](UPDATES.md) | where each answer comes from; what goes online, when, and what is sent |
 | [Undo](UNDO.md) | putting back what went to the Trash |
 | [Settings and configuration](CONFIGURATION.md) | the settings screen and `config.json` |
 | [Languages](LANGUAGES.md) | the 25 languages and how one is chosen |

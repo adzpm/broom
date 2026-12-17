@@ -13,12 +13,12 @@
   04  Duplicitní soubory
   05  Položky spouštění
   06  Využití disku
-  07  Zpět
+  07  Aktualizace aplikací
+  08  Zpět
 
   ! nastavení v konfiguraci má hodnotu, kterou broom nemůže použít: rules: "t…
   ! neznámé nastavení v konfiguraci: "exlude"
   ! Část nastavení se nepodařilo přečíst: příkazová řádka nic neodstraní, dok…
-
 
    ↑/k  nahoru   ↓/j  dolů   enter  otevřít   s  nastavení   ?  nápověda   q …
 

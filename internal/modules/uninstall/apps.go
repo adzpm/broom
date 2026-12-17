@@ -73,6 +73,8 @@ type app struct {
 	// the file name, CFBundleName and CFBundleDisplayName.
 	names   []string
 	version string
+	// about is what its Info.plist says, as read.
+	about info
 	// id is the bundle identifier; empty when Info.plist says none.
 	id string
 	// helpers are the identifiers of bundles inside the application
@@ -151,6 +153,9 @@ type info struct {
 	DisplayName string // CFBundleDisplayName
 	Short       string // CFBundleShortVersionString
 	Version     string // CFBundleVersion
+	// What the update check asks of an application (see Inventory).
+	Feed     string // SUFeedURL: where Sparkle looks for updates
+	Keystone string // KSProductID: Google's updater keeps it up to date
 }
 
 // readPlist reads the dictionary a property list holds, XML or
@@ -190,6 +195,8 @@ func readInfo(path string) (info, bool) {
 		DisplayName: text(dict, "CFBundleDisplayName"),
 		Short:       text(dict, "CFBundleShortVersionString"),
 		Version:     text(dict, "CFBundleVersion"),
+		Feed:        text(dict, "SUFeedURL"),
+		Keystone:    text(dict, "KSProductID"),
 	}, true
 }
 
@@ -320,7 +327,7 @@ func inspect(e env.Env, path string, link bool) *app {
 	// all that is done through a link.
 	in, unread := bundleInfo(path)
 
-	a.id, a.unread = in.ID, unread
+	a.id, a.unread, a.about = in.ID, unread, in
 	a.version = cmp.Or(in.Short, in.Version)
 
 	for _, other := range []string{in.Name, in.DisplayName} {

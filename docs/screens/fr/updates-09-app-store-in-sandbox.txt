@@ -1,0 +1,24 @@
+
+   BROOM  · MISES À JOUR DES APPLICATIONS      11 APPLICATIONS ·  BAC À SABLE
+
+  APPLICATION           INSTALLÉE     DISPONIBLE    SOURCE                ÉTAT
+  Notes Plus            —             —             —                  INCONNU
+  Notes Plus            2.0           2.1           App Store      MISE À JOUR
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Bac à sable : l'App Store ne s'ouvre pas d'ici.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store : 2.1 proposée, 2.0 installée
+  Pour mettre à jour : App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 mises à jour   3 serveurs interrogés en 0,0 s   triées par nom   filtre …
+
+   c  vérifier en ligne   /  filtrer   s  trier   ?  aide
+

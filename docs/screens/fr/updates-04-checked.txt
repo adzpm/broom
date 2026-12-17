@@ -1,0 +1,24 @@
+
+   BROOM  · MISES À JOUR DES APPLICATIONS      11 APPLICATIONS ·  BAC À SABLE
+
+  APPLICATION           INSTALLÉE     DISPONIBLE    SOURCE                ÉTAT
+  Example               —             —             —                  INCONNU
+  Example Editor        4.2.1         4.3.0         Sparkle        MISE À JOUR
+  Example Viewer        1.0           1.2           Homebrew       MISE À JOUR
+  Google Chrome         131.0         —             —                  INCONNU
+  Locked Tool           3.1           —             —                  INCONNU
+  Notes Plus            —             —             —                  INCONNU
+  Notes Plus            2.0           2.1           App Store      MISE À JOUR
+  Player                —             —             —                  INCONNU
+  Safari                18.0          —             —                  INCONNU
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom ne connaît aucune source de mises à jour pour elle.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   4 mises à jour   3 serveurs interrogés en 0,0 s   triées par nom
+
+   c  vérifier en ligne   /  filtrer   s  trier   ?  aide
+

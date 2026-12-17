@@ -1,0 +1,24 @@
+
+   BROOM  · UYGULAMA GÜNCELLEMELERİ              11 UYGULAMA ·  KORUMALI ALAN
+
+  TUŞLAR
+
+   c       çevrimiçi denetle              q       çık
+   /       filtre
+   s       sırala                         ctrl+c  istediğiniz an çıkın
+   ?       yardım
+
+   ↑/k     yukarı
+   ↓/j     aşağı
+   pgup    sayfa yukarı
+   pgdn    sayfa aşağı
+   g       başa git
+   G       sona git
+
+   a       App Store sayfası
+   r       yeniden oku
+   esc     geri
+
+
+   ?  veya  esc  yardımı kapatır
+

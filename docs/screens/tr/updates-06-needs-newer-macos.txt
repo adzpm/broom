@@ -1,0 +1,24 @@
+
+   BROOM  · UYGULAMA GÜNCELLEMELERİ              11 UYGULAMA ·  KORUMALI ALAN
+
+  UYGULAMA            YÜKLÜ         MEVCUT        KAYNAK                 DURUM
+  Example Editor      4.2.1         4.3.0         Sparkle           GÜNCELLEME
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example Editor.app · com.example.editor
+  Sparkle (updates.example.com): 4.3.0 sunuluyor, 4.2.1 yüklü
+    5.0, macOS 16.0 gerektirir.
+  Güncellemek için: uygulamanın kendi güncelleyicisi
+
+────────────────────────────────────────────────────────────────────────────────
+   4 güncelleme   3 sunucuya 0,0 sn içinde soruldu   sıralama: ad   filtre: e…
+
+   c  çevrimiçi denetle   /  filtre   s  sırala   ?  yardım
+

@@ -15,8 +15,8 @@
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri
   06  Disk kullanımı
-  07  Geri al
-
+  07  Uygulama güncellemeleri
+  08  Geri al
 
 
 

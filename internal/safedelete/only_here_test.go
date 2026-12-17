@@ -76,6 +76,9 @@ var allowed = map[string]map[string]string{
 	"internal/modules/diskusage/tools.go": {
 		"osascriptPath": "/usr/bin/osascript", "diskutilPath": "/usr/sbin/diskutil",
 	},
+	// open, to show an application's page in the App Store when the
+	// user asks for it with a key. Changes nothing.
+	"internal/modules/updates/open.go": {"openPath": "/usr/bin/open"},
 	// launchctl, and codesign, dsmemberutil and open. Removes and moves
 	// no file; a command that changes launchd is written to the removal
 	// log before it runs.

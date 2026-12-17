@@ -13,12 +13,12 @@
   04  Yinelenen dosyalar
   05  Başlangıç öğeleri
   06  Disk kullanımı
-  07  Geri al
+  07  Uygulama güncellemeleri
+  08  Geri al
 
   ! yapılandırmadaki bir ayarın değeri broom'un kullanamayacağı türden: rules…
   ! yapılandırmada bilinmeyen ayar: "exlude"
   ! Yapılandırmanın bir kısmı okunamadı: düzelene kadar komut satırı hiçbir ş…
-
 
    ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık
 

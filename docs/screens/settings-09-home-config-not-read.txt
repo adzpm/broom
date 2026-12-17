@@ -13,12 +13,12 @@
   04  Duplicate files
   05  Startup items
   06  Disk usage
-  07  Undo
+  07  Application updates
+  08  Undo
 
   ! a setting in the configuration has a value broom cannot use: rules: "tras…
   ! unknown setting in the configuration: "exlude"
   ! Part of the configuration could not be read: the command line removes not…
-
 
    ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit
 

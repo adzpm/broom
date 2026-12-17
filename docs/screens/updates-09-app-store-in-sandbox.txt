@@ -1,0 +1,24 @@
+
+   BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
+
+  APPLICATION             INSTALLED     AVAILABLE     SOURCE            STATUS
+  Notes Plus              —             —             —                UNKNOWN
+  Notes Plus              2.0           2.1           App Store         UPDATE
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Sandbox: the App Store is not opened from here.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: 2.1 offered, 2.0 installed
+  To update: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 updates   asked 3 servers in 0.0 s   sorted by name   filter: notes plus…
+
+   c  check online   /  filter   s  sort   ?  help
+

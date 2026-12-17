@@ -1,10 +1,10 @@
    BROOM                                                            HOMOKOZÓ
 
-  03  Nagy és régi fájlok                                             ↑ még 2
-  04  Duplikált fájlok
+  04  Duplikált fájlok                                                ↑ még 3
   05  Indítási elemek
   06  Lemezhasználat
-  07  Visszavonás
+  07  Alkalmazásfrissítések
+  08  Visszavonás
       Visszateszi, amit a broom a Kukába helyezett
 
   Beállítások: nincsenek

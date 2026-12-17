@@ -16,8 +16,8 @@
       Birebir aynı dosyalar; her birinin bir kopyası kalır, diğerleri Çöp Sep…
   05  Başlangıç öğeleri
   06  Disk kullanımı
-  07  Geri al
-
+  07  Uygulama güncellemeleri
+  08  Geri al
 
 
    ↑/k  yukarı   ↓/j  aşağı   enter  aç   s  ayarlar   ?  yardım   q  çık

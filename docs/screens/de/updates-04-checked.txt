@@ -1,0 +1,24 @@
+
+   BROOM  · PROGRAMM-UPDATES                          11 PROGRAMME ·  SANDBOX
+
+  PROGRAMM              INSTALLIERT   VERFÜGBAR     QUELLE              STATUS
+  Example               —             —             —                UNBEKANNT
+  Example Editor        4.2.1         4.3.0         Sparkle             UPDATE
+  Example Viewer        1.0           1.2           Homebrew            UPDATE
+  Google Chrome         131.0         —             —                UNBEKANNT
+  Locked Tool           3.1           —             —                UNBEKANNT
+  Notes Plus            —             —             —                UNBEKANNT
+  Notes Plus            2.0           2.1           App Store           UPDATE
+  Player                —             —             —                UNBEKANNT
+  Safari                18.0          —             —                UNBEKANNT
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom kennt keine Quelle für seine Updates.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   4 Updates   3 Server gefragt in 0,0 s   sortiert nach Name
+
+   c  online prüfen   /  filtern   s  sortieren   ?  Hilfe
+

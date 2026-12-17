@@ -1,0 +1,24 @@
+
+   BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
+
+  APPLICATION             INSTALLED     AVAILABLE     SOURCE            STATUS
+  Example Editor          4.2.1         4.3.0         Sparkle           UPDATE
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example Editor.app · com.example.editor
+  Sparkle (updates.example.com): 4.3.0 offered, 4.2.1 installed
+    5.0 needs macOS 16.0.
+  To update: the application's own updater
+
+────────────────────────────────────────────────────────────────────────────────
+   4 updates   asked 3 servers in 0.0 s   sorted by name   filter: editor (es…
+
+   c  check online   /  filter   s  sort   ?  help
+

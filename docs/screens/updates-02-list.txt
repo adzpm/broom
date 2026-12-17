@@ -1,0 +1,24 @@
+
+   BROOM  · APPLICATION UPDATES                    11 APPLICATIONS ·  SANDBOX
+
+  APPLICATION             INSTALLED     AVAILABLE     SOURCE            STATUS
+  Example                 —             —             —                UNKNOWN
+  Example Editor          4.2.1         —             Sparkle      NOT CHECKED
+  Example Viewer          1.0           1.2           Homebrew          UPDATE
+  Google Chrome           131.0         —             —                UNKNOWN
+  Locked Tool             3.1           —             —                UNKNOWN
+  Notes Plus              —             —             —                UNKNOWN
+  Notes Plus              2.0           —             App Store    NOT CHECKED
+  Player                  —             —             —                UNKNOWN
+  Safari                  18.0          —             —                UNKNOWN
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom knows no source of updates for it.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   2 updates   c asks 3 servers about 3 applications   sorted by name
+
+   c  check online   /  filter   s  sort   ?  help
+

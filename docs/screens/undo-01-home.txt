@@ -15,9 +15,9 @@
   04  Duplicate files
   05  Startup items
   06  Disk usage
-  07  Undo
+  07  Application updates
+  08  Undo
       Put back what broom moved to the Trash
-
 
 
    ↑/k  up   ↓/j  down   enter  open   s  settings   ?  help   q  quit

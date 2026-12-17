@@ -1,0 +1,36 @@
+
+   BROOM  · ACTUALIZĂRI DE APLICAȚII                                                          11 APLICAȚII ·  SANDBOX
+
+  APLICAȚIE                                                   INSTALATĂ     DISPONIBILĂ   SURSĂ                  STARE
+▶ Example                                                     —             —             —                 NECUNOSCUT
+  Example Editor                                              4.2.1         4.3.0         Sparkle          ACTUALIZARE
+  Example Viewer                                              1.0           1.2           Homebrew         ACTUALIZARE
+  Google Chrome                                               131.0         —             —                 NECUNOSCUT
+  Locked Tool                                                 3.1           —             —                 NECUNOSCUT
+  Notes Plus                                                  —             —             —                 NECUNOSCUT
+  Notes Plus                                                  2.0           2.1           App Store        ACTUALIZARE
+  Player                                                      —             —             —                 NECUNOSCUT
+  Safari                                                      18.0          —             —                 NECUNOSCUT
+  Tool                                                        —             —             —                 NECUNOSCUT
+  Zed                                                         0.165         0.170         Homebrew         ACTUALIZARE
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom nu știe nicio sursă de actualizări pentru ea.
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   4 actualizări   am întrebat 3 servere în 0,0 s   sortate după nume
+
+   c  verifică online   /  filtrează   s  sortează   ?  ajutor
+

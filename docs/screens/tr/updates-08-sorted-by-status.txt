@@ -1,0 +1,24 @@
+
+   BROOM  · UYGULAMA GÜNCELLEMELERİ              11 UYGULAMA ·  KORUMALI ALAN
+
+  UYGULAMA            YÜKLÜ         MEVCUT        KAYNAK                 DURUM
+  Example Editor      4.2.1         4.3.0         Sparkle           GÜNCELLEME
+  Example Viewer      1.0           1.2           Homebrew          GÜNCELLEME
+  Notes Plus          2.0           2.1           App Store         GÜNCELLEME
+  Zed                 0.165         0.170         Homebrew          GÜNCELLEME
+  Example             —             —             —                 BİLİNMİYOR
+  Google Chrome       131.0         —             —                 BİLİNMİYOR
+  Locked Tool         3.1           —             —                 BİLİNMİYOR
+  Notes Plus          —             —             —                 BİLİNMİYOR
+  Player              —             —             —                 BİLİNMİYOR
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom bunun için bir güncelleme kaynağı bilmiyor.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   4 güncelleme   3 sunucuya 0,0 sn içinde soruldu   sıralama: durum
+
+   c  çevrimiçi denetle   /  filtre   s  sırala   ?  yardım
+

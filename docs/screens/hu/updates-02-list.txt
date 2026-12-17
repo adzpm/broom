@@ -1,0 +1,24 @@
+
+   BROOM  · ALKALMAZÁSFRISSÍTÉSEK                   11 ALKALMAZÁS ·  HOMOKOZÓ
+
+  ALKALMAZÁS          TELEPÍTETT    ELÉRHETŐ      FORRÁS               ÁLLAPOT
+  Example             —             —             —                 ISMERETLEN
+  Example Editor      4.2.1         —             Sparkle    NINCS ELLENŐRIZVE
+  Example Viewer      1.0           1.2           Homebrew           FRISSÍTÉS
+  Google Chrome       131.0         —             —                 ISMERETLEN
+  Locked Tool         3.1           —             —                 ISMERETLEN
+  Notes Plus          —             —             —                 ISMERETLEN
+  Notes Plus          2.0           —             App Store  NINCS ELLENŐRIZVE
+  Player              —             —             —                 ISMERETLEN
+  Safari              18.0          —             —                 ISMERETLEN
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  A broom nem ismer frissítési forrást hozzá.
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+   2 frissítés   a c 3 szervert kérdez 3 alkalmazás ügyében   rendezés: név
+
+   c  online ellenőrzés   /  szűrő   s  rendezés   ?  súgó
+

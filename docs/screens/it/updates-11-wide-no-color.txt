@@ -1,0 +1,36 @@
+
+   BROOM  · AGGIORNAMENTI DELLE APPLICAZIONI                                               11 APPLICAZIONI ·  SANDBOX
+
+  APPLICAZIONE                                                 INSTALLATA    DISPONIBILE   FONTE                 STATO
+▶ Example                                                      —             —             —               SCONOSCIUTO
+  Example Editor                                               4.2.1         4.3.0         Sparkle       AGGIORNAMENTO
+  Example Viewer                                               1.0           1.2           Homebrew      AGGIORNAMENTO
+  Google Chrome                                                131.0         —             —               SCONOSCIUTO
+  Locked Tool                                                  3.1           —             —               SCONOSCIUTO
+  Notes Plus                                                   —             —             —               SCONOSCIUTO
+  Notes Plus                                                   2.0           2.1           App Store     AGGIORNAMENTO
+  Player                                                       —             —             —               SCONOSCIUTO
+  Safari                                                       18.0          —             —               SCONOSCIUTO
+  Tool                                                         —             —             —               SCONOSCIUTO
+  Zed                                                          0.165         0.170         Homebrew      AGGIORNAMENTO
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example.app
+  broom non conosce alcuna fonte di aggiornamenti per essa.
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   4 aggiornamenti   chiesto a 3 server in 0,0 s   ordinate per nome
+
+   c  verifica online   /  filtra   s  ordina   ?  aiuto
+

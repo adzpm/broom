@@ -1,0 +1,24 @@
+
+   BROOM  · PROGRAMUPPDATERINGAR                       11 PROGRAM ·  SANDLÅDA
+
+  PROGRAM           INSTALLERAD   TILLGÄNGLIG   KÄLLA                   STATUS
+  Notes Plus        —             —             —                        OKÄND
+  Notes Plus        2.0           2.1           App Store          UPPDATERING
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Sandlåda: App Store öppnas inte härifrån.
+  /Applications/Utilities/Notes Plus.app · com.vendor.notesplus
+  App Store: 2.1 erbjuds, 2.0 installerad
+  Så uppdaterar du: App Store
+
+────────────────────────────────────────────────────────────────────────────────
+   4 uppdateringar   frågade 3 servrar på 0,0 s   sorterade efter namn   filt…
+
+   c  kontrollera online   /  filtrera   s  sortera   ?  hjälp
+

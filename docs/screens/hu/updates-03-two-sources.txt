@@ -1,0 +1,24 @@
+
+   BROOM  · ALKALMAZÁSFRISSÍTÉSEK                   11 ALKALMAZÁS ·  HOMOKOZÓ
+
+  ALKALMAZÁS          TELEPÍTETT    ELÉRHETŐ      FORRÁS               ÁLLAPOT
+  Example Viewer      1.0           1.2           Homebrew           FRISSÍTÉS
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+  /Applications/Example Viewer.app · com.example.viewer
+  Homebrew (cask example-viewer, adatok: 2026. dec. 11.): telepítve 1.0,
+  kínált 1.2 · ez kezeli ezt a példányt
+  Sparkle (downloads.example.com): még nincs ellenőrizve
+  Frissítés: brew upgrade --cask example-viewer
+────────────────────────────────────────────────────────────────────────────────
+   2 frissítés   a c 3 szervert kérdez 3 alkalmazás ügyében   rendezés: név  …
+
+   c  online ellenőrzés   /  szűrő   s  rendezés   ?  súgó
+

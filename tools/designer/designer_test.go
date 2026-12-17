@@ -232,6 +232,7 @@ var order = []string{
 	"dupes-01-home", "dupes-06-review", "dupes-07-details", "dupes-17-confirm",
 	"startup-02-list", "startup-03-details-pane", "startup-05-confirm-disable",
 	"diskusage/02-home", "diskusage/04-downloads", "diskusage/19-volume-page",
+	"updates-04-checked", "updates-05-two-sources-checked",
 	"undo-02-runs", "undo-09-confirm",
 }
 
