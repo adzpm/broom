@@ -1,6 +1,7 @@
 package diskusage
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/adzpm/broom/internal/core"
@@ -38,15 +39,20 @@ type pageLine struct {
 	text string
 	// muted draws a sentence quieter than the rest.
 	muted bool
+	// snapshot is the snapshot of a snapshot line, and offered tells
+	// whether the page offers it for removal.
+	snapshot Snapshot
+	offered  bool
 }
 
-// Commands of macOS the page offers to the user, who runs them. broom
-// runs none of them. Neither needs administrator rights (see
-// docs/DISK-USAGE.md, where the experiment that showed it is written
-// down).
+// Commands the page offers to the user, who runs them: broom's own,
+// which removes one snapshot by its date after asking, and tmutil's
+// thinning, which broom never runs. Neither needs administrator rights
+// (see docs/DISK-USAGE.md, where the experiment that showed it is
+// written down).
 const (
-	tmutilDelete = "tmutil deletelocalsnapshots "
-	tmutilThin   = "tmutil thinlocalsnapshots "
+	broomRemove = "broom clean --module diskusage --snapshot "
+	tmutilThin  = "tmutil thinlocalsnapshots "
 	// thinAmount is what the thinning command asks for, in bytes, and
 	// its urgency: 10 GB, at level 4 of the levels 1 to 4 tmutil takes.
 	thinAmount = " 10000000000 4"
@@ -115,9 +121,14 @@ func volumeNote(v Volume, known bool, sp Space) string {
 }
 
 // volumePage is everything the module knows about a volume: its
-// totals, its snapshots, and the commands that give the space back,
-// for the user to run. where is the measured place, as shown.
-func volumePage(where string, v Volume, known bool, sp Space) []pageLine {
+// totals, its snapshots, and how to get the space back. where is the
+// measured place, as shown; screen tells the page of the interface,
+// where snapshots are selected with keys, from the report.
+//
+// offer, on the page of the interface, says whether a snapshot is
+// offered for removal, and why not when it is Time Machine's; it is nil
+// for the report, which offers nothing.
+func volumePage(where string, v Volume, known bool, sp Space, offer Offer) []pageLine {
 	// The place is a path from the disk: a name in it may hold what
 	// moves the cursor.
 	title := core.Visible(where)
@@ -141,9 +152,9 @@ func volumePage(where string, v Volume, known bool, sp Space) []pageLine {
 		return append(lines, pageLine{kind: lineGap}, pageLine{kind: lineText, text: i18n.T("diskusage.not_apfs") + "."})
 	}
 
-	lines = append(lines, snapshotLines(sp)...)
+	lines = append(lines, snapshotLines(sp, offer)...)
 
-	return append(lines, remedy(v, sp)...)
+	return append(lines, remedy(v, sp, offer != nil)...)
 }
 
 // facts are the totals of a volume, a line each.
@@ -184,32 +195,33 @@ func facts(v Volume, sp Space) []pageLine {
 	}
 }
 
+// Offer says whether the page offers a snapshot for removal, and, for
+// a Time Machine snapshot it does not offer, why, in a sentence.
+type Offer func(s Snapshot) (bool, string)
+
+// offerOf asks offer about a snapshot; nothing is offered without one.
+func offerOf(offer Offer, s Snapshot) (bool, string) {
+	if offer == nil {
+		return false, ""
+	}
+
+	return offer(s)
+}
+
 // snapshotLines list the snapshots of a volume, a line each: when,
 // whose, whether macOS may remove it by itself, and the name of one
 // that is neither Time Machine's nor macOS's.
-func snapshotLines(sp Space) []pageLine {
+//
+// A Time Machine snapshot the page does not offer is listed with the
+// mark of one that cannot be selected, and why is said once.
+func snapshotLines(sp Space, offer Offer) []pageLine {
 	heading := i18n.T("diskusage.snapshots_heading")
 	if sp.SnapshotsKnown {
 		heading += " · " + i18n.Itoa(localSnapshots(sp))
 	}
 
-	lines := []pageLine{{kind: lineGap}, {kind: lineHeading, text: heading}}
-
-	var system, listed int
-
-	for _, s := range sp.Snapshots {
-		if s.Kind == SnapshotSystem {
-			system++
-
-			continue
-		}
-
-		listed++
-
-		lines = append(lines, pageLine{
-			kind: lineSnapshot, label: snapshotDate(s), value: snapshotKind(s), text: snapshotRemark(s),
-		})
-	}
+	rows, system, listed := snapshotRows(sp, offer)
+	lines := append([]pageLine{{kind: lineGap}, {kind: lineHeading, text: heading}}, rows...)
 
 	switch {
 	case sp.Asking:
@@ -241,6 +253,44 @@ func snapshotLines(sp Space) []pageLine {
 	}
 
 	return lines
+}
+
+// snapshotRows are a line per snapshot but the sealed system, then why
+// the Time Machine snapshots the page does not offer stay, each reason
+// once; and how many of the sealed system there are and how many were
+// listed.
+func snapshotRows(sp Space, offer Offer) ([]pageLine, int, int) {
+	var (
+		lines          []pageLine
+		system, listed int
+		whyNot         []string
+	)
+
+	for _, s := range sp.Snapshots {
+		if s.Kind == SnapshotSystem {
+			system++
+
+			continue
+		}
+
+		listed++
+
+		offered, why := offerOf(offer, s)
+		if why != "" && !slices.Contains(whyNot, why) {
+			whyNot = append(whyNot, why)
+		}
+
+		lines = append(lines, pageLine{
+			kind: lineSnapshot, label: snapshotDate(s), value: snapshotKind(s), text: snapshotRemark(s),
+			snapshot: s, offered: offered,
+		})
+	}
+
+	for _, why := range whyNot {
+		lines = append(lines, pageLine{kind: lineText, muted: true, text: why})
+	}
+
+	return lines, system, listed
 }
 
 // localSnapshots counts the snapshots that hold space a user may want
@@ -282,13 +332,18 @@ func snapshotKind(s Snapshot) string {
 }
 
 // snapshotRemark is the name of a snapshot of another application,
-// which is all that tells it apart, and whether macOS removes a
+// which is all that tells it apart, or the date a Time Machine snapshot
+// is named by on the command line, and whether macOS removes a
 // snapshot by itself.
 func snapshotRemark(s Snapshot) string {
 	var parts []string
 
 	if s.Kind == SnapshotOther {
 		parts = append(parts, core.Visible(s.Name))
+	}
+
+	if date := TimeMachineDate(s); date != "" {
+		parts = append(parts, date)
 	}
 
 	if s.PurgeableKnown {
@@ -302,9 +357,9 @@ func snapshotRemark(s Snapshot) string {
 	return strings.Join(parts, " · ")
 }
 
-// remedy says how to get the space back now: the commands the user
-// may run, broom running none of them.
-func remedy(v Volume, sp Space) []pageLine {
+// remedy says how to get the space back now: how broom removes a Time
+// Machine snapshot, and the thinning the user may run in Terminal.
+func remedy(v Volume, sp Space, screen bool) []pageLine {
 	lines := []pageLine{{kind: lineGap}, {kind: lineHeading, text: i18n.T("diskusage.remedy_heading")}}
 
 	var oldest, others bool
@@ -322,15 +377,22 @@ func remedy(v Volume, sp Space) []pageLine {
 	}
 
 	if oldest {
+		intro := i18n.T("diskusage.remedy_command")
+		if screen {
+			intro = i18n.T("diskusage.remedy_select")
+		}
+
 		lines = append(lines,
-			pageLine{kind: lineText, text: i18n.T("diskusage.remedy_intro")},
-			pageLine{kind: lineCommand, label: tmutilDelete + date, text: i18n.T("diskusage.remedy_delete")},
+			pageLine{kind: lineText, text: intro},
+			pageLine{kind: lineCommand, label: broomRemove + date, text: i18n.T("diskusage.remedy_broom")},
 		)
 
 		if mount, ok := thinTarget(v.Mount); ok {
-			lines = append(lines, pageLine{
-				kind: lineCommand, label: tmutilThin + mount + thinAmount, text: i18n.T("diskusage.remedy_thin"),
-			})
+			lines = append(lines,
+				pageLine{kind: lineText, text: i18n.T("diskusage.remedy_tmutil")},
+				pageLine{
+					kind: lineCommand, label: tmutilThin + mount + thinAmount, text: i18n.T("diskusage.remedy_thin"),
+				})
 		}
 
 		lines = append(lines, pageLine{kind: lineText, text: i18n.T("diskusage.remedy_loss")})

@@ -105,6 +105,13 @@
 | `artifacts-dependencies` | caution | to Trash | Packages a package manager installed into a project: node_modules, Pods, vendor, virtual environments. |
 | `artifacts-build` | caution | to Trash | What a build or a tool made inside a project: target, build, dist, .next, __pycache__. |
 
+**Disk usage** (`--module diskusage`)
+
+| Rule | Risk | Goes | What it removes |
+|---|---|---|---|
+| `diskusage-trash` | caution | to Trash | A file or folder you chose in the disk usage view. |
+| `diskusage-snapshots` | caution | for good | A local snapshot of Time Machine you chose on the page of a volume, removed with tmutil. It does not go to the Trash, and `broom undo` cannot bring it back. |
+
 Rules over data that regenerates remove it permanently. The rules over
 data that does not come back (`xcode-archives`, `maven-repository`,
 `ios-backups`, the models of LM Studio, the hub and GPT4All, the macOS
@@ -125,6 +132,11 @@ remove them. Images and devices are never preselected; naming their rule
 takes nothing, and they go from the command line only when named with
 `--path`. See
 [Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md).
+
+A local Time Machine snapshot cannot go to the Trash either:
+`diskusage-snapshots` removes for good, with tmutil, only what you
+select or name, and says so first (see
+[Removing snapshots](DISK-USAGE.md#removing-snapshots)).
 
 In `~/Library/Caches` broom preselects only folders named like an
 application's bundle identifier (`com.example.app`). Other folders are

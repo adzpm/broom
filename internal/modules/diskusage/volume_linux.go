@@ -1,6 +1,10 @@
 package diskusage
 
-import "golang.org/x/sys/unix"
+import (
+	"errors"
+
+	"golang.org/x/sys/unix"
+)
 
 func volumeFrom(st *unix.Statfs_t) Volume {
 	size := st.Bsize
@@ -16,4 +20,13 @@ func volumeFrom(st *unix.Statfs_t) Volume {
 // module is for macOS; here each entry of dir is looked at.
 func mountedIn(root, dir string) []string {
 	return statVolumes(root, dir)
+}
+
+// errNoMountTable: the table of mounts is read on macOS only.
+var errNoMountTable = errors.New("the table of mounts is read on macOS only")
+
+// mountTable is not read here: the module is for macOS, and without
+// the table nothing is removed.
+func mountTable() ([]Mount, error) {
+	return nil, errNoMountTable
 }

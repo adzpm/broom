@@ -11,14 +11,14 @@
                           hitungan Finder
 
   SNAPSHOT LOKAL · 3
-  14 Des 2026 10:05      Time Machine  dapat dibersihkan
-  14 Des 2026 11:05      Time Machine  dapat dibersihkan
-  tanggal tak diketahui  lain          com.example.bac…· tak dapat dibersihkan
+  ◻ 14 Des 2026 10:05      Time Machine  2026-12-14-100512 · dapat dibersihkan
+  ◻ 14 Des 2026 11:05      Time Machine  2026-12-14-110508 · dapat dibersihkan
+  · tanggal tak diketahui  lain          com.example.ba… tak dapat dibersihkan
   Ukuran: tidak dilaporkan macOS.
   Sistem macOS yang tersegel, di /, juga sebuah snapshot: itu macOS sendiri,
   bukan ruang untuk diambil kembali, dan tidak dihitung di sini.
 
-  Baris 1 sampai 16 dari 30. Gulir dengan tombol panah.
+  Baris 1 sampai 16 dari 31. Gulir dengan tombol panah.
 
-   esc  kembali   ?  bantuan
+   space  pilih   x  hapus yang dipilih   esc  kembali   ?  bantuan
 

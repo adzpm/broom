@@ -1,0 +1,24 @@
+
+   BROOM  · DİSK KULLANIMI                              ONAY ·  KORUMALI ALAN
+
+  1 YEREL ANLIK GÖRÜNTÜYÜ KALICI OLARAK KALDIR
+  Çöp Sepeti'ne gitmez ve broom undo onu geri getiremez: o andan beri
+  değiştirilen ya da silinen dosyalar artık ondan geri yüklenemez.
+  Kurulu bir Time Machine diski yok.
+  Deneme ortamı: tmutil taklit ediliyor ve bu Mac'in hiçbir anlık görüntüsüne
+  dokunulmuyor.
+
+  14 Ara 2026 10:05  /System/Volumes/Data üzerinde
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Her komut çalışmadan önce günlüğe yazılır.
+
+  ┌─────────────────┐   ┌─────────────┐
+  │ y  ŞİMDİ KALDIR │   │ n  GERİ DÖN │
+  └─────────────────┘   └─────────────┘
+
+
+
+
+   y  evet, kaldır   n/esc  geri dön   ?  yardım
+

@@ -216,3 +216,30 @@ type CommandContext struct {
 type Commander interface {
 	CommandLine(c CommandContext) *cli.Command
 }
+
+// SnapshotRemover is implemented by a module that removes local
+// snapshots named on the command line by their date: 'broom clean
+// --module diskusage --snapshot <date>'. A snapshot is not a file, and
+// the engine is never handed one: the module plans, asks, runs and
+// logs the commands itself, as a change of system state is (see
+// docs/ARCHITECTURE.md). The command line hands it the session it
+// loaded and the flags, and prints nothing of its own.
+type SnapshotRemover interface {
+	RemoveSnapshots(ctx context.Context, req SnapshotRequest) error
+}
+
+// SnapshotRequest is what 'broom clean --snapshot' asks for.
+type SnapshotRequest struct {
+	ScanOptions
+
+	// Dates name the snapshots, as tmutil writes them: 2026-12-17-174129.
+	Dates []string
+	// DryRun lists and changes nothing; Yes removes without asking.
+	DryRun, Yes bool
+	// Out is the output as it is (what a person reads goes through
+	// core.TextWriter(Out)), In where an answer is read, and
+	// Interactive whether there is a terminal to ask in.
+	Out         io.Writer
+	In          io.Reader
+	Interactive func() bool
+}

@@ -1,0 +1,24 @@
+
+   BROOM  · VYUŽITÍ DISKU                              POTVRDIT ·  PÍSKOVIŠTĚ
+
+  TRVALE ODSTRANIT 1 MÍSTNÍ SNÍMEK
+  Nepůjde do Koše a broom undo ho nevrátí: soubory změněné nebo smazané od té
+  chvíle z něj pak už neobnovíte.
+  Žádný disk Time Machine není nastaven.
+  Pískoviště: tmutil je simulovaný a žádného snímku tohoto Macu se nic
+  nedotkne.
+
+  14. pro 2026 10:05  na /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Každý příkaz se zapíše do logu dřív, než se spustí.
+
+  ┌──────────────────┐   ┌─────────┐
+  │ y  ODSTRANIT TEĎ │   │ n  ZPĚT │
+  └──────────────────┘   └─────────┘
+
+
+
+
+   y  ano, odstranit   n/esc  zpět   ?  nápověda
+

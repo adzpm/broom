@@ -1,0 +1,24 @@
+
+   BROOM  · DİSK KULLANIMI             0,0 SN İÇİNDE ÖLÇÜLDÜ ·  KORUMALI ALAN
+
+  ~ · /System/Volumes/Data · apfs
+
+  Kapasite        494 GB
+  Kullanılan      331 GB  APFS kapsayıcısındaki tüm diskler birlikte
+  Boş             163 GB  hemen şimdi yazılabilir (df'te Avail)
+  Boşaltılır      1,8 GB  yer gerektiğinde macOS onu kendisi boşaltır
+  Mevcut          165 GB  boş ve boşaltılabilir birlikte, Finder'ın saydığı
+                          gibi
+
+  YEREL ANLIK GÖRÜNTÜLER · 2
+  ◻ 14 Ara 2026 11:05  Time Machine  2026-12-14-110508 · boşaltılabilir
+  · tarih bilinmiyor   diğer         com.example.backup.nightly · boşaltılamaz
+  Boyutlar: macOS bildirmiyor.
+  macOS'in / üzerindeki mühürlü sistemi de bir anlık görüntüdür: macOS'in
+  kendisidir, geri alınacak bir alan değildir ve burada sayılmaz.
+
+
+  30 satırdan 1–16. Ok tuşlarıyla kaydırın.
+
+   space  seç   x  seçilenleri kaldır   esc  geri   ?  yardım
+

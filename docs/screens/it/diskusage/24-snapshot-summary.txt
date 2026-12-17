@@ -1,0 +1,24 @@
+
+   BROOM  · USO DEL DISCO                                    FATTO ·  SANDBOX
+
+  FATTO · 1 snapshot locale rimosso definitivamente
+
+  rimosso  14 dic 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    non è più elencato: non c'è più
+    eseguito: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Spazio libero su /System/Volumes/Data: 163 GB prima, 163 GB dopo. macOS non
+  dice quanto occupava uno snapshot: la differenza conta tutto ciò che è stato
+  scritto nel frattempo, e APFS può restituire lo spazio un po' più tardi.
+  Registro: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  indietro   ?  aiuto
+

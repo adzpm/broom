@@ -60,6 +60,15 @@ again.
   the volume is not mounted, undo says so.
 - What was removed permanently cannot be restored. It is listed as such
   and never offered.
+- A local Time Machine snapshot removed in Disk usage did not go to the
+  Trash and cannot be brought back, by broom or by anything else. It is
+  listed under "Local snapshots removed for good" (on the command line,
+  after the runs; in `--json`, `snapshots_removed`) and never offered.
+  One whose command did not end well, or whose outcome was never
+  written, is listed as one that may have been removed (`failed`,
+  `unfinished` in `--json`): a tmutil stopped half way has usually
+  removed it.
+  `--last` after such a run says that it moved nothing to the Trash.
 - Every restore is written to the removal log, and an entry that was put
   back is not offered again.
 - Without `--yes` and without a terminal to answer in, `undo` restores

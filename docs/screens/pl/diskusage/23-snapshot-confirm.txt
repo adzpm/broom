@@ -1,0 +1,24 @@
+
+   BROOM  · UŻYCIE DYSKU                             POTWIERDŹ ·  PIASKOWNICA
+
+  USUNĄĆ NA STAŁE 1 LOKALNĄ MIGAWKĘ
+  Nie trafi do Kosza i broom undo jej nie przywróci: plików zmienionych lub
+  usuniętych od tamtej chwili nie da się już z niej odtworzyć.
+  Nie skonfigurowano dysku Time Machine.
+  Piaskownica: tmutil jest symulowany, żadna migawka tego Maca nie jest
+  ruszana.
+
+  14 gru 2026 10:05  na /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Każde polecenie jest zapisywane w logu, zanim zostanie uruchomione.
+
+  ┌───────────────┐   ┌─────────┐
+  │ y  USUŃ TERAZ │   │ n  WRÓĆ │
+  └───────────────┘   └─────────┘
+
+
+
+
+   y  tak, usuń   n/esc  wróć   ?  pomoc
+

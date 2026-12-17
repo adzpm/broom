@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -88,11 +89,16 @@ var allowed = map[string]map[string]string{
 	// itself, and diskutil, to list the snapshots of an APFS volume.
 	// Both only read.
 	"internal/modules/diskusage/tools.go": {
-		"osascriptPath": "/usr/bin/osascript", "diskutilPath": "/usr/sbin/diskutil",
+		"osascriptPath": "/usr/bin/osascript", "diskutilPath": "/usr/sbin/diskutil", "statusPath": "/usr/bin/tmutil",
+		"destinationsPath": "/usr/bin/tmutil",
 	},
 	// open, to show an application's page in the App Store when the
 	// user asks for it with a key. Changes nothing.
 	"internal/modules/updates/open.go": {"openPath": "/usr/bin/open"},
+	// tmutil, to remove one local Time Machine snapshot the user chose,
+	// by its date: the one command of broom that removes something that
+	// is not a file. Written to the removal log before it runs.
+	"internal/modules/diskusage/tmutil.go": {"tmutilPath": "/usr/bin/tmutil"},
 	// launchctl, and codesign, dsmemberutil and open. Removes and moves
 	// no file; a command that changes launchd is written to the removal
 	// log before it runs.
@@ -143,11 +149,32 @@ var onlyWith = map[string]map[string][]string{
 // any script: anything else than listing snapshots and the one script
 // of the file (capacityScript, which reads the capacities of a volume)
 // is a violation, and so is one argument more.
+//
+// tmutil can remove snapshots, add destinations, start and stop
+// backups: the disk usage module reads its status in tools.go and
+// removes one snapshot by its date in tmutil.go, never by a mount point
+// (which takes every snapshot of a disk), never by thinning.
 var exactly = map[string]map[string][]string{
 	"internal/modules/diskusage/tools.go": {
 		"diskutilPath":  {"apfs", "listSnapshots", "-plist", "&mount"},
 		"osascriptPath": {"-l", "JavaScript", "-e", "=capacityScript", "&mount"},
+		"statusPath":    {"status", "-X"},
+		// Which Time Machine disks are set up, and nothing else.
+		"destinationsPath": {"destinationinfo", "-X"},
 	},
+	"internal/modules/diskusage/tmutil.go": {
+		"tmutilPath": {"deletelocalsnapshots", "&date"},
+	},
+}
+
+// guarded holds the free argument of a command line (the "&name" of
+// exactly) to a form: the function that runs the program must begin by
+// refusing an argument the named check of the file does not accept,
+// "if !check(name) { ...; return ... }", before anything else. tmutil
+// takes a mount point where it takes a date, and removes every snapshot
+// of that disk: only what has the form of a date reaches it.
+var guarded = map[string]map[string]string{
+	"internal/modules/diskusage/tmutil.go": {"tmutilPath": "tmDate"},
 }
 
 // TestOnlyTheEngineRemovesFiles reads every production source file of
@@ -217,6 +244,11 @@ func violations(t *testing.T, path, rel string) []string {
 
 	commands, bad := allowedCommands(fset, file, imports, allowed[rel], onlyWith[rel], exactly[rel])
 	out = append(out, bad...)
+	out = append(out, unguarded(fset, file, imports, guarded[rel], exactly[rel])...)
+
+	if program, held := letFinish[rel]; held {
+		out = append(out, notLetFinish(fset, file, imports, program)...)
+	}
 
 	for _, imp := range file.Imports {
 		pkg := filepath.Base(strings.Trim(imp.Path.Value, `"`))
@@ -360,6 +392,370 @@ func allowedCommands(
 	})
 
 	return ok, bad
+}
+
+// letFinish holds how a program that removes something for good is run,
+// once started: with a context that cannot be canceled
+// (context.WithoutCancel at the call), in a process group of its own
+// (SysProcAttr{Setpgid: true}, so the terminal's Ctrl-C does not reach
+// it), waited for at least minWait (time.After of a constant of the
+// file), and never killed or signalled. A tmutil stopped half way has
+// usually removed the snapshot all the same.
+var letFinish = map[string]string{
+	"internal/modules/diskusage/tmutil.go": "tmutilPath",
+}
+
+// minWait is the least a program held by letFinish is waited for.
+const minWait = 10 * time.Minute
+
+// notLetFinish reports how the file runs the program of letFinish
+// otherwise than it holds.
+func notLetFinish(fset *token.FileSet, file *ast.File, imports map[string]string, program string) []string {
+	var bad []string
+
+	for _, decl := range file.Decls {
+		fn, isFunc := decl.(*ast.FuncDecl)
+		if !isFunc || fn.Body == nil || !runs(fn, imports, program) {
+			continue
+		}
+
+		where := fset.Position(fn.Pos()).String() + ": " + program
+
+		if !uncancelable(fn, imports) {
+			bad = append(bad, where+" is not run with context.WithoutCancel")
+		}
+
+		if !ownGroup(fn) {
+			bad = append(bad, where+" is not run in a process group of its own (SysProcAttr{Setpgid: true})")
+		}
+
+		if !waitsLong(file, fn) {
+			bad = append(bad, where+" is not waited for at least "+minWait.String())
+		}
+
+		if kills(fn) {
+			bad = append(bad, where+" is killed or signalled")
+		}
+	}
+
+	return bad
+}
+
+// execCalls calls fn for every call of exec.Command or CommandContext in
+// a function.
+func execCalls(fn *ast.FuncDecl, imports map[string]string, each func(sel *ast.SelectorExpr, call *ast.CallExpr)) {
+	ast.Inspect(fn.Body, func(n ast.Node) bool {
+		call, isCall := n.(*ast.CallExpr)
+		if !isCall {
+			return true
+		}
+
+		sel, isSel := call.Fun.(*ast.SelectorExpr)
+		if pkg, isPkg := selX(sel, isSel); isPkg && imports[pkg] == "exec" {
+			each(sel, call)
+		}
+
+		return true
+	})
+}
+
+func selX(sel *ast.SelectorExpr, ok bool) (string, bool) {
+	if !ok {
+		return "", false
+	}
+
+	id, isIdent := sel.X.(*ast.Ident)
+	if !isIdent {
+		return "", false
+	}
+
+	return id.Name, true
+}
+
+// runs reports whether a function runs the program.
+func runs(fn *ast.FuncDecl, imports map[string]string, program string) bool {
+	found := false
+
+	execCalls(fn, imports, func(_ *ast.SelectorExpr, call *ast.CallExpr) {
+		for _, arg := range call.Args {
+			if id, ok := arg.(*ast.Ident); ok && id.Name == program {
+				found = true
+			}
+		}
+	})
+
+	return found
+}
+
+// uncancelable reports whether every call that runs the program is
+// exec.CommandContext with context.WithoutCancel(...) as its context.
+func uncancelable(fn *ast.FuncDecl, imports map[string]string) bool {
+	ok := true
+
+	execCalls(fn, imports, func(sel *ast.SelectorExpr, call *ast.CallExpr) {
+		if sel.Sel.Name != "CommandContext" || len(call.Args) < 2 {
+			ok = false
+
+			return
+		}
+
+		inner, isCall := call.Args[0].(*ast.CallExpr)
+		if !isCall {
+			ok = false
+
+			return
+		}
+
+		fun, isSel := inner.Fun.(*ast.SelectorExpr)
+		if pkg, isPkg := selX(fun, isSel); !isPkg || imports[pkg] != "context" || fun.Sel.Name != "WithoutCancel" {
+			ok = false
+		}
+	})
+
+	return ok
+}
+
+// ownGroup reports whether the function gives a command
+// &syscall.SysProcAttr{Setpgid: true}.
+func ownGroup(fn *ast.FuncDecl) bool {
+	found := false
+
+	ast.Inspect(fn.Body, func(n ast.Node) bool {
+		lit, isLit := n.(*ast.CompositeLit)
+		if !isLit {
+			return true
+		}
+
+		if t, isSel := lit.Type.(*ast.SelectorExpr); !isSel || t.Sel.Name != "SysProcAttr" {
+			return true
+		}
+
+		for _, elt := range lit.Elts {
+			kv, isKV := elt.(*ast.KeyValueExpr)
+			key, isKey := keyIdent(kv, isKV)
+			val, isVal := kv.Value.(*ast.Ident)
+
+			if isKey && key == "Setpgid" && isVal && val.Name == "true" {
+				found = true
+			}
+		}
+
+		return true
+	})
+
+	return found
+}
+
+func keyIdent(kv *ast.KeyValueExpr, ok bool) (string, bool) {
+	if !ok {
+		return "", false
+	}
+
+	id, isIdent := kv.Key.(*ast.Ident)
+	if !isIdent {
+		return "", false
+	}
+
+	return id.Name, true
+}
+
+// waitsLong reports whether the function waits with time.After of a
+// constant of the file that is at least minWait (n * time.Minute).
+func waitsLong(file *ast.File, fn *ast.FuncDecl) bool {
+	found := false
+
+	ast.Inspect(fn.Body, func(n ast.Node) bool {
+		call, isCall := n.(*ast.CallExpr)
+		if !isCall || len(call.Args) != 1 {
+			return true
+		}
+
+		fun, isSel := call.Fun.(*ast.SelectorExpr)
+		if pkg, isPkg := selX(fun, isSel); !isPkg || pkg != "time" || fun.Sel.Name != "After" {
+			return true
+		}
+
+		if id, isIdent := call.Args[0].(*ast.Ident); isIdent && minutes(file, id.Name) >= minWait {
+			found = true
+		}
+
+		return true
+	})
+
+	return found
+}
+
+// minutes is the value of a constant of the file written as n *
+// time.Minute, or zero.
+func minutes(file *ast.File, name string) time.Duration {
+	for _, decl := range file.Decls {
+		gen, isGen := decl.(*ast.GenDecl)
+		if !isGen || gen.Tok != token.CONST {
+			continue
+		}
+
+		for _, spec := range gen.Specs {
+			vs, _ := spec.(*ast.ValueSpec)
+			for i, id := range vs.Names {
+				if id.Name != name || i >= len(vs.Values) {
+					continue
+				}
+
+				bin, isBin := vs.Values[i].(*ast.BinaryExpr)
+				if !isBin || bin.Op != token.MUL {
+					return 0
+				}
+
+				lit, isLit := bin.X.(*ast.BasicLit)
+				unit, isSel := bin.Y.(*ast.SelectorExpr)
+
+				if !isLit || !isSel || unit.Sel.Name != "Minute" {
+					return 0
+				}
+
+				n, err := strconv.Atoi(lit.Value)
+				if err != nil {
+					return 0
+				}
+
+				return time.Duration(n) * time.Minute
+			}
+		}
+	}
+
+	return 0
+}
+
+// kills reports whether the function kills or signals a process.
+func kills(fn *ast.FuncDecl) bool {
+	found := false
+
+	ast.Inspect(fn.Body, func(n ast.Node) bool {
+		if sel, isSel := n.(*ast.SelectorExpr); isSel && (sel.Sel.Name == "Kill" || sel.Sel.Name == "Signal") {
+			found = true
+		}
+
+		return true
+	})
+
+	return found
+}
+
+// unguarded reports the calls that run a guarded program in a function
+// that does not begin by checking the free argument (see guarded).
+func unguarded(fset *token.FileSet, file *ast.File, imports map[string]string,
+	guards map[string]string, lines map[string][]string,
+) []string {
+	var bad []string
+
+	for _, decl := range file.Decls {
+		fn, isFunc := decl.(*ast.FuncDecl)
+		if !isFunc || fn.Body == nil {
+			continue
+		}
+
+		ast.Inspect(fn.Body, func(n ast.Node) bool {
+			call, isCall := n.(*ast.CallExpr)
+			if !isCall {
+				return true
+			}
+
+			sel, isSel := call.Fun.(*ast.SelectorExpr)
+			if !isSel {
+				return true
+			}
+
+			pkg, isPkg := sel.X.(*ast.Ident)
+			if !isPkg || imports[pkg.Name] != "exec" || len(call.Args) == 0 {
+				return true
+			}
+
+			program, isIdent := call.Args[0].(*ast.Ident)
+			if sel.Sel.Name == "CommandContext" && len(call.Args) > 1 {
+				program, isIdent = call.Args[1].(*ast.Ident)
+			}
+
+			check, held := guards[identName(program, isIdent)]
+			if !held {
+				return true
+			}
+
+			if !guardedBy(file, fn, check, freeArgument(lines[program.Name])) {
+				bad = append(bad, fset.Position(call.Pos()).String()+": "+program.Name+
+					" may only be run in a function that begins with if !"+check+"(...) { return }")
+			}
+
+			return true
+		})
+	}
+
+	return bad
+}
+
+// freeArgument is the name of the parameter a command line takes
+// ("&name"), or "".
+func freeArgument(line []string) string {
+	for _, word := range line {
+		if name, ok := strings.CutPrefix(word, "&"); ok {
+			return name
+		}
+	}
+
+	return ""
+}
+
+// guardedBy reports whether fn begins with "if !check(param) {...}",
+// whose last statement is a return, check being a function declared in
+// the file and param a parameter of fn.
+func guardedBy(file *ast.File, fn *ast.FuncDecl, check, param string) bool {
+	if param == "" || len(fn.Body.List) == 0 {
+		return false
+	}
+
+	stmt, isIf := fn.Body.List[0].(*ast.IfStmt)
+	if !isIf || !returnsFirst(stmt) {
+		return false
+	}
+
+	not, isNot := stmt.Cond.(*ast.UnaryExpr)
+	if !isNot || not.Op != token.NOT {
+		return false
+	}
+
+	call, isCall := not.X.(*ast.CallExpr)
+	if !isCall || len(call.Args) != 1 {
+		return false
+	}
+
+	name, isName := call.Fun.(*ast.Ident)
+	arg, isArg := call.Args[0].(*ast.Ident)
+
+	return isName && isArg && name.Name == check && arg.Name == param && fileFunc(file, name) &&
+		untouchedParameter(file, arg)
+}
+
+// returnsFirst reports whether an if statement has no statement of its
+// own before its condition and ends its body with a return.
+func returnsFirst(stmt *ast.IfStmt) bool {
+	if stmt.Init != nil || len(stmt.Body.List) == 0 {
+		return false
+	}
+
+	_, returns := stmt.Body.List[len(stmt.Body.List)-1].(*ast.ReturnStmt)
+
+	return returns
+}
+
+// fileFunc reports whether id names a function declared at the top of
+// file.
+func fileFunc(file *ast.File, id *ast.Ident) bool {
+	if id.Obj == nil || id.Obj.Kind != ast.Fun {
+		return false
+	}
+
+	decl, isFunc := id.Obj.Decl.(*ast.FuncDecl)
+
+	return isFunc && decl.Recv == nil && slices.Contains(file.Decls, ast.Decl(decl))
 }
 
 // sameLine reports whether the arguments of a call are the command
@@ -807,4 +1203,213 @@ const (
 
 	// The real file is held to the same.
 	assert.Empty(t, violations(t, filepath.Join(moduleRoot(t), filepath.FromSlash(rel)), rel))
+}
+
+// letRun is how tmutil.go runs tmutil, args being the words of the
+// command line: let finish, never canceled, in a process group of its
+// own (see letFinish).
+func letRun(args string) string {
+	return `cmd := exec.CommandContext(context.WithoutCancel(ctx), tmutilPath, ` + args + `)
+				cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+				_ = cmd.Start()
+				<-time.After(removeWait)
+				return nil`
+}
+
+// The disk usage module removes a local Time Machine snapshot with
+// tmutil, which can also thin every snapshot of a disk or remove them
+// all by its mount point: the check holds tmutil.go to one command line,
+// deletelocalsnapshots and a date, and the date to a function that
+// begins by refusing what is not one. tools.go may only read the status.
+func TestTheCheckHoldsTmutilToOneSnapshotByItsDate(t *testing.T) {
+	const rel = "internal/modules/diskusage/tmutil.go"
+
+	header := `package diskusage
+
+import (
+	"context"
+	"os/exec"
+	"syscall"
+	"time"
+)
+
+const (
+	tmutilPath = "/usr/bin/tmutil"
+	removeWait = 10 * time.Minute
+	shortWait  = 1 * time.Minute
+)
+
+func tmDate(s string) bool { return len(s) == 17 }
+
+func otherCheck(s string) bool { return true }
+
+`
+
+	for name, tt := range map[string]struct {
+		body string
+		bad  int
+	}{
+		"one snapshot by its date": {
+			`func del(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					return nil
+				}
+				` + letRun(`"deletelocalsnapshots", date`) + `
+			}`, 0,
+		},
+		"without the check of the date": {
+			`func del(ctx context.Context, date string) error {
+				` + letRun(`"deletelocalsnapshots", date`) + `
+			}`, 1,
+		},
+		"the check after something else": {
+			`func del(ctx context.Context, date string) error {
+				_ = ctx
+				if !tmDate(date) {
+					return nil
+				}
+				` + letRun(`"deletelocalsnapshots", date`) + `
+			}`, 1,
+		},
+		"another check": {
+			`func del(ctx context.Context, date string) error {
+				if !otherCheck(date) {
+					return nil
+				}
+				` + letRun(`"deletelocalsnapshots", date`) + `
+			}`, 1,
+		},
+		"a check that does not return": {
+			`func del(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					date = "2026-12-14-100512"
+				}
+				` + letRun(`"deletelocalsnapshots", date`) + `
+			}`, 2,
+		},
+		"a mount point written out": {
+			`func del(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					return nil
+				}
+				` + letRun(`"deletelocalsnapshots", "/"`) + `
+			}`, 1,
+		},
+		"thinning": {
+			`func thin(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					return nil
+				}
+				` + letRun(`"thinlocalsnapshots", date`) + `
+			}`, 1,
+		},
+		"a snapshot made": {
+			`func make(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					return nil
+				}
+				` + letRun(`"localsnapshot"`) + `
+			}`, 1,
+		},
+		"a context that can be canceled": {
+			`func del(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					return nil
+				}
+				cmd := exec.CommandContext(ctx, tmutilPath, "deletelocalsnapshots", date)
+				cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+				_ = cmd.Start()
+				<-time.After(removeWait)
+				return nil
+			}`, 1,
+		},
+		"in broom's process group": {
+			`func del(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					return nil
+				}
+				cmd := exec.CommandContext(context.WithoutCancel(ctx), tmutilPath, "deletelocalsnapshots", date)
+				_ = cmd.Start()
+				<-time.After(removeWait)
+				return nil
+			}`, 1,
+		},
+		"the wait cut": {
+			`func del(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					return nil
+				}
+				cmd := exec.CommandContext(context.WithoutCancel(ctx), tmutilPath, "deletelocalsnapshots", date)
+				cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+				_ = cmd.Start()
+				<-time.After(shortWait)
+				return nil
+			}`, 1,
+		},
+		"killed at the end of the wait": {
+			`func del(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					return nil
+				}
+				cmd := exec.CommandContext(context.WithoutCancel(ctx), tmutilPath, "deletelocalsnapshots", date)
+				cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+				_ = cmd.Start()
+				<-time.After(removeWait)
+				return cmd.Process.Kill()
+			}`, 1,
+		},
+		"one argument more": {
+			`func del(ctx context.Context, date string) error {
+				if !tmDate(date) {
+					return nil
+				}
+				` + letRun(`"deletelocalsnapshots", date, "/"`) + `
+			}`, 1,
+		},
+	} {
+		path := filepath.Join(t.TempDir(), "tmutil.go")
+		require.NoError(t, os.WriteFile(path, []byte(header+tt.body+"\n"), 0o600))
+
+		found := violations(t, path, rel)
+		assert.Len(t, found, tt.bad, "%s: %v", name, found)
+	}
+
+	// tools.go reads the status of Time Machine and its destinations,
+	// and nothing else.
+	const tools = "internal/modules/diskusage/tools.go"
+
+	for name, tt := range map[string]struct {
+		body string
+		bad  int
+	}{
+		"the status": {`func status(ctx context.Context) { _ = exec.CommandContext(ctx, statusPath, "status", "-X") }`, 0},
+		"the destinations": {
+			`func dests(ctx context.Context) { _ = exec.CommandContext(ctx, destinationsPath, "destinationinfo", "-X") }`,
+			0,
+		},
+		"a destination removed": {
+			`func bad(ctx context.Context, id string) {
+				_ = exec.CommandContext(ctx, destinationsPath, "removedestination", id)
+			}`, 1,
+		},
+		"a removal": {
+			`func del(ctx context.Context, date string) {
+				_ = exec.CommandContext(ctx, statusPath, "deletelocalsnapshots", date)
+			}`,
+			1,
+		},
+	} {
+		path := filepath.Join(t.TempDir(), "tools.go")
+		source := "package diskusage\n\nimport (\n\t\"context\"\n\t\"os/exec\"\n)\n\n" +
+			"const (\n\tstatusPath = \"/usr/bin/tmutil\"\n\tdestinationsPath = \"/usr/bin/tmutil\"\n)\n\n"
+		require.NoError(t, os.WriteFile(path, []byte(source+tt.body+"\n"), 0o600))
+
+		found := violations(t, path, tools)
+		assert.Len(t, found, tt.bad, "%s: %v", name, found)
+	}
+
+	// The real files are held to the same.
+	for _, file := range []string{rel, tools} {
+		assert.Empty(t, violations(t, filepath.Join(moduleRoot(t), filepath.FromSlash(file)), file))
+	}
 }

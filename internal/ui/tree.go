@@ -29,6 +29,10 @@ type Node struct {
 	Search string
 	// Size is shown on the right. Groups show the sum of their leaves.
 	Size int64
+	// NoSize marks a leaf whose size is not known: none is shown, rather
+	// than a size nobody measured. A group of such leaves shows none
+	// either.
+	NoSize bool
 	// Badge is a short remark after the label: "running", "no access".
 	Badge string
 	Tone  Tone
@@ -82,6 +86,15 @@ func (n *Node) Totals() (checked, total int, checkedSize, totalSize int64) {
 	})
 
 	return checked, total, checkedSize, totalSize
+}
+
+// sizeless reports whether no leaf at or below the node has a size.
+func (n *Node) sizeless() bool {
+	all := true
+
+	n.leaves(func(l *Node) { all = all && l.NoSize })
+
+	return all
 }
 
 // leaves calls fn for every leaf at or below the node.

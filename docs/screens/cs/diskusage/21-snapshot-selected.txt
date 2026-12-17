@@ -1,0 +1,24 @@
+
+   BROOM  · VYUŽITÍ DISKU                      ZMĚŘENO ZA 0,0 S ·  PÍSKOVIŠTĚ
+
+  ~ · /System/Volumes/Data · apfs
+
+  Kapacita        494 GB
+  Využito         331 GB  všechny svazky jeho kontejneru APFS dohromady
+  Volné           163 GB  lze zapsat hned teď (Avail v df)
+  Uvolnitel.      1,8 GB  macOS ho uvolní sám, když je potřeba místo
+  Dostupné        165 GB  volné a uvolnitelné dohromady, jak počítá Finder
+
+  MÍSTNÍ SNÍMKY · 3
+  ◻ 14. pro 2026 10:05  Time Machine  2026-12-14-100512 · uvolnitelný
+  ◼ 14. pro 2026 11:05  Time Machine  2026-12-14-110508 · uvolnitelný
+  · datum neznámé       jiný          com.example.bac….nightly · neuvolnitelný
+  Velikosti: macOS je neuvádí.
+  Zapečetěný systém macOS na / je také snímek: je to samotný macOS, ne místo k
+  získání zpět, a tady se nepočítá.
+
+
+  Řádky 1 až 16 z 28. Rolujte šipkami.
+
+   space  vybrat   x  odstranit vybrané   esc  zpět   ?  nápověda
+

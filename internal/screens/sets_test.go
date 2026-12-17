@@ -27,6 +27,7 @@ var layout = []string{
 	"14-wide-no-color", "16-confirm-wide", "17-summary-wide",
 	"diskusage/07-confirm", "diskusage/14-volume-confirm", "diskusage/18-wide", "diskusage/19-volume-page",
 	"artifacts-09-confirm", "artifacts-11-wide-no-color",
+	"diskusage/21-snapshot-selected", "diskusage/23-snapshot-confirm", "diskusage/24-snapshot-summary",
 	"dupes-17-confirm", "dupes-18-confirm-small-scrolled", "dupes-21-confirm-before-change",
 	"dupes-23-wide-no-color", "dupes-24-wide-confirm",
 	"large-12-confirm", "large-15-wide-no-color",
@@ -44,7 +45,7 @@ var layout = []string{
 // ByHand are the captures in docs/screens that no script makes: the
 // output of commands, pasted.
 var ByHand = []string{
-	"startup-33-cli-list", "startup-34-cli-actions",
+	"startup-33-cli-list", "startup-34-cli-actions", "diskusage/26-cli-snapshots",
 	"undo-cli-1-list", "undo-cli-2-dry-run", "undo-cli-3-list-after", "undo-cli-4-restore", "undo-cli-5-folder-first",
 	"uninstall-29-command-line",
 }

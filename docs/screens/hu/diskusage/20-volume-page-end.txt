@@ -1,24 +1,24 @@
 
    BROOM  · LEMEZHASZNÁLAT                  MEGMÉRVE 0,0 MP ALATT ·  HOMOKOZÓ
 
-  dátum ismeretlen      egyéb         com.example.bac…ly · nem felszabadítható
+  ◻ 2026. dec. 14. 11:05  Time Machine  2026-12-14-110508 · felszabadítható
+  · dátum ismeretlen      egyéb         com.example.ba…y · nem felszabadítható
   Méretek: a macOS nem adja meg.
   A macOS lepecsételt rendszere a / köteten szintén pillanatkép: maga a macOS,
   nem visszaszerezhető hely, és itt nem számít bele.
 
   A HELY VISSZASZERZÉSE
-  A broom nem töröl pillanatképet. Ön megteheti a Terminálban, rendszergazdai
-  jogok nélkül:
-    tmutil deletelocalsnapshots 2026-12-14-100512
-      törli az adott dátumú Time Machine-pillanatképeket minden lemezen
+  Jelöljön ki egy Time Machine-pillanatképet a szóközzel, és nyomja meg az x-
+  et a végleges törléséhez: a broom megmutatja, és előbb rákérdez. A
+  parancssorból:
+    broom clean --module diskusage --snapshot 2026-12-14-100512
+      véglegesen törli azt a pillanatképet: nem kerül a Kukába
+  Vagy a Terminálban, rendszergazdai jogok nélkül:
     tmutil thinlocalsnapshots / 10000000000 4
       Time Machine-pillanatképeket töröl, hogy legfeljebb 10 GB szabaduljon f…
   Egy törölt pillanatkép olyan pillanat, amelyet a Time Machine már nem tud
-  visszaállítani.
-  A nem a Time Machine-hez tartozó pillanatképek a macOS-é vagy más
-  alkalmazásé: a tmutil nem törli őket.
 
-  30 sorból 13–28. Görgessen a nyilakkal.
+  32 sorból 12–27. Görgessen a nyilakkal.
 
-   esc  vissza   ?  súgó
+   space  kijelölés   x  kijelöltek törlése   esc  vissza   ?  súgó
 

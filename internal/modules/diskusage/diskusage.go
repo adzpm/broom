@@ -2,10 +2,12 @@
 // or a volume, shows what takes the space folder by folder, and moves
 // an entry the user points at to the Trash through the engine.
 //
-// It never removes anything permanently and never acts on its own:
-// its Scan returns no findings, so 'broom clean' has nothing to take
-// from it. Entries go one at a time, from the interface, after the
-// same confirmation every module uses.
+// It never removes a file permanently and never acts on its own: its
+// Scan returns no findings, so 'broom clean' has nothing to take from
+// it. Entries go one at a time, from the interface, after the same
+// confirmation every module uses. The one thing it removes for good is
+// a local Time Machine snapshot the user chose on the page of a volume
+// or named on the command line (snapremove.go).
 package diskusage
 
 import (
@@ -48,11 +50,13 @@ func (Module) Info() module.Info {
 	}
 }
 
-// Rules returns the one rule of the module. Its roots are the home
-// folder and every other mounted volume: on the system volume outside
-// the home folder the analyzer only measures.
+// Rules returns the rules of the module: moving an entry to the Trash,
+// whose roots are the home folder and every other mounted volume (on
+// the system volume outside the home folder the analyzer only
+// measures), and removing a local Time Machine snapshot, which
+// declares no roots: the engine is never handed a snapshot.
 func (Module) Rules(e env.Env) []core.Rule {
-	return []core.Rule{trashRule(e)}
+	return []core.Rule{trashRule(e), snapshotRule()}
 }
 
 func trashRule(e env.Env) core.Rule {

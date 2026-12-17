@@ -289,6 +289,8 @@ func TestRAsksAgainFromTheVolumePage(t *testing.T) {
 	assert.Contains(t, x.view(), "r asks again")
 
 	x.run(x.keys("r"))
-	assert.Contains(t, x.view(), "2.0 GB purgeable")
+	// Back on the page, with the answer asked again.
+	assert.Equal(t, stateVolume, x.s.state)
+	assert.Contains(t, x.view(), "Purgeable      2.0 GB")
 	assert.False(t, x.s.Working())
 }

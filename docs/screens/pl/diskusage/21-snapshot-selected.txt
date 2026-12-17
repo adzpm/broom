@@ -1,0 +1,24 @@
+
+   BROOM  · UŻYCIE DYSKU                      ZMIERZONO W 0,0S ·  PIASKOWNICA
+
+  ~ · /System/Volumes/Data · apfs
+
+  Pojemność      494 GB
+  Użyte          331 GB  wszystkie woluminy jego kontenera APFS razem
+  Wolne          163 GB  można zapisać od razu (Avail w df)
+  Do zwoln.      1,8 GB  macOS zwalnia je sam, gdy brakuje miejsca
+  Dostępne       165 GB  wolne i do zwolnienia razem, jak liczy Finder
+
+  LOKALNE MIGAWKI · 3
+  ◻ 14 gru 2026 10:05  Time Machine  2026-12-14-100512 · do zwolnienia
+  ◼ 14 gru 2026 11:05  Time Machine  2026-12-14-110508 · do zwolnienia
+  · data nieznana      inna          com.example.back…htly · nie do zwolnienia
+  Rozmiary: macOS ich nie podaje.
+  Zapieczętowany system macOS na / też jest migawką: to sam macOS, nie miejsce
+  do odzyskania, i nie jest tu liczony.
+
+
+  Wiersze od 1 do 16 z 28. Przewijaj strzałkami.
+
+   space  wybierz   x  usuń zaznaczone   esc  wstecz   ?  pomoc
+

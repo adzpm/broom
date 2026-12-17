@@ -1,0 +1,24 @@
+
+   BROOM  · VYUŽITÍ DISKU                                HOTOVO ·  PÍSKOVIŠTĚ
+
+  HOTOVO · 1 místní snímek trvale odstraněn
+
+  odstraněno  14. pro 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.loc…
+    už není v seznamu: je pryč
+    spuštěno: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Volné místo na /System/Volumes/Data: 163 GB před, 163 GB po. macOS neříká,
+  kolik snímek zabíral: rozdíl zahrnuje vše, co se mezitím zapsalo, a APFS
+  může místo vrátit o něco později.
+  Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  zpět   ?  nápověda
+

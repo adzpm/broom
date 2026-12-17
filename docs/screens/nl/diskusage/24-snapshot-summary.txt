@@ -1,0 +1,24 @@
+
+   BROOM  · SCHIJFGEBRUIK                                    KLAAR ·  SANDBOX
+
+  KLAAR · 1 lokale snapshot definitief verwijderd
+
+  verwijderd  14 dec. 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.loc…
+    niet meer vermeld: hij is weg
+    uitgevoerd: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Vrije ruimte op /System/Volumes/Data: 163 GB voor, 163 GB na. macOS zegt
+  niet hoeveel een snapshot innam: het verschil telt alles wat er intussen is
+  geschreven, en APFS kan ruimte wat later vrijgeven.
+  Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  terug   ?  help
+

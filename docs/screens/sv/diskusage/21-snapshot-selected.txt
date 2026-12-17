@@ -1,0 +1,24 @@
+
+   BROOM  · DISKANVÄNDNING                           MÄTT PÅ 0,0S ·  SANDLÅDA
+
+  ~ · /System/Volumes/Data · apfs
+
+  Kapacitet       494 GB
+  Använt          331 GB  alla volymer i dess APFS-container tillsammans
+  Ledigt          163 GB  kan skrivas just nu (Avail i df)
+  Rensbart        1,8 GB  macOS frigör det självt när utrymme behövs
+  Tillgängl.      165 GB  ledigt och rensningsbart tillsammans, som Finder
+                          räknar
+
+  LOKALA ÖGONBLICKSBILDER · 3
+  ◻ 14 dec. 2026 10:05  Time Machine  2026-12-14-100512 · rensningsbar
+  ◼ 14 dec. 2026 11:05  Time Machine  2026-12-14-110508 · rensningsbar
+  · datum okänt         annan         com.example.bac…htly · inte rensningsbar
+  Storlekar: anges inte av macOS.
+  Det förseglade systemet i macOS, på /, är också en ögonblicksbild: det är
+  macOS självt, inte utrymme att få tillbaka, och räknas inte här.
+
+  Rad 1 till 16 av 31. Rulla med piltangenterna.
+
+   space  välj   x  ta bort valda   esc  tillbaka   ?  hjälp
+

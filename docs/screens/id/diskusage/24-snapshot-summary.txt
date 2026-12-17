@@ -1,0 +1,24 @@
+
+   BROOM  · PENGGUNAAN DISK                                SELESAI ·  SANDBOX
+
+  SELESAI · 1 snapshot lokal dihapus permanen
+
+  dihapus  14 Des 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    tidak tercantum lagi: sudah hilang
+    dijalankan: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Ruang kosong di /System/Volumes/Data: 163 GB sebelum, 163 GB sesudah. macOS
+  tidak memberi tahu berapa yang dipakai snapshot: selisihnya juga menghitung
+  apa pun yang ditulis sementara itu, dan APFS bisa mengembalikan ruang
+  sedikit kemudian.
+  Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+   enter  kembali   ?  bantuan
+

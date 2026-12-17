@@ -29,6 +29,14 @@ const (
 	boxPop     = "✸"
 )
 
+// The checkboxes, for a screen that draws rows of its own: one that is
+// checked, one that is not, and one that cannot be.
+const (
+	BoxChecked = boxAll
+	BoxEmpty   = boxNone
+	BoxBlocked = boxBlocked
+)
+
 // Frame advances what moves in the tree. A tree that is never given
 // frames does not glide: its band stands on the cursor.
 func (t *Tree) Frame(msg FrameMsg) {
@@ -138,6 +146,10 @@ func (t *Tree) measures(n *Node) (string, string) {
 
 	if t.HideSizes {
 		return count, ""
+	}
+
+	if n.sizeless() {
+		return count, PadLeft("", sizeColumn)
 	}
 
 	return count, PadLeft(i18n.Bytes(size), sizeColumn)

@@ -8,6 +8,7 @@ broom clean --dry-run      # list what clean would remove; changes nothing
 broom clean                # the same list, then asks before removing
 broom clean --yes          # remove without asking
 broom clean --yes --rule npm-cache --rule go-build-cache
+broom clean --module diskusage --snapshot 2026-12-14-100512   # one local Time Machine snapshot, for good
 broom undo                 # list the runs that moved something to the Trash
 broom undo --last          # put back what the most recent of them trashed
 broom updates              # which applications have a newer version; from disk only
@@ -39,6 +40,19 @@ nothing and exits with an error. Rules are named with `--rule` only: any
 other argument is an error, not something silently ignored. Ctrl-C at a
 `[y/N]` question ends the command there: nothing is removed, and what is
 typed afterwards is not an answer.
+
+`--snapshot <date>` (with `--module diskusage` only) removes local Time
+Machine snapshots, named by the date `broom scan --module diskusage`
+shows, all of them or none, for good: a snapshot does not go to the
+Trash, and `broom undo` cannot bring it back. `--dry-run` lists the same
+commands and runs none; without a terminal it needs `--yes`. It is a
+flag of `clean` because removing is what `clean` does, and because it
+works as `--path` does for the modules that never choose for you: only
+what is named, and if one of them cannot go, none is removed (once
+commands run, a later snapshot may still be refused at its second look
+after an earlier one went: the summary says so). It comes alone, without `--path`, `--rule`
+or `--include-running`. See
+[Removing snapshots](DISK-USAGE.md#removing-snapshots).
 
 A scan changes nothing on disk, with one exception that cannot be had
 otherwise: the duplicate finder reads the files it compares, and macOS

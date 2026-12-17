@@ -1,0 +1,24 @@
+
+   BROOM  · PENGGUNAAN DISK                             KONFIRMASI ·  SANDBOX
+
+  HAPUS 1 SNAPSHOT LOKAL SECARA PERMANEN
+  Snapshot tidak masuk ke Tong Sampah, dan broom undo tidak bisa
+  mengembalikannya: file yang diubah atau dihapus sejak saat itu tak bisa lagi
+  dipulihkan darinya.
+  Tidak ada disk Time Machine yang disiapkan.
+  Sandbox: tmutil disimulasikan, dan tidak ada snapshot Mac ini yang disentuh.
+
+  14 Des 2026 10:05  di /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Setiap perintah dicatat di log sebelum dijalankan.
+
+  ┌───────────────────┐   ┌────────────┐
+  │ y  HAPUS SEKARANG │   │ n  KEMBALI │
+  └───────────────────┘   └────────────┘
+
+
+
+
+   y  ya, hapus   n/esc  kembali   ?  bantuan
+

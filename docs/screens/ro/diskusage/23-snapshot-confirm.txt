@@ -1,0 +1,24 @@
+
+   BROOM  · SPAȚIU PE DISC                                CONFIRMĂ ·  SANDBOX
+
+  ȘTERGE DEFINITIV 1 INSTANTANEU LOCAL
+  Nu ajunge în Coș, iar broom undo nu-l poate aduce înapoi: fișierele
+  schimbate sau șterse de atunci nu mai pot fi restaurate din el.
+  Niciun disc Time Machine nu e configurat.
+  Sandbox: tmutil e simulat și niciun instantaneu al acestui Mac nu e atins.
+
+  14 dec. 2026 10:05  pe /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Fiecare comandă e scrisă în jurnal înainte să ruleze.
+
+  ┌────────────────┐   ┌───────────┐
+  │ y  ȘTERGE ACUM │   │ n  ÎNAPOI │
+  └────────────────┘   └───────────┘
+
+
+
+
+
+   y  da, șterge   n/esc  înapoi   ?  ajutor
+

@@ -149,7 +149,7 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 	// the head of the report already.
 	if known {
 		fmt.Fprintln(out)
-		printPage(out, volumePage("", vol, known, sp)[2:])
+		printPage(out, volumePage("", vol, known, sp, nil)[2:])
 	}
 
 	return nil

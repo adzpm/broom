@@ -1,0 +1,24 @@
+
+   BROOM  · 디스크 사용량                                    완료 ·  샌드박스
+
+  완료 · 로컬 스냅샷 1개를 영구 삭제함
+
+  삭제됨  2026년 12월 14일 10:05  com.apple.TimeMachine.2026-12-14-100512.loc…
+    더는 목록에 없습니다. 삭제되었습니다
+    실행됨: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  /System/Volumes/Data의 여유 공간: 이전 163 GB, 이후 163 GB. 스냅샷이
+  차지하던 양은 macOS가 알려 주지 않습니다. 차이에는 그사이 기록된 모든 것이
+  포함되며, APFS가 공간을 조금 늦게 돌려줄 수도 있습니다.
+  기록: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  뒤로   ?  도움말
+

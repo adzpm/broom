@@ -1,0 +1,24 @@
+
+   BROOM  · DİSK KULLANIMI                             BİTTİ ·  KORUMALI ALAN
+
+  BİTTİ · 1 yerel anlık görüntü kalıcı olarak kaldırıldı
+
+  kaldırıldı  14 Ara 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    artık listede yok: gitti
+    çalıştı: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  /System/Volumes/Data üzerinde boş alan: önce 163 GB, sonra 163 GB. macOS bir
+  anlık görüntünün ne kadar yer tuttuğunu söylemez: fark, bu arada yazılan her
+  şeyi de sayar ve APFS alanı biraz sonra geri verebilir.
+  Günlük: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  geri   ?  yardım
+

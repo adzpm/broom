@@ -1,11 +1,13 @@
 package diskusage
 
-// The external commands the module runs, both of them only reading:
-// osascript asks Foundation how much of a volume macOS can free on
-// its own, and diskutil lists the snapshots of an APFS volume. The
-// check that only the engine changes the disk allows exactly these
-// two programs in this file, and holds each to the words it is run
-// with here.
+// The external commands the module runs to read, all three only
+// reading: osascript asks Foundation how much of a volume macOS can
+// free on its own, diskutil lists the snapshots of an APFS volume, and
+// tmutil says whether Time Machine is backing up and which disks it
+// backs up to. The check that only
+// the engine changes the disk allows exactly these three programs in
+// this file, and holds each to the words it is run with here. The one
+// command that removes a snapshot is in tmutil.go, and nowhere else.
 
 import (
 	"bytes"
@@ -21,6 +23,9 @@ import (
 const (
 	osascriptPath = "/usr/bin/osascript"
 	diskutilPath  = "/usr/sbin/diskutil"
+	statusPath    = "/usr/bin/tmutil"
+	// destinationsPath is tmutil too, held to another command line.
+	destinationsPath = "/usr/bin/tmutil"
 )
 
 // toolTimeout bounds each command: one that does not answer in time
@@ -59,6 +64,32 @@ type Tools interface {
 	// Snapshots asks diskutil for the APFS snapshots of the volume
 	// mounted at mount, as a property list.
 	Snapshots(ctx context.Context, mount string) ([]byte, error)
+}
+
+// Lookout is what is asked right before a snapshot is removed, beyond
+// the list of snapshots: whether Time Machine is backing up, and what
+// is mounted (a snapshot someone browses is mounted).
+type Lookout interface {
+	// BackupStatus asks tmutil what Time Machine is doing, as a
+	// property list ('tmutil status -X').
+	BackupStatus(ctx context.Context) ([]byte, error)
+	// Destinations asks tmutil which Time Machine disks are set up, as
+	// a property list ('tmutil destinationinfo -X'). It needs no
+	// permission, Full Disk Access included.
+	Destinations(ctx context.Context) ([]byte, error)
+	// Mounts lists every mounted filesystem, with where it was mounted
+	// from: a mounted snapshot comes from "<name>@<device>".
+	Mounts() ([]Mount, error)
+}
+
+// Mount is one entry of the table of mounts.
+type Mount struct {
+	// On is where it is mounted, From what was mounted, Type its
+	// filesystem: "apfs". The names are those of a sandbox's
+	// volume.json.
+	On   string `json:"on"`
+	From string `json:"from"`
+	Type string `json:"type"`
 }
 
 // systemTools asks the tools of the real machine. Inside a test binary
@@ -118,6 +149,38 @@ func (systemTools) Snapshots(ctx context.Context, mount string) ([]byte, error) 
 
 	//nolint:gosec // a fixed program and verb; the one variable argument is a mount point
 	return output(exec.CommandContext(ctx, diskutilPath, "apfs", "listSnapshots", "-plist", mount))
+}
+
+// BackupStatus runs 'tmutil status -X'. It reads what Time Machine is
+// doing; it starts, stops and mounts nothing.
+func (systemTools) BackupStatus(ctx context.Context) ([]byte, error) {
+	if testing.Testing() {
+		return nil, errTestGuard
+	}
+
+	ctx, cancel := context.WithTimeout(ctx, toolTimeout)
+	defer cancel()
+
+	return output(exec.CommandContext(ctx, statusPath, "status", "-X"))
+}
+
+// Destinations runs 'tmutil destinationinfo -X'. It reads which Time
+// Machine disks are set up; it mounts, changes and starts nothing.
+func (systemTools) Destinations(ctx context.Context) ([]byte, error) {
+	if testing.Testing() {
+		return nil, errTestGuard
+	}
+
+	ctx, cancel := context.WithTimeout(ctx, toolTimeout)
+	defer cancel()
+
+	return output(exec.CommandContext(ctx, destinationsPath, "destinationinfo", "-X"))
+}
+
+// Mounts reads the table of mounts the system keeps, without waiting
+// for any volume.
+func (systemTools) Mounts() ([]Mount, error) {
+	return mountTable()
 }
 
 // output runs a prepared command and returns what it printed on its

@@ -99,7 +99,7 @@ func (s *Screen) viewEmpty() string {
 func (s *Screen) viewReview() string {
 	th := s.theme
 
-	if len(s.overview.Runs) == 0 {
+	if s.empty() {
 		return s.viewEmpty()
 	}
 
@@ -218,12 +218,39 @@ func (s *Screen) details(width int) []string {
 		add(th.Title.Render(i18n.T("undo.removed_permanently")) + th.Muted.Render(" · "+i18n.T("undo.cannot_restore")))
 		add(s.deps.Env.Tilde(data.Path))
 		add(th.Muted.Render(i18n.T("undo.not_trashed")))
+	case *safedelete.RemovedSnapshot:
+		for _, text := range s.snapshotDetails(data) {
+			add(text)
+		}
 	default:
 		add(th.Title.Render(n.Label))
 		add(th.Muted.Render(i18n.T("undo.removed_hint")))
 	}
 
 	return lines
+}
+
+// snapshotDetails say what the log has of a local snapshot a run
+// removed: for good, and nothing brings it back.
+func (s *Screen) snapshotDetails(snap *safedelete.RemovedSnapshot) []string {
+	th := s.theme
+
+	out := []string{
+		th.Title.Render(i18n.T("undo.snapshot_removed")) + th.Muted.Render(" · "+i18n.T("undo.cannot_restore")),
+		core.Visible(snap.Name),
+		th.Muted.Render(i18n.T("diskusage.snap_on", "volume", core.Visible(snap.Volume)) + " · " +
+			history.When(s.deps.Env, snap.Time)),
+		th.Muted.Render(i18n.Text("ran") + ": " + core.OneLine(strings.Join(snap.Command, " "))),
+	}
+
+	switch {
+	case snap.Unfinished:
+		out = append(out, th.Warn.Render(i18n.T("cli.undo.snapshot_unfinished")))
+	case snap.Failed:
+		out = append(out, th.Warn.Render(i18n.T("cli.undo.snapshot_failed")))
+	}
+
+	return append(out, th.Muted.Render(i18n.T("undo.snapshot_gone")))
 }
 
 // standing says where an entry stands, in a sentence.

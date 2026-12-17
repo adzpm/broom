@@ -220,8 +220,11 @@ type Overview struct {
 	// Runs are the runs that moved something to the Trash, most recent
 	// first.
 	Runs []Run
-	// PermanentOnly counts the runs that only removed for good.
+	// PermanentOnly counts the runs that only removed files for good.
 	PermanentOnly int
+	// Snapshots are the local snapshots runs removed, for good, most
+	// recent first. They cannot be brought back, and are never offered.
+	Snapshots []safedelete.RemovedSnapshot
 	// Newest is the most recent run that took anything off the disk,
 	// whether it moved it to the Trash or removed it for good.
 	Newest Newest
@@ -233,8 +236,9 @@ type Overview struct {
 type Newest struct {
 	ID   string
 	Time time.Time
-	// Trashed tells whether that run moved anything to the Trash.
-	Trashed bool
+	// Trashed tells whether that run moved anything to the Trash, and
+	// Snapshots whether it removed local snapshots.
+	Trashed, Snapshots bool
 }
 
 // Load reads the removal log and asks the engine where each trashed
@@ -249,7 +253,9 @@ func Load(e env.Env, engine *safedelete.Engine) (Overview, error) {
 
 	if len(logged.Runs) > 0 {
 		newest := logged.Runs[0]
-		o.Newest = Newest{ID: newest.ID, Time: newest.Time, Trashed: len(newest.Trashed) > 0}
+		o.Newest = Newest{
+			ID: newest.ID, Time: newest.Time, Trashed: len(newest.Trashed) > 0, Snapshots: len(newest.Snapshots) > 0,
+		}
 	}
 
 	var all []safedelete.Trashed
@@ -262,8 +268,14 @@ func Load(e env.Env, engine *safedelete.Engine) (Overview, error) {
 	next := 0
 
 	for _, run := range logged.Runs {
+		for _, snap := range slices.Backward(run.Snapshots) {
+			o.Snapshots = append(o.Snapshots, snap)
+		}
+
 		if len(run.Trashed) == 0 {
-			o.PermanentOnly++
+			if len(run.Removed) > 0 {
+				o.PermanentOnly++
+			}
 
 			continue
 		}

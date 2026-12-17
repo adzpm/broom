@@ -1,0 +1,24 @@
+
+   BROOM  · USO DEL DISCO                                 CONFERMA ·  SANDBOX
+
+  RIMUOVERE DEFINITIVAMENTE 1 SNAPSHOT LOCALE
+  Non va nel Cestino, e broom undo non può riportarlo indietro: i file
+  modificati o eliminati da quel momento non potranno più essere ripristinati
+  da esso.
+  Nessun disco di Time Machine è configurato.
+  Sandbox: tmutil è simulato, e nessuno snapshot di questo Mac viene toccato.
+
+  14 dic 2026 10:05  su /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Ogni comando viene scritto nel registro prima di essere eseguito.
+
+  ┌────────────────┐   ┌─────────────┐
+  │ y  RIMUOVI ORA │   │ n  INDIETRO │
+  └────────────────┘   └─────────────┘
+
+
+
+
+   y  sì, rimuovi   n/esc  torna indietro   ?  aiuto
+

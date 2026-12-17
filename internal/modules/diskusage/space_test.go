@@ -258,7 +258,7 @@ func TestHostileNamesAreBoundedAndNeverDrawnAsTheyAre(t *testing.T) {
 	assert.Len(t, list[0].UUID, maxUUID)
 	assert.Equal(t, hostile, list[1].Name, "kept as it is, for the JSON report")
 
-	page := volumePage("~", apfs, true, Space{SnapshotsKnown: true, Snapshots: list})
+	page := volumePage("~", apfs, true, Space{SnapshotsKnown: true, Snapshots: list}, nil)
 	for _, l := range page {
 		for _, text := range []string{l.label, l.value, l.text} {
 			assert.NotContains(t, text, "\u009b")
@@ -292,7 +292,7 @@ func TestALongListIsShownInPartAndCountedInFull(t *testing.T) {
 	assert.Len(t, sp.Snapshots, maxSnapshots)
 	assert.Equal(t, total, sp.SnapshotsTotal)
 
-	page := pageText(volumePage("/Volumes/Many", Volume{Capacity: 1e9, Type: "apfs"}, true, sp))
+	page := pageText(volumePage("/Volumes/Many", Volume{Capacity: 1e9, Type: "apfs"}, true, sp, nil))
 	assert.Contains(t, page, "LOCAL SNAPSHOTS · 2,500\n")
 	assert.Contains(t, page, "\n1,500 more are not listed.\n")
 	assert.Contains(t, volumeNote(Volume{Capacity: 1e9, Type: "apfs"}, true, sp), "2,500 local snapshots")
@@ -315,7 +315,7 @@ func TestTheSealedSystemIsNotCountedAsSpaceToGetBack(t *testing.T) {
 	// it is, and nothing to run.
 	assert.Contains(t, volumeNote(apfs, true, sp), "no local snapshots")
 
-	page := pageText(volumePage("~", apfs, true, sp))
+	page := pageText(volumePage("~", apfs, true, sp, nil))
 	assert.Contains(t, page, "LOCAL SNAPSHOTS · 0\nNone.\n")
 	assert.Contains(t, page, "The sealed system of macOS, on /, is a snapshot as well: it is macOS itself")
 	assert.NotContains(t, page, "macOS update")

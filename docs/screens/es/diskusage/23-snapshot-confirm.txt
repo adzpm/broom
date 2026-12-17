@@ -1,0 +1,24 @@
+
+   BROOM  · USO DEL DISCO                                CONFIRMAR ·  PRUEBAS
+
+  ELIMINAR DEFINITIVAMENTE 1 INSTANTÁNEA LOCAL
+  No va a la Papelera, y broom undo no puede recuperarla: los archivos
+  cambiados o borrados desde ese momento ya no se podrán restaurar desde ella.
+  No hay ningún disco de Time Machine configurado.
+  Entorno de pruebas: tmutil está simulado y no se toca ninguna instantánea de
+  este Mac.
+
+  14 dic 2026 10:05  en /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Cada comando se anota en el registro antes de ejecutarse.
+
+  ┌───────────────────┐   ┌───────────┐
+  │ y  ELIMINAR AHORA │   │ n  VOLVER │
+  └───────────────────┘   └───────────┘
+
+
+
+
+   y  sí, eliminar   n/esc  volver   ?  ayuda
+

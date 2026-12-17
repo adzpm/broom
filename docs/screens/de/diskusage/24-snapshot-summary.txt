@@ -1,0 +1,24 @@
+
+   BROOM  · FESTPLATTENBELEGUNG                             FERTIG ·  SANDBOX
+
+  FERTIG · 1 lokaler Schnappschuss endgültig entfernt
+
+  entfernt  14. Dez. 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    nicht mehr aufgeführt: er ist weg
+    lief: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Freier Speicher auf /System/Volumes/Data: 163 GB vorher, 163 GB nachher.
+  macOS sagt nicht, was ein Schnappschuss belegte: Der Unterschied enthält
+  alles, was inzwischen geschrieben wurde, und APFS gibt Platz eventuell etwas
+  später frei.
+  Log: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+   enter  zurück   ?  Hilfe
+

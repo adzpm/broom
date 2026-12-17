@@ -1,0 +1,24 @@
+
+   BROOM  · DISK USAGE                                     CONFIRM ·  SANDBOX
+
+  REMOVE 1 LOCAL SNAPSHOT FOR GOOD
+  It does not go to the Trash, and broom undo cannot bring it back: files
+  changed or deleted since that moment can then no longer be restored from it.
+  No Time Machine disk is set up.
+  Sandbox: tmutil is simulated, and no snapshot of this Mac is touched.
+
+  14 Dec 2026 10:05  on /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Every command is written to the log before it runs.
+
+  ┌───────────────┐   ┌────────────┐
+  │ y  REMOVE NOW │   │ n  GO BACK │
+  └───────────────┘   └────────────┘
+
+
+
+
+
+   y  yes, remove   n/esc  go back   ?  help
+

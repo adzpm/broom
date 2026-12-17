@@ -172,6 +172,23 @@ func (q *questions) again(e env.Env) tea.Cmd {
 	return cmd
 }
 
+// renew: what the volume holds changed (snapshots were removed): the
+// question about the place on screen is asked anew, whatever its
+// state.
+func (q *questions) renew(e env.Env) tea.Cmd {
+	if q.shown == nil {
+		return nil
+	}
+
+	q.shown.retire()
+
+	var cmd tea.Cmd
+
+	q.shown, cmd = q.newQuestion(e, q.shown.path)
+
+	return cmd
+}
+
 // close: the view is left; nothing more is asked or shown.
 func (q *questions) close() {
 	q.shown.retire()

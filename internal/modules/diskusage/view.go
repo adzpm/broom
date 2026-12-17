@@ -33,6 +33,10 @@ const (
 func (s *Screen) View(width, height int) string {
 	s.width, s.height = width, height
 
+	if s.snaps != nil {
+		return s.snaps.View(width, height)
+	}
+
 	if s.child != nil {
 		return s.child.View(width, height)
 	}
@@ -359,41 +363,101 @@ func (s *Screen) noteLine() string {
 }
 
 // viewVolume is the page of the volume: its totals, its snapshots, and
-// the commands that give space back, which the user runs. It scrolls
-// when it does not fit.
+// the commands that give space back. It scrolls when it does not fit,
+// and follows the cursor over the Time Machine snapshots, which can be
+// selected and removed.
 func (s *Screen) viewVolume() []string {
 	th := s.theme
 	width := s.textWidth()
 
-	page := volumePage(s.deps.Env.Tilde(s.res.Path), s.vol, s.volKnown, s.space)
+	page := volumePage(s.deps.Env.Tilde(s.res.Path), s.vol, s.volKnown, s.space, s.offer)
+	offered := s.removable()
+
+	var current string
+	if len(offered) > 0 {
+		current = snapKey(offered[min(s.snapCursor, len(offered)-1)])
+	}
 
 	c := columnsOf(page)
 	lines := make([]string, 0, len(page))
+	at := -1 // the line of the cursor
 
 	for _, l := range page {
-		lines = append(lines, s.pageLine(l, c, width)...)
+		if l.kind == lineSnapshot && current != "" && snapKey(l.snapshot) == current {
+			at = len(lines)
+		}
+
+		lines = append(lines, s.pageLine(l, c, width, current)...)
 	}
 
+	// A remark about the last key stands at the foot of the page.
+	foot := s.pageMessage()
+
 	// What does not fit scrolls, with a line that says so.
-	room := max(s.height-1, 1)
+	room := max(s.height-1-len(foot), 1)
 	if len(lines) <= room {
 		s.pageTop = 0
 
-		return append([]string{""}, lines...)
+		return append(append([]string{""}, lines...), foot...)
 	}
 
 	shown := max(room-2, 1) //nolint:mnd // a gap and the line that says where the page is
+
+	// The cursor stays on screen while it moves.
+	if s.snapFollow && at >= 0 {
+		if at < s.pageTop {
+			s.pageTop = at
+		}
+
+		if at >= s.pageTop+shown {
+			s.pageTop = at - shown + 1
+		}
+	}
+
 	s.pageTop = min(s.pageTop, len(lines)-shown)
 	end := s.pageTop + shown
 
 	out := append([]string{""}, lines[s.pageTop:end]...)
 
-	return append(out, "", margin+th.Muted.Render(ui.Fit(i18n.T("diskusage.lines_of",
+	out = append(out, "", margin+th.Muted.Render(ui.Fit(i18n.T("diskusage.lines_of",
 		"from", s.pageTop+1, "to", end, "total", len(lines)), width)))
+
+	return append(out, foot...)
 }
 
-// pageLine draws one line of the volume page, wrapped to width.
-func (s *Screen) pageLine(l pageLine, c columns, width int) []string {
+// pageMessage is the remark about the last key on the page of the
+// volume, after a blank line, or nothing.
+func (s *Screen) pageMessage() []string {
+	if s.message == "" {
+		return nil
+	}
+
+	style := s.theme.Muted
+
+	switch s.tone {
+	case toneGood:
+		style = s.theme.Good
+	case toneWarn:
+		style = s.theme.Warn
+	case toneBad:
+		style = s.theme.Bad
+	case toneMuted:
+	}
+
+	out := []string{""}
+
+	for _, l := range ui.Wrap(s.message, s.textWidth()) {
+		out = append(out, margin+style.Render(l))
+	}
+
+	return out
+}
+
+// pageLine draws one line of the volume page, wrapped to width. A
+// snapshot the page offers has a checkbox, and the band of the cursor
+// when its key is current; one it does not offer has the mark of one
+// that cannot be selected.
+func (s *Screen) pageLine(l pageLine, c columns, width int, current string) []string {
 	th := s.theme
 
 	switch l.kind {
@@ -425,9 +489,7 @@ func (s *Screen) pageLine(l pageLine, c columns, width int) []string {
 
 		return out
 	case lineSnapshot:
-		head := th.Text.Render(ui.PadRight(l.label, c.date)) + "  " + th.Text.Render(ui.PadRight(l.value, c.kind))
-
-		return []string{margin + head + s.remark(l.text, width-ui.StringWidth(head))}
+		return []string{s.snapshotLine(l, c, width, current)}
 	case lineCommand:
 		return []string{
 			margin + margin + th.Title.Render(ui.FitMiddle(l.label, max(width-len(margin), 1))),
@@ -449,6 +511,32 @@ func (s *Screen) pageLine(l pageLine, c columns, width int) []string {
 	default:
 		return nil
 	}
+}
+
+// snapshotLine draws a snapshot of the page: a box that is checked or
+// not for one the page offers, the mark of one that cannot be selected
+// for any other, and the band of the cursor on the current one.
+func (s *Screen) snapshotLine(l pageLine, c columns, width int, current string) string {
+	th := s.theme
+	box, boxStyle := ui.BoxBlocked, th.Muted
+
+	switch {
+	case !l.offered:
+	case s.snapChecked[snapKey(l.snapshot)]:
+		box, boxStyle = ui.BoxChecked, th.Good.Bold(true)
+	default:
+		box = ui.BoxEmpty
+	}
+
+	head := boxStyle.Render(box) + " " + th.Text.Render(ui.PadRight(l.label, c.date)) + "  " +
+		th.Text.Render(ui.PadRight(l.value, c.kind))
+	line := margin + head + s.remark(l.text, width-ui.StringWidth(head))
+
+	if l.offered && snapKey(l.snapshot) == current {
+		line = th.Selected(line, s.width)
+	}
+
+	return line
 }
 
 // remark is what a line of the page says after its columns, in the

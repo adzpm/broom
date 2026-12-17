@@ -37,6 +37,13 @@ type Space struct {
 	// SnapshotsWhy says, in English, why Snapshots is not known.
 	SnapshotsWhy string
 
+	// Others are the snapshots of the other mounted APFS volumes, when
+	// OthersKnown: tmutil removes a date on every mounted disk, so a
+	// Time Machine snapshot whose moment another volume has is not
+	// offered for removal.
+	Others      []Snapshot
+	OthersKnown bool
+
 	// Asking is true while macOS has not answered yet: nothing is known,
 	// and the view says it is asking rather than that it is unknown.
 	Asking bool
@@ -197,17 +204,56 @@ func ask(ctx context.Context, tools Tools, vol Volume, loc *time.Location) Space
 	sp.SnapshotsKnown, sp.SnapshotsWhy, sp.SnapshotsTotal = known, why, len(all)
 	sp.Snapshots = all[:min(len(all), maxSnapshots)]
 
+	if look, ok := tools.(Lookout); ok && known {
+		sp.Others, sp.OthersKnown = othersOf(ctx, tools, look, groupOf(vol.Mount), loc)
+	}
+
 	return sp
+}
+
+// othersOf lists the snapshots of every mounted APFS volume that is not
+// one of the group listed already. Unknown when one does not answer.
+func othersOf(ctx context.Context, tools Tools, look Lookout, group []string, loc *time.Location) ([]Snapshot, bool) {
+	mounts, err := look.Mounts()
+	if err != nil {
+		return nil, false
+	}
+
+	seen := make(map[string]bool)
+	for _, g := range group {
+		seen[g] = true
+	}
+
+	var others []Snapshot
+
+	for _, m := range mounts {
+		if m.Type != apfsType || strings.Contains(m.From, "@") || seen[m.On] {
+			continue
+		}
+
+		seen[m.On] = true
+
+		out, err := tools.Snapshots(ctx, m.On)
+		if err != nil {
+			return nil, false
+		}
+
+		list, err := parseSnapshots(out, m.On, loc)
+		if err != nil {
+			return nil, false
+		}
+
+		others = append(others, list...)
+	}
+
+	return others, true
 }
 
 // snapshotsOf lists the snapshots of the volume mounted at mount, and
 // of the other volume of the startup disk's group when it is one of
 // them. Unknown when one of the answers is missing.
 func snapshotsOf(ctx context.Context, tools Tools, mount string, loc *time.Location) ([]Snapshot, bool, string) {
-	mounts := []string{mount}
-	if mount == dataMount || mount == systemMount {
-		mounts = []string{dataMount, systemMount}
-	}
+	mounts := groupOf(mount)
 
 	var (
 		all  []Snapshot
@@ -240,6 +286,16 @@ func snapshotsOf(ctx context.Context, tools Tools, mount string, loc *time.Locat
 	sortSnapshots(all)
 
 	return all, true, ""
+}
+
+// groupOf is the volumes listed together with the one mounted at
+// mount: the data and system volumes of the startup disk, or it alone.
+func groupOf(mount string) []string {
+	if mount == dataMount || mount == systemMount {
+		return []string{dataMount, systemMount}
+	}
+
+	return []string{mount}
 }
 
 // sortSnapshots puts the oldest first and those of unknown date last,

@@ -11,14 +11,14 @@
                          számol
 
   HELYI PILLANATKÉPEK · 3
-  2026. dec. 14. 10:05  Time Machine  felszabadítható
-  2026. dec. 14. 11:05  Time Machine  felszabadítható
-  dátum ismeretlen      egyéb         com.example.bac…ly · nem felszabadítható
+  ◻ 2026. dec. 14. 10:05  Time Machine  2026-12-14-100512 · felszabadítható
+  ◻ 2026. dec. 14. 11:05  Time Machine  2026-12-14-110508 · felszabadítható
+  · dátum ismeretlen      egyéb         com.example.ba…y · nem felszabadítható
   Méretek: a macOS nem adja meg.
   A macOS lepecsételt rendszere a / köteten szintén pillanatkép: maga a macOS,
   nem visszaszerezhető hely, és itt nem számít bele.
 
-  30 sorból 1–16. Görgessen a nyilakkal.
+  32 sorból 1–16. Görgessen a nyilakkal.
 
-   esc  vissza   ?  súgó
+   space  kijelölés   x  kijelöltek törlése   esc  vissza   ?  súgó
 

@@ -77,7 +77,34 @@ type Removed struct {
 	Partial bool
 }
 
-// LoggedRun is one run of the engine that took something off the disk.
+// RemovedSnapshot is one local snapshot the log says a command
+// removed: for good, never to the Trash. It cannot be brought back; it
+// is listed so that nobody takes it for something undo restores.
+type RemovedSnapshot struct {
+	// Run and Seq name the command in the log; Time is when it ended.
+	Run  string
+	Seq  int
+	Time time.Time
+	// Module asked for it; Name is the snapshot, Volume the mount point
+	// of the volume it was a snapshot of.
+	Module, Name, Volume string
+	// Command is what ran, program first.
+	Command []string
+	// Unfinished is set when the log has the line written before the
+	// command and no outcome, and Failed when the outcome is that the
+	// command did not end well (tmutil failed, was stopped, or did not
+	// answer): either way it may or may not have been removed. A tmutil
+	// stopped half way has usually removed it.
+	Unfinished, Failed bool
+}
+
+// ActionDeleteSnapshot is the action of the state lines of a command
+// that removes a local snapshot: the one kind of state change the
+// history reads, since it removes something for good.
+const ActionDeleteSnapshot = "delete-snapshot"
+
+// LoggedRun is one run that took something off the disk: of the
+// engine, or of commands that removed snapshots.
 type LoggedRun struct {
 	ID string
 	// Time is when the run wrote its first line.
@@ -88,6 +115,8 @@ type LoggedRun struct {
 	Trashed []Trashed
 	// Removed are the entries the run removed permanently.
 	Removed []Removed
+	// Snapshots are the local snapshots the run removed, for good.
+	Snapshots []RemovedSnapshot
 }
 
 // History is the removal log read back.
@@ -190,6 +219,10 @@ type loggedRun struct {
 	modules []string
 	seqs    []int // in the order the run handled them
 	items   map[int]*loggedItem
+	// snaps are the commands that removed snapshots, by number, in the
+	// order they were written.
+	snapSeqs []int
+	snaps    map[int]*RemovedSnapshot
 }
 
 type historyParser struct {
@@ -236,8 +269,8 @@ func (p *historyParser) line(line []byte) {
 		it.done, it.doneLine = &rec, p.lines
 	case EventRestore:
 		p.restore(&rec)
-	case EventStateDone:
-		p.stateDone(&rec)
+	case EventStateStart, EventStateDone:
+		p.state(&rec)
 	default:
 		// The log is shared: other operations write their own events
 		// to it (a restore that is under way, a change of system
@@ -263,6 +296,59 @@ func (p *historyParser) stateDone(rec *LogRecord) {
 	}
 }
 
+// state takes a line of a command: the removal of a snapshot, which
+// takes something away for good, whichever of its two lines it is; and
+// of any other, the line after it (stateDone).
+func (p *historyParser) state(rec *LogRecord) {
+	switch {
+	case rec.Action == ActionDeleteSnapshot && rec.Run != "" && rec.Target != "":
+		p.snapshot(rec)
+	case rec.Event == EventStateDone:
+		p.stateDone(rec)
+	}
+}
+
+// snapshot takes a state line of a command that removes a snapshot: the
+// line before it announces it, the line after says how it ended. Every
+// command that ran may have removed it: one that reported success, one
+// whose outcome was never written, and one that did not end well.
+func (p *historyParser) snapshot(rec *LogRecord) {
+	run := p.run(rec)
+
+	if rec.Module != "" && !slices.Contains(run.modules, rec.Module) {
+		run.modules = append(run.modules, rec.Module)
+	}
+
+	snap, ok := run.snaps[rec.Seq]
+	if !ok {
+		snap = &RemovedSnapshot{Run: rec.Run, Seq: rec.Seq, Unfinished: true}
+		run.snaps[rec.Seq] = snap
+		run.snapSeqs = append(run.snapSeqs, rec.Seq)
+	}
+
+	snap.Time, snap.Module, snap.Name, snap.Volume = rec.Time, rec.Module, rec.Target, rec.Path
+	snap.Command = slices.Clone(rec.Command)
+
+	if rec.Event == EventStateDone {
+		snap.Unfinished = false
+		snap.Failed = rec.Result != StateApplied
+	}
+}
+
+// run returns the run a record belongs to.
+func (p *historyParser) run(rec *LogRecord) *loggedRun {
+	run, ok := p.runs[rec.Run]
+	if !ok {
+		run = &loggedRun{
+			id: rec.Run, time: rec.Time, items: make(map[int]*loggedItem), snaps: make(map[int]*RemovedSnapshot),
+		}
+		p.runs[rec.Run] = run
+		p.order = append(p.order, rec.Run)
+	}
+
+	return run
+}
+
 // named reports whether a removal record says which item of which run
 // it is about, and where that item was.
 func named(rec *LogRecord) bool {
@@ -271,12 +357,7 @@ func named(rec *LogRecord) bool {
 
 // item returns the slot of the item a record belongs to.
 func (p *historyParser) item(rec *LogRecord) *loggedItem {
-	run, ok := p.runs[rec.Run]
-	if !ok {
-		run = &loggedRun{id: rec.Run, time: rec.Time, items: make(map[int]*loggedItem)}
-		p.runs[rec.Run] = run
-		p.order = append(p.order, rec.Run)
-	}
+	run := p.run(rec)
 
 	if rec.Module != "" && !slices.Contains(run.modules, rec.Module) {
 		run.modules = append(run.modules, rec.Module)
@@ -326,7 +407,13 @@ func (p *historyParser) history() History {
 			}
 		}
 
-		if len(out.Trashed) == 0 && len(out.Removed) == 0 {
+		for _, seq := range run.snapSeqs {
+			if snap := run.snaps[seq]; snap.Name != "" {
+				out.Snapshots = append(out.Snapshots, *snap)
+			}
+		}
+
+		if len(out.Trashed) == 0 && len(out.Removed) == 0 && len(out.Snapshots) == 0 {
 			continue
 		}
 

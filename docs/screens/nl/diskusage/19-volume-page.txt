@@ -10,15 +10,15 @@
   Beschikb.       165 GB  vrij en wisbaar samen, zoals de Finder telt
 
   LOKALE SNAPSHOTS · 3
-  14 dec. 2026 10:05  Time Machine  wisbaar
-  14 dec. 2026 11:05  Time Machine  wisbaar
-  datum onbekend      andere        com.example.backup.nightly · niet wisbaar
+  ◻ 14 dec. 2026 10:05  Time Machine  2026-12-14-100512 · wisbaar
+  ◻ 14 dec. 2026 11:05  Time Machine  2026-12-14-110508 · wisbaar
+  · datum onbekend      andere        com.example.bac…p.nightly · niet wisbaar
   Groottes: niet gegeven door macOS.
   Het verzegelde systeem van macOS, op /, is ook een snapshot: het is macOS
   zelf, geen ruimte om terug te krijgen, en telt hier niet mee.
 
 
-  Regels 1 tot 16 van 28. Scroll met de pijltoetsen.
+  Regels 1 tot 16 van 29. Scroll met de pijltoetsen.
 
-   esc  terug   ?  help
+   space  kies   x  gekozen verwijderen   esc  terug   ?  help
 

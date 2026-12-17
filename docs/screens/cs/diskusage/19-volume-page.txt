@@ -10,15 +10,15 @@
   Dostupné        165 GB  volné a uvolnitelné dohromady, jak počítá Finder
 
   MÍSTNÍ SNÍMKY · 3
-  14. pro 2026 10:05  Time Machine  uvolnitelný
-  14. pro 2026 11:05  Time Machine  uvolnitelný
-  datum neznámé       jiný          com.example.backup.nightly · neuvolnitelný
+  ◻ 14. pro 2026 10:05  Time Machine  2026-12-14-100512 · uvolnitelný
+  ◻ 14. pro 2026 11:05  Time Machine  2026-12-14-110508 · uvolnitelný
+  · datum neznámé       jiný          com.example.bac….nightly · neuvolnitelný
   Velikosti: macOS je neuvádí.
   Zapečetěný systém macOS na / je také snímek: je to samotný macOS, ne místo k
   získání zpět, a tady se nepočítá.
 
 
-  Řádky 1 až 16 z 26. Rolujte šipkami.
+  Řádky 1 až 16 z 28. Rolujte šipkami.
 
-   esc  zpět   ?  nápověda
+   space  vybrat   x  odstranit vybrané   esc  zpět   ?  nápověda
 

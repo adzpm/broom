@@ -1,0 +1,24 @@
+
+   BROOM  · DISK USAGE                            MEASURED IN 0.0S ·  SANDBOX
+
+  ~ · /System/Volumes/Data · apfs
+
+  Capacity       494 GB
+  Used           331 GB  all the volumes of its APFS container together
+  Free           163 GB  can be written right now (Avail in df)
+  Purgeable      1.8 GB  macOS frees it by itself when space is needed
+  Available      165 GB  free and purgeable together, as Finder counts
+
+  LOCAL SNAPSHOTS · 3
+  ◻ 14 Dec 2026 10:05  Time Machine  2026-12-14-100512 · purgeable
+  ◻ 14 Dec 2026 11:05  Time Machine  2026-12-14-110508 · purgeable
+  · date unknown       other         com.example.back….nightly · not purgeable
+  Sizes: not reported by macOS.
+  The sealed system of macOS, on /, is a snapshot as well: it is macOS itself,
+
+  Lines 1 to 14 of 28. Scroll with the arrow keys.
+
+  Select a Time Machine snapshot with space first: x removes what is selected.
+
+   space  select   x  remove selected   esc  back   ?  help
+

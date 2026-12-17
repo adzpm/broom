@@ -1,0 +1,24 @@
+
+   BROOM  · USO DEL DISCO                                    LISTO ·  PRUEBAS
+
+  LISTO · 1 instantánea local eliminada definitivamente
+
+  eliminado  14 dic 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    ya no aparece: ha desaparecido
+    ejecutado: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Espacio libre en /System/Volumes/Data: 163 GB antes, 163 GB después. macOS
+  no dice cuánto ocupaba una instantánea: la diferencia cuenta todo lo que se
+  escribió mientras tanto, y APFS puede devolver el espacio un poco más tarde.
+  Registro: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  atrás   ?  ayuda
+

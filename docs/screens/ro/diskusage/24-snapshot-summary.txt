@@ -1,0 +1,24 @@
+
+   BROOM  · SPAȚIU PE DISC                                    GATA ·  SANDBOX
+
+  GATA · 1 instantaneu local șters definitiv
+
+  șters  14 dec. 2026 10:05  com.apple.TimeMachine.2026-12-14-100512.local
+    nu mai apare în listă: a dispărut
+    rulat: tmutil deletelocalsnapshots 2026-12-14-100512
+
+  Spațiu liber pe /System/Volumes/Data: 163 GB înainte, 163 GB după. macOS nu
+  spune cât ocupa un instantaneu: diferența include tot ce s-a scris între
+  timp, iar APFS poate elibera spațiul puțin mai târziu.
+  Jurnal: ~/Library/Logs/broom/removals.jsonl
+
+
+
+
+
+
+
+
+
+   enter  înapoi   ?  ajutor
+

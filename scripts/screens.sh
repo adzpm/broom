@@ -474,6 +474,15 @@ shot diskusage/18-wide $W "$N" "${K[@]}"
 # sandbox's volume.json), and the commands that give space back.
 shot diskusage/19-volume-page 80 24 "$N" "${K[@]}" v
 shot diskusage/20-volume-page-end 80 24 "$N" "${K[@]}" v Down Down Down Down Down Down Down Down Down Down Down Down
+# On the page, space selects a Time Machine snapshot (nothing is
+# selected for the user; the sealed system and the snapshots of other
+# applications are never offered), x looks at it again and asks, y
+# removes it for good: in the sandbox, from its volume.json only.
+shot diskusage/21-snapshot-selected 80 24 "$N" "${K[@]}" v Down Space
+shot diskusage/22-snapshot-select-first 80 24 "$N" "${K[@]}" v x
+shot diskusage/23-snapshot-confirm 80 24 "$N" "${K[@]}" v Space x @
+shot diskusage/24-snapshot-summary 80 24 "$N" "${K[@]}" v Space x @ y @
+shot diskusage/25-snapshot-after 80 24 "$N" "${K[@]}" v Space x @ y @ Enter @
 
 # The special states of disk usage: a large tree being measured, a
 # folder without access, a hard link, a refusal, and another volume (a

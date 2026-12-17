@@ -11,15 +11,19 @@ Measuring a home folder of two million entries takes about ten seconds.
 | `enter` `→` `l` | open the folder |
 | `⌫` `←` `h` | go up a folder |
 | `s` | sort by size, name or number of items |
-| `r` | measure the current folder again |
+| `r` | measure the current folder again; on the volume page, ask macOS about the volume and its snapshots again too |
 | `t` | move the entry to the Trash (lists it and asks first) |
 | `o` | measure another location |
 | `v` | the volume: free and purgeable space, local snapshots |
+| `space` | on the volume page: select a Time Machine snapshot |
+| `x` | on the volume page: remove the snapshots selected, for good (lists them and asks first) |
 
 A folder broom cannot read shows `unknown`, not zero, and the folders
 above it show their size as a lower bound (`≥`). Moving to the Trash goes
 through the same checks and confirmation as cleaning: protected places are
-refused with their reason, and nothing is ever removed for good. A folder
+refused with their reason, and no file is ever removed for good (the one
+thing this view removes for good is a local Time Machine snapshot you
+select, see [Removing snapshots](#removing-snapshots)). A folder
 does not go when another volume is mounted inside it, when it holds a photo
 or music library or a backup store, or when broom cannot read all of it:
 moving it would take along what broom never moves. Nothing in `~/Library`
@@ -55,18 +59,19 @@ terminal), shows all of it on a page of its own:
   Available      165 GB  free and purgeable together, as Finder counts
 
   LOCAL SNAPSHOTS · 3
-  14 Dec 2026 10:05  Time Machine  purgeable
-  14 Dec 2026 11:05  Time Machine  purgeable
-  date unknown       other         com.example.backup.nightly · not purgeable
+  ◻ 14 Dec 2026 10:05  Time Machine  2026-12-14-100512 · purgeable
+  ◻ 14 Dec 2026 11:05  Time Machine  2026-12-14-110508 · purgeable
+  · date unknown       other         com.example.backup.nightly · not purgeable
   Sizes: not reported by macOS.
   The sealed system of macOS, on /, is a snapshot as well: it is macOS itself,
   not space to get back, and is not counted here.
 
   GETTING THE SPACE BACK
-  broom removes no snapshot. You can, in Terminal, without administrator
-  rights:
-    tmutil deletelocalsnapshots 2026-12-14-100512
-      removes the Time Machine snapshots of that date, on every disk
+  Select a Time Machine snapshot with space and press x to remove it for good:
+  broom lists it and asks first. From the command line:
+    broom clean --module diskusage --snapshot 2026-12-14-100512
+      removes that snapshot for good: it does not go to the Trash
+  Or, in Terminal, without administrator rights:
     tmutil thinlocalsnapshots / 10000000000 4
       removes Time Machine snapshots to free up to 10 GB
 ```
@@ -130,17 +135,144 @@ its totals.
 
 ### Removing snapshots
 
-broom shows snapshots and never removes one. For the user who wants the
-space now, the page names the commands, which nobody needs administrator
-rights for (checked on macOS 27.2, on snapshots made for the test and
-removed again):
+A local Time Machine snapshot is a moment your Mac can be restored to.
+broom removes one when you select it, and only then. Unlike caches and
+logs, which broom also removes for good, a snapshot does not come back
+by itself. It does not go to the Trash, `broom undo` cannot
+bring it back, and files changed or deleted since that moment can no
+longer be restored from it. Nothing is ever selected for you.
 
-| Command | Administrator rights | What it removes |
-|---|---|---|
-| `tmutil localsnapshot` | no | (makes one, of every APFS volume Time Machine backs up; also when no backup disk is set) |
-| `tmutil deletelocalsnapshots <date>` | no | the local Time Machine snapshots of that date, on every mounted disk |
-| `tmutil thinlocalsnapshots <mount point> <bytes> <urgency>` | no | Time Machine snapshots of that volume, as many as it takes |
-| `diskutil apfs deleteSnapshot <volume> -name <name>` | yes, by its manual ("ownership of the affected disks", and the internal disk belongs to root) | any snapshot, Time Machine's or not |
+On the volume page the Time Machine snapshots have a box: `↑` `↓` move
+between them, `space` selects, `x` removes what is selected. broom looks
+at them once more and shows the confirmation: what it costs, in those
+words; what broom established of a backup elsewhere, which is at most
+that no Time Machine disk is set up (`tmutil destinationinfo -X`, which
+needs no permission, says so) and otherwise that broom has not checked
+whether a backup elsewhere holds these moments; and every snapshot with
+the exact command that removes it. `y` removes them; `n`, `esc` and
+`enter` go back. The summary says what is gone, by the list read again
+afterwards, and the free space of each volume before and after.
+
+```
+  REMOVE 1 LOCAL SNAPSHOT FOR GOOD
+  It does not go to the Trash, and broom undo cannot bring it back: files
+  changed or deleted since that moment can then no longer be restored from it.
+  No Time Machine disk is set up.
+
+  14 Dec 2026 10:05  on /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Every command is written to the log before it runs.
+```
+
+From the command line, by the date the page and `broom scan --module
+diskusage` show (repeat `--snapshot` for several; if one of them cannot
+go, none is removed):
+
+```sh
+broom clean --module diskusage --snapshot 2026-12-14-100512 --dry-run
+broom clean --module diskusage --snapshot 2026-12-14-100512
+```
+
+`--dry-run` lists the same and changes nothing; without a terminal to
+answer in, `--yes` is needed. `--snapshot` takes no `--path`, `--rule`
+or `--include-running` with it: snapshots are removed in a command of
+their own. The rule is `diskusage-snapshots`; switched off in the
+configuration, no snapshot is removed, from the page or the command
+line ("the rule diskusage-snapshots is switched off in the broom
+configuration"), and while the configuration cannot be read in full,
+none is either.
+
+What is offered, and how it goes:
+
+- Only a snapshot named exactly as Time Machine names it,
+  `com.apple.TimeMachine.<date>.local`, on the volume the page shows. The
+  sealed system of macOS, the snapshots of macOS updates and those of
+  other applications are listed and never offered, by any route.
+- Exclusions hold here too, by one rule: the snapshots of a volume are
+  kept when the volume's own mount point is at or below a path the
+  configuration excludes (for the startup disk: `/`,
+  `/System/Volumes/Data`, or a folder above it such as `/System`). They
+  are listed, cannot be selected, and the page says why; the command
+  line refuses them with "excluded in the broom configuration". An
+  exclusion of something inside a volume (`~/Projects`,
+  `/Volumes/Backup/Photos`) does not keep that volume's snapshots.
+- One command per snapshot: `tmutil deletelocalsnapshots <date>`, the
+  date exactly as in the name. Never `tmutil thinlocalsnapshots` (it
+  picks the snapshots itself), never a mount point (it takes every
+  snapshot of the disk), never `diskutil apfs deleteSnapshot`.
+- tmutil removes the snapshots of that date on every mounted disk, so the
+  one rule is: when any other mounted volume lists a snapshot whose name
+  holds the date, the snapshot stays, whatever that other snapshot's
+  UUID (a copy made with `asr` carries the very names and UUIDs of its
+  source, and is another disk all the same). The page does not offer
+  such a snapshot and says why once; the command line and the second
+  look refuse it.
+- Right before each command, broom looks again, and the snapshot stays
+  when it is not listed any more (or a snapshot of another identity has
+  its name), is not Time Machine's, or when:
+  - Time Machine is backing up: `tmutil status -X`, which any user may
+    run, says `Running`;
+  - something may be restoring from it: `tmutil` (as in `tmutil
+    restore`), the Time Machine browser (`Time Machine.app`) or Migration
+    Assistant is running, from the list of processes;
+  - it is mounted: the table of mounts names it (`<name>@<device>`; the
+    Time Machine browser mounts the snapshots it shows). On macOS 27.2
+    tmutil removed a snapshot that was mounted and unmounted it from
+    under whoever was reading it: that is why this is looked at.
+  What cannot be read (the status, the processes, the mounts, a volume
+  that does not answer) keeps the snapshot: in doubt, it stays. A restore
+  that runs in another way (from the Recovery system, from another Mac)
+  cannot be seen from here.
+- Every command is written to `~/Library/Logs/broom/removals.jsonl`
+  before it runs and after (`state-start`, `state-done`, action
+  `delete-snapshot`); a command that cannot be written does not run, and
+  none runs after it. An outcome that cannot be written is said.
+- A command that has started is let finish. The snapshot is gone a
+  second or two after tmutil starts, while tmutil takes 5 to 30 s to
+  return, so a tmutil stopped half way has usually removed it. tmutil
+  runs in a process group of its own, which the Ctrl-C of the terminal
+  does not reach; Ctrl-C, SIGTERM and a closed terminal (SIGHUP) stop
+  what would come after it, and broom, on the command line and in the
+  interface alike, waits for the outcome and writes it to the log before
+  it exits (the screen of the interface is gone then; the log has it);
+  and broom waits for tmutil up to ten minutes, then leaves it running
+  rather than stop it. The wait is said: the command line
+  prints, before each command, that it runs and is let finish, and again
+  on every Ctrl-C; in the interface the page of the removal says it, and
+  `esc`, `q` and Ctrl-C (the key hint says "stop the rest") say that the
+  command is being let finish and stop only what would come after it.
+- Afterwards the snapshots are listed again, the volume of each alone
+  (another disk attached or ejected meanwhile does not hide the answer),
+  and what became of each is what the list says, whatever tmutil
+  answered: one no longer listed is removed (with what tmutil said, if
+  it failed); one still listed is not; one whose volume could not be
+  listed again, or whose disk is no longer mounted, "may have been
+  removed: could not be checked", and is counted as neither. The last
+  line says all three counts: it never says that none was removed while
+  one could not be checked.
+- "If one cannot go, none is removed" holds for the plan. Once commands
+  run, a later snapshot may be refused at its second look after an
+  earlier one went; the summary says so.
+- macOS does not say how much a snapshot held, so broom does not say
+  what it freed: it says the free space of each volume a command ran on,
+  before and after, which also counts whatever else was written
+  meanwhile (APFS may give the space back a little later).
+- `broom undo` lists a removed snapshot as gone for good, and offers
+  nothing of it; one whose command did not end well, or whose outcome
+  was never written, is listed as one that may have been removed.
+
+All of this needs no administrator rights (checked on macOS 27.2, on
+snapshots made for the test and removed again):
+
+| Command | Administrator rights | What it does | broom |
+|---|---|---|---|
+| `tmutil localsnapshot` | no | makes one, of every APFS volume Time Machine backs up; also when no backup disk is set | never runs it |
+| `tmutil deletelocalsnapshots <date>` | no | removes the local Time Machine snapshots of that date, on every mounted disk | runs it, for the snapshots you select |
+| `tmutil status -X` | no | says whether a backup runs | reads it before removing |
+| `tmutil destinationinfo -X` | no, and no Full Disk Access either | lists the Time Machine disks set up | reads it for the confirmation |
+| `tmutil thinlocalsnapshots <mount point> <bytes> <urgency>` | no | removes Time Machine snapshots of that volume, as many as it takes | never runs it; the page shows it for you |
+| `diskutil apfs deleteSnapshot <volume> -name <name>` | yes, by its manual ("ownership of the affected disks", and the internal disk belongs to root) | any snapshot, Time Machine's or not | never runs it |
 
 The `diskutil` line was not tried: diskutil works through DiskManagement,
 the framework of Disk Utility, and that it would not put a password

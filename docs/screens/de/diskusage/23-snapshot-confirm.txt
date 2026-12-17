@@ -1,0 +1,24 @@
+
+   BROOM  · FESTPLATTENBELEGUNG                         BESTÄTIGEN ·  SANDBOX
+
+  1 LOKALEN SCHNAPPSCHUSS ENDGÜLTIG ENTFERNEN
+  Er kommt nicht in den Papierkorb, und broom undo holt ihn nicht zurück:
+  Dateien, die seit diesem Zeitpunkt geändert oder gelöscht wurden, lassen
+  sich dann nicht mehr aus ihm wiederherstellen.
+  Kein Time-Machine-Volume ist eingerichtet.
+  Sandbox: tmutil wird simuliert, kein Schnappschuss dieses Mac wird
+  angetastet.
+
+  14. Dez. 2026 10:05  auf /System/Volumes/Data
+    com.apple.TimeMachine.2026-12-14-100512.local
+    tmutil deletelocalsnapshots 2026-12-14-100512
+  Jeder Befehl wird ins Log geschrieben, bevor er läuft.
+
+  ┌────────────────────┐   ┌───────────┐
+  │ y  JETZT ENTFERNEN │   │ n  ZURÜCK │
+  └────────────────────┘   └───────────┘
+
+
+
+   y  ja, entfernen   n/esc  zurück   ?  Hilfe
+

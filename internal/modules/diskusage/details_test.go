@@ -59,7 +59,7 @@ func TestPurgeableSpaceNotKnownIsNeverZero(t *testing.T) {
 	assert.NotContains(t, summary, "purgeable")
 	assert.Equal(t, "Purgeable space unknown · local snapshots unknown", volumeNote(apfs, true, unknown))
 
-	page := pageText(volumePage("~", apfs, true, unknown))
+	page := pageText(volumePage("~", apfs, true, unknown, nil))
 	assert.Contains(t, page, "Purgeable     unknown  macOS did not answer")
 	assert.Contains(t, page, "Available     unknown  needs purgeable space, which is unknown")
 	assert.Contains(t, page, "Unknown: macOS did not answer.")
@@ -70,7 +70,7 @@ func TestPurgeableSpaceNotKnownIsNeverZero(t *testing.T) {
 	notAPFS := Space{PurgeableWhy: whyNotAPFS, SnapshotsWhy: whyNotAPFS}
 	assert.Equal(t, "Volume: 512 GB, 65 GB used, 447 GB free (hfs)", volumeSummary(hfs, true, notAPFS))
 	assert.Equal(t, "Not APFS: purgeable space and snapshots unknown", volumeNote(hfs, true, notAPFS))
-	assert.Contains(t, pageText(volumePage("/Volumes/SD", hfs, true, notAPFS)),
+	assert.Contains(t, pageText(volumePage("/Volumes/SD", hfs, true, notAPFS, nil)),
 		"Not APFS: purgeable space and snapshots unknown.")
 
 	assert.Equal(t, "Volume: unknown, the system did not say.", volumeSummary(Volume{}, false, Space{}))
@@ -96,23 +96,27 @@ func TestThePageListsSnapshotsAndTheCommandsThatRemoveThem(t *testing.T) {
 	_, sp.Snapshots[0].Date = classify(sp.Snapshots[0].Name, dubai)
 	_, sp.Snapshots[1].Date = classify(sp.Snapshots[1].Name, dubai)
 
-	page := pageText(volumePage("~", apfs, true, sp))
+	page := pageText(volumePage("~", apfs, true, sp, nil))
 
 	assert.Contains(t, page, "LOCAL SNAPSHOTS · 4")
-	assert.Contains(t, page, "17 Dec 2026 16:41  Time Machine  purgeable")
+	// A snapshot of Time Machine says the date it is named by.
+	assert.Contains(t, page, "17 Dec 2026 16:41  Time Machine  2026-12-17-164129 · purgeable")
 	assert.Contains(t, page, "date unknown       macOS update  not purgeable")
 	assert.Contains(t, page, "date unknown       other         com.example.backup")
 	assert.Contains(t, page, "Sizes: not reported by macOS.")
-	// The oldest is the one offered, by the date tmutil takes.
-	assert.Contains(t, page, "  tmutil deletelocalsnapshots 2026-12-17-164129\n")
+	// The oldest is the one offered, by the date tmutil takes, through
+	// broom, which asks first; never tmutil's command that removes a date.
+	assert.Contains(t, page, "  broom clean --module diskusage --snapshot 2026-12-17-164129\n")
+	assert.NotContains(t, page, "deletelocalsnapshots")
+	assert.Contains(t, page, "it does not go to the Trash")
 	assert.Contains(t, page, "  tmutil thinlocalsnapshots / 10000000000 4\n")
 	assert.Contains(t, page, "without administrator rights")
 	assert.Contains(t, page, "tmutil does not remove them")
 
 	// Without Time Machine's, none is offered.
 	sp.Snapshots = sp.Snapshots[2:]
-	page = pageText(volumePage("~", apfs, true, sp))
-	assert.NotContains(t, page, "tmutil deletelocalsnapshots")
+	page = pageText(volumePage("~", apfs, true, sp, nil))
+	assert.NotContains(t, page, "--snapshot")
 	assert.Contains(t, page, "No Time Machine snapshot to remove here.")
 }
 
@@ -156,8 +160,8 @@ func TestTheReportSaysWhatMacOSSaysAboutTheVolume(t *testing.T) {
 	assert.Equal(t, "Finder counts 173 GB available, purgeable included · 1 local snapshot", lines[2])
 	assert.Contains(t, out, "\nPurgeable      2.0 GB  macOS frees it by itself when space is needed\n")
 	assert.Contains(t, out, "\nLOCAL SNAPSHOTS · 1\n")
-	assert.Contains(t, out, "Time Machine  purgeable\n")
-	assert.Contains(t, out, "  tmutil deletelocalsnapshots 2026-12-17-174129\n")
+	assert.Contains(t, out, "Time Machine  2026-12-17-174129 · purgeable\n")
+	assert.Contains(t, out, "  broom clean --module diskusage --snapshot 2026-12-17-174129\n")
 
 	r := decode(t, report(t, e, "", 1, true))
 	require.NotNil(t, r.Volume)
@@ -245,8 +249,10 @@ func TestTheScreenShowsTheVolumePage(t *testing.T) {
 	assert.Contains(t, page, "~ · /System/Volumes/Data · apfs")
 	assert.Contains(t, page, "Purgeable      2.0 GB  macOS frees it by itself when space is needed")
 	assert.Contains(t, page, "LOCAL SNAPSHOTS · 2")
-	assert.Contains(t, page, "Time Machine  purgeable")
-	assert.Contains(t, page, "tmutil deletelocalsnapshots 2026-12-17-174129")
+	assert.Contains(t, page, "◻ 17 Dec 2026 17:41  Time Machine  2026-12-17-174129 · purgeable")
+	assert.Contains(t, page, "· date unknown       macOS update  not purgeable", "an update is never offered")
+	assert.Contains(t, page, "Select a Time Machine snapshot with space and press x")
+	assert.Contains(t, page, "broom clean --module diskusage --snapshot 2026-12-17-174129")
 	assert.NotContains(t, page, "Lines ", "the whole page fits in 40 rows")
 
 	// In 20 rows it scrolls, and says so.
@@ -281,7 +287,7 @@ func TestTheScreenSaysWhenTheVolumeCannotBeRead(t *testing.T) {
 
 // From the review of pull request 47.
 func TestThePageTitleIsVisible(t *testing.T) {
-	page := volumePage("/Volumes/\x1b]0;owned\x07x", apfs, true, Space{SnapshotsKnown: true})
+	page := volumePage("/Volumes/\x1b]0;owned\x07x", apfs, true, Space{SnapshotsKnown: true}, nil)
 	assert.False(t, strings.ContainsAny(page[0].text, "\x1b\x07"), "title %q", page[0].text)
 	assert.Contains(t, page[0].text, `"/Volumes/\x1b]0;owned\ax"`)
 }
@@ -292,7 +298,7 @@ func TestWhileMacOSIsAskedTheViewSaysSo(t *testing.T) {
 	assert.NotContains(t, volumeSummary(apfs, true, asking), "purgeable")
 	assert.Equal(t, "asking macOS…", volumeNote(apfs, true, asking))
 
-	page := pageText(volumePage("~", apfs, true, asking))
+	page := pageText(volumePage("~", apfs, true, asking, nil))
 	assert.Contains(t, page, "Purgeable           …  asking macOS…")
 	assert.Contains(t, page, "LOCAL SNAPSHOTS\nasking macOS…\n")
 	assert.NotContains(t, page, "unknown")

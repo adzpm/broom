@@ -11,7 +11,7 @@
     Alte Dateien: ab          10 MB
     Duplikate: ab             1,0 MB
     Ausschlüsse               0 Pfade
-    Regeln                    87 von 87 an
+    Regeln                    88 von 88 an
 
   Dateien ab dieser Größe gelten als groß. Standard: 100 MB. Größen wie 100MB
   oder 1.5GB, Alter wie 1y, 18m (Monate), 6w oder 90d.

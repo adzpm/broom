@@ -11,7 +11,7 @@
     Fișiere vechi: cel puțin        10 MB
     Duplicate: cel puțin            1,0 MB
     Excluderi                       0 căi
-    Reguli                          87 din 87 active
+    Reguli                          88 din 88 active
 
   fișierele de cel puțin această mărime sunt mari. Implicit: 100 MB. Mărimi ca
   100MB sau 1.5GB, vârste ca 1y, 18m (luni), 6w sau 90d.
