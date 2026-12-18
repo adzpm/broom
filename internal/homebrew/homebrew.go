@@ -27,14 +27,18 @@
 package homebrew
 
 import (
+	"bytes"
 	"cmp"
 	"encoding/json"
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/plist"
@@ -116,9 +120,13 @@ type Record struct {
 	// blocks of Ruby that run on uninstall, or says it in a way broom
 	// cannot read.
 	FlightBlocks bool
-	// AppDir is where this Homebrew put applications, below the root of
-	// the environment.
-	AppDir string
+	// AppDir is where this Homebrew put the cask's applications, below
+	// the root of the environment, as its config.json says (appDir);
+	// empty when that names it in a way broom does not take, and then
+	// no app stanza that goes into it is placed. Certainty says whether
+	// that is where Homebrew looks for them for certain.
+	AppDir    string
+	Certainty Certainty
 	// Staged are the names of the application bundles in the folder of
 	// the installed version: Homebrew leaves a link there to each
 	// application it moved into place.
@@ -283,7 +291,7 @@ func readRecord(e env.Env, prefix, room, name string) (*Record, bool) {
 	r.Tap, r.TapFile, r.FromAPI = rec.tap, rec.tapFile, rec.fromAPI
 
 	r.Artifacts, r.Read, r.Varies = definition(r.Caskfile, rec)
-	r.AppDir = appDir(e, filepath.Join(meta, configName))
+	r.AppDir, r.Certainty = appDir(e, filepath.Join(meta, configName))
 	r.Staged = staged(filepath.Join(r.Path, r.Version))
 
 	// What is shown of a record is made printable here, where it comes
@@ -479,22 +487,302 @@ func hasKey(v any, key string) bool {
 	return false
 }
 
-// appDir is where this Homebrew puts applications: the appdir of the
-// cask's config.json, as given on the command line or by default;
-// /Applications when it says nothing.
-func appDir(e env.Env, config string) string {
-	cfg, _ := readObject(config)
+// What Homebrew keeps in config.json about where a cask's artifacts
+// went, read as Homebrew reads it (Library/Homebrew/cask/config.rb:
+// Config.from_json and the method of each folder, DEFAULT_DIRS; and
+// cask/cask.rb: config_path, which Homebrew reads through a link as
+// well): a folder is the one of "explicit" (a flag of brew install
+// --cask), otherwise of "env" (HOMEBREW_CASK_OPTS, as it was when the
+// cask was installed), otherwise of "default", otherwise Homebrew's own
+// default; a key is spelled as Homebrew spells it, and a "~" at the
+// start is the home folder (Pathname#expand_path). broom places one
+// kind of artifact, app, whose folder is appdir
+// (cask/artifact/relocated.rb: resolve_target, with the folder named
+// after the stanza).
+const (
+	keyAppDir     = "appdir"
+	defaultAppDir = "/Applications"
+	// maxDir bounds the length of a folder taken from config.json.
+	maxDir = 1024
+	// maxNesting is how deep Homebrew's JSON parser goes before it
+	// fails (JSON.parse, max_nesting).
+	maxNesting = 100
+)
 
-	appdir := func(section string) string {
-		var values map[string]json.RawMessage
-		if json.Unmarshal(cfg[section], &values) != nil {
-			return ""
-		}
+// The sections of config.json.
+const (
+	sectionExplicit = "explicit"
+	sectionEnv      = "env"
+	sectionDefault  = "default"
+)
 
-		return textOf(values["appdir"])
+// configSections are the sections of config.json, in the order
+// Homebrew looks a folder up in them; withoutEnv is the order broom
+// read them in before, when it is not certain.
+var (
+	configSections = []string{sectionExplicit, sectionEnv, sectionDefault}
+	withoutEnv     = []string{sectionExplicit, sectionDefault}
+)
+
+// dirKeys are the keys of Homebrew's folders (Cask::Config::DEFAULT_DIRS):
+// a list as the value of any of them makes Homebrew fail to load the
+// cask (Config.canonicalize).
+var dirKeys = []string{
+	"appdir", "appimagedir", "keyboard_layoutdir", "colorpickerdir", "prefpanedir", "qlplugindir",
+	"mdimporterdir", "dictionarydir", "fontdir", "servicedir", "input_methoddir", "internet_plugindir",
+	"audio_unit_plugindir", "vst_plugindir", "vst3_plugindir", "screen_saverdir",
+}
+
+// Certainty says how sure broom is of where Homebrew looks for a cask's
+// application.
+type Certainty int
+
+const (
+	// Certain is a config.json read exactly as Homebrew reads it.
+	Certain Certainty = iota
+	// FromShell is no config.json, or one whose "env" is null: Homebrew
+	// then takes HOMEBREW_CASK_OPTS from the shell brew runs in, which
+	// broom cannot see.
+	FromShell
+	// Unreadable is a config.json broom cannot read the way Homebrew
+	// does, or one Homebrew fails to load the cask with: not a regular
+	// file, over the limit, not JSON broom and Homebrew both parse alike
+	// (duplicate keys, invalid UTF-8, an escaped half of a surrogate
+	// pair, too deep), or a section of a type Homebrew does not take.
+	Unreadable
+)
+
+// appDir is where this Homebrew put the applications of the cask, below
+// the root of the environment, and how sure broom is of it. It is empty
+// when the section that decides names the folder in a way broom does
+// not take (folderOf). When broom is not certain, it is the folder as
+// broom read it before: "explicit", then "default", then /Applications,
+// without "env"; the uninstaller then never calls the application gone.
+func appDir(e env.Env, path string) (string, Certainty) {
+	sections, certainty := readConfig(path)
+
+	order := configSections
+	if certainty != Certain {
+		order = withoutEnv
 	}
 
-	return RealPath(e, cmp.Or(appdir("explicit"), appdir("default"), "/Applications"))
+	for _, name := range order {
+		if raw, has := sections[name][keyAppDir]; has {
+			dir, _ := folderOf(e, raw)
+
+			return dir, certainty
+		}
+	}
+
+	return RealPath(e, defaultAppDir), certainty
+}
+
+// readConfig reads the sections of config.json as Homebrew's
+// Config.from_json takes them: a section that is absent, and "explicit"
+// that is null or an empty list, and "env" that is an empty list, are
+// empty; "default" that is null is Homebrew's defaults alone. It also
+// says how sure that reading is (Certainty); the sections that are
+// objects are given even when it is not sure.
+func readConfig(path string) (map[string]map[string]json.RawMessage, Certainty) {
+	data, err := plist.ReadFollowing(path, maxFile)
+	if errors.Is(err, fs.ErrNotExist) {
+		// Homebrew asks config_path.exist?, which a link to nothing
+		// fails as well.
+		return nil, FromShell
+	}
+
+	var top map[string]json.RawMessage
+	if err != nil || !sameInRuby(data) || json.Unmarshal(data, &top) != nil || top == nil {
+		return nil, Unreadable
+	}
+
+	sections := make(map[string]map[string]json.RawMessage, len(configSections))
+	certainty := Certain
+
+	for _, name := range configSections {
+		raw, has := top[name]
+		if !has {
+			continue
+		}
+
+		values, sure := section(name, raw)
+		if values != nil {
+			sections[name] = values
+		}
+
+		// With "env" null, Homebrew reads the shell's HOMEBREW_CASK_OPTS,
+		// but an appdir of "explicit" still decides.
+		if _, decided := sections[sectionExplicit][keyAppDir]; sure == FromShell && decided {
+			sure = Certain
+		}
+
+		certainty = max(certainty, sure)
+	}
+
+	if !expandable(sections) {
+		certainty = Unreadable
+	}
+
+	return sections, certainty
+}
+
+// expandable reports whether Homebrew can expand every folder of the
+// sections (Config.canonicalize: Pathname#expand_path fails on a NUL,
+// and on "~name" for a user who does not exist, which broom cannot
+// tell, so every "~name" counts). The appdir that decides is left to
+// folderOf, which does not take such a folder: the record is then one
+// broom cannot judge anyway.
+func expandable(sections map[string]map[string]json.RawMessage) bool {
+	deciding := ""
+
+	for _, name := range configSections {
+		if _, has := sections[name][keyAppDir]; has {
+			deciding = name
+
+			break
+		}
+	}
+
+	for _, name := range configSections {
+		for _, key := range dirKeys {
+			var dir string
+			if (name == deciding && key == keyAppDir) || json.Unmarshal(sections[name][key], &dir) != nil {
+				continue
+			}
+
+			if strings.ContainsRune(dir, 0) || strings.HasPrefix(dir, "~") && dir != "~" && !strings.HasPrefix(dir, "~/") {
+				return false
+			}
+		}
+	}
+
+	return true
+}
+
+// section is one section of config.json as Homebrew takes it, and how
+// sure broom is of that: an object, whose folders are no lists
+// (Config.canonicalize fails on one); "explicit" null or an empty
+// list, and "env" an empty list, which are empty; "default" null,
+// which is Homebrew's defaults alone; "env" null, for which Homebrew
+// reads its own environment. Anything else fails Config.from_json.
+func section(name string, raw json.RawMessage) (map[string]json.RawMessage, Certainty) {
+	var (
+		values map[string]json.RawMessage
+		list   []json.RawMessage
+	)
+
+	if json.Unmarshal(raw, &values) == nil && values != nil {
+		for _, key := range dirKeys {
+			if strings.HasPrefix(string(values[key]), "[") {
+				return values, Unreadable
+			}
+		}
+
+		return values, Certain
+	}
+
+	empty := json.Unmarshal(raw, &list) == nil && list != nil && len(list) == 0
+
+	switch {
+	case string(raw) == jsonNull && name == sectionEnv:
+		return nil, FromShell
+	case string(raw) == jsonNull, empty && name != sectionDefault:
+		return nil, Certain
+	default:
+		return nil, Unreadable
+	}
+}
+
+// jsonNull is null in JSON, as a value of an object holds it.
+const jsonNull = "null"
+
+// surrogate is an escaped half of a surrogate pair, which Homebrew's
+// parser refuses and Go's replaces.
+var surrogate = regexp.MustCompile(`\\u[dD][89a-fA-F][0-9a-fA-F]{2}`)
+
+// sameInRuby reports whether Homebrew's JSON parser reads a text that
+// Go's reads the same way: it is valid UTF-8 (Ruby keeps invalid bytes,
+// Go replaces them), escapes no half of a surrogate pair, repeats no
+// key in an object, and is not nested deeper than Ruby goes (each of
+// which makes Ruby fail). A text Go cannot parse is Unmarshal's to
+// refuse.
+func sameInRuby(data []byte) bool {
+	if !utf8.Valid(data) || surrogate.Match(data) {
+		return false
+	}
+
+	ok, err := plainValue(json.NewDecoder(bytes.NewReader(data)), 0)
+
+	return ok || err != nil
+}
+
+// plainValue reads one value and reports whether it, and everything in
+// it, repeats no key and is nested no deeper than maxNesting.
+func plainValue(dec *json.Decoder, depth int) (bool, error) {
+	tok, err := dec.Token()
+	if err != nil {
+		return false, err
+	}
+
+	delim, ok := tok.(json.Delim)
+	if !ok {
+		return true, nil
+	}
+
+	if depth >= maxNesting {
+		return false, nil
+	}
+
+	keys := make(map[string]bool)
+
+	for dec.More() {
+		if delim == '{' {
+			tok, err := dec.Token()
+			if err != nil {
+				return false, err
+			}
+
+			key, _ := tok.(string)
+			if keys[key] {
+				return false, nil
+			}
+
+			keys[key] = true
+		}
+
+		if ok, err := plainValue(dec, depth+1); !ok || err != nil {
+			return ok, err
+		}
+	}
+
+	_, err = dec.Token() // the closing delimiter
+
+	return err == nil, err
+}
+
+// folderOf is a folder of config.json below the root of the
+// environment, when broom takes it. The folder decides nothing but
+// where to look for the application the cask names: it is not taken
+// when it is not a string, not absolute once a leading "~" is expanded
+// (Homebrew would make it absolute from the folder brew runs in, or
+// expand "~user"), has a ".." element, a character that does not
+// print, or is over the limit.
+func folderOf(e env.Env, raw json.RawMessage) (string, bool) {
+	var dir string
+	if json.Unmarshal(raw, &dir) != nil || len(dir) > maxDir ||
+		strings.ContainsFunc(dir, func(r rune) bool { return !unicode.IsPrint(r) }) ||
+		slices.Contains(strings.Split(dir, "/"), "..") {
+		return "", false
+	}
+
+	switch {
+	case dir == "~" || strings.HasPrefix(dir, "~/"):
+		return e.HomePath(dir[1:]), true
+	case filepath.IsAbs(dir):
+		return RealPath(e, dir), true
+	default: // relative, or "~user"
+		return "", false
+	}
 }
 
 // staged names the application bundles in the folder of the installed
@@ -548,7 +836,7 @@ func (r *Record) Targets(e env.Env) []Target {
 // Apps are the application bundles the definition puts into place,
 // absolute and below the root of the environment: which application a
 // cask belongs to. It reports false when the definition was not read,
-// or has an app stanza broom does not fully know.
+// or has an app stanza broom does not fully know or cannot place.
 func (r *Record) Apps(e env.Env) ([]string, bool) {
 	if !r.Read {
 		return nil, false
@@ -582,7 +870,9 @@ func appTarget(e env.Env, appdir string, args json.RawMessage) string {
 // is not an object of options, or a target that is not a name, is
 // passed over, and the stanza is not exact. A stanza without a name, a
 // name that does not end in .app and a path through ".." (as a whole
-// element: "0 A.D..app" is a name) place nothing.
+// element: "0 A.D..app" is a name) place nothing, and neither does one
+// that goes into an application folder broom does not know (an empty
+// appdir), which is not exact either.
 func target(e env.Env, appdir string, args json.RawMessage) (string, bool) {
 	var list []json.RawMessage
 	if json.Unmarshal(args, &list) != nil || len(list) == 0 {
@@ -619,6 +909,8 @@ func target(e env.Env, appdir string, args json.RawMessage) (string, bool) {
 	switch {
 	case strings.HasPrefix(name, "~/") || filepath.IsAbs(name):
 		path = RealPath(e, name)
+	case appdir == "":
+		return "", false
 	default:
 		path = filepath.Join(appdir, name)
 	}

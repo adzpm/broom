@@ -1504,6 +1504,7 @@ orphans_unread = "Leftovers of removed applications are not offered while {name}
 unreadable_folders = "Folders broom could not read"
 # A group of the leftovers of removed applications.
 cask_records = "Homebrew casks whose application is gone"
+cask_unsure = "Homebrew casks broom cannot judge"
 in_trash_now = "In the Trash now:"
 
 [data.uninstall]
@@ -1577,11 +1578,17 @@ cask_twice = "More than one Homebrew lists this application."
 cask_stuck = "You have no right to move this record."
 cask_others = "Another application of this cask stays installed."
 cask_env = "broom moves records only in Homebrew's standard places, and this one comes from HOMEBREW_PREFIX."
-cask_complete = "The complete way is {command}; once the application is gone, it needs --force."
+cask_complete = "The complete way is {command}, while the application is installed; what clears the record once it is gone is shown with the leftovers of removed applications."
 cask_installed = "Installed with Homebrew as the cask {token}."
 cask_excluded = "Homebrew's record of the cask {token} is excluded in the configuration, and stays."
 cask_gone = "Homebrew still lists the cask {token}; its application is gone."
 cask_clear = "{command} clears the record."
+cask_clear_more = "{command} removes the record, and also runs the cask's own uninstall steps against whatever of it is still on this Mac: {what}."
+cask_autoremove = "Unless HOMEBREW_NO_AUTOREMOVE is set, brew also removes the formulae that only the cask needed."
+cask_unsure = "Homebrew still lists the cask {token}; broom cannot tell whether its application is installed."
+cask_shell = "Homebrew keeps no folder for it that broom can read, and then takes the one HOMEBREW_CASK_OPTS names in the shell brew runs in, which broom cannot see."
+cask_odd_config = "Its config.json, where Homebrew keeps the folder of the application, is not one broom can read the way Homebrew does."
+cask_elsewhere = "Homebrew put it where broom does not look: outside /Applications and ~/Applications, in a folder inside them that broom does not list, or behind a link."
 # Why a record stays, in a word or two.
 left_to_brew = "left to Homebrew"
 # The parts of a cask broom does not remove. {stanza} is a word of
@@ -1590,6 +1597,7 @@ more_commands = "command links and shell completions"
 more_installer = "what an installer or a script put on the system"
 more_services = "background items"
 more_other = "what its {stanza} stanza installed"
+more_stops = "quitting or signalling the application wherever it runs"
 # Installer packages. {id} is the identifier of a package, as it is.
 pkg_installed = "Installed by the package {id}."
 pkg_receipt = "macOS's receipt of the package {id}."

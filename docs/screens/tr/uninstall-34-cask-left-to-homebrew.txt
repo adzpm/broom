@@ -9,14 +9,14 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Zed · dikkat · kaldırılmaz
   /sandbox/opt/homebrew/Caskroom/zed
   Bu klasörlerde saklanan ayarlar, oturumlar ve veriler onunla birlikte gider.
-  Eksiksiz yol brew uninstall --cask zed komutudur; uygulama gittikten sonra -
-  -force gerekir. broom, cask'ın yerleştirdiği diğer şeyleri kaldırmaz: komut
-  bağlantıları ve kabuk tamamlamaları.
+  Eksiksiz yol, uygulama kuruluyken brew uninstall --cask zed komutudur;
+  uygulama gittikten sonra kaydı neyin sildiği, kaldırılmış uygulamaların
+  artıkları arasında gösterilir. broom, cask'ın yerleştirdiği diğer şeyleri
+  kaldırmaz: komut bağlantıları ve kabuk tamamlamaları.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 11 MB   SEÇİLEN 3 / 4   filtre: caskroom (esc temizler)
 

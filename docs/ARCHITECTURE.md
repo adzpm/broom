@@ -1267,9 +1267,16 @@ removing its application) and this list both take their records from
 `homebrew.Records`. A record says what was read of it and, apart, what
 makes it uncertain: variations that change its artifacts, a receipt
 whose artifacts are broken, an `app` stanza of a shape broom does not
-fully know. The uninstaller takes any of these for an unread definition
-(its record stays); the list only needs to know which application a
-cask belongs to, and ignores them. The engine still opens the Caskroom
+fully know, or one that goes into an application folder broom does not
+take. The uninstaller takes any of these for an unread definition (its
+record stays); the list only needs to know which application a cask
+belongs to, and ignores them. Where a cask put its application is the
+`appdir` of its `config.json`, looked up as Homebrew's `cask/config.rb`
+does: `explicit`, then `env` (`HOMEBREW_CASK_OPTS` at installation),
+then `default` (`homebrew.appDir`). The record also says how certain
+that is (`homebrew.Certainty`): the uninstaller says that an
+application is gone, and prints `brew uninstall --cask --force`, only
+when it is certain (`survey.orphanCasks`). The engine still opens the Caskroom
 on its own, to move a record (`safedelete/caskroom.go`); the
 uninstaller's list of installed commands only lists the names in it.
 

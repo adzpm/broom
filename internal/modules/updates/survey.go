@@ -335,7 +335,8 @@ func shownPath(e env.Env, path string) string {
 
 // casksOf finds the casks that put an application into place: by the
 // app stanzas of their definitions, or, where a definition could not
-// be read, by the bundles staged in their records.
+// be read or its application folder is one broom does not take
+// (homebrew.Record.AppDir), by the bundles staged in their records.
 func casksOf(e env.Env, a App, records []*homebrew.Record) []*homebrew.Record {
 	var out []*homebrew.Record
 
@@ -343,7 +344,7 @@ func casksOf(e env.Env, a App, records []*homebrew.Record) []*homebrew.Record {
 		apps, _ := rec.Apps(e)
 
 		match := slices.ContainsFunc(apps, func(p string) bool { return strings.EqualFold(p, a.Path) })
-		if !match && !rec.Read {
+		if !match && (!rec.Read || rec.AppDir == "") {
 			match = slices.ContainsFunc(rec.Staged, func(n string) bool {
 				return strings.EqualFold(n, filepath.Base(a.Path))
 			})

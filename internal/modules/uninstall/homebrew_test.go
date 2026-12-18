@@ -36,7 +36,17 @@ type caskFixture struct {
 	receipt string
 	// app is the bundle the record links to from its version folder.
 	app string
+	// config is the content of config.json: by default what Homebrew
+	// writes without --appdir or HOMEBREW_CASK_OPTS, none when noConfig.
+	config string
 }
+
+// homebrewConfig is the config.json Homebrew writes for a cask installed
+// without --appdir or HOMEBREW_CASK_OPTS; noConfig asks for none.
+const (
+	homebrewConfig = `{"default":{"appdir":"/Applications"},"env":{},"explicit":{}}`
+	noConfig       = "none"
+)
 
 // artifactsReceipt is a receipt with the given uninstall_artifacts.
 func artifactsReceipt(artifacts string) string {
@@ -60,6 +70,11 @@ func writeCask(t *testing.T, e env.Env, c caskFixture) string {
 	if c.receipt != "" {
 		require.NoError(t, os.WriteFile(filepath.Join(record, ".metadata", "INSTALL_RECEIPT.json"),
 			[]byte(c.receipt), 0o644))
+	}
+
+	if c.config != noConfig {
+		require.NoError(t, os.WriteFile(filepath.Join(record, ".metadata", "config.json"),
+			[]byte(cmp.Or(c.config, homebrewConfig)), 0o644))
 	}
 
 	if c.app != "" {
@@ -162,8 +177,10 @@ func TestACaskThatDoesMoreLeavesItsRecordToHomebrew(t *testing.T) {
 
 			rec := r.find("/opt/homebrew/Caskroom/zed")
 			assert.Equal(t, "left to Homebrew", rec.Stays)
-			assert.Contains(t, rec.Note, "The complete way is brew uninstall --cask zed; "+
-				"once the application is gone, it needs --force.")
+			assert.Contains(t, rec.Note, "The complete way is brew uninstall --cask zed, while the application "+
+				"is installed; what clears the record once it is gone is shown with the leftovers of removed "+
+				"applications.")
+			assert.NotContains(t, rec.Note, "--force", "no advice to force anything while it is installed")
 			assert.Contains(t, rec.Note, "broom does not remove what else the cask put in place: ")
 			assert.NotContains(t, r.covers(zedID), "/opt/homebrew/Caskroom/zed", "nothing declares the record")
 			assert.Contains(t, r.covers(zedID), "Zed.app", "the application is still offered")
@@ -384,6 +401,13 @@ func TestTheTextsOfCasksCanBeTranslated(t *testing.T) {
 	zedCask(t, e, artifactsReceipt(`[{"app":["Zed.app"]},{"binary":["zed"]},{"uninstall":[{"launchctl":"x"}]},`+
 		`{"pkg":["x.pkg"]},{"font":["x.ttf"]}]`))
 	writeCask(t, e, caskFixture{token: "gone", receipt: artifactsReceipt(`[{"app":["Gone.app"]}]`)})
+	writeCask(t, e, caskFixture{token: "more", receipt: artifactsReceipt(
+		`[{"app":["More.app"]},{"uninstall":[{"quit":"x","launchctl":"x"}]},{"binary":["more"]},{"font":["x.ttf"]}]`)})
+	writeCask(t, e, caskFixture{token: "shell", receipt: artifactsReceipt(`[{"app":["Shell.app"]}]`), config: noConfig})
+	writeCask(t, e, caskFixture{token: "odd", receipt: artifactsReceipt(`[{"app":["Odd.app"]}]`), config: `[]`})
+	writeCask(t, e, caskFixture{
+		token: "away", receipt: artifactsReceipt(`[{"app":["Away.app"]}]`), config: `{"env":{"appdir":"/Volumes/X"}}`,
+	})
 
 	r := scan(t, e, &fake{})
 
@@ -392,6 +416,10 @@ func TestTheTextsOfCasksCanBeTranslated(t *testing.T) {
 			translatable(t, f.Note)
 			translatable(t, f.Stays)
 		}
+	}
+
+	for _, token := range []string{"gone", "more", "shell", "odd", "away"} {
+		assert.True(t, r.has("/opt/homebrew/Caskroom/"+token), token)
 	}
 
 	_, installed, found := strings.Cut(r.rules[zedID].Description, "Installed")

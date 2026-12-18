@@ -46,9 +46,14 @@ Caskroom of `/opt/homebrew`, `/usr/local` and `$HOMEBREW_PREFIX` (an
 absolute path of plain characters only, as for the uninstaller), and the
 cask data in Homebrew's cache (`~/Library/Caches/Homebrew`, or
 where `HOMEBREW_CACHE` and `brew.env` put it). A cask belongs to the
-application its `app` stanza puts into place; where broom cannot read
-the definition (one in Ruby, say), to the application named like a link
-Homebrew left in the record. `brew` may update itself when it
+application its `app` stanza puts into place, in the folder its
+`config.json` names as Homebrew reads it: the `--appdir` given at
+installation (`explicit`), then `HOMEBREW_CASK_OPTS` at installation
+(`env`), then the section `default`, then `/Applications` (see
+[Where the application of a cask is](UNINSTALL.md#where-the-application-of-a-cask-is)).
+Where broom cannot read the definition (one in Ruby, say) or that
+folder, it belongs to the application named like a link Homebrew left
+in the record. `brew` may update itself when it
 starts, and broom must not. So the answer is as fresh as Homebrew's last
 update: the list says the date of that data, and `brew update` refreshes
 it. When that data is more than a day old and offers nothing newer, the

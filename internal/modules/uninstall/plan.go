@@ -79,10 +79,12 @@ type item struct {
 	// receipt is set for what only the receipt of a package names: it
 	// is listed, and no rule ever declares it.
 	receipt bool
-	// cask is set for the record of a Homebrew cask whose application is
-	// gone: listed with the leftovers of removed applications, and left
-	// to Homebrew.
-	cask bool
+	// cask is set for the record of a Homebrew cask whose application
+	// broom did not find: listed with the leftovers of removed
+	// applications, and left to Homebrew. unsure is set when broom cannot
+	// tell whether that application is installed (survey.orphanCasks).
+	cask   bool
+	unsure bool
 }
 
 // note is the remark shown with the finding.

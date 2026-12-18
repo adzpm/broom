@@ -8,15 +8,15 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────
   Eltávolított alkalmazások maradékai · óvatosan · nem törlődik
   /sandbox/opt/homebrew/Caskroom/sketchbook
   Ha egy ilyen alkalmazás csak olyan helyen van telepítve, ahol a broom nem
   keres, elveszíti a beállításait és az adatait.
   A Homebrew még felsorolja a(z) sketchbook caskot; az alkalmazása már nincs
-  meg. A bejegyzést a brew uninstall --cask --force sketchbook törli.
+  meg. A bejegyzést a brew uninstall --cask --force sketchbook törli. Ha a
+  HOMEBREW_NO_AUTOREMOVE nincs beállítva, a brew azokat a formulákat is
+  eltávolítja, amelyekre csak ennek a casknak volt szüksége.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 0 bájt   KIJELÖLVE: 0 / 5   szűrő: caskroom (esc törli)
 
