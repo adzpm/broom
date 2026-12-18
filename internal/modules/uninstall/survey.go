@@ -3,6 +3,8 @@ package uninstall
 import (
 	"cmp"
 	"context"
+	"errors"
+	"io/fs"
 	"os"
 	"runtime"
 	"slices"
@@ -431,11 +433,25 @@ func (s *survey) findCopies() {
 		}
 
 		for _, path := range s.known[strings.ToLower(a.id)] {
+			if gone(path) {
+				continue
+			}
+
 			if !s.ix.listed(path) && !sameFile(path, a.path) && !s.keeps(a, path) {
 				a.copies = append(a.copies, path)
 			}
 		}
 	}
+}
+
+// gone reports whether a path Spotlight lists is no longer on disk: its
+// index can lag behind a deletion (rm -rf, another uninstaller), and a
+// copy that is gone keeps nothing. A path that is there but cannot be
+// read is not gone: it is still evidence of a copy.
+func gone(path string) bool {
+	_, err := os.Lstat(path)
+
+	return errors.Is(err, fs.ErrNotExist)
 }
 
 // sameFile reports whether two paths lead to the same bundle.

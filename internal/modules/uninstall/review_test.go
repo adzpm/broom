@@ -6,6 +6,7 @@ package uninstall
 
 import (
 	"context"
+	"os"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -157,7 +158,7 @@ func TestACopyOutsideTheApplicationsFoldersKeepsTheLeftovers(t *testing.T) {
 	labels := []string{"Application Support/com.example.editor", "Caches/com.example.editor.ShipIt", "Logs/Editor"}
 
 	r := scan(t, e, &fake{knownAt: map[string][]string{
-		"com.example.editor": {path, "/Users/test/Downloads/Editor.app"},
+		"com.example.editor": {path, e.HomePath("Downloads", "Editor.app")},
 	}})
 
 	require.NoError(t, r.verdict("Editor.app"), "the application itself goes")
@@ -166,7 +167,7 @@ func TestACopyOutsideTheApplicationsFoldersKeepsTheLeftovers(t *testing.T) {
 		f := r.find(label)
 
 		assert.Equal(t, "another copy is installed", f.Stays, label)
-		assert.Contains(t, f.Note, "Another copy of the application is at /Users/test/Downloads/Editor.app", label)
+		assert.Contains(t, f.Note, "Another copy of the application is at ~/Downloads/Editor.app", label)
 		require.Error(t, r.verdict(label), label)
 	}
 
@@ -182,6 +183,57 @@ func TestACopyOutsideTheApplicationsFoldersKeepsTheLeftovers(t *testing.T) {
 	for _, label := range labels {
 		require.NoError(t, r.verdict(label), label)
 	}
+}
+
+// Spotlight's index can lag behind a deletion: a copy removed with rm
+// -rf or by another uninstaller is still listed for a while. A listed
+// path that is not on disk is no copy, and keeps nothing; one that is
+// there but cannot be read still is one.
+func TestACopySpotlightListsAfterItWasDeletedKeepsNothing(t *testing.T) {
+	e := envtest.New(t)
+	path := editor(t, e)
+	leave(t, e, "Application Support/com.example.editor", "Caches/com.example.editor.ShipIt", "Logs/Editor")
+
+	labels := []string{"Application Support/com.example.editor", "Caches/com.example.editor.ShipIt", "Logs/Editor"}
+	deleted := e.HomePath("Downloads", "Editor.app")
+	f := &fake{knownAt: map[string][]string{"com.example.editor": {path, deleted}}}
+
+	r := scan(t, e, f)
+	for _, label := range labels {
+		require.Equal(t, "another copy is installed", r.find(label).Stays, "while the copy is there, %s stays", label)
+	}
+
+	require.NoError(t, os.RemoveAll(deleted))
+
+	r = scan(t, e, f)
+	for _, label := range labels {
+		found := r.find(label)
+
+		assert.Empty(t, found.Stays, label)
+		assert.NotContains(t, found.Note, "Another copy", label)
+		require.NoError(t, r.verdict(label), label)
+	}
+
+	t.Run("a copy that is there but cannot be read still keeps them", func(t *testing.T) {
+		if os.Geteuid() == 0 {
+			t.Skip("root reads everything")
+		}
+
+		closed := e.HomePath("Shared Disk")
+		there := filepath.Join(closed, "Editor.app")
+		require.NoError(t, os.MkdirAll(there, 0o755))
+		require.NoError(t, os.Chmod(closed, 0))
+		t.Cleanup(func() { _ = os.Chmod(closed, 0o755) })
+
+		// Made by hand above; nothing to make under a folder that
+		// cannot be read.
+		f := &fake{knownAt: map[string][]string{"com.example.editor": {path, there}}, materialized: true, root: e.Root}
+
+		r := scan(t, e, f)
+		for _, label := range labels {
+			assert.Equal(t, "another copy is installed", r.find(label).Stays, label)
+		}
+	})
 }
 
 // A switch in the configuration is written for an application, by the

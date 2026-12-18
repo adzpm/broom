@@ -480,7 +480,9 @@ no_other_copy() {
 	while IFS= read -r path; do
 		[ -n "$path" ] || continue
 		allowed=""
-		[ "$path" = "$app" ] && allowed=1
+		# The same bundle under another spelling of its path (the data
+		# volume's /System/Volumes/Data/...) is the same file.
+		{ [ "$path" = "$app" ] || [ "$path" -ef "$app" ]; } && allowed=1
 		case "$path" in "$TRASH"/*) allowed=1 ;; esac
 		for dir in "$@"; do
 			case "$path" in "$dir"/*) allowed=1 ;; esac
@@ -1501,7 +1503,7 @@ row() {
 	local re
 	re="^ +$1 +$(re_escape "$2")"
 	if [ $# -ge 3 ]; then re="$re +$(re_escape "$3")"; fi
-	re="$re +[0-9.]+ (B|kB|MB|GB)$"
+	re="$re +[0-9][0-9.,]* (B|kB|MB|GB|TB|PB|EB)$"
 	grep -qE -- "$re" "$UI"
 }
 re_escape() { printf '%s' "$1" | sed -e 's/[][\.*^$+?(){}|/]/\\&/g'; }
@@ -1540,6 +1542,18 @@ ui_down_to() {
 details_text() { awk '/^─/ { n++; next } /^▔/ { exit } n == 1' "$UI"; }
 details_changed() { [ "$(details_text)" != "$1" ]; }
 
+# CONFIRM_ROW: a row of the confirmation's list, as planList
+# (internal/ui/flow_view.go) draws it: the size (i18n.Bytes, from B to EB),
+# "≥ " before it when the entry could be read only in part, then "to
+# Trash" when it goes there, "in use" when an application that runs keeps
+# it, and the path (or the first line of a command). The fifth group is
+# what follows the marks.
+CONFIRM_ROW='^ +(≥ )?[0-9][0-9.,]* (B|kB|MB|GB|TB|PB|EB)  (to Trash  )?(in use  )?(.+)$'
+
+# confirm_heading: the count of the confirmation's heading ("CLEAN 3 ITEMS"
+# or "RESTORE 8 ITEMS"), empty when it has none.
+confirm_heading() { sed -nE 's/^ +(CLEAN|RESTORE) ([0-9]+) ITEMS? .*/\2/p' "$UI" | head -1; }
+
 # confirm_lists_only <count> <path...>: the confirmation in UI lists
 # exactly these paths, each once, and nothing else: count items, every
 # row of a size and a path one of them, and all of them shown.
@@ -1549,7 +1563,7 @@ confirm_lists_only() {
 	shows_re "^ +(CLEAN|RESTORE) $count ITEMS? " || fail "the confirmation is not for $count items ($SHOT)"
 	if shows "Showing "; then fail "the confirmation does not show all its entries at once ($SHOT)"; fi
 	while IFS= read -r line; do
-		path=$(printf '%s\n' "$line" | sed -nE 's/^ +[0-9.]+ (B|kB|MB|GB)  (to Trash  )?((~|\/).*)$/\3/p')
+		path=$(printf '%s\n' "$line" | sed -nE "s/$CONFIRM_ROW/\\5/p")
 		[ -n "$path" ] || continue
 		n=$((n + 1))
 		found=""
@@ -1560,7 +1574,7 @@ confirm_lists_only() {
 	done <"$UI"
 	[ "$n" -eq "$count" ] || fail "the confirmation lists $n entries, not $count ($SHOT)"
 	for p in "$@"; do
-		grep -qE -- "^ +[0-9.]+ (B|kB|MB|GB)  (to Trash  )?($(re_escape "$p")|$(re_escape "$(tilde "$p")"))$" "$UI" ||
+		grep -qE -- "^ +(≥ )?[0-9][0-9.,]* (B|kB|MB|GB|TB|PB|EB)  (to Trash  )?(in use  )?($(re_escape "$p")|$(re_escape "$(tilde "$p")"))$" "$UI" ||
 			fail "the confirmation does not list $p ($SHOT)"
 	done
 	ok "the confirmation lists exactly this script's $count entries"
@@ -1569,12 +1583,15 @@ confirm_lists_only() {
 
 # confirm_rows: every row of the confirmation shown, its path alone, one a
 # line, into $WORK/confirm-rows.txt; a list that scrolls is read to its
-# end with the arrow key, each step waiting for the list to move.
+# end with the arrow key, each step waiting for the list to move. Fails
+# unless it read as many entries as the heading says the clean takes.
 confirm_rows() {
-	local shown total
+	local shown total count read
+	count=$(confirm_heading)
+	[ -n "$count" ] || fail "the confirmation does not say how many items it cleans ($SHOT)"
 	: >"$WORK/confirm-rows.txt"
 	while :; do
-		sed -nE 's/^ +[0-9.]+ (B|kB|MB|GB)  (to Trash  )?((~|\/).*)$/\3/p' "$UI" >>"$WORK/confirm-rows.txt"
+		sed -nE "s/$CONFIRM_ROW/\\5/p" "$UI" >>"$WORK/confirm-rows.txt"
 		shown=$(sed -nE 's/^ +Showing [0-9]+ to ([0-9]+) of ([0-9]+)\..*/\1 \2/p' "$UI")
 		[ -n "$shown" ] || break
 		total=${shown#* }
@@ -1583,7 +1600,16 @@ confirm_rows() {
 		ui_wait "the list moved on" eval "! shows_re '^ +Showing [0-9]+ to ${shown% *} of $total\.'"
 	done
 	sort -u -o "$WORK/confirm-rows.txt" "$WORK/confirm-rows.txt"
-	echo "[$CASE] the confirmation lists $(wc -l <"$WORK/confirm-rows.txt" | tr -d ' ') entries"
+	read=$(wc -l <"$WORK/confirm-rows.txt" | tr -d ' ')
+	if [ "$read" -ne "$count" ]; then
+		echo "----- the heading -----" >&2
+		grep -E '^ +(CLEAN|RESTORE) [0-9]+ ITEMS? ' "$UI" >&2
+		echo "----- the $read entries read -----" >&2
+		cat "$WORK/confirm-rows.txt" >&2
+		echo "-----" >&2
+		fail "read $read entries of the confirmation, whose heading says $count: $(tr '\n' ';' <"$WORK/confirm-rows.txt") ($SHOT)"
+	fi
+	echo "[$CASE] the confirmation lists $read entries, all of the $count it cleans"
 }
 
 # ui_home_open <number> <title> <masthead>: from the home screen just

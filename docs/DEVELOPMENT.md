@@ -156,7 +156,10 @@ things back.
   confirmation lists only it, clean, then put it back on the Undo
   screen. Uninstall the App Management test application above through
   the screens, note how a refusal is shown, and put back what moved on
-  the Undo screen.
+  the Undo screen. Then, in Junk cleanup with what broom suggests
+  selected, press `c` and scroll the confirmation to its end with the
+  arrow keys (the counter "Showing … of …" must reach the total), and
+  decline it with `n`: nothing is removed.
 
 ## Releasing
 
