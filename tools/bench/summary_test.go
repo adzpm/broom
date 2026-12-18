@@ -83,7 +83,7 @@ type Sample struct {
 	Times  []float64 `json:"times"`
 	CPU    []float64 `json:"cpu"`    // user + system, seconds, per run
 	Memory []float64 `json:"memory"` // peak resident bytes, per run (hyperfine 2)
-	Failed int       `json:"failed"`
+	Failed int       `json:"exited_nonzero"`
 }
 
 // Stats sums up a sample.
@@ -193,10 +193,11 @@ func readSamples(in string) ([]*Sample, error) {
 		}
 
 		for _, r := range h.runs() {
+			// A run that ended with an error is counted and kept: Mole's
+			// purge exits 1 when, after its whole scan, it skipped a
+			// folder in use. Its time is that of the same work.
 			if r.exit != 0 {
 				s.Failed++
-
-				continue
 			}
 
 			s.Times = append(s.Times, r.wall)
@@ -431,7 +432,7 @@ func writeRows(b *strings.Builder, c Comparison, verdicts map[string]bool) {
 
 		failed := ""
 		if s.Failed > 0 {
-			failed = fmt.Sprintf(" (%d failed)", s.Failed)
+			failed = fmt.Sprintf(" (%d exit≠0)", s.Failed)
 		}
 
 		fmt.Fprintf(b, "| %s | %s | %d%s | %s | %s–%s | %s–%s | %s | %.0f MB | %s | %s |\n",

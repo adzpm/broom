@@ -92,6 +92,8 @@ ROUNDS_SCRIPT=${BENCH_ROUNDS_SCRIPT:-10}
 ROUNDS_SCRIPT_JUNK=${BENCH_ROUNDS_SCRIPT_JUNK:-5}
 REPS_STARTUP=${BENCH_REPS_STARTUP:-15}
 BROOM_VERSION=${BENCH_BROOM_VERSION:-0.2.0}
+# The release of Mole Homebrew must give; "any" takes whatever it gives.
+MOLE_EXPECTED=${BENCH_MOLE_VERSION:-1.77.0}
 
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_ANALYTICS=1
 export BROOM_LANG=en
@@ -108,6 +110,12 @@ now() { perl -MTime::HiRes=time -e 'printf "%.6f\n", time'; }
 # --- install, as a user does --------------------------------------------------
 
 say "installing Mole and hyperfine from Homebrew, broom from its tap"
+# A user's brew install updates Homebrew first; the runner's image holds
+# Homebrew's formulae as of the day it was built, so without this two
+# runners of one run can install two releases of Mole.
+t0=$(now)
+brew update >"$WORK/brew-update.txt" 2>&1 || { cat "$WORK/brew-update.txt"; fail "brew update"; }
+echo "brew_update_seconds=$(echo "$(now) - $t0" | bc)" >>"$WORK/install-times.txt"
 t0=$(now)
 brew install mole hyperfine >"$WORK/brew-install.txt" 2>&1 || { cat "$WORK/brew-install.txt"; fail "brew install mole hyperfine"; }
 t1=$(now)
@@ -121,6 +129,8 @@ HYPERFINE=$(command -v hyperfine) || fail "no hyperfine"
 	fail "the tap installed $("$BROOM" --version), not $BROOM_VERSION: set BENCH_BROOM_VERSION to what is measured"
 
 MOLE_VERSION=$("$MO" --version | awk '/^Mole version/ {print $3}')
+[ "$MOLE_EXPECTED" = any ] || [ "$MOLE_VERSION" = "$MOLE_EXPECTED" ] ||
+	fail "Homebrew installed Mole $MOLE_VERSION, not $MOLE_EXPECTED: set BENCH_MOLE_VERSION to what is measured"
 
 {
 	echo "runner_name=${RUNNER_NAME:-}"
@@ -136,6 +146,7 @@ MOLE_VERSION=$("$MO" --version | awk '/^Mole version/ {print $3}')
 	echo "brew=$(brew --version | head -1)"
 	echo "install_seconds_mole_and_hyperfine=$(echo "$t1 - $t0" | bc)"
 	echo "install_seconds_broom=$(echo "$t2 - $t1" | bc)"
+	cat "$WORK/install-times.txt"
 	echo "df=$(df -k "$HOME" | tail -1)"
 	echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 } >"$OUT/env.txt"

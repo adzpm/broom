@@ -22,6 +22,9 @@ on:
       runner:
         description: "Runner image label"
         default: macos-26
+      mole_version:
+        description: "The release of Mole Homebrew must install (any: whatever it installs)"
+        default: "1.77.0"
       rounds_warm:
         description: "Warm rounds (artifacts, disk usage)"
         default: "20"
@@ -87,6 +90,7 @@ jobs:
         env:
           BROOM_BENCH: on-a-disposable-runner
           BENCH_OUT: ${{ runner.temp }}/results/runner-${{ matrix.runner }}
+          BENCH_MOLE_VERSION: ${{ inputs.mole_version || '1.77.0' }}
           BENCH_ROUNDS_WARM: ${{ inputs.rounds_warm || '20' }}
           BENCH_ROUNDS_COLD: ${{ inputs.rounds_cold || '10' }}
           BENCH_ROUNDS_JUNK_WARM: ${{ inputs.rounds_junk_warm || '10' }}
