@@ -36,7 +36,8 @@ Hide
 Type "export D=$(mktemp -d /tmp/broom-demo.XXXXXX) && go build -tags demo -o $D/broom ./cmd/broom && sh scripts/sandbox.sh $D/sandbox >/dev/null && sh scripts/sandbox-more-junk.sh $D/sandbox >/dev/null && sh scripts/sandbox-containers.sh $D/sandbox >/dev/null && clear && BROOM_DEMO_PACE=55 BROOM_SANDBOX=$D/sandbox $D/broom"
 Enter
 Wait+Screen@180s /Application updates/
-Sleep 1.5s
+Wait+Screen@30s /163 GB free of 494 GB/
+Sleep 300ms
 Show
 
 # The home screen: every module in one list.
@@ -44,7 +45,7 @@ Sleep 1.8s
 
 # The junk cleanup: the scan, then every entry with its size.
 Enter
-Wait+Screen@30s /SELECTED/
+Wait+Screen@30s /3\.7 GB +SELECTED 24 OF/
 Sleep 600ms
 
 # Fold System junk and Browsers, open Developer, tick the device of
@@ -70,15 +71,19 @@ Sleep 400ms
 Down
 Sleep 400ms
 Space
-Sleep 1.2s
+Wait+Screen@10s /SELECTED 25 OF/
+Sleep 1s
 
 # The confirmation names what goes, then the clean and its result: the
-# freed space counts up, and stays on screen to be read.
+# freed space counts up for about two seconds, then stays on screen to
+# be read, about three seconds. Each screen is shown once its figures
+# have settled (the free space of the main screen counts up from zero
+# too).
 Type "c"
 Sleep 2.8s
 Type "y"
 Wait+Screen@30s /DONE/
-Sleep 2.5s
+Sleep 5.2s
 
 # Stills for the README, from the same sandbox, not in the GIF.
 Hide
