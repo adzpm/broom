@@ -88,6 +88,24 @@ func TestTheApplicationFolderIsReadAsHomebrewReadsIt(t *testing.T) {
 		"env null": {
 			`{"env":null,"default":{"appdir":"/Apps"},"explicit":{}}`, want{e.SysPath("Apps"), FromShell},
 		},
+		"env null, explicit without appdir": {
+			`{"env":null,"explicit":{"fontdir":"/Fonts"}}`, want{apps, FromShell},
+		},
+		// An appdir of explicit decides whatever the shell says.
+		"env null, explicit with appdir": {
+			`{"env":null,"default":{"appdir":"/Apps"},"explicit":{"appdir":"~/Applications"}}`, want{home, Certain},
+		},
+		// Homebrew expands every folder, and fails on what it cannot
+		// expand, wherever it is.
+		"a NUL in a folder of explicit": {
+			`{"env":{"appdir":"~/Applications"},"explicit":{"prefpanedir":"/x\u0000"}}`, want{apps, Unreadable},
+		},
+		"another user's home in an appdir that does not decide": {
+			`{"default":{"appdir":"~nosuchuser"},"env":{"appdir":"~/Applications"}}`, want{"", Unreadable},
+		},
+		"the home folder in another folder": {
+			`{"env":{"appdir":"~/Applications","fontdir":"~","qlplugindir":"~/Library/QuickLook"}}`, want{home, Certain},
+		},
 
 		// Homebrew fails to load the cask, or parses the file otherwise.
 		"a broken config.json":      {`{"env":{"appdir":"~/Applications"}`, want{apps, Unreadable}},

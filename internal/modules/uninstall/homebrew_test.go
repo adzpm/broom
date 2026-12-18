@@ -177,8 +177,10 @@ func TestACaskThatDoesMoreLeavesItsRecordToHomebrew(t *testing.T) {
 
 			rec := r.find("/opt/homebrew/Caskroom/zed")
 			assert.Equal(t, "left to Homebrew", rec.Stays)
-			assert.Contains(t, rec.Note, "The complete way is brew uninstall --cask zed; "+
-				"once the application is gone, it needs --force.")
+			assert.Contains(t, rec.Note, "The complete way is brew uninstall --cask zed, while the application "+
+				"is installed; what clears the record once it is gone is shown with the leftovers of removed "+
+				"applications.")
+			assert.NotContains(t, rec.Note, "--force", "no advice to force anything while it is installed")
 			assert.Contains(t, rec.Note, "broom does not remove what else the cask put in place: ")
 			assert.NotContains(t, r.covers(zedID), "/opt/homebrew/Caskroom/zed", "nothing declares the record")
 			assert.Contains(t, r.covers(zedID), "Zed.app", "the application is still offered")

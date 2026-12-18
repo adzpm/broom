@@ -610,10 +610,53 @@ func readConfig(path string) (map[string]map[string]json.RawMessage, Certainty) 
 			sections[name] = values
 		}
 
+		// With "env" null, Homebrew reads the shell's HOMEBREW_CASK_OPTS,
+		// but an appdir of "explicit" still decides.
+		if _, decided := sections[sectionExplicit][keyAppDir]; sure == FromShell && decided {
+			sure = Certain
+		}
+
 		certainty = max(certainty, sure)
 	}
 
+	if !expandable(sections) {
+		certainty = Unreadable
+	}
+
 	return sections, certainty
+}
+
+// expandable reports whether Homebrew can expand every folder of the
+// sections (Config.canonicalize: Pathname#expand_path fails on a NUL,
+// and on "~name" for a user who does not exist, which broom cannot
+// tell, so every "~name" counts). The appdir that decides is left to
+// folderOf, which does not take such a folder: the record is then one
+// broom cannot judge anyway.
+func expandable(sections map[string]map[string]json.RawMessage) bool {
+	deciding := ""
+
+	for _, name := range configSections {
+		if _, has := sections[name][keyAppDir]; has {
+			deciding = name
+
+			break
+		}
+	}
+
+	for _, name := range configSections {
+		for _, key := range dirKeys {
+			var dir string
+			if (name == deciding && key == keyAppDir) || json.Unmarshal(sections[name][key], &dir) != nil {
+				continue
+			}
+
+			if strings.ContainsRune(dir, 0) || strings.HasPrefix(dir, "~") && dir != "~" && !strings.HasPrefix(dir, "~/") {
+				return false
+			}
+		}
+	}
+
+	return true
 }
 
 // section is one section of config.json as Homebrew takes it, and how

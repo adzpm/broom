@@ -71,10 +71,12 @@ What broom does with the record of a cask:
   lists it, and `broom undo` brings all of it back, after which Homebrew
   lists it again.
 - Otherwise Homebrew's record stays, listed as `stays: left to
-  Homebrew` with the command that removes the cask completely, `brew
-  uninstall --cask <token>` (with `--force` once the application is
-  gone), and the reason. broom still offers the application and what it
-  left in your Library. The record stays when:
+  Homebrew` with the command that removes the cask completely while
+  the application is installed, `brew uninstall --cask <token>`, and the
+  reason. Once the application is gone, what clears the record is shown
+  under leftovers of removed applications (below). broom still offers
+  the application and what it left in your Library. The record stays
+  when:
   - the cask does more than put its application into place: it installs
     a package, registers a launch daemon, agent or login item, links a
     command or shell completions, runs a script or deletes files on
@@ -130,12 +132,14 @@ What broom lists and may move stays what is described above:
   record stays with Homebrew;
 - where broom cannot be certain where Homebrew looks, the folder is read
   as before, from `explicit` and `default` only. That is so when there is
-  no `config.json`, or its `env` is `null`: Homebrew then takes the
-  folder from `HOMEBREW_CASK_OPTS` in the shell `brew` runs in, which
-  broom cannot see. It is so too for a `config.json` Homebrew would not
-  load the cask with or would read otherwise than broom: one that is
-  broken, not a regular file, larger than broom reads, with a key twice,
-  or with a section of another type.
+  no `config.json`, or its `env` is `null` and `explicit` names no
+  application folder: Homebrew then takes the folder from
+  `HOMEBREW_CASK_OPTS` in the shell `brew` runs in, which broom cannot
+  see. It is so too for a `config.json` Homebrew would not load the cask
+  with or would read otherwise than broom: one that is broken, not a
+  regular file, larger than broom reads, with a key twice, with a
+  section of another type, or with a folder Homebrew cannot expand (a
+  NUL, or `~name` for another user, in any of its folders).
 
 ### When the application of a cask is not found
 
@@ -158,7 +162,10 @@ put its application into place: it runs the cask's own uninstall steps
 (quitting the application or sending it a signal, wherever it runs;
 unloading its launch jobs; removing the files of its packages; and the
 rest) against whatever of it is still on this Mac. The note then says
-so, in the words the details use for such a cask.
+so, in the words the details use for such a cask, always in the same
+order. The note also says that, unless `HOMEBREW_NO_AUTOREMOVE` is set,
+`brew uninstall` removes the formulae that only the cask needed
+(Homebrew's autoremove).
 
 Otherwise the record is listed apart, as one broom cannot judge:
 Homebrew lists the cask, broom cannot tell whether its application is

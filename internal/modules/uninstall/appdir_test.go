@@ -228,6 +228,11 @@ func TestAFolderBroomDoesNotTakeLeavesTheDefinitionUnread(t *testing.T) {
 // is more than its application. Otherwise the record is one broom
 // cannot judge: no command, and the reason.
 
+// autoremove is what the note adds to every brew uninstall it prints:
+// Homebrew's autoremove of the formulae nothing needs any more
+// (cmd/uninstall.rb, Cleanup.autoremove).
+const autoremove = "Unless HOMEBREW_NO_AUTOREMOVE is set, brew also removes the formulae that only the cask needed."
+
 // orphanNote is the note of the record of the cask viewer under the
 // leftovers of removed applications, and whether it is one broom
 // cannot judge.
@@ -269,7 +274,7 @@ func TestAGoneApplicationOfASimpleCaskGetsTheCommand(t *testing.T) {
 			note, unsure := orphanNote(t, scan(t, e, &fake{}))
 			assert.False(t, unsure)
 			assert.Equal(t, "Homebrew still lists the cask viewer; its application is gone. "+
-				"brew uninstall --cask --force viewer clears the record.", note)
+				"brew uninstall --cask --force viewer clears the record. "+autoremove, note)
 		})
 	}
 }
@@ -283,12 +288,10 @@ func TestAGoneApplicationOfACaskThatDoesMoreGetsTheCommandWithWhatItDoes(t *test
 	for name, c := range map[string]struct{ uninstall, also string }{
 		"quit": {`[{"uninstall":[{"quit":"com.example.viewer"}]},{"app":["Viewer.app"]}]`,
 			"quitting or signalling the application wherever it runs"},
-		// Two directives, so that the parts come in their order: the
-		// keys of one directive come in any.
 		"a launch job and a package": {
-			`[{"uninstall":[{"launchctl":"com.example.viewer.helper"},{"pkgutil":"com.example.viewer.pkg"}]},` +
+			`[{"uninstall":[{"launchctl":"com.example.viewer.helper","pkgutil":"com.example.viewer.pkg"}]},` +
 				`{"app":["Viewer.app"]}]`,
-			"background items, what an installer or a script put on the system",
+			"what an installer or a script put on the system, background items",
 		},
 		"a command": {`[{"app":["Viewer.app"]},{"binary":["viewer"]}]`, "command links and shell completions"},
 	} {
@@ -300,8 +303,33 @@ func TestAGoneApplicationOfACaskThatDoesMoreGetsTheCommandWithWhatItDoes(t *test
 			assert.False(t, unsure)
 			assert.Equal(t, "Homebrew still lists the cask viewer; its application is gone. "+
 				"brew uninstall --cask --force viewer removes the record, and also runs the cask's own uninstall "+
-				"steps against whatever of it is still on this Mac: "+c.also+".", note)
+				"steps against whatever of it is still on this Mac: "+c.also+". "+autoremove, note)
 		})
+	}
+}
+
+// Homebrew's API writes the directives of an uninstall stanza as one
+// object, whose keys come in no order: what the command also does comes
+// in one order all the same, that of the parts in the catalog, then
+// quitting and signalling.
+func TestWhatForceAlsoDoesComesInTheOrderOfTheCatalog(t *testing.T) {
+	e := envtest.New(t)
+	writeCask(t, e, caskFixture{token: "viewer", receipt: artifactsReceipt(
+		`[{"uninstall":[{"early_script":"x","launchctl":"x","quit":"x","signal":[["TERM","x"]],"login_item":"x",` +
+			`"kext":"x","script":"x","pkgutil":"x","delete":"x","trash":"x","rmdir":"x","on_upgrade":"x"}]},` +
+			`{"app":["Viewer.app"]},{"binary":["viewer"]},{"font":["x.ttf"]},{"prefpane":["x.prefPane"]}]`)})
+
+	const want = "Homebrew still lists the cask viewer; its application is gone. " +
+		"brew uninstall --cask --force viewer removes the record, and also runs the cask's own uninstall steps " +
+		"against whatever of it is still on this Mac: command links and shell completions, what an installer or " +
+		"a script put on the system, background items, what its font stanza installed, what its prefpane stanza " +
+		"installed, what its uninstall_on_upgrade stanza installed, quitting or signalling the application " +
+		"wherever it runs. " + autoremove
+
+	for range 20 {
+		note, unsure := orphanNote(t, scan(t, e, &fake{}))
+		assert.False(t, unsure)
+		assert.Equal(t, want, note)
 	}
 }
 
@@ -376,8 +404,8 @@ func TestARecordWhoseApplicationIsWhereBroomDoesNotLookIsNotJudged(t *testing.T)
 			note, unsure := orphanNote(t, scan(t, e, &fake{}))
 			assert.True(t, unsure)
 			assert.Equal(t, "Homebrew still lists the cask viewer; broom cannot tell whether its application is "+
-				"installed. Homebrew put it outside /Applications and ~/Applications, or behind a link, where "+
-				"broom does not look.", note)
+				"installed. Homebrew put it where broom does not look: outside /Applications and ~/Applications, "+
+				"in a folder inside them that broom does not list, or behind a link.", note)
 		})
 	}
 }

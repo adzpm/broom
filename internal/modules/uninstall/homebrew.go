@@ -173,9 +173,29 @@ func newCask(e env.Env, r *homebrew.Record) *cask {
 			slices.ContainsFunc(r.Targets(e), func(t homebrew.Target) bool { return t.Path == "" })
 	}
 
-	c.more = compactStrings(c.more)
+	c.more = inOrder(compactStrings(c.more))
 
 	return c
+}
+
+// inOrder puts what else a cask does in one order, that of the parts in
+// the catalog and then the stanzas by name, so that a text listing them
+// is the same on every scan: the stanzas and directives of a definition
+// come as the keys of JSON objects, which have none.
+func inOrder(more []string) []string {
+	rank := func(part string) int {
+		if i := slices.Index([]string{moreCommands, moreInstaller, moreServices}, part); i >= 0 {
+			return i
+		}
+
+		return 3 //nolint:mnd // after the three parts above
+	}
+
+	slices.SortStableFunc(more, func(a, b string) int {
+		return cmp.Or(cmp.Compare(rank(a), rank(b)), cmp.Compare(a, b))
+	})
+
+	return more
 }
 
 // decodes reports whether a value, when there is one, decodes into v.
@@ -508,7 +528,7 @@ func (s *survey) caskItem(a *app, c *cask) item {
 	}
 
 	it.state, it.stays, it.why = stateKept, leftToBrew, ""
-	it.hold = "The complete way is " + c.command(false) + "; once the application is gone, it needs --force. " + why
+	it.hold = strings.ReplaceAll(caskComplete, "{command}", c.command(false)) + " " + why
 
 	return it
 }
@@ -535,8 +555,14 @@ const (
 		"HOMEBREW_CASK_OPTS names in the shell brew runs in, which broom cannot see."
 	caskOddCfg = "Its config.json, where Homebrew keeps the folder of the application, " +
 		"is not one broom can read the way Homebrew does."
-	caskElsewise = "Homebrew put it outside /Applications and ~/Applications, or behind a link, " +
-		"where broom does not look."
+	caskElsewise = "Homebrew put it where broom does not look: outside /Applications and ~/Applications, " +
+		"in a folder inside them that broom does not list, or behind a link."
+	caskAutoremove = "Unless HOMEBREW_NO_AUTOREMOVE is set, brew also removes the formulae that only the cask needed."
+	// caskComplete is said of a record that stays while its application
+	// is installed: what clears it once the application is gone is the
+	// leftovers' to say, by the rule of orphanCasks.
+	caskComplete = "The complete way is {command}, while the application is installed; what clears the record " +
+		"once it is gone is shown with the leftovers of removed applications."
 )
 
 // orphanCasks are the records of casks whose application broom did not
@@ -584,6 +610,8 @@ func (s *survey) orphanCasks() []item {
 			if also := c.alsoDoes(); also != "" {
 				it.hold = strings.NewReplacer("{command}", c.command(true), "{what}", also).Replace(caskClearMore)
 			}
+
+			it.hold += " " + caskAutoremove
 		}
 
 		items = append(items, it)

@@ -9,14 +9,14 @@
 
 
 
-
 ────────────────────────────────────────────────────────────────────────────────
   Zed · caution · not removed
   /sandbox/opt/homebrew/Caskroom/zed
   Settings, sign-ins and data stored in these folders go with it.
-  The complete way is brew uninstall --cask zed; once the application is gone,
-  it needs --force. broom does not remove what else the cask put in place:
-  command links and shell completions.
+  The complete way is brew uninstall --cask zed, while the application is
+  installed; what clears the record once it is gone is shown with the
+  leftovers of removed applications. broom does not remove what else the cask
+  put in place: command links and shell completions.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 11 MB   SELECTED 3 OF 4   filter: caskroom (esc clears)
 

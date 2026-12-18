@@ -7,16 +7,16 @@
 
 
 
-
-
 ────────────────────────────────────────────────────────────────────────────────
   Zed · óvatosan · nem törlődik
   /sandbox/opt/homebrew/Caskroom/zed
   Az ezekben a mappákban tárolt beállítások, bejelentkezések és adatok vele
   együtt eltűnnek.
-  A teljes eltávolítás módja: brew uninstall --cask zed; ha az alkalmazás már
-  nincs meg, --force kell hozzá. A broom nem távolítja el, amit a cask még a
-  helyére tett: parancshivatkozások és shell-kiegészítések.
+  A teljes eltávolítás módja: brew uninstall --cask zed, amíg az alkalmazás
+  telepítve van; hogy mi törli a bejegyzést, ha az alkalmazás már nincs meg,
+  az eltávolított alkalmazások maradványainál látható. A broom nem távolítja
+  el, amit a cask még a helyére tett: parancshivatkozások és shell-
+  kiegészítések.
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
    ≈ 11 MB   KIJELÖLVE: 3 / 4   szűrő: caskroom (esc törli)
 
