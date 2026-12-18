@@ -460,16 +460,32 @@ func (s *survey) recordExcluded(c *cask) string {
 	return " Homebrew's record of the cask " + c.token + " is excluded in the configuration, and stays."
 }
 
-// installedApp reports whether an application of a cask is there:
-// on disk, or in the list under another spelling.
+// installedApp reports whether an application of a cask may be
+// installed: on disk where the cask put it, or in the list under
+// another spelling, or under its name anywhere in the list (in either
+// Unicode form and any letter case). The last is an application moved
+// by hand from where Homebrew put it, or put somewhere else by a
+// Homebrew whose application folder broom read otherwise, or another
+// copy of the same name: broom cannot tell them apart, and none of them
+// is an application that is gone.
 func (s *survey) installedApp(path string) bool {
-	return exists(path) || slices.ContainsFunc(s.apps, func(a *app) bool { return samePath(a.path, path) })
+	name := filepath.Base(path)
+
+	return exists(path) || slices.ContainsFunc(s.apps, func(a *app) bool {
+		return samePath(a.path, path) || samePath(filepath.Base(a.path), name)
+	})
 }
 
 // orphanCasks are the records of casks whose application is gone:
 // Homebrew still lists them. They are shown with the command that
 // clears them, and stay: what else such a cask put in place is
-// Homebrew's to undo.
+// Homebrew's to undo. That command, brew uninstall --cask --force,
+// removes whatever is left where the cask put its application, so a
+// record is one only when the definition was read, names where its
+// applications went, and none of them is installed (installedApp):
+// not where the cask put it, and not under its name anywhere in
+// /Applications, ~/Applications and the folders inside them. A record
+// broom is in doubt about is not listed, and stays.
 func (s *survey) orphanCasks() []item {
 	var items []item
 

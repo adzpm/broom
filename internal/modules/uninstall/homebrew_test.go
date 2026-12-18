@@ -36,6 +36,8 @@ type caskFixture struct {
 	receipt string
 	// app is the bundle the record links to from its version folder.
 	app string
+	// config is the content of config.json; none when empty.
+	config string
 }
 
 // artifactsReceipt is a receipt with the given uninstall_artifacts.
@@ -60,6 +62,10 @@ func writeCask(t *testing.T, e env.Env, c caskFixture) string {
 	if c.receipt != "" {
 		require.NoError(t, os.WriteFile(filepath.Join(record, ".metadata", "INSTALL_RECEIPT.json"),
 			[]byte(c.receipt), 0o644))
+	}
+
+	if c.config != "" {
+		require.NoError(t, os.WriteFile(filepath.Join(record, ".metadata", "config.json"), []byte(c.config), 0o644))
 	}
 
 	if c.app != "" {

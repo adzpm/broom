@@ -62,6 +62,27 @@ record is there: the folder `<prefix>/Caskroom/<token>`, which holds
 `/usr/local` and of `$HOMEBREW_PREFIX`, and the definition Homebrew keeps
 there of what uninstalling the cask does. It runs no `brew` command.
 
+Where a cask put its application is read as Homebrew reads it
+(`cask/config.rb`), from the record's `.metadata/config.json`: the
+`appdir` given to `brew install --cask` (`explicit`), otherwise the one
+of `HOMEBREW_CASK_OPTS` when the cask was installed (`env`, most often
+`--appdir=~/Applications`), otherwise the default (`/Applications`),
+with `~` for your home folder. That folder is used only to find the
+application the cask names in it; what broom lists and may move stays
+what is described above:
+
+- a cask installed into `~/Applications` (or a folder inside either
+  Applications folder) is its application's there, and goes whole with
+  it like any other;
+- a cask installed into a folder broom does not list (another volume)
+  is matched to its application there only to know that the application
+  is not gone: nothing there is listed, and its record is not offered;
+- a folder that is not an absolute path (after `~`), has a `..` in it
+  or a character that does not print leaves the definition unread: the
+  record stays with Homebrew;
+- a `config.json` that is missing, broken or has a section that is not
+  an object is read as broom read it before, without `HOMEBREW_CASK_OPTS`.
+
 - A cask that is its application and nothing else (no `uninstall`
   stanza beyond quitting the application, no `pkg`, no `binary`, no
   script) is removed whole: the application, what it left in your
@@ -99,7 +120,12 @@ there of what uninstalling the cask does. It runs no `brew` command.
 - A record whose application is gone (dragged to the Trash by hand) is
   what makes Homebrew list a cask that is not there. It is shown under
   leftovers of removed applications (`o`) with the command that clears
-  it, `brew uninstall --cask --force <token>`, and stays.
+  it, `brew uninstall --cask --force <token>`, and stays. broom prints
+  that command only when it read the definition and none of the cask's
+  applications is there: not where the cask put it, and none of the
+  same name anywhere in `/Applications`, `~/Applications` and the
+  folders inside them (an application moved there by hand is still
+  installed). A record broom is in doubt about is not listed, and stays.
 
 The list of applications says which of these it is: that the record
 goes with the application, that the cask put more in place (with the
