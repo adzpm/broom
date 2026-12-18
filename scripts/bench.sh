@@ -278,6 +278,8 @@ keep broom-junk.json "$BROOM" scan --json
 keep broom-junk.txt "$BROOM" scan
 keep mole-clean.txt mo_user clean --dry-run
 cp "$HOME/.config/mole/clean-list.txt" "$F/mole-clean-list.txt"
+# Where Mole's time goes: its --debug prints the time of each step (PERF lines).
+keep mole-clean-debug.txt mo_user clean --dry-run --debug
 keep mole-clean-sudo.txt "$MO" clean --dry-run
 cp "$HOME/.config/mole/clean-list.txt" "$F/mole-clean-list-sudo.txt"
 keep broom-artifacts.json "$BROOM" scan --module artifacts --json
@@ -286,6 +288,7 @@ mv "$CFG" "$CFG.aside"
 keep broom-artifacts-home.json "$BROOM" scan --module artifacts --json
 restore
 keep mole-purge.txt mo_user purge --dry-run
+keep mole-purge-debug.txt mo_user purge --dry-run --debug
 keep broom-uninstall.json "$BROOM" scan --module uninstall --json
 keep broom-uninstall.txt "$BROOM" scan --module uninstall
 keep mole-uninstall-list.json mo_user uninstall --list

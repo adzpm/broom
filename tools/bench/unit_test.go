@@ -60,7 +60,7 @@ func TestWriteHomeSmall(t *testing.T) {
 
 	var files int
 
-	err = filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
+	err = filepath.WalkDir(root, func(_ string, d fs.DirEntry, err error) error {
 		if err == nil && !d.IsDir() {
 			files++
 		}
@@ -86,6 +86,7 @@ func TestWriteHomeSmall(t *testing.T) {
 
 		if it.Kind == "original" {
 			orig = it.Path
+
 			continue
 		}
 
@@ -98,7 +99,9 @@ func TestWriteHomeSmall(t *testing.T) {
 
 	info, err := os.Stat(a)
 	require.NoError(t, err)
-	assert.WithinDuration(t, time.Date(2027, 1, 12, 0, 0, 0, 0, time.UTC).Add(-500*24*time.Hour), info.ModTime(), 25*time.Hour)
+
+	day := time.Date(2027, 1, 12, 0, 0, 0, 0, time.UTC)
+	assert.WithinDuration(t, day.Add(-500*24*time.Hour), info.ModTime(), 25*time.Hour)
 
 	_, err = writeHome(home, apps, DefaultSeed, 0.0005, 0.002, time.Now(), false)
 	require.Error(t, err, "the second time, the items are there and it refuses")
@@ -109,17 +112,21 @@ func TestMoleLines(t *testing.T) {
 		format, line, path string
 		size               int64
 	}{
-		{"mole-list", "/Users/runner/Library/Caches/GeoServices  # 57.9MB", "/Users/runner/Library/Caches/GeoServices", 57_900_000},
+		{"mole-list", "/Users/runner/Library/Caches/GeoServices  # 57.9MB",
+			"/Users/runner/Library/Caches/GeoServices", 57_900_000},
 		{"mole-list", "/Users/runner/Library/Caches/Yarn  # 0B", "/Users/runner/Library/Caches/Yarn", 0},
 		{"mole-list", "/Users/runner/Library/Caches/x  # size unknown, 3 items", "/Users/runner/Library/Caches/x", -1},
-		{"mole-dry", "✓ [DRY RUN] ~/Projects/shop-web/node_modules, 260.3MB", "/Users/runner/Projects/shop-web/node_modules", 260_300_000},
-		{"mole-paths", "  ✓ ~/Library/Caches/com.lumensoft.LumenNotes · 40.1MB", "/Users/runner/Library/Caches/com.lumensoft.LumenNotes", 40_100_000},
+		{"mole-dry", "✓ [DRY RUN] ~/Projects/shop-web/node_modules, 260.3MB",
+			"/Users/runner/Projects/shop-web/node_modules", 260_300_000},
+		{"mole-paths", "  ✓ ~/Library/Caches/com.lumensoft.LumenNotes · 40.1MB",
+			"/Users/runner/Library/Caches/com.lumensoft.LumenNotes", 40_100_000},
 		{"mole-paths", "  ✓ /Applications/Lumen Notes.app, 180.2MB", "/Applications/Lumen Notes.app", 180_200_000},
 		{"mole-paths", "  ● Quarry-3.2.dmg   180.0MB | Downloads", "", 0},
 	} {
 		p, size, ok := moleLine(c.format, c.line, "/Users/runner")
 		if c.path == "" {
 			assert.False(t, ok && strings.HasPrefix(p, "/"), c.line)
+
 			continue
 		}
 

@@ -1,6 +1,7 @@
 package bench
 
 import (
+	"context"
 	"encoding/binary"
 	"encoding/json"
 	"errors"
@@ -8,6 +9,7 @@ import (
 	"fmt"
 	"hash/fnv"
 	"io/fs"
+	"maps"
 	"math"
 	"math/rand/v2"
 	"os"
@@ -96,7 +98,7 @@ func homeMain(args []string) error {
 	}
 
 	if *home == "" || *apps == "" || *manifest == "" || fl.NArg() != 0 {
-		return errors.New("usage: bench home --home <dir> --apps <dir> --manifest <file> [--seed n] [--scale f]")
+		return errUsage
 	}
 
 	m, err := writeHome(*home, *apps, *seed, *scale, *count, time.Now(), true)
@@ -129,10 +131,11 @@ func writeHome(home, apps string, seed uint64, scale, count float64, now time.Ti
 
 		path := expand(s.path, home, apps)
 		if _, err := os.Lstat(path); err == nil {
-			return nil, fmt.Errorf("already there, refusing to add to it: %s", path)
+			return nil, fmt.Errorf("%w: %s", errExists, path)
 		}
 
-		r := rand.New(rand.NewPCG(seed, uint64(i)+1)) //nolint:gosec // data, not secrets
+		r := rand.New(rand.NewPCG(seed, uint64(i)+1))
+
 		item, err := w.item(r, s, path, files, int64(s.mb*scale*1e6), ref)
 		if err != nil {
 			return nil, err
@@ -219,6 +222,7 @@ func (w *writer) write(path string, size int64, key uint64) error {
 
 		if err != nil {
 			_ = f.Close()
+
 			return err
 		}
 
@@ -240,13 +244,7 @@ func keyOf(s string) uint64 {
 func (w *writer) item(r *rand.Rand, s spec, root string, files int, bytes int64, ref time.Time) (Item, error) {
 	it := Item{Group: s.group, Kind: s.kind, Path: root, AgeMin: s.ageMin, AgeMax: s.ageMax}
 
-	fixedNames := slices.Sorted(func(yield func(string) bool) {
-		for k := range s.fixed {
-			if !yield(k) {
-				return
-			}
-		}
-	})
+	fixedNames := slices.Sorted(maps.Keys(s.fixed))
 
 	var names []string
 	if s.shape != nil {
@@ -255,68 +253,71 @@ func (w *writer) item(r *rand.Rand, s spec, root string, files int, bytes int64,
 
 	sizes := spread(r, len(names), bytes)
 
-	write := func(rel string, size int64, content string) error {
-		p := root
-		if rel != "" {
-			p = filepath.Join(root, rel)
-		}
-
-		var err error
-		if content != "" {
-			err = writeText(p, content)
-			size = int64(len(content))
-		} else {
-			key := keyOf(p)
-			if s.same != "" {
-				key = keyOf(s.same)
-			}
-
-			err = w.write(p, size, key)
-		}
-
+	for _, name := range fixedNames {
+		n, err := w.file(r, s, filepath.Join(root, name), 0, s.fixed[name], ref)
 		if err != nil {
-			return err
-		}
-
-		age := s.ageMin
-		if s.ageMax > s.ageMin {
-			age += r.IntN(s.ageMax - s.ageMin + 1)
-		}
-
-		t := ref.Add(-time.Duration(age)*24*time.Hour - time.Duration(r.IntN(86400))*time.Second)
-		if t.After(time.Now()) {
-			t = time.Now().Add(-time.Minute)
-		}
-
-		if err := os.Chtimes(p, t, t); err != nil {
-			return err
-		}
-
-		if s.opened {
-			if err := setOpened(p, t); err != nil {
-				return err
-			}
+			return it, err
 		}
 
 		it.Files++
-		it.Bytes += size
-
-		return nil
-	}
-
-	for _, name := range fixedNames {
-		if err := write(name, 0, s.fixed[name]); err != nil {
-			return it, err
-		}
+		it.Bytes += n
 	}
 
 	for i, name := range names {
-		if err := write(name, sizes[i], ""); err != nil {
+		n, err := w.file(r, s, filepath.Join(root, name), sizes[i], "", ref)
+		if err != nil {
 			return it, err
 		}
+
+		it.Files++
+		it.Bytes += n
 	}
 
 	return it, nil
+}
+
+// file writes one file of a row: the content given, or size bytes of the
+// pool; then its dates, and the record of its opening if the row has them.
+func (w *writer) file(r *rand.Rand, s spec, p string, size int64, content string, ref time.Time) (int64, error) {
+	var err error
+
+	if content != "" {
+		err = writeText(p, content)
+		size = int64(len(content))
+	} else {
+		key := keyOf(p)
+		if s.same != "" {
+			key = keyOf(s.same)
+		}
+
+		err = w.write(p, size, key)
+	}
+
+	if err != nil {
+		return 0, err
+	}
+
+	age := s.ageMin
+	if s.ageMax > s.ageMin {
+		age += r.IntN(s.ageMax - s.ageMin + 1)
+	}
+
+	t := ref.Add(-time.Duration(age)*24*time.Hour - time.Duration(r.IntN(86400))*time.Second)
+	if t.After(time.Now()) {
+		t = time.Now().Add(-time.Minute)
+	}
+
+	if err := os.Chtimes(p, t, t); err != nil {
+		return 0, err
+	}
+
+	if s.opened {
+		if err := setOpened(p, t); err != nil {
+			return 0, err
+		}
+	}
+
+	return size, nil
 }
 
 func writeText(path, content string) error {
@@ -331,6 +332,7 @@ func writeText(path, content string) error {
 
 	if _, err := f.WriteString(content); err != nil {
 		_ = f.Close()
+
 		return err
 	}
 
@@ -467,8 +469,9 @@ func gitProjects(home string, ref time.Time) error {
 			{"add", "-A"},
 			{"-c", "user.name=bench", "-c", "user.email=bench@example.invalid", "commit", "-q", "-m", "sources"},
 		} {
-			cmd := exec.Command("git", args...)
+			cmd := exec.CommandContext(context.Background(), "git", args...)
 			cmd.Dir = dir
+
 			cmd.Env = append(os.Environ(), "GIT_AUTHOR_DATE="+date, "GIT_COMMITTER_DATE="+date)
 
 			if out, err := cmd.CombinedOutput(); err != nil {

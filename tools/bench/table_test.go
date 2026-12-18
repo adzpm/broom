@@ -2,8 +2,11 @@ package bench
 
 import (
 	"fmt"
+	"io"
 	"math/rand/v2"
 	"path"
+	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -65,6 +68,7 @@ func tree(fanout, perDir int, exts ...string) shape {
 		names := make([]string, n)
 		for i := range names {
 			k := i/perDir + 1 // files lie in folders, not in the item's own
+
 			var parts []string
 
 			for k > 0 && fanout > 1 {
@@ -135,6 +139,7 @@ func nodeModules() shape {
 			}
 
 			files := 10 + r.IntN(40)
+
 			names = append(names, name+"/package.json", name+"/README.md", name+"/LICENSE")
 
 			for f := 3; f < files && len(names) < n; f++ {
@@ -158,8 +163,8 @@ func sitePackages() shape {
 			base := "lib/python3.13/site-packages/"
 			names = append(names,
 				base+name+"/__init__.py",
-				base+name+"-1."+fmt.Sprint(pkg%10)+".0.dist-info/METADATA",
-				base+name+"-1."+fmt.Sprint(pkg%10)+".0.dist-info/RECORD")
+				base+name+"-1."+strconv.Itoa(pkg%10)+".0.dist-info/METADATA",
+				base+name+"-1."+strconv.Itoa(pkg%10)+".0.dist-info/RECORD")
 
 			files := 8 + r.IntN(50)
 			for f := 3; f < files && len(names) < n; f++ {
@@ -175,7 +180,8 @@ func sitePackages() shape {
 	}
 }
 
-const cachedirTag = "Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.\n"
+const cachedirTag = "Signature: 8a477f597d28d172789f06886806bc55\n" +
+	"# This file is a cache directory tag created by cargo.\n"
 
 // The projects below ~/Projects: kind, name, age in days, and the size of
 // their build folders.
@@ -222,6 +228,7 @@ func projectSpecs() []spec {
 
 	for _, p := range projects {
 		dir := "~/Projects/" + p.name
+
 		ageMin, ageMax := p.age, p.age+30
 		if p.age < 7 {
 			ageMax = p.age // a project worked on this week is all recent
@@ -230,33 +237,36 @@ func projectSpecs() []spec {
 		src := spec{group: "project", kind: "project source", path: dir, files: 120, mb: 3,
 			ageMin: ageMin, ageMax: ageMax, fixed: map[string]string{"README.md": "# " + p.name + "\n"}}
 
-		add := func(g, kind, sub string, files int, mb float64, sh shape, fixed map[string]string) {
-			specs = append(specs, spec{group: g, kind: kind, path: dir + "/" + sub, files: files, mb: mb,
+		add := func(kind, sub string, files int, mb float64, sh shape, fixed map[string]string) {
+			specs = append(specs, spec{group: "artifact", kind: kind, path: dir + "/" + sub, files: files, mb: mb,
 				shape: sh, ageMin: ageMin, ageMax: ageMax, fixed: fixed})
 		}
 
 		switch p.kind {
 		case "node", "next":
-			src.fixed["package.json"] = fmt.Sprintf("{\n  \"name\": %q,\n  \"private\": true,\n  \"version\": \"1.0.0\"\n}\n", p.name)
+			src.fixed["package.json"] = fmt.Sprintf("{\n  \"name\": %q,\n  \"private\": true,\n  \"version\": \"1.0.0\"\n}\n",
+				p.name)
 			src.fixed[".gitignore"] = "node_modules/\ndist/\n.next/\ncoverage/\n"
 			src.shape = tree(6, 12, ".ts", ".tsx", ".css", ".json")
 			specs = append(specs, src)
-			add("artifact", "node_modules", "node_modules", p.files, p.mb, nodeModules(), nil)
+
+			add("node_modules", "node_modules", p.files, p.mb, nodeModules(), nil)
 
 			if p.kind == "next" {
-				add("artifact", ".next", ".next", p.files/8, p.mb/4, split(
+				add(".next", ".next", p.files/8, p.mb/4, split(
 					part{"cache/webpack/client-production", 0.6, hashed(0, ".pack")},
 					part{"server/app", 0.2, tree(4, 10, ".js", ".js.nft.json")},
 					part{"static/chunks", 0.2, hashed(0, ".js")}), nil)
 			} else {
-				add("artifact", "dist", "dist", 60, p.mb/20, tree(3, 20, ".js", ".js.map", ".css"), nil)
+				add("dist", "dist", 60, p.mb/20, tree(3, 20, ".js", ".js.map", ".css"), nil)
 			}
 		case "rust":
 			src.fixed["Cargo.toml"] = fmt.Sprintf("[package]\nname = %q\nversion = \"0.1.0\"\nedition = \"2024\"\n", p.name)
 			src.fixed[".gitignore"] = "/target\n"
 			src.shape = tree(4, 15, ".rs")
 			specs = append(specs, src)
-			add("artifact", "target", "target", p.files, p.mb, split(
+
+			add("target", "target", p.files, p.mb, split(
 				part{"debug/deps", 0.45, flat("lib%05d.rlib")},
 				part{"debug/build", 0.15, tree(8, 6, ".o", ".rs", "")},
 				part{"debug/.fingerprint", 0.2, tree(10, 4, ".json", "")},
@@ -267,17 +277,20 @@ func projectSpecs() []spec {
 			src.fixed[".gitignore"] = ".venv/\n__pycache__/\n.pytest_cache/\n"
 			src.shape = tree(4, 10, ".py")
 			specs = append(specs, src)
-			add("artifact", ".venv", ".venv", p.files, p.mb, sitePackages(),
-				map[string]string{"pyvenv.cfg": "home = /opt/homebrew/bin\ninclude-system-site-packages = false\nversion = 3.13.1\n"})
-			add("artifact", "__pycache__", "src/__pycache__", 40, 1, flat("module%d.cpython-313.pyc"), nil)
+
+			add(".venv", ".venv", p.files, p.mb, sitePackages(),
+				map[string]string{"pyvenv.cfg": "home = /opt/homebrew/bin\n" +
+					"include-system-site-packages = false\nversion = 3.13.1\n"})
+			add("__pycache__", "src/__pycache__", 40, 1, flat("module%d.cpython-313.pyc"), nil)
 		case "gradle":
 			src.fixed["build.gradle.kts"] = "plugins { kotlin(\"jvm\") version \"2.3.0\" }\n"
 			src.fixed["settings.gradle.kts"] = fmt.Sprintf("rootProject.name = %q\n", p.name)
 			src.fixed[".gitignore"] = "build/\n.gradle/\n"
 			src.shape = tree(4, 12, ".kt")
 			specs = append(specs, src)
-			add("artifact", "build (Gradle)", "build", p.files, p.mb, tree(6, 20, ".class", ".jar", ".bin"), nil)
-			add("artifact", ".gradle", ".gradle", p.files/5, p.mb/8, tree(4, 15, ".bin", ".lock"), nil)
+
+			add("build (Gradle)", "build", p.files, p.mb, tree(6, 20, ".class", ".jar", ".bin"), nil)
+			add(".gradle", ".gradle", p.files/5, p.mb/8, tree(4, 15, ".bin", ".lock"), nil)
 		case "ios":
 			src.fixed["Podfile"] = "platform :ios, '18.0'\ntarget 'App' do\n  use_frameworks!\nend\n"
 			src.fixed["Podfile.lock"] = "PODFILE CHECKSUM: 0\n"
@@ -285,7 +298,8 @@ func projectSpecs() []spec {
 			src.fixed["App.xcodeproj/project.pbxproj"] = "// !$*UTF8*$!\n{}\n"
 			src.shape = tree(4, 12, ".swift")
 			specs = append(specs, src)
-			add("artifact", "Pods", "Pods", p.files, p.mb, tree(5, 25, ".m", ".h", ".swift", ".modulemap"), nil)
+
+			add("Pods", "Pods", p.files, p.mb, tree(5, 25, ".m", ".h", ".swift", ".modulemap"), nil)
 		case "go":
 			src.fixed["go.mod"] = "module example.com/" + p.name + "\n\ngo 1.25\n"
 			src.fixed[".gitignore"] = "/bin\n"
@@ -300,7 +314,7 @@ func projectSpecs() []spec {
 // The applications: a bundle each in /Applications, and what each left in
 // the Library; then what applications removed long ago left behind.
 type app struct {
-	name, id string
+	name, id  string
 	sandboxed bool
 	mb        float64
 }
@@ -358,7 +372,8 @@ func leftovers(a app, group string, ageMin, ageMax int) []spec {
 			shape: hashed(1, ""), ageMin: ageMin, ageMax: ageMax},
 		{group: group, kind: "Preferences", path: lib + "Preferences/" + a.id + ".plist", files: 1,
 			ageMin: ageMin, ageMax: ageMax, fixed: map[string]string{"": plistStub}},
-		{group: group, kind: "Saved Application State", path: lib + "Saved Application State/" + a.id + ".savedState", files: 3, mb: 0.2,
+		{group: group, kind: "Saved Application State", path: lib + "Saved Application State/" + a.id + ".savedState",
+			files: 3, mb: 0.2,
 			shape: flat("data%d.data"), ageMin: ageMin, ageMax: ageMax},
 		{group: group, kind: "HTTPStorages", path: lib + "HTTPStorages/" + a.id, files: 2, mb: 0.1,
 			shape: flat("httpstorages%d.sqlite"), ageMin: ageMin, ageMax: ageMax},
@@ -370,7 +385,8 @@ func leftovers(a app, group string, ageMin, ageMax int) []spec {
 
 	if a.sandboxed {
 		s = append(s, spec{group: group, kind: "Containers", path: lib + "Containers/" + a.id, files: 260, mb: 70,
-			shape: split(part{"Data/Library/Caches", 0.5, hashed(1, "")}, part{"Data/Library/Application Support", 0.5, tree(4, 20, ".db", ".json")}),
+			shape: split(part{"Data/Library/Caches", 0.5, hashed(1, "")},
+				part{"Data/Library/Application Support", 0.5, tree(4, 20, ".db", ".json")}),
 			ageMin: ageMin, ageMax: ageMax,
 			fixed: map[string]string{".com.apple.containermanagerd.metadata.plist": plistStub}})
 	}
@@ -379,7 +395,7 @@ func leftovers(a app, group string, ageMin, ageMax int) []spec {
 }
 
 func appSpecs() []spec {
-	var specs []spec
+	specs := make([]spec, 0, 8*len(installedApps)+8*len(removedApps))
 
 	for i, a := range installedApps {
 		exe := strings.ReplaceAll(a.name, " ", "")
@@ -388,8 +404,8 @@ func appSpecs() []spec {
 			shape: split(part{"Contents/Resources", 0.7, tree(6, 25, ".png", ".nib", ".strings", ".car")},
 				part{"Contents/Frameworks", 0.3, tree(4, 20, ".dylib", "")}),
 			fixed: map[string]string{
-				"Contents/Info.plist":  infoPlist(a),
-				"Contents/PkgInfo":     "APPL????",
+				"Contents/Info.plist":   infoPlist(a),
+				"Contents/PkgInfo":      "APPL????",
 				"Contents/MacOS/" + exe: "#!/bin/sh\nexit 0\n",
 			}})
 		specs = append(specs, leftovers(a, "leftover", 1, 60+i*20)...)
@@ -416,24 +432,28 @@ func table() []spec {
 		cache("Chrome disk cache", chrome+"Default/Cache/Cache_Data", 24000, 600, flat("f_%06x")),
 		cache("Chrome code cache", chrome+"Default/Code Cache/js", 6000, 120, hashed(0, "_0")),
 		cache("Chrome disk cache (second profile)", chrome+"Profile 1/Cache/Cache_Data", 6000, 150, flat("f_%06x")),
-		cache("Chrome service worker cache", lib+"Application Support/Google/Chrome/Default/Service Worker/CacheStorage", 4000, 150, hashed(1, "_0")),
+		cache("Chrome service worker cache", lib+"Application Support/Google/Chrome/Default/Service Worker/CacheStorage",
+			4000, 150, hashed(1, "_0")),
 		cache("Firefox cache", caches+"Firefox/Profiles/k3x9q2va.default-release/cache2", 10000, 300,
 			split(part{"entries", 0.98, hashed(0, "")}, part{"doomed", 0.02, flat("%d")})),
 		cache("Safari cache", caches+"com.apple.Safari/WebKitCache/Version 17/Blobs", 3000, 100, hashed(0, "")),
 		// Applications.
 		cache("Spotify cache", caches+"com.spotify.client/Data", 1500, 500, hashed(1, ".file")),
 		cache("Slack cache", lib+"Application Support/Slack/Cache/Cache_Data", 6000, 200, flat("f_%06x")),
-		cache("Slack service worker cache", lib+"Application Support/Slack/Service Worker/CacheStorage", 2000, 100, hashed(1, "_0")),
+		cache("Slack service worker cache", lib+"Application Support/Slack/Service Worker/CacheStorage",
+			2000, 100, hashed(1, "_0")),
 		cache("Slack updates", caches+"com.tinyspeck.slackmacgap.ShipIt", 3, 150, flat("update.%d.zip")),
 		cache("VS Code cache", lib+"Application Support/Code/Cache/Cache_Data", 2000, 80, flat("f_%06x")),
 		cache("VS Code cached data", lib+"Application Support/Code/CachedData", 1500, 120, hashed(1, ".code")),
 		cache("VS Code updates", caches+"com.microsoft.VSCode.ShipIt", 3, 120, flat("update.%d.zip")),
 		cache("Discord cache", lib+"Application Support/discord/Cache/Cache_Data", 3000, 120, flat("f_%06x")),
 		// Developer tools.
-		cache("Homebrew downloads", caches+"Homebrew/downloads", 20, 800, flat("%02d--bench-formula.arm64_tahoe.bottle.tar.gz")),
+		cache("Homebrew downloads", caches+"Homebrew/downloads", 20, 800,
+			flat("%02d--bench-formula.arm64_tahoe.bottle.tar.gz")),
 		cache("npm cache", "~/.npm/_cacache", 48000, 720, split(
 			part{"content-v2/sha512", 0.83, hashed(2, "")}, part{"index-v5", 0.17, hashed(2, "")})),
-		cache("pip cache", caches+"pip", 4200, 250, split(part{"http-v2", 0.95, hashed(2, "")}, part{"wheels", 0.05, hashed(2, ".whl")})),
+		cache("pip cache", caches+"pip", 4200, 250,
+			split(part{"http-v2", 0.95, hashed(2, "")}, part{"wheels", 0.05, hashed(2, ".whl")})),
 		cache("Yarn cache", caches+"Yarn/v6", 12000, 300, tree(40, 30, ".js", ".json", ".md")),
 		cache("pnpm store", lib+"pnpm/store/v10/files", 15000, 250, hashed(1, "")),
 		cache("Go build cache", caches+"go-build", 25000, 500, hashed(1, "-d")),
@@ -473,21 +493,25 @@ func table() []spec {
 			shape: tree(4, 30, ".pdf", ".zip", ".png", ".mov"), ageMin: 1, ageMax: 60},
 	}
 
-	// Caches of more applications, one folder each, as ~/Library/Caches holds dozens.
-	for i, id := range []string{
+	return slices.Concat(specs, otherCaches(), projectSpecs(), appSpecs(), userSpecs())
+}
+
+// otherCaches: caches of more applications, one folder each, as
+// ~/Library/Caches holds dozens.
+func otherCaches() []spec {
+	ids := []string{
 		"com.figma.Desktop", "com.postmanlabs.mac", "us.zoom.xos", "com.microsoft.teams2", "notion.id",
 		"md.obsidian", "com.raycast.macos", "com.1password.1password", "com.docker.docker", "com.jetbrains.toolbox",
 		"org.whispersystems.signal-desktop", "ru.keepcoder.Telegram", "net.whatsapp.WhatsApp", "com.brave.Browser",
 		"company.thebrowser.Browser", "com.microsoft.edgemac", "com.operasoftware.Opera", "com.apple.Music",
 		"com.apple.Maps", "com.apple.news", "com.apple.appstore", "com.apple.helpd", "com.apple.akd", "org.videolan.vlc",
-	} {
-		specs = append(specs, spec{group: "cache", kind: "other application caches", path: caches + id,
+	}
+	specs := make([]spec, 0, len(ids))
+
+	for i, id := range ids {
+		specs = append(specs, spec{group: "cache", kind: "other application caches", path: "~/Library/Caches/" + id,
 			files: 250, mb: 10 + float64(i%5)*5, shape: hashed(1, ""), ageMin: 0, ageMax: 365})
 	}
-
-	specs = append(specs, projectSpecs()...)
-	specs = append(specs, appSpecs()...)
-	specs = append(specs, userSpecs()...)
 
 	return specs
 }
@@ -500,7 +524,7 @@ func userSpecs() []spec {
 			ageMin: age, ageMax: age, opened: true}
 	}
 
-	specs := []spec{
+	return slices.Concat([]spec{
 		{group: "user", kind: "documents", path: "~/Documents/Work", files: 3000, mb: 300, opened: true,
 			shape: tree(8, 25, ".pdf", ".docx", ".xlsx", ".md", ".key", ".pages"), ageMin: 1, ageMax: 1500},
 		{group: "user", kind: "pictures", path: "~/Pictures/Exports", files: 400, mb: 800, opened: true,
@@ -521,9 +545,7 @@ func userSpecs() []spec {
 		one("installer", "installer package", "~/Downloads/node-v22.12.0.pkg", 80, 300),
 		one("installer", "disk image", "~/Downloads/Kiln-1.9-arm64.dmg", 150, 35),
 		one("installer", "zip archive", "~/Downloads/Tessellate-mac.zip", 60, 120),
-	}
-
-	return append(specs, duplicateSpecs()...)
+	}, duplicateSpecs())
 }
 
 // duplicateSpecs: files with copies elsewhere, as downloads saved twice and
@@ -553,4 +575,60 @@ func duplicateSpecs() []spec {
 	}
 
 	return specs
+}
+
+// tableMain prints the table as docs/BENCHMARKS.md shows it: one row per
+// kind of item, with how many there are, their files, their size, their
+// ages, and where the first of them is.
+func tableMain(w io.Writer) error {
+	type row struct {
+		group, kind, where string
+		n, files           int
+		mb                 float64
+		ageMin, ageMax     int
+	}
+
+	var rows []*row
+
+	byKey := map[string]*row{}
+
+	for _, s := range table() {
+		key := s.group + "\x00" + s.kind
+		r := byKey[key]
+
+		if r == nil {
+			r = &row{group: s.group, kind: s.kind, where: s.path, ageMin: s.ageMin, ageMax: s.ageMax}
+			byKey[key] = r
+			rows = append(rows, r)
+		}
+
+		r.n++
+		r.files += max(s.files, len(s.fixed))
+		r.mb += s.mb
+		r.ageMin = min(r.ageMin, s.ageMin)
+		r.ageMax = max(r.ageMax, s.ageMax)
+	}
+
+	var files int
+
+	var mb float64
+
+	_, err := fmt.Fprintln(w, "| Group | What | Where (the first) | Items | Files | Size | Age (days) |\n"+
+		"|---|---|---|---|---|---|---|")
+	for _, r := range rows {
+		if err != nil {
+			return err
+		}
+
+		files += r.files
+		mb += r.mb
+		_, err = fmt.Fprintf(w, "| %s | %s | `%s` | %d | %d | %.0f MB | %d–%d |\n",
+			r.group, r.kind, r.where, r.n, r.files, r.mb, r.ageMin, r.ageMax)
+	}
+
+	if err == nil {
+		_, err = fmt.Fprintf(w, "| | **all** | | | **%d** | **%.1f GB** | |\n", files, mb/1000)
+	}
+
+	return err
 }

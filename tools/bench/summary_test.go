@@ -3,7 +3,6 @@ package bench
 import (
 	"bufio"
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"io/fs"
@@ -83,7 +82,7 @@ func summaryMain(args []string) error {
 	}
 
 	if *in == "" || *out == "" {
-		return errors.New("usage: bench summary --in <dir> --out <dir>")
+		return errUsage
 	}
 
 	samples, err := readSamples(*in)
@@ -92,7 +91,7 @@ func summaryMain(args []string) error {
 	}
 
 	if len(samples) == 0 {
-		return fmt.Errorf("no timings below %s", *in)
+		return fmt.Errorf("%w below %s", errNoTimings, *in)
 	}
 
 	comps := compare(samples)
@@ -155,6 +154,7 @@ func readSamples(in string) ([]*Sample, error) {
 			for i, t := range r.Times {
 				if i < len(r.ExitCodes) && r.ExitCodes[i] != 0 {
 					s.Failed++
+
 					continue
 				}
 
@@ -174,6 +174,7 @@ func readSamples(in string) ([]*Sample, error) {
 
 	sort.Slice(samples, func(i, j int) bool {
 		a, b := samples[i], samples[j]
+
 		return a.Runner+a.Pair+a.Mode+a.Tool < b.Runner+b.Pair+b.Mode+b.Tool
 	})
 
@@ -220,12 +221,12 @@ func stats(s *Sample) Stats {
 
 // bootstrap gives the 95% interval of median(b)/median(a), from 10,000
 // resamples with a fixed seed, so the summary is the same every time.
-func bootstrap(a, b []float64) (lo, hi float64) {
+func bootstrap(a, b []float64) (float64, float64) {
 	if len(a) == 0 || len(b) == 0 {
 		return math.NaN(), math.NaN()
 	}
 
-	r := rand.New(rand.NewPCG(1, 2)) //nolint:gosec // resampling, not secrets
+	r := rand.New(rand.NewPCG(1, 2))
 	ratios := make([]float64, 10000)
 	ra := make([]float64, len(a))
 	rb := make([]float64, len(b))
@@ -269,7 +270,7 @@ func compare(samples []*Sample) []Comparison {
 		groups[k][s.Tool] = s
 	}
 
-	var comps []Comparison
+	comps := make([]Comparison, 0, len(keys))
 
 	for _, k := range keys {
 		g := groups[k]
@@ -333,40 +334,15 @@ func markdown(in string, comps []Comparison) string {
 
 	for _, k := range order {
 		fmt.Fprintf(&b, "### %s, %s\n\n", k.pair, k.mode)
-		b.WriteString("| Runner | Command | n | Median | p25–p75 | Min–max | CPU (median) | Mole / broom (95% interval) | Verdict |\n")
+		b.WriteString("| Runner | Command | n | Median | p25–p75 | Min–max | CPU (median) " +
+			"| Mole / broom (95% interval) | Verdict |\n")
 		b.WriteString("|---|---|---|---|---|---|---|---|---|\n")
 
 		verdicts := map[string]bool{}
 
 		for _, c := range comps {
-			if c.Pair != k.pair || c.Mode != k.mode {
-				continue
-			}
-
-			tools := make([]string, 0, len(c.Stats))
-			for t := range c.Stats {
-				tools = append(tools, t)
-			}
-
-			slices.SortFunc(tools, func(x, y string) int { return slices.Index(pairOrder, x) - slices.Index(pairOrder, y) })
-
-			for i, t := range tools {
-				s := c.Stats[t]
-				ratio, verdict := "", ""
-
-				if i == 0 && c.Verdict != "" {
-					ratio = fmt.Sprintf("%.2f (%.2f–%.2f)", c.Ratio, c.Low, c.High)
-					verdict = c.Verdict
-					verdicts[c.Verdict] = true
-				}
-
-				failed := ""
-				if s.Failed > 0 {
-					failed = fmt.Sprintf(" (%d failed)", s.Failed)
-				}
-
-				fmt.Fprintf(&b, "| %s | %s | %d%s | %s | %s–%s | %s–%s | %s | %s | %s |\n",
-					c.Runner, t, s.N, failed, secs(s.Median), secs(s.P25), secs(s.P75), secs(s.Min), secs(s.Max), secs(s.CPU), ratio, verdict)
+			if c.Pair == k.pair && c.Mode == k.mode {
+				writeRows(&b, c, verdicts)
 			}
 		}
 
@@ -384,6 +360,37 @@ func markdown(in string, comps []Comparison) string {
 	b.WriteString(extraTables(in))
 
 	return b.String()
+}
+
+// writeRows writes the rows of one comparison, one per command, and notes
+// its verdict.
+func writeRows(b *strings.Builder, c Comparison, verdicts map[string]bool) {
+	tools := make([]string, 0, len(c.Stats))
+	for t := range c.Stats {
+		tools = append(tools, t)
+	}
+
+	slices.SortFunc(tools, func(x, y string) int { return slices.Index(pairOrder, x) - slices.Index(pairOrder, y) })
+
+	for i, t := range tools {
+		s := c.Stats[t]
+		ratio, verdict := "", ""
+
+		if i == 0 && c.Verdict != "" {
+			ratio = fmt.Sprintf("%.2f (%.2f–%.2f)", c.Ratio, c.Low, c.High)
+			verdict = c.Verdict
+			verdicts[c.Verdict] = true
+		}
+
+		failed := ""
+		if s.Failed > 0 {
+			failed = fmt.Sprintf(" (%d failed)", s.Failed)
+		}
+
+		fmt.Fprintf(b, "| %s | %s | %d%s | %s | %s–%s | %s–%s | %s | %s | %s |\n",
+			c.Runner, t, s.N, failed, secs(s.Median), secs(s.P25), secs(s.P75), secs(s.Min), secs(s.Max),
+			secs(s.CPU), ratio, verdict)
+	}
 }
 
 // extraTables copies the small tables the script wrote per runner
@@ -409,7 +416,9 @@ func extraTables(in string) string {
 			for i, row := range rows {
 				if i == 0 {
 					if !header {
-						fmt.Fprintf(&b, "| runner | %s |\n|---|%s\n", strings.Join(row, " | "), strings.Repeat("---|", len(row)))
+						fmt.Fprintf(&b, "| runner | %s |\n|---|%s\n",
+							strings.Join(row, " | "), strings.Repeat("---|", len(row)))
+
 						header = true
 					}
 
@@ -449,6 +458,7 @@ func medianRows(path string) [][]string {
 		cols := strings.Split(sc.Text(), "\t")
 		if header == nil {
 			header = cols
+
 			continue
 		}
 

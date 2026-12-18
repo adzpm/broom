@@ -3,7 +3,6 @@ package bench
 import (
 	"bufio"
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"io/fs"
@@ -45,6 +44,7 @@ type Coverage struct {
 // ItemCoverage is one item: its size by our walk, and what of it each tool covered.
 type ItemCoverage struct {
 	Item
+
 	Allocated int64            `json:"allocated"`
 	Covered   map[string]int64 `json:"covered"`
 	// Entries: how many of a tool's listed paths lie in or above the item.
@@ -74,7 +74,7 @@ func coverMain(args []string) error {
 	}
 
 	if *manifest == "" || *out == "" || fl.NArg() == 0 {
-		return errors.New("usage: bench cover --manifest <file> --out <file> <label>=<format>:<file>...")
+		return errUsage
 	}
 
 	var m Manifest
@@ -89,7 +89,7 @@ func coverMain(args []string) error {
 		format, file, ok2 := strings.Cut(rest, ":")
 
 		if !ok || !ok2 {
-			return fmt.Errorf("not <label>=<format>:<file>: %s", a)
+			return fmt.Errorf("%w: %s", errArgument, a)
 		}
 
 		l, err := readListing(label, format, file, m.Home)
@@ -224,7 +224,7 @@ func readListing(label, format, file, home string) (*Listing, error) {
 			}
 		}
 	default:
-		return nil, fmt.Errorf("unknown format %q", format)
+		return nil, fmt.Errorf("%w %q", errFormat, format)
 	}
 
 	return l, nil
@@ -247,12 +247,12 @@ func moleLine(format, line, home string) (string, int64, bool) {
 			return "", 0, false
 		}
 
-		i := strings.LastIndex(rest, ", ")
-		if i < 0 {
+		before, after, ok := strings.CutLast(rest, ", ")
+		if !ok {
 			return untilde(rest, home), -1, true
 		}
 
-		return untilde(rest[:i], home), parseMoleSize(rest[i+2:]), true
+		return untilde(before, home), parseMoleSize(after), true
 	default: // mole-paths
 		i := strings.IndexAny(line, "~/")
 		for i >= 0 && line[i] == '/' && i+1 < len(line) && !strings.HasPrefix(line[i:], "/Users/") &&
@@ -260,6 +260,7 @@ func moleLine(format, line, home string) (string, int64, bool) {
 			j := strings.IndexAny(line[i+1:], "~/")
 			if j < 0 {
 				i = -1
+
 				break
 			}
 
@@ -332,44 +333,7 @@ func cover(m *Manifest, listings []*Listing) (*Coverage, error) {
 	}
 
 	for _, it := range m.Items {
-		ic := ItemCoverage{Item: it, Covered: map[string]int64{}, Entries: map[string]int{}}
-
-		err := filepath.WalkDir(it.Path, func(p string, d fs.DirEntry, err error) error {
-			if err != nil {
-				return err
-			}
-
-			if d.IsDir() && d.Name() == ".git" {
-				return filepath.SkipDir
-			}
-
-			info, err := d.Info()
-			if err != nil {
-				return err
-			}
-
-			st, ok := info.Sys().(*syscall.Stat_t)
-			if !ok {
-				return nil
-			}
-
-			key := [2]uint64{uint64(st.Dev), st.Ino} //nolint:gosec,unconvert // a device number is not negative
-			if seen[key] {
-				return nil
-			}
-
-			seen[key] = true
-			blocks := st.Blocks * 512
-			ic.Allocated += blocks
-
-			for _, l := range listings {
-				if l.listedAbove(p) {
-					ic.Covered[l.Label] += blocks
-				}
-			}
-
-			return nil
-		})
+		ic, err := coverItem(it, listings, seen)
 		if err != nil {
 			return nil, err
 		}
@@ -387,32 +351,82 @@ func cover(m *Manifest, listings []*Listing) (*Coverage, error) {
 	}
 
 	for _, l := range listings {
-		var o OutsideList
-
-		paths := make([]string, 0, len(l.Paths))
-		for p := range l.Paths {
-			paths = append(paths, p)
-		}
-
-		sort.Strings(paths)
-
-		for _, p := range paths {
-			if inData[l.Label][p] {
-				continue
-			}
-
-			o.Entries++
-			if l.Paths[p] > 0 {
-				o.Bytes += l.Paths[p]
-			}
-
-			if len(o.Sample) < 40 {
-				o.Sample = append(o.Sample, p)
-			}
-		}
-
-		c.Outside[l.Label] = o
+		c.Outside[l.Label] = outside(l, inData[l.Label])
 	}
 
 	return c, nil
+}
+
+// coverItem walks one item: its allocated size, and what of it each listing
+// covers. A file with several names counts once, where it is met first.
+func coverItem(it Item, listings []*Listing, seen map[[2]uint64]bool) (ItemCoverage, error) {
+	ic := ItemCoverage{Item: it, Covered: map[string]int64{}, Entries: map[string]int{}}
+
+	err := filepath.WalkDir(it.Path, func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+
+		if d.IsDir() && d.Name() == ".git" {
+			return filepath.SkipDir
+		}
+
+		info, err := d.Info()
+		if err != nil {
+			return err
+		}
+
+		st, ok := info.Sys().(*syscall.Stat_t)
+		if !ok {
+			return nil
+		}
+
+		key := [2]uint64{uint64(int64(st.Dev)), st.Ino}
+		if seen[key] {
+			return nil
+		}
+
+		seen[key] = true
+		blocks := st.Blocks * 512
+		ic.Allocated += blocks
+
+		for _, l := range listings {
+			if l.listedAbove(p) {
+				ic.Covered[l.Label] += blocks
+			}
+		}
+
+		return nil
+	})
+
+	return ic, err
+}
+
+// outside is what a listing holds beyond the data of the benchmark.
+func outside(l *Listing, inData map[string]bool) OutsideList {
+	var o OutsideList
+
+	paths := make([]string, 0, len(l.Paths))
+	for p := range l.Paths {
+		paths = append(paths, p)
+	}
+
+	sort.Strings(paths)
+
+	for _, p := range paths {
+		if inData[p] {
+			continue
+		}
+
+		o.Entries++
+		if l.Paths[p] > 0 {
+			o.Bytes += l.Paths[p]
+		}
+
+		if len(o.Sample) < 40 {
+			o.Sample = append(o.Sample, p)
+		}
+	}
+
+	return o
 }
