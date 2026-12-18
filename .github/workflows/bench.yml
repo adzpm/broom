@@ -13,7 +13,8 @@ name: bench
 # well, as broom-main. The raw results of each runner and the summary are kept as
 # artifacts of the run for 90 days.
 on:
-  # TEMPORARY, while the pull request is open: runs on pushes to its branch.
+  # TEMPORARY, while the pull request is open: runs on pushes to its
+  # branch whose commit message holds [bench].
   push:
     branches: [ adzpm/benchmarks-vs-mole-macos ]
   workflow_dispatch:
@@ -47,6 +48,7 @@ permissions:
 jobs:
   bench:
     name: bench (runner ${{ matrix.runner }})
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[bench]')
     strategy:
       fail-fast: false
       matrix:
@@ -95,7 +97,7 @@ jobs:
 
   summary:
     needs: bench
-    if: always()
+    if: always() && needs.bench.result != 'skipped'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
