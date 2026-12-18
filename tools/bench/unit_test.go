@@ -16,6 +16,16 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// smallPool: a pool of 1 MB for the test, enough for its small files.
+func smallPool(t *testing.T) {
+	t.Helper()
+
+	saved := poolSize
+	poolSize = 1 << 20
+
+	t.Cleanup(func() { poolSize = saved })
+}
+
 // Every path of the table is written once: the generator refuses to add
 // to what is there, and two items in one place would be one.
 func TestTableHasNoPathTwice(t *testing.T) {
@@ -52,6 +62,8 @@ func TestShapesAreDeterministic(t *testing.T) {
 // A small home: what the manifest says is on disk, copies are equal to
 // their original, and other files of one size differ.
 func TestWriteHomeSmall(t *testing.T) {
+	smallPool(t)
+
 	root := t.TempDir()
 	home, apps := filepath.Join(root, "home"), filepath.Join(root, "Applications")
 	require.NoError(t, os.MkdirAll(home, 0o755))
@@ -106,16 +118,22 @@ func TestWriteHomeSmall(t *testing.T) {
 	assert.WithinDuration(t, day.Add(-500*24*time.Hour), info.ModTime(), 25*time.Hour)
 
 	_, err = writeHome(home, apps, DefaultSeed, 0.0005, 0.002, time.Now(), false)
-	require.ErrorIs(t, err, fs.ErrExist, "the second time, its files are there and it writes over none")
+	require.ErrorIs(t, err, errExists, "the second time, its project folders are there and it stops")
 }
 
 // What is there already: a project folder stops it; in a folder of the
 // table that is there, the files are recorded, a folder it did not make
 // keeps its dates, and git would run only in the projects it made.
 func TestWriteHomeLeavesWhatIsThere(t *testing.T) {
+	smallPool(t)
+
 	root := t.TempDir()
 	home, apps := filepath.Join(root, "home"), filepath.Join(root, "Applications")
 	require.NoError(t, os.MkdirAll(apps, 0o755))
+
+	readme := filepath.Join(home, "Library/Caches/go-build/README")
+	require.NoError(t, os.MkdirAll(filepath.Dir(readme), 0o755))
+	require.NoError(t, os.WriteFile(readme, []byte("the machine's"), 0o644))
 
 	keep := filepath.Join(home, "Library/Caches/pip/keep")
 	require.NoError(t, os.MkdirAll(keep, 0o755))
@@ -135,6 +153,10 @@ func TestWriteHomeLeavesWhatIsThere(t *testing.T) {
 	info, err := os.Stat(keep)
 	require.NoError(t, err)
 	assert.True(t, info.ModTime().Equal(old), "a folder it did not make keeps its dates")
+
+	data, err := os.ReadFile(readme)
+	require.NoError(t, err)
+	assert.Equal(t, "the machine's", string(data), "a file of the machine is left as it is")
 
 	for _, it := range m.Items {
 		if it.Kind == "pip cache" {

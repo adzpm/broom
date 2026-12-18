@@ -39,6 +39,7 @@ var (
 	errArgument  = errors.New("not <label>=<format>:<file>")
 	errFormat    = errors.New("unknown format")
 	errNoTimings = errors.New("no timings")
+	errSkipped   = errors.New("there already, in a folder the machine had")
 )
 
 func TestMain(m *testing.M) {

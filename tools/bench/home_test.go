@@ -47,6 +47,9 @@ type Item struct {
 	// AgeMin and AgeMax are the ages of its files in days.
 	AgeMin int `json:"age_min_days"`
 	AgeMax int `json:"age_max_days"`
+	// Skipped: files of the table not written because a file of that name
+	// was there already, in a folder the machine had (it is in Before).
+	Skipped int `json:"skipped,omitempty"`
 	// Before: the files the item's folder held before it was written (the
 	// runner has some of these folders already: Homebrew's downloads, pip's
 	// cache). They are not the benchmark's and are left out of what a tool
@@ -236,7 +239,8 @@ type writer struct {
 	created map[string]bool
 }
 
-const poolSize = 64 << 20
+// poolSize is the size of the pool of random bytes; the tests use less.
+var poolSize = 64 << 20
 
 func newWriter(seed uint64) *writer {
 	var key [32]byte
@@ -334,24 +338,32 @@ func (w *writer) item(r *rand.Rand, s spec, root string, files int, bytes int64,
 
 	sizes := spread(r, len(names), bytes)
 
-	for _, name := range fixedNames {
-		n, err := w.file(r, s, filepath.Join(root, name), 0, s.fixed[name], ref)
-		if err != nil {
-			return it, err
+	add := func(name string, size int64, content string) error {
+		n, err := w.file(r, s, filepath.Join(root, name), size, content, ref)
+
+		switch {
+		case errors.Is(err, errSkipped):
+			it.Skipped++
+		case err != nil:
+			return err
+		default:
+			it.Files++
+			it.Bytes += n
 		}
 
-		it.Files++
-		it.Bytes += n
+		return nil
+	}
+
+	for _, name := range fixedNames {
+		if err := add(name, 0, s.fixed[name]); err != nil {
+			return it, err
+		}
 	}
 
 	for i, name := range names {
-		n, err := w.file(r, s, filepath.Join(root, name), sizes[i], "", ref)
-		if err != nil {
+		if err := add(name, sizes[i], ""); err != nil {
 			return it, err
 		}
-
-		it.Files++
-		it.Bytes += n
 	}
 
 	return it, nil
@@ -372,6 +384,13 @@ func (w *writer) file(r *rand.Rand, s spec, p string, size int64, content string
 		}
 
 		err = w.write(p, size, key)
+	}
+
+	if errors.Is(err, fs.ErrExist) && !w.created[filepath.Dir(p)] {
+		// A file of this name is in a folder the machine had already
+		// (go-build's README after the workflow's own build): it is the
+		// machine's, left as it is and recorded with the folder's files.
+		return 0, errSkipped
 	}
 
 	if err != nil {
