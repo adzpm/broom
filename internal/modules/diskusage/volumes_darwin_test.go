@@ -92,9 +92,7 @@ func volAttach(t *testing.T, image, mount string, options ...string) func() {
 		// An image that stays attached is not something to pass over: the
 		// test that goes on would look at the wrong volume, and the image
 		// would outlive its temporary directory.
-		diagT = t
 		err := volDetach(devices, volPatience)
-		diagT = nil
 		if err != nil {
 			t.Errorf("the disk image is still attached: %v", err)
 		}
@@ -106,9 +104,6 @@ func volAttach(t *testing.T, image, mount string, options ...string) func() {
 }
 
 var errStillMounted = errors.New("still mounted")
-
-// diagT is the test a detach is for (TEMPORARY, the measuring job).
-var diagT testing.TB
 
 // volPatience is how long a detach waits, attempt by attempt, for a
 // volume the system calls busy before it uses force.
@@ -152,9 +147,6 @@ func volDetach(devices []string, waits []time.Duration) error {
 	}
 
 	out, err := run("detach")
-	if diagT != nil {
-		envtest.BusyDiag(diagT, "plain detach", out, err, false)
-	}
 
 	for _, wait := range waits {
 		if !volBusy(err) {

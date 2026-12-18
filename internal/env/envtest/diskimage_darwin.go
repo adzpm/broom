@@ -30,13 +30,15 @@ import (
 //     descriptors of this process are looked at, and one that is open on
 //     the volume fails the test and is named. What other processes hold
 //     (the system looks at a volume that was just written to) is not the
-//     test's to wait for: the unmount is forced, as it always was.
+//     test's to wait for: the unmount is forced, as it always was. On
+//     the runners that is Time Machine, whose backupd-helper writes a
+//     test file on a volume that holds a Backups.backupdb.
 //   - The eject is refused while a process holds the disk device itself,
 //     after the volume is gone. On the runners that is storagekitd, the
 //     daemon behind Disk Utility, which opens the raw device of the disks
 //     it looks at when disks come and go (other tests attach images at
-//     the same time) and lets go after a moment: from a few milliseconds
-//     to a few seconds on a loaded runner. Force does not get past it,
+//     the same time) and lets go after a while: from a few milliseconds
+//     to half a minute on a loaded runner. Force does not get past it,
 //     a test cannot keep it away, and cannot see it either (lsof of a
 //     root process needs root). So the eject waits for it: it is asked
 //     again until it gets through, for imageRelease at most, and only
@@ -45,7 +47,8 @@ import (
 
 // imageRelease bounds the wait for the system to let go of an unmounted
 // disk; imagePoll is how often the eject is asked again meanwhile. The
-// longest hold measured on the runners was 8 seconds.
+// longest hold measured on the runners, with the whole suite running,
+// was 28 seconds.
 const (
 	imageRelease = 60 * time.Second
 	imagePoll    = 100 * time.Millisecond
@@ -120,19 +123,12 @@ func detachImage(tb testing.TB, mount string) (diskImage, error) {
 	}
 
 	err = detach()
-	start := time.Now()
-
-	if first := err; first != nil {
-		defer func() { noteWait(tb, start, first, err) }() // TEMPORARY
-	}
 
 	for deadline := time.Now().Add(imageRelease); err != nil && time.Now().Before(deadline); {
 		switch {
 		case image.mounted():
 			return image, fmt.Errorf("%w: %w", ErrVolumeHeld, err)
 		case !image.attached():
-			err = nil
-
 			return image, nil
 		case !busy(err):
 			return image, err
