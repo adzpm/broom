@@ -2,7 +2,6 @@ package envtest
 
 import (
 	"bufio"
-	"context"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -14,7 +13,7 @@ import (
 
 // attachImage creates and mounts a small disk image with the given
 // filesystem at <temp>/mnt.
-func attachImage(t *testing.T, fs string) (diskImage, string, string) {
+func attachImage(t *testing.T, fs string) (Image, string, string) {
 	t.Helper()
 
 	if testing.Short() {
@@ -43,11 +42,11 @@ func attachImage(t *testing.T, fs string) (diskImage, string, string) {
 	require.True(t, image.attached(), "the image is found by what is mounted, at once")
 
 	// Whatever is mounted there when the test ends goes, even when the
-	// test failed half-way.
+	// test failed half-way: the image, wherever it went, and what a test
+	// attached at the same folder again.
 	t.Cleanup(func() {
-		if now, err := imageAt(mount); err == nil && now.attached() {
-			_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", now.store).Run()
-		}
+		image.forget()
+		imageAtOrNone(mount).forget()
 	})
 
 	return image, mount, file
@@ -63,15 +62,15 @@ func TestADescriptorLeftOpenOnTheVolumeIsNamed(t *testing.T) {
 	held, err := os.Open(filepath.Join(mount, "held.bin"))
 	require.NoError(t, err)
 
-	_, err = detachImage(t, mount)
+	_, err = detachImage(mount)
 	require.ErrorIs(t, err, ErrVolumeHeld)
 	assert.Contains(t, err.Error(), "this test process")
 
-	assert.True(t, image.mounted(), "nothing was forced")
+	assert.NotEmpty(t, image.mountPoints(), "nothing was forced")
 
 	require.NoError(t, held.Close())
 
-	_, err = detachImage(t, mount)
+	_, err = detachImage(mount)
 	require.NoError(t, err)
 	assert.False(t, image.attached(), "once let go of, it detaches")
 }
@@ -104,7 +103,7 @@ func TestAVolumeHeldByAnotherProcessIsDetached(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, "open\n", line, "the holder opened the file")
 
-	_, err = detachImage(t, mount)
+	_, err = detachImage(mount)
 	require.NoError(t, err)
 	assert.False(t, image.attached())
 }
@@ -116,7 +115,7 @@ func TestAnImageIsFoundAtOnceAfterItIsAttachedAgain(t *testing.T) {
 		t.Run(fs, func(t *testing.T) {
 			image, mount, file := attachImage(t, fs)
 
-			_, err := detachImage(t, mount)
+			_, err := detachImage(mount)
 			require.NoError(t, err)
 			assert.False(t, image.attached())
 
@@ -124,12 +123,29 @@ func TestAnImageIsFoundAtOnceAfterItIsAttachedAgain(t *testing.T) {
 				"-mountpoint", mount, file).CombinedOutput()
 			require.NoError(t, err, string(out))
 
-			again, err := detachImage(t, mount)
+			again, err := detachImage(mount)
 			require.NoError(t, err)
 			assert.NotZero(t, again.node)
 			assert.False(t, again.attached())
 		})
 	}
+}
+
+// A mount point that moved with the folder it is in (into the Trash,
+// say) is found where it is now.
+func TestAnImageIsDetachedWhereverItsMountPointWent(t *testing.T) {
+	image, mount, _ := attachImage(t, "APFS")
+
+	moved := filepath.Join(filepath.Dir(filepath.Dir(mount)), "moved")
+	require.NoError(t, os.Rename(filepath.Dir(mount), moved))
+
+	at := image.mountPoints()
+	require.Len(t, at, 1)
+	assert.Equal(t, resolved(filepath.Join(moved, "mnt")), resolved(at[0]))
+
+	image.Detach(t)
+	assert.False(t, image.attached())
+	assert.Empty(t, image.mountPoints())
 }
 
 // A folder where nothing is mounted is nothing to do.
@@ -138,7 +154,13 @@ func TestNoImageAtTheMountPoint(t *testing.T) {
 		t.Skip("runs hdiutil")
 	}
 
-	image, err := detachImage(t, t.TempDir())
+	image, err := detachImage(t.TempDir())
 	require.NoError(t, err)
 	assert.Empty(t, image.store)
+}
+
+func imageAtOrNone(mount string) Image {
+	image, _ := imageAt(mount)
+
+	return image
 }

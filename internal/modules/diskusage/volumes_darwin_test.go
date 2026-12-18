@@ -7,12 +7,9 @@ package diskusage
 
 import (
 	"context"
-	"errors"
-	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
 	"runtime"
 	"strconv"
 	"strings"
@@ -31,8 +28,6 @@ import (
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
-
-var volDevice = regexp.MustCompile(`/dev/disk\d+`)
 
 // volImage creates a disk image inside dir (not attached).
 func volImage(t *testing.T, dir, name, fs string) string {
@@ -54,7 +49,11 @@ func volImage(t *testing.T, dir, name, fs string) string {
 }
 
 // volAttach mounts image at mount and returns a function that
-// detaches it by device, wherever the mount point went meanwhile.
+// detaches it, wherever the mount point went meanwhile (a folder with a
+// volume inside may have been moved to the Trash). An image that stays
+// attached is not something to pass over: the test that goes on would
+// look at the wrong volume, and the image would outlive its temporary
+// directory; envtest.Image.Detach fails the test then.
 func volAttach(t *testing.T, image, mount string, options ...string) func() {
 	t.Helper()
 
@@ -67,10 +66,7 @@ func volAttach(t *testing.T, image, mount string, options ...string) func() {
 		t.Skipf("cannot mount a disk image: %v: %s", err, out)
 	}
 
-	// An APFS image shows up as two devices: the image, and the
-	// container made from it, which holds the volume.
-	devices := volDevice.FindAllString(string(out), -1)
-	require.NotEmpty(t, devices, string(out))
+	attached := envtest.ImageAt(t, mount)
 
 	done := false
 	detach := func() {
@@ -80,197 +76,12 @@ func volAttach(t *testing.T, image, mount string, options ...string) func() {
 
 		done = true
 
-		// A mount point that was renamed (that is what one of these tests
-		// is about) is no longer where hdiutil left it: unmount it where
-		// it is now, then let go of the image.
-		for _, device := range devices {
-			for _, at := range volMountedAt(device) {
-				_ = exec.CommandContext(context.Background(), "/sbin/umount", at).Run()
-			}
-		}
-
-		// An image that stays attached is not something to pass over: the
-		// test that goes on would look at the wrong volume, and the image
-		// would outlive its temporary directory.
-		err := volDetach(devices, volPatience)
-		if err != nil {
-			t.Errorf("the disk image is still attached: %v", err)
-		}
+		attached.Detach(t)
 	}
 
 	t.Cleanup(detach)
 
 	return detach
-}
-
-var errStillMounted = errors.New("still mounted")
-
-// volPatience is how long a detach waits, attempt by attempt, for a
-// volume the system calls busy before it uses force.
-var volPatience = []time.Duration{250 * time.Millisecond, 500 * time.Millisecond, time.Second}
-
-// volForceWindow is how long a forced detach that still hears "busy"
-// is tried again, volForcePause apart.
-const (
-	volForceWindow = 30 * time.Second
-	volForcePause  = 500 * time.Millisecond
-)
-
-// volBusy reports whether hdiutil failed because something still uses
-// the volume. Its exit status says so: it is the number of the system
-// error, EBUSY. The words it prints ("Resource busy") are not looked
-// at: they come in the language of the user.
-func volBusy(err error) bool {
-	var exit *exec.ExitError
-
-	return errors.As(err, &exit) && exit.ExitCode() == int(unix.EBUSY)
-}
-
-// volDetach lets go of a disk image by its devices (the first is the
-// image itself).
-//
-// A volume that was mounted a moment ago is looked at by the system
-// (Spotlight, the file events daemon), and for as long as that lasts
-// hdiutil answers that the resource is busy. That passes by itself, so the
-// detach is tried again after each wait; if the volume is busy still,
-// it is detached by force, which is what a test wants of a volume it
-// made, and force is tried again for a while if it hears "busy" too.
-// Any other failure is not waited on and not forced: it comes
-// back as it is, with what hdiutil said. And a detach that reports
-// success is believed only when nothing of the image is mounted any
-// more.
-func volDetach(devices []string, waits []time.Duration) error {
-	device := devices[0]
-
-	run := func(args ...string) ([]byte, error) {
-		return exec.CommandContext(context.Background(), "/usr/bin/hdiutil", append(args, device)...).CombinedOutput()
-	}
-
-	out, err := run("detach")
-
-	for _, wait := range waits {
-		if !volBusy(err) {
-			break
-		}
-
-		time.Sleep(wait)
-
-		out, err = run("detach")
-	}
-
-	// Force itself can meet "busy" while the system is still letting go
-	// of what it held on the volume (a file event, an index): it is
-	// tried again, for a bounded time, and only then is it a failure.
-	for deadline := time.Now().Add(volForceWindow); volBusy(err); {
-		out, err = run("detach", "-force")
-
-		if !volBusy(err) || time.Now().After(deadline) {
-			break
-		}
-
-		time.Sleep(volForcePause)
-	}
-
-	if err != nil {
-		return fmt.Errorf("hdiutil detach %s: %w: %s", device, err, strings.TrimSpace(string(out)))
-	}
-
-	for _, d := range devices {
-		if at := volMountedAt(d); len(at) > 0 {
-			return fmt.Errorf("%w: hdiutil detach %s reported success, and %s is still mounted at %v",
-				errStillMounted, device, d, at)
-		}
-	}
-
-	return nil
-}
-
-// A volume in use is "busy" for as long as it is in use: here a file
-// on it is held open, which no wait ends. The detach gets through all
-// the same, and the volume is gone afterwards.
-func TestDetachGetsPastABusyVolume(t *testing.T) {
-	dir := t.TempDir()
-	mount := filepath.Join(dir, "mnt")
-	detach := volAttach(t, volImage(t, dir, "busy", "HFS+"), mount)
-
-	envtest.Write(t, filepath.Join(mount, "held.bin"), 4096)
-
-	held, err := os.Open(filepath.Join(mount, "held.bin"))
-	require.NoError(t, err)
-
-	defer func() { _ = held.Close() }()
-
-	// What the plain command says about it, so that the test is about
-	// the failure it names.
-	device := volDeviceOf(t, mount)
-
-	out, err := exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "detach", device).CombinedOutput()
-	require.Error(t, err, "a volume with an open file does not detach without force: %s", out)
-	require.True(t, volBusy(err), "and the failure is the one the helper waits on: %v: %s", err, out)
-
-	detach()
-
-	assert.False(t, t.Failed(), "the detach reported no failure")
-	assert.Empty(t, volMountedAt(device), "and the volume is gone")
-
-	_, err = os.Stat(filepath.Join(mount, "held.bin"))
-	require.ErrorIs(t, err, os.ErrNotExist)
-}
-
-// What is not "busy" is not retried and not forced: it is reported.
-func TestDetachReportsWhatIsNotBusy(t *testing.T) {
-	if runtime.GOOS != "darwin" || testing.Short() {
-		t.Skip("runs hdiutil")
-	}
-
-	start := time.Now()
-
-	err := volDetach([]string{"/dev/disk98765"}, []time.Duration{time.Minute})
-	require.Error(t, err)
-	assert.False(t, volBusy(errors.Unwrap(err)))
-	assert.Contains(t, err.Error(), "hdiutil detach /dev/disk98765")
-	assert.Less(t, time.Since(start), 30*time.Second, "it did not wait as for a busy volume")
-}
-
-// volDeviceOf returns the whole-disk device a mount point is on:
-// /dev/disk5 for /dev/disk5s1.
-func volDeviceOf(t *testing.T, mount string) string {
-	t.Helper()
-
-	var st unix.Statfs_t
-
-	require.NoError(t, unix.Statfs(mount, &st))
-
-	device := volDevice.FindString(unix.ByteSliceToString(st.Mntfromname[:]))
-	require.NotEmpty(t, device)
-
-	return device
-}
-
-// volMountedAt lists where the volumes of a device are mounted now.
-func volMountedAt(device string) []string {
-	n, err := unix.Getfsstat(nil, unix.MNT_NOWAIT)
-	if err != nil {
-		return nil
-	}
-
-	mounts := make([]unix.Statfs_t, n)
-
-	n, err = unix.Getfsstat(mounts, unix.MNT_NOWAIT)
-	if err != nil {
-		return nil
-	}
-
-	var out []string
-
-	for i := range mounts[:n] {
-		from := unix.ByteSliceToString(mounts[i].Mntfromname[:])
-		if strings.HasPrefix(from, device+"s") || from == device {
-			out = append(out, unix.ByteSliceToString(mounts[i].Mntonname[:]))
-		}
-	}
-
-	return out
 }
 
 // A folder that has another volume mounted somewhere inside is offered
