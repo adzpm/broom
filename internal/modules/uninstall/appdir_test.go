@@ -283,8 +283,10 @@ func TestAGoneApplicationOfACaskThatDoesMoreGetsTheCommandWithWhatItDoes(t *test
 	for name, c := range map[string]struct{ uninstall, also string }{
 		"quit": {`[{"uninstall":[{"quit":"com.example.viewer"}]},{"app":["Viewer.app"]}]`,
 			"quitting or signalling the application wherever it runs"},
+		// Two directives, so that the parts come in their order: the
+		// keys of one directive come in any.
 		"a launch job and a package": {
-			`[{"uninstall":[{"launchctl":"com.example.viewer.helper","pkgutil":"com.example.viewer.pkg"}]},` +
+			`[{"uninstall":[{"launchctl":"com.example.viewer.helper"},{"pkgutil":"com.example.viewer.pkg"}]},` +
 				`{"app":["Viewer.app"]}]`,
 			"background items, what an installer or a script put on the system",
 		},
