@@ -487,6 +487,8 @@ duplicates = "डुप्लिकेट"
 [data.rule.junk]
 application_caches = "ऐप्लिकेशन कैश"
 per_application_caches_in_library_caches = "~/Library/Caches में हर ऐप्लिकेशन का कैश। ज़रूरत पड़ने पर ऐप्लिकेशन इन्हें फिर बना लेते हैं।"
+electron_caches = "Electron ऐप्लिकेशन के कैश"
+electron_caches_desc = "~/Library/Application Support में Electron ऐप्लिकेशन (Slack, VS Code, Discord और अन्य) के कैश: डाउनलोड किए गए पेज और चित्र, कंपाइल की गई स्क्रिप्ट, ग्राफ़िक्स शेडर। ज़रूरत पड़ने पर ऐप्लिकेशन इन्हें फिर बना लेते हैं।"
 application_logs = "ऐप्लिकेशन लॉग"
 log_files_applications_wrote_to_library = "ऐप्लिकेशन द्वारा ~/Library/Logs में लिखी लॉग फ़ाइलें।"
 crash_and_diagnostic_reports = "क्रैश और डायग्नोस्टिक रिपोर्ट"

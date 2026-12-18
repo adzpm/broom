@@ -201,6 +201,8 @@ func (b *builder) system() {
 	caches.tagged = true
 	b.add(caches, b.at("Library/Caches", "*"))
 
+	b.electron()
+
 	logs := safe("user-logs", "Application logs", catSystem,
 		"Log files applications wrote to ~/Library/Logs.")
 	logs.catchAll = true

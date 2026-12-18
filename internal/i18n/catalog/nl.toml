@@ -488,6 +488,8 @@ duplicates = "Dubbele bestanden"
 [data.rule.junk]
 application_caches = "Programmacaches"
 per_application_caches_in_library_caches = "Caches per programma in ~/Library/Caches. Programma's bouwen ze zo nodig opnieuw op."
+electron_caches = "Caches van Electron-programma's"
+electron_caches_desc = "Caches van Electron-programma's (Slack, VS Code, Discord en andere) in ~/Library/Application Support: gedownloade pagina's en afbeeldingen, gecompileerde scripts, grafische shaders. Programma's bouwen ze zo nodig opnieuw op."
 application_logs = "Programmalogs"
 log_files_applications_wrote_to_library = "Logbestanden die programma's in ~/Library/Logs schreven."
 crash_and_diagnostic_reports = "Crash- en diagnoserapporten"

@@ -416,12 +416,12 @@ func (c candidate) owner(running env.Snapshot) string {
 		return ""
 	}
 
-	base := filepath.Base(c.path)
-	if c.spec.ID == "user-caches" && (strings.HasPrefix(base, systemPrefix) || slices.Contains(systemCaches, base)) {
+	name := c.spec.OwnerName(c.path)
+	if c.spec.ID == "user-caches" && (strings.HasPrefix(name, systemPrefix) || slices.Contains(systemCaches, name)) {
 		return systemOwner
 	}
 
-	return running.Owner(base)
+	return running.Owner(name)
 }
 
 // candidates lists the entries a rule finds right now.
@@ -429,7 +429,12 @@ func (s *spec) candidates(e env.Env, all []spec) []candidate {
 	var out []candidate
 
 	if s.list != nil {
-		return s.list(s)
+		out = s.list(s)
+		if s.catchAll {
+			out = slices.DeleteFunc(out, func(c candidate) bool { return claimed(c.path, s, all) })
+		}
+
+		return out
 	}
 
 	for _, t := range s.targets {

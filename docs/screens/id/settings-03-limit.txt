@@ -11,7 +11,7 @@
     File lama: minimal                    10 MB
     Duplikat: minimal                     1,0 MB
     Pengecualian                          0 path
-    Aturan                                88 dari 88 aktif
+    Aturan                                89 dari 89 aktif
 
   file dengan ukuran minimal ini dianggap besar. Bawaan: 100 MB. Ukuran
   seperti 100MB atau 1.5GB, usia seperti 1y, 18m (bulan), 6w atau 90d.

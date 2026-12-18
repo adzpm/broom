@@ -488,6 +488,8 @@ duplicates = "Dubbletter"
 [data.rule.junk]
 application_caches = "Programcacher"
 per_application_caches_in_library_caches = "Cacher per program i ~/Library/Caches. Program bygger upp dem igen vid behov."
+electron_caches = "Cacher för Electron-program"
+electron_caches_desc = "Cacher för Electron-program (Slack, VS Code, Discord och andra) i ~/Library/Application Support: hämtade sidor och bilder, kompilerade skript, grafikshaders. Program bygger upp dem igen vid behov."
 application_logs = "Programloggar"
 log_files_applications_wrote_to_library = "Loggfiler som program skrev till ~/Library/Logs."
 crash_and_diagnostic_reports = "Krasch- och diagnosrapporter"

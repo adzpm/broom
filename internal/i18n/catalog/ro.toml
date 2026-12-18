@@ -524,6 +524,8 @@ duplicates = "Duplicate"
 [data.rule.junk]
 application_caches = "Cache-uri ale aplicațiilor"
 per_application_caches_in_library_caches = "Cache-urile fiecărei aplicații din ~/Library/Caches. Aplicațiile le refac când au nevoie."
+electron_caches = "Cache-uri ale aplicațiilor Electron"
+electron_caches_desc = "Cache-urile aplicațiilor Electron (Slack, VS Code, Discord și altele) din ~/Library/Application Support: pagini și imagini descărcate, scripturi compilate, shadere grafice. Aplicațiile le refac când au nevoie."
 application_logs = "Jurnale ale aplicațiilor"
 log_files_applications_wrote_to_library = "Fișiere jurnal scrise de aplicații în ~/Library/Logs."
 crash_and_diagnostic_reports = "Rapoarte de blocare și de diagnostic"

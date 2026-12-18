@@ -451,6 +451,8 @@ duplicates = "重复项"
 [data.rule.junk]
 application_caches = "应用程序缓存"
 per_application_caches_in_library_caches = "~/Library/Caches 中各应用程序的缓存。应用程序会在需要时重新生成。"
+electron_caches = "Electron 应用程序缓存"
+electron_caches_desc = "~/Library/Application Support 中 Electron 应用程序（Slack、VS Code、Discord 等）的缓存：下载的网页和图片、编译后的脚本、图形着色器。应用程序会在需要时重新生成。"
 application_logs = "应用程序日志"
 log_files_applications_wrote_to_library = "应用程序写入 ~/Library/Logs 的日志文件。"
 crash_and_diagnostic_reports = "崩溃与诊断报告"

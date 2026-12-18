@@ -6,8 +6,9 @@
   Aturan yang nonaktif tidak pernah dipindai dan tidak ada yang di bawahnya
   dihapus. Menonaktifkan aturan hanya menambah perlindungan.
 
-  ◼ ▾ Pembersihan sampah                                               67 item
+  ◼ ▾ Pembersihan sampah                                               68 item
   ◼     Cache aplikasi
+  ◼     Cache aplikasi Electron
   ◼     Log aplikasi
   ◼     Laporan crash dan diagnostik
   ◼     Cache di ~/.cache
@@ -18,7 +19,6 @@
   ◼     Cache Chrome
   ◼     Riwayat Chrome
   ◼     Cookie Chrome
-  ◼     Sesi Chrome
 
    space  nyala/mati   enter  perluas   esc  kembali   ?  bantuan
 

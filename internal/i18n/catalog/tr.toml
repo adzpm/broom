@@ -487,6 +487,8 @@ duplicates = "Yinelenenler"
 [data.rule.junk]
 application_caches = "Uygulama önbellekleri"
 per_application_caches_in_library_caches = "~/Library/Caches içindeki uygulama başına önbellekler. Uygulamalar gerektiğinde yeniden oluşturur."
+electron_caches = "Electron uygulaması önbellekleri"
+electron_caches_desc = "~/Library/Application Support içindeki Electron uygulamalarının (Slack, VS Code, Discord ve diğerleri) önbellekleri: indirilen sayfalar ve görseller, derlenmiş betikler, grafik gölgelendiricileri. Uygulamalar gerektiğinde yeniden oluşturur."
 application_logs = "Uygulama günlükleri"
 log_files_applications_wrote_to_library = "Uygulamaların ~/Library/Logs içine yazdığı günlük dosyaları."
 crash_and_diagnostic_reports = "Çökme ve tanılama raporları"

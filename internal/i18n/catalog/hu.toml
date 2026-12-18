@@ -487,6 +487,8 @@ duplicates = "Duplikátumok"
 [data.rule.junk]
 application_caches = "Alkalmazások gyorsítótárai"
 per_application_caches_in_library_caches = "Alkalmazásonkénti gyorsítótárak a ~/Library/Caches mappában. Az alkalmazások szükség esetén újraépítik őket."
+electron_caches = "Electron-alkalmazások gyorsítótárai"
+electron_caches_desc = "Electron-alkalmazások (Slack, VS Code, Discord és mások) gyorsítótárai a ~/Library/Application Support mappában: letöltött oldalak és képek, lefordított szkriptek, grafikus árnyalók. Az alkalmazások szükség esetén újraépítik őket."
 application_logs = "Alkalmazásnaplók"
 log_files_applications_wrote_to_library = "Az alkalmazások által a ~/Library/Logs mappába írt naplófájlok."
 crash_and_diagnostic_reports = "Összeomlási és diagnosztikai jelentések"

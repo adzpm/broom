@@ -488,6 +488,8 @@ duplicates = "Duplicados"
 [data.rule.junk]
 application_caches = "Cachés de aplicaciones"
 per_application_caches_in_library_caches = "Cachés de cada aplicación en ~/Library/Caches. Las aplicaciones las reconstruyen cuando hace falta."
+electron_caches = "Cachés de aplicaciones Electron"
+electron_caches_desc = "Cachés de las aplicaciones Electron (Slack, VS Code, Discord y otras) en ~/Library/Application Support: páginas e imágenes descargadas, scripts compilados, sombreadores gráficos. Las aplicaciones las reconstruyen cuando hace falta."
 application_logs = "Registros de aplicaciones"
 log_files_applications_wrote_to_library = "Archivos de registro que las aplicaciones escribieron en ~/Library/Logs."
 crash_and_diagnostic_reports = "Informes de fallos y de diagnóstico"

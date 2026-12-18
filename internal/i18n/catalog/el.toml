@@ -487,6 +487,8 @@ duplicates = "Διπλότυπα"
 [data.rule.junk]
 application_caches = "Κρυφές μνήμες εφαρμογών"
 per_application_caches_in_library_caches = "Κρυφές μνήμες ανά εφαρμογή στο ~/Library/Caches. Οι εφαρμογές τις ξαναδημιουργούν όταν χρειάζεται."
+electron_caches = "Κρυφές μνήμες εφαρμογών Electron"
+electron_caches_desc = "Κρυφές μνήμες εφαρμογών Electron (Slack, VS Code, Discord και άλλων) στο ~/Library/Application Support: σελίδες και εικόνες που κατέβηκαν, μεταγλωττισμένα σενάρια, shaders γραφικών. Οι εφαρμογές τις ξαναδημιουργούν όταν χρειάζεται."
 application_logs = "Αρχεία καταγραφής εφαρμογών"
 log_files_applications_wrote_to_library = "Αρχεία καταγραφής που έγραψαν οι εφαρμογές στο ~/Library/Logs."
 crash_and_diagnostic_reports = "Αναφορές κατάρρευσης και διαγνωστικά"

@@ -452,6 +452,8 @@ duplicates = "重複"
 [data.rule.junk]
 application_caches = "アプリケーションのキャッシュ"
 per_application_caches_in_library_caches = "~/Library/Caches にあるアプリケーションごとのキャッシュ。アプリケーションが必要なときに作り直します。"
+electron_caches = "Electron アプリケーションのキャッシュ"
+electron_caches_desc = "~/Library/Application Support にある Electron アプリケーション(Slack、VS Code、Discord など)のキャッシュ。ダウンロードしたページと画像、コンパイル済みのスクリプト、グラフィックスのシェーダです。アプリケーションが必要なときに作り直します。"
 application_logs = "アプリケーションのログ"
 log_files_applications_wrote_to_library = "アプリケーションが ~/Library/Logs に書き込んだログファイル。"
 crash_and_diagnostic_reports = "クラッシュレポートと診断レポート"

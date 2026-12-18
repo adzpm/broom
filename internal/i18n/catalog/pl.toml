@@ -560,6 +560,8 @@ duplicates = "Duplikaty"
 [data.rule.junk]
 application_caches = "Pamięci podręczne programów"
 per_application_caches_in_library_caches = "Pamięci podręczne poszczególnych programów w ~/Library/Caches. Programy odbudowują je, gdy trzeba."
+electron_caches = "Pamięci podręczne programów Electron"
+electron_caches_desc = "Pamięci podręczne programów Electron (Slack, VS Code, Discord i innych) w ~/Library/Application Support: pobrane strony i obrazy, skompilowane skrypty, shadery grafiki. Programy odbudowują je, gdy trzeba."
 application_logs = "Logi programów"
 log_files_applications_wrote_to_library = "Pliki logów, które programy zapisały w ~/Library/Logs."
 crash_and_diagnostic_reports = "Raporty awarii i diagnostyczne"

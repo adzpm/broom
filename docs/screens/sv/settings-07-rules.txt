@@ -6,8 +6,9 @@
   En regel som är av söks aldrig igenom och inget under den tas bort. Att
   stänga av en regel ger bara mer skydd.
 
-  ◼ ▾ Skräprensning                                                  67 objekt
+  ◼ ▾ Skräprensning                                                  68 objekt
   ◼     Programcacher
+  ◼     Cacher för Electron-program
   ◼     Programloggar
   ◼     Krasch- och diagnosrapporter
   ◼     Cacheminnen i ~/.cache
@@ -18,7 +19,6 @@
   ◼     Chrome-cache
   ◼     Chrome-historik
   ◼     Chrome-cookies
-  ◼     Chrome-sessioner
 
    space  på/av   enter  fäll ut   esc  tillbaka   ?  hjälp
 

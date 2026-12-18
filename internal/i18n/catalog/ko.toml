@@ -452,6 +452,8 @@ duplicates = "중복"
 [data.rule.junk]
 application_caches = "응용 프로그램 캐시"
 per_application_caches_in_library_caches = "~/Library/Caches에 있는 응용 프로그램별 캐시. 필요하면 응용 프로그램이 다시 만듭니다."
+electron_caches = "Electron 응용 프로그램 캐시"
+electron_caches_desc = "~/Library/Application Support에 있는 Electron 응용 프로그램(Slack, VS Code, Discord 등)의 캐시: 내려받은 페이지와 이미지, 컴파일된 스크립트, 그래픽 셰이더. 필요하면 응용 프로그램이 다시 만듭니다."
 application_logs = "응용 프로그램 로그"
 log_files_applications_wrote_to_library = "응용 프로그램이 ~/Library/Logs에 쓴 로그 파일."
 crash_and_diagnostic_reports = "충돌 및 진단 보고서"

@@ -429,7 +429,10 @@ func TestJetBrainsIDEsAreRecognizedByTheirVendorPrefix(t *testing.T) {
 // started since the scan. Whose an entry is by its name alone is for
 // the rule to declare: the catch-all rules of ~/Library/Caches and
 // ~/Library/Logs do, because folders there are named after the
-// application that keeps them, and no other rule of the module does.
+// application that keeps them, and so does the rule over the caches of
+// Electron applications, by the data folder the cache lies in, which
+// Electron names after the application. No other rule of the module
+// does.
 func TestOnlyTheCatchAllRulesNameEntriesAfterTheirOwner(t *testing.T) {
 	var byName []string
 
@@ -439,5 +442,5 @@ func TestOnlyTheCatchAllRulesNameEntriesAfterTheirOwner(t *testing.T) {
 		}
 	}
 
-	assert.ElementsMatch(t, []string{"user-caches", "user-logs"}, byName)
+	assert.ElementsMatch(t, []string{"user-caches", "user-logs", ruleElectron}, byName)
 }

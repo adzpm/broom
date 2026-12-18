@@ -16,7 +16,7 @@
     Staré soubory: alespoň      10 MB
     Duplicity: alespoň          1,0 MB
     Výjimky                     0 cest
-    Pravidla                    88 z 88 zapnuto
+    Pravidla                    89 z 89 zapnuto
 
   Automaticky se řídí jazykem macOS a proměnnou LANG terminálu. Volba --lang a
 

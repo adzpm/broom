@@ -11,7 +11,7 @@
     Stare pliki: co najmniej   10 MB
     Duplikaty: co najmniej     1,0 MB
     Wykluczenia                0 ścieżek
-    Reguły                     88 z 88 włączonych
+    Reguły                     89 z 89 włączonych
 
   Automatycznie ruch jest włączony w terminalu, chyba że w ustawieniach Dostępności macOS włączono Redukuj ruch.
   BROOM_REDUCED_MOTION=1 zawsze zatrzymuje cały ruch.

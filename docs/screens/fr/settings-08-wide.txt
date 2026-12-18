@@ -11,7 +11,7 @@
     Fichiers anciens : au moins          10 Mo
     Doublons : au moins                  1,0 Mo
     Exclusions                           0 chemin
-    Règles                               88 sur 88 activées
+    Règles                               89 sur 89 activées
 
   Automatique anime dans un terminal, sauf si Réduire les animations est activé dans les réglages d'Accessibilité de
   macOS. BROOM_REDUCED_MOTION=1 arrête toujours toute animation.

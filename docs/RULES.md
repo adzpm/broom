@@ -5,6 +5,7 @@
 | Rule | Risk | Goes | What it removes |
 |---|---|---|---|
 | `user-caches` | safe | for good | Per-application caches in ~/Library/Caches. Applications rebuild them when needed. |
+| `electron-caches` | safe | for good | Caches of Electron applications (Slack, VS Code, Discord and others) in ~/Library/Application Support: downloaded pages and images, compiled scripts, graphics shaders. Applications rebuild them when needed. |
 | `user-logs` | safe | for good | Log files applications wrote to ~/Library/Logs. |
 | `crash-reports` | safe | for good | Reports written when an application crashed or hung. Useful only while investigating that crash. |
 | `trash` | caution | for good | Everything in the Trash of your home volume. |
@@ -149,6 +150,98 @@ of root's that it can read (a command run with `sudo` makes them) is
 listed as `another user's`, since what it holds cannot be removed. None
 of them is preselected. A cache of a macOS service that macOS closes is
 listed as in use by macOS, as when it can be read.
+
+## Caches in Application Support
+
+An Electron application (Slack, VS Code, Discord, Notion, Figma, Postman,
+Cursor, and many more) is Chromium inside, and Chromium keeps its caches
+where Electron keeps the application's data:
+`~/Library/Application Support/<application>`. The same folder holds what
+does not come back: cookies and the sign-in, Local Storage, IndexedDB,
+Session Storage, the service workers, the application's own files. So
+`electron-caches` takes only folders of exact names, and only in a folder
+that Chromium's own files show to be a Chromium profile.
+
+A folder is a profile when it holds both files Chromium writes in every
+profile, `Preferences` and `Network Persistent State`, as regular files of
+exactly those names
+([chrome_constants.h](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/chrome/common/chrome_constants.h#L93-L109);
+Electron writes them in each of its profiles:
+[Preferences](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/electron_browser_context.cc#L456),
+[Network Persistent State](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/net/network_context_service.cc#L97-L99)).
+The rule looks at every folder directly in `~/Library/Application Support`
+that is one, and at each folder in its
+[`Partitions`](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/electron_browser_context.cc#L408)
+that is one (the profiles of the application's other sessions). In a
+profile it takes:
+
+| Folder | What Chromium keeps there | Source |
+|---|---|---|
+| `Cache/Cache_Data` | The HTTP cache: pages, images, scripts. Only `Cache_Data`, never `Cache` itself | `kCacheDataDirectoryName`, [content/browser/network_service_instance_impl.h](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/content/browser/network_service_instance_impl.h#L38-L45); Electron puts the cache at `<profile>/Cache`, [network_context_service.cc](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/net/network_context_service.cc#L93-L95) |
+| `Code Cache` | Compiled JavaScript and WebAssembly | [content/browser/storage_partition_impl.cc](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/content/browser/storage_partition_impl.cc#L1666-L1674) |
+| `GPUCache`, `DawnWebGPUCache`, `DawnGraphiteCache`; `DawnCache` (the WebGPU cache's name before Chromium 124) | Compiled GPU programs | [gpu/ipc/common/gpu_disk_cache_type.cc](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/gpu/ipc/common/gpu_disk_cache_type.cc#L43-L53), and [before](https://github.com/chromium/chromium/blob/123.0.6312.0/gpu/ipc/common/gpu_disk_cache_type.cc#L35-L44) |
+
+and in the application's data folder only (not in a partition):
+
+| Folder | What is kept there | Source |
+|---|---|---|
+| `ShaderCache`, `GrShaderCache`, `GraphiteDawnCache`, `GPUPersistentCache` | Shaders the GPU process compiled | `ElectronBrowserClient::GetShaderDiskCacheDirectory` and its siblings, [electron_browser_client.cc](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/electron_browser_client.cc#L1368-L1382) |
+| `CachedData` | VS Code's compiled code of its own scripts, a folder per release; VS Code removes the old ones itself | [src/mainImpl.ts](https://github.com/microsoft/vscode/blob/53e22f8aa5946d286eab3a97b26de88053d9d44e/src/mainImpl.ts#L667), [codeCacheCleaner.ts](https://github.com/microsoft/vscode/blob/53e22f8aa5946d286eab3a97b26de88053d9d44e/src/vs/code/electron-utility/sharedProcess/contrib/codeCacheCleaner.ts) |
+| `CachedExtensionVSIXs` | The last extensions VS Code downloaded, twenty at most; it downloads one again when it needs it | [environmentService.ts](https://github.com/microsoft/vscode/blob/53e22f8aa5946d286eab3a97b26de88053d9d44e/src/vs/platform/environment/common/environmentService.ts#L126-L134), [extensionDownloader.ts](https://github.com/microsoft/vscode/blob/53e22f8aa5946d286eab3a97b26de88053d9d44e/src/vs/platform/extensionManagement/node/extensionDownloader.ts) |
+
+The last two only in a data folder that also holds VS Code's `User`
+folder (its settings): VS Code and the editors built on it (Cursor and
+VSCodium, for example) keep them.
+
+The HTTP cache, the code cache and the shader cache are what Chromium
+itself clears as "Cached images and files"
+([`DATA_TYPE_CACHE`](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/content/public/browser/browsing_data_remover.h#L89),
+[what it clears](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/content/browser/browsing_data/browsing_data_remover_impl.cc#L464-L597)),
+and Chromium makes each again when it finds it missing.
+
+Left out on purpose:
+
+- **`Service Worker/CacheStorage`** (and the rest of `Service Worker`):
+  what a site or an application put there itself with the Cache API, often
+  to work offline. Chromium counts it as site data with Local Storage and
+  IndexedDB (`DATA_TYPE_DOM_STORAGE`, in
+  [browsing_data_remover.h](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/content/public/browser/browsing_data_remover.h#L82-L85)),
+  not as a cache, and clears it only with cookies and other site data.
+  An application may work without it only after downloading it again, or
+  not at all while offline.
+- **`Crashpad/completed`**: reports of crashes, not a cache, and small;
+  Crashpad prunes them itself.
+- **A `Cache` folder without `Cache_Data`**: the HTTP cache of Chromium
+  before 2021, and in any other application a folder of that name means
+  nothing. Neither is told from the other by its name.
+- **The folders of the browsers broom has rules for** (Chrome, Edge,
+  Brave, Arc, Vivaldi, Chromium) are their rules' own, and the rule does
+  not look into them. A browser keeps its HTTP cache and code cache in
+  `~/Library/Caches` on a Mac, where its cache rule takes them, and in its
+  profiles in Application Support only GPU and shader caches of a few
+  megabytes, which no rule takes. Nothing in a browser's profile is
+  selected by this rule: its history, cookies and sessions stay with their
+  own rules, never selected for you.
+- **A folder deeper than one level** (`Microsoft/Teams`): applications
+  that keep their data there are not looked at.
+
+A cache goes for good, as the caches in `~/Library/Caches` do, and is
+selected for you unless its application runs. The application is known
+by the name of its data folder, which Electron names after the
+application (`Slack`, `Code`, `discord`): while one of that name runs
+(ignoring the letter case), its caches are listed as in use and not
+selected, and right before the confirmation broom asks again. Without the
+list of running applications nothing of the rule is selected. A cache of
+an application that runs can still be selected; Chromium rebuilds it,
+but the application may misbehave until it is started again.
+
+Only real folders are entered and taken: a symbolic link in the place of
+a data folder, of `Partitions`, of a cache or of a folder on the way to
+one is not followed, and one inside a cache goes as a link. The engine
+refuses, under this rule, anything in Application Support but the
+folders above, whatever a scan reports. The duplicate finder never keeps
+a copy in one of those caches, and still searches the rest of Application
+Support when you choose a folder there.
 
 ## Safari
 

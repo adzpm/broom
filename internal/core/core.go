@@ -7,7 +7,9 @@ import (
 	"context"
 	"errors"
 	"io/fs"
+	"os"
 	"path"
+	"path/filepath"
 	"strings"
 	"syscall"
 )
@@ -176,6 +178,76 @@ type Root struct {
 	// the root holds more than the rule is about: the engine then
 	// refuses everything else, whatever a scan reports.
 	Entries []string
+	// Scattered says that the rule takes only the entries it declares,
+	// which lie scattered below the root, and that the root is not a
+	// folder that gets emptied: ~/Library/Application Support, where
+	// Electron applications keep their caches next to what they cannot
+	// rebuild. The folders the rule empties are the entries (Emptied).
+	Scattered bool
+}
+
+// Emptied lists the folders the rule empties at the root, for what
+// needs to know where things go and come back (the duplicate finder
+// never keeps a copy there): the root, or the folders on disk now that
+// match the entries of a scattered root. Those are found by their
+// names alone, read from the folders' listings; a symbolic link is
+// not followed.
+func (r Root) Emptied() []string {
+	if !r.Scattered {
+		return []string{r.Path}
+	}
+
+	patterns := make([][]string, 0, len(r.Entries))
+	for _, pattern := range r.Entries {
+		patterns = append(patterns, strings.Split(pattern, "/"))
+	}
+
+	return matchDirs(r.Path, patterns)
+}
+
+// matchDirs lists the folders below dir that match one of the
+// patterns, each a list of segments, reading every folder once.
+func matchDirs(dir string, patterns [][]string) []string {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil
+	}
+
+	var out []string
+
+	for _, entry := range entries {
+		if !entry.IsDir() {
+			continue
+		}
+
+		var (
+			matched bool
+			deeper  [][]string
+		)
+
+		for _, segments := range patterns {
+			if ok, err := path.Match(segments[0], entry.Name()); err != nil || !ok {
+				continue
+			}
+
+			if len(segments) == 1 {
+				matched = true
+			} else {
+				deeper = append(deeper, segments[1:])
+			}
+		}
+
+		p := filepath.Join(dir, entry.Name())
+		if matched {
+			out = append(out, p)
+		}
+
+		if len(deeper) > 0 {
+			out = append(out, matchDirs(p, deeper)...)
+		}
+	}
+
+	return out
 }
 
 // Declares reports whether the rule covers the path rel, given
@@ -262,6 +334,13 @@ type Rule struct {
 	// use. For every other rule a name says nothing about who owns the
 	// entry: ~/orca is not Orca's because Orca runs.
 	OwnerByName bool
+	// OwnerFolder, for a rule whose entries are named after their owner,
+	// says which folder on the way to an entry carries the owner's
+	// name; nil means the entry's own. The caches Chromium keeps for an
+	// Electron application lie in the application's data folder
+	// (~/Library/Application Support/Slack/Cache/Cache_Data), which is
+	// named after the application.
+	OwnerFolder func(path string) string
 	// Guard, when set, is asked by the engine right before it acts on
 	// a finding of the rule, after every check of its own has passed.
 	// An error leaves the entry alone and is the reason reported. It
@@ -297,6 +376,17 @@ type Rule struct {
 	// folder went to the Trash. It never runs when the move did not
 	// happen, and its failure does not undo the move.
 	Then *Command
+}
+
+// OwnerName is the name an entry of the rule is owned by, for a rule
+// whose entries are named after their owner (OwnerByName): the name of
+// the folder OwnerFolder says, or the entry's own.
+func (r Rule) OwnerName(path string) string {
+	if r.OwnerFolder != nil {
+		return r.OwnerFolder(path)
+	}
+
+	return filepath.Base(path)
 }
 
 // Command is a command of another program that a rule runs on a

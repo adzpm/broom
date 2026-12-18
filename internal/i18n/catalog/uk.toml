@@ -559,6 +559,8 @@ duplicates = "Дублікати"
 [data.rule.junk]
 application_caches = "Кеші програм"
 per_application_caches_in_library_caches = "Кеші окремих програм у ~/Library/Caches. Програми відновлюють їх за потреби."
+electron_caches = "Кеші програм на Electron"
+electron_caches_desc = "Кеші програм на Electron (Slack, VS Code, Discord та інших) у ~/Library/Application Support: завантажені сторінки й зображення, скомпільовані скрипти, графічні шейдери. Програми відновлюють їх за потреби."
 application_logs = "Журнали програм"
 log_files_applications_wrote_to_library = "Файли журналів, які програми записали до ~/Library/Logs."
 crash_and_diagnostic_reports = "Звіти про збої та діагностика"

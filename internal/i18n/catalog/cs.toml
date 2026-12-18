@@ -560,6 +560,8 @@ duplicates = "Duplicity"
 [data.rule.junk]
 application_caches = "Mezipaměti aplikací"
 per_application_caches_in_library_caches = "Mezipaměti jednotlivých aplikací v ~/Library/Caches. Aplikace je podle potřeby vytvoří znovu."
+electron_caches = "Mezipaměti aplikací Electron"
+electron_caches_desc = "Mezipaměti aplikací Electron (Slack, VS Code, Discord a další) v ~/Library/Application Support: stažené stránky a obrázky, zkompilované skripty, grafické shadery. Aplikace je podle potřeby vytvoří znovu."
 application_logs = "Logy aplikací"
 log_files_applications_wrote_to_library = "Soubory logů, které aplikace zapsaly do ~/Library/Logs."
 crash_and_diagnostic_reports = "Zprávy o pádech a diagnostické zprávy"

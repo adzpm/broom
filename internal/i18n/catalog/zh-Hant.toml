@@ -451,6 +451,8 @@ duplicates = "重複項目"
 [data.rule.junk]
 application_caches = "應用程式快取"
 per_application_caches_in_library_caches = "~/Library/Caches 中各應用程式的快取。應用程式會在需要時重新產生。"
+electron_caches = "Electron 應用程式快取"
+electron_caches_desc = "~/Library/Application Support 中 Electron 應用程式（Slack、VS Code、Discord 等）的快取：下載的網頁和圖片、編譯後的指令碼、圖形著色器。應用程式會在需要時重新產生。"
 application_logs = "應用程式記錄"
 log_files_applications_wrote_to_library = "應用程式寫入 ~/Library/Logs 的記錄檔。"
 crash_and_diagnostic_reports = "當機與診斷報告"

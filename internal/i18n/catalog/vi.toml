@@ -451,6 +451,8 @@ duplicates = "Bản trùng"
 [data.rule.junk]
 application_caches = "Bộ nhớ đệm ứng dụng"
 per_application_caches_in_library_caches = "Bộ nhớ đệm của từng ứng dụng trong ~/Library/Caches. Ứng dụng tạo lại khi cần."
+electron_caches = "Bộ nhớ đệm của ứng dụng Electron"
+electron_caches_desc = "Bộ nhớ đệm của các ứng dụng Electron (Slack, VS Code, Discord và các ứng dụng khác) trong ~/Library/Application Support: trang và hình ảnh đã tải về, tập lệnh đã biên dịch, shader đồ họa. Ứng dụng tạo lại khi cần."
 application_logs = "Nhật ký ứng dụng"
 log_files_applications_wrote_to_library = "Tệp nhật ký ứng dụng ghi vào ~/Library/Logs."
 crash_and_diagnostic_reports = "Báo cáo sự cố và chẩn đoán"

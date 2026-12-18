@@ -16,7 +16,7 @@
     Alte Dateien: ab          10 MB
     Duplikate: ab             1,0 MB
     Ausschlüsse               0 Pfade
-    Regeln                    88 von 88 an
+    Regeln                    89 von 89 an
 
   Automatisch folgt der Sprache von macOS und LANG des Terminals. Die Option -
 

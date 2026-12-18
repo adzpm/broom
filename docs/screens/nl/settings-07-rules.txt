@@ -6,8 +6,9 @@
   Een regel die uit staat wordt nooit gescand en niets eronder wordt
   verwijderd. Een regel uitzetten voegt alleen bescherming toe.
 
-  ◼ ▾ Rommel opruimen                                            67 onderdelen
+  ◼ ▾ Rommel opruimen                                            68 onderdelen
   ◼     Programmacaches
+  ◼     Caches van Electron-programma's
   ◼     Programmalogs
   ◼     Crash- en diagnoserapporten
   ◼     Caches in ~/.cache
@@ -18,7 +19,6 @@
   ◼     Chrome-cache
   ◼     Chrome-geschiedenis
   ◼     Chrome-cookies
-  ◼     Chrome-sessies
 
    space  aan/uit   enter  uitklappen   esc  terug   ?  help
 

@@ -357,4 +357,25 @@ func TestAFolderNamedLikeARunningApplicationIsNotItsData(t *testing.T) {
 	p = plan(item(owned, "Library/Application Support/Workspaces"))
 	require.Len(t, p.refused, 1)
 	require.ErrorIs(t, p.refused[0].Err, errStarted)
+
+	// A rule whose entries lie in a folder named after their owner (the
+	// caches of an Electron application, in its data folder) says which
+	// folder: the name of that folder counts, not the entry's own.
+	support := e.HomePath("Library", "Application Support")
+	inFolder := core.Rule{
+		ID: "electron-caches", Risk: core.RiskSafe, Disposal: core.DisposalPermanent, OwnerByName: true,
+		Roots: []core.Root{{Path: support}},
+		OwnerFolder: func(path string) string {
+			rel, _ := filepath.Rel(support, path)
+
+			return strings.Split(rel, string(filepath.Separator))[0]
+		},
+	}
+
+	p = plan(item(inFolder, "Library/Application Support/orca/Code Cache"))
+	require.Len(t, p.refused, 1)
+	require.ErrorIs(t, p.refused[0].Err, errStarted)
+
+	p = plan(item(inFolder, "Library/Application Support/Slack/Code Cache"))
+	assert.Len(t, p.items, 1, "the cache of an application that does not run goes")
 }

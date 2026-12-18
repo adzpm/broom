@@ -2,9 +2,12 @@ package core
 
 import (
 	"io/fs"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestFormatBytes(t *testing.T) {
@@ -101,4 +104,38 @@ func TestRootDeclares(t *testing.T) {
 
 	broken := Root{Path: "/r", Entries: []string{"[unclosed"}}
 	assert.False(t, broken.Declares("[unclosed"), "a pattern that cannot be parsed matches nothing")
+}
+
+// A root gets emptied as a whole, unless the rule says its entries lie
+// scattered in it: then what gets emptied is the folders on disk that
+// match the entries, each folder read once, no link followed.
+func TestRootEmptied(t *testing.T) {
+	assert.Equal(t, []string{"/r"}, Root{Path: "/r", Entries: []string{"*"}}.Emptied())
+
+	dir := t.TempDir()
+
+	for _, rel := range []string{
+		"Slack/Code Cache/js", "Slack/Cache/Cache_Data", "Slack/Cache/No_Vary_Search", "Slack/Local Storage",
+		"Slack/Partitions/p/GPUCache", "Other/Documents", "outside/Code Cache",
+	} {
+		require.NoError(t, os.MkdirAll(filepath.Join(dir, filepath.FromSlash(rel)), 0o755))
+	}
+
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "Other", "GPUCache"), nil, 0o644))
+	require.NoError(t, os.Symlink(filepath.Join(dir, "outside"), filepath.Join(dir, "Linked")))
+
+	scattered := Root{Path: dir, Scattered: true, Entries: []string{
+		"*/Code Cache", "*/Cache/Cache_Data", "*/GPUCache", "*/Partitions/*/GPUCache",
+	}}
+
+	got := scattered.Emptied()
+	for i := range got {
+		got[i], _ = filepath.Rel(dir, got[i])
+	}
+
+	assert.ElementsMatch(t, []string{
+		"Slack/Code Cache", "Slack/Cache/Cache_Data", "Slack/Partitions/p/GPUCache", "outside/Code Cache",
+	}, got, "a file of a matching name is not a folder, and a link is not followed")
+
+	assert.Empty(t, Root{Path: filepath.Join(dir, "missing"), Scattered: true, Entries: []string{"*"}}.Emptied())
 }

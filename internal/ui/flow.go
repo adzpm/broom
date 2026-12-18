@@ -3,7 +3,6 @@ package ui
 import (
 	"context"
 	"errors"
-	"path/filepath"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -873,8 +872,8 @@ func makePlan(ctx context.Context, e env.Env, engine *safedelete.Engine, in chec
 
 // startedSince reports whether an application that owns the entry is
 // running now: one the rule names or, for a rule whose entries are
-// named after their owner (core.Rule.OwnerByName), one the entry is
-// named after.
+// named after their owner (core.Rule.OwnerByName), one the entry, or
+// the folder the rule says (core.Rule.OwnerFolder), is named after.
 //
 // Who owns an entry is the rule's to say. A name alone is not
 // ownership: a folder of the user's that happens to be called like a
@@ -886,7 +885,7 @@ func startedSince(running env.Snapshot, it safedelete.Item) bool {
 		return true
 	}
 
-	return it.Rule.OwnerByName && running.Owner(filepath.Base(it.Finding.Path)) != ""
+	return it.Rule.OwnerByName && running.Owner(it.Rule.OwnerName(it.Finding.Path)) != ""
 }
 
 // GroupByRule arranges findings as category, rule, finding. Categories

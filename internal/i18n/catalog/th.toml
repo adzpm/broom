@@ -451,6 +451,8 @@ duplicates = "ไฟล์ซ้ำ"
 [data.rule.junk]
 application_caches = "แคชของแอป"
 per_application_caches_in_library_caches = "แคชของแต่ละแอปใน ~/Library/Caches แอปจะสร้างใหม่เมื่อจำเป็น"
+electron_caches = "แคชของแอป Electron"
+electron_caches_desc = "แคชของแอป Electron (Slack, VS Code, Discord และอื่น ๆ) ใน ~/Library/Application Support: หน้าเว็บและรูปภาพที่ดาวน์โหลดมา สคริปต์ที่คอมไพล์แล้ว เชดเดอร์กราฟิก แอปจะสร้างใหม่เมื่อจำเป็น"
 application_logs = "บันทึกของแอป"
 log_files_applications_wrote_to_library = "ไฟล์บันทึกที่แอปเขียนไว้ใน ~/Library/Logs"
 crash_and_diagnostic_reports = "รายงานการหยุดทำงานและการวินิจฉัย"

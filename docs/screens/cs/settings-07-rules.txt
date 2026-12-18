@@ -6,8 +6,9 @@
   Vypnuté pravidlo se nikdy neskenuje a nic pod ním se neodstraňuje. Vypnutí
   pravidla jen přidává ochranu.
 
-  ◼ ▾ Čištění odpadu                                                67 položek
+  ◼ ▾ Čištění odpadu                                                68 položek
   ◼     Mezipaměti aplikací
+  ◼     Mezipaměti aplikací Electron
   ◼     Logy aplikací
   ◼     Zprávy o pádech a diagnostické zprávy
   ◼     Mezipaměti v ~/.cache
@@ -18,7 +19,6 @@
   ◼     Mezipaměť Chrome
   ◼     Historie Chrome
   ◼     Soubory cookie Chrome
-  ◼     Relace Chrome
 
    space  zap/vyp   enter  rozbalit   esc  zpět   ?  nápověda
 

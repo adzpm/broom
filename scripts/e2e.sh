@@ -306,6 +306,10 @@ case_junk() {
 	local L=$HOME/Library/Logs/com.example.broom-e2e
 	local A=$HOME/Library/Developer/Xcode/Archives/2026-12-17-broom-e2e
 	local M=$HOME/.m2/repository/broom-e2e
+	# An Electron application's data folder, a Chromium profile by its
+	# two files, and a folder of the same shape without them.
+	local E="$HOME/Library/Application Support/BroomE2EElectron"
+	local N="$HOME/Library/Application Support/BroomE2EPlain"
 	local run p
 
 	say "real files in the places the rules cover"
@@ -317,7 +321,13 @@ case_junk() {
 	plutil -create xml1 "$A/BroomE2E.xcarchive/Info.plist"
 	fill "$M/broom-e2e-lib/1.0/broom-e2e-lib-1.0.jar" 256
 	echo '<project/>' >"$M/broom-e2e-lib/1.0/broom-e2e-lib-1.0.pom"
-	for p in C L A M; do keep "before-$p" "${!p}"; done
+	fill "$E/Preferences" 1
+	fill "$E/Network Persistent State" 1
+	fill "$E/Cache/Cache_Data/f_000001" 512
+	fill "$E/Code Cache/js/index" 64
+	fill "$E/Local Storage/leveldb/000003.log" 64
+	fill "$N/Cache/Cache_Data/f_000001" 512
+	for p in C L A M E N; do keep "before-$p" "${!p}"; done
 	ls -la "$TRASH" >"$OUT/$CASE/trash-before.txt"
 	local log0
 	log0=$(log_sha)
@@ -331,14 +341,23 @@ case_junk() {
 	finding "$LAST" "$L" '.rule == "user-logs" and .disposal == "permanent" and .selected'
 	finding "$LAST" "$A" '.rule == "xcode-archives" and .disposal == "trash"'
 	finding "$LAST" "$M" '.rule == "maven-repository" and .disposal == "trash"'
-	b clean-dry-run clean --dry-run --rule user-caches --rule user-logs --rule xcode-archives --rule maven-repository
+	finding "$LAST" "$E/Cache/Cache_Data" '.rule == "electron-caches" and .disposal == "permanent" and .selected'
+	finding "$LAST" "$E/Code Cache" '.rule == "electron-caches" and .disposal == "permanent" and .selected'
+	jq -e --arg e "$E/" --arg n "$N/" '[.findings[]? | select(.path | startswith($e) or startswith($n)) | .path] |
+		sort == ([$e + "Cache/Cache_Data", $e + "Code Cache"] | sort)' "$LAST" >/dev/null ||
+		fail "the scan lists more of $E or $N than the two caches of the Chromium profile"
+	ok "of the data folders, only the caches of the Chromium profile are listed"
+	b clean-dry-run clean --dry-run --rule user-caches --rule user-logs --rule xcode-archives --rule maven-repository \
+		--rule electron-caches
 	expect_rc 0
 	listed "would remove" "$C"
 	listed "would remove" "$L"
 	listed "would trash" "$A"
 	listed "would trash" "$M"
-	ok "the dry run lists all four, each with what would happen to it"
-	for p in C L A M; do
+	listed "would remove" "$E/Cache/Cache_Data"
+	listed "would remove" "$E/Code Cache"
+	ok "the dry run lists all six, each with what would happen to it"
+	for p in C L A M E N; do
 		unchanged "$p" "${!p}" "${!p} unchanged by scan and dry run"
 	done
 	ls -la "$TRASH" >"$OUT/$CASE/trash-after-dry-run.txt"
@@ -347,12 +366,15 @@ case_junk() {
 	ok "the removal log unchanged by scan and dry run"
 
 	say "clean: what regenerates is removed, the rest goes to the Trash"
-	b clean clean --yes --rule user-caches --rule user-logs --rule xcode-archives --rule maven-repository
+	b clean clean --yes --rule user-caches --rule user-logs --rule xcode-archives --rule maven-repository \
+		--rule electron-caches
 	expect_rc 0
 	last_run
 	run=$RUN
 	echo "run: $run"
-	for p in C L; do
+	# shellcheck disable=SC2034 # read as ${!p} below
+	local EC="$E/Cache/Cache_Data" ECC="$E/Code Cache"
+	for p in C L EC ECC; do
 		absent "${!p}"
 		logged "$run" "${!p}" removed || fail "the removal log has no 'removed' for ${!p}"
 		trash_path_of "${!p}"
@@ -389,7 +411,13 @@ case_junk() {
 	ok "the removal log records both restores"
 	for p in C L; do absent "${!p}"; done
 	ok "what was removed for good stays removed"
-	rm -rf "$A" "$M"
+	present "$E/Preferences"
+	present "$E/Network Persistent State"
+	present "$E/Cache"
+	present "$E/Local Storage/leveldb/000003.log"
+	ok "the profile, its Local Storage and the folder around Cache_Data stay"
+	unchanged N "$N" "$N, not a Chromium profile, unchanged"
+	rm -rf "$A" "$M" "$E" "$N"
 	rmdir "$(dirname "$A")" 2>/dev/null || true
 
 	say "the folder .cache of the home: taken only as a path named with --path, to the Trash"
