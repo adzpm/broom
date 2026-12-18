@@ -350,6 +350,26 @@ func groupApp(findings []core.Finding, rules map[string]core.Rule, p plan) []*ui
 	return roots
 }
 
+// caskGroups are the records of Homebrew whose application broom did
+// not find, shown and left to Homebrew: those whose application is
+// gone, then those broom cannot judge (no command).
+func caskGroups(gone, unsure []*ui.Node, rule *core.Rule) []*ui.Node {
+	var groups []*ui.Node
+
+	for _, g := range []struct {
+		label    string
+		children []*ui.Node
+	}{{i18n.T("uninstall.cask_records"), gone}, {i18n.T("uninstall.cask_unsure"), unsure}} {
+		if len(g.children) > 0 {
+			groups = append(groups, &ui.Node{
+				Label: g.label, Expanded: true, Children: g.children, Data: rule, Disabled: true,
+			})
+		}
+	}
+
+	return groups
+}
+
 // groupOrphans arranges orphans by the bundle identifier they are
 // named after, largest first. Nothing is checked, and "select
 // suggested" checks nothing: an orphan is taken by pointing at it or
@@ -359,6 +379,7 @@ func groupOrphans(findings []core.Finding, rules map[string]core.Rule, p plan) [
 		roots  []*ui.Node
 		denied []*ui.Node
 		casks  []*ui.Node
+		unsure []*ui.Node
 	)
 
 	states := p.states()
@@ -374,6 +395,10 @@ func groupOrphans(findings []core.Finding, rules map[string]core.Rule, p plan) [
 		switch {
 		case it.state == stateDenied:
 			denied = append(denied, n)
+
+			continue
+		case it.cask && it.unsure:
+			unsure = append(unsure, n)
 
 			continue
 		case it.cask:
@@ -402,13 +427,7 @@ func groupOrphans(findings []core.Finding, rules map[string]core.Rule, p plan) [
 		return cmp.Or(cmp.Compare(sizeB, sizeA), cmp.Compare(a.Label, b.Label))
 	})
 
-	// Records of Homebrew whose application is gone: shown, left to
-	// Homebrew.
-	if len(casks) > 0 {
-		roots = append(roots, &ui.Node{
-			Label: i18n.T("uninstall.cask_records"), Expanded: true, Children: casks, Data: &rule, Disabled: true,
-		})
-	}
+	roots = append(roots, caskGroups(casks, unsure, &rule)...)
 
 	if len(denied) > 0 {
 		roots = append(roots, &ui.Node{

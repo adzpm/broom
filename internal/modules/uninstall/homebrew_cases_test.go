@@ -223,7 +223,21 @@ func TestOddFilesInARecord(t *testing.T) {
 		"the configuration is a pipe": func(t *testing.T, record string) {
 			t.Helper()
 
-			require.NoError(t, unix.Mkfifo(filepath.Join(record, ".metadata", "config.json"), 0o644))
+			path := filepath.Join(record, ".metadata", "config.json")
+			require.NoError(t, os.Remove(path))
+			require.NoError(t, unix.Mkfifo(path, 0o644))
+		},
+		// Homebrew reads config.json through a link, and so does broom:
+		// a link to a pipe must not hang it either.
+		"the configuration is a link to a pipe": func(t *testing.T, record string) {
+			t.Helper()
+
+			path := filepath.Join(record, ".metadata", "config.json")
+			pipe := filepath.Join(filepath.Dir(record), "..", "pipe")
+
+			require.NoError(t, os.Remove(path))
+			require.NoError(t, unix.Mkfifo(pipe, 0o644))
+			require.NoError(t, os.Symlink(pipe, path))
 		},
 		"the receipt is a link to a simple one": func(t *testing.T, record string) {
 			t.Helper()
@@ -253,7 +267,7 @@ func TestOddFilesInARecord(t *testing.T) {
 			case casks := <-done:
 				require.Len(t, casks, 1)
 
-				if name != "the configuration is a pipe" {
+				if !strings.HasPrefix(name, "the configuration is") {
 					assert.False(t, casks[0].whole(), "a record with such a file was taken for a simple cask")
 				}
 			case <-time.After(10 * time.Second):

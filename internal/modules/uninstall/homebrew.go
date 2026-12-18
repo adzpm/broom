@@ -3,6 +3,9 @@ package uninstall
 import (
 	"cmp"
 	"encoding/json"
+	"errors"
+	"io/fs"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -58,6 +61,20 @@ type cask struct {
 	// environment variable does not decide what broom moves: such a
 	// record is shown, and left to Homebrew.
 	fromEnv bool
+	// stops is set when the uninstall stanza quits or signals the
+	// application: brew uninstall does that by bundle identifier,
+	// wherever the application runs.
+	stops bool
+	// certainty says how sure broom is of where Homebrew looks for the
+	// applications (homebrew.Certainty), and folderUnknown that the
+	// definition was left unread because its application folder is one
+	// broom does not take.
+	certainty     homebrew.Certainty
+	folderUnknown bool
+	// listed are the applications of the list named like one of apps,
+	// wherever they are: one moved by hand from where Homebrew put it is
+	// still installed (attachCasks).
+	listed []string
 }
 
 // command is what removes the cask completely.
@@ -119,7 +136,7 @@ func readCasksFrom(e env.Env, prefixes []string) []*cask {
 // application: which applications the cask put into place, and what
 // else removing it does.
 func newCask(e env.Env, r *homebrew.Record) *cask {
-	c := &cask{token: r.Token, prefix: r.Prefix, record: r.Path, fromEnv: r.FromEnv}
+	c := &cask{token: r.Token, prefix: r.Prefix, record: r.Path, fromEnv: r.FromEnv, certainty: r.Certainty}
 
 	c.stuck = !movable(c.record) || safedelete.Locked(c.record)
 
@@ -152,6 +169,8 @@ func newCask(e env.Env, r *homebrew.Record) *cask {
 
 	if !c.read {
 		c.apps = append(c.apps, stagedApps(r.Staged, e)...)
+		c.folderUnknown = r.Read && !r.Varies && !r.BrokenReceipt && r.AppDir == "" &&
+			slices.ContainsFunc(r.Targets(e), func(t homebrew.Target) bool { return t.Path == "" })
 	}
 
 	c.more = compactStrings(c.more)
@@ -200,6 +219,7 @@ func (c *cask) take(stanza string, args json.RawMessage) {
 		}
 	case "uninstall":
 		c.more = append(c.more, directives(args)...)
+		c.stops = c.stops || stopsApp(args)
 	case "binary", "manpage", "bash_completion", "zsh_completion", "fish_completion", "pwsh_completion",
 		"generate_completions_from_executable":
 		c.more = append(c.more, moreCommands)
@@ -282,6 +302,22 @@ func directives(args json.RawMessage) []string {
 	return more
 }
 
+// stopsApp reports whether an uninstall stanza quits or signals the
+// application.
+func stopsApp(args json.RawMessage) bool {
+	var list []map[string]json.RawMessage
+	if json.Unmarshal(args, &list) != nil {
+		return true
+	}
+
+	return slices.ContainsFunc(list, func(d map[string]json.RawMessage) bool {
+		_, quit := d["quit"]
+		_, signal := d["signal"]
+
+		return quit || signal
+	})
+}
+
 // stagedApps names the bundles in the staged version of a record whose
 // definition was not read: Homebrew leaves a link there to the
 // application it moved into place. They say which application the
@@ -313,7 +349,8 @@ func compactStrings(list []string) []string {
 }
 
 // attachCasks tells every application in the list which casks put it
-// into place.
+// into place, and every cask which applications of the list have the
+// name of one of its own.
 func attachCasks(apps []*app, casks []*cask) {
 	for _, c := range casks {
 		for _, path := range c.apps {
@@ -321,9 +358,35 @@ func attachCasks(apps []*app, casks []*cask) {
 				if !a.link && samePath(a.path, path) && !slices.Contains(a.casks, c) {
 					a.casks = append(a.casks, c)
 				}
+
+				if sameName(a.path, path) && !slices.Contains(c.listed, a.path) {
+					c.listed = append(c.listed, a.path)
+				}
 			}
 		}
 	}
+}
+
+// sameName reports whether two bundles have the same name, the way the
+// volume sees names (samePath).
+func sameName(a, b string) bool { return samePath(filepath.Base(a), filepath.Base(b)) }
+
+// installed reports whether an application of the cask may be
+// installed: on disk where the cask put it, or under its name anywhere
+// in the list (in either Unicode form and any letter case). The last is
+// an application moved by hand from where Homebrew put it, or another
+// copy of the same name: broom cannot tell them apart, and neither is
+// an application that is gone.
+func (c *cask) installed(path string) bool {
+	return exists(path) || slices.ContainsFunc(c.listed, func(p string) bool { return sameName(p, path) })
+}
+
+// installedBesides is installed for another application of the cask
+// than a: one of the list named like it, other than a itself.
+func (c *cask) installedBesides(a *app, path string) bool {
+	return !samePath(path, a.path) && (exists(path) || slices.ContainsFunc(c.listed, func(p string) bool {
+		return !samePath(p, a.path) && sameName(p, path)
+	}))
 }
 
 // samePath reports whether two paths name the same entry the way the
@@ -397,7 +460,7 @@ func recordFate(a *app, c *cask) fate {
 		return recordMore
 	case len(a.casks) > 1:
 		return recordTwice
-	case slices.ContainsFunc(c.apps, func(other string) bool { return !samePath(other, a.path) && exists(other) }):
+	case slices.ContainsFunc(c.apps, func(other string) bool { return c.installedBesides(a, other) }):
 		return recordOthers
 	case c.stuck:
 		return recordStuck
@@ -460,46 +523,162 @@ func (s *survey) recordExcluded(c *cask) string {
 	return " Homebrew's record of the cask " + c.token + " is excluded in the configuration, and stays."
 }
 
-// installedApp reports whether an application of a cask may be
-// installed: on disk where the cask put it, or in the list under
-// another spelling, or under its name anywhere in the list (in either
-// Unicode form and any letter case). The last is an application moved
-// by hand from where Homebrew put it, or put somewhere else by a
-// Homebrew whose application folder broom read otherwise, or another
-// copy of the same name: broom cannot tell them apart, and none of them
-// is an application that is gone.
-func (s *survey) installedApp(path string) bool {
-	name := filepath.Base(path)
+// What the leftovers of removed applications say of a cask's record.
+const (
+	caskGone      = "Homebrew still lists the cask {token}; its application is gone."
+	caskClear     = "{command} clears the record."
+	caskClearMore = "{command} removes the record, and also runs the cask's own uninstall steps " +
+		"against whatever of it is still on this Mac: {what}."
+	moreStops  = "quitting or signalling the application wherever it runs"
+	caskUnsure = "Homebrew still lists the cask {token}; broom cannot tell whether its application is installed."
+	caskShell  = "Homebrew keeps no folder for it that broom can read, and then takes the one " +
+		"HOMEBREW_CASK_OPTS names in the shell brew runs in, which broom cannot see."
+	caskOddCfg = "Its config.json, where Homebrew keeps the folder of the application, " +
+		"is not one broom can read the way Homebrew does."
+	caskElsewise = "Homebrew put it outside /Applications and ~/Applications, or behind a link, " +
+		"where broom does not look."
+)
 
-	return exists(path) || slices.ContainsFunc(s.apps, func(a *app) bool {
-		return samePath(a.path, path) || samePath(filepath.Base(a.path), name)
-	})
-}
-
-// orphanCasks are the records of casks whose application is gone:
-// Homebrew still lists them. They are shown with the command that
-// clears them, and stay: what else such a cask put in place is
-// Homebrew's to undo. That command, brew uninstall --cask --force,
-// removes whatever is left where the cask put its application, so a
-// record is one only when the definition was read, names where its
-// applications went, and none of them is installed (installedApp):
-// not where the cask put it, and not under its name anywhere in
-// /Applications, ~/Applications and the folders inside them. A record
-// broom is in doubt about is not listed, and stays.
+// orphanCasks are the records of casks whose application broom did not
+// find: Homebrew still lists them. They stay; what else such a cask put
+// in place is Homebrew's to undo.
+//
+// brew uninstall --cask --force removes what is still where the cask
+// put its application, and runs the cask's own uninstall steps against
+// whatever of it is still on this Mac. So it is printed, with the
+// application called gone, only when all of this holds:
+//
+//  1. where Homebrew looks for the application is certain: the
+//     definition was read, and its config.json the way Homebrew reads
+//     it (homebrew.Certain);
+//  2. every application of the cask is in a folder broom looks at
+//     (lookable), is not there, and none of its name is in the list;
+//  3. the cask is only its application, or the command says what else
+//     it does (caskClearMore).
+//
+// When 2 finds an application of the cask, the record is not listed.
+// When 1 or the rest of 2 does not hold, the record is listed as one
+// broom cannot judge, with the reason and without a command. Every
+// such record stays.
 func (s *survey) orphanCasks() []item {
 	var items []item
 
 	for _, c := range s.casks {
-		if !c.read || len(c.apps) == 0 || s.cfg.Excludes(c.record) || slices.ContainsFunc(c.apps, s.installedApp) {
+		if !c.read && !c.folderUnknown || len(c.apps) == 0 && !c.folderUnknown || s.cfg.Excludes(c.record) ||
+			slices.ContainsFunc(c.apps, c.installed) {
 			continue
 		}
 
-		items = append(items, item{
+		it := item{
 			path: c.record, label: s.shown(c.record), ruleID: orphansID, state: stateKept, stays: leftToBrew, cask: true,
-			why:  "Homebrew still lists the cask " + c.token + "; its application is gone.",
-			hold: c.command(true) + " clears the record.",
-		})
+		}
+
+		if doubt := s.doubt(c); doubt != "" {
+			it.unsure = true
+			it.why = strings.ReplaceAll(caskUnsure, "{token}", c.token)
+			it.hold = doubt
+		} else {
+			it.why = strings.ReplaceAll(caskGone, "{token}", c.token)
+			it.hold = strings.ReplaceAll(caskClear, "{command}", c.command(true))
+
+			if also := c.alsoDoes(); also != "" {
+				it.hold = strings.NewReplacer("{command}", c.command(true), "{what}", also).Replace(caskClearMore)
+			}
+		}
+
+		items = append(items, it)
 	}
 
 	return items
+}
+
+// doubt is why broom cannot tell whether the application of a cask is
+// installed (points 1 and 2 of orphanCasks), or nothing.
+func (s *survey) doubt(c *cask) string {
+	switch {
+	case c.folderUnknown || c.certainty == homebrew.Unreadable:
+		return caskOddCfg
+	case c.certainty == homebrew.FromShell:
+		return caskShell
+	case slices.ContainsFunc(c.apps, func(path string) bool { return !lookable(s.env, path) }):
+		return caskElsewise
+	default:
+		return ""
+	}
+}
+
+// alsoDoes is what brew uninstall --cask --force does besides clearing
+// the record of a cask whose application is gone: the parts the
+// details name for a cask that is more than its application, and
+// quitting or signalling the application. Nothing for a cask that is
+// only its application.
+func (c *cask) alsoDoes() string {
+	also := slices.Clone(c.more)
+	if c.stops {
+		also = append(also, moreStops)
+	}
+
+	return strings.Join(also, ", ")
+}
+
+// lookable reports whether an application is in a folder broom lists
+// applications in, so that it not being there means it is not
+// installed there: /Applications or ~/Applications, or a plain folder
+// inside them no deeper than the list goes, reached through real
+// folders. A folder that is not there holds nothing; one reached
+// through a link may lead to a volume that is not mounted.
+func lookable(e env.Env, path string) bool {
+	dir := filepath.Dir(path)
+
+	for _, root := range applicationDirs(e) {
+		if dir != root && !inside(dir, root) {
+			continue
+		}
+
+		rel, _ := filepath.Rel(root, dir)
+
+		names := strings.Split(rel, string(filepath.Separator))
+		if rel == "." {
+			names = nil
+		}
+
+		if len(names) > maxFolderDepth || slices.ContainsFunc(names, func(n string) bool {
+			return strings.HasPrefix(n, ".") || !plainFolder(n)
+		}) {
+			return false
+		}
+
+		return realFolders(e.Root, dir)
+	}
+
+	return false
+}
+
+// realFolders reports whether no folder between base and dir is a
+// link: each is a real folder, or is not there, and then neither is
+// anything below it.
+func realFolders(base, dir string) bool {
+	rel, err := filepath.Rel(base, dir)
+	if err != nil || strings.HasPrefix(rel, "..") {
+		return false
+	}
+
+	path := base
+
+	for comp := range strings.SplitSeq(rel, string(filepath.Separator)) {
+		path = filepath.Join(path, comp)
+
+		st, err := os.Lstat(path)
+
+		switch {
+		case errors.Is(err, fs.ErrNotExist):
+			return true
+		case err != nil || st.Mode()&fs.ModeSymlink != 0:
+			return false
+		case !st.IsDir():
+			return true
+		}
+	}
+
+	return true
 }
