@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"errors"
 	"fmt"
 	"math"
 	"slices"
@@ -13,6 +12,7 @@ import (
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/why"
 )
 
 const (
@@ -941,7 +941,7 @@ func reasons(checks []safedelete.Check) string {
 	var order []string
 
 	for _, c := range checks {
-		text := Explain(c.Err)
+		text := ExplainFor(c.Item.Finding, c.Err)
 		if counts[text] == 0 {
 			order = append(order, text)
 		}
@@ -1057,8 +1057,8 @@ func (f *Flow) viewSummary() []string {
 		lines = append(append(lines, wrapped(i18n.N("flow.commands.then_failed", n), f.textWidth(), th.Warn)...), "")
 	}
 
-	if noAccess(o.failed) {
-		lines = append(append(lines, wrapped(i18n.Text(core.FullDiskAccessHint), f.textWidth(), th.Warn)...), "")
+	for _, hint := range why.Hints(o.failed) {
+		lines = append(append(lines, wrapped(i18n.Text(hint), f.textWidth(), th.Warn)...), "")
 	}
 
 	if o.trashed > 0 {
@@ -1197,7 +1197,7 @@ func (f *Flow) failures(failed []safedelete.Result, room int) []string {
 		}
 
 		lines = append(lines, margin+margin+th.Bad.Render(f.deps.Env.Tilde(r.Item.Finding.Path))+
-			th.Muted.Render(" · "+Explain(r.Err)))
+			th.Muted.Render(" · "+ExplainFor(r.Item.Finding, r.Err)))
 	}
 
 	return lines
@@ -1215,15 +1215,4 @@ func thenFailed(results []safedelete.Result) int {
 	}
 
 	return n
-}
-
-// noAccess reports whether any result failed for lack of access.
-func noAccess(results []safedelete.Result) bool {
-	for _, r := range results {
-		if errors.Is(r.Err, safedelete.ErrNoAccess) {
-			return true
-		}
-	}
-
-	return false
 }

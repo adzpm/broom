@@ -56,8 +56,11 @@ func TestPreselection(t *testing.T) {
 	assert.False(t, running.Preselected())
 	assert.True(t, running.Selectable())
 
+	// What could not be read stays, so it cannot go whole: the user
+	// may choose it, and broom does not choose it for them.
 	partial := Finding{Risk: RiskSafe, Access: AccessPartial}
-	assert.True(t, partial.Preselected())
+	assert.False(t, partial.Preselected())
+	assert.True(t, partial.Selectable())
 
 	blocked := Finding{Risk: RiskSafe, Access: AccessNone}
 	assert.False(t, blocked.Preselected())

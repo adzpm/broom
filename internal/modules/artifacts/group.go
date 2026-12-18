@@ -231,7 +231,9 @@ func (s *Screen) leaf(it listed, label string) *ui.Node {
 	case it.finding.RunningApp != "":
 		n.Badge, n.Tone = "in use", ui.ToneWarn
 	case it.finding.Access == core.AccessPartial:
-		n.Badge, n.Tone = "partly readable", ui.ToneWarn
+		// A move to the Trash refuses a folder it cannot look through
+		// in full.
+		n.Disabled, n.Badge, n.Tone = true, "partly readable", ui.ToneWarn
 	}
 
 	return n

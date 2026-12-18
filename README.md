@@ -133,7 +133,10 @@ reads the files it compares, and macOS then moves their access times (see
 macOS keeps some folders (the Trash, Safari's data) from programs that were
 not granted access. broom never asks for it and never fails on it: such a
 location is listed as `no access`. To include it, grant Full Disk Access to
-your terminal in System Settings > Privacy & Security, and scan again.
+your terminal in System Settings > Privacy & Security, and scan again. A
+folder closed by its file permissions (another user's, such as one of
+root's after `sudo`) stays closed with Full Disk Access too; broom says
+which it is.
 
 ## Documentation
 

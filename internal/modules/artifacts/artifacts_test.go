@@ -319,6 +319,45 @@ func TestTheProjectFileHasToBeThere(t *testing.T) {
 		"a CACHEDIR.TAG alone is not evidence, and neither is a name")
 }
 
+// A dependency folder that cannot be listed itself was not read at
+// all: "no access", not "partly readable". Nothing of the module is
+// selected for the user either way.
+func TestArtifactsThatCannotBeReadInFull(t *testing.T) {
+	if os.Getuid() == 0 {
+		t.Skip("root ignores file permissions")
+	}
+
+	e := envtest.New(t)
+
+	put(t, e,
+		"code/closed/package.json", "code/closed/node_modules/lib/index.js",
+		"code/partly/package.json", "code/partly/node_modules/lib/index.js", "code/partly/node_modules/shut/x.js",
+	)
+
+	for _, rel := range []string{"code/closed/node_modules", "code/partly/node_modules/shut"} {
+		dir := e.HomePath(filepath.FromSlash(rel))
+		require.NoError(t, os.Chmod(dir, 0))
+		t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
+	}
+
+	res := scanHome(t, e, &fakeGit{})
+
+	closed := artifactAt(t, e, res, "code/closed/node_modules").Finding
+	assert.Equal(t, core.AccessNone, closed.Access)
+	assert.False(t, closed.Selectable())
+
+	a := artifactAt(t, e, res, "code/partly/node_modules")
+	partly := a.Finding
+	assert.Equal(t, core.AccessPartial, partly.Access)
+	assert.False(t, partly.Preselected())
+
+	// It would go to the Trash, which refuses what it cannot look
+	// through: the row cannot be ticked.
+	row := (&Screen{}).leaf(listed{finding: &partly, artifact: &a}, "node_modules")
+	assert.True(t, row.Disabled)
+	assert.Equal(t, "partly readable", row.Badge)
+}
+
 func TestACacheTagIsExtraEvidence(t *testing.T) {
 	e := envtest.New(t)
 

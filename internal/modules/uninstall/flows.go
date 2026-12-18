@@ -264,7 +264,9 @@ func leaf(f *core.Finding, it item) *ui.Node {
 	case it.state != stateGoes:
 		n.Disabled, n.Badge, n.Tone = true, "stays", ui.ToneMuted
 	case f.Access == core.AccessPartial:
-		n.Badge, n.Tone = "partly readable", ui.ToneWarn
+		// Everything goes to the Trash, and a move to the Trash refuses
+		// a folder it cannot look through in full.
+		n.Disabled, n.Badge, n.Tone = true, "partly readable", ui.ToneWarn
 	}
 
 	return n
@@ -294,6 +296,8 @@ func groupApp(findings []core.Finding, rules map[string]core.Rule, p plan) []*ui
 			blocked = "needs admin rights"
 		case it.bundle && it.state == stateKept:
 			blocked = it.stays
+		case it.bundle && f.Access == core.AccessPartial:
+			blocked = "partly readable"
 		}
 
 		if f.RuleID == adminID {

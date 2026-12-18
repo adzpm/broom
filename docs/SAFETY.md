@@ -49,6 +49,15 @@ one rule outside the home folder, the macOS installers in `/Applications`,
 names `Install macOS *.app` and takes only a bundle whose identifier is
 Apple's installer's.
 
+An entry the scan could not read in full, or that holds a folder of
+another user's, is never selected for you. One it could not open at all
+(`no access`) cannot be selected. One it could read only in part
+(`partly readable`) does not go whole: removed for good, what can be read
+goes and the rest stays where it is; to the Trash, it is refused, because
+nothing tells what the part that could not be read holds, and the
+interface does not let it be ticked. One that holds another user's folder
+(`another user's`), removed for good, keeps what that folder holds.
+
 ## The exceptions for simulator devices
 
 The names above that are protected wherever they are have two exceptions,

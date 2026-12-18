@@ -33,6 +33,14 @@ func New(t *testing.T, procs ...env.Proc) env.Env {
 		t.Fatal(err)
 	}
 
+	return At(t, root, procs...)
+}
+
+// At returns an environment rooted in root, a directory whose path has
+// no symbolic link in it. The home directory exists.
+func At(t *testing.T, root string, procs ...env.Proc) env.Env {
+	t.Helper()
+
 	home := filepath.Join(root, "Users", "test")
 	Mkdir(t, home)
 

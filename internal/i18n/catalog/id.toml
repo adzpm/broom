@@ -177,6 +177,8 @@ off = "nonaktif di konfigurasi"
 [cli.clean]
 summary = "{items}, ≈ {size}"
 dry_run = "Uji coba: {summary} akan dibersihkan. Tidak ada yang diubah."
+partly_left.other = "{count} item hanya terbaca sebagian, jadi clean biasa membiarkannya: sebut aturannya dengan --rule untuk menghapus bagian yang terbaca."
+held_left.other = "{count} item berisi folder milik pengguna lain, jadi clean biasa membiarkannya: sebut aturannya dengan --rule untuk menghapus bagian milik Anda."
 leave_alone = "dibiarkan"
 would_trash = "ke Sampah"
 would_remove = "akan dihapus"
@@ -428,6 +430,7 @@ no_access = "tanpa akses"
 in_use = "dipakai"
 check_first = "periksa dulu"
 partly_readable = "sebagian terbaca"
+held = "milik orang lain"
 stays = "tetap"
 hard_link = "hard link"
 tags_differ = "tag berbeda"
@@ -684,10 +687,12 @@ maybe_open_err = "daftar file yang terbuka tidak tersedia, jadi mungkin sedang t
 
 [data.hint]
 full_disk_access = "Tanpa akses. Beri terminal Akses Disk Penuh di Pengaturan Sistem > Privasi & Keamanan, lalu pindai ulang."
+permissions = "Tertutup oleh izin berkas, bukan oleh perlindungan privasi macOS: Full Disk Access tidak akan membukanya."
 
 [data.note]
 partly_read = "Sebagian item ini tidak dapat dibaca; ukurannya adalah batas bawah. {hint}"
 macos_service = "Layanan macOS menyimpan cache ini dan selalu berjalan. Tidak dipilihkan untuk Anda."
+held = "Sebuah folder di sini milik pengguna lain (root, jika dibuat oleh perintah yang dijalankan dengan sudo), jadi broom tidak dapat menghapus isinya. Tidak dipilihkan untuk Anda."
 maybe_running = "aplikasi yang mungkin sedang berjalan"
 no_process_list = "Daftar aplikasi yang berjalan tidak tersedia, jadi item ini tidak dipilihkan untuk Anda."
 unattributed = "Folder ini tidak dinamai menurut aplikasi, jadi broom tidak dapat memastikan isinya hanya cache. Periksa dulu apa itu sebelum memilihnya."

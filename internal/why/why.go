@@ -43,6 +43,87 @@ func Explain(err error) string {
 	return explainRestore(err)
 }
 
+// For is Explain for the entry that err stopped. An entry the scan
+// could read only in part, or that holds another user's folder, which
+// the system then refused, is called what its mark in the list calls
+// it ("partly readable", "another user's"): "no access" would say that
+// nothing of it could be read. A look through it before a move to the
+// Trash says itself which folder it could not read.
+func For(f core.Finding, err error) string {
+	if mark := Mark(f, err); mark != "" {
+		return i18n.Text(mark)
+	}
+
+	return Explain(err)
+}
+
+// Mark is the mark in the list (in English) of an entry that err
+// stopped because of what the scan already knew of it, or "": the
+// system refused an entry the scan could read only in part, or one
+// that holds another user's folder (see For).
+func Mark(f core.Finding, err error) string {
+	if !errors.Is(err, safedelete.ErrNoAccess) || errors.Is(err, safedelete.ErrUnchecked) {
+		return ""
+	}
+
+	switch f.Access {
+	case core.AccessPartial:
+		return MarkPartlyReadable
+	case core.AccessHeld:
+		return MarkHeld
+	case core.AccessFull, core.AccessNone:
+		return ""
+	default:
+		return ""
+	}
+}
+
+// The marks in the list of an entry that cannot go whole.
+const (
+	MarkPartlyReadable = "partly readable"
+	MarkHeld           = "another user's"
+)
+
+// Hint is what to say after err stopped the entry, in English (a
+// core hint), or "": Full Disk Access lifts a refusal by macOS privacy
+// protection (EPERM), and not one by file permissions (EACCES). Of an
+// entry that holds another user's folder its mark says all there is:
+// nothing lifts that but its owner.
+func Hint(f core.Finding, err error) string {
+	if !errors.Is(err, safedelete.ErrNoAccess) || f.Access == core.AccessHeld {
+		return ""
+	}
+
+	return core.AccessHint(err)
+}
+
+// Hints are the distinct hints for the results, Full Disk Access
+// first.
+func Hints(results []safedelete.Result) []string {
+	var fda, permissions bool
+
+	for _, r := range results {
+		switch Hint(r.Item.Finding, r.Err) {
+		case core.FullDiskAccessHint:
+			fda = true
+		case core.PermissionsHint:
+			permissions = true
+		}
+	}
+
+	var out []string
+
+	if fda {
+		out = append(out, core.FullDiskAccessHint)
+	}
+
+	if permissions {
+		out = append(out, core.PermissionsHint)
+	}
+
+	return out
+}
+
 func explainEngine(err error) (string, bool) {
 	cases := []struct {
 		is   error

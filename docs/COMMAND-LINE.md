@@ -31,6 +31,17 @@ With `--rule` it takes exactly those rules, caution ones included. Data of
 running applications is skipped unless `--include-running` is given.
 Entries a scan holds back on its own (caches of macOS services, folders it
 cannot attribute to an application) are never taken from the command line.
+An entry the scan could read only in part (`partly readable`), or that
+holds another user's folder (`another user's`: one of root's that a
+command run with `sudo` left), cannot go whole: `clean` takes it only
+when its rule is named with `--rule` (or the entry with `--path`, for the
+rules taken by path), and then reports it as failed and exits with an
+error. `scan` and a plain `clean` say how many of each a plain clean
+leaves, and how to take what can go of them. One it could not read at
+all (`no access`) is never taken, by rule or by path. Full Disk Access is
+suggested only for what macOS privacy protection refused; of what file
+permissions closed (another user's folder, one of root's after `sudo`)
+broom says that Full Disk Access would not open it.
 Local AI models, macOS installers and the entries of `~/.cache` are taken
 only as paths named with `--path`, all of them or none: naming their rule
 with `--rule` takes nothing, and says so. Ollama's folder is listed only,
@@ -65,6 +76,13 @@ is printed in double quotes with it written out
 (`"~/Downloads/a\x1b[2J\nb"`), on one line, and nothing else that reaches
 the terminal can move the cursor either. `--json` output is for programs
 and holds every name exactly, in the escapes of JSON.
+
+In `broom scan --json`, `access` tells how much of an entry broom could
+read and may remove: `full`; `partial`, part of it could not be read
+(`partly readable`); `none`, it could not be read at all (`no access`);
+`held`, it holds a folder of another user's that broom may not empty, or
+is one and goes to the Trash (`another user's`). Only `full` is ever
+`selected`.
 
 `broom updates` is the one command that can go online, and only with
 `--check`: it then asks the Sparkle feed each application names and

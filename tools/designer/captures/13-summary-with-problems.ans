@@ -10,8 +10,8 @@
   [38;2;160;151;140mFailed  [38;2;243;238;231;1m1 item  [m
     [38;2;255;122;112;1m~/Library/Caches/Google/Chrome/Profile 1[38;2;160;151;140;22m · no access[m
 
-  [38;2;255;182;39;1mNo access. Grant Full Disk Access to your terminal in System Settings >[m
-  [38;2;255;182;39;1mPrivacy & Security, then scan again.[m
+  [38;2;255;182;39;1mClosed by file permissions, not by macOS privacy protection: Full Disk[m
+  [38;2;255;182;39;1mAccess would not open it.[m
 
   [38;2;160;151;140mFreed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl[m
 

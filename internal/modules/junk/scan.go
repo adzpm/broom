@@ -258,12 +258,12 @@ func (c candidate) finding(
 
 	stamp, err := safedelete.Stamp(c.path)
 	if err != nil {
-		return c.unreadable(f, err)
+		return c.closed(f, err, running, blind)
 	}
 
-	usage, err := fsscan.Measure(ctx, c.path, links)
+	usage, err := measureEntry(ctx, c.path, links)
 	if err != nil {
-		return c.unreadable(f, err)
+		return c.closed(f, err, running, blind)
 	}
 
 	if usage.Bytes == 0 && usage.Denied == 0 {
@@ -273,11 +273,7 @@ func (c candidate) finding(
 	f.Stamp = stamp
 	f.Size = usage.Bytes
 	f.Files = usage.Entries
-	f.Access = usage.Access()
-
-	if f.Access == core.AccessPartial {
-		f.Note = "Part of this entry could not be read; its size is a lower bound. " + core.FullDiskAccessHint
-	}
+	f.Access, f.Note = access(usage, f.Disposal)
 
 	c.judge(ctx, &f, running, blind)
 
@@ -296,7 +292,7 @@ func (c candidate) judge(ctx context.Context, f *core.Finding, running env.Snaps
 		// Not an application the user can quit: never taken along with
 		// "running applications", only when pointed at.
 		f.Risk = core.RiskCaution
-		f.Note = "A macOS service keeps this cache and is always running. It is not selected for you."
+		f.Note = noteMacOSService
 	case f.RunningApp != "":
 	case blind && (len(c.spec.Apps) > 0 || c.spec.OwnerByName):
 		f.RunningApp = "an application that may be running"
@@ -329,13 +325,65 @@ func (c candidate) tag(f *core.Finding) {
 // is how applications name their folder in ~/Library/Caches.
 var bundleID = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9_-]+){2,}$`)
 
+// measureEntry is fsscan.Measure for which a folder that cannot be listed
+// itself was not read at all: it is refused, as a folder the scan
+// cannot examine is.
+func measureEntry(ctx context.Context, path string, links *fsscan.Links) (fsscan.Usage, error) {
+	usage, err := fsscan.Measure(ctx, path, links)
+	if err == nil && usage.Access() == core.AccessNone {
+		return usage, usage.Refusal(path)
+	}
+
+	return usage, err
+}
+
+// Notes of what keeps an entry from being selected for the user.
+const (
+	noteMacOSService = "A macOS service keeps this cache and is always running. It is not selected for you."
+	noteHeld         = "Another user owns a folder here (root, if a command run with sudo made it), " +
+		"so broom cannot remove what that folder holds. It is not selected for you."
+)
+
+// access is how much of an entry the scan could read and broom may
+// remove, with the note that says so when it is not everything.
+// Removed for good, what another user's folder in the entry holds
+// stays. In a move to the Trash such a folder inside goes along, but
+// the entry cannot move when it is such a folder itself.
+func access(usage fsscan.Usage, disposal core.Disposal) (core.Access, string) {
+	held := disposal == core.DisposalPermanent && usage.Held > 0 ||
+		disposal == core.DisposalTrash && usage.TopHeld
+
+	switch a := usage.Access(); {
+	case a == core.AccessPartial:
+		return a, "Part of this entry could not be read; its size is a lower bound. " + usage.Hint()
+	case a == core.AccessFull && held:
+		return core.AccessHeld, noteHeld
+	default:
+		return a, ""
+	}
+}
+
+// closed is unreadable for an entry the scan could not look into:
+// whose it is still counts. The cache of a macOS service is never taken
+// for the user, and is listed as in use by macOS, whether or not it
+// can be read; that it cannot is no reason to ask for Full Disk
+// Access.
+func (c candidate) closed(f core.Finding, err error, running env.Snapshot, blind bool) (core.Finding, bool) {
+	f, ok := c.unreadable(f, err)
+	if ok && !blind && c.owner(running) == systemOwner {
+		f.RunningApp, f.Risk, f.Note = systemOwner, core.RiskCaution, noteMacOSService
+	}
+
+	return f, ok
+}
+
 func (c candidate) unreadable(f core.Finding, err error) (core.Finding, bool) {
 	if !fsscan.Denied(err) {
 		return f, false // vanished, or the scan was canceled
 	}
 
 	f.Access = core.AccessNone
-	f.Note = core.FullDiskAccessHint
+	f.Note = core.AccessHint(err)
 
 	return f, true
 }

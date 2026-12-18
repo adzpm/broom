@@ -17,6 +17,7 @@ import (
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/why"
 )
 
 // FlowConfig describes a cleanup flow to a module's liking.
@@ -961,14 +962,20 @@ func findingNode(f *core.Finding, rule core.Rule) *Node {
 		n.Disabled, n.Checked, n.Reserved = true, false, true
 		n.Badge, n.Tone = f.Stays, ToneMuted
 		n.Uncounted = rule.Disposal == core.DisposalNone
+	case f.RunningApp != "":
+		// Before "no access": what is in use is not taken anyway, and
+		// a macOS service's cache is always in use.
+		n.Badge, n.Tone = "in use", ToneWarn
 	case f.Access == core.AccessNone:
 		n.Badge, n.Tone = "no access", ToneBad
-	case f.RunningApp != "":
-		n.Badge, n.Tone = "in use", ToneWarn
 	case f.Risk != rule.Risk:
 		n.Badge, n.Tone = "check first", ToneWarn
 	case f.Access == core.AccessPartial:
-		n.Badge, n.Tone = "partly readable", ToneWarn
+		// A move to the Trash refuses what it cannot look through.
+		n.Badge, n.Tone = why.MarkPartlyReadable, ToneWarn
+		n.Disabled = n.Disabled || f.Disposal == core.DisposalTrash
+	case f.Access == core.AccessHeld:
+		n.Badge, n.Tone = why.MarkHeld, ToneWarn
 	}
 
 	return n

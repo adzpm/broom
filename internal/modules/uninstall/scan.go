@@ -89,12 +89,17 @@ func (it item) finding(ctx context.Context, links *fsscan.Links) (core.Finding, 
 
 	stamp, err := safedelete.Stamp(it.path)
 	if err != nil {
-		return unreadable(f), fsscan.Denied(err)
+		return refused(f, err), fsscan.Denied(err)
 	}
 
 	usage, err := fsscan.Measure(ctx, it.path, links)
 	if err != nil {
-		return unreadable(f), fsscan.Denied(err)
+		return refused(f, err), fsscan.Denied(err)
+	}
+
+	// A folder that cannot be listed itself is not read at all.
+	if usage.Access() == core.AccessNone {
+		return refused(f, usage.Refusal(it.path)), true
 	}
 
 	f.Stamp = stamp
@@ -103,10 +108,19 @@ func (it item) finding(ctx context.Context, links *fsscan.Links) (core.Finding, 
 	f.Access = usage.Access()
 
 	if f.Access == core.AccessPartial {
-		f.Note += " Part of it could not be read; its size is a lower bound. " + core.FullDiskAccessHint
+		f.Note += " Part of it could not be read; its size is a lower bound. " + usage.Hint()
 	}
 
 	return f, true
+}
+
+// refused is unreadable for a refusal the scan met: its hint says
+// whether Full Disk Access would open it.
+func refused(f core.Finding, err error) core.Finding {
+	f = unreadable(f)
+	f.Note = core.AccessHint(err)
+
+	return f
 }
 
 // unreadable marks a finding the scan was not allowed to look at.

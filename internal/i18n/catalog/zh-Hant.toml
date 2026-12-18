@@ -177,6 +177,8 @@ off = "設定中已關閉"
 [cli.clean]
 summary = "{items}，約 {size}"
 dry_run = "試跑：將清理 {summary}。未更改任何項目。"
+partly_left.other = "{count} 項只能讀取一部分，因此一般的 clean 會保留它們：用 --rule 指定其規則，即可刪除能讀取的部分。"
+held_left.other = "{count} 項包含其他使用者的資料夾，因此一般的 clean 會保留它們：用 --rule 指定其規則，即可刪除屬於你的部分。"
 leave_alone = "不處理"
 would_trash = "將移到垃圾桶"
 would_remove = "將刪除"
@@ -428,6 +430,7 @@ no_access = "無法取用"
 in_use = "使用中"
 check_first = "請先確認"
 partly_readable = "部分可讀"
+held = "其他使用者的"
 stays = "保留"
 hard_link = "硬連結"
 tags_differ = "標籤不同"
@@ -684,10 +687,12 @@ maybe_open_err = "無法取得開啟檔案的列表，因此它可能正被開�
 
 [data.hint]
 full_disk_access = "無法取用。請在「系統設定 > 隱私權與安全性」中為你的終端機授予「完全取用磁碟」，然後重新掃描。"
+permissions = "被檔案權限關閉，而不是被 macOS 隱私保護關閉：Full Disk Access 也無法打開。"
 
 [data.note]
 partly_read = "此項目有一部分無法讀取；其大小是下限值。{hint}"
 macos_service = "某個 macOS 服務在使用此快取，並且一直在執行。未替你選擇。"
+held = "這裡有一個資料夾屬於其他使用者（如果是用 sudo 執行的命令建立的，就屬於 root），因此 broom 無法刪除其中的內容。未替你選擇。"
 maybe_running = "可能正在執行的應用程式"
 no_process_list = "無法取得正在執行的應用程式列表，因此未替你選擇此項目。"
 unattributed = "此檔案夾不是以某個應用程式命名的，因此 broom 無法判斷其中是否只有快取。請先確認它是什麼，再選擇。"

@@ -15,6 +15,7 @@ import (
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
+	reason "github.com/adzpm/broom/internal/why"
 )
 
 // Clean handles the clean command.
@@ -59,6 +60,7 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	summary := i18n.T("cli.clean.summary", "items", i18n.N("flow.items", len(accepted)), "size", i18n.Bytes(size))
 
 	a.takenByPathOnly(s, findings, ruleIDs(cmd))
+	defer a.line(plainLeft(s, findings, rules, cmd)) // said last, once the rest is done
 
 	switch {
 	case (m.Info().Explicit || len(cmd.StringSlice(pathFlag.Name)) > 0) && len(accepted) < len(items):
@@ -284,13 +286,13 @@ func (a *App) list(s session, checks []safedelete.Check) ([]safedelete.Item, int
 	for _, c := range checks {
 		if c.Err != nil {
 			fmt.Fprint(a.out, planLine(i18n.T("cli.clean.leave_alone"), i18n.Bytes(c.Item.Finding.Size),
-				c.Item.Rule.ID, s.shown(c.Item.Finding.Path), why(c.Err)))
+				c.Item.Rule.ID, s.shown(c.Item.Finding.Path), whyFor(c.Item.Finding, c.Err)))
 
 			continue
 		}
 
 		fmt.Fprint(a.out, planLine(verb(c.Item.Finding.Disposal), i18n.Bytes(c.Item.Finding.Size), c.Item.Rule.ID,
-			s.entry(c.Item), ""))
+			s.entry(c.Item), access(c.Item.Finding)))
 		fmt.Fprint(a.out, thenLines(c.Item, ""))
 		fmt.Fprint(a.out, partLines(c.Item.Finding, pad("", actionColumn)+" "))
 
@@ -459,7 +461,9 @@ func choose(findings []core.Finding, rules map[string]core.Rule, only []string, 
 		switch {
 		case len(only) > 0 && !named:
 			continue
-		case len(only) == 0 && f.Risk != core.RiskSafe:
+		case len(only) == 0 && (f.Risk != core.RiskSafe || f.Access != core.AccessFull):
+			// Not what the interface would preselect: an entry that
+			// is not safe, or that cannot go whole.
 			continue
 		}
 
@@ -467,6 +471,63 @@ func choose(findings []core.Finding, rules map[string]core.Rule, only []string, 
 	}
 
 	return items
+}
+
+// plainLeft is what a plain clean says, last, of the entries it leaves
+// only because they cannot go whole (see leftLines), or "".
+func plainLeft(s session, findings []core.Finding, rules map[string]core.Rule, cmd *cli.Command) string {
+	if len(ruleIDs(cmd)) > 0 || len(cmd.StringSlice(pathFlag.Name)) > 0 {
+		return ""
+	}
+
+	return leftLines(s, findings, rules)
+}
+
+// leftLines say how many entries a plain clean leaves only because
+// they cannot go whole, and how to take what can go of them: those
+// the scan could read only in part, and those that hold another
+// user's folder. "" when there are none.
+func leftLines(s session, findings []core.Finding, rules map[string]core.Rule) string {
+	var lines []string
+
+	if n := left(s, findings, rules, core.AccessPartial); n > 0 {
+		lines = append(lines, i18n.N("cli.clean.partly_left", n))
+	}
+
+	if n := left(s, findings, rules, core.AccessHeld); n > 0 {
+		lines = append(lines, i18n.N("cli.clean.held_left", n))
+	}
+
+	return strings.Join(lines, "\n")
+}
+
+// line prints a line of its own, unless it is empty.
+func (a *App) line(text string) {
+	if text != "" {
+		fmt.Fprintln(a.out, text)
+	}
+}
+
+// left counts the entries of an access a plain clean leaves only
+// because of it: it would take them otherwise. Naming their rule takes
+// them.
+func left(s session, findings []core.Finding, rules map[string]core.Rule, access core.Access) int {
+	reserved := pathRules(s.module)
+	n := 0
+
+	for _, f := range findings {
+		if f.Access != access || slices.Contains(reserved, f.RuleID) {
+			continue
+		}
+
+		f.Access = core.AccessFull
+
+		if len(choose([]core.Finding{f}, rules, nil, false)) == 1 {
+			n++
+		}
+	}
+
+	return n
 }
 
 func verb(d core.Disposal) string {
@@ -516,7 +577,7 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 		done       int
 		failed     int
 		thenFailed int
-		noAccess   bool
+		refused    []safedelete.Result
 	)
 
 	_, err := s.engine.Execute(ctx, items, func(r safedelete.Result) {
@@ -530,8 +591,8 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 			note = why(r.Err)
 		case safedelete.OutcomeFailed, safedelete.OutcomeRefused:
 			failed++
-			note = why(r.Err)
-			noAccess = noAccess || errors.Is(r.Err, safedelete.ErrNoAccess)
+			note = whyFor(r.Item.Finding, r.Err)
+			refused = append(refused, r)
 		}
 
 		if r.Outcome != safedelete.OutcomeTrashed {
@@ -553,8 +614,8 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 	fmt.Fprintln(a.out, "\n"+i18n.N("cli.clean.cleaned", done, "size", i18n.Bytes(freed),
 		"log", s.shown(safedelete.LogPath(s.env))))
 
-	if noAccess {
-		fmt.Fprintln(a.out, i18n.Text(core.FullDiskAccessHint))
+	for _, hint := range reason.Hints(refused) {
+		fmt.Fprintln(a.out, i18n.Text(hint))
 	}
 
 	if thenFailed > 0 {

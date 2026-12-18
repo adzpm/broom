@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"path"
 	"strings"
+	"syscall"
 )
 
 // Risk tells how careful the user has to be with a rule.
@@ -51,16 +52,41 @@ const (
 	// AccessFull means the scan read everything.
 	AccessFull Access = ""
 	// AccessPartial means some directories inside were unreadable, so the
-	// size is a lower bound.
+	// size is a lower bound. Such a finding cannot go whole: what could
+	// not be read stays, and a move to the Trash is refused. It may be
+	// selected, and is never selected for the user.
 	AccessPartial Access = "partial"
 	// AccessNone means the path could not be read at all (file permissions
 	// or macOS privacy protection). Such a finding cannot be selected.
 	AccessNone Access = "none"
+	// AccessHeld means the scan read everything, and a folder in it (or
+	// the entry itself) belongs to another user who alone may remove
+	// what it holds: removed for good, the entry cannot go whole. Like
+	// a partly readable finding, it may be selected, and is never
+	// selected for the user.
+	AccessHeld Access = "held"
 )
 
-// FullDiskAccessHint is shown next to every finding the scan could not read.
+// FullDiskAccessHint is shown next to a finding that macOS privacy
+// protection kept the scan from reading (EPERM).
 const FullDiskAccessHint = "No access. Grant Full Disk Access to your terminal in " +
 	"System Settings > Privacy & Security, then scan again."
+
+// PermissionsHint is shown next to a finding that file permissions kept
+// the scan from reading (EACCES): Full Disk Access does not open it.
+const PermissionsHint = "Closed by file permissions, not by macOS privacy protection: " +
+	"Full Disk Access would not open it."
+
+// AccessHint is the hint for a refusal: Full Disk Access lifts what
+// macOS privacy protection refused (EPERM), and not what file
+// permissions refused (EACCES).
+func AccessHint(err error) string {
+	if errors.Is(err, syscall.EACCES) {
+		return PermissionsHint
+	}
+
+	return FullDiskAccessHint
+}
 
 // Root is a directory a rule is allowed to touch.
 type Root struct {
@@ -409,9 +435,9 @@ func (f Finding) Label() string {
 }
 
 // Preselected reports whether the finding is selected without the user
-// asking for it: safe, fully or partly readable, and not in use.
+// asking for it: safe, read in full, and not in use.
 func (f Finding) Preselected() bool {
-	return f.Risk == RiskSafe && f.Selectable() && f.RunningApp == ""
+	return f.Risk == RiskSafe && f.Access == AccessFull && f.RunningApp == ""
 }
 
 // Selectable reports whether the user may select the finding at all.

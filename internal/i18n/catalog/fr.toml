@@ -182,6 +182,10 @@ off = "désactivée dans la config."
 [cli.clean]
 summary = "{items}, ≈ {size}"
 dry_run = "Simulation : {summary} serait nettoyé. Rien n'a été modifié."
+partly_left.one = "{count} élément n'a pu être lu qu'en partie, donc un simple clean le laisse : nommez sa règle avec --rule pour supprimer ce qui peut en être lu."
+partly_left.other = "{count} éléments n'ont pu être lus qu'en partie, donc un simple clean les laisse : nommez leurs règles avec --rule pour supprimer ce qui peut en être lu."
+held_left.one = "{count} élément contient le dossier d'un autre utilisateur, donc un simple clean le laisse : nommez sa règle avec --rule pour supprimer ce qui vous appartient."
+held_left.other = "{count} éléments contiennent des dossiers d'un autre utilisateur, donc un simple clean les laisse : nommez leurs règles avec --rule pour supprimer ce qui vous appartient."
 leave_alone = "ne pas toucher"
 would_trash = "irait Corbeille"
 would_remove = "serait supprimé"
@@ -462,6 +466,7 @@ no_access = "accès refusé"
 in_use = "utilisé"
 check_first = "à vérifier"
 partly_readable = "lisible en partie"
+held = "à autrui"
 stays = "reste"
 hard_link = "lien physique"
 tags_differ = "tags différents"
@@ -718,11 +723,13 @@ maybe_open_err = "la liste des fichiers ouverts n'est pas disponible, donc il es
 
 [data.hint]
 full_disk_access = "Accès refusé. Accordez l'Accès complet au disque à votre terminal dans Réglages Système > Confidentialité et sécurité, puis analysez à nouveau."
+permissions = "Fermé par les permissions de fichiers, pas par la protection de la vie privée de macOS : Full Disk Access ne l'ouvrirait pas."
 
 [data.note]
 partly_read_item = "Une partie n'a pas pu être lue ; sa taille est un minimum. {hint}"
 partly_read = "Une partie de cet élément n'a pas pu être lue ; sa taille est un minimum. {hint}"
 macos_service = "Un service de macOS conserve ce cache et tourne en permanence. Non coché pour vous."
+held = "Un dossier ici appartient à un autre utilisateur (root, si une commande lancée avec sudo l'a créé) : broom ne peut donc pas supprimer ce qu'il contient. Non coché pour vous."
 maybe_running = "une application peut-être ouverte"
 no_process_list = "La liste des applications ouvertes n'est pas disponible, donc cet élément n'est pas coché pour vous."
 unattributed = "Ce dossier ne porte pas le nom d'une application, donc broom ne peut pas savoir s'il ne contient qu'un cache. Vérifiez ce que c'est avant de le cocher."

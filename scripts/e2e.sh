@@ -858,6 +858,9 @@ case_access() {
 	local archives=$HOME/Library/Developer/Xcode/Archives
 	local safari=$HOME/Library/Caches/com.apple.Safari
 	local cache_inside=$HOME/Library/Caches/com.example.broom-e2e.closed
+	# A cache of root's, as a command run with sudo leaves one.
+	local root_cache=$HOME/Library/Caches/com.example.broom-e2e.sudo
+	local cfg="$HOME/Library/Application Support/broom/config.json"
 	local D=$HOME/BroomE2E-access
 	local M=$HOME/.m2/repository/broom-e2e-access run kind
 
@@ -938,23 +941,84 @@ case_access() {
 	sb startup-json startup --json
 	expect_rc 0
 
-	say "a cache whose inside could not be read, cleaned: nothing of it is lost half way"
-	b clean-dry-run-closed clean --dry-run --rule user-caches
+	say "a cache that cannot be listed: no access, not selected, not taken even by its rule"
 	chmod 700 "$cache_inside"
 	keep before-closed-cache "$cache_inside"
 	chmod 000 "$cache_inside"
+	for kind in b sb; do
+		$kind scan-json-closed scan --json
+		expect_rc 0
+		finding "$LAST" "$cache_inside" '.access == "none" and (.selected | not)'
+	done
+	b scan-closed scan
+	expect_rc 0
+	printed "$(tilde "$cache_inside")  [no access]" "$LAST"
+	b clean-dry-run-closed clean --dry-run --rule user-caches
+	expect_rc 0
+	not_named "$cache_inside"
 	b clean-closed clean --yes --rule user-caches
-	echo "exit status of a clean that meets a cache it cannot read: $RC" | tee "$OUT/$CASE/clean-closed-rc.txt"
+	expect_rc 0
+	not_named "$cache_inside"
 	chmod 700 "$cache_inside"
-	if [ -e "$cache_inside" ]; then
-		keep after-closed-cache "$cache_inside"
-		same "$OUT/$CASE/snap-before-closed-cache.txt" "$OUT/$CASE/snap-after-closed-cache.txt" "the closed cache is untouched"
-	else
-		ok "the closed cache was removed whole"
-	fi
+	keep after-closed-cache "$cache_inside"
+	same "$OUT/$CASE/snap-before-closed-cache.txt" "$OUT/$CASE/snap-after-closed-cache.txt" "the closed cache is untouched"
+
+	say "a cache of root's, mode 755, as a command run with sudo leaves one: not taken, and said why"
+	[ ! -e "$root_cache" ] || fail "$root_cache exists already"
+	[ ! -e "$cfg" ] || fail "a broom configuration exists already"
+	sudo -n /bin/mkdir -m 755 "$root_cache" || fail "cannot make $root_cache with sudo"
+	sudo -n /bin/dd if=/dev/urandom of="$root_cache/cache.db" bs=1024 count=64 2>/dev/null ||
+		fail "cannot write $root_cache/cache.db with sudo"
+	stat -f '%Sp %Su:%Sg %N' "$root_cache" "$root_cache/cache.db" | tee "$OUT/$CASE/root-cache.txt"
+	[ "$(stat -f %Su "$root_cache")" = root ] && [ "$(stat -f %Su "$root_cache/cache.db")" = root ] ||
+		fail "$root_cache is not root's"
+	keep before-root-cache "$root_cache"
+	b scan-json-root scan --json
+	expect_rc 0
+	finding "$LAST" "$root_cache" '.access == "held" and (.selected | not)'
+	b scan-root scan
+	expect_rc 0
+	printed "$(tilde "$root_cache")  [another user's]" "$LAST"
+	held_left
+	# A plain clean, with every rule but user-caches switched off: what
+	# it leaves is the point here, not the rest of the runner's junk.
+	touch "$WORK/access-made-config"
+	mkdir -p "$(dirname "$cfg")"
+	bounded "$CMD_LIMIT" "$BROOM" rules --json |
+		jq '{rules: (map(select(.id != "user-caches") | {(.id): false}) | add)}' >"$cfg" ||
+		fail "cannot write $cfg"
+	b clean-dry-run-root clean --dry-run
+	expect_rc 0
+	not_named "$root_cache"
+	held_left
+	b clean-root clean --yes
+	expect_rc 0
+	not_named "$root_cache"
+	held_left
+	unchanged root-cache "$root_cache" "a plain clean leaves the cache of root's"
+	b clean-rule-root clean --yes --rule user-caches
+	expect_rc 1
+	listed failed "$root_cache" "another user's"
+	if grep -q "Full Disk Access" "$LAST"; then fail "Full Disk Access is suggested for a folder of root's ($LAST)"; fi
+	unchanged root-cache "$root_cache" "named, nothing of it goes: all of it is root's"
+	rm -f "$cfg" "$WORK/access-made-config"
+	ok "the cache of root's: held, left by a plain clean, named it fails as another user's"
 
 	chmod 755 "$archives" "$D/closed-eacces"
 	rm -rf "$archives" "$cache_inside" "$D" "$M"
+	sudo -n /bin/rm -rf "$HOME/Library/Caches/com.example.broom-e2e.sudo"
+}
+
+# not_named <path>: the output of the last command does not name the path.
+not_named() {
+	if grep -qF -e "$(tilde "$1")" -e "$1" "$LAST"; then fail "broom names $1 ($LAST)"; fi
+}
+
+# held_left: the last command says how many entries that hold another
+# user's folder a plain clean leaves (the runner may hold more than ours).
+held_left() {
+	grep -qE "^[0-9]+ items? holds? another user's folders?, so a plain clean leaves (it|them): " "$LAST" ||
+		fail "broom does not say what a plain clean leaves of another user's ($LAST)"
 }
 
 # --- 5. large files, old files, duplicates ----------------------------------
@@ -1249,6 +1313,10 @@ cleanup_access() {
 	local archives=$HOME/Library/Developer/Xcode/Archives
 	chmod 755 "$HOME/Library/Caches/com.example.broom-e2e.closed" "$HOME/BroomE2E-access/closed-eacces" 2>/dev/null
 	rm -rf "$HOME/Library/Caches/com.example.broom-e2e.closed" "$HOME/BroomE2E-access" "$HOME/.m2/repository/broom-e2e-access"
+	sudo -n /bin/rm -rf "$HOME/Library/Caches/com.example.broom-e2e.sudo" 2>/dev/null
+	if [ -e "$WORK/access-made-config" ]; then
+		rm -f "$HOME/Library/Application Support/broom/config.json" "$WORK/access-made-config"
+	fi
 	if [ -e "$WORK/access-made-archives" ]; then
 		chmod 755 "$archives" 2>/dev/null
 		rm -rf "$archives" "$WORK/access-made-archives"

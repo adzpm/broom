@@ -23,9 +23,35 @@ selected for you. Data of an application that is running is marked `in use`
 and is not selected for you either. An entry the scan cannot vouch for is
 marked `check first`; one that is only listed says why it stays (`needs
 admin rights`, `not scanned`, `listed only`, `booted`) and
-has no box. What another program removes (Docker's images and build
-cache) shows the command that removes it, in the details and on the
-confirmation, which says that it does not go to the Trash.
+has no box.
+
+Some entries cannot go whole, and are never selected for you:
+
+- A folder broom cannot open at all is marked `no access` and has no
+  box. The cache of a macOS service stays marked `in use`, open or not.
+- One it could read only in part is marked `partly readable`: what it
+  could not read would stay. Removed for good, it can be ticked by hand;
+  what can be read of it then goes, and the summary lists it as failed,
+  `partly readable`. One that would go to the Trash has no box, because
+  the move refuses a folder it cannot look through; an application in
+  the uninstaller whose own bundle is partly readable says so on its
+  row, as one that runs or needs admin rights does.
+- One that holds another user's folder, such as one of root's that a
+  command run with `sudo` left in `~/Library/Caches`, is marked
+  `another user's`: broom may not remove what that folder holds. Removed
+  for good, it can be ticked by hand: what you own of it goes, and the
+  summary lists it as failed, `another user's`. To the Trash it goes
+  whole when the folder is inside it, and not at all when the entry is
+  that folder itself, which is then marked so.
+
+After a failure the summary suggests Full Disk Access only when macOS
+privacy protection refused something, which it opens. What file
+permissions closed, or another user owns, it says so of instead:
+Full Disk Access would not open it.
+
+What another program removes (Docker's images and build cache) shows the
+command that removes it, in the details and on the confirmation, which
+says that it does not go to the Trash.
 
 Sizes are what the files occupy on disk, hard links counted once. Freed
 space is an estimate: APFS can share blocks between files.

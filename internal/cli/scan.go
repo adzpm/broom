@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/urfave/cli/v3"
@@ -284,9 +285,27 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 			"taken", i18n.N("flow.items", selectedCount), "taken_size", i18n.Bytes(selected)))
 	}
 
-	if blind > 0 {
-		fmt.Fprintln(a.out, i18n.N("cli.scan.unreadable", blind, "hint", i18n.Text(core.FullDiskAccessHint)))
+	if s.module == nil || !s.module.Info().Explicit {
+		a.line(leftLines(s, findings, rules))
 	}
+
+	if blind > 0 {
+		fmt.Fprintln(a.out, i18n.N("cli.scan.unreadable", blind, "hint", i18n.Text(blindHint(findings))))
+	}
+}
+
+// blindHint is the hint after the count of what the scan could not
+// read: Full Disk Access, unless file permissions closed all of it,
+// which Full Disk Access does not open. The note of each entry says
+// which.
+func blindHint(findings []core.Finding) string {
+	for _, f := range findings {
+		if f.Access == core.AccessNone && f.RunningApp == "" && !strings.Contains(f.Note, core.PermissionsHint) {
+			return core.FullDiskAccessHint
+		}
+	}
+
+	return core.PermissionsHint
 }
 
 // tally adds a finding to what the scan would take and to what it could
@@ -297,7 +316,9 @@ func tally(f core.Finding, taken map[string]bool, selected int64, count, blind i
 		count++
 	}
 
-	if f.Access == core.AccessNone {
+	// What is in use is not taken anyway: Full Disk Access would not
+	// change that (a macOS service's cache is always in use).
+	if f.Access == core.AccessNone && f.RunningApp == "" {
 		blind++
 	}
 
@@ -335,16 +356,21 @@ func alias(f core.Finding, rule core.Rule) string {
 // remark is the bracketed note after a path.
 func remark(f core.Finding, rule core.Rule) string {
 	switch {
-	case f.Access == core.AccessNone:
-		return "  [" + i18n.T("cli.scan.no_access") + "]"
 	case f.RunningApp != "":
 		return "  [" + i18n.T("cli.scan.in_use_by", "app", core.OneLine(f.RunningApp)) + "]"
+	case f.Access == core.AccessNone:
+		return "  [" + access(f) + "]"
 	case f.Stays != "":
 		return "  [" + i18n.T("cli.scan.stays", "why", core.OneLine(i18n.Text(f.Stays))) + "]"
 	case heldBack(f, rule):
+		// And whether it can go whole, which taking it by path needs.
+		if mark := access(f); mark != "" {
+			return "  [" + i18n.T("cli.scan.held_back") + "; " + mark + "]"
+		}
+
 		return "  [" + i18n.T("cli.scan.held_back") + "]"
-	case f.Access == core.AccessPartial:
-		return "  [" + i18n.T("cli.scan.partly_readable") + "]"
+	case f.Access == core.AccessPartial, f.Access == core.AccessHeld:
+		return "  [" + access(f) + "]"
 	default:
 		return ""
 	}

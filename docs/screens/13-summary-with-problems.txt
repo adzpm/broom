@@ -10,8 +10,8 @@
   Failed  1 item
     ~/Library/Caches/Google/Chrome/Profile 1 · no access
 
-  No access. Grant Full Disk Access to your terminal in System Settings >
-  Privacy & Security, then scan again.
+  Closed by file permissions, not by macOS privacy protection: Full Disk
+  Access would not open it.
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
 

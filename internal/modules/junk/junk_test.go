@@ -17,6 +17,8 @@ import (
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/fsscan"
+	"github.com/adzpm/broom/internal/fsscan/fsscantest"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -459,8 +461,9 @@ func TestUnreadableLocations(t *testing.T) {
 
 	partly := find(t, findings, "user-caches", "com.example.partly")
 	assert.Equal(t, core.AccessPartial, partly.Access)
-	assert.Contains(t, partly.Note, "Full Disk Access")
+	assert.Contains(t, partly.Note, core.PermissionsHint, "permissions closed it, which Full Disk Access does not open")
 	assert.True(t, partly.Selectable())
+	assert.False(t, partly.Preselected(), "what cannot go whole is not selected for the user")
 
 	for rule, dir := range map[string]string{"user-logs": logs, "trash": trash} {
 		var blocked []core.Finding
@@ -478,6 +481,133 @@ func TestUnreadableLocations(t *testing.T) {
 		assert.False(t, blocked[0].Selectable())
 		assert.False(t, blocked[0].Preselected())
 	}
+}
+
+// A folder of root's that a command run with sudo left in
+// ~/Library/Caches cannot be listed: it is listed as "no access", as a
+// location the scan could not read is, and it cannot be selected. Not
+// "partly readable", and selected, to fail in every clean.
+func TestEntriesThatCannotBeListed(t *testing.T) {
+	if os.Getuid() == 0 {
+		t.Skip("root ignores file permissions")
+	}
+
+	e := envtest.New(t)
+	tree(t, e, map[string]int{
+		"Library/Caches/com.example.closed/x": 4096,
+		"Library/Logs/Closed Tool/x.log":      4096,
+		"Library/Caches/com.example.open/x":   4096,
+	})
+
+	closed := []string{
+		e.HomePath("Library", "Caches", "com.example.closed"),
+		e.HomePath("Library", "Logs", "Closed Tool"),
+	}
+
+	for _, dir := range closed {
+		require.NoError(t, os.Chmod(dir, 0))
+
+		t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
+	}
+
+	findings := run(t, e, config.Config{})
+
+	for rule, dir := range map[string]string{"user-caches": closed[0], "user-logs": closed[1]} {
+		f := find(t, findings, rule, filepath.Base(dir))
+		assert.Equal(t, core.AccessNone, f.Access, rule)
+		assert.Equal(t, core.PermissionsHint, f.Note, rule)
+		assert.False(t, f.Selectable(), rule)
+		assert.False(t, f.Preselected(), rule)
+	}
+
+	assert.True(t, find(t, findings, "user-caches", "com.example.open").Preselected())
+}
+
+// Another user's folder that a command run with sudo left in a cache
+// (root's, mode 755) is read in full, and what is in it cannot be
+// removed for good: the entry is held, with a note that says why, and
+// it is never selected for the user. In the Trash it goes along with
+// the entry, in one move. fsscan's TestAnotherUsersFolderIsHeld counts
+// such a folder in a real one; a test cannot make one without root.
+func TestAccessOfAnEntry(t *testing.T) {
+	for _, c := range []struct {
+		usage    fsscan.Usage
+		disposal core.Disposal
+		want     core.Access
+		note     string
+	}{
+		{fsscan.Usage{Entries: 3}, core.DisposalPermanent, core.AccessFull, ""},
+		{fsscan.Usage{Entries: 3, Held: 1}, core.DisposalPermanent, core.AccessHeld, noteHeld},
+		{fsscan.Usage{Entries: 3, Held: 1}, core.DisposalTrash, core.AccessFull, ""},
+		{fsscan.Usage{Entries: 3, Held: 1, TopHeld: true}, core.DisposalTrash, core.AccessHeld, noteHeld},
+		{fsscan.Usage{Entries: 1, TopHeld: true}, core.DisposalTrash, core.AccessHeld, noteHeld},
+		{fsscan.Usage{Entries: 1, TopHeld: true}, core.DisposalPermanent, core.AccessFull, ""},
+		{fsscan.Usage{Entries: 3, Held: 1, Denied: 1}, core.DisposalPermanent, core.AccessPartial,
+			core.PermissionsHint},
+		{fsscan.Usage{Entries: 3, Denied: 1, Guarded: 1}, core.DisposalPermanent, core.AccessPartial,
+			core.FullDiskAccessHint},
+	} {
+		got, note := access(c.usage, c.disposal)
+		assert.Equal(t, c.want, got, "%+v", c)
+
+		if c.note == "" {
+			assert.Empty(t, note)
+		} else {
+			assert.Contains(t, note, c.note)
+		}
+	}
+
+	held := core.Finding{Risk: core.RiskSafe, Access: core.AccessHeld}
+	assert.False(t, held.Preselected())
+	assert.True(t, held.Selectable())
+	assert.NotContains(t, noteHeld, "Full Disk Access", "Full Disk Access does not change who owns a folder")
+}
+
+// The scan with folders of another user's: a cache removed for good
+// that holds one, and an entry of ~/.cache, which goes to the Trash,
+// that is one itself and so cannot be moved. The scan is made to see
+// the test's folders as another user's.
+func TestHeldEntriesInTheScan(t *testing.T) {
+	e := envtest.New(t)
+	tree(t, e, map[string]int{
+		"Library/Caches/com.example.sudo/cache.db": 4096,
+		".cache/sudotool/blob":                     4096,
+	})
+	fsscantest.AsAnotherUser(t)
+
+	findings := run(t, e, config.Config{})
+
+	cache := find(t, findings, "user-caches", "com.example.sudo")
+	assert.Equal(t, core.AccessHeld, cache.Access)
+	assert.Equal(t, noteHeld, cache.Note)
+	assert.False(t, cache.Preselected())
+
+	tool := ofRule(findings, "dot-cache")
+	require.Len(t, tool, 1)
+	assert.Equal(t, core.AccessHeld, tool[0].Access, "to the Trash, another user's folder cannot move")
+}
+
+// Without Full Disk Access macOS closes some caches of its own
+// services. They are listed as they were when they could be read: in
+// use by macOS, never taken. That they cannot be read is no reason to
+// ask for Full Disk Access.
+func TestAClosedCacheOfAMacOSService(t *testing.T) {
+	if os.Getuid() == 0 {
+		t.Skip("root ignores file permissions")
+	}
+
+	e := envtest.New(t)
+	tree(t, e, map[string]int{"Library/Caches/com.apple.closedservice/x": 4096})
+
+	dir := e.HomePath("Library", "Caches", "com.apple.closedservice")
+	require.NoError(t, os.Chmod(dir, 0))
+	t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
+
+	f := find(t, run(t, e, config.Config{}), "user-caches", "com.apple.closedservice")
+	assert.Equal(t, core.AccessNone, f.Access)
+	assert.Equal(t, "macOS", f.RunningApp)
+	assert.Equal(t, core.RiskCaution, f.Risk)
+	assert.Equal(t, noteMacOSService, f.Note)
 }
 
 func TestSymbolicLinksAreNotFollowed(t *testing.T) {

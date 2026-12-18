@@ -10,11 +10,11 @@
   Sikertelen  1 elem
     ~/Library/Caches/Google/Chrome/Profile 1 · nincs hozzáférés
 
-  Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a
-  Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen
-  újra.
+  Fájlengedélyek zárják, nem a macOS adatvédelme: a Full Disk Access sem
+  nyitná meg.
 
   A felszabadított hely becslés. Napló: ~/Library/Logs/broom/removals.jsonl
+
 
 
 

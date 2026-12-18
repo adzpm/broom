@@ -24,6 +24,7 @@ import (
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/shell"
 	"github.com/adzpm/broom/internal/ui"
+	reason "github.com/adzpm/broom/internal/why"
 )
 
 // Errors of the command line.
@@ -303,6 +304,34 @@ func (s session) shown(path string) string {
 // why is the engine's reason for a refusal as one line of output.
 func why(err error) string {
 	return core.OneLine(safedelete.Explain(err))
+}
+
+// whyFor is why for the entry that err stopped: an entry the scan
+// could not read in full, or that holds another user's folder, is
+// called here what the scan calls it (see why.For).
+func whyFor(f core.Finding, err error) string {
+	if reason.Mark(f, err) != "" {
+		return access(f)
+	}
+
+	return why(err)
+}
+
+// access is what the scan says of an entry it could not read in full,
+// or that holds another user's folder; "" for any other.
+func access(f core.Finding) string {
+	switch f.Access {
+	case core.AccessNone:
+		return i18n.T("cli.scan.no_access")
+	case core.AccessPartial:
+		return i18n.T("cli.scan.partly_readable")
+	case core.AccessHeld:
+		return i18n.Text(reason.MarkHeld)
+	case core.AccessFull:
+		return ""
+	default:
+		return ""
+	}
 }
 
 // Interface opens the terminal interface.
