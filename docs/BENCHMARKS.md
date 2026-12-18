@@ -79,12 +79,12 @@ units with one or two decimals; broom counts allocated blocks).
 Mole keeps what `mo analyze` measured of each folder in `~/.cache/mole`
 and uses it again for 7 days, as long as that folder's own modification
 time and identity are unchanged
-([loadCacheFromDisk](https://github.com/tw93/Mole/blob/V1.76.0/cmd/analyze/cache.go#L629-L664),
-[7 days](https://github.com/tw93/Mole/blob/V1.76.0/cmd/analyze/constants.go#L18));
+([loadCacheFromDisk](https://github.com/tw93/Mole/blob/V1.77.0/cmd/analyze/cache.go#L765-L790),
+[7 days](https://github.com/tw93/Mole/blob/V1.77.0/cmd/analyze/constants.go#L18));
 a folder's modification time changes when an entry is added, removed or
 renamed in it, not below it. On its screen, `r` measures the folder shown
 again with its cache dropped for it and everything below
-([update.go](https://github.com/tw93/Mole/blob/V1.76.0/cmd/analyze/update.go#L830-L864)).
+([update.go](https://github.com/tw93/Mole/blob/V1.77.0/cmd/analyze/update.go#L912-L947)).
 broom keeps nothing between runs and walks again every time. So next to
 the timing of a repeat look stands what it returns: after the warm
 disk-usage rounds the script writes a file of 1 GiB into an existing folder
@@ -165,7 +165,7 @@ their build folders ignored, as projects are; a Node project has npm's
 lockfile and the record npm keeps in `node_modules` (`.package-lock.json`),
 newer than every file it installed. Mole leaves a `node_modules` alone
 without both
-([source](https://github.com/tw93/Mole/blob/V1.76.0/lib/clean/project.sh#L751-L781));
+([source](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/project.sh#L826-L858));
 a first run without them showed it, and they are what `npm install`
 writes. Files written with their content (manifests, lockfiles) are the
 newest of their item.
