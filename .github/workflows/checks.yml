@@ -41,7 +41,11 @@ jobs:
           curl -sSfL "https://raw.githubusercontent.com/golangci/golangci-lint/${GOLANGCI_LINT_VERSION}/install.sh" \
             | sh -s -- -b "$(go env GOPATH)/bin" "${GOLANGCI_LINT_VERSION}"
 
+      # The runner's Docker daemon is the runner's alone: the one test
+      # against a real daemon runs here, and nowhere it is not asked to.
       - name: Check (fmt, vet, lint) and tests with coverage
+        env:
+          BROOM_DAEMON_TEST: hosted-runner
         run: task fmt:check vet lint cover
 
       # The Darwin-only files are not seen by the Linux toolchain above.

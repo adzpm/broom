@@ -24,7 +24,9 @@ type Image struct {
 	// ("repository@sha256:..."). A dangling image has none.
 	Refs []string
 	// Size is what removing the image frees: the layers no other image
-	// shares, as Docker counts them.
+	// shares, as Docker counts them. For an image built on another, its
+	// own size less its parent's (ownSize): on the containerd store,
+	// less than goes.
 	Size int64
 	// Created is when the image was built or pulled; zero when Docker
 	// did not say.
@@ -43,6 +45,10 @@ type Image struct {
 	// or a commit, on either image store. broom removes the image
 	// alone (noprune), so the parent stays.
 	Parent string
+	// Unsized says that the image names a parent but its size could not
+	// be told from the parent's: Size is then Docker's figure, which on
+	// the containerd store counts layers of the parent, and less may go.
+	Unsized bool
 }
 
 // Container is a container that is not running.
@@ -183,9 +189,9 @@ func (c *Client) Refs(ctx context.Context, id string) ([]string, error) {
 		return nil, err
 	}
 
-	refs, _, err := c.look(ctx, id)
+	l, err := c.look(ctx, id)
 
-	return refs, err
+	return l.refs, err
 }
 
 // Cache reads every record of the build cache the daemon has now, by
@@ -288,23 +294,61 @@ func (c *Client) Run(ctx context.Context, argv []string) (core.Ran, error) {
 
 // look reads an image: the references it goes by now, and the image it
 // is built on ("" when it names none).
-func (c *Client) look(ctx context.Context, id string) ([]string, string, error) {
+func (c *Client) look(ctx context.Context, id string) (looked, error) {
 	var image struct {
 		RepoTags []string `json:"RepoTags"` //nolint:tagliatelle // the name the API gives
 		Parent   string   `json:"Parent"`   //nolint:tagliatelle // the name the API gives
+		Size     *int64   `json:"Size"`     //nolint:tagliatelle // the name the API gives
 	}
 
 	err := c.get(ctx, ImageRequest(c.socket, id), &image)
 	if err != nil {
-		return nil, "", err
+		return looked{}, err
 	}
 
-	parent := ""
+	l := looked{refs: refs(image.RepoTags), size: -1}
+
 	if ValidID(image.Parent) {
-		parent = image.Parent
+		l.parent = image.Parent
 	}
 
-	return refs(image.RepoTags), parent, nil
+	if image.Size != nil && *image.Size >= 0 {
+		l.size = *image.Size
+	}
+
+	return l, nil
+}
+
+// looked is what an image says of itself.
+type looked struct {
+	refs []string
+	// parent is the image it is built on, "" for none.
+	parent string
+	// size is the size of the image with every layer it is built on,
+	// -1 when it does not say.
+	size int64
+}
+
+// ownSize is the size of an image built on another: its size less its
+// parent's, as each image says of itself (one more read of the same
+// kind, for such an image only), and never more than shared, the size
+// the listing gave it. On the classic store that is exactly what
+// removing it frees. On the containerd store the listing's size counts
+// the parent's layers, which stay, and the two images' own sizes
+// differ by the image's layer as the store keeps it, compressed; its
+// unpacked copy goes too, so more goes than this size (tried on Docker
+// Engine 28.0.4; docs/DOCKER-AND-SIMULATORS.md). When the parent's
+// size cannot be read (gone between the two reads, an answer without
+// one) or is above the image's own (a parent that was pulled counts
+// more than its layers), the listing's size stands, and the image is
+// unsized.
+func (c *Client) ownSize(ctx context.Context, shared int64, img looked) (int64, bool) {
+	parent, err := c.look(ctx, img.parent)
+	if err != nil || img.size < 0 || parent.size < 0 || img.size < parent.size {
+		return shared, true
+	}
+
+	return min(shared, img.size-parent.size), false
 }
 
 // spoken remembers, for each daemon (a sender and a socket), that it
@@ -379,7 +423,7 @@ func (c *Client) withRefs(ctx context.Context, imgs []Image) ([]Image, error) {
 			continue
 		}
 
-		refs, parent, err := c.look(ctx, img.ID)
+		seen, err := c.look(ctx, img.ID)
 
 		switch {
 		case errors.Is(err, ErrGone):
@@ -388,7 +432,12 @@ func (c *Client) withRefs(ctx context.Context, imgs []Image) ([]Image, error) {
 			return nil, err
 		}
 
-		imgs[i].Refs, imgs[i].Odd, imgs[i].Parent = nil, false, parent
+		refs := seen.refs
+		imgs[i].Refs, imgs[i].Odd, imgs[i].Parent = nil, false, seen.parent
+
+		if seen.parent != "" {
+			imgs[i].Size, imgs[i].Unsized = c.ownSize(ctx, img.Size, seen)
+		}
 
 		for _, ref := range refs {
 			if !ValidReference(ref) {

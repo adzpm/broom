@@ -858,3 +858,37 @@ func TestTheParentOfAnImageIsRead(t *testing.T) {
 
 	assert.Equal(t, map[string]string{built: parent, pulled: ""}, parents)
 }
+
+// An image built on another is sized as its own size less its parent's,
+// as each says of itself, and never more than the listing's: on the
+// containerd store the listing counts the parent's layers too, which
+// stay (tried on Docker Engine 28.0.4). When the parent cannot be read
+// the listing's size stands, and the image says it is unsized.
+func TestAnImageBuiltOnAnotherIsSizedAsWhatGoes(t *testing.T) {
+	const (
+		child  = "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+		parent = "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+		gone   = "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+		orphan = "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+	)
+
+	sim := NewSim(SimState{Images: []SimImage{
+		{ID: child, Tags: []string{"app:dev"}, Size: 10_000, Created: "2026-12-01T10:00:00Z", Parent: parent},
+		{ID: parent, Tags: []string{"base:1"}, Size: 7_000, Created: "2026-12-01T10:00:00Z"},
+		{ID: orphan, Tags: []string{"app:old"}, Size: 9_000, Created: "2026-12-01T10:00:00Z", Parent: gone},
+	}})
+
+	inv, err := New(sim, "/var/run/docker.sock").Inventory(context.Background())
+	require.NoError(t, err)
+
+	byID := map[string]Image{}
+	for _, img := range inv.Images {
+		byID[img.ID] = img
+	}
+
+	assert.Equal(t, int64(3_000), byID[child].Size, "10,000 less the parent's 7,000")
+	assert.False(t, byID[child].Unsized)
+	assert.Equal(t, int64(7_000), byID[parent].Size, "an image built on none keeps the listing's size")
+	assert.Equal(t, int64(9_000), byID[orphan].Size, "a parent that cannot be read: the listing's size")
+	assert.True(t, byID[orphan].Unsized)
+}

@@ -408,6 +408,7 @@ func (s *Sim) inspect(id string) Response {
 
 	return s.json(s.t.inspect.with(map[string]any{
 		"Id": s.state.Images[i].ID, keyRepoTags: refs, "Parent": s.state.Images[i].Parent,
+		keySize: s.state.Images[i].Size,
 	}))
 }
 

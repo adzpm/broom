@@ -209,10 +209,54 @@ refused before a connection is made.
     then 2), each the size broom showed;
   - on the containerd store (`io.containerd.snapshotter.v1`) the same:
     `docker rmi` took three images, broom's removal one, and two cleans
-    the other two. There the size Docker gives an image built on another
-    counts layers of that other one, which stay: 8.3 MB shown for an
-    image whose removal freed 20 kB. Such an image says so in its
-    details.
+    the other two.
+- **The size of an image built on another**: on the containerd store
+  the listing (`GET /system/df`) leaves out the images without a name
+  that others are built on, so it counts none of their layers as
+  shared, and the size it gives an image counts the layers of the images
+  below it, which stay (8.3 MB for an image whose removal freed 20 kB).
+  For an image that names a parent broom reads both images
+  (`GET /images/<ID>/json`, one more read for such an image only) and
+  shows its own `Size` less its parent's, never more than the
+  listing's figure. Tried on a GitHub-hosted runner, Docker Engine
+  28.0.4, with the chains above and one whose middle step writes 3 MB
+  of zeros; for each image, the size shown (the daemon does not say
+  what a removal frees, so it is also what the summary reports), what
+  the daemon's disk usage (`LayersSize`) says went, and what `du` of
+  `/var/lib/docker` and `/var/lib/containerd` says went:
+
+  | store | image | shown | `LayersSize` | `du` |
+  |---|---|---:|---:|---:|
+  | classic | the tagged one (2-byte file) | 2 | 2 | 77,824 |
+  | classic | below it (3 MB random) | 3,000,000 | 3,000,000 | 3,072,000 |
+  | classic | the bottom one (2-byte file) | 2 | 2 | 73,728 |
+  | containerd | the tagged one (2-byte file) | 472 | 20,480 | 57,344 |
+  | containerd | below it (3 MB random) | 3,002,513 | 3,018,752 | 6,053,888 |
+  | containerd | below it (3 MB of zeros) | 6,359 | 3,018,752 | 3,059,712 |
+  | containerd | the bottom one, on `busybox` | 2,244,656 | 36,864 | 73,728 |
+
+  - On the classic store the size shown is what goes, to the byte
+    (`du` counts the folders and blocks of a layer too).
+  - On the containerd store the difference of the two `Size`s is the
+    image's own layer as the store keeps it, compressed; its unpacked
+    copy goes too. The size shown is then less than goes: about half
+    for data that does not compress, far less for data that does. A
+    cleaner showing less than it frees is the safe way round, and such
+    an image says in its details that more than its size may be freed
+    there.
+  - An image built on one that was pulled (`busybox` above) is the
+    exception: the pulled image's `Size` counts more than its layers,
+    and is above its child's. broom then shows the listing's figure,
+    which counts the parent's layers, and the details say that less
+    may be freed. An entry says one of the two, never both.
+  - The test `TestOnADaemonAnImageGoesAloneAndIsSizedAsWhatGoes`
+    (`internal/docker/daemon_test.go`) builds such a chain on the
+    runner of the Linux check job (classic store) and checks, level by
+    level, that broom's removal leaves the parent, that the parent is
+    then listed as dangling, and that the size shown is what went. It
+    runs only where `BROOM_DAEMON_TEST=hosted-runner` and
+    `GITHUB_ACTIONS=true` are set, names what it builds
+    `broom-daemon-test/…`, and removes only those, by name.
 
 Never a prune of images, containers, volumes or the system, never
 `force`.
