@@ -27,9 +27,7 @@ shown before it goes; one binary without sudo.
   startup items; applications that have a newer version.
 - **You see every entry before it goes.** Each module lists what it found
   with its size and what it is; you tick what goes, and the confirmation
-  names every entry and what happens to it;
-  [two things Docker and simctl take along](docs/COMPARISON.md#what-the-confirmation-does-not-name)
-  are not on it.
+  names every entry and what happens to it.
 - **One binary, no sudo.** No administrator rights, no process of its
   own left running (one exception: a [snapshot removal](docs/DISK-USAGE.md#removing-snapshots)
   still going after ten minutes is left to finish), and the network only
@@ -141,7 +139,8 @@ Settings and the configuration file:
   Docker images and build cache, which live inside Docker (broom has the
   Docker daemon of this Mac remove only the build cache, dangling images
   and images no container uses, which a build or a pull usually makes
-  again, and shows the exact requests first); and a local Time Machine
+  again, each image alone, and shows the exact requests first); and a
+  local Time Machine
   snapshot, a moment the Mac can be restored to, which broom removes
   with tmutil only when you select it in Disk usage.
 - **Undo.** `broom undo` puts back what broom moved to the Trash, to the
