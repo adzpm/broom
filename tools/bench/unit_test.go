@@ -109,6 +109,48 @@ func TestWriteHomeSmall(t *testing.T) {
 	require.ErrorIs(t, err, fs.ErrExist, "the second time, its files are there and it writes over none")
 }
 
+// What is there already: a project folder stops it; in a folder of the
+// table that is there, the files are recorded, a folder it did not make
+// keeps its dates, and git would run only in the projects it made.
+func TestWriteHomeLeavesWhatIsThere(t *testing.T) {
+	root := t.TempDir()
+	home, apps := filepath.Join(root, "home"), filepath.Join(root, "Applications")
+	require.NoError(t, os.MkdirAll(apps, 0o755))
+
+	keep := filepath.Join(home, "Library/Caches/pip/keep")
+	require.NoError(t, os.MkdirAll(keep, 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(keep, "old.txt"), []byte("x"), 0o644))
+
+	old := time.Date(2019, 5, 1, 0, 0, 0, 0, time.UTC)
+	require.NoError(t, os.Chtimes(filepath.Join(keep, "old.txt"), old.Add(time.Hour), old.Add(time.Hour)))
+	require.NoError(t, os.Chtimes(keep, old, old))
+
+	mine := filepath.Join(home, "Projects/mine")
+	require.NoError(t, os.MkdirAll(mine, 0o755))
+
+	w := newWriter(DefaultSeed)
+	m, err := writeHomeWith(w, home, apps, DefaultSeed, 0.0005, 0.002, time.Now(), false)
+	require.NoError(t, err)
+
+	info, err := os.Stat(keep)
+	require.NoError(t, err)
+	assert.True(t, info.ModTime().Equal(old), "a folder it did not make keeps its dates")
+
+	for _, it := range m.Items {
+		if it.Kind == "pip cache" {
+			assert.Equal(t, []string{"keep/old.txt"}, it.Before)
+		}
+	}
+
+	dirs := projectDirs(m, w.created)
+	assert.NotContains(t, dirs, mine)
+	assert.Len(t, dirs, len(projects))
+
+	require.NoError(t, os.MkdirAll(filepath.Join(root, "home2/Projects/shop-web"), 0o755))
+	_, err = writeHome(filepath.Join(root, "home2"), apps, DefaultSeed, 0.0005, 0.002, time.Now(), false)
+	require.ErrorIs(t, err, errExists, "a project folder that is there stops it")
+}
+
 func TestMoleLines(t *testing.T) {
 	for _, c := range []struct {
 		format, line, path string

@@ -10,7 +10,12 @@ import (
 	"strings"
 )
 
-// The shapes: how the files of an item lie below its folder.
+// The table of the data. Every row is one thing a person would point at
+// ("Chrome's disk cache", "the node_modules of shop-web"), laid out the way
+// the tool or application that writes it lays it out: the source of each
+// layout is named in the row (docs/BENCHMARKS.md links them), and where none
+// was found the plainest layout is used and the row says "plainest". Which
+// kinds are in the table, and why, is in docs/BENCHMARKS.md.
 
 // single: the item is one file.
 func single(_ *rand.Rand, n int) []string {
@@ -21,8 +26,7 @@ func single(_ *rand.Rand, n int) []string {
 	return []string{""}
 }
 
-// flat: every file in the folder itself, named by the format and its number
-// (Chrome's Cache_Data holds tens of thousands of f_xxxxxx files).
+// flat: every file in the folder itself, named by the format and its number.
 func flat(format string) shape {
 	return func(_ *rand.Rand, n int) []string {
 		names := make([]string, n)
@@ -35,7 +39,7 @@ func flat(format string) shape {
 }
 
 // hashed: files named by a hash, below one or two levels of folders named
-// by its first hex digits (npm's _cacache, Go's build cache, pnpm's store).
+// by its first hex digits.
 func hashed(levels int, suffix string) shape {
 	return func(r *rand.Rand, n int) []string {
 		names := make([]string, n)
@@ -62,7 +66,8 @@ var words = []string{
 }
 
 // tree: files in nested folders of fanout entries each, perDir files a
-// folder, named from a word list, with the extensions given in turn.
+// folder, named from a word list, with the extensions given in turn. The
+// plainest layout, for what no source describes.
 func tree(fanout, perDir int, exts ...string) shape {
 	return func(r *rand.Rand, n int) []string {
 		names := make([]string, n)
@@ -117,8 +122,9 @@ func split(parts ...part) shape {
 	}
 }
 
-// nodeModules: packages of about thirty files each, some scoped, some with
-// their own node_modules, each with its package.json.
+// nodeModules is npm's flat node_modules: one folder per package, scoped
+// packages in @scope/, a package installed twice in another's own
+// node_modules, and .bin (docs.npmjs.com, "folders").
 func nodeModules() shape {
 	return func(r *rand.Rand, n int) []string {
 		var names []string
@@ -141,6 +147,9 @@ func nodeModules() shape {
 			files := 10 + r.IntN(40)
 
 			names = append(names, name+"/package.json", name+"/README.md", name+"/LICENSE")
+			if pkg%25 == 0 {
+				names = append(names, ".bin/"+strings.ReplaceAll(name, "/", "-"))
+			}
 
 			for f := 3; f < files && len(names) < n; f++ {
 				dir := []string{"lib", "dist", "dist/esm", "dist/cjs", "src"}[f%5]
@@ -153,10 +162,12 @@ func nodeModules() shape {
 	}
 }
 
-// sitePackages: a Python virtual environment's packages.
-func sitePackages() shape {
+// venv is a Python virtual environment: bin/ with its scripts, include/,
+// and lib/python3.x/site-packages with each package and its .dist-info
+// (docs.python.org, "venv").
+func venv() shape {
 	return func(r *rand.Rand, n int) []string {
-		var names []string
+		names := []string{"bin/python", "bin/python3", "bin/pip", "bin/activate", "bin/activate.fish"}
 
 		for pkg := 0; len(names) < n; pkg++ {
 			name := fmt.Sprintf("%s_%s", words[pkg%len(words)], words[(pkg+5)%len(words)])
@@ -178,6 +189,119 @@ func sitePackages() shape {
 					names = append(names, fmt.Sprintf("%s%s/%s%d.py", base, name, words[f%len(words)], f))
 				}
 			}
+		}
+
+		return names[:n]
+	}
+}
+
+// rustTarget is Cargo's target folder: debug/deps with each crate's
+// .rlib, .rmeta and .d, debug/build with the build scripts' output,
+// debug/.fingerprint and debug/incremental (Cargo book, "Build Cache").
+func rustTarget() shape {
+	return func(r *rand.Rand, n int) []string {
+		var names []string
+
+		for c := 0; len(names) < n; c++ {
+			crate := words[c%len(words)] + strconv.Itoa(c/len(words))
+			h := hexOf(r, 16)
+
+			names = append(names,
+				fmt.Sprintf("debug/deps/lib%s-%s.rlib", crate, h),
+				fmt.Sprintf("debug/deps/lib%s-%s.rmeta", crate, h),
+				fmt.Sprintf("debug/deps/%s-%s.d", crate, h),
+				fmt.Sprintf("debug/.fingerprint/%s-%s/lib-%s", crate, h, crate),
+				fmt.Sprintf("debug/.fingerprint/%s-%s/lib-%s.json", crate, h, crate),
+				fmt.Sprintf("debug/.fingerprint/%s-%s/dep-lib-%s", crate, h, crate))
+
+			if c%4 == 0 {
+				b := hexOf(r, 16)
+				names = append(names,
+					fmt.Sprintf("debug/build/%s-%s/output", crate, b),
+					fmt.Sprintf("debug/build/%s-%s/root-output", crate, b),
+					fmt.Sprintf("debug/build/%s-%s/out/generated.rs", crate, b))
+			}
+
+			if c%3 == 0 {
+				s := fmt.Sprintf("debug/incremental/%s-%s/s-%s", crate, strings.ToLower(hexOf(r, 13)),
+					strings.ToLower(hexOf(r, 26)))
+				for range 6 {
+					names = append(names, fmt.Sprintf("%s/%s.o", s, hexOf(r, 8)))
+				}
+
+				names = append(names, s+"/dep-graph.bin", s+"/query-cache.bin", s+"/work-products.bin")
+			}
+		}
+
+		return names[:n]
+	}
+}
+
+// nextBuild is Next.js's .next: the build's server and static output, and
+// its cache (webpack's packs, optimized images) (nextjs.org, "next build").
+func nextBuild() shape {
+	return func(r *rand.Rand, n int) []string {
+		names := []string{"BUILD_ID", "build-manifest.json", "app-build-manifest.json", "routes-manifest.json"}
+
+		for i := 0; len(names) < n; i++ {
+			switch i % 5 {
+			case 0, 1:
+				names = append(names, fmt.Sprintf("cache/webpack/%s/%d.pack", []string{"client-production",
+					"server-production"}[i%2], i))
+			case 2:
+				names = append(names, fmt.Sprintf("cache/images/%s/%d.webp", hexOf(r, 43), i))
+			case 3:
+				names = append(names, fmt.Sprintf("server/app/%s/page.js", words[i%len(words)]+strconv.Itoa(i)))
+			default:
+				names = append(names, fmt.Sprintf("static/chunks/%s-%s.js", words[i%len(words)], hexOf(r, 16)))
+			}
+		}
+
+		return names[:n]
+	}
+}
+
+// gradleBuild is a Gradle project's build folder: compiled classes, the
+// jars, and the Kotlin compiler's caches (plainest beyond those names).
+func gradleBuild() shape {
+	return func(_ *rand.Rand, n int) []string {
+		var names []string
+
+		for i := 0; len(names) < n; i++ {
+			w := words[i%len(words)] + strconv.Itoa(i)
+
+			switch i % 6 {
+			case 0, 1, 2:
+				names = append(names, fmt.Sprintf("classes/kotlin/main/com/example/%s/%s.class", words[(i/7)%len(words)], w))
+			case 3:
+				names = append(names, fmt.Sprintf("kotlin/compileKotlin/cacheable/caches-jvm/%s.tab", w))
+			case 4:
+				names = append(names, fmt.Sprintf("tmp/compileKotlin/%s.bin", w))
+			default:
+				names = append(names, fmt.Sprintf("libs/%s.jar", w))
+			}
+		}
+
+		return names[:n]
+	}
+}
+
+// podsFolder is CocoaPods' Pods folder: Manifest.lock, Pods.xcodeproj,
+// Target Support Files, and each pod's sources (guides.cocoapods.org).
+func podsFolder() shape {
+	return func(_ *rand.Rand, n int) []string {
+		names := []string{"Manifest.lock", "Pods.xcodeproj/project.pbxproj"}
+
+		for i := 0; len(names) < n; i++ {
+			pod := strings.ToUpper(words[(i/40)%len(words)][:1]) + words[(i/40)%len(words)][1:] + "Kit" + strconv.Itoa(i/1600)
+
+			if i%40 == 0 {
+				names = append(names, fmt.Sprintf("Target Support Files/%s/%s.modulemap", pod, pod),
+					fmt.Sprintf("Target Support Files/%s/%s-Info.plist", pod, pod))
+			}
+
+			names = append(names, fmt.Sprintf("%s/Sources/%s%d.%s", pod, words[i%len(words)], i, []string{"swift",
+				"m", "h"}[i%3]))
 		}
 
 		return names[:n]
@@ -238,12 +362,12 @@ func projectSpecs() []spec {
 			ageMax = p.age // a project worked on this week is all recent
 		}
 
-		src := spec{group: "project", kind: "project source", path: dir, files: 120, mb: 3,
+		src := spec{group: "project", kind: "project source", path: dir, files: 120, mb: 3, source: "plainest",
 			ageMin: ageMin, ageMax: ageMax, fixed: map[string]string{"README.md": "# " + p.name + "\n"}}
 
-		add := func(kind, sub string, files int, mb float64, sh shape, fixed map[string]string) {
+		add := func(kind, sub, source string, files int, mb float64, sh shape, fixed map[string]string) {
 			specs = append(specs, spec{group: "artifact", kind: kind, path: dir + "/" + sub, files: files, mb: mb,
-				shape: sh, ageMin: ageMin, ageMax: ageMax, fixed: fixed})
+				shape: sh, ageMin: ageMin, ageMax: ageMax, fixed: fixed, source: source})
 		}
 
 		switch p.kind {
@@ -252,21 +376,18 @@ func projectSpecs() []spec {
 				p.name)
 			src.fixed[".gitignore"] = "node_modules/\ndist/\n.next/\ncoverage/\n"
 			// npm's lockfile, and the record npm keeps in node_modules of
-			// what it installed (Mole keeps a node_modules without both).
+			// what it installed.
 			src.fixed["package-lock.json"] = fmt.Sprintf("{\n  \"name\": %q,\n  \"lockfileVersion\": 3\n}\n", p.name)
 			src.shape = tree(6, 12, ".ts", ".tsx", ".css", ".json")
 			specs = append(specs, src)
 
-			add("node_modules", "node_modules", p.files, p.mb, nodeModules(),
+			add("node_modules", "node_modules", "npm-folders", p.files, p.mb, nodeModules(),
 				map[string]string{".package-lock.json": fmt.Sprintf("{\n  \"name\": %q,\n  \"lockfileVersion\": 3\n}\n", p.name)})
 
 			if p.kind == "next" {
-				add(".next", ".next", p.files/8, p.mb/4, split(
-					part{"cache/webpack/client-production", 0.6, hashed(0, ".pack")},
-					part{"server/app", 0.2, tree(4, 10, ".js", ".js.nft.json")},
-					part{"static/chunks", 0.2, hashed(0, ".js")}), nil)
+				add(".next", ".next", "nextjs", p.files/8, p.mb/4, nextBuild(), nil)
 			} else {
-				add("dist", "dist", 60, p.mb/20, tree(3, 20, ".js", ".js.map", ".css"), nil)
+				add("dist", "dist", "plainest", 60, p.mb/20, tree(3, 20, ".js", ".js.map", ".css"), nil)
 			}
 		case "rust":
 			src.fixed["Cargo.toml"] = fmt.Sprintf("[package]\nname = %q\nversion = \"0.1.0\"\nedition = \"2024\"\n", p.name)
@@ -274,22 +395,18 @@ func projectSpecs() []spec {
 			src.shape = tree(4, 15, ".rs")
 			specs = append(specs, src)
 
-			add("target", "target", p.files, p.mb, split(
-				part{"debug/deps", 0.45, flat("lib%05d.rlib")},
-				part{"debug/build", 0.15, tree(8, 6, ".o", ".rs", "")},
-				part{"debug/.fingerprint", 0.2, tree(10, 4, ".json", "")},
-				part{"debug/incremental", 0.2, tree(10, 12, ".o", ".bin")},
-			), map[string]string{"CACHEDIR.TAG": cachedirTag, ".rustc_info.json": "{}\n"})
+			add("target", "target", "cargo-build-cache", p.files, p.mb, rustTarget(),
+				map[string]string{"CACHEDIR.TAG": cachedirTag, ".rustc_info.json": "{}\n"})
 		case "python":
 			src.fixed["pyproject.toml"] = fmt.Sprintf("[project]\nname = %q\nversion = \"0.1.0\"\n", p.name)
 			src.fixed[".gitignore"] = ".venv/\n__pycache__/\n.pytest_cache/\n"
 			src.shape = tree(4, 10, ".py")
 			specs = append(specs, src)
 
-			add(".venv", ".venv", p.files, p.mb, sitePackages(),
+			add(".venv", ".venv", "python-venv", p.files, p.mb, venv(),
 				map[string]string{"pyvenv.cfg": "home = /opt/homebrew/bin\n" +
 					"include-system-site-packages = false\nversion = 3.13.1\n"})
-			add("__pycache__", "src/__pycache__", 40, 1, flat("module%d.cpython-313.pyc"), nil)
+			add("__pycache__", "src/__pycache__", "python-pycache", 40, 1, flat("module%d.cpython-313.pyc"), nil)
 		case "gradle":
 			src.fixed["build.gradle.kts"] = "plugins { kotlin(\"jvm\") version \"2.3.0\" }\n"
 			src.fixed["settings.gradle.kts"] = fmt.Sprintf("rootProject.name = %q\n", p.name)
@@ -297,8 +414,8 @@ func projectSpecs() []spec {
 			src.shape = tree(4, 12, ".kt")
 			specs = append(specs, src)
 
-			add("build (Gradle)", "build", p.files, p.mb, tree(6, 20, ".class", ".jar", ".bin"), nil)
-			add(".gradle", ".gradle", p.files/5, p.mb/8, tree(4, 15, ".bin", ".lock"), nil)
+			add("build (Gradle)", "build", "plainest", p.files, p.mb, gradleBuild(), nil)
+			add(".gradle", ".gradle", "plainest", p.files/5, p.mb/8, tree(4, 15, ".bin", ".lock"), nil)
 		case "ios":
 			src.fixed["Podfile"] = "platform :ios, '18.0'\ntarget 'App' do\n  use_frameworks!\nend\n"
 			src.fixed["Podfile.lock"] = "PODFILE CHECKSUM: 0\n"
@@ -307,7 +424,7 @@ func projectSpecs() []spec {
 			src.shape = tree(4, 12, ".swift")
 			specs = append(specs, src)
 
-			add("Pods", "Pods", p.files, p.mb, tree(5, 25, ".m", ".h", ".swift", ".modulemap"), nil)
+			add("Pods", "Pods", "cocoapods-pods", p.files, p.mb, podsFolder(), nil)
 		case "go":
 			src.fixed["go.mod"] = "module example.com/" + p.name + "\n\ngo 1.25\n"
 			src.fixed[".gitignore"] = "/bin\n"
@@ -371,44 +488,66 @@ const plistStub = `<?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict><key>NSWindow Frame</key><string>0 0 800 600</string></dict></plist>
 `
 
+// leftovers is what an application keeps in the Library. One that is not
+// sandboxed writes into ~/Library itself; a sandboxed one writes the same
+// folders inside its container, ~/Library/Containers/<id>/Data/Library
+// (Apple, "App Sandbox": the container directory).
 func leftovers(a app, group string, ageMin, ageMax int) []spec {
 	lib := "~/Library/"
+	src := "app-library"
+
+	if a.sandboxed {
+		lib = "~/Library/Containers/" + a.id + "/Data/Library/"
+		src = "app-sandbox"
+	}
+
 	s := []spec{
 		{group: group, kind: "Application Support", path: lib + "Application Support/" + a.name, files: 220, mb: 60,
-			shape: tree(5, 20, ".db", ".json", ".sqlite", ".bin"), ageMin: ageMin, ageMax: ageMax},
-		{group: group, kind: "Caches", path: lib + "Caches/" + a.id, files: 150, mb: 40,
-			shape: hashed(1, ""), ageMin: ageMin, ageMax: ageMax},
+			shape: tree(5, 20, ".db", ".json", ".sqlite", ".bin"), source: "plainest"},
+		{group: group, kind: "Caches", path: lib + "Caches/" + a.id, files: 150, mb: 40, shape: nsurlCache(),
+			source: "nsurlcache"},
 		{group: group, kind: "Preferences", path: lib + "Preferences/" + a.id + ".plist", files: 1,
-			ageMin: ageMin, ageMax: ageMax, fixed: map[string]string{"": plistStub}},
+			fixed: map[string]string{"": plistStub}, source: src},
 		{group: group, kind: "Saved Application State", path: lib + "Saved Application State/" + a.id + ".savedState",
-			files: 3, mb: 0.2,
-			shape: flat("data%d.data"), ageMin: ageMin, ageMax: ageMax},
-		{group: group, kind: "HTTPStorages", path: lib + "HTTPStorages/" + a.id, files: 2, mb: 0.1,
-			shape: flat("httpstorages%d.sqlite"), ageMin: ageMin, ageMax: ageMax},
+			files: 3, mb: 0.2, shape: names("windows.plist", "data.data", "restorecount.plist"), source: src},
+		{group: group, kind: "HTTPStorages", path: lib + "HTTPStorages/" + a.id, files: 3, mb: 0.1,
+			shape: names("httpstorages.sqlite", "httpstorages.sqlite-shm", "httpstorages.sqlite-wal"), source: src},
 		{group: group, kind: "WebKit", path: lib + "WebKit/" + a.id, files: 40, mb: 8,
-			shape: tree(3, 10, ".db", ""), ageMin: ageMin, ageMax: ageMax},
-		{group: group, kind: "Logs", path: lib + "Logs/" + a.name, files: 30, mb: 6,
-			shape: flat("app-%d.log"), ageMin: ageMin, ageMax: ageMax},
+			shape: split(part{"WebsiteData/LocalStorage", 0.3, flat("https_%d.localstorage")},
+				part{"WebsiteData/IndexedDB", 0.4, tree(4, 6, ".sqlite3", "")},
+				part{"WebsiteDataStore/Default", 0.3, tree(3, 6, "")}),
+			source: "plainest"},
+		{group: group, kind: "Logs", path: lib + "Logs/" + a.name, files: 30, mb: 6, shape: flat("app-%d.log"),
+			source: "plainest"},
 	}
 
 	if a.sandboxed {
-		s = append(s, spec{group: group, kind: "Containers", path: lib + "Containers/" + a.id, files: 260, mb: 70,
-			shape: split(part{"Data/Library/Caches", 0.5, hashed(1, "")},
-				part{"Data/Library/Application Support", 0.5, tree(4, 20, ".db", ".json")}),
-			ageMin: ageMin, ageMax: ageMax,
-			fixed: map[string]string{".com.apple.containermanagerd.metadata.plist": plistStub}})
+		s = append(s, spec{group: group, kind: "container metadata",
+			path: "~/Library/Containers/" + a.id + "/.com.apple.containermanagerd.metadata.plist", files: 1,
+			fixed: map[string]string{"": plistStub}, source: "app-sandbox"})
+	}
+
+	for i := range s {
+		s[i].ageMin, s[i].ageMax = ageMin, ageMax
 	}
 
 	return s
 }
 
+// names: exactly these files, as many as asked for.
+func names(files ...string) shape {
+	return func(_ *rand.Rand, n int) []string {
+		return files[:min(n, len(files))]
+	}
+}
+
 func appSpecs() []spec {
-	specs := make([]spec, 0, 8*len(installedApps)+8*len(removedApps))
+	specs := make([]spec, 0, 9*len(installedApps)+9*len(removedApps))
 
 	for i, a := range installedApps {
 		exe := strings.ReplaceAll(a.name, " ", "")
 		specs = append(specs, spec{group: "app", kind: "application", path: "/Applications/" + a.name + ".app",
-			files: 300, mb: a.mb, ageMin: 20 + i*10, ageMax: 20 + i*10,
+			files: 300, mb: a.mb, ageMin: 20 + i*10, ageMax: 20 + i*10, source: "plainest",
 			shape: split(part{"Contents/Resources", 0.7, tree(6, 25, ".png", ".nib", ".strings", ".car")},
 				part{"Contents/Frameworks", 0.3, tree(4, 20, ".dylib", "")}),
 			fixed: map[string]string{
@@ -426,103 +565,190 @@ func appSpecs() []spec {
 	return specs
 }
 
+// electronApp is what an Electron application keeps in
+// ~/Library/Application Support/<folder>: Chromium's HTTP cache
+// (Cache/Cache_Data), V8's code cache (Code Cache/js, Code Cache/wasm),
+// the GPU shader cache and the Dawn caches, and for some the service
+// workers' cache.
+func electronApp(label, folder string, cacheFiles int, cacheMB float64, serviceWorker bool) []spec {
+	base := "~/Library/Application Support/" + folder + "/"
+	c := func(kind, sub string, files int, mb float64, sh shape, source string) spec {
+		return spec{group: "cache", kind: kind, path: base + sub, files: files, mb: mb, shape: sh,
+			ageMin: 0, ageMax: 120, source: source}
+	}
+
+	s := []spec{
+		c(label+" HTTP cache", "Cache/Cache_Data", cacheFiles, cacheMB, chromiumSimple(), "chromium-simple"),
+		c(label+" code cache", "Code Cache/js", cacheFiles/3, cacheMB/3, chromiumSimple(), "chromium-simple"),
+		c(label+" code cache", "Code Cache/wasm", 12, 2, chromiumSimple(), "chromium-simple"),
+		c(label+" GPU and Dawn caches", "GPUCache", 7, 4, chromiumBlock(), "chromium-block"),
+		c(label+" GPU and Dawn caches", "DawnGraphiteCache", 6, 3, chromiumBlock(), "chromium-block"),
+		c(label+" GPU and Dawn caches", "DawnWebGPUCache", 6, 2, chromiumBlock(), "chromium-block"),
+	}
+
+	if serviceWorker {
+		s = append(s, c(label+" service worker cache", "Service Worker/CacheStorage", cacheFiles/2, cacheMB/2,
+			cacheStorage(8), "chromium-cachestorage"))
+	}
+
+	return s
+}
+
+// chromium is a Chromium browser's disk cache and code cache, in
+// ~/Library/Caches/<the profile's path relative to Application Support>
+// (Chromium, docs/user_data_dir.md).
+func chromium(label, dir, profile string, files int, mb float64) []spec {
+	base := "~/Library/Caches/" + dir + "/" + profile + "/"
+
+	return []spec{
+		{group: "cache", kind: label + " disk cache", path: base + "Cache/Cache_Data", files: files, mb: mb,
+			shape: chromiumSimple(), ageMin: 0, ageMax: 365, source: "chromium-simple"},
+		{group: "cache", kind: label + " code cache", path: base + "Code Cache/js", files: files / 4, mb: mb / 5,
+			shape: chromiumSimple(), ageMin: 0, ageMax: 365, source: "chromium-simple"},
+	}
+}
+
 // table is the home, in the order it is written.
 func table() []spec {
 	lib := "~/Library/"
 	caches := lib + "Caches/"
-	chrome := caches + "Google/Chrome/"
-	cache := func(kind, path string, files int, mb float64, sh shape) spec {
-		return spec{group: "cache", kind: kind, path: path, files: files, mb: mb, shape: sh, ageMin: 0, ageMax: 365}
+	c := func(kind, path string, files int, mb float64, sh shape, source string) spec {
+		return spec{group: "cache", kind: kind, path: path, files: files, mb: mb, shape: sh, ageMin: 0, ageMax: 365,
+			source: source}
 	}
 
-	specs := []spec{
-		// Browsers.
-		cache("Chrome disk cache", chrome+"Default/Cache/Cache_Data", 24000, 600, flat("f_%06x")),
-		cache("Chrome code cache", chrome+"Default/Code Cache/js", 6000, 120, hashed(0, "_0")),
-		cache("Chrome disk cache (second profile)", chrome+"Profile 1/Cache/Cache_Data", 6000, 150, flat("f_%06x")),
-		cache("Chrome service worker cache", lib+"Application Support/Google/Chrome/Default/Service Worker/CacheStorage",
-			4000, 150, hashed(1, "_0")),
-		cache("Firefox cache", caches+"Firefox/Profiles/k3x9q2va.default-release/cache2", 10000, 300,
-			split(part{"entries", 0.98, hashed(0, "")}, part{"doomed", 0.02, flat("%d")})),
-		cache("Safari cache", caches+"com.apple.Safari/WebKitCache/Version 17/Blobs", 3000, 100, hashed(0, "")),
-		// Applications.
-		cache("Spotify cache", caches+"com.spotify.client/Data", 1500, 500, hashed(1, ".file")),
-		cache("Slack cache", lib+"Application Support/Slack/Cache/Cache_Data", 6000, 200, flat("f_%06x")),
-		cache("Slack service worker cache", lib+"Application Support/Slack/Service Worker/CacheStorage",
-			2000, 100, hashed(1, "_0")),
-		cache("Slack updates", caches+"com.tinyspeck.slackmacgap.ShipIt", 3, 150, flat("update.%d.zip")),
-		cache("VS Code cache", lib+"Application Support/Code/Cache/Cache_Data", 2000, 80, flat("f_%06x")),
-		cache("VS Code cached data", lib+"Application Support/Code/CachedData", 1500, 120, hashed(1, ".code")),
-		cache("VS Code updates", caches+"com.microsoft.VSCode.ShipIt", 3, 120, flat("update.%d.zip")),
-		cache("Discord cache", lib+"Application Support/discord/Cache/Cache_Data", 3000, 120, flat("f_%06x")),
-		// Developer tools.
-		cache("Homebrew downloads", caches+"Homebrew/downloads", 20, 800,
-			flat("%02d--bench-formula.arm64_tahoe.bottle.tar.gz")),
-		cache("npm cache", "~/.npm/_cacache", 48000, 720, split(
-			part{"content-v2/sha512", 0.83, hashed(2, "")}, part{"index-v5", 0.17, hashed(2, "")})),
-		cache("pip cache", caches+"pip", 4200, 250,
-			split(part{"http-v2", 0.95, hashed(2, "")}, part{"wheels", 0.05, hashed(2, ".whl")})),
-		cache("Yarn cache", caches+"Yarn/v6", 12000, 300, tree(40, 30, ".js", ".json", ".md")),
-		cache("pnpm store", lib+"pnpm/store/v10/files", 15000, 250, hashed(1, "")),
-		cache("Go build cache", caches+"go-build", 25000, 500, hashed(1, "-d")),
-		cache("Go module cache", "~/go/pkg/mod", 53000, 550, split(
-			part{"github.com", 0.94, tree(12, 40, ".go", ".go", ".md", "")},
-			part{"cache/download", 0.06, tree(10, 6, ".zip", ".mod", ".info")})),
-		cache("Gradle caches", "~/.gradle/caches", 17000, 600, split(
-			part{"modules-2/files-2.1", 0.7, tree(16, 8, ".jar", ".pom", ".module")},
-			part{"transforms-4", 0.3, hashed(1, ".jar")})),
-		cache("Maven repository", "~/.m2/repository", 6000, 350, split(
-			part{"org/apache", 0.35, tree(10, 6, ".jar", ".pom", ".sha1")},
-			part{"com/google", 0.25, tree(10, 6, ".jar", ".pom", ".sha1")},
-			part{"io/netty", 0.15, tree(8, 6, ".jar", ".pom", ".sha1")},
-			part{"org/jetbrains/kotlin", 0.25, tree(10, 6, ".jar", ".pom", ".sha1")})),
-		cache("Cargo registry", "~/.cargo/registry", 21500, 400, split(
-			part{"cache/index.crates.io-1949cf8c6b5b557f", 0.07, flat("crate-%d.crate")},
-			part{"src/index.crates.io-1949cf8c6b5b557f", 0.93, tree(20, 25, ".rs", ".rs", ".toml", ".md")})),
-		cache("CocoaPods cache", caches+"CocoaPods/Pods", 3000, 150, tree(10, 25, ".m", ".h", ".swift")),
-		cache("JetBrains caches", caches+"JetBrains/IntelliJIdea2026.2", 6000, 300, split(
-			part{"caches", 0.5, hashed(0, "")}, part{"index", 0.5, tree(8, 20, ".storage", ".len", ".keystream")})),
-		cache("Xcode DerivedData", lib+"Developer/Xcode/DerivedData", 20000, 1200, split(
-			part{"IosApp-bhxkzqlrgfkyafgzeuzkmuxfdkyy", 0.5, split(
-				part{"Build/Intermediates.noindex", 0.6, tree(10, 25, ".o", ".d", ".dia", ".swiftmodule")},
-				part{"Index.noindex/DataStore/v5", 0.4, hashed(1, "")})},
-			part{"WatchApp-cxgmvnjdvvhpqzfmhyjmqttvnshz", 0.3, tree(10, 25, ".o", ".d", ".swiftdeps")},
-			part{"Playground-aqyqhgdbefevncgvfqoxnybjbcfl", 0.2, tree(10, 25, ".o", ".d")})),
-		// Symbols of four versions of iOS, one for each device and update
-		// that was plugged in over the year.
-		cache("iOS DeviceSupport", lib+"Developer/Xcode/iOS DeviceSupport", 2000, 1200, split(
-			part{"iPhone16,2 18.5 (22F76)/Symbols/System/Library", 0.25, tree(10, 20, ".dylib", "")},
-			part{"iPhone17,1 18.6 (22G86)/Symbols/System/Library", 0.25, tree(10, 20, ".dylib", "")},
-			part{"iPhone17,1 26.0 (23A341)/Symbols/System/Library", 0.25, tree(10, 20, ".dylib", "")},
-			part{"iPhone17,1 26.1 (23B85)/Symbols/System/Library", 0.25, tree(10, 20, ".dylib", "")})),
-		// Logs and crash reports.
-		{group: "log", kind: "application logs", path: lib + "Logs/Bench Apps", files: 900, mb: 90,
-			shape: tree(15, 60, ".log"), ageMin: 0, ageMax: 365},
-		{group: "log", kind: "crash reports", path: lib + "Logs/DiagnosticReports", files: 250, mb: 25,
-			shape: flat("BenchApp-2026-%04d.ips"), ageMin: 0, ageMax: 365},
-		// The Trash.
-		{group: "trash", kind: "Trash", path: "~/.Trash/bench", files: 120, mb: 200,
-			shape: tree(4, 30, ".pdf", ".zip", ".png", ".mov"), ageMin: 1, ageMax: 60},
-	}
+	cargo := "~/.cargo/registry/"
+	crates := 900
 
-	return slices.Concat(specs, otherCaches(), projectSpecs(), appSpecs(), userSpecs())
+	specs := slices.Concat(
+		chromium("Chrome", "Google/Chrome", "Default", 24000, 600),
+		chromium("Chrome (second profile)", "Google/Chrome", "Profile 1", 6000, 150),
+		[]spec{
+			c("Chrome service worker cache", lib+"Application Support/Google/Chrome/Default/Service Worker/CacheStorage",
+				4000, 150, cacheStorage(40), "chromium-cachestorage"),
+			c("Firefox cache", caches+"Firefox/Profiles/k3x9q2va.default-release/cache2", 10000, 300, firefoxCache2(),
+				"firefox-cache2"),
+			c("Safari cache", caches+"com.apple.Safari/WebKitCache", 3000, 100, webkitCache(30), "webkit-cache"),
+		},
+		chromium("Brave", "BraveSoftware/Brave-Browser", "Default", 3000, 90),
+		chromium("Edge", "Microsoft Edge", "Default", 3000, 110),
+		chromium("Arc", "Arc/User Data", "Default", 3000, 80),
+		chromium("Vivaldi", "Vivaldi", "Default", 2000, 60),
+		[]spec{
+			// Spotify's path is described by its users; nothing describes
+			// what is inside, so the folders are the plainest.
+			c("Spotify cache", caches+"com.spotify.client/Data", 1500, 500, hashed(1, ".file"), "spotify-path"),
+		},
+		electronApp("Slack", "Slack", 6000, 200, true),
+		electronApp("VS Code", "Code", 2000, 80, false),
+		electronApp("Discord", "discord", 3000, 120, false),
+		electronApp("Cursor", "Cursor", 2000, 90, false),
+		[]spec{
+			c("VS Code cached data", lib+"Application Support/Code/CachedData", 1500, 120,
+				split(part{hexOf(rand.New(rand.NewPCG(1, 1)), 40), 0.6, flat("%d.code")},
+					part{hexOf(rand.New(rand.NewPCG(1, 2)), 40), 0.4, flat("%d.code")}), "vscode-cacheddata"),
+			c("Cursor cached data", lib+"Application Support/Cursor/CachedData", 900, 70,
+				split(part{hexOf(rand.New(rand.NewPCG(2, 1)), 40), 1, flat("%d.code")}), "vscode-cacheddata"),
+			c("Slack updates", caches+"com.tinyspeck.slackmacgap.ShipIt", 300, 150, shipIt("Slack"), "shipit"),
+			c("VS Code updates", caches+"com.microsoft.VSCode.ShipIt", 300, 120, shipIt("Visual Studio Code"), "shipit"),
+			c("Cursor updates", caches+"com.todesktop.230313mzl4w4u92.ShipIt", 300, 130, shipIt("Cursor"), "shipit"),
+			// Developer tools.
+			c("Homebrew downloads", caches+"Homebrew/downloads", 40, 800, homebrewDownloads(), "homebrew"),
+			c("npm cache", "~/.npm/_cacache", 48000, 720, cacache(0.17), "cacache"),
+			c("pip cache", caches+"pip", 4200, 250, pipCache(0.05), "pip-cache"),
+			c("Yarn cache", caches+"Yarn/v6", 12000, 300, yarnCache(), "yarn-cache"),
+			c("pnpm store", lib+"pnpm/store/v10", 15000, 250, pnpmStore(0.1), "pnpm-store"),
+			c("Go build cache", caches+"go-build", 25000, 500, goBuildCache(), "go-build-cache"),
+			c("Go module cache", "~/go/pkg/mod", 53000, 550, goModuleCache(1200), "go-module-cache"),
+			c("Gradle dependency cache", "~/.gradle/caches/modules-2", 12000, 450, split(part{"", 1, gradleModules()}),
+				"gradle-dirs"),
+			c("Gradle build cache", "~/.gradle/caches/build-cache-1", 3000, 300, gradleBuildCache(), "gradle-dirs"),
+			c("Gradle transforms", "~/.gradle/caches/transforms-3", 4000, 120, gradleTransforms(), "gradle-dirs"),
+			c("Gradle version caches", "~/.gradle/caches/9.2", 2000, 60,
+				split(part{"kotlin-dsl/scripts", 0.6, tree(12, 10, ".jar", ".bin")}, part{"generated-gradle-jars",
+					0.4, flat("gradle-%d.jar")}),
+				"gradle-dirs"),
+			c("Maven repository", "~/.m2/repository", 6000, 350, mavenRepository(), "maven-layout"),
+			c("Cargo registry index cache", cargo+"index/index.crates.io-1949cf8c6b5b557f", crates, 40, cargoIndexCache(),
+				"cargo-index"),
+			c("Cargo downloaded crates", cargo+"cache/index.crates.io-1949cf8c6b5b557f", crates, 90, cargoCrates(crates),
+				"cargo-home"),
+			c("Cargo unpacked sources", cargo+"src/index.crates.io-1949cf8c6b5b557f", 20000, 360, cargoSources(crates),
+				"cargo-home"),
+			c("CocoaPods cache", caches+"CocoaPods", 3000, 150, cocoaPodsCache(), "cocoapods-cache"),
+			c("JetBrains caches", caches+"JetBrains/IntelliJIdea2026.2", 6000, 300,
+				split(part{"caches", 0.01, flat("content%d.dat")}, part{"index", 0.6, tree(30, 20, ".storage", ".len",
+					".keystream")},
+					part{"jcef_cache", 0.2, chromiumSimple()}, part{"compile-server", 0.19, tree(8, 20, ".bin")}),
+				"jetbrains-dirs"),
+			c("Xcode DerivedData", lib+"Developer/Xcode/DerivedData/IosApp-bhxkzqlrgfkyafgzeuzkmuxfdkyy", 10000, 600,
+				derivedData("IosApp"), "xcode-deriveddata"),
+			c("Xcode DerivedData", lib+"Developer/Xcode/DerivedData/WatchApp-cxgmvnjdvvhpqzfmhyjmqttvnshz", 6000, 360,
+				derivedData("WatchApp"), "xcode-deriveddata"),
+			c("Xcode DerivedData", lib+"Developer/Xcode/DerivedData/Playground-aqyqhgdbefevncgvfqoxnybjbcfl", 3000, 140,
+				derivedData("Playground"), "xcode-deriveddata"),
+			c("Xcode module cache", lib+"Developer/Xcode/DerivedData/ModuleCache.noindex", 1000, 100,
+				tree(60, 12, ".pcm", ".timestamp"), "xcode-deriveddata"),
+		},
+		deviceSupports(),
+		[]spec{
+			// Tool caches in ~/.cache.
+			c("uv cache", "~/.cache/uv", 6000, 400, uvCache(), "uv-cache"),
+			c("pre-commit cache", "~/.cache/pre-commit", 2500, 80, preCommitCache(6), "pre-commit-store"),
+			c("Corepack cache", "~/.cache/node/corepack/v1", 600, 40,
+				split(part{"pnpm/10.20.0", 0.5, tree(6, 20, ".js", ".cjs")}, part{"yarn/4.10.3", 0.5, tree(6, 20, ".js", ".cjs")}),
+				"corepack-home"),
+			// Logs and crash reports.
+			{group: "log", kind: "application logs", path: lib + "Logs/JetBrains/IntelliJIdea2026.2", files: 40, mb: 60,
+				shape: flat("idea.%d.log"), ageMin: 0, ageMax: 365, source: "jetbrains-dirs"},
+			{group: "log", kind: "application logs", path: lib + "Logs/zoom.us", files: 200, mb: 30,
+				shape: flat("zoom_%d.log"), ageMin: 0, ageMax: 365, source: "plainest"},
+			{group: "log", kind: "crash reports", path: lib + "Logs/DiagnosticReports", files: 250, mb: 25,
+				shape: flat("BenchApp-2026-%04d.ips"), ageMin: 0, ageMax: 365, source: "plainest"},
+			// The Trash.
+			{group: "trash", kind: "Trash", path: "~/.Trash", files: 120, mb: 200,
+				shape: trash(), ageMin: 1, ageMax: 60, source: "plainest"},
+		},
+		otherCaches(),
+		projectSpecs(),
+		appSpecs(),
+		userSpecs(),
+	)
+
+	return specs
 }
 
-// otherCaches: caches of more applications, one folder each, as
+// deviceSupports: four versions of iOS's symbols, one for each device and
+// update plugged in over the year, in "<model> <version> (<build>)".
+func deviceSupports() []spec {
+	versions := []string{"iPhone16,2 18.5 (22F76)", "iPhone17,1 18.6 (22G86)", "iPhone17,1 26.0 (23A341)",
+		"iPhone17,1 26.1 (23B85)"}
+	specs := make([]spec, 0, len(versions))
+
+	for i, v := range versions {
+		specs = append(specs, spec{group: "cache", kind: "iOS DeviceSupport",
+			path: "~/Library/Developer/Xcode/iOS DeviceSupport/" + v, files: 500, mb: 300, shape: deviceSupport(),
+			ageMin: 300 - i*90, ageMax: 300 - i*90, source: "plainest"})
+	}
+
+	return specs
+}
+
+// otherCaches: the URL caches of more applications, one folder each, as
 // ~/Library/Caches holds dozens.
 func otherCaches() []spec {
 	ids := []string{
 		"com.figma.Desktop", "com.postmanlabs.mac", "us.zoom.xos", "com.microsoft.teams2", "notion.id",
 		"md.obsidian", "com.raycast.macos", "com.1password.1password", "com.docker.docker", "com.jetbrains.toolbox",
-		"org.whispersystems.signal-desktop", "ru.keepcoder.Telegram", "net.whatsapp.WhatsApp", "com.brave.Browser",
-		"company.thebrowser.Browser", "com.microsoft.edgemac", "com.operasoftware.Opera", "com.apple.Music",
-		"com.apple.Maps", "com.apple.news", "com.apple.appstore", "com.apple.helpd", "com.apple.akd", "org.videolan.vlc",
+		"org.whispersystems.signal-desktop", "ru.keepcoder.Telegram", "net.whatsapp.WhatsApp",
+		"com.apple.Music", "com.apple.Maps", "com.apple.news", "com.apple.appstore", "com.apple.helpd", "com.apple.akd",
+		"org.videolan.vlc",
 	}
 	specs := make([]spec, 0, len(ids))
 
 	for i, id := range ids {
 		specs = append(specs, spec{group: "cache", kind: "other application caches", path: "~/Library/Caches/" + id,
-			files: 250, mb: 10 + float64(i%5)*5, shape: hashed(1, ""), ageMin: 0, ageMax: 365})
+			files: 250, mb: 10 + float64(i%5)*5, shape: nsurlCache(), ageMin: 0, ageMax: 365, source: "nsurlcache"})
 	}
 
 	return specs
@@ -533,18 +759,20 @@ func otherCaches() []spec {
 func userSpecs() []spec {
 	one := func(group, kind, p string, mb float64, age int) spec {
 		return spec{group: group, kind: kind, path: p, files: 1, mb: mb, shape: single,
-			ageMin: age, ageMax: age, opened: true}
+			ageMin: age, ageMax: age, opened: true, source: "plainest"}
+	}
+
+	user := func(kind, p string, files int, mb float64, sh shape, ageMin, ageMax int) spec {
+		return spec{group: "user", kind: kind, path: p, files: files, mb: mb, opened: true, shape: sh,
+			ageMin: ageMin, ageMax: ageMax, source: "plainest"}
 	}
 
 	return slices.Concat([]spec{
-		{group: "user", kind: "documents", path: "~/Documents/Work", files: 3000, mb: 300, opened: true,
-			shape: tree(8, 25, ".pdf", ".docx", ".xlsx", ".md", ".key", ".pages"), ageMin: 1, ageMax: 1500},
-		{group: "user", kind: "pictures", path: "~/Pictures/Exports", files: 400, mb: 800, opened: true,
-			shape: tree(5, 80, ".jpg", ".jpg", ".png", ".heic"), ageMin: 10, ageMax: 900},
-		{group: "user", kind: "downloads", path: "~/Downloads/misc", files: 300, mb: 200, opened: true,
-			shape: tree(1, 300, ".pdf", ".png", ".csv", ".txt"), ageMin: 1, ageMax: 700},
-		{group: "user", kind: "desktop", path: "~/Desktop/notes", files: 80, mb: 50, opened: true,
-			shape: tree(1, 80, ".png", ".txt", ".pdf"), ageMin: 1, ageMax: 200},
+		user("documents", "~/Documents/Work", 3000, 300, tree(8, 25, ".pdf", ".docx", ".xlsx", ".md", ".key",
+			".pages"), 1, 1500),
+		user("pictures", "~/Pictures/Exports", 400, 800, tree(5, 80, ".jpg", ".jpg", ".png", ".heic"), 10, 900),
+		user("downloads", "~/Downloads/misc", 300, 200, tree(1, 300, ".pdf", ".png", ".csv", ".txt"), 1, 700),
+		user("desktop", "~/Desktop/notes", 80, 50, tree(1, 80, ".png", ".txt", ".pdf"), 1, 200),
 		// Large and old files (broom: 100 MB and up, or a year unused and 10 MB and up).
 		one("large", "film, 1.2 GB, opened 500 days ago", "~/Movies/holiday-2025.mov", 1200, 500),
 		one("large", "film, 700 MB, opened 30 days ago", "~/Movies/conference-talk.mp4", 700, 30),
@@ -573,7 +801,7 @@ func duplicateSpecs() []spec {
 		orig := "~/Documents/Archive/" + name + ext
 
 		specs = append(specs, spec{group: "duplicate", kind: "original", path: orig, files: 1, mb: mb,
-			shape: single, same: orig, ageMin: 100 + i, ageMax: 100 + i, opened: true})
+			shape: single, same: orig, ageMin: 100 + i, ageMax: 100 + i, opened: true, source: "plainest"})
 
 		copies := []string{"~/Downloads/" + name + " (1)" + ext}
 		if i%3 == 0 {
@@ -582,7 +810,7 @@ func duplicateSpecs() []spec {
 
 		for _, c := range copies {
 			specs = append(specs, spec{group: "duplicate", kind: "copy", path: c, files: 1, mb: mb,
-				shape: single, same: orig, ageMin: 20 + i%50, ageMax: 20 + i%50, opened: true})
+				shape: single, same: orig, ageMin: 20 + i%50, ageMax: 20 + i%50, opened: true, source: "plainest"})
 		}
 	}
 
@@ -591,13 +819,13 @@ func duplicateSpecs() []spec {
 
 // tableMain prints the table as docs/BENCHMARKS.md shows it: one row per
 // kind of item, with how many there are, their files, their size, their
-// ages, and where the first of them is.
+// ages, where the first of them is, and the source of its layout.
 func tableMain(w io.Writer) error {
 	type row struct {
-		group, kind, where string
-		n, files           int
-		mb                 float64
-		ageMin, ageMax     int
+		group, kind, where, source string
+		n, files                   int
+		mb                         float64
+		ageMin, ageMax             int
 	}
 
 	var rows []*row
@@ -609,7 +837,7 @@ func tableMain(w io.Writer) error {
 		r := byKey[key]
 
 		if r == nil {
-			r = &row{group: s.group, kind: s.kind, where: s.path, ageMin: s.ageMin, ageMax: s.ageMax}
+			r = &row{group: s.group, kind: s.kind, where: s.path, source: s.source, ageMin: s.ageMin, ageMax: s.ageMax}
 			byKey[key] = r
 			rows = append(rows, r)
 		}
@@ -619,14 +847,18 @@ func tableMain(w io.Writer) error {
 		r.mb += s.mb
 		r.ageMin = min(r.ageMin, s.ageMin)
 		r.ageMax = max(r.ageMax, s.ageMax)
+
+		if !strings.Contains(r.source, s.source) {
+			r.source += ", " + s.source
+		}
 	}
 
 	var files int
 
 	var mb float64
 
-	_, err := fmt.Fprintln(w, "| Group | What | Where (the first) | Items | Files | Size | Age (days) |\n"+
-		"|---|---|---|---|---|---|---|")
+	_, err := fmt.Fprintln(w, "| Group | What | Where (the first) | Items | Files | Size | Age (days) | Layout after |\n"+
+		"|---|---|---|---|---|---|---|---|")
 	for _, r := range rows {
 		if err != nil {
 			return err
@@ -634,12 +866,12 @@ func tableMain(w io.Writer) error {
 
 		files += r.files
 		mb += r.mb
-		_, err = fmt.Fprintf(w, "| %s | %s | `%s` | %d | %d | %.0f MB | %d–%d |\n",
-			r.group, r.kind, r.where, r.n, r.files, r.mb, r.ageMin, r.ageMax)
+		_, err = fmt.Fprintf(w, "| %s | %s | `%s` | %d | %d | %.0f MB | %d–%d | %s |\n",
+			r.group, r.kind, r.where, r.n, r.files, r.mb, r.ageMin, r.ageMax, r.source)
 	}
 
 	if err == nil {
-		_, err = fmt.Fprintf(w, "| | **all** | | | **%d** | **%.1f GB** | |\n", files, mb/1000)
+		_, err = fmt.Fprintf(w, "| | **all** | | | **%d** | **%.1f GB** | | |\n", files, mb/1000)
 	}
 
 	return err

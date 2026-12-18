@@ -4,10 +4,16 @@ name: bench
 # separate GitHub-hosted macOS runners at once, each a fresh virtual machine
 # with the same image; then one summary of all of them.
 #
-# Started by hand only (Actions > bench > Run workflow, or
-# `gh workflow run bench.yml`): it is no check of a pull request or a push,
-# and takes about three and a quarter hours of each runner. A fork runs it
-# the same way.
+# Started by hand only: it is no check of a pull request or a push. One
+# command measures given releases, on the default branch of this repository
+# or of a fork (add -R <owner>/<repo>):
+#
+#   gh workflow run bench.yml -f broom_version=0.2.0 -f mole_version=1.77.0
+#
+# "any" for either takes the release the tap or Homebrew gives that day,
+# and each runner records it. A run takes two to three and a half hours of
+# each of three macOS runners; quick runs two rounds of everything, to
+# check the script.
 #
 # Mole and hyperfine come from Homebrew and broom from its tap, as a user
 # installs them; with main_build, broom built from the commit is timed as
@@ -15,14 +21,25 @@ name: bench
 # install script, labelled. The raw results of each runner and the summary
 # are kept as artifacts of the run for 90 days.
 on:
+  # TEMPORARY, while the pull request is open: runs on pushes to its branch
+  # whose commit message holds [bench] (full) or [bench-quick] (two rounds).
+  push:
+    branches: [ adzpm/benchmarks-vs-mole-macos ]
   workflow_dispatch:
     inputs:
+      broom_version:
+        description: "The release of broom the tap must install (any: whatever it installs)"
+        default: "0.2.0"
       runner:
         description: "Runner image label"
         default: macos-26
       mole_version:
         description: "The release of Mole Homebrew must install (any: whatever it installs)"
         default: "1.77.0"
+      quick:
+        description: "Two rounds of everything, to check the script (not results)"
+        type: boolean
+        default: false
       rounds_warm:
         description: "Warm rounds (artifacts, disk usage)"
         default: "20"
@@ -56,6 +73,7 @@ permissions:
 jobs:
   bench:
     name: bench (runner ${{ matrix.runner }})
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[bench')
     strategy:
       fail-fast: false
       matrix:
@@ -87,7 +105,9 @@ jobs:
         env:
           BROOM_BENCH: on-a-disposable-runner
           BENCH_OUT: ${{ runner.temp }}/results/runner-${{ matrix.runner }}
+          BENCH_BROOM_VERSION: ${{ inputs.broom_version || '0.2.0' }}
           BENCH_MOLE_VERSION: ${{ inputs.mole_version || '1.77.0' }}
+          BENCH_QUICK: ${{ (inputs.quick || contains(github.event.head_commit.message, '[bench-quick]')) && '1' || '' }}
           BENCH_ROUNDS_WARM: ${{ inputs.rounds_warm || '20' }}
           BENCH_ROUNDS_COLD: ${{ inputs.rounds_cold || '10' }}
           BENCH_ROUNDS_JUNK_WARM: ${{ inputs.rounds_junk_warm || '10' }}
@@ -107,7 +127,7 @@ jobs:
 
   summary:
     needs: bench
-    if: always()
+    if: always() && needs.bench.result != 'skipped'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

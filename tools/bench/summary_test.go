@@ -296,7 +296,16 @@ func bootstrap(a, b []float64) (float64, float64) {
 // pairs: which tools of a pair are compared, first over second. A pair's
 // folder holds the timings of its tools; the first tool named here is the
 // reference (broom's release).
-var pairOrder = []string{"broom", "mole", "mole-sudo", "broom-main"}
+var pairOrder = []string{"broom", "mole", "mole-sudo", "broom-main", "broom-home"}
+
+// orderOf: the place of a tool in the tables; one not named comes last.
+func orderOf(tool string) int {
+	if i := slices.Index(pairOrder, tool); i >= 0 {
+		return i
+	}
+
+	return len(pairOrder)
+}
 
 func compare(samples []*Sample) []Comparison {
 	type key struct{ runner, pair, mode string }
@@ -393,6 +402,8 @@ func markdown(in string, comps []Comparison) string {
 			}
 		}
 
+		b.WriteString(across(comps, k.pair, k.mode))
+
 		switch len(verdicts) {
 		case 0:
 			b.WriteString("\n")
@@ -405,6 +416,7 @@ func markdown(in string, comps []Comparison) string {
 		}
 	}
 
+	b.WriteString(startupTable(in))
 	b.WriteString(extraTables(in))
 	b.WriteString(findingsTables(in))
 
@@ -419,13 +431,13 @@ func writeRows(b *strings.Builder, c Comparison, verdicts map[string]bool) {
 		tools = append(tools, t)
 	}
 
-	slices.SortFunc(tools, func(x, y string) int { return slices.Index(pairOrder, x) - slices.Index(pairOrder, y) })
+	slices.SortFunc(tools, func(x, y string) int { return orderOf(x) - orderOf(y) })
 
-	for i, t := range tools {
+	for _, t := range tools {
 		s := c.Stats[t]
 		ratio, verdict := "", ""
 
-		if i == 0 && c.Verdict != "" {
+		if t == c.First && c.Verdict != "" {
 			ratio = fmt.Sprintf("%.2f (%.2f–%.2f)", c.Ratio, c.Low, c.High)
 			verdict = c.Verdict
 			verdicts[c.Verdict] = true
@@ -620,13 +632,25 @@ func coverageTable(c *Coverage) string {
 
 	var b strings.Builder
 
+	// broom's listing apart from its preselection, as its own column.
+	const listed, selected, notSelected = "broom", "broom (selected for you)", "broom, listed and not selected"
+
+	tools := slices.Clone(c.Tools)
+	if slices.Contains(tools, listed) && slices.Contains(tools, selected) {
+		tools = slices.Insert(tools, slices.Index(tools, selected)+1, notSelected)
+
+		for _, k := range order {
+			covered[k][notSelected] = covered[k][listed] - covered[k][selected]
+		}
+	}
+
 	fmt.Fprintf(&b, "| Group | What | Items | Size (GB) | %s |\n|---|---|---|---|%s\n",
-		strings.Join(c.Tools, " | "), strings.Repeat("---|", len(c.Tools)))
+		strings.Join(tools, " | "), strings.Repeat("---|", len(tools)))
 
 	for _, k := range order {
 		fmt.Fprintf(&b, "| %s | %s | %d | %.2f |", k.group, k.kind, count[k], float64(alloc[k])/1e9)
 
-		for _, t := range c.Tools {
+		for _, t := range tools {
 			fmt.Fprintf(&b, " %.2f |", float64(covered[k][t])/1e9)
 		}
 
@@ -635,7 +659,7 @@ func coverageTable(c *Coverage) string {
 
 	b.WriteString("| | outside the data: entries, GB as the tool gives it | | |")
 
-	for _, t := range c.Tools {
+	for _, t := range tools {
 		o := c.Outside[t]
 		fmt.Fprintf(&b, " %d, %.2f |", o.Entries, float64(o.Bytes)/1e9)
 	}
@@ -650,7 +674,8 @@ func versions(in string) string {
 	files, _ := filepath.Glob(filepath.Join(in, "*", "env.txt"))
 	sort.Strings(files)
 
-	keys := []string{"image", "macos", "cpu", "broom", "mole", "mole_script", "hyperfine", "started", "finished"}
+	keys := []string{"image", "macos", "cpu", "broom", "mole", "mole_script", "hyperfine", "gtimeout", "spotlight",
+		"started", "finished"}
 
 	var b strings.Builder
 
@@ -679,4 +704,115 @@ func versions(in string) string {
 	}
 
 	return b.String() + "\n"
+}
+
+// across: one line under a table, the ranges over the runners: of the
+// ratio and its intervals, and of each tool's medians, as the doc quotes
+// them (never rounded: two decimals for ratios, the medians as printed).
+func across(comps []Comparison, pair, mode string) string {
+	var ratios, lows, highs []float64
+
+	medians := map[string][]float64{}
+
+	for _, c := range comps {
+		if c.Pair != pair || c.Mode != mode {
+			continue
+		}
+
+		if c.Verdict != "" {
+			ratios = append(ratios, c.Ratio)
+			lows = append(lows, c.Low)
+			highs = append(highs, c.High)
+		}
+
+		for t, st := range c.Stats {
+			medians[t] = append(medians[t], st.Median)
+		}
+	}
+
+	if len(ratios) == 0 {
+		return ""
+	}
+
+	tools := make([]string, 0, len(medians))
+	for t := range medians {
+		tools = append(tools, t)
+	}
+
+	slices.SortFunc(tools, func(x, y string) int { return orderOf(x) - orderOf(y) })
+
+	var parts []string
+	for _, t := range tools {
+		parts = append(parts, fmt.Sprintf("%s %s–%s", t, secs(slices.Min(medians[t])), secs(slices.Max(medians[t]))))
+	}
+
+	return fmt.Sprintf("\nOver the runners: Mole / broom %.2f–%.2f (intervals from %.2f to %.2f); medians %s.\n",
+		slices.Min(ratios), slices.Max(ratios), slices.Min(lows), slices.Max(highs), strings.Join(parts, ", "))
+}
+
+// startupTable: the start-up of each tool on each runner (median of its
+// runs), with the ratio Mole over broom, its 95% bootstrap interval and the
+// verdict, read from startup.tsv.
+func startupTable(in string) string {
+	files, _ := filepath.Glob(filepath.Join(in, "*", "startup.tsv"))
+	sort.Strings(files)
+
+	if len(files) == 0 {
+		return ""
+	}
+
+	var b strings.Builder
+
+	b.WriteString("### start-up\n\n" +
+		"| Runner | n | broom (median) | Mole (median) | Mole / broom (95% interval) | Verdict |\n" +
+		"|---|---|---|---|---|---|\n")
+
+	for _, f := range files {
+		times := map[string][]float64{}
+
+		for i, row := range readTSV(f) {
+			if i == 0 || len(row) < 3 {
+				continue
+			}
+
+			if v, err := strconv.ParseFloat(row[2], 64); err == nil {
+				times[row[0]] = append(times[row[0]], v)
+			}
+		}
+
+		a, m := times["broom"], times["mole"]
+		if len(a) == 0 || len(m) == 0 {
+			continue
+		}
+
+		lo, hi := bootstrap(a, m)
+		verdict := "no measurable difference"
+
+		switch {
+		case lo > 1:
+			verdict = "broom faster"
+		case hi < 1:
+			verdict = "Mole faster"
+		}
+
+		fmt.Fprintf(&b, "| %s | %d | %s | %s | %.2f (%.2f–%.2f) | %s |\n", filepath.Base(filepath.Dir(f)), len(a),
+			secs(median(a)), secs(median(m)), median(m)/median(a), lo, hi, verdict)
+	}
+
+	return b.String() + "\n"
+}
+
+func readTSV(path string) [][]string {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil
+	}
+
+	var rows [][]string
+
+	for line := range strings.SplitSeq(strings.TrimRight(string(data), "\n"), "\n") {
+		rows = append(rows, strings.Split(line, "\t"))
+	}
+
+	return rows
 }

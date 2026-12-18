@@ -79,6 +79,9 @@ type spec struct {
 	// opened: files carry the record of their last opening that Finder
 	// writes (com.apple.lastuseddate#PS), at their modification time.
 	opened bool
+	// source names where the layout comes from (docs/BENCHMARKS.md lists
+	// each with its link); "plainest" where none was found.
+	source string
 	// same: the content is that of the file of this path (a copy).
 	same string
 	// fixed are files with a given content, written first (a project's
@@ -121,12 +124,22 @@ func homeMain(args []string) error {
 	return os.WriteFile(*manifest, append(data, '\n'), 0o644)
 }
 
-// writeHome writes the table. It refuses an item whose folder or file is
-// there already: it adds to nothing it did not write.
+// writeHome writes the table. It creates every file new and writes over
+// none (a file of the data that is there already stops it); it adds files
+// to a folder of the table that is there already (the runner has some:
+// Homebrew's downloads, pip's cache), recording what that folder held;
+// it refuses a project folder that is there already; it runs git only in
+// the project folders it created, and sets the dates only of the files and
+// folders it created. It is for a disposable machine all the same: it
+// writes half a million files into the home folder it is given.
 func writeHome(home, apps string, seed uint64, scale, count float64, now time.Time, git bool) (*Manifest, error) {
+	return writeHomeWith(newWriter(seed), home, apps, seed, scale, count, now, git)
+}
+
+func writeHomeWith(w *writer, home, apps string, seed uint64, scale, count float64, now time.Time,
+	git bool) (*Manifest, error) {
 	ref := now.UTC().Truncate(24 * time.Hour)
 	m := &Manifest{Seed: seed, Scale: scale, Home: home, Apps: apps, Reference: ref}
-	w := newWriter(seed)
 
 	for i, s := range table() {
 		files := max(int(math.Round(float64(s.files)*count)), len(s.fixed))
@@ -139,6 +152,12 @@ func writeHome(home, apps string, seed uint64, scale, count float64, now time.Ti
 		before, err := existing(path)
 		if err != nil {
 			return nil, err
+		}
+
+		if s.kind == "project source" {
+			if _, err := os.Lstat(path); err == nil {
+				return nil, fmt.Errorf("%w: a project folder %s", errExists, path)
+			}
 		}
 
 		r := rand.New(rand.NewPCG(seed, uint64(i)+1))
@@ -155,13 +174,13 @@ func writeHome(home, apps string, seed uint64, scale, count float64, now time.Ti
 	}
 
 	if git {
-		if err := gitProjects(home, ref); err != nil {
+		if err := gitProjects(projectDirs(m, w.created), ref); err != nil {
 			return nil, err
 		}
 	}
 
 	// Folder times last: writing a file moves its folder's.
-	if err := settleFolders(m); err != nil {
+	if err := settleFolders(m, w.created); err != nil {
 		return nil, err
 	}
 
@@ -213,6 +232,8 @@ func expand(p, home, apps string) string {
 // are equal unless the table says so (duplicates).
 type writer struct {
 	pool []byte
+	// created: the folders the data made, and only those.
+	created map[string]bool
 }
 
 const poolSize = 64 << 20
@@ -224,12 +245,35 @@ func newWriter(seed uint64) *writer {
 	pool := make([]byte, poolSize)
 	_, _ = rand.NewChaCha8(key).Read(pool)
 
-	return &writer{pool: pool}
+	return &writer{pool: pool, created: map[string]bool{}}
+}
+
+// mkdirs makes the folders up to dir, and records the ones it made.
+func (w *writer) mkdirs(dir string) error {
+	var missing []string
+
+	for d := dir; ; d = filepath.Dir(d) {
+		if _, err := os.Lstat(d); err == nil || filepath.Dir(d) == d {
+			break
+		}
+
+		missing = append(missing, d)
+	}
+
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+
+	for _, d := range missing {
+		w.created[d] = true
+	}
+
+	return nil
 }
 
 // content writes size bytes for the key into path.
 func (w *writer) write(path string, size int64, key uint64) error {
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+	if err := w.mkdirs(filepath.Dir(path)); err != nil {
 		return err
 	}
 
@@ -319,7 +363,7 @@ func (w *writer) file(r *rand.Rand, s spec, p string, size int64, content string
 	var err error
 
 	if content != "" {
-		err = writeText(p, content)
+		err = w.writeText(p, content)
 		size = int64(len(content))
 	} else {
 		key := keyOf(p)
@@ -366,8 +410,8 @@ func (w *writer) file(r *rand.Rand, s spec, p string, size int64, content string
 	return size, nil
 }
 
-func writeText(path, content string) error {
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+func (w *writer) writeText(path, content string) error {
+	if err := w.mkdirs(filepath.Dir(path)); err != nil {
 		return err
 	}
 
@@ -427,9 +471,10 @@ func spread(r *rand.Rand, n int, bytes int64) []int64 {
 	return sizes
 }
 
-// settleFolders gives every folder an item wrote the time of its newest
-// entry, as a folder that was written to over a year has.
-func settleFolders(m *Manifest) error {
+// settleFolders gives every folder the data created the time of its
+// newest entry, as a folder that was written to over a year has. A folder
+// that was there before keeps its dates.
+func settleFolders(m *Manifest, created map[string]bool) error {
 	for _, it := range m.Items {
 		info, err := os.Lstat(it.Path)
 		if err != nil {
@@ -440,7 +485,7 @@ func settleFolders(m *Manifest) error {
 			continue
 		}
 
-		if _, err := newest(it.Path); err != nil {
+		if _, err := newest(it.Path, created); err != nil {
 			return err
 		}
 	}
@@ -448,8 +493,9 @@ func settleFolders(m *Manifest) error {
 	return nil
 }
 
-// newest sets the folder's times to those of its newest entry and returns them.
-func newest(dir string) (time.Time, error) {
+// newest sets the times of a folder the data created to those of its
+// newest entry, and returns them.
+func newest(dir string, created map[string]bool) (time.Time, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return time.Time{}, err
@@ -465,7 +511,7 @@ func newest(dir string) (time.Time, error) {
 				continue
 			}
 
-			et, err = newest(filepath.Join(dir, e.Name()))
+			et, err = newest(filepath.Join(dir, e.Name()), created)
 			if err != nil {
 				return t, err
 			}
@@ -483,37 +529,38 @@ func newest(dir string) (time.Time, error) {
 		}
 	}
 
-	if t.IsZero() {
+	if t.IsZero() || !created[dir] {
 		return t, nil
 	}
 
 	return t, os.Chtimes(dir, t, t)
 }
 
-// gitProjects makes every project below ~/Projects a git repository with
-// its sources committed and its build folders ignored, as projects are.
-func gitProjects(home string, ref time.Time) error {
-	root := filepath.Join(home, "Projects")
+// projectDirs: the project folders of the data, those it created.
+func projectDirs(m *Manifest, created map[string]bool) []string {
+	var dirs []string
 
-	entries, err := os.ReadDir(root)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil
-	} else if err != nil {
-		return err
+	for _, it := range m.Items {
+		if it.Kind == "project source" && created[it.Path] {
+			dirs = append(dirs, it.Path)
+		}
 	}
 
-	for _, e := range entries {
-		if !e.IsDir() {
-			continue
-		}
+	return dirs
+}
 
-		dir := filepath.Join(root, e.Name())
-		date := ref.Add(-24 * time.Hour).Format(time.RFC3339)
+// gitProjects makes each project folder the data created a git repository
+// with its sources committed and its build folders ignored, as projects are.
+// It is given only folders it created, and runs git in nothing else.
+func gitProjects(dirs []string, ref time.Time) error {
+	date := ref.Add(-24 * time.Hour).Format(time.RFC3339)
 
+	for _, dir := range dirs {
 		for _, args := range [][]string{
 			{"init", "-q", "-b", "main"},
 			{"add", "-A"},
-			{"-c", "user.name=bench", "-c", "user.email=bench@example.invalid", "commit", "-q", "-m", "sources"},
+			{"-c", "user.name=bench", "-c", "user.email=bench@example.invalid", "-c", "core.hooksPath=/dev/null",
+				"commit", "-q", "--no-verify", "-m", "sources"},
 		} {
 			cmd := exec.CommandContext(context.Background(), "git", args...)
 			cmd.Dir = dir

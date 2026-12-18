@@ -90,7 +90,14 @@ ROUNDS_SUDO=${BENCH_ROUNDS_SUDO:-4}
 REPS_MEMORY=${BENCH_REPS_MEMORY:-2}
 ROUNDS_SCRIPT=${BENCH_ROUNDS_SCRIPT:-10}
 ROUNDS_SCRIPT_JUNK=${BENCH_ROUNDS_SCRIPT_JUNK:-5}
+# BENCH_QUICK: two rounds of everything, to check the script; not results.
+if [ -n "${BENCH_QUICK:-}" ]; then
+	ROUNDS_WARM=2 ROUNDS_COLD=2 ROUNDS_JUNK_WARM=2 ROUNDS_JUNK_COLD=1 ROUNDS_SUDO=1
+	REPS_MEMORY=1 REPS_STARTUP=3 ROUNDS_SCRIPT=2 ROUNDS_SCRIPT_JUNK=1
+fi
 REPS_STARTUP=${BENCH_REPS_STARTUP:-15}
+# The releases measured: what the tap and Homebrew must give; "any" takes
+# whatever they give (each runner records it in env.txt).
 BROOM_VERSION=${BENCH_BROOM_VERSION:-0.2.0}
 # The release of Mole Homebrew must give; "any" takes whatever it gives.
 MOLE_EXPECTED=${BENCH_MOLE_VERSION:-1.77.0}
@@ -125,12 +132,13 @@ t2=$(now)
 MO=$(command -v mo) || fail "no mo after brew install mole"
 BROOM=$(command -v broom) || fail "no broom after brew install --cask adzpm/tap/broom"
 HYPERFINE=$(command -v hyperfine) || fail "no hyperfine"
-[ "$("$BROOM" --version)" = "broom version $BROOM_VERSION" ] ||
-	fail "the tap installed $("$BROOM" --version), not $BROOM_VERSION: set BENCH_BROOM_VERSION to what is measured"
+BROOM_GOT=$("$BROOM" --version | awk '{print $3}')
+[ "$BROOM_VERSION" = any ] || [ "$BROOM_GOT" = "$BROOM_VERSION" ] ||
+	fail "the tap installed broom $BROOM_GOT, not $BROOM_VERSION: set the workflow input broom_version to what is measured"
 
 MOLE_VERSION=$("$MO" --version | awk '/^Mole version/ {print $3}')
 [ "$MOLE_EXPECTED" = any ] || [ "$MOLE_VERSION" = "$MOLE_EXPECTED" ] ||
-	fail "Homebrew installed Mole $MOLE_VERSION, not $MOLE_EXPECTED: set BENCH_MOLE_VERSION to what is measured"
+	fail "Homebrew installed Mole $MOLE_VERSION, not $MOLE_EXPECTED: set the workflow input mole_version to what is measured"
 
 {
 	echo "runner_name=${RUNNER_NAME:-}"
@@ -148,6 +156,11 @@ MOLE_VERSION=$("$MO" --version | awk '/^Mole version/ {print $3}')
 	echo "install_seconds_broom=$(echo "$t2 - $t1" | bc)"
 	cat "$WORK/install-times.txt"
 	echo "df=$(df -k "$HOME" | tail -1)"
+	# What decides some of Mole's code paths on this machine: with gtimeout
+	# (coreutils) its run_with_timeout uses it, without it a Perl helper; and
+	# Spotlight, which indexes the new data while the runs go on.
+	echo "gtimeout=$(command -v gtimeout || echo none)"
+	echo "spotlight=$(mdutil -s / 2>&1 | tr '\n' ' ' | sed 's/  */ /g') $(mdutil -s /System/Volumes/Data 2>&1 | tr '\n' ' ' | sed 's/  */ /g')"
 	echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 } >"$OUT/env.txt"
 cat "$OUT/env.txt"
@@ -158,7 +171,7 @@ cat "$OUT/env.txt"
 	cellar=$(brew --cellar mole)/$(brew list --versions mole | awk '{print $2}')
 	printf 'mole\t%s\t%s\t%s\n' "$(du -sk "$cellar" | cut -f1)" "$(find "$cellar" -type f | wc -l | tr -d ' ')" \
 		"$(du -sk "$(brew --cache mole)" 2>/dev/null | cut -f1)"
-	cask=$(brew --prefix)/Caskroom/broom/$BROOM_VERSION
+	cask=$(brew --prefix)/Caskroom/broom/$BROOM_GOT
 	printf 'broom\t%s\t%s\t%s\n' "$(du -sk "$cask" | cut -f1)" "$(find "$cask" -type f | wc -l | tr -d ' ')" \
 		"$(du -sk "$(brew --cache --cask adzpm/tap/broom)" 2>/dev/null | cut -f1)"
 } >"$OUT/sizes.tsv"
@@ -173,18 +186,22 @@ t0=$(now)
 echo "data_seconds=$(echo "$(now) - $t0" | bc)" >>"$OUT/env.txt"
 echo "df_with_data=$(df -k "$HOME" | tail -1)" >>"$OUT/env.txt"
 
-# Mole has no way to search ~/Projects alone other than its defaults, which
-# name ~/Projects (and folders the runner does not have); broom is told the
-# same folder in its configuration, so that both walk the same tree. Its
-# file is broom's to read and absent on a runner: this script writes it,
-# and moves it aside only for the runs of broom at its defaults.
+# Both tools search ~/Projects, the same tree. Mole reads its folders from
+# ~/.config/mole/purge_paths (`mo purge --paths` edits it); without that
+# file its first run discovers them in the home folder and saves them. It is
+# written here with ~/Projects alone, its best case, and kept in the
+# results. broom is told the same folder in its configuration file, which
+# this script moves aside only for the runs of broom at its defaults (the
+# whole home folder). Neither file is there on a runner.
 CFG="$HOME/Library/Application Support/broom/config.json"
 [ ! -e "$CFG" ] || fail "broom has a configuration already: $CFG"
 mkdir -p "$(dirname "$CFG")"
 printf '{\n  "artifacts": {"folders": ["~/Projects"]}\n}\n' >"$CFG"
-for d in www dev GitHub Code Workspace Repos Development Developer .codex/worktrees .claude/worktrees .t3/worktrees; do
-	[ ! -e "$HOME/$d" ] || echo "note: Mole's default project folder ~/$d exists on this runner" | tee -a "$OUT/env.txt"
-done
+PURGE_PATHS="$HOME/.config/mole/purge_paths"
+[ ! -e "$PURGE_PATHS" ] || fail "Mole has project folders configured already: $PURGE_PATHS"
+mkdir -p "$(dirname "$PURGE_PATHS")"
+printf '%s\n' "$HOME/Projects" >"$PURGE_PATHS"
+cp "$PURGE_PATHS" "$OUT/mole-purge_paths.txt"
 
 # Mole without administrator rights, as on a Mac whose user has not typed a
 # password: the runner's sudo needs none, so a sudo that refuses stands
@@ -195,6 +212,40 @@ printf '#!/bin/sh\nexit 1\n' >"$NOSUDO/sudo"
 chmod +x "$NOSUDO/sudo"
 MO_USER="/usr/bin/env PATH=$NOSUDO:$PATH $MO"
 mo_user() { /usr/bin/env PATH="$NOSUDO:$PATH" "$MO" "$@"; }
+
+# Mole's dry run lists in clean-list.txt what it removes itself. What it
+# cleans through a tool's own command (go clean -modcache, npm cache clean,
+# pip3 cache purge, uv cache prune, corepack cache clean, pnpm store prune)
+# appears only as a row "<name> · would clean" in its output. Each such row
+# is counted as found at the root Mole hands the tool, resolved the way
+# Mole resolves it (lib/clean/dev.sh); a row with no known root is written
+# to mole-would-clean-unmapped.txt.
+tool_roots() {
+	printf 'Go module cache\t%s\n' "$(go env GOMODCACHE 2>/dev/null)"
+	printf 'Go build cache\t%s\n' "$(go env GOCACHE 2>/dev/null)"
+	printf 'npm cache\t%s\n' "$(npm config get cache 2>/dev/null)/_cacache"
+	printf 'pip cache\t%s\n' "$(pip3 cache dir 2>/dev/null)"
+	printf 'uv cache\t%s\n' "$(uv cache dir 2>/dev/null)"
+	printf 'Corepack cache\t%s\n' "${COREPACK_HOME:-$HOME/.cache/node/corepack}"
+	printf 'pnpm cache\t%s\n' "$(pnpm store path 2>/dev/null)"
+}
+# mole_found <dry-run output> <clean-list.txt> <out>: the list and the rows.
+mole_found() {
+	local dir
+	dir=$(dirname "$3")
+	tool_roots >"$dir/mole-tool-roots.tsv"
+	cp "$2" "$3"
+	: >"$dir/mole-would-clean-unmapped.txt"
+	sed 's/\x1b\[[0-9;]*m//g' "$1" | sed -n 's/^ *[^ ]* \(.*\) · would clean.*$/\1/p' | sort -u |
+		while IFS= read -r row; do
+			root=$(awk -F '\t' -v r="$row" '$1 == r {print $2}' "$dir/mole-tool-roots.tsv")
+			if [ -n "$root" ] && [ "${root#/}" != "$root" ]; then
+				printf '%s  # would clean (%s)\n' "$root" "$row" >>"$3"
+			else
+				echo "$row" >>"$dir/mole-would-clean-unmapped.txt"
+			fi
+		done
+}
 
 # --- the commands -----------------------------------------------------------
 #
@@ -324,10 +375,12 @@ keep broom-junk.json "$BROOM" scan --json
 keep broom-junk.txt "$BROOM" scan
 keep mole-clean.txt mo_user clean --dry-run
 cp "$HOME/.config/mole/clean-list.txt" "$F/mole-clean-list.txt"
+mole_found "$F/mole-clean.txt" "$F/mole-clean-list.txt" "$F/mole-found.txt"
 # Where Mole's time goes: its --debug prints the time of each step (PERF lines).
 keep mole-clean-debug.txt mo_user clean --dry-run --debug
 keep mole-clean-sudo.txt "$MO" clean --dry-run
 cp "$HOME/.config/mole/clean-list.txt" "$F/mole-clean-list-sudo.txt"
+mole_found "$F/mole-clean-sudo.txt" "$F/mole-clean-list-sudo.txt" "$F/mole-found-sudo.txt"
 keep broom-artifacts.json "$BROOM" scan --module artifacts --json
 keep broom-artifacts.txt "$BROOM" scan --module artifacts
 mv "$CFG" "$CFG.aside"
@@ -356,8 +409,8 @@ say "measuring what each found against the manifest"
 "$BENCH" cover --manifest "$OUT/manifest.json" --out "$OUT/coverage.json" \
 	"broom=broom-json:$F/broom-junk.json" \
 	"broom (selected for you)=broom-selected:$F/broom-junk.json" \
-	"Mole=mole-list:$F/mole-clean-list.txt" \
-	"Mole with sudo=mole-list:$F/mole-clean-list-sudo.txt" \
+	"Mole=mole-list:$F/mole-found.txt" \
+	"Mole with sudo=mole-list:$F/mole-found-sudo.txt" \
 	"broom artifacts=broom-json:$F/broom-artifacts.json" \
 	"broom artifacts, whole home=broom-json:$F/broom-artifacts-home.json" \
 	"Mole purge=mole-dry:$F/mole-purge.txt" \
@@ -521,6 +574,7 @@ if [ -n "${BENCH_MOLE_SCRIPT:-}" ]; then
 	printf 'output\texit\tseconds\n' >"$F/runs.tsv"
 	keep mole-clean.txt mo_user clean --dry-run
 	cp "$HOME/.config/mole/clean-list.txt" "$F/mole-clean-list.txt"
+	mole_found "$F/mole-clean.txt" "$F/mole-clean-list.txt" "$F/mole-found.txt"
 	keep mole-clean-debug.txt mo_user clean --dry-run --debug
 	keep mole-purge.txt mo_user purge --dry-run
 	i=0
@@ -534,7 +588,7 @@ if [ -n "${BENCH_MOLE_SCRIPT:-}" ]; then
 	rm -rf "$HOME/.cache/mole"
 	keep mole-analyze.json mo_user analyze --json "$HOME"
 	"$BENCH" cover --manifest "$OUT/manifest.json" --out "$OUT/coverage-$L.json" \
-		"Mole $L=mole-list:$F/mole-clean-list.txt" \
+		"Mole $L=mole-list:$F/mole-found.txt" \
 		"Mole $L purge=mole-dry:$F/mole-purge.txt" \
 		"Mole $L uninstall=mole-paths:$F/mole-uninstall-all.txt" \
 		"Mole $L analyze large files=mole-analyze:$F/mole-analyze.json" \
@@ -567,5 +621,6 @@ find "$OUT/outputs" -name '*-mole*.txt' -print0 | xargs -0 grep -lE "timed out|t
 	>"$OUT/mole-incomplete-runs.txt" 2>/dev/null || true
 echo "runs whose output mentions a timeout or an incomplete result: $(wc -l <"$OUT/mole-incomplete-runs.txt" | tr -d ' ')"
 
+cp "$PURGE_PATHS" "$OUT/mole-purge_paths-after.txt" 2>/dev/null || echo "Mole's purge_paths is gone" >"$OUT/mole-purge_paths-after.txt"
 echo "finished=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"$OUT/env.txt"
 say "done: $OUT"
