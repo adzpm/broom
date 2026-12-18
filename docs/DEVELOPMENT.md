@@ -169,8 +169,11 @@ before the install.
 `.github/workflows/bench.yml` runs the benchmark next to Mole
 (`scripts/bench.sh`, with the same guard; the method and the results are
 in [Benchmarks](BENCHMARKS.md)). It installs Mole on the runner, so it is
-started by hand only, and takes about three and a quarter hours on each of three
-runners.
+started by hand only (`gh workflow run bench.yml -f broom_version=<release>
+-f mole_version=<release>`), and takes two to three and a half hours on
+each of three runners. Its data generator, `bench home`, writes half a
+million files into the home folder it is given: never run it on a Mac
+someone uses.
 
 What a hosted runner cannot show, to check by hand on a Mac of one's own
 before a release that touches it. No step sends anything of yours to the
