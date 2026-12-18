@@ -166,6 +166,12 @@ another copy of): the bundle the cask's archive is packed from is built
 in a folder named `*.noindex`, which Spotlight does not index, and removed
 before the install.
 
+`.github/workflows/bench.yml` runs the benchmark next to Mole
+(`scripts/bench.sh`, with the same guard; the method and the results are
+in [Benchmarks](BENCHMARKS.md)). It installs Mole on the runner, so it is
+started by hand only, and takes two to three hours on each of three
+runners.
+
 What a hosted runner cannot show, to check by hand on a Mac of one's own
 before a release that touches it. No step sends anything of yours to the
 Trash: each works on something made for the check, and says how to put

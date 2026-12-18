@@ -175,119 +175,164 @@ func readListing(label, format, file, home string) (*Listing, error) {
 
 	switch format {
 	case "broom-json", "broom-selected":
-		var v struct {
-			Findings []struct {
-				Path     string `json:"path"`
-				Size     int64  `json:"size"`
-				Selected bool   `json:"selected"`
-			} `json:"findings"`
-		}
-
-		if err := json.Unmarshal(data, &v); err != nil {
-			return nil, err
-		}
-
-		for _, f := range v.Findings {
-			if format == "broom-selected" && !f.Selected {
-				continue
-			}
-
-			if strings.Contains(f.Path, ":") && !strings.HasPrefix(f.Path, "/") {
-				continue // docker:..., simctl:...: not a path
-			}
-
-			l.add(f.Path, f.Size)
-		}
+		err = l.readBroom(data, format == "broom-selected")
 	case "mole-analyze":
-		var v struct {
-			LargeFiles []struct {
-				Path string `json:"path"`
-				Size int64  `json:"size"`
-			} `json:"large_files"`
-		}
-
-		if err := json.Unmarshal(data, &v); err != nil {
-			return nil, err
-		}
-
-		for _, f := range v.LargeFiles {
-			l.add(f.Path, f.Size)
-		}
+		err = l.readMoleAnalyze(data)
 	case "mole-list", "mole-dry", "mole-paths":
-		sc := bufio.NewScanner(strings.NewReader(ansi.ReplaceAllString(string(data), "")))
-		sc.Buffer(make([]byte, 1<<20), 1<<20)
-
-		for sc.Scan() {
-			line := strings.TrimSpace(sc.Text())
-			if p, size, ok := moleLine(format, line, home); ok {
-				l.add(p, size)
-			}
-		}
+		l.readMoleLines(data, format, home)
 	default:
-		return nil, fmt.Errorf("%w %q", errFormat, format)
+		err = fmt.Errorf("%w %q", errFormat, format)
 	}
 
-	return l, nil
+	return l, err
+}
+
+func (l *Listing) readBroom(data []byte, selectedOnly bool) error {
+	var v struct {
+		Findings []struct {
+			Path     string `json:"path"`
+			Size     int64  `json:"size"`
+			Selected bool   `json:"selected"`
+		} `json:"findings"`
+	}
+
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+
+	for _, f := range v.Findings {
+		if selectedOnly && !f.Selected || !strings.HasPrefix(f.Path, "/") {
+			continue // not selected, or not a path (docker:..., simctl:...)
+		}
+
+		l.add(f.Path, f.Size)
+	}
+
+	return nil
+}
+
+func (l *Listing) readMoleAnalyze(data []byte) error {
+	var v struct {
+		LargeFiles []struct {
+			Path string `json:"path"`
+			Size int64  `json:"size"`
+		} `json:"large_files"`
+	}
+
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+
+	for _, f := range v.LargeFiles {
+		l.add(f.Path, f.Size)
+	}
+
+	return nil
+}
+
+// readMoleLines reads what Mole printed, line by line. The paths under a
+// heading that says they are kept ("Personal data kept"), and a line that
+// says one is kept or could not be removed, are not what it found to remove.
+func (l *Listing) readMoleLines(data []byte, format, home string) {
+	sc := bufio.NewScanner(strings.NewReader(ansi.ReplaceAllString(string(data), "")))
+	sc.Buffer(make([]byte, 1<<20), 1<<20)
+
+	kept := false
+
+	for sc.Scan() {
+		line := strings.TrimSpace(sc.Text())
+		if heading(line) {
+			kept = strings.Contains(strings.ToLower(line), "kept")
+
+			continue
+		}
+
+		if kept || strings.Contains(line, "Kept (") || strings.Contains(line, "Could not remove") ||
+			strings.Contains(line, "denied access") {
+			continue
+		}
+
+		if p, size, ok := moleLine(format, line, home); ok {
+			l.add(p, size)
+		}
+	}
+}
+
+// heading: a line that starts a section of Mole's output ("Files to be
+// removed:", "Personal data kept", "=== App caches ===").
+func heading(line string) bool {
+	if line == "" || pathStart.MatchString(line) {
+		return false
+	}
+
+	return strings.HasSuffix(line, ":") || strings.HasPrefix(line, "Personal data") || strings.HasPrefix(line, "===")
 }
 
 // moleLine reads a path and its size from a line Mole printed.
 func moleLine(format, line, home string) (string, int64, bool) {
 	switch format {
 	case "mole-list":
-		if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, "===") {
-			return "", 0, false
-		}
-
-		p, size, _ := strings.Cut(line, "  # ")
-
-		return untilde(strings.TrimSpace(p), home), parseMoleSize(size), true
+		return moleListLine(line, home)
 	case "mole-dry":
-		_, rest, ok := strings.Cut(line, "[DRY RUN] ")
-		if !ok {
-			return "", 0, false
-		}
+		return moleDryLine(line, home)
+	default:
+		return molePathLine(line, home)
+	}
+}
 
-		before, after, ok := strings.CutLast(rest, ", ")
-		if !ok {
-			return untilde(rest, home), -1, true
-		}
+// moleListLine: "path  # size" in clean-list.txt.
+func moleListLine(line, home string) (string, int64, bool) {
+	if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, "===") {
+		return "", 0, false
+	}
 
-		return untilde(before, home), parseMoleSize(after), true
-	default: // mole-paths
-		i := strings.IndexAny(line, "~/")
-		for i >= 0 && line[i] == '/' && i+1 < len(line) && !strings.HasPrefix(line[i:], "/Users/") &&
-			!strings.HasPrefix(line[i:], "/Applications/") && !strings.HasPrefix(line[i:], "/Library/") && !strings.HasPrefix(line[i:], "/private/") {
-			j := strings.IndexAny(line[i+1:], "~/")
-			if j < 0 {
-				i = -1
+	p, size, _ := strings.Cut(line, "  # ")
+
+	return untilde(strings.TrimSpace(p), home), parseMoleSize(size), true
+}
+
+// moleDryLine: "[DRY RUN] path, size" of mo purge --dry-run.
+func moleDryLine(line, home string) (string, int64, bool) {
+	_, rest, ok := strings.Cut(line, "[DRY RUN] ")
+	if !ok {
+		return "", 0, false
+	}
+
+	before, after, ok := strings.CutLast(rest, ", ")
+	if !ok {
+		return untilde(rest, home), -1, true
+	}
+
+	return untilde(before, home), parseMoleSize(after), true
+}
+
+// pathStart finds where a path starts in a line: "~/", or "/" followed by
+// one of the places the data is in.
+var pathStart = regexp.MustCompile(`~/|/(?:Users|Applications|Library|private)/`)
+
+// molePathLine: a line holding a path of the home or /Applications, with
+// perhaps a size after it ("path, 12.3MB", "path · 12.3MB", "path (12.3MB)").
+func molePathLine(line, home string) (string, int64, bool) {
+	loc := pathStart.FindStringIndex(line)
+	if loc == nil {
+		return "", 0, false
+	}
+
+	rest := line[loc[0]:]
+	size := int64(-1)
+
+	for _, sep := range []string{", ", " · ", " (", " | ", "  "} {
+		if k := strings.LastIndex(rest, sep); k > 0 {
+			if s := parseMoleSize(rest[k:]); s >= 0 {
+				size = s
+				rest = rest[:k]
 
 				break
 			}
-
-			i += 1 + j
 		}
-
-		if i < 0 || (line[i] == '~' && !strings.HasPrefix(line[i:], "~/")) {
-			return "", 0, false
-		}
-
-		rest := line[i:]
-		size := int64(-1)
-
-		// "path, 12.3MB" or "path · 12.3MB" or "path (12.3MB)" or "path  12.3MB"
-		for _, sep := range []string{", ", " · ", " (", " | ", "  "} {
-			if k := strings.LastIndex(rest, sep); k > 0 {
-				if s := parseMoleSize(rest[k:]); s >= 0 {
-					size = s
-					rest = rest[:k]
-
-					break
-				}
-			}
-		}
-
-		return untilde(strings.TrimRight(rest, " ,"), home), size, true
 	}
+
+	return untilde(strings.TrimRight(rest, " ,"), home), size, true
 }
 
 func (l *Listing) add(p string, size int64) {

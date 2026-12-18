@@ -435,6 +435,7 @@ first_screen() { # first_screen <marker> <command...>
 			t1=""
 			break
 		fi
+		sleep 0.02 # leave the cores to the program starting
 	done
 	"$E2ETTY" screen "$SOCK" >"$WORK/last-screen.txt" 2>/dev/null
 	"$E2ETTY" stop "$SOCK" >/dev/null 2>&1

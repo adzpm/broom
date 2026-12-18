@@ -136,6 +136,29 @@ func TestMoleLines(t *testing.T) {
 	}
 }
 
+func TestMoleUninstallKeptIsNotFound(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "out.txt")
+	out := "Files to be removed:\n\n✓ Quarry, 240MB\n  ✓ /Applications/Quarry.app\n" +
+		"  ✓ ~/Library/Caches/io.quarrydb.Quarry\n\nPersonal data to remove:\n" +
+		"  ✓ ~/Library/Preferences/io.quarrydb.Quarry.plist\n\nPersonal data kept:\n" +
+		"  ◎ ~/Library/Application Support/Quarry\n"
+	require.NoError(t, os.WriteFile(file, []byte(out), 0o644))
+
+	l, err := readListing("m", "mole-paths", file, "/Users/runner")
+	require.NoError(t, err)
+
+	paths := make([]string, 0, len(l.Paths))
+	for p := range l.Paths {
+		paths = append(paths, p)
+	}
+
+	assert.ElementsMatch(t, []string{
+		"/Applications/Quarry.app",
+		"/Users/runner/Library/Caches/io.quarrydb.Quarry",
+		"/Users/runner/Library/Preferences/io.quarrydb.Quarry.plist",
+	}, paths)
+}
+
 func TestCover(t *testing.T) {
 	root := t.TempDir()
 	write := func(rel string, n int) {

@@ -9,8 +9,8 @@ name: bench
 # and takes two to three hours of each runner. A fork runs it the same way.
 #
 # Mole and hyperfine come from Homebrew and broom from its tap, as a user
-# installs them; the commit's own broom is built too and timed as
-# broom-main. The raw results of each runner and the summary are kept as
+# installs them; with main_build, broom built from the commit is timed as
+# well, as broom-main. The raw results of each runner and the summary are kept as
 # artifacts of the run for 90 days.
 on:
   # TEMPORARY, while the pull request is open: runs on pushes to its branch.
@@ -33,6 +33,13 @@ on:
       rounds_junk_cold:
         description: "Cold rounds of the junk scan"
         default: "10"
+      rounds_sudo:
+        description: "Rounds of Mole's junk scan with administrator rights"
+        default: "8"
+      main_build:
+        description: "Also time broom built from this commit (broom-main)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -57,7 +64,7 @@ jobs:
           cache: false
 
       # The tools of the benchmark (test binaries, as tools/e2etty is), and
-      # broom as on this commit.
+      # broom as on this commit (timed only with main_build).
       - name: Build
         run: |
           go test -c -o "$RUNNER_TEMP/bench" ./tools/bench
@@ -75,10 +82,11 @@ jobs:
           BENCH_ROUNDS_COLD: ${{ inputs.rounds_cold || '2' }}
           BENCH_ROUNDS_JUNK_WARM: ${{ inputs.rounds_junk_warm || '2' }}
           BENCH_ROUNDS_JUNK_COLD: ${{ inputs.rounds_junk_cold || '1' }}
-          BENCH_ROUNDS_SUDO: ${{ inputs.rounds_junk_cold || '1' }}
+          BENCH_ROUNDS_SUDO: ${{ inputs.rounds_sudo || '1' }}
           BENCH_REPS_MEMORY: ${{ inputs.rounds_warm && '3' || '1' }}
           BENCH_REPS_STARTUP: ${{ inputs.rounds_warm && '15' || '3' }}
-        run: scripts/bench.sh "$RUNNER_TEMP/bench" "$RUNNER_TEMP/e2etty" "$RUNNER_TEMP/broom-main"
+          MAIN_BUILD: ${{ inputs.main_build && 'yes' || '' }}
+        run: scripts/bench.sh "$RUNNER_TEMP/bench" "$RUNNER_TEMP/e2etty" ${MAIN_BUILD:+"$RUNNER_TEMP/broom-main"}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

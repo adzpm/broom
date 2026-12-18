@@ -358,6 +358,7 @@ func markdown(in string, comps []Comparison) string {
 	}
 
 	b.WriteString(extraTables(in))
+	b.WriteString(findingsTables(in))
 
 	return b.String()
 }
@@ -505,4 +506,93 @@ func medianRows(path string) [][]string {
 	}
 
 	return rows
+}
+
+// findingsTables sums up the coverage of each runner: for every group and
+// kind of the data, its size by our walk and how much of it each tool
+// listed, in GB, and what each listed outside the data. The data is the
+// same on every runner; a runner whose figures differ from the first's is
+// shown too.
+func findingsTables(in string) string {
+	files, _ := filepath.Glob(filepath.Join(in, "*", "coverage.json"))
+	sort.Strings(files)
+
+	var b strings.Builder
+
+	var first string
+
+	for _, f := range files {
+		var c Coverage
+		if err := readJSON(f, &c); err != nil {
+			fmt.Fprintf(&b, "%s: %v\n\n", f, err)
+
+			continue
+		}
+
+		table := coverageTable(&c)
+		if table == first {
+			fmt.Fprintf(&b, "### What each found, %s\n\nThe same as above.\n\n", filepath.Base(filepath.Dir(f)))
+
+			continue
+		}
+
+		if first == "" {
+			first = table
+		}
+
+		fmt.Fprintf(&b, "### What each found, %s\n\n%s\n", filepath.Base(filepath.Dir(f)), table)
+	}
+
+	return b.String()
+}
+
+func coverageTable(c *Coverage) string {
+	type key struct{ group, kind string }
+
+	var order []key
+
+	alloc := map[key]int64{}
+	covered := map[key]map[string]int64{}
+	count := map[key]int{}
+
+	for _, it := range c.Items {
+		k := key{it.Group, it.Kind}
+		if _, ok := alloc[k]; !ok {
+			order = append(order, k)
+			covered[k] = map[string]int64{}
+		}
+
+		alloc[k] += it.Allocated
+		count[k]++
+
+		for t, v := range it.Covered {
+			covered[k][t] += v
+		}
+	}
+
+	var b strings.Builder
+
+	fmt.Fprintf(&b, "| Group | What | Items | Size (GB) | %s |\n|---|---|---|---|%s\n",
+		strings.Join(c.Tools, " | "), strings.Repeat("---|", len(c.Tools)))
+
+	for _, k := range order {
+		fmt.Fprintf(&b, "| %s | %s | %d | %.2f |", k.group, k.kind, count[k], float64(alloc[k])/1e9)
+
+		for _, t := range c.Tools {
+			fmt.Fprintf(&b, " %.2f |", float64(covered[k][t])/1e9)
+		}
+
+		b.WriteString("\n")
+	}
+
+	b.WriteString("| | outside the data: entries, GB as the tool gives it | | |")
+
+	for _, t := range c.Tools {
+		o := c.Outside[t]
+		fmt.Fprintf(&b, " %d, %.2f |", o.Entries, float64(o.Bytes)/1e9)
+	}
+
+	b.WriteString("\n")
+
+	return b.String()
 }
