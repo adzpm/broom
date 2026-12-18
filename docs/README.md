@@ -20,6 +20,7 @@ What the [README](../README.md) only names, in full.
 | [Settings and configuration](CONFIGURATION.md) | the settings screen and `config.json` |
 | [Languages](LANGUAGES.md) | the 25 languages and how one is chosen |
 | [How removal is kept safe](SAFETY.md) | the checks before anything moves |
+| [Next to other cleaners](COMPARISON.md) | broom, Mole and mac-cleanup-py, claim by claim with sources |
 | [Development](DEVELOPMENT.md) | tests, the sandbox, releasing |
 
 For contributors:
