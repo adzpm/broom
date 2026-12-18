@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -180,6 +181,8 @@ func readListing(label, format, file, home string) (*Listing, error) {
 		err = l.readMoleAnalyze(data)
 	case "mole-list", "mole-dry", "mole-paths":
 		l.readMoleLines(data, format, home)
+	case "mole-installer":
+		l.readMoleInstaller(data, home)
 	default:
 		err = fmt.Errorf("%w %q", errFormat, format)
 	}
@@ -228,6 +231,30 @@ func (l *Listing) readMoleAnalyze(data []byte) error {
 	}
 
 	return nil
+}
+
+// installerRow is a row of mo installer: the file's name, its size, and
+// where it is ("Downloads", "Desktop"...).
+var installerRow = regexp.MustCompile(`^\s*(?:[●○]\s+)?(\S.*?)\s{2,}([0-9.]+\s?[KMGT]?B)\s*\|\s*(\S.*?)\s*$`)
+
+// readMoleInstaller reads the rows of mo installer. A row names a file in
+// one of the user's folders; the folders of other places (Homebrew, Mail)
+// are not in the data, and are kept as they are named.
+func (l *Listing) readMoleInstaller(data []byte, home string) {
+	for line := range strings.SplitSeq(ansi.ReplaceAllString(string(data), ""), "\n") {
+		m := installerRow.FindStringSubmatch(line)
+		if m == nil {
+			continue
+		}
+
+		dir := m[3]
+		switch dir {
+		case "Downloads", "Desktop", "Documents":
+			dir = filepath.Join(home, dir)
+		}
+
+		l.add(filepath.Join(dir, m[1]), parseMoleSize(m[2]))
+	}
 }
 
 // readMoleLines reads what Mole printed, line by line. The paths under a
@@ -377,14 +404,30 @@ func cover(m *Manifest, listings []*Listing) (*Coverage, error) {
 		inData[l.Label] = map[string]bool{}
 	}
 
+	// An item inside another (a project's node_modules in the project) is
+	// measured as itself, not as part of the one around it.
+	inner := map[string][]string{}
+
 	for _, it := range m.Items {
-		ic, err := coverItem(it, listings, seen)
+		for _, o := range m.Items {
+			if strings.HasPrefix(o.Path, it.Path+"/") {
+				inner[it.Path] = append(inner[it.Path], o.Path)
+			}
+		}
+	}
+
+	for _, it := range m.Items {
+		ic, err := coverItem(it, listings, seen, inner[it.Path])
 		if err != nil {
 			return nil, err
 		}
 
 		for _, l := range listings {
 			for lp := range l.Paths {
+				if within(lp, inner[it.Path]) {
+					continue
+				}
+
 				if lp == it.Path || strings.HasPrefix(lp, it.Path+"/") || strings.HasPrefix(it.Path, lp+"/") {
 					ic.Entries[l.Label]++
 					inData[l.Label][lp] = true
@@ -402,9 +445,20 @@ func cover(m *Manifest, listings []*Listing) (*Coverage, error) {
 	return c, nil
 }
 
+// within reports whether a path is one of the folders or below one.
+func within(p string, folders []string) bool {
+	for _, f := range folders {
+		if p == f || strings.HasPrefix(p, f+"/") {
+			return true
+		}
+	}
+
+	return false
+}
+
 // coverItem walks one item: its allocated size, and what of it each listing
 // covers. A file with several names counts once, where it is met first.
-func coverItem(it Item, listings []*Listing, seen map[[2]uint64]bool) (ItemCoverage, error) {
+func coverItem(it Item, listings []*Listing, seen map[[2]uint64]bool, inner []string) (ItemCoverage, error) {
 	ic := ItemCoverage{Item: it, Covered: map[string]int64{}, Entries: map[string]int{}}
 
 	before := map[string]bool{}
@@ -417,7 +471,7 @@ func coverItem(it Item, listings []*Listing, seen map[[2]uint64]bool) (ItemCover
 			return err
 		}
 
-		if d.IsDir() && d.Name() == ".git" {
+		if d.IsDir() && (d.Name() == ".git" || slices.Contains(inner, p)) {
 			return filepath.SkipDir
 		}
 

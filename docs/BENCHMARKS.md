@@ -69,8 +69,9 @@ units with one or two decimals; broom counts allocated blocks).
   the command runs (sampled every 50 ms from its process group; Mole is a
   shell script that runs many programs) and the peak of the largest single
   process (`/usr/bin/time -l`).
-- **CPU time**: user and system time of the command and all it ran, from
-  hyperfine, next to every timing.
+- **CPU time and memory of every timed run**: user and system time of the
+  command and all it ran, and its peak resident memory, as hyperfine 2
+  records them for each run, next to every timing.
 
 ### Freshness
 
@@ -143,7 +144,14 @@ from its row (days before the day of the run); folders get the time of
 their newest entry. The person's own files also carry the record of their
 last opening that Finder writes (`com.apple.lastuseddate#PS`), at the same
 date. The projects are git repositories with their sources committed and
-their build folders ignored, as projects are.
+their build folders ignored, as projects are; a Node project has npm's
+lockfile and the record npm keeps in `node_modules` (`.package-lock.json`),
+newer than every file it installed. Mole leaves a `node_modules` alone
+without both
+([source](https://github.com/tw93/Mole/blob/V1.76.0/lib/clean/project.sh#L751-L781));
+a first run without them showed it, and they are what `npm install`
+writes. Files written with their content (manifests, lockfiles) are the
+newest of their item.
 
 What a synthetic home cannot have: the files' status-change times are all
 the day of the run (only the kernel sets them), and nothing is an APFS
@@ -184,7 +192,7 @@ well, and what each lists of them is counted apart.
 | cache | CocoaPods cache | `~/Library/Caches/CocoaPods/Pods` | 1 | 3000 | 150 MB | 0–365 |
 | cache | JetBrains caches | `~/Library/Caches/JetBrains/IntelliJIdea2026.2` | 1 | 6000 | 300 MB | 0–365 |
 | cache | Xcode DerivedData | `~/Library/Developer/Xcode/DerivedData` | 1 | 20000 | 1200 MB | 0–365 |
-| cache | iOS DeviceSupport | `~/Library/Developer/Xcode/iOS DeviceSupport` | 1 | 1500 | 900 MB | 0–365 |
+| cache | iOS DeviceSupport | `~/Library/Developer/Xcode/iOS DeviceSupport` | 1 | 2000 | 1200 MB | 0–365 |
 | log | application logs | `~/Library/Logs/Bench Apps` | 1 | 900 | 90 MB | 0–365 |
 | log | crash reports | `~/Library/Logs/DiagnosticReports` | 1 | 250 | 25 MB | 0–365 |
 | trash | Trash | `~/.Trash/bench` | 1 | 120 | 200 MB | 1–60 |
@@ -230,7 +238,7 @@ well, and what each lists of them is counted apart.
 | installer | zip archive | `~/Downloads/Tessellate-mac.zip` | 1 | 1 | 60 MB | 120–120 |
 | duplicate | original | `~/Documents/Archive/core-lexer-000.jpg` | 120 | 120 | 1260 MB | 100–219 |
 | duplicate | copy | `~/Downloads/core-lexer-000 (1).jpg` | 160 | 160 | 1680 MB | 20–69 |
-| | **all** | | | **481720** | **29.4 GB** | |
+| | **all** | | | **482220** | **29.7 GB** | |
 
 ## How it runs
 
@@ -247,12 +255,17 @@ each runner:
 4. The timings. Each round runs every command of a pair once under
    [hyperfine](https://github.com/sharkdp/hyperfine) (`hyperfine -N --runs 1`,
    no shell in between), the order reversed in every other round, so that
-   neither tool always runs after the other. Rounds per runner: 12 cold and
-   30 warm for project folders and disk usage (and 30 walk), 10 cold and 20
-   warm for junk (Mole's junk dry run takes about a minute), 8 for Mole
-   with administrator rights. The broom built from the commit
-   (`broom-main`) is timed in the warm rounds too, labelled as such.
-5. The freshness check, memory (3 runs of each command), start-up (15 of
+   neither tool always runs after the other. Rounds per runner: 10 cold and
+   20 warm for project folders and disk usage (and 20 walk); 5 cold and 10
+   warm for junk, and 4 with Mole's administrator rights. The numbers come
+   from a first run of two rounds on two runners: Mole's junk dry run took
+   four to six minutes a run on this data, and the two tools differed by
+   about twenty times with a spread of a few percent, so ten rounds settle
+   it; the other pairs are closer and get more. With `main_build`, broom
+   built from the commit (`broom-main`) is timed in the warm rounds too,
+   labelled as such (on the day of the published run, `main` was the
+   release).
+5. The freshness check, memory (2 runs of each command), start-up (15 of
    each, alternating).
 
 It refuses to run anywhere but on a GitHub-hosted macOS runner (the guard

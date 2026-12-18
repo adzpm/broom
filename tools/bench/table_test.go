@@ -163,6 +163,7 @@ func sitePackages() shape {
 			if pkg >= len(words) {
 				name += strconv.Itoa(pkg / len(words))
 			}
+
 			base := "lib/python3.13/site-packages/"
 			names = append(names,
 				base+name+"/__init__.py",
@@ -250,10 +251,14 @@ func projectSpecs() []spec {
 			src.fixed["package.json"] = fmt.Sprintf("{\n  \"name\": %q,\n  \"private\": true,\n  \"version\": \"1.0.0\"\n}\n",
 				p.name)
 			src.fixed[".gitignore"] = "node_modules/\ndist/\n.next/\ncoverage/\n"
+			// npm's lockfile, and the record npm keeps in node_modules of
+			// what it installed (Mole keeps a node_modules without both).
+			src.fixed["package-lock.json"] = fmt.Sprintf("{\n  \"name\": %q,\n  \"lockfileVersion\": 3\n}\n", p.name)
 			src.shape = tree(6, 12, ".ts", ".tsx", ".css", ".json")
 			specs = append(specs, src)
 
-			add("node_modules", "node_modules", p.files, p.mb, nodeModules(), nil)
+			add("node_modules", "node_modules", p.files, p.mb, nodeModules(),
+				map[string]string{".package-lock.json": fmt.Sprintf("{\n  \"name\": %q,\n  \"lockfileVersion\": 3\n}\n", p.name)})
 
 			if p.kind == "next" {
 				add(".next", ".next", p.files/8, p.mb/4, split(
@@ -483,9 +488,13 @@ func table() []spec {
 				part{"Index.noindex/DataStore/v5", 0.4, hashed(1, "")})},
 			part{"WatchApp-cxgmvnjdvvhpqzfmhyjmqttvnshz", 0.3, tree(10, 25, ".o", ".d", ".swiftdeps")},
 			part{"Playground-aqyqhgdbefevncgvfqoxnybjbcfl", 0.2, tree(10, 25, ".o", ".d")})),
-		cache("iOS DeviceSupport", lib+"Developer/Xcode/iOS DeviceSupport", 1500, 900, split(
-			part{"iPhone17,1 18.6 (22G86)/Symbols/System/Library", 0.5, tree(10, 20, ".dylib", "")},
-			part{"iPhone17,1 26.1 (23B85)/Symbols/System/Library", 0.5, tree(10, 20, ".dylib", "")})),
+		// Symbols of four versions of iOS, one for each device and update
+		// that was plugged in over the year.
+		cache("iOS DeviceSupport", lib+"Developer/Xcode/iOS DeviceSupport", 2000, 1200, split(
+			part{"iPhone16,2 18.5 (22F76)/Symbols/System/Library", 0.25, tree(10, 20, ".dylib", "")},
+			part{"iPhone17,1 18.6 (22G86)/Symbols/System/Library", 0.25, tree(10, 20, ".dylib", "")},
+			part{"iPhone17,1 26.0 (23A341)/Symbols/System/Library", 0.25, tree(10, 20, ".dylib", "")},
+			part{"iPhone17,1 26.1 (23B85)/Symbols/System/Library", 0.25, tree(10, 20, ".dylib", "")})),
 		// Logs and crash reports.
 		{group: "log", kind: "application logs", path: lib + "Logs/Bench Apps", files: 900, mb: 90,
 			shape: tree(15, 60, ".log"), ageMin: 0, ageMax: 365},

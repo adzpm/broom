@@ -160,6 +160,43 @@ func TestMoleUninstallKeptIsNotFound(t *testing.T) {
 	}, paths)
 }
 
+func TestMoleInstaller(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "out.txt")
+	out := "○ DRY RUN MODE, No installer files will be removed\n\n" +
+		"  Kiln-1.9-arm64.dmg                        150.0MB | Downloads \n" +
+		"  ubuntu-24.04.1-live-server-arm64.iso      600.0MB | Downloads \n"
+	require.NoError(t, os.WriteFile(file, []byte(out), 0o644))
+
+	l, err := readListing("m", "mole-installer", file, "/Users/runner")
+	require.NoError(t, err)
+	assert.Equal(t, map[string]int64{
+		"/Users/runner/Downloads/Kiln-1.9-arm64.dmg":                   150_000_000,
+		"/Users/runner/Downloads/ubuntu-24.04.1-live-server-arm64.iso": 600_000_000,
+	}, l.Paths)
+}
+
+// A project's build folder is measured as itself, not as part of the
+// project around it.
+func TestCoverInnerItems(t *testing.T) {
+	root := t.TempDir()
+	require.NoError(t, os.MkdirAll(filepath.Join(root, "p/node_modules"), 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(root, "p/node_modules/a.js"), make([]byte, 8192), 0o644))
+	require.NoError(t, os.WriteFile(filepath.Join(root, "p/index.js"), make([]byte, 8192), 0o644))
+
+	m := &Manifest{Items: []Item{
+		{Kind: "src", Path: filepath.Join(root, "p")},
+		{Kind: "nm", Path: filepath.Join(root, "p/node_modules")},
+	}}
+	l := &Listing{Label: "t", Paths: map[string]int64{filepath.Join(root, "p/node_modules"): 1}}
+
+	c, err := cover(m, []*Listing{l})
+	require.NoError(t, err)
+	assert.Zero(t, c.Items[0].Covered["t"])
+	assert.Zero(t, c.Items[0].Entries["t"])
+	assert.Equal(t, c.Items[1].Allocated, c.Items[1].Covered["t"])
+	assert.Positive(t, c.Items[1].Allocated)
+}
+
 func TestCover(t *testing.T) {
 	root := t.TempDir()
 	write := func(rel string, n int) {
@@ -217,7 +254,11 @@ func TestReadSamples(t *testing.T) {
 
 	for name, v := range map[string]float64{"01-broom": 1.5, "02-broom": 2.5, "01-mole": 40} {
 		data, err := json.Marshal(map[string]any{"results": []map[string]any{
-			{"command": name, "times": []float64{v}, "user": 0.5, "system": 0.25, "exit_codes": []int{0}},
+			{"command": name, "measurements": []map[string]any{{
+				"time_wall_clock": map[string]any{"value": v, "unit": "second"},
+				"time_cpu":        map[string]any{"value": 0.75, "unit": "second"},
+				"exit_code":       0,
+			}}},
 		}})
 		require.NoError(t, err)
 		require.NoError(t, os.WriteFile(filepath.Join(dir, name+".json"), data, 0o644))

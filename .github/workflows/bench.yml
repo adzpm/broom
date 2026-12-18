@@ -6,7 +6,7 @@ name: bench
 #
 # Started by hand only (Actions > bench > Run workflow, or
 # `gh workflow run bench.yml`): it is no check of a pull request or a push,
-# and takes two to three hours of each runner. A fork runs it the same way.
+# and takes about three and a half hours of each runner. A fork runs it the same way.
 #
 # Mole and hyperfine come from Homebrew and broom from its tap, as a user
 # installs them; with main_build, broom built from the commit is timed as
@@ -23,19 +23,19 @@ on:
         default: macos-26
       rounds_warm:
         description: "Warm rounds (artifacts, disk usage)"
-        default: "30"
+        default: "20"
       rounds_cold:
         description: "Cold rounds (artifacts, disk usage)"
-        default: "12"
+        default: "10"
       rounds_junk_warm:
         description: "Warm rounds of the junk scan"
-        default: "20"
+        default: "10"
       rounds_junk_cold:
         description: "Cold rounds of the junk scan"
-        default: "10"
+        default: "5"
       rounds_sudo:
         description: "Rounds of Mole's junk scan with administrator rights"
-        default: "8"
+        default: "4"
       main_build:
         description: "Also time broom built from this commit (broom-main)"
         type: boolean
@@ -52,7 +52,7 @@ jobs:
       matrix:
         runner: [ 1, 2, 3 ]
     runs-on: ${{ inputs.runner || 'macos-26' }}
-    timeout-minutes: 300
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,17 +74,15 @@ jobs:
       # The script refuses to run anywhere but on a GitHub-hosted macOS
       # runner, and without this variable.
       - name: Benchmark
-        timeout-minutes: 280
+        timeout-minutes: 330
         env:
           BROOM_BENCH: on-a-disposable-runner
           BENCH_OUT: ${{ runner.temp }}/results/runner-${{ matrix.runner }}
-          BENCH_ROUNDS_WARM: ${{ inputs.rounds_warm || '2' }}
-          BENCH_ROUNDS_COLD: ${{ inputs.rounds_cold || '2' }}
-          BENCH_ROUNDS_JUNK_WARM: ${{ inputs.rounds_junk_warm || '2' }}
-          BENCH_ROUNDS_JUNK_COLD: ${{ inputs.rounds_junk_cold || '1' }}
-          BENCH_ROUNDS_SUDO: ${{ inputs.rounds_sudo || '1' }}
-          BENCH_REPS_MEMORY: ${{ inputs.rounds_warm && '3' || '1' }}
-          BENCH_REPS_STARTUP: ${{ inputs.rounds_warm && '15' || '3' }}
+          BENCH_ROUNDS_WARM: ${{ inputs.rounds_warm || '20' }}
+          BENCH_ROUNDS_COLD: ${{ inputs.rounds_cold || '10' }}
+          BENCH_ROUNDS_JUNK_WARM: ${{ inputs.rounds_junk_warm || '10' }}
+          BENCH_ROUNDS_JUNK_COLD: ${{ inputs.rounds_junk_cold || '5' }}
+          BENCH_ROUNDS_SUDO: ${{ inputs.rounds_sudo || '4' }}
           MAIN_BUILD: ${{ inputs.main_build && 'yes' || '' }}
         run: scripts/bench.sh "$RUNNER_TEMP/bench" "$RUNNER_TEMP/e2etty" ${MAIN_BUILD:+"$RUNNER_TEMP/broom-main"}
 

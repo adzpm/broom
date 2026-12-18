@@ -23,15 +23,55 @@ import (
 // holds 1). Then the same across runners: a conclusion holds only if every
 // runner says the same.
 
-// hyperfineExport is the part of hyperfine's --export-json this reads.
+// hyperfineExport is the part of hyperfine's --export-json this reads:
+// schema 2 (hyperfine 2), one measurement per run, and schema 1 (times,
+// and the mean user and system time).
 type hyperfineExport struct {
 	Results []struct {
-		Command   string    `json:"command"`
+		Command      string `json:"command"`
+		Measurements []struct {
+			Wall   valueUnit `json:"time_wall_clock"`
+			CPU    valueUnit `json:"time_cpu"`
+			Memory valueUnit `json:"memory_peak_resident"`
+			Exit   int       `json:"exit_code"`
+		} `json:"measurements"`
 		Times     []float64 `json:"times"`
 		User      float64   `json:"user"`
 		System    float64   `json:"system"`
 		ExitCodes []int     `json:"exit_codes"`
 	} `json:"results"`
+}
+
+type valueUnit struct {
+	Value float64 `json:"value"`
+}
+
+// run is one timed run.
+type run struct {
+	wall, cpu, memory float64
+	exit              int
+}
+
+// runs gives the runs of an export, whatever its schema.
+func (h *hyperfineExport) runs() []run {
+	var out []run
+
+	for _, r := range h.Results {
+		for _, m := range r.Measurements {
+			out = append(out, run{wall: m.Wall.Value, cpu: m.CPU.Value, memory: m.Memory.Value, exit: m.Exit})
+		}
+
+		for i, t := range r.Times {
+			x := run{wall: t, cpu: r.User + r.System}
+			if i < len(r.ExitCodes) {
+				x.exit = r.ExitCodes[i]
+			}
+
+			out = append(out, x)
+		}
+	}
+
+	return out
 }
 
 // Sample is the runs of one command in one mode on one runner.
@@ -41,7 +81,8 @@ type Sample struct {
 	Mode   string    `json:"mode"`
 	Tool   string    `json:"tool"`
 	Times  []float64 `json:"times"`
-	CPU    []float64 `json:"cpu"` // user + system, seconds, per run
+	CPU    []float64 `json:"cpu"`    // user + system, seconds, per run
+	Memory []float64 `json:"memory"` // peak resident bytes, per run (hyperfine 2)
 	Failed int       `json:"failed"`
 }
 
@@ -54,6 +95,7 @@ type Stats struct {
 	Min    float64 `json:"min"`
 	Max    float64 `json:"max"`
 	CPU    float64 `json:"cpu_median"`
+	Memory float64 `json:"memory_median"`
 	Failed int     `json:"failed"`
 }
 
@@ -150,18 +192,16 @@ func readSamples(in string) ([]*Sample, error) {
 			byKey[key] = s
 		}
 
-		for _, r := range h.Results {
-			for i, t := range r.Times {
-				if i < len(r.ExitCodes) && r.ExitCodes[i] != 0 {
-					s.Failed++
+		for _, r := range h.runs() {
+			if r.exit != 0 {
+				s.Failed++
 
-					continue
-				}
-
-				s.Times = append(s.Times, t)
-				// hyperfine gives user and system time as means of the runs
-				s.CPU = append(s.CPU, r.User+r.System)
+				continue
 			}
+
+			s.Times = append(s.Times, r.wall)
+			s.CPU = append(s.CPU, r.cpu)
+			s.Memory = append(s.Memory, r.memory)
 		}
 
 		return nil
@@ -214,7 +254,11 @@ func stats(s *Sample) Stats {
 	st.P75 = quantile(t, 0.75)
 	st.Min = t[0]
 	st.Max = t[len(t)-1]
+
 	st.CPU = median(s.CPU)
+	if len(s.Memory) > 0 {
+		st.Memory = median(s.Memory)
+	}
 
 	return st
 }
@@ -334,9 +378,9 @@ func markdown(in string, comps []Comparison) string {
 
 	for _, k := range order {
 		fmt.Fprintf(&b, "### %s, %s\n\n", k.pair, k.mode)
-		b.WriteString("| Runner | Command | n | Median | p25–p75 | Min–max | CPU (median) " +
+		b.WriteString("| Runner | Command | n | Median | p25–p75 | Min–max | CPU (median) | Memory (median) " +
 			"| Mole / broom (95% interval) | Verdict |\n")
-		b.WriteString("|---|---|---|---|---|---|---|---|---|\n")
+		b.WriteString("|---|---|---|---|---|---|---|---|---|---|\n")
 
 		verdicts := map[string]bool{}
 
@@ -388,9 +432,9 @@ func writeRows(b *strings.Builder, c Comparison, verdicts map[string]bool) {
 			failed = fmt.Sprintf(" (%d failed)", s.Failed)
 		}
 
-		fmt.Fprintf(b, "| %s | %s | %d%s | %s | %s–%s | %s–%s | %s | %s | %s |\n",
+		fmt.Fprintf(b, "| %s | %s | %d%s | %s | %s–%s | %s–%s | %s | %.0f MB | %s | %s |\n",
 			c.Runner, t, s.N, failed, secs(s.Median), secs(s.P25), secs(s.P75), secs(s.Min), secs(s.Max),
-			secs(s.CPU), ratio, verdict)
+			secs(s.CPU), s.Memory/1e6, ratio, verdict)
 	}
 }
 

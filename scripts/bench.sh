@@ -75,13 +75,15 @@ mkdir -p "$OUT" "$WORK"
 # order reversed every other round. Warm rounds follow one untimed run of
 # each command; a cold round starts each command on an emptied file
 # cache (sudo purge) and, for Mole, without its own cache.
-ROUNDS_WARM=${BENCH_ROUNDS_WARM:-30}
-ROUNDS_COLD=${BENCH_ROUNDS_COLD:-12}
-# Mole's clean takes a minute a run; with administrator rights longer.
-ROUNDS_JUNK_WARM=${BENCH_ROUNDS_JUNK_WARM:-20}
-ROUNDS_JUNK_COLD=${BENCH_ROUNDS_JUNK_COLD:-10}
-ROUNDS_SUDO=${BENCH_ROUNDS_SUDO:-8}
-REPS_MEMORY=${BENCH_REPS_MEMORY:-3}
+ROUNDS_WARM=${BENCH_ROUNDS_WARM:-20}
+ROUNDS_COLD=${BENCH_ROUNDS_COLD:-10}
+# Mole's junk dry run takes four to six minutes a run on this data, and
+# differs from broom's by a factor of about twenty with a spread of a few
+# percent: fewer rounds settle it.
+ROUNDS_JUNK_WARM=${BENCH_ROUNDS_JUNK_WARM:-10}
+ROUNDS_JUNK_COLD=${BENCH_ROUNDS_JUNK_COLD:-5}
+ROUNDS_SUDO=${BENCH_ROUNDS_SUDO:-4}
+REPS_MEMORY=${BENCH_REPS_MEMORY:-2}
 REPS_STARTUP=${BENCH_REPS_STARTUP:-15}
 BROOM_VERSION=${BENCH_BROOM_VERSION:-0.2.0}
 
@@ -233,7 +235,7 @@ timed() {
 		>"$WORK/hyperfine.txt" 2>&1 || { restore; cat "$WORK/hyperfine.txt"; fail "hyperfine failed on $pair $tool"; }
 	restore
 	printf '  %s %s round %s %-10s %s\n' "$pair" "$mode" "$round" "$tool" \
-		"$(/usr/bin/python3 -c 'import json,sys; r=json.load(open(sys.argv[1]))["results"][0]; print("%.3f s, exit %s" % (r["times"][0], r["exit_codes"][0]))' "$dir/$name.json")"
+		"$(/usr/bin/python3 -c 'import json,sys; m=json.load(open(sys.argv[1]))["results"][0]["measurements"][0]; print("%.3f s, exit %s" % (m["time_wall_clock"]["value"], m["exit_code"]))' "$dir/$name.json")"
 }
 
 # rounds <pair> <mode> <n> <tool...>: n rounds, the order of the tools
@@ -321,7 +323,7 @@ say "measuring what each found against the manifest"
 	"Mole uninstall=mole-paths:$F/mole-uninstall-all.txt" \
 	"broom large=broom-json:$F/broom-large.json" \
 	"Mole analyze large files=mole-analyze:$F/mole-analyze.json" \
-	"Mole installer=mole-paths:$F/mole-installer.txt" \
+	"Mole installer=mole-installer:$F/mole-installer.txt" \
 	"broom duplicates=broom-json:$F/broom-dupes.json" ||
 	echo "::warning title=bench::the coverage could not be measured"
 

@@ -334,12 +334,21 @@ func (w *writer) file(r *rand.Rand, s spec, p string, size int64, content string
 		return 0, err
 	}
 
-	age := s.ageMin
-	if s.ageMax > s.ageMin {
-		age += r.IntN(s.ageMax - s.ageMin + 1)
+	// A file with given content (a project's manifest, a lockfile, the
+	// record a package manager keeps of what it installed) is the newest of
+	// its item, as such files are: written last, at the start of the
+	// item's youngest day.
+	t := ref.Add(-time.Duration(s.ageMin) * 24 * time.Hour)
+
+	if content == "" {
+		age := s.ageMin
+		if s.ageMax > s.ageMin {
+			age += r.IntN(s.ageMax - s.ageMin + 1)
+		}
+
+		t = ref.Add(-time.Duration(age)*24*time.Hour - time.Duration(1+r.IntN(86399))*time.Second)
 	}
 
-	t := ref.Add(-time.Duration(age)*24*time.Hour - time.Duration(r.IntN(86400))*time.Second)
 	if t.After(time.Now()) {
 		t = time.Now().Add(-time.Minute)
 	}
