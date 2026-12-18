@@ -1,0 +1,498 @@
+package bench
+
+import (
+	"bufio"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"io/fs"
+	"math"
+	"math/rand/v2"
+	"os"
+	"path/filepath"
+	"slices"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+// The summary: for every pair of commands and every mode (cold, warm), on
+// every runner, the median and spread of each command's wall-clock time,
+// the ratio of the medians with a 95% bootstrap interval, and what that
+// says: one is faster, or there is no measurable difference (the interval
+// holds 1). Then the same across runners: a conclusion holds only if every
+// runner says the same.
+
+// hyperfineExport is the part of hyperfine's --export-json this reads.
+type hyperfineExport struct {
+	Results []struct {
+		Command   string    `json:"command"`
+		Times     []float64 `json:"times"`
+		User      float64   `json:"user"`
+		System    float64   `json:"system"`
+		ExitCodes []int     `json:"exit_codes"`
+	} `json:"results"`
+}
+
+// Sample is the runs of one command in one mode on one runner.
+type Sample struct {
+	Runner string    `json:"runner"`
+	Pair   string    `json:"pair"`
+	Mode   string    `json:"mode"`
+	Tool   string    `json:"tool"`
+	Times  []float64 `json:"times"`
+	CPU    []float64 `json:"cpu"` // user + system, seconds, per run
+	Failed int       `json:"failed"`
+}
+
+// Stats sums up a sample.
+type Stats struct {
+	N      int     `json:"n"`
+	Median float64 `json:"median"`
+	P25    float64 `json:"p25"`
+	P75    float64 `json:"p75"`
+	Min    float64 `json:"min"`
+	Max    float64 `json:"max"`
+	CPU    float64 `json:"cpu_median"`
+	Failed int     `json:"failed"`
+}
+
+// Comparison is one pair in one mode on one runner.
+type Comparison struct {
+	Runner string           `json:"runner"`
+	Pair   string           `json:"pair"`
+	Mode   string           `json:"mode"`
+	Stats  map[string]Stats `json:"stats"`
+	// Ratio is the median of the second tool over the first's, with its
+	// 95% bootstrap interval; Verdict reads it.
+	First, Second string  `json:"-"`
+	Ratio         float64 `json:"ratio"`
+	Low           float64 `json:"ratio_low"`
+	High          float64 `json:"ratio_high"`
+	Verdict       string  `json:"verdict"`
+}
+
+func summaryMain(args []string) error {
+	fl := flag.NewFlagSet("summary", flag.ContinueOnError)
+	in := fl.String("in", "", "folder holding one results folder per runner")
+	out := fl.String("out", "", "where to write summary.md and summary.json")
+
+	if err := fl.Parse(args); err != nil {
+		return err
+	}
+
+	if *in == "" || *out == "" {
+		return errors.New("usage: bench summary --in <dir> --out <dir>")
+	}
+
+	samples, err := readSamples(*in)
+	if err != nil {
+		return err
+	}
+
+	if len(samples) == 0 {
+		return fmt.Errorf("no timings below %s", *in)
+	}
+
+	comps := compare(samples)
+
+	if err := os.MkdirAll(*out, 0o755); err != nil {
+		return err
+	}
+
+	data, err := json.MarshalIndent(map[string]any{"samples": samples, "comparisons": comps}, "", "  ")
+	if err != nil {
+		return err
+	}
+
+	if err := os.WriteFile(filepath.Join(*out, "summary.json"), append(data, '\n'), 0o644); err != nil {
+		return err
+	}
+
+	md := markdown(*in, comps)
+
+	return os.WriteFile(filepath.Join(*out, "summary.md"), []byte(md), 0o644)
+}
+
+// readSamples reads <in>/<runner>/timings/<pair>/<mode>/<round>-<tool>.json.
+func readSamples(in string) ([]*Sample, error) {
+	byKey := map[string]*Sample{}
+
+	err := filepath.WalkDir(in, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(p, ".json") {
+			return err
+		}
+
+		rel, _ := filepath.Rel(in, p)
+		parts := strings.Split(filepath.ToSlash(rel), "/")
+
+		if len(parts) != 5 || parts[1] != "timings" {
+			return nil
+		}
+
+		runner, pair, mode := parts[0], parts[2], parts[3]
+		_, tool, ok := strings.Cut(strings.TrimSuffix(parts[4], ".json"), "-")
+
+		if !ok {
+			return nil
+		}
+
+		var h hyperfineExport
+		if err := readJSON(p, &h); err != nil {
+			return fmt.Errorf("%s: %w", p, err)
+		}
+
+		key := strings.Join([]string{runner, pair, mode, tool}, "\x00")
+		s := byKey[key]
+
+		if s == nil {
+			s = &Sample{Runner: runner, Pair: pair, Mode: mode, Tool: tool}
+			byKey[key] = s
+		}
+
+		for _, r := range h.Results {
+			for i, t := range r.Times {
+				if i < len(r.ExitCodes) && r.ExitCodes[i] != 0 {
+					s.Failed++
+					continue
+				}
+
+				s.Times = append(s.Times, t)
+				// hyperfine gives user and system time as means of the runs
+				s.CPU = append(s.CPU, r.User+r.System)
+			}
+		}
+
+		return nil
+	})
+
+	samples := make([]*Sample, 0, len(byKey))
+	for _, s := range byKey {
+		samples = append(samples, s)
+	}
+
+	sort.Slice(samples, func(i, j int) bool {
+		a, b := samples[i], samples[j]
+		return a.Runner+a.Pair+a.Mode+a.Tool < b.Runner+b.Pair+b.Mode+b.Tool
+	})
+
+	return samples, err
+}
+
+func quantile(sorted []float64, q float64) float64 {
+	if len(sorted) == 0 {
+		return math.NaN()
+	}
+
+	pos := q * float64(len(sorted)-1)
+	lo := int(math.Floor(pos))
+	hi := int(math.Ceil(pos))
+
+	return sorted[lo] + (sorted[hi]-sorted[lo])*(pos-float64(lo))
+}
+
+func median(xs []float64) float64 {
+	s := slices.Clone(xs)
+	slices.Sort(s)
+
+	return quantile(s, 0.5)
+}
+
+func stats(s *Sample) Stats {
+	t := slices.Clone(s.Times)
+	slices.Sort(t)
+
+	st := Stats{N: len(t), Failed: s.Failed}
+	if len(t) == 0 {
+		return st
+	}
+
+	st.Median = quantile(t, 0.5)
+	st.P25 = quantile(t, 0.25)
+	st.P75 = quantile(t, 0.75)
+	st.Min = t[0]
+	st.Max = t[len(t)-1]
+	st.CPU = median(s.CPU)
+
+	return st
+}
+
+// bootstrap gives the 95% interval of median(b)/median(a), from 10,000
+// resamples with a fixed seed, so the summary is the same every time.
+func bootstrap(a, b []float64) (lo, hi float64) {
+	if len(a) == 0 || len(b) == 0 {
+		return math.NaN(), math.NaN()
+	}
+
+	r := rand.New(rand.NewPCG(1, 2)) //nolint:gosec // resampling, not secrets
+	ratios := make([]float64, 10000)
+	ra := make([]float64, len(a))
+	rb := make([]float64, len(b))
+
+	for i := range ratios {
+		for j := range ra {
+			ra[j] = a[r.IntN(len(a))]
+		}
+
+		for j := range rb {
+			rb[j] = b[r.IntN(len(b))]
+		}
+
+		ratios[i] = median(rb) / median(ra)
+	}
+
+	slices.Sort(ratios)
+
+	return quantile(ratios, 0.025), quantile(ratios, 0.975)
+}
+
+// pairs: which tools of a pair are compared, first over second. A pair's
+// folder holds the timings of its tools; the first tool named here is the
+// reference (broom's release).
+var pairOrder = []string{"broom", "mole", "mole-sudo", "broom-main"}
+
+func compare(samples []*Sample) []Comparison {
+	type key struct{ runner, pair, mode string }
+
+	groups := map[key]map[string]*Sample{}
+
+	var keys []key
+
+	for _, s := range samples {
+		k := key{s.Runner, s.Pair, s.Mode}
+		if groups[k] == nil {
+			groups[k] = map[string]*Sample{}
+			keys = append(keys, k)
+		}
+
+		groups[k][s.Tool] = s
+	}
+
+	var comps []Comparison
+
+	for _, k := range keys {
+		g := groups[k]
+		c := Comparison{Runner: k.runner, Pair: k.pair, Mode: k.mode, Stats: map[string]Stats{}}
+
+		for tool, s := range g {
+			c.Stats[tool] = stats(s)
+		}
+
+		a, b := g["broom"], g["mole"]
+		if a != nil && b != nil && len(a.Times) > 0 && len(b.Times) > 0 {
+			c.First, c.Second = "broom", "mole"
+			c.Ratio = median(b.Times) / median(a.Times)
+			c.Low, c.High = bootstrap(a.Times, b.Times)
+
+			switch {
+			case c.Low > 1:
+				c.Verdict = "broom faster"
+			case c.High < 1:
+				c.Verdict = "Mole faster"
+			default:
+				c.Verdict = "no measurable difference"
+			}
+		}
+
+		comps = append(comps, c)
+	}
+
+	return comps
+}
+
+func secs(v float64) string {
+	switch {
+	case math.IsNaN(v):
+		return "–"
+	case v < 1:
+		return fmt.Sprintf("%.0f ms", v*1000)
+	case v < 10:
+		return fmt.Sprintf("%.2f s", v)
+	default:
+		return fmt.Sprintf("%.1f s", v)
+	}
+}
+
+func markdown(in string, comps []Comparison) string {
+	var b strings.Builder
+
+	type pm struct{ pair, mode string }
+
+	var order []pm
+
+	seen := map[pm]bool{}
+
+	for _, c := range comps {
+		k := pm{c.Pair, c.Mode}
+		if !seen[k] {
+			seen[k] = true
+			order = append(order, k)
+		}
+	}
+
+	for _, k := range order {
+		fmt.Fprintf(&b, "### %s, %s\n\n", k.pair, k.mode)
+		b.WriteString("| Runner | Command | n | Median | p25–p75 | Min–max | CPU (median) | Mole / broom (95% interval) | Verdict |\n")
+		b.WriteString("|---|---|---|---|---|---|---|---|---|\n")
+
+		verdicts := map[string]bool{}
+
+		for _, c := range comps {
+			if c.Pair != k.pair || c.Mode != k.mode {
+				continue
+			}
+
+			tools := make([]string, 0, len(c.Stats))
+			for t := range c.Stats {
+				tools = append(tools, t)
+			}
+
+			slices.SortFunc(tools, func(x, y string) int { return slices.Index(pairOrder, x) - slices.Index(pairOrder, y) })
+
+			for i, t := range tools {
+				s := c.Stats[t]
+				ratio, verdict := "", ""
+
+				if i == 0 && c.Verdict != "" {
+					ratio = fmt.Sprintf("%.2f (%.2f–%.2f)", c.Ratio, c.Low, c.High)
+					verdict = c.Verdict
+					verdicts[c.Verdict] = true
+				}
+
+				failed := ""
+				if s.Failed > 0 {
+					failed = fmt.Sprintf(" (%d failed)", s.Failed)
+				}
+
+				fmt.Fprintf(&b, "| %s | %s | %d%s | %s | %s–%s | %s–%s | %s | %s | %s |\n",
+					c.Runner, t, s.N, failed, secs(s.Median), secs(s.P25), secs(s.P75), secs(s.Min), secs(s.Max), secs(s.CPU), ratio, verdict)
+			}
+		}
+
+		switch len(verdicts) {
+		case 0:
+		case 1:
+			for v := range verdicts {
+				fmt.Fprintf(&b, "\nEvery runner: %s.\n\n", v)
+			}
+		default:
+			b.WriteString("\nThe runners do not agree: no conclusion.\n\n")
+		}
+	}
+
+	b.WriteString(extraTables(in))
+
+	return b.String()
+}
+
+// extraTables copies the small tables the script wrote per runner
+// (memory, start-up, install size) into one table each.
+func extraTables(in string) string {
+	var b strings.Builder
+
+	for _, name := range []string{"memory.tsv", "startup.tsv", "sizes.tsv"} {
+		files, _ := filepath.Glob(filepath.Join(in, "*", name))
+		if len(files) == 0 {
+			continue
+		}
+
+		sort.Strings(files)
+		fmt.Fprintf(&b, "### %s\n\n", strings.TrimSuffix(name, ".tsv"))
+
+		header := false
+
+		for _, f := range files {
+			runner := filepath.Base(filepath.Dir(f))
+			rows := medianRows(f)
+
+			for i, row := range rows {
+				if i == 0 {
+					if !header {
+						fmt.Fprintf(&b, "| runner | %s |\n|---|%s\n", strings.Join(row, " | "), strings.Repeat("---|", len(row)))
+						header = true
+					}
+
+					continue
+				}
+
+				fmt.Fprintf(&b, "| %s | %s |\n", runner, strings.Join(row, " | "))
+			}
+		}
+
+		b.WriteString("\n")
+	}
+
+	return b.String()
+}
+
+// medianRows reads a tab-separated table whose first columns name a
+// measurement and whose last columns are numbers, one row per repetition,
+// and gives one row per measurement with the median of every number and
+// the count of repetitions.
+func medianRows(path string) [][]string {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil
+	}
+	defer f.Close()
+
+	var (
+		header []string
+		order  []string
+		groups = map[string][][]float64{}
+		labels = map[string][]string{}
+	)
+
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		cols := strings.Split(sc.Text(), "\t")
+		if header == nil {
+			header = cols
+			continue
+		}
+
+		var lab []string
+
+		var nums []float64
+
+		for _, c := range cols {
+			if v, err := strconv.ParseFloat(c, 64); err == nil && len(lab) > 0 {
+				nums = append(nums, v)
+			} else if len(nums) == 0 {
+				lab = append(lab, c)
+			}
+		}
+
+		k := strings.Join(lab, "\t")
+		if _, ok := groups[k]; !ok {
+			order = append(order, k)
+			labels[k] = lab
+		}
+
+		groups[k] = append(groups[k], nums)
+	}
+
+	rows := [][]string{append(slices.Clone(header), "n")}
+
+	for _, k := range order {
+		row := slices.Clone(labels[k])
+		reps := groups[k]
+
+		for col := range reps[0] {
+			var xs []float64
+
+			for _, r := range reps {
+				if col < len(r) {
+					xs = append(xs, r[col])
+				}
+			}
+
+			row = append(row, strconv.FormatFloat(median(xs), 'f', -1, 64))
+		}
+
+		rows = append(rows, append(row, strconv.Itoa(len(reps))))
+	}
+
+	return rows
+}

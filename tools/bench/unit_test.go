@@ -1,0 +1,201 @@
+package bench
+
+import (
+	"bytes"
+	"encoding/json"
+	"io/fs"
+	"math/rand/v2"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+// Every path of the table is written once: the generator refuses to add
+// to what is there, and two items in one place would be one.
+func TestTableHasNoPathTwice(t *testing.T) {
+	seen := map[string]bool{}
+
+	for _, s := range table() {
+		p := expand(s.path, "/h", "/a")
+		assert.False(t, seen[p], "twice in the table: %s", p)
+		seen[p] = true
+	}
+}
+
+// The names of the files are the same for the same seed.
+func TestShapesAreDeterministic(t *testing.T) {
+	for _, s := range table() {
+		if s.shape == nil {
+			continue
+		}
+
+		a := s.shape(rand.New(rand.NewPCG(7, 1)), 200)
+		b := s.shape(rand.New(rand.NewPCG(7, 1)), 200)
+		assert.Equal(t, a, b, s.kind)
+
+		unique := map[string]bool{}
+		for _, n := range a {
+			unique[n] = true
+		}
+
+		assert.Len(t, unique, len(a), "%s names a file twice", s.kind)
+	}
+}
+
+// A small home: what the manifest says is on disk, copies are equal to
+// their original, and other files of one size differ.
+func TestWriteHomeSmall(t *testing.T) {
+	root := t.TempDir()
+	home, apps := filepath.Join(root, "home"), filepath.Join(root, "Applications")
+	require.NoError(t, os.MkdirAll(home, 0o755))
+	require.NoError(t, os.MkdirAll(apps, 0o755))
+
+	m, err := writeHome(home, apps, DefaultSeed, 0.0005, 0.002, time.Date(2027, 1, 12, 9, 0, 0, 0, time.UTC), false)
+	require.NoError(t, err)
+
+	var files int
+
+	err = filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			files++
+		}
+
+		return err
+	})
+	require.NoError(t, err)
+	assert.Equal(t, m.Files, files)
+
+	read := func(p string) []byte {
+		data, err := os.ReadFile(p)
+		require.NoError(t, err)
+
+		return data
+	}
+
+	var orig string
+
+	for _, it := range m.Items {
+		if it.Group != "duplicate" {
+			continue
+		}
+
+		if it.Kind == "original" {
+			orig = it.Path
+			continue
+		}
+
+		assert.True(t, bytes.Equal(read(orig), read(it.Path)), "%s is not a copy of %s", it.Path, orig)
+	}
+
+	a := filepath.Join(home, "Movies/holiday-2025.mov")
+	b := filepath.Join(home, "Downloads/ubuntu-24.04.1-live-server-arm64.iso")
+	assert.False(t, bytes.Equal(read(a)[:64], read(b)[:64]))
+
+	info, err := os.Stat(a)
+	require.NoError(t, err)
+	assert.WithinDuration(t, time.Date(2027, 1, 12, 0, 0, 0, 0, time.UTC).Add(-500*24*time.Hour), info.ModTime(), 25*time.Hour)
+
+	_, err = writeHome(home, apps, DefaultSeed, 0.0005, 0.002, time.Now(), false)
+	require.Error(t, err, "the second time, the items are there and it refuses")
+}
+
+func TestMoleLines(t *testing.T) {
+	for _, c := range []struct {
+		format, line, path string
+		size               int64
+	}{
+		{"mole-list", "/Users/runner/Library/Caches/GeoServices  # 57.9MB", "/Users/runner/Library/Caches/GeoServices", 57_900_000},
+		{"mole-list", "/Users/runner/Library/Caches/Yarn  # 0B", "/Users/runner/Library/Caches/Yarn", 0},
+		{"mole-list", "/Users/runner/Library/Caches/x  # size unknown, 3 items", "/Users/runner/Library/Caches/x", -1},
+		{"mole-dry", "✓ [DRY RUN] ~/Projects/shop-web/node_modules, 260.3MB", "/Users/runner/Projects/shop-web/node_modules", 260_300_000},
+		{"mole-paths", "  ✓ ~/Library/Caches/com.lumensoft.LumenNotes · 40.1MB", "/Users/runner/Library/Caches/com.lumensoft.LumenNotes", 40_100_000},
+		{"mole-paths", "  ✓ /Applications/Lumen Notes.app, 180.2MB", "/Applications/Lumen Notes.app", 180_200_000},
+		{"mole-paths", "  ● Quarry-3.2.dmg   180.0MB | Downloads", "", 0},
+	} {
+		p, size, ok := moleLine(c.format, c.line, "/Users/runner")
+		if c.path == "" {
+			assert.False(t, ok && strings.HasPrefix(p, "/"), c.line)
+			continue
+		}
+
+		assert.True(t, ok, c.line)
+		assert.Equal(t, c.path, p, c.line)
+		assert.Equal(t, c.size, size, c.line)
+	}
+}
+
+func TestCover(t *testing.T) {
+	root := t.TempDir()
+	write := func(rel string, n int) {
+		p := filepath.Join(root, rel)
+		require.NoError(t, os.MkdirAll(filepath.Dir(p), 0o755))
+		require.NoError(t, os.WriteFile(p, make([]byte, n), 0o644))
+	}
+
+	write("a/x/1", 10000)
+	write("a/y/2", 10000)
+	write("b/3", 10000)
+
+	m := &Manifest{Items: []Item{{Kind: "a", Path: filepath.Join(root, "a")}, {Kind: "b", Path: filepath.Join(root, "b")}}}
+	above := &Listing{Label: "above", Paths: map[string]int64{root: 1}}
+	part := &Listing{Label: "part", Paths: map[string]int64{filepath.Join(root, "a/x"): 1, "/elsewhere": 5}}
+
+	c, err := cover(m, []*Listing{above, part})
+	require.NoError(t, err)
+
+	a, b := c.Items[0], c.Items[1]
+	assert.Equal(t, a.Allocated, a.Covered["above"])
+	assert.Equal(t, b.Allocated, b.Covered["above"])
+	assert.Equal(t, a.Allocated/2, a.Covered["part"])
+	assert.Zero(t, b.Covered["part"])
+	assert.Equal(t, 1, c.Outside["part"].Entries)
+	assert.Equal(t, int64(5), c.Outside["part"].Bytes)
+}
+
+func TestVerdicts(t *testing.T) {
+	fast := []float64{1.0, 1.1, 0.9, 1.05, 0.95, 1.0, 1.02, 0.98}
+	slow := []float64{2.0, 2.2, 1.9, 2.1, 2.05, 1.95, 2.0, 2.02}
+	noisy := []float64{0.5, 1.6, 1.0, 0.7, 1.4, 0.9, 1.2, 0.8}
+
+	comps := compare([]*Sample{
+		{Runner: "r", Pair: "p", Mode: "warm", Tool: "broom", Times: fast},
+		{Runner: "r", Pair: "p", Mode: "warm", Tool: "mole", Times: slow},
+		{Runner: "r", Pair: "q", Mode: "warm", Tool: "broom", Times: slow},
+		{Runner: "r", Pair: "q", Mode: "warm", Tool: "mole", Times: fast},
+		{Runner: "r", Pair: "s", Mode: "warm", Tool: "broom", Times: fast},
+		{Runner: "r", Pair: "s", Mode: "warm", Tool: "mole", Times: noisy},
+	})
+
+	verdicts := map[string]string{}
+	for _, c := range comps {
+		verdicts[c.Pair] = c.Verdict
+	}
+
+	assert.Equal(t, map[string]string{"p": "broom faster", "q": "Mole faster", "s": "no measurable difference"}, verdicts)
+}
+
+func TestReadSamples(t *testing.T) {
+	in := t.TempDir()
+	dir := filepath.Join(in, "runner-1", "timings", "junk", "warm")
+	require.NoError(t, os.MkdirAll(dir, 0o755))
+
+	for name, v := range map[string]float64{"01-broom": 1.5, "02-broom": 2.5, "01-mole": 40} {
+		data, err := json.Marshal(map[string]any{"results": []map[string]any{
+			{"command": name, "times": []float64{v}, "user": 0.5, "system": 0.25, "exit_codes": []int{0}},
+		}})
+		require.NoError(t, err)
+		require.NoError(t, os.WriteFile(filepath.Join(dir, name+".json"), data, 0o644))
+	}
+
+	s, err := readSamples(in)
+	require.NoError(t, err)
+	require.Len(t, s, 2)
+	assert.Equal(t, "broom", s[0].Tool)
+	assert.ElementsMatch(t, []float64{1.5, 2.5}, s[0].Times)
+	assert.Equal(t, []float64{0.75, 0.75}, s[0].CPU)
+}

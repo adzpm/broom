@@ -1,63 +1,120 @@
 name: bench
 
-# TEMPORARY probe while the benchmark is written: learns what a hosted
-# runner gives (disk, cores, Mole's behaviour without a terminal).
+# The benchmark next to Mole (docs/BENCHMARKS.md): scripts/bench.sh on
+# separate GitHub-hosted macOS runners at once, each a fresh virtual machine
+# with the same image; then one summary of all of them.
+#
+# Started by hand only (Actions > bench > Run workflow, or
+# `gh workflow run bench.yml`): it is no check of a pull request or a push,
+# and takes two to three hours of each runner. A fork runs it the same way.
+#
+# Mole and hyperfine come from Homebrew and broom from its tap, as a user
+# installs them; the commit's own broom is built too and timed as
+# broom-main. The raw results of each runner and the summary are kept as
+# artifacts of the run for 90 days.
 on:
+  # TEMPORARY, while the pull request is open: runs on pushes to its branch.
   push:
     branches: [ adzpm/benchmarks-vs-mole-macos ]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner image label"
+        default: macos-26
+      rounds_warm:
+        description: "Warm rounds (artifacts, disk usage)"
+        default: "30"
+      rounds_cold:
+        description: "Cold rounds (artifacts, disk usage)"
+        default: "12"
+      rounds_junk_warm:
+        description: "Warm rounds of the junk scan"
+        default: "20"
+      rounds_junk_cold:
+        description: "Cold rounds of the junk scan"
+        default: "10"
 
 permissions:
   contents: read
 
 jobs:
-  probe:
-    runs-on: macos-26
-    timeout-minutes: 30
+  bench:
+    name: bench (runner ${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ 1, 2, 3 ]
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 300
     steps:
-      - name: Probe
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: "1"
-          HOMEBREW_NO_INSTALL_CLEANUP: "1"
-          HOMEBREW_NO_ANALYTICS: "1"
-          HOMEBREW_NO_ENV_HINTS: "1"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      # The tools of the benchmark (test binaries, as tools/e2etty is), and
+      # broom as on this commit.
+      - name: Build
         run: |
-          set -x
-          sw_vers; uname -m; sysctl -n hw.ncpu hw.memsize machdep.cpu.brand_string; echo "$ImageOS $ImageVersion"
-          df -h / /System/Volumes/Data
-          ls -la /Applications | head -40; touch /Applications/probe-x && echo apps-writable && rm /Applications/probe-x
-          ls ~ ~/Library ~/Library/Caches | head -80
-          du -sh ~/Library/Caches ~/Library/Application\ Support ~/Library/Logs 2>/dev/null
-          time brew install mole hyperfine
-          brew info mole | head -5; mo --version; hyperfine --version
-          du -sh "$(brew --prefix mole)" "$(brew --cellar mole)"; find "$(brew --cellar mole)" -type f | wc -l
-          time brew install --cask adzpm/tap/broom
-          broom --version; ls -la "$(command -v broom)"; du -sh "$(brew --prefix)/Caskroom/broom"
-          mkdir -p "$RUNNER_TEMP/nosudo"; printf '#!/bin/sh\nexit 1\n' > "$RUNNER_TEMP/nosudo/sudo"; chmod +x "$RUNNER_TEMP/nosudo/sudo"
-          time (PATH="$RUNNER_TEMP/nosudo:$PATH" mo clean --dry-run > "$RUNNER_TEMP/mo-clean-user.txt" 2>&1); echo rc=$?
-          cat "$RUNNER_TEMP/mo-clean-user.txt" | tail -80
-          cp ~/.config/mole/clean-list.txt "$RUNNER_TEMP/clean-list-user.txt"; head -60 "$RUNNER_TEMP/clean-list-user.txt"
-          time (mo clean --dry-run > "$RUNNER_TEMP/mo-clean-sudo.txt" 2>&1); echo rc=$?
-          tail -60 "$RUNNER_TEMP/mo-clean-sudo.txt"; wc -l ~/.config/mole/clean-list.txt
-          grep -c . ~/.config/mole/clean-list.txt; grep "===" ~/.config/mole/clean-list.txt
-          time (broom scan --json > "$RUNNER_TEMP/broom-junk.json"); echo rc=$?; head -c 3000 "$RUNNER_TEMP/broom-junk.json"
-          time (broom scan > /dev/null)
-          mkdir -p ~/Projects/demo/node_modules/x && echo '{}' > ~/Projects/demo/package.json && echo 1 > ~/Projects/demo/node_modules/x/a.js
-          touch -t 202501010000 ~/Projects/demo/node_modules/x/a.js ~/Projects/demo/node_modules/x ~/Projects/demo/node_modules
-          time (mo purge --dry-run 2>&1 | tail -30)
-          time (broom scan --module artifacts 2>&1 | tail -20)
-          time (mo analyze --json ~ > "$RUNNER_TEMP/mo-analyze.json"); head -c 2000 "$RUNNER_TEMP/mo-analyze.json"
-          time (mo analyze --json ~ > /dev/null)
-          ls -la ~/.cache/mole || true; du -sh ~/.cache/mole || true
-          time (broom scan --module diskusage --json --path ~ > "$RUNNER_TEMP/broom-du.json"); head -c 2000 "$RUNNER_TEMP/broom-du.json"
-          time (mo uninstall --list > "$RUNNER_TEMP/mo-apps.json"); head -c 1500 "$RUNNER_TEMP/mo-apps.json"
-          time (broom scan --module uninstall --json > "$RUNNER_TEMP/broom-un.json"); head -c 1500 "$RUNNER_TEMP/broom-un.json"
-          time (mo installer --dry-run 2>&1 | tail -20)
-          /usr/bin/time -l broom scan --module diskusage --json --path ~ 2>&1 >/dev/null | egrep "real|maximum resident"
-          /usr/bin/time -l mo analyze --json ~ 2>&1 >/dev/null | egrep "real|maximum resident"
-          ls ~/.config/mole ~/Library/Logs/mole || true
+          go test -c -o "$RUNNER_TEMP/bench" ./tools/bench
+          go test -c -o "$RUNNER_TEMP/e2etty" ./tools/e2etty
+          go build -o "$RUNNER_TEMP/broom-main" ./cmd/broom
+
+      # The script refuses to run anywhere but on a GitHub-hosted macOS
+      # runner, and without this variable.
+      - name: Benchmark
+        timeout-minutes: 280
+        env:
+          BROOM_BENCH: on-a-disposable-runner
+          BENCH_OUT: ${{ runner.temp }}/results/runner-${{ matrix.runner }}
+          BENCH_ROUNDS_WARM: ${{ inputs.rounds_warm || '2' }}
+          BENCH_ROUNDS_COLD: ${{ inputs.rounds_cold || '2' }}
+          BENCH_ROUNDS_JUNK_WARM: ${{ inputs.rounds_junk_warm || '2' }}
+          BENCH_ROUNDS_JUNK_COLD: ${{ inputs.rounds_junk_cold || '1' }}
+          BENCH_ROUNDS_SUDO: ${{ inputs.rounds_junk_cold || '1' }}
+          BENCH_REPS_MEMORY: ${{ inputs.rounds_warm && '3' || '1' }}
+          BENCH_REPS_STARTUP: ${{ inputs.rounds_warm && '15' || '3' }}
+        run: scripts/bench.sh "$RUNNER_TEMP/bench" "$RUNNER_TEMP/e2etty" "$RUNNER_TEMP/broom-main"
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: probe
-          path: ${{ runner.temp }}/*.t*
-          retention-days: 3
+          name: bench-runner-${{ matrix.runner }}
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+
+  summary:
+    needs: bench
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bench-runner-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/results
+
+      - name: Summary
+        run: |
+          go test -c -o "$RUNNER_TEMP/bench" ./tools/bench
+          "$RUNNER_TEMP/bench" summary --in "$RUNNER_TEMP/results" --out "$RUNNER_TEMP/summary"
+          cat "$RUNNER_TEMP/summary/summary.md" >>"$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-summary
+          path: ${{ runner.temp }}/summary
+          retention-days: 90
