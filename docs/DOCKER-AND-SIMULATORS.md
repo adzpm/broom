@@ -244,19 +244,26 @@ refused before a connection is made.
     cleaner showing less than it frees is the safe way round, and such
     an image says in its details that more than its size may be freed
     there.
-  - An image built on one that was pulled (`busybox` above) is the
-    exception: the pulled image's `Size` counts more than its layers,
+  - An image built on one that was pulled (`busybox` above) is
+    different: the pulled image's `Size` counts more than its layers,
     and is above its child's. broom then shows the listing's figure,
     which counts the parent's layers, and the details say that less
-    may be freed. An entry says one of the two, never both.
+    may be freed. An entry says one of the two, never both. This is
+    the bottom image of every chain the legacy builder makes on a
+    pulled base (its first step, on `FROM <base>`): once it is
+    dangling, its size counts the base's layers, which stay, so the
+    larger the base, the more it overstates.
   - The test `TestOnADaemonAnImageGoesAloneAndIsSizedAsWhatGoes`
     (`internal/docker/daemon_test.go`) builds such a chain on the
     runner of the Linux check job (classic store) and checks, level by
     level, that broom's removal leaves the parent, that the parent is
     then listed as dangling, and that the size shown is what went. It
-    runs only where `BROOM_DAEMON_TEST=hosted-runner` and
-    `GITHUB_ACTIONS=true` are set, names what it builds
-    `broom-daemon-test/…`, and removes only those, by name.
+    runs only where `BROOM_DAEMON_TEST=hosted-runner`,
+    `GITHUB_ACTIONS=true`, `RUNNER_ENVIRONMENT=github-hosted` and
+    `RUNNER_OS=Linux` are set, and skips everywhere else; asked for
+    that way, it fails when there is no `docker` command or no daemon
+    answers. It names what it builds `broom-daemon-test/…`, and
+    removes only those, by name.
 
 Never a prune of images, containers, volumes or the system, never
 `force`.

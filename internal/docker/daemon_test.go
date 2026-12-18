@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"errors"
 	"io"
+	"maps"
 	"net"
 	"os"
 	"os/exec"
@@ -38,13 +39,16 @@ const (
 // not say what a removal frees) is what the daemon's disk usage says
 // went, on the classic store.
 func TestOnADaemonAnImageGoesAloneAndIsSizedAsWhatGoes(t *testing.T) {
-	if os.Getenv(daemonTestEnv) != daemonTestValue || os.Getenv("GITHUB_ACTIONS") != "true" {
-		t.Skipf("only on a hosted runner, where the workflow sets %s=%s", daemonTestEnv, daemonTestValue)
+	if !daemonTestAsked(os.Getenv) {
+		t.Skipf("only on a GitHub-hosted Linux runner, where the workflow sets %s=%s", daemonTestEnv,
+			daemonTestValue)
 	}
 
+	// Asked for, the test does not go quiet: no docker, or no daemon,
+	// fails it.
 	cli, err := exec.LookPath("docker")
 	if err != nil {
-		t.Skip("no docker command")
+		t.Fatal("asked for, but there is no docker command")
 	}
 
 	// System sends only to a socket in the temporary directory from a
@@ -55,7 +59,7 @@ func TestOnADaemonAnImageGoesAloneAndIsSizedAsWhatGoes(t *testing.T) {
 
 	err = c.speaks(ctx)
 	if err != nil {
-		t.Skipf("no daemon answers at %s: %v", daemonSocket, err)
+		t.Fatalf("asked for, but no daemon answers at %s: %v", daemonSocket, err)
 	}
 
 	// Sizes are what goes on the classic store, the runner's own. On the
@@ -105,6 +109,35 @@ func TestOnADaemonAnImageGoesAloneAndIsSizedAsWhatGoes(t *testing.T) {
 		if level > 0 {
 			_, err = c.look(ctx, chain[level-1])
 			assert.NoError(t, err, "the removal of level %d left the one it is built on", level+1)
+		}
+	}
+}
+
+// daemonTestAsked reports whether the workflow asked for the test
+// against a daemon, on the runner it is meant for: the variable only
+// the workflow sets, and a GitHub-hosted Linux runner, as GitHub names
+// it. A tool that runs workflows elsewhere sets GITHUB_ACTIONS and may
+// hand on a daemon of its machine, but it is no hosted runner.
+func daemonTestAsked(getenv func(string) string) bool {
+	return getenv(daemonTestEnv) == daemonTestValue && getenv("GITHUB_ACTIONS") == "true" &&
+		getenv("RUNNER_ENVIRONMENT") == "github-hosted" && getenv("RUNNER_OS") == "Linux"
+}
+
+// The test against a daemon is asked for by all four variables, and by
+// nothing less.
+func TestTheDaemonTestIsAskedForOnAHostedLinuxRunnerOnly(t *testing.T) {
+	all := map[string]string{
+		daemonTestEnv: daemonTestValue, "GITHUB_ACTIONS": "true",
+		"RUNNER_ENVIRONMENT": "github-hosted", "RUNNER_OS": "Linux",
+	}
+
+	assert.True(t, daemonTestAsked(func(k string) string { return all[k] }))
+
+	for key := range all {
+		for _, value := range []string{"", "self-hosted", "macOS", "false", "yes"} {
+			env := maps.Clone(all)
+			env[key] = value
+			assert.False(t, daemonTestAsked(func(k string) string { return env[k] }), "%s=%q", key, value)
 		}
 	}
 }
