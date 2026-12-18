@@ -32,7 +32,13 @@ What counts as a leftover of an application:
 
 What could be another application's as well is listed with the reason,
 cannot be ticked, and stays. So does everything an application left while
-another copy of it is installed anywhere Spotlight knows.
+another copy of it is installed anywhere Spotlight knows and is still on
+disk. Spotlight can list a copy for a while after it was deleted (with
+`rm`, or by another uninstaller); such a copy keeps nothing. A copy that
+is there but cannot be read still counts. A copy on a disk that is not
+connected is not known (Spotlight answers for the disks that are): what
+the application left goes to the Trash with it, and `broom undo` brings
+it back.
 
 What it refuses, with the reason on screen:
 
