@@ -13,6 +13,7 @@ import (
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/fsscan/fsscantest"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
@@ -1001,6 +1002,27 @@ func TestLeftoversThatCannotBeReadInFull(t *testing.T) {
 	roots = groupApp([]core.Finding{bundle, prefs}, r.rules, p)
 	require.Len(t, roots, 1)
 	assert.Equal(t, "partly readable", roots[0].Badge, "what keeps the application says so")
+}
+
+// A leftover of root's (one a command run with sudo made) cannot be
+// moved to the Trash: its row says so and cannot be ticked, instead of
+// being ticked and refused. The scan is made to see the test's folders
+// as another user's.
+func TestAnotherUsersLeftover(t *testing.T) {
+	e := envtest.New(t)
+
+	editor(t, e)
+	leave(t, e, "Caches/com.example.editor")
+	fsscantest.AsAnotherUser(t)
+
+	r := scan(t, e, &fake{})
+
+	leftover := r.find("Caches/com.example.editor")
+	assert.Equal(t, core.AccessHeld, leftover.Access)
+
+	n := leaf(&leftover, item{path: leftover.Path, state: stateGoes, ruleID: leftover.RuleID})
+	assert.True(t, n.Disabled)
+	assert.Equal(t, "another user's", n.Badge)
 }
 
 func TestScanReportsProgress(t *testing.T) {

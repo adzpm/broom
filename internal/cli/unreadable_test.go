@@ -157,7 +157,7 @@ func TestAnEntryHeldByAnotherUser(t *testing.T) {
 	// folder (unlink: EACCES, and the folder cannot be made writable).
 	refused := fmt.Errorf("%w: %w", safedelete.ErrIncomplete, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, unix.EACCES))
 	assert.Equal(t, "another user's", whyFor(held, refused))
-	assert.Empty(t, reason.Hint(held, refused), "Full Disk Access does not change who owns a folder")
+	assert.Zero(t, reason.Refused(held, refused), "Full Disk Access does not change who owns a folder")
 
 	// Held back by the scan and partly readable: both are said.
 	backed := held
@@ -167,10 +167,11 @@ func TestAnEntryHeldByAnotherUser(t *testing.T) {
 	partly := held
 	partly.Access = core.AccessPartial
 	assert.Equal(t, "partly readable", whyFor(partly, refused))
-	assert.Equal(t, core.PermissionsHint, reason.Hint(partly, refused), "nor opens what permissions closed")
+	assert.Equal(t, core.RefusedByPermissions, reason.Refused(partly, refused), "nor opens what permissions closed")
 
 	protected := fmt.Errorf("%w: %w", safedelete.ErrIncomplete, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, unix.EPERM))
-	assert.Equal(t, core.FullDiskAccessHint, reason.Hint(partly, protected), "it opens what privacy protection closed")
+	assert.Equal(t, core.FullDiskAccessHint, reason.Refused(partly, protected).Hint(),
+		"it opens what privacy protection closed")
 }
 
 // The scan and the command line with an entry that holds another

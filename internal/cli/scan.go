@@ -369,7 +369,7 @@ func remark(f core.Finding, rule core.Rule) string {
 		}
 
 		return "  [" + i18n.T("cli.scan.held_back") + "]"
-	case f.Access == core.AccessPartial, f.Access == core.AccessHeld:
+	case f.Access == core.AccessPartial, f.Access == core.AccessHeld, f.Access == core.AccessLocked:
 		return "  [" + access(f) + "]"
 	default:
 		return ""

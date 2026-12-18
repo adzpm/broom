@@ -186,6 +186,8 @@ partly_left.one = "{count} post gick bara att läsa delvis, så en vanlig clean 
 partly_left.other = "{count} poster gick bara att läsa delvis, så en vanlig clean lämnar dem: ange deras regler med --rule för att ta bort det som går att läsa."
 held_left.one = "{count} post innehåller en annan användares mapp, så en vanlig clean lämnar den: ange dess regel med --rule för att ta bort det som är ditt."
 held_left.other = "{count} poster innehåller andra användares mappar, så en vanlig clean lämnar dem: ange deras regler med --rule för att ta bort det som är ditt."
+locked_left.one = "{count} post innehåller något som är låst i Finder, så en vanlig clean lämnar den: lås upp det (Visa info), eller ange dess regel med --rule för att ta bort resten."
+locked_left.other = "{count} poster innehåller något som är låst i Finder, så en vanlig clean lämnar dem: lås upp det (Visa info), eller ange deras regler med --rule för att ta bort resten."
 leave_alone = "lämna"
 would_trash = "till korgen"
 would_remove = "ta bort"
@@ -467,6 +469,7 @@ in_use = "används"
 check_first = "kolla först"
 partly_readable = "delvis läsbar"
 held = "annan ägare"
+locked = "låst"
 stays = "stannar"
 hard_link = "hårdlänk"
 tags_differ = "taggar skiljer"
@@ -723,13 +726,15 @@ maybe_open_err = "listan över öppna filer är inte tillgänglig, så den kan v
 
 [data.hint]
 full_disk_access = "Ingen åtkomst. Ge din terminal Full skivtillgång i Systeminställningar > Integritet och säkerhet och sök sedan igen."
-permissions = "Stängt av filbehörigheter, inte av macOS integritetsskydd: Full Disk Access skulle inte öppna det."
+permissions = "Stängt av filbehörigheter, inte av macOS integritetsskydd: Full skivtillgång skulle inte öppna det."
+both = "Ingen åtkomst. Ge din terminal Full skivtillgång i Systeminställningar > Integritet och säkerhet och sök sedan igen. En del är stängd av filbehörigheter, som Full skivtillgång inte skulle öppna."
 
 [data.note]
 partly_read_item = "En del kunde inte läsas; storleken är en nedre gräns. {hint}"
 partly_read = "En del av det här objektet kunde inte läsas; dess storlek är en nedre gräns. {hint}"
 macos_service = "En macOS-tjänst håller den här cachen och körs alltid. Den är inte vald åt dig."
 held = "En mapp här ägs av en annan användare (root, om ett kommando som körts med sudo skapade den), så broom kan inte ta bort det som finns i den. Den är inte vald åt dig."
+locked = "Den, eller något i den, är låst (Finder: Visa info, Låst), så broom kan inte ta bort den helt: den låser inte upp det du har låst. Den är inte vald åt dig."
 maybe_running = "ett program som kanske körs"
 no_process_list = "Listan över program som körs är inte tillgänglig, så det här objektet är inte valt åt dig."
 unattributed = "Den här mappen är inte uppkallad efter ett program, så broom kan inte avgöra om den bara innehåller en cache. Kontrollera vad det är innan du väljer den."

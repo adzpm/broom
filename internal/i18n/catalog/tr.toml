@@ -185,6 +185,8 @@ partly_left.one = "{count} öğe yalnızca kısmen okunabildi, bu yüzden düz b
 partly_left.other = "{count} öğe yalnızca kısmen okunabildi, bu yüzden düz bir clean onları bırakır: okunabilen kısımları kaldırmak için kurallarını --rule ile belirtin."
 held_left.one = "{count} öğe başka bir kullanıcının klasörünü içeriyor, bu yüzden düz bir clean onu bırakır: size ait olanı kaldırmak için kuralını --rule ile belirtin."
 held_left.other = "{count} öğe başka kullanıcıların klasörlerini içeriyor, bu yüzden düz bir clean onları bırakır: size ait olanları kaldırmak için kurallarını --rule ile belirtin."
+locked_left.one = "{count} öğe Finder'da kilitli bir şey içeriyor, bu yüzden düz bir clean onu bırakır: kilidi açın (Bilgi Ver) ya da kalanını kaldırmak için kuralını --rule ile belirtin."
+locked_left.other = "{count} öğe Finder'da kilitli bir şey içeriyor, bu yüzden düz bir clean onları bırakır: kilidi açın (Bilgi Ver) ya da kalanını kaldırmak için kurallarını --rule ile belirtin."
 leave_alone = "dokunulmaz"
 would_trash = "çöpe taşınır"
 would_remove = "kaldırılırdı"
@@ -466,6 +468,7 @@ in_use = "kullanımda"
 check_first = "önce bakın"
 partly_readable = "kısmen okunur"
 held = "başka kullanıcı"
+locked = "kilitli"
 stays = "kalır"
 hard_link = "sabit bağlantı"
 tags_differ = "etiketler farklı"
@@ -722,12 +725,14 @@ maybe_open_err = "açık dosyaların listesi alınamıyor, bu yüzden açık ola
 
 [data.hint]
 full_disk_access = "Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam Disk Erişimi verin, sonra yeniden tarayın."
-permissions = "macOS gizlilik koruması değil, dosya izinleri kapatıyor: Full Disk Access bunu açmaz."
+permissions = "macOS gizlilik koruması değil, dosya izinleri kapatıyor: Tam Disk Erişimi bunu açmaz."
+both = "Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam Disk Erişimi verin, sonra yeniden tarayın. Bir kısmını dosya izinleri kapatıyor; Tam Disk Erişimi onu açmaz."
 
 [data.note]
 partly_read = "Bu öğenin bir kısmı okunamadı; boyutu alt sınırdır. {hint}"
 macos_service = "Bir macOS hizmeti bu önbelleği tutuyor ve her zaman çalışıyor. Sizin için seçilmedi."
 held = "Buradaki bir klasör başka bir kullanıcıya ait (sudo ile çalıştırılan bir komut oluşturduysa root'a), bu yüzden broom içindekileri kaldıramaz. Sizin için seçilmedi."
+locked = "Bu öğe ya da içindeki bir şey kilitli (Finder: Bilgi Ver, Kilitli), bu yüzden broom onu tamamen kaldıramaz: kilitlediğinizi açmaz. Sizin için seçilmedi."
 maybe_running = "çalışıyor olabilecek bir uygulama"
 no_process_list = "Çalışan uygulamaların listesi alınamıyor, bu yüzden bu öğe sizin için seçilmedi."
 unattributed = "Bu klasör bir uygulamanın adını taşımıyor, bu yüzden broom içinde yalnızca önbellek olup olmadığını bilemez. Seçmeden önce ne olduğuna bakın."

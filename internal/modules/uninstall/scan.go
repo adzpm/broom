@@ -105,7 +105,7 @@ func (it item) finding(ctx context.Context, links *fsscan.Links) (core.Finding, 
 	f.Stamp = stamp
 	f.Size = usage.Bytes
 	f.Files = usage.Entries
-	f.Access = usage.Access()
+	f.Access, f.Refused = usage.TrashAccess(), usage.Refused()
 
 	if f.Access == core.AccessPartial {
 		f.Note += " Part of it could not be read; its size is a lower bound. " + usage.Hint()

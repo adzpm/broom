@@ -186,6 +186,8 @@ partly_left.one = "{count} item só pôde ser lido em parte, então um clean sim
 partly_left.other = "{count} itens só puderam ser lidos em parte, então um clean simples os deixa: indique as regras deles com --rule para remover o que pode ser lido."
 held_left.one = "{count} item contém uma pasta de outro usuário, então um clean simples o deixa: indique a regra dele com --rule para remover o que é seu."
 held_left.other = "{count} itens contêm pastas de outro usuário, então um clean simples os deixa: indique as regras deles com --rule para remover o que é seu."
+locked_left.one = "{count} item contém algo bloqueado no Finder, então um clean simples o deixa: desbloqueie (Obter Informações) ou indique a regra dele com --rule para remover o resto."
+locked_left.other = "{count} itens contêm algo bloqueado no Finder, então um clean simples os deixa: desbloqueie (Obter Informações) ou indique as regras deles com --rule para remover o resto."
 leave_alone = "não mexer"
 would_trash = "iria p/ Lixo"
 would_remove = "seria removido"
@@ -467,6 +469,7 @@ in_use = "em uso"
 check_first = "confira antes"
 partly_readable = "legível em parte"
 held = "de outro usuário"
+locked = "bloqueado"
 stays = "fica"
 hard_link = "link físico"
 tags_differ = "tags diferem"
@@ -723,13 +726,15 @@ maybe_open_err = "a lista de arquivos abertos não está disponível, então ele
 
 [data.hint]
 full_disk_access = "Sem acesso. Conceda Acesso Total ao Disco ao seu terminal em Ajustes do Sistema > Privacidade e Segurança e verifique de novo."
-permissions = "Fechado pelas permissões de arquivo, não pela proteção de privacidade do macOS: o Full Disk Access não o abriria."
+permissions = "Fechado pelas permissões de arquivo, não pela proteção de privacidade do macOS: o Acesso Total ao Disco não o abriria."
+both = "Sem acesso. Conceda Acesso Total ao Disco ao seu terminal em Ajustes do Sistema > Privacidade e Segurança e verifique de novo. Uma parte está fechada pelas permissões de arquivo, que o Acesso Total ao Disco não abriria."
 
 [data.note]
 partly_read_item = "Parte dele não pôde ser lida; o tamanho é um mínimo. {hint}"
 partly_read = "Parte deste item não pôde ser lida; o tamanho é um mínimo. {hint}"
 macos_service = "Um serviço do macOS mantém este cache e está sempre em execução. Não é marcado por você."
 held = "Uma pasta aqui pertence a outro usuário (root, se um comando executado com sudo a criou), então o broom não pode remover o que ela contém. Não é marcado por você."
+locked = "Ele, ou algo dentro dele, está bloqueado (Finder: Obter Informações, Bloqueado), então o broom não pode removê-lo por inteiro: ele não desbloqueia o que você bloqueou. Não é marcado por você."
 maybe_running = "um aplicativo que pode estar aberto"
 no_process_list = "A lista de aplicativos abertos não está disponível, então este item não é marcado por você."
 unattributed = "Esta pasta não tem o nome de um aplicativo, então o broom não sabe se ela contém só cache. Confira o que é antes de marcá-la."

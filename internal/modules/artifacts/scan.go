@@ -68,8 +68,10 @@ type Artifact struct {
 // result is what a scan found.
 type result struct {
 	artifacts []Artifact
-	// denied are folders the scan was not allowed to read.
-	denied []string
+	// denied are folders the scan was not allowed to read, and refused
+	// what refused each.
+	denied  []string
+	refused map[string]core.Refusals
 	// warnings are what the scan says besides its findings.
 	warnings []string
 	// unsearched are the folders to search that were not searched.
@@ -87,17 +89,17 @@ func (r result) findings() []core.Finding {
 	}
 
 	for _, dir := range r.denied {
-		out = append(out, deniedFinding(r.env, dir))
+		out = append(out, deniedFinding(r.env, dir, r.refused[dir]))
 	}
 
 	return out
 }
 
-func deniedFinding(e env.Env, dir string) core.Finding {
+func deniedFinding(e env.Env, dir string, refused core.Refusals) core.Finding {
 	return core.Finding{
 		Module: ModuleID, RuleID: RuleBuild, Path: dir, Name: e.Tilde(dir),
 		Risk: core.RiskCaution, Disposal: core.DisposalTrash,
-		Access: core.AccessNone, Note: core.FullDiskAccessHint,
+		Access: core.AccessNone, Note: refused.Hint(), Refused: refused,
 	}
 }
 
@@ -148,6 +150,7 @@ type scanner struct {
 	mu         sync.Mutex
 	candidates []candidate
 	denied     []string
+	refused    map[string]core.Refusals
 	// latest holds, for every folder walked, when a file directly in it
 	// last changed (zero when none did).
 	latest     map[string]time.Time
@@ -175,7 +178,7 @@ func scan(ctx context.Context, e env.Env, cfg config.Config, probes Probes, emit
 	s := &scanner{
 		ctx: ctx, env: e, cfg: cfg, emit: emit, dev: devOf(&home),
 		sem:    make(chan struct{}, min(maxWorkers, runtime.NumCPU())),
-		latest: make(map[string]time.Time),
+		latest: make(map[string]time.Time), refused: make(map[string]core.Refusals),
 	}
 
 	res.unsearched = s.walkAll()
@@ -206,6 +209,7 @@ func scan(ctx context.Context, e env.Env, cfg config.Config, probes Probes, emit
 	})
 
 	res.denied = slices.Compact(slices.Sorted(slices.Values(s.denied)))
+	res.refused = s.refused
 
 	for i := range res.artifacts {
 		res.artifacts[i].Finding.Note = res.artifacts[i].note(e)
@@ -303,6 +307,7 @@ func (s *scanner) read(dir string) ([]os.DirEntry, listing) {
 	if err != nil && fsscan.Denied(err) {
 		s.mu.Lock()
 		s.denied = append(s.denied, dir)
+		s.refused[dir] |= core.RefusalOf(err)
 		s.mu.Unlock()
 	}
 
@@ -600,7 +605,8 @@ func (s *scanner) artifacts(found []candidate) []Artifact {
 	for _, c := range found {
 		f := core.Finding{
 			Module: ModuleID, RuleID: c.kind.Rule, Path: c.path, Size: c.usage.Bytes, Files: c.usage.Entries,
-			Risk: core.RiskCaution, Disposal: core.DisposalTrash, Access: c.usage.Access(), Stamp: c.stamp,
+			Risk: core.RiskCaution, Disposal: core.DisposalTrash, Access: c.usage.TrashAccess(), Stamp: c.stamp,
+			Refused: c.usage.Refused(),
 		}
 
 		out = append(out, Artifact{

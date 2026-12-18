@@ -65,6 +65,13 @@ const (
 	// a partly readable finding, it may be selected, and is never
 	// selected for the user.
 	AccessHeld Access = "held"
+	// AccessLocked means the scan read everything, and something in it
+	// (or the entry itself) is locked: Finder's Get Info, Locked, or a
+	// flag of the system that keeps it in place. Nothing removes or
+	// moves it until it is unlocked, and broom does not unlock what the
+	// user locked. Like a partly readable finding, it may be selected,
+	// and is never selected for the user.
+	AccessLocked Access = "locked"
 )
 
 // FullDiskAccessHint is shown next to a finding that macOS privacy
@@ -77,15 +84,68 @@ const FullDiskAccessHint = "No access. Grant Full Disk Access to your terminal i
 const PermissionsHint = "Closed by file permissions, not by macOS privacy protection: " +
 	"Full Disk Access would not open it."
 
+// BothHints are both hints, for an entry that refusals of both kinds
+// kept from being read in full: Full Disk Access, and that it would
+// not open the part file permissions closed.
+const BothHints = FullDiskAccessHint + " " +
+	"Part of it is closed by file permissions, which Full Disk Access would not open."
+
 // AccessHint is the hint for a refusal: Full Disk Access lifts what
 // macOS privacy protection refused (EPERM), and not what file
 // permissions refused (EACCES).
 func AccessHint(err error) string {
+	return RefusalOf(err).Hint()
+}
+
+// Refusals are the kinds of refusal the scan met in an entry.
+type Refusals uint8
+
+const (
+	// RefusedByPrivacy is macOS privacy protection (EPERM), which Full
+	// Disk Access lifts.
+	RefusedByPrivacy Refusals = 1 << iota
+	// RefusedByPermissions is file permissions (EACCES), which it does
+	// not lift.
+	RefusedByPermissions
+)
+
+// RefusalOf is the kind of a refusal: anything but EACCES is taken
+// for privacy protection, as before the two were told apart.
+func RefusalOf(err error) Refusals {
 	if errors.Is(err, syscall.EACCES) {
-		return PermissionsHint
+		return RefusedByPermissions
 	}
 
-	return FullDiskAccessHint
+	return RefusedByPrivacy
+}
+
+// Hint is what to say of the refusals: one hint, both, or the Full
+// Disk Access hint when none is known.
+func (r Refusals) Hint() string {
+	switch {
+	case r&RefusedByPrivacy != 0 && r&RefusedByPermissions != 0:
+		return BothHints
+	case r == RefusedByPermissions:
+		return PermissionsHint
+	default:
+		return FullDiskAccessHint
+	}
+}
+
+// Hints are the hints of the refusals, one a line, Full Disk Access
+// first.
+func (r Refusals) Hints() []string {
+	var out []string
+
+	if r&RefusedByPrivacy != 0 {
+		out = append(out, FullDiskAccessHint)
+	}
+
+	if r&RefusedByPermissions != 0 {
+		out = append(out, PermissionsHint)
+	}
+
+	return out
 }
 
 // Root is a directory a rule is allowed to touch.
@@ -388,6 +448,9 @@ type Finding struct {
 	Disposal Disposal
 	// Access tells how much of the entry was readable.
 	Access Access
+	// Refused are the kinds of refusal the scan met in the entry, when
+	// it could not read all of it.
+	Refused Refusals
 	// RunningApp is the name of a running application that owns the data,
 	// or empty.
 	RunningApp string

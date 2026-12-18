@@ -477,7 +477,7 @@ func TestUnreadableLocations(t *testing.T) {
 		require.Len(t, blocked, 1, rule)
 		assert.Equal(t, dir, blocked[0].Path)
 		assert.Equal(t, core.AccessNone, blocked[0].Access)
-		assert.Equal(t, core.FullDiskAccessHint, blocked[0].Note)
+		assert.Equal(t, core.PermissionsHint, blocked[0].Note, "closed here by its permissions (EACCES)")
 		assert.False(t, blocked[0].Selectable())
 		assert.False(t, blocked[0].Preselected())
 	}
@@ -542,6 +542,12 @@ func TestAccessOfAnEntry(t *testing.T) {
 		{fsscan.Usage{Entries: 3, Held: 1, TopHeld: true}, core.DisposalTrash, core.AccessHeld, noteHeld},
 		{fsscan.Usage{Entries: 1, TopHeld: true}, core.DisposalTrash, core.AccessHeld, noteHeld},
 		{fsscan.Usage{Entries: 1, TopHeld: true}, core.DisposalPermanent, core.AccessFull, ""},
+		{fsscan.Usage{Entries: 3, Locked: 1}, core.DisposalPermanent, core.AccessLocked, noteLocked},
+		{fsscan.Usage{Entries: 3, Locked: 1}, core.DisposalTrash, core.AccessFull, ""},
+		{fsscan.Usage{Entries: 3, Locked: 1, TopLocked: true}, core.DisposalTrash, core.AccessLocked, noteLocked},
+		{fsscan.Usage{Entries: 3, Locked: 1, Held: 1}, core.DisposalPermanent, core.AccessHeld, noteHeld},
+		{fsscan.Usage{Entries: 3, Denied: 2, Guarded: 1}, core.DisposalPermanent, core.AccessPartial,
+			core.BothHints},
 		{fsscan.Usage{Entries: 3, Held: 1, Denied: 1}, core.DisposalPermanent, core.AccessPartial,
 			core.PermissionsHint},
 		{fsscan.Usage{Entries: 3, Denied: 1, Guarded: 1}, core.DisposalPermanent, core.AccessPartial,

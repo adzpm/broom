@@ -327,6 +327,8 @@ func access(f core.Finding) string {
 		return i18n.T("cli.scan.partly_readable")
 	case core.AccessHeld:
 		return i18n.Text(reason.MarkHeld)
+	case core.AccessLocked:
+		return i18n.Text(reason.MarkLocked)
 	case core.AccessFull:
 		return ""
 	default:

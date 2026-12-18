@@ -59,8 +59,9 @@ func For(f core.Finding, err error) string {
 
 // Mark is the mark in the list (in English) of an entry that err
 // stopped because of what the scan already knew of it, or "": the
-// system refused an entry the scan could read only in part, or one
-// that holds another user's folder (see For).
+// system refused an entry the scan could read only in part, one that
+// holds another user's folder, or one that holds something locked (see
+// For).
 func Mark(f core.Finding, err error) string {
 	if !errors.Is(err, safedelete.ErrNoAccess) || errors.Is(err, safedelete.ErrUnchecked) {
 		return ""
@@ -71,6 +72,8 @@ func Mark(f core.Finding, err error) string {
 		return MarkPartlyReadable
 	case core.AccessHeld:
 		return MarkHeld
+	case core.AccessLocked:
+		return MarkLocked
 	case core.AccessFull, core.AccessNone:
 		return ""
 	default:
@@ -82,46 +85,37 @@ func Mark(f core.Finding, err error) string {
 const (
 	MarkPartlyReadable = "partly readable"
 	MarkHeld           = "another user's"
+	MarkLocked         = "locked"
 )
 
-// Hint is what to say after err stopped the entry, in English (a
-// core hint), or "": Full Disk Access lifts a refusal by macOS privacy
-// protection (EPERM), and not one by file permissions (EACCES). Of an
-// entry that holds another user's folder its mark says all there is:
-// nothing lifts that but its owner.
-func Hint(f core.Finding, err error) string {
-	if !errors.Is(err, safedelete.ErrNoAccess) || f.Access == core.AccessHeld {
-		return ""
+// Refused is what refused the entry that err stopped, for its hint:
+// Full Disk Access lifts a refusal by macOS privacy protection (EPERM),
+// and not one by file permissions (EACCES). Of an entry the scan could
+// read only in part, every kind it met counts, not only the one that
+// stopped the removal first. Of an entry that holds another user's
+// folder, or something locked, its mark says all there is: Full Disk
+// Access lifts neither.
+func Refused(f core.Finding, err error) core.Refusals {
+	switch {
+	case !errors.Is(err, safedelete.ErrNoAccess), f.Access == core.AccessHeld, f.Access == core.AccessLocked:
+		return 0
+	case f.Access == core.AccessPartial && f.Refused != 0:
+		return f.Refused
+	default:
+		return core.RefusalOf(err)
 	}
-
-	return core.AccessHint(err)
 }
 
-// Hints are the distinct hints for the results, Full Disk Access
-// first.
+// Hints are the distinct hints for the results, one a line, Full Disk
+// Access first.
 func Hints(results []safedelete.Result) []string {
-	var fda, permissions bool
+	var all core.Refusals
 
 	for _, r := range results {
-		switch Hint(r.Item.Finding, r.Err) {
-		case core.FullDiskAccessHint:
-			fda = true
-		case core.PermissionsHint:
-			permissions = true
-		}
+		all |= Refused(r.Item.Finding, r.Err)
 	}
 
-	var out []string
-
-	if fda {
-		out = append(out, core.FullDiskAccessHint)
-	}
-
-	if permissions {
-		out = append(out, core.PermissionsHint)
-	}
-
-	return out
+	return all.Hints()
 }
 
 func explainEngine(err error) (string, bool) {
@@ -129,6 +123,7 @@ func explainEngine(err error) (string, bool) {
 		is   error
 		text string
 	}{
+		{safedelete.ErrLocked, i18n.Text("locked")},
 		{safedelete.ErrNoAccess, i18n.T("engine.no_access")},
 		{safedelete.ErrCrossDevice, i18n.T("engine.cross_device")},
 		{safedelete.ErrSymlinkInPath, i18n.T("engine.symlink")},

@@ -31,9 +31,10 @@ With `--rule` it takes exactly those rules, caution ones included. Data of
 running applications is skipped unless `--include-running` is given.
 Entries a scan holds back on its own (caches of macOS services, folders it
 cannot attribute to an application) are never taken from the command line.
-An entry the scan could read only in part (`partly readable`), or that
+An entry the scan could read only in part (`partly readable`), that
 holds another user's folder (`another user's`: one of root's that a
-command run with `sudo` left), cannot go whole: `clean` takes it only
+command run with `sudo` left), or that holds something locked in Finder
+(`locked`), cannot go whole: `clean` takes it only
 when its rule is named with `--rule` (or the entry with `--path`, for the
 rules taken by path), and then reports it as failed and exits with an
 error. `scan` and a plain `clean` say how many of each a plain clean
@@ -81,8 +82,12 @@ In `broom scan --json`, `access` tells how much of an entry broom could
 read and may remove: `full`; `partial`, part of it could not be read
 (`partly readable`); `none`, it could not be read at all (`no access`);
 `held`, it holds a folder of another user's that broom may not empty, or
-is one and goes to the Trash (`another user's`). Only `full` is ever
-`selected`.
+is one and goes to the Trash (`another user's`); `locked`, it holds
+something locked in Finder, or is locked and goes to the Trash
+(`locked`; a locked file by itself too). Whether broom may empty a
+folder of another user's, the system says, access control lists and
+groups included: a list that lets you add entries and not delete them
+does not count. Only `full` is ever `selected`.
 
 `broom updates` is the one command that can go online, and only with
 `--check`: it then asks the Sparkle feed each application names and

@@ -120,7 +120,7 @@ func (e *Engine) checkMove(t *target) error {
 	switch {
 	case locked(&t.st):
 		return fmt.Errorf("%w: it is locked (Finder: Get Info, Locked)", ErrNotMovable)
-	case locked(&parent):
+	case lockedFolder(&parent):
 		return fmt.Errorf("%w: its folder is locked (Finder: Get Info, Locked)", ErrNotMovable)
 	case e.env.UID == 0:
 		return nil

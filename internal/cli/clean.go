@@ -498,6 +498,10 @@ func leftLines(s session, findings []core.Finding, rules map[string]core.Rule) s
 		lines = append(lines, i18n.N("cli.clean.held_left", n))
 	}
 
+	if n := left(s, findings, rules, core.AccessLocked); n > 0 {
+		lines = append(lines, i18n.N("cli.clean.locked_left", n))
+	}
+
 	return strings.Join(lines, "\n")
 }
 

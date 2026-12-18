@@ -10,7 +10,7 @@
   Başarısız  1 öğe
     ~/Library/Caches/Google/Chrome/Profile 1 · erişim yok
 
-  macOS gizlilik koruması değil, dosya izinleri kapatıyor: Full Disk Access
+  macOS gizlilik koruması değil, dosya izinleri kapatıyor: Tam Disk Erişimi
   bunu açmaz.
 
   Boşaltılan alan tahminidir. Günlük: ~/Library/Logs/broom/removals.jsonl

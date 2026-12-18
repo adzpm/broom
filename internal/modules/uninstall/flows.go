@@ -265,11 +265,38 @@ func leaf(f *core.Finding, it item) *ui.Node {
 		n.Disabled, n.Badge, n.Tone = true, "stays", ui.ToneMuted
 	case f.Access == core.AccessPartial:
 		// Everything goes to the Trash, and a move to the Trash refuses
-		// a folder it cannot look through in full.
+		// a folder it cannot look through in full,
 		n.Disabled, n.Badge, n.Tone = true, "partly readable", ui.ToneWarn
+	case f.Access == core.AccessHeld:
+		// another user's folder,
+		n.Disabled, n.Badge, n.Tone = true, "another user's", ui.ToneWarn
+	case f.Access == core.AccessLocked:
+		// and what is locked.
+		n.Disabled, n.Badge, n.Tone = true, "locked", ui.ToneWarn
 	}
 
 	return n
+}
+
+// bundleBlock is what keeps an application's own bundle where it is,
+// for the row of the application, or "".
+func bundleBlock(f *core.Finding, it item) string {
+	switch {
+	case it.state == stateInUse:
+		return "running: quit it first"
+	case it.state == stateAdmin:
+		return "needs admin rights"
+	case it.state == stateKept:
+		return it.stays
+	case f.Access == core.AccessPartial:
+		return "partly readable"
+	case f.Access == core.AccessHeld:
+		return "another user's"
+	case f.Access == core.AccessLocked:
+		return "locked"
+	default:
+		return ""
+	}
 }
 
 // groupApp arranges the findings of one application: the application
@@ -289,15 +316,8 @@ func groupApp(findings []core.Finding, rules map[string]core.Rule, p plan) []*ui
 		it := states[f.Path]
 		n := leaf(f, it)
 
-		switch {
-		case it.bundle && it.state == stateInUse:
-			blocked = "running: quit it first"
-		case it.bundle && it.state == stateAdmin:
-			blocked = "needs admin rights"
-		case it.bundle && it.state == stateKept:
-			blocked = it.stays
-		case it.bundle && f.Access == core.AccessPartial:
-			blocked = "partly readable"
+		if it.bundle {
+			blocked = cmp.Or(bundleBlock(f, it), blocked)
 		}
 
 		if f.RuleID == adminID {
