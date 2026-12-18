@@ -1,0 +1,82 @@
+name: flaky
+
+# TEMPORARY: runs the tests this pull request changed many times, with
+# the race detector. Removed before the pull request merges.
+on:
+  pull_request:
+
+concurrency:
+  group: flaky-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # TestAFewAtATimeAndEachOnce (and the proxy test), with -race, while
+  # the other packages are tested at the same time.
+  updates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Runs
+        run: |
+          go test -count=1 -run XXX ./... >/dev/null
+          (go test -count=2 $(go list ./... | grep -v /modules/updates) >/dev/null 2>&1 || true) &
+          go test -race -count=50 -v -run '^(TestAFewAtATimeAndEachOnce|TestTheProxySeesTheSameUserAgent)$' ./internal/modules/updates/ > out.txt 2>&1 || true
+          wait
+          for t in TestAFewAtATimeAndEachOnce TestTheProxySeesTheSameUserAgent; do
+            echo "$t: passed $(grep -c -- "^--- PASS: $t " out.txt), failed $(grep -c -- "^--- FAIL: $t " out.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          echo "data races: $(grep -c 'WARNING: DATA RACE' out.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
+          grep -B2 -A30 -E -- '--- FAIL|DATA RACE' out.txt | head -200 || true
+          ! grep -q -E -- '^--- FAIL|WARNING: DATA RACE' out.txt
+
+  # Every test of the packages whose disk image tests moved onto the
+  # helper, with -race, the rest of the suite as load.
+  volumes:
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      PKGS: ./internal/modules/diskusage ./internal/env/envtest ./internal/safedelete ./internal/modules/artifacts ./internal/modules/large ./internal/modules/updates
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Runs
+        run: |
+          go test -race -count=1 -run XXX ./... >/dev/null
+          (go test -count=1 -timeout 30m $(go list ./... | grep -v -E '/diskusage$|/envtest$|/safedelete$|/artifacts$|/large$|/updates$') >/dev/null 2>&1 || true) &
+          go test -race -count=6 -v -timeout 40m $PKGS > out.txt 2>&1 || true
+          wait
+          {
+            echo "| test | passed | failed |"
+            echo "|---|---|---|"
+            for t in $(grep -oE -- '^--- (PASS|FAIL): Test[A-Za-z0-9_]+' out.txt | awk '{print $3}' | sort -u); do
+              echo "| $t | $(grep -c -- "^--- PASS: $t " out.txt) | $(grep -c -- "^--- FAIL: $t " out.txt) |"
+            done
+            echo
+            echo "data races: $(grep -c 'WARNING: DATA RACE' out.txt)"
+            echo "test volumes left mounted: $(/sbin/mount | grep -c '/T/Test' || true)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          grep -E '^(ok|FAIL|---)\s' out.txt | grep -v -- '--- PASS' | head -40 || true
+          grep -B2 -A30 -E -- '^--- FAIL|DATA RACE' out.txt | head -300 || true
+          /sbin/mount | grep '/T/Test' || true
+          ! grep -q -E -- '^--- FAIL|WARNING: DATA RACE|^FAIL' out.txt
