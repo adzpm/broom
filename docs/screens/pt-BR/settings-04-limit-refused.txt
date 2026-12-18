@@ -11,7 +11,7 @@
     Arquivos antigos: pelo menos   10 MB
     Duplicatas: pelo menos         1,0 MB
     Exclusões                      0 caminho
-    Regras                         88 de 88 ativadas
+    Regras                         89 de 89 ativadas
 
   arquivos com pelo menos este tamanho são grandes. Padrão: 100 MB. Tamanhos
   como 100MB ou 1.5GB, idades como 1y, 18m (meses), 6w ou 90d.

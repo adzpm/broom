@@ -11,7 +11,7 @@
     Archivos antiguos: al menos        10 MB
     Duplicados: al menos               1,0 MB
     Exclusiones                        0 rutas
-    Reglas                             88 de 88 activadas
+    Reglas                             89 de 89 activadas
 
   Automática se mueve en un terminal, salvo que Reducir movimiento esté
   activado en los ajustes de Accesibilidad de macOS. BROOM_REDUCED_MOTION=1

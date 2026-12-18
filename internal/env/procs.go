@@ -314,6 +314,23 @@ func (s Snapshot) Owner(dirName string) string {
 	return ""
 }
 
+// Process returns the name of the running process of that id, when
+// there is one: its application's name, its bundle identifier, or the
+// name of its executable.
+func (s Snapshot) Process(pid int) (string, bool) {
+	if pid <= 0 {
+		return "", false
+	}
+
+	for _, p := range s.procs {
+		if p.PID == pid {
+			return displayName(p), true
+		}
+	}
+
+	return "", false
+}
+
 func displayName(p Proc) string {
 	if p.Name != "" {
 		return p.Name

@@ -6,8 +6,9 @@
   Une règle désactivée n'est jamais analysée et rien de ce qui en relève n'est
   supprimé. Désactiver une règle n'ajoute que de la protection.
 
-  ◼ ▾ Nettoyage des fichiers inutiles                              67 éléments
+  ◼ ▾ Nettoyage des fichiers inutiles                              68 éléments
   ◼     Caches des applications
+  ◼     Caches des applications Electron
   ◼     Journaux des applications
   ◼     Rapports d'incident et de diagnostic
   ◼     Caches de ~/.cache
@@ -18,7 +19,6 @@
   ◼     Cache de Chrome
   ◼     Historique de Chrome
   ◼     Cookies de Chrome
-  ◼     Sessions de Chrome
 
    space  oui/non   enter  déplier   esc  retour   ?  aide
 

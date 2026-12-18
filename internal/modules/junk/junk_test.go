@@ -203,8 +203,12 @@ func TestEveryRuleCanActOnWhatItFinds(t *testing.T) {
 	}
 
 	// An installer is Apple's by its bundle identifier; Ollama's folder
-	// is listed only.
+	// is listed only; an Electron application's caches are taken only
+	// in a Chromium profile, and VS Code's only in its data folder.
 	installerApp(t, e, "Install macOS Entry.app")
+	chromiumProfile(t, e.HomePath("Library", "Application Support", "entry"))
+	chromiumProfile(t, e.HomePath("Library", "Application Support", "entry", "Partitions", "entry"))
+	envtest.Mkdir(t, e.HomePath("Library", "Application Support", "entry", "User"))
 	envtest.Write(t, e.HomePath(".ollama", "models", "blobs", "x"), 4096)
 
 	findings := run(t, e, config.Config{})

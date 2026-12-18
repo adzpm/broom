@@ -123,9 +123,10 @@ func TestEveryRuleSaysWhoOwnsItsEntries(t *testing.T) {
 		"a rule names its owners (Apps), names its entries after them (OwnerByName), or is listed above with the reason")
 
 	// The rules whose entries are named after the application they
-	// belong to: the folders of caches and logs, and what a removed
-	// application left behind.
-	assert.ElementsMatch(t, []string{"user-caches", "user-logs", "uninstall-orphans"}, byName)
+	// belong to: the folders of caches and logs, what a removed
+	// application left behind, and the caches of an Electron
+	// application, by its data folder (core.Rule.OwnerFolder).
+	assert.ElementsMatch(t, []string{"user-caches", "user-logs", "uninstall-orphans", "electron-caches"}, byName)
 
 	// And the application the uninstaller found is named by its rule.
 	var owner []core.App

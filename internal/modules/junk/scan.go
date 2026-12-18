@@ -295,7 +295,7 @@ func (c candidate) judge(ctx context.Context, f *core.Finding, running env.Snaps
 		f.Note = noteMacOSService
 	case f.RunningApp != "":
 	case blind && (len(c.spec.Apps) > 0 || c.spec.OwnerByName):
-		f.RunningApp = "an application that may be running"
+		f.RunningApp = maybeRunning
 		f.Note = "The list of running applications is unavailable, so this entry is not selected for you."
 	case c.spec.knownOwnersOnly && !bundleID.MatchString(base):
 		f.Risk = core.RiskCaution
@@ -336,6 +336,10 @@ func measureEntry(ctx context.Context, path string, links *fsscan.Links) (fsscan
 
 	return usage, err
 }
+
+// maybeRunning names the owner of an entry that may be in use by an
+// application broom cannot name.
+const maybeRunning = "an application that may be running"
 
 // Notes of what keeps an entry from being selected for the user.
 const (
@@ -412,16 +416,22 @@ func (c candidate) owner(running env.Snapshot) string {
 		return name
 	}
 
+	if c.spec.HeldBy != nil {
+		if name := c.spec.HeldBy(c.path, running.Process); name != "" {
+			return name
+		}
+	}
+
 	if !c.spec.OwnerByName {
 		return ""
 	}
 
-	base := filepath.Base(c.path)
-	if c.spec.ID == "user-caches" && (strings.HasPrefix(base, systemPrefix) || slices.Contains(systemCaches, base)) {
+	name := c.spec.OwnerName(c.path)
+	if c.spec.ID == "user-caches" && (strings.HasPrefix(name, systemPrefix) || slices.Contains(systemCaches, name)) {
 		return systemOwner
 	}
 
-	return running.Owner(base)
+	return running.Owner(name)
 }
 
 // candidates lists the entries a rule finds right now.
@@ -429,7 +439,12 @@ func (s *spec) candidates(e env.Env, all []spec) []candidate {
 	var out []candidate
 
 	if s.list != nil {
-		return s.list(s)
+		out = s.list(s)
+		if s.catchAll {
+			out = slices.DeleteFunc(out, func(c candidate) bool { return claimed(c.path, s, all) })
+		}
+
+		return out
 	}
 
 	for _, t := range s.targets {

@@ -338,6 +338,8 @@ type Rule struct {
     Roots         []Root    // the ONLY directories the rule may touch
     Apps          []App     // owners, to detect a running application
     OwnerByName   bool      // entries are named after their owner (caches, logs)
+    OwnerFolder   func(path string) string  // optional: the folder on the way that carries the owner's name
+    HeldBy        func(path string, process func(pid int) (string, bool)) string  // optional: a process the disk says holds it
     Guard         func(ctx, Finding) error  // optional last check before the engine acts
 }
 
@@ -345,6 +347,7 @@ type Root struct {
     Path      string    // absolute and clean
     AllowSelf bool      // the root directory itself may go
     Entries   []string  // what may go below it; empty means anything
+    Scattered bool      // only the Entries get emptied, not the root (Application Support)
 }
 
 type Finding struct {
@@ -404,7 +407,11 @@ A module that keeps something in place of what it removes (the duplicate
 finder keeps one copy) must make sure that what it keeps is not something
 another module removes. The registry hands the duplicate finder the roots
 of every other module's rules (`registry/dupes.go`), and it never searches
-them, nor the Trash, caches, logs and temporary folders.
+them, nor the Trash, caches, logs and temporary folders. A root marked
+`Scattered` (`~/Library/Application Support`, where the junk module takes
+the caches of Electron applications and nothing else) is not handed over
+as a whole: `Root.Emptied` lists the folders on disk that match its
+`Entries`, and those are what the duplicate finder leaves alone.
 
 How to fill a finding:
 
@@ -440,7 +447,16 @@ How to fill a finding:
 - Who owns an entry is the rule's to say: `Rule.Apps` names the owners,
   and `Rule.OwnerByName` says that the entries of the rule are named
   after theirs (a folder in `~/Library/Caches` is, and so is a leftover
-  of a removed application). A rule whose entries belong to an
+  of a removed application). When the entry lies inside the folder that
+  carries the name, `Rule.OwnerFolder` says which folder that is: the
+  caches of an Electron application lie in its data folder
+  (`~/Library/Application Support/Slack/Code Cache` is Slack's), and
+  `Rule.OwnerName` gives the name the scan and the flow both ask about.
+  `Rule.HeldBy` tells from the disk, whatever the names, which running
+  process holds an entry: the junk module reads Chromium's `SingletonLock`
+  in an Electron application's data folder, a link to `<host>-<pid>`,
+  and the flow asks the same function again before its confirmation.
+  A rule whose entries belong to an
   application declares one of the two; `TestEveryRuleSaysWhoOwnsItsEntries`
   (`internal/registry`) lists the rules that have neither, and a new rule
   has to be put on that list on purpose. The flow asks again

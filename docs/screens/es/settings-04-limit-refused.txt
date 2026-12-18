@@ -11,7 +11,7 @@
     Archivos antiguos: al menos        10 MB
     Duplicados: al menos               1,0 MB
     Exclusiones                        0 rutas
-    Reglas                             88 de 88 activadas
+    Reglas                             89 de 89 activadas
 
   los archivos de al menos este tamaño son grandes. Predeterminado: 100 MB.
   Tamaños como 100MB o 1.5GB, edades como 1y, 18m (meses), 6w o 90d.

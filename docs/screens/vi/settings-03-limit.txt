@@ -11,7 +11,7 @@
     Tệp cũ: tối thiểu                       10 MB
     Bản trùng: tối thiểu                    1,0 MB
     Loại trừ                                0 đường dẫn
-    Quy tắc                                 88/88 đang bật
+    Quy tắc                                 89/89 đang bật
 
   tệp từ dung lượng này trở lên là tệp lớn. Mặc định: 100 MB. Dung lượng như
   100MB hoặc 1.5GB, tuổi như 1y, 18m (tháng), 6w hoặc 90d.

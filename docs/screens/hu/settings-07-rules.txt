@@ -6,8 +6,9 @@
   A kikapcsolt szabályt a broom soha nem ellenőrzi, és semmit sem töröl
   általa. Egy szabály kikapcsolása csak védelmet ad.
 
-  ◼ ▾ Szemét eltakarítása                                              67 elem
+  ◼ ▾ Szemét eltakarítása                                              68 elem
   ◼     Alkalmazások gyorsítótárai
+  ◼     Electron-alkalmazások gyorsítótárai
   ◼     Alkalmazásnaplók
   ◼     Összeomlási és diagnosztikai jelentések
   ◼     Gyorsítótárak a ~/.cache mappában
@@ -18,7 +19,6 @@
   ◼     Chrome gyorsítótár
   ◼     Chrome előzmények
   ◼     Chrome sütik
-  ◼     Chrome munkamenetek
 
    space  be/ki   enter  kibontás   esc  vissza   ?  súgó
 

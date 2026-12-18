@@ -72,3 +72,26 @@ func TestDuplicateFinderNeverSearchesWhatOtherModulesSweep(t *testing.T) {
 	require.Len(t, findings, 1)
 	assert.Equal(t, spare, findings[0].Path)
 }
+
+// The caches of Electron applications lie in ~/Library/Application
+// Support, next to what the applications cannot rebuild. The caches
+// get emptied, and the duplicate finder never searches them; the
+// folder around them does not, and a folder chosen there is searched
+// (or refused for a reason of its own).
+func TestTheDuplicateFinderSkipsTheCachesInApplicationSupportOnly(t *testing.T) {
+	e := envtest.New(t)
+
+	support := e.HomePath("Library", "Application Support")
+	slack := filepath.Join(support, "Slack")
+
+	for _, f := range []string{"Preferences", "Network Persistent State", "Code Cache/js/x", "Cache/Cache_Data/y"} {
+		envtest.Write(t, filepath.Join(slack, filepath.FromSlash(f)), 4096)
+	}
+
+	roots := swept(e)
+
+	assert.Contains(t, roots, filepath.Join(slack, "Code Cache"))
+	assert.Contains(t, roots, filepath.Join(slack, "Cache", "Cache_Data"))
+	assert.NotContains(t, roots, support)
+	assert.NotContains(t, roots, slack)
+}

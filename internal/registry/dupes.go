@@ -54,7 +54,7 @@ func roots(e env.Env, of func(core.Rule) bool) []string {
 			}
 
 			for _, root := range rule.Roots {
-				folders = append(folders, root.Path)
+				folders = append(folders, root.Emptied()...)
 			}
 		}
 	}

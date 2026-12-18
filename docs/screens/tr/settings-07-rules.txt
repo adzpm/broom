@@ -6,8 +6,9 @@
   Kapalı bir kural hiç taranmaz ve altındaki hiçbir şey kaldırılmaz. Bir
   kuralı kapatmak yalnızca koruma ekler.
 
-  ◼ ▾ Artık temizliği                                                   67 öğe
+  ◼ ▾ Artık temizliği                                                   68 öğe
   ◼     Uygulama önbellekleri
+  ◼     Electron uygulaması önbellekleri
   ◼     Uygulama günlükleri
   ◼     Çökme ve tanılama raporları
   ◼     ~/.cache içindeki önbellekler
@@ -18,7 +19,6 @@
   ◼     Chrome önbelleği
   ◼     Chrome geçmişi
   ◼     Chrome çerezleri
-  ◼     Chrome oturumları
 
    space  açık/kapalı   enter  genişlet   esc  geri   ?  yardım
 

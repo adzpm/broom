@@ -6,8 +6,9 @@
   Quy tắc đang tắt không bao giờ được quét và không có gì dưới nó bị xóa. Tắt
   một quy tắc chỉ thêm sự bảo vệ.
 
-  ◼ ▾ Dọn rác                                                           67 mục
+  ◼ ▾ Dọn rác                                                           68 mục
   ◼     Bộ nhớ đệm ứng dụng
+  ◼     Bộ nhớ đệm của ứng dụng Electron
   ◼     Nhật ký ứng dụng
   ◼     Báo cáo sự cố và chẩn đoán
   ◼     Bộ nhớ đệm trong ~/.cache
@@ -18,7 +19,6 @@
   ◼     Bộ nhớ đệm Chrome
   ◼     Lịch sử Chrome
   ◼     Cookie Chrome
-  ◼     Phiên Chrome
 
    space  bật/tắt   enter  mở rộng   esc  quay lại   ?  trợ giúp
 
