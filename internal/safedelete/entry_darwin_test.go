@@ -143,3 +143,15 @@ func TestALockedFileStaysAsLocked(t *testing.T) {
 	assert.FileExists(t, file)
 	assert.NoFileExists(t, filepath.Join(dir, "free"))
 }
+
+// sunlnk (SF_NOUNLINK) keeps an entry itself in place and not what a
+// folder holds: /Applications carries it, and its applications move.
+func TestSunlnkPinsTheEntryNotWhatItHolds(t *testing.T) {
+	st := unix.Stat_t{Flags: unix.SF_NOUNLINK}
+	assert.True(t, locked(&st))
+	assert.False(t, lockedFolder(&st))
+
+	st.Flags = unix.UF_IMMUTABLE
+	assert.True(t, locked(&st))
+	assert.True(t, lockedFolder(&st))
+}

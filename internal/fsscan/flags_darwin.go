@@ -7,8 +7,10 @@ import (
 )
 
 // lockFlags are the file flags that keep an entry in place: the
-// "Locked" box in Finder's Get Info sets the first. The engine knows
-// the same ones (internal/safedelete).
+// "Locked" box in Finder's Get Info sets the first. SF_NOUNLINK
+// (sunlnk) keeps the entry itself, not what a folder holds; an entry
+// that carries it cannot go whole either. The engine knows the same
+// ones (internal/safedelete: pinFlags).
 const lockFlags = unix.UF_IMMUTABLE | unix.UF_APPEND | unix.SF_IMMUTABLE | unix.SF_APPEND | unix.SF_NOUNLINK
 
 // lockedSt reports whether an entry carries a flag that keeps it from
