@@ -480,7 +480,9 @@ no_other_copy() {
 	while IFS= read -r path; do
 		[ -n "$path" ] || continue
 		allowed=""
-		[ "$path" = "$app" ] && allowed=1
+		# The same bundle under another spelling of its path (the data
+		# volume's /System/Volumes/Data/...) is the same file.
+		{ [ "$path" = "$app" ] || [ "$path" -ef "$app" ]; } && allowed=1
 		case "$path" in "$TRASH"/*) allowed=1 ;; esac
 		for dir in "$@"; do
 			case "$path" in "$dir"/*) allowed=1 ;; esac
@@ -1569,9 +1571,12 @@ confirm_lists_only() {
 
 # confirm_rows: every row of the confirmation shown, its path alone, one a
 # line, into $WORK/confirm-rows.txt; a list that scrolls is read to its
-# end with the arrow key, each step waiting for the list to move.
+# end with the arrow key, each step waiting for the list to move. Fails
+# unless it read as many entries as the heading says the clean takes.
 confirm_rows() {
-	local shown total
+	local shown total count read
+	count=$(sed -nE 's/^ +CLEAN ([0-9]+) ITEMS? .*/\1/p' "$UI" | head -1)
+	[ -n "$count" ] || fail "the confirmation does not say how many items it cleans ($SHOT)"
 	: >"$WORK/confirm-rows.txt"
 	while :; do
 		sed -nE 's/^ +[0-9.]+ (B|kB|MB|GB)  (to Trash  )?((~|\/).*)$/\3/p' "$UI" >>"$WORK/confirm-rows.txt"
@@ -1583,7 +1588,9 @@ confirm_rows() {
 		ui_wait "the list moved on" eval "! shows_re '^ +Showing [0-9]+ to ${shown% *} of $total\.'"
 	done
 	sort -u -o "$WORK/confirm-rows.txt" "$WORK/confirm-rows.txt"
-	echo "[$CASE] the confirmation lists $(wc -l <"$WORK/confirm-rows.txt" | tr -d ' ') entries"
+	read=$(wc -l <"$WORK/confirm-rows.txt" | tr -d ' ')
+	[ "$read" -eq "$count" ] || fail "read $read entries of the confirmation, which cleans $count ($SHOT)"
+	echo "[$CASE] the confirmation lists $read entries, all of the $count it cleans"
 }
 
 # ui_home_open <number> <title> <masthead>: from the home screen just

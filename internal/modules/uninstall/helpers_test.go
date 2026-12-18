@@ -25,14 +25,18 @@ import (
 // fake is what the tools of macOS say in a test. The zero value says
 // that launchd has nothing loaded and that Spotlight knows nothing.
 type fake struct {
-	sigs      map[string]signature // by bundle path
-	used      map[string]time.Time
-	known     []string            // identifiers Spotlight knows, at the path /elsewhere
-	knownAt   map[string][]string // identifiers Spotlight knows, with their paths
-	loaded    map[string]int
-	tools     []string // executables on PATH and Homebrew formulae
-	noSearch  bool     // Spotlight cannot be asked
-	noLaunchd bool     // launchd cannot be asked
+	sigs    map[string]signature // by bundle path
+	used    map[string]time.Time
+	known   []string            // identifiers Spotlight knows, at <root>/elsewhere/<id>.app
+	knownAt map[string][]string // identifiers Spotlight knows, with their paths
+	// root is the sandbox the bundles Spotlight knows are made in, once
+	// (see materialize): broom counts only what is on disk.
+	root         string
+	materialized bool
+	loaded       map[string]int
+	tools        []string // executables on PATH and Homebrew formulae
+	noSearch     bool     // Spotlight cannot be asked
+	noLaunchd    bool     // launchd cannot be asked
 	// pkgutil is what pkgutil prints about the packages installed, in
 	// the order it lists them.
 	pkgutil   []fakePackage
@@ -118,7 +122,7 @@ func (f *fake) elsewhere(context.Context) (map[string][]string, bool) {
 
 	out := make(map[string][]string)
 	for _, id := range f.known {
-		out[strings.ToLower(id)] = []string{"/elsewhere"}
+		out[strings.ToLower(id)] = []string{f.knownPath(id)}
 	}
 
 	for id, paths := range f.knownAt {
@@ -239,8 +243,53 @@ type result struct {
 }
 
 // scanWith runs the whole scan of the module over a fixture.
+// knownPath is where a bundle of known is, under the sandbox.
+func (f *fake) knownPath(id string) string {
+	return filepath.Join(f.root, "elsewhere", id+appSuffix)
+}
+
+// materialize makes on disk, under the sandbox, the bundles Spotlight
+// knows, before the first scan with the fake: what it lists and is not
+// on disk is no copy for broom. A path outside the sandbox is left as it
+// is (and is gone). A test that deletes one afterwards scans again with
+// the same fake.
+func (f *fake) materialize(t *testing.T, e env.Env) {
+	t.Helper()
+
+	if f.materialized {
+		return
+	}
+
+	f.root, f.materialized = e.Root, true
+
+	paths := make([]string, 0, len(f.known))
+	for _, id := range f.known {
+		paths = append(paths, f.knownPath(id))
+	}
+
+	for _, list := range f.knownAt {
+		paths = append(paths, list...)
+	}
+
+	for _, path := range paths {
+		if rel, err := filepath.Rel(e.Root, path); err != nil || rel == "." || strings.HasPrefix(rel, "..") {
+			continue
+		}
+
+		if _, err := os.Lstat(path); err == nil {
+			continue
+		}
+
+		require.NoError(t, os.MkdirAll(path, 0o755))
+	}
+}
+
 func scanWith(t *testing.T, e env.Env, cfg config.Config, f facts) result {
 	t.Helper()
+
+	if ff, ok := f.(*fake); ok {
+		ff.materialize(t, e)
+	}
 
 	m := &Module{facts: func(env.Env) facts { return f }}
 

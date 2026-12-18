@@ -579,7 +579,7 @@ func (ix *index) variantElsewhere(name string, owner *app, skip func(path string
 			}
 
 			base := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
-			if related(name, owner, id, base) && !skip(path) {
+			if related(name, owner, id, base) && !skip(path) && !gone(path) {
 				return base
 			}
 		}

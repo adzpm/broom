@@ -236,11 +236,26 @@ func TestANameThatAnotherEditionCarriesIsNotTaken(t *testing.T) {
 	})
 
 	t.Run("so does an edition Spotlight knows outside the Applications folders", func(t *testing.T) {
-		r := scan(t, fixture(t), &fake{knownAt: map[string][]string{
-			"org.mozilla.nightly": {"/Volumes/Firefox Nightly/Firefox Nightly.app"},
+		e := fixture(t)
+
+		r := scan(t, e, &fake{knownAt: map[string][]string{
+			"org.mozilla.nightly": {e.SysPath("Volumes", "Firefox Nightly", "Firefox Nightly.app")},
 		}})
 
 		stays(t, r, "Firefox Nightly")
+	})
+
+	t.Run("an edition Spotlight still lists after it was deleted is not one", func(t *testing.T) {
+		e := fixture(t)
+		edition := e.SysPath("Volumes", "Firefox Nightly", "Firefox Nightly.app")
+		f := &fake{knownAt: map[string][]string{"org.mozilla.nightly": {edition}}}
+
+		stays(t, scan(t, e, f), "Firefox Nightly")
+
+		require.NoError(t, os.RemoveAll(edition))
+
+		r := scan(t, e, f)
+		assert.ElementsMatch(t, []string{"Firefox.app", "Application Support/Firefox", "Caches/Firefox"}, r.covers(rule))
 	})
 
 	t.Run("a helper inside the folder itself is part of what the application keeps", func(t *testing.T) {
@@ -260,7 +275,7 @@ func TestANameThatAnotherEditionCarriesIsNotTaken(t *testing.T) {
 		install(t, e, "Applications/Firefoxy.app", bundle{id: "com.unrelated.firefoxy"})
 
 		r := scan(t, e, &fake{knownAt: map[string][]string{
-			"com.vendor.plugin": {"/Library/Audio/Plug-Ins/VST3/Firefox Synth.vst3"}, // not an application
+			"com.vendor.plugin": {e.SysPath("Library", "Audio", "Plug-Ins", "VST3", "Firefox Synth.vst3")}, // not an application
 		}})
 
 		assert.Contains(t, r.covers(rule), "Application Support/Firefox")
@@ -306,7 +321,9 @@ func TestAnIdentifierBetweenTwoApplicationsIsNobodys(t *testing.T) {
 	leave(t, e, managers...)
 
 	r := scan(t, e, &fake{knownAt: map[string][]string{
-		"com.ikmultimedia.TR6.Plugins.Compressor.vst3": {"/Library/Audio/Plug-Ins/VST3/Compressor.vst3"},
+		"com.ikmultimedia.TR6.Plugins.Compressor.vst3": {
+			e.SysPath("Library", "Audio", "Plug-Ins", "VST3", "Compressor.vst3"),
+		},
 		"com.ikmultimedia.TR6.updater.agent": {
 			e.SysPath("Applications", "Modules Manager.app", "Contents", "Deep", "Agent.app"),
 		},
