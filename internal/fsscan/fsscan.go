@@ -14,6 +14,9 @@ import (
 	"slices"
 	"sync"
 	"syscall"
+	"testing"
+
+	"golang.org/x/sys/unix"
 
 	"github.com/adzpm/broom/internal/core"
 )
@@ -43,17 +46,53 @@ type Usage struct {
 	// be moved to another folder either: a move rewrites its link to
 	// its parent, which takes write permission on it.
 	TopHeld bool
+	// Locked is the number of entries that carry a flag that keeps
+	// them in place (Finder's Get Info, Locked, and its kin): neither
+	// they nor what a locked directory holds can be removed.
+	Locked int64
+	// TopLocked says that the tree itself is locked: it cannot be
+	// moved either.
+	TopLocked bool
+}
+
+// TrashAccess is Access for a tree that goes to the Trash, in one move:
+// it cannot move when it is another user's folder or locked itself
+// (AccessHeld, AccessLocked). Such a folder, or a locked entry, inside
+// it goes along.
+func (u *Usage) TrashAccess() core.Access {
+	switch a := u.Access(); {
+	case a != core.AccessFull:
+		return a
+	case u.TopHeld:
+		return core.AccessHeld
+	case u.TopLocked:
+		return core.AccessLocked
+	default:
+		return a
+	}
+}
+
+// Refused are the kinds of refusal met: privacy protection (EPERM) and
+// file permissions (EACCES).
+func (u *Usage) Refused() core.Refusals {
+	var r core.Refusals
+
+	if u.Guarded > 0 {
+		r |= core.RefusedByPrivacy
+	}
+
+	if u.Denied > u.Guarded {
+		r |= core.RefusedByPermissions
+	}
+
+	return r
 }
 
 // Hint is what to say of what could not be read: Full Disk Access
 // opens what macOS privacy protection closed, and not what file
-// permissions closed.
+// permissions closed; both are said when both closed something.
 func (u *Usage) Hint() string {
-	if u.Guarded > 0 {
-		return core.FullDiskAccessHint
-	}
-
-	return core.PermissionsHint
+	return u.Refused().Hint()
 }
 
 // Refusal is the error of a tree that was not read at all (AccessNone):
@@ -141,11 +180,13 @@ func Measure(ctx context.Context, path string, links *Links) (Usage, error) {
 		return u, nil
 	}
 
-	u.TopHeld = !MayEmpty(top)
+	u.TopHeld = !MayEmpty(path, top)
+	u.TopLocked = lockedSt(top)
 
 	// The directories met whose entries this process may not remove,
-	// until an entry is found in them.
-	held := make(map[string]bool)
+	// until an entry is found in them: all their entries, or (sticky)
+	// those of other users.
+	held := make(map[string]holding)
 
 	err = filepath.WalkDir(path, func(p string, d fs.DirEntry, walkErr error) error {
 		if ctx.Err() != nil {
@@ -159,7 +200,7 @@ func Measure(ctx context.Context, path string, links *Links) (Usage, error) {
 }
 
 // visit accounts for one entry of a walk, at path p.
-func (u *Usage) visit(p string, d fs.DirEntry, walkErr error, dev uint64, links *Links, held map[string]bool) error {
+func (u *Usage) visit(p string, d fs.DirEntry, walkErr error, dev uint64, links *Links, held map[string]holding) error {
 	if walkErr != nil {
 		// A directory that cannot be listed: count it and move on. One
 		// that is gone is not there to count.
@@ -180,14 +221,20 @@ func (u *Usage) visit(p string, d fs.DirEntry, walkErr error, dev uint64, links 
 		return nil
 	}
 
-	if dir := filepath.Dir(p); held[dir] {
+	if dir := filepath.Dir(p); held[dir].holds(st) {
 		u.Held++
 
 		delete(held, dir)
 	}
 
-	if d.IsDir() && !MayEmpty(st) {
-		held[p] = true
+	if lockedSt(st) {
+		u.Locked++
+	}
+
+	if d.IsDir() {
+		if h := holdingOf(p, st); h != holdsNothing {
+			held[p] = h
+		}
 	}
 
 	// Another filesystem mounted inside the tree is not part of it.
@@ -230,11 +277,12 @@ func (u *Usage) add(st *syscall.Stat_t, links *Links) {
 }
 
 // MayEmpty reports whether this process may remove the entries of the
-// directory st describes: it may write to it, or it owns it and may
-// make it writable, as the engine does (see internal/safedelete). The
-// permission bits decide; an access control list that grants more is
-// not looked at, so a directory may be called held that is not.
-func MayEmpty(st *syscall.Stat_t) bool {
+// directory at path, which st describes: it may write to it, or it
+// owns it and may make it writable, as the engine does (see
+// internal/safedelete). When the permission bits say no, the system is
+// asked (access(2)): it knows the access control lists and every group
+// this user is in, which the bits and the list of groups do not tell.
+func MayEmpty(path string, st *syscall.Stat_t) bool {
 	const (
 		otherWrite = 0o002
 		groupWrite = 0o020
@@ -248,8 +296,54 @@ func MayEmpty(st *syscall.Stat_t) bool {
 		return true
 	case mode&otherWrite != 0:
 		return true
+	case mode&groupWrite != 0 && slices.Contains(id.groups, st.Gid):
+		return true
 	default:
-		return mode&groupWrite != 0 && slices.Contains(id.groups, st.Gid)
+		return id.mayWrite(path)
+	}
+}
+
+// holding is which entries of a directory this process may not remove.
+type holding uint8
+
+const (
+	holdsNothing holding = iota
+	// holdsAll: another user's directory it may not write to.
+	holdsAll
+	// holdsOthers: a sticky directory of another user's, which lets
+	// only the owner of an entry remove it (/tmp is one).
+	holdsOthers
+)
+
+// holdingOf says which entries of the directory at path this process
+// may not remove.
+func holdingOf(path string, st *syscall.Stat_t) holding {
+	const sticky = 0o1000
+
+	id := ids()
+
+	switch {
+	case !MayEmpty(path, st):
+		return holdsAll
+	case id.uid != 0 && st.Uid != id.uid && uint32(st.Mode)&sticky != 0: //nolint:unconvert,nolintlint // uint16 on Darwin
+		return holdsOthers
+	default:
+		return holdsNothing
+	}
+}
+
+// holds reports whether an entry st describes, in a directory of this
+// holding, stays when the directory is emptied.
+func (h holding) holds(st *syscall.Stat_t) bool {
+	switch h {
+	case holdsAll:
+		return true
+	case holdsOthers:
+		return st.Uid != ids().uid
+	case holdsNothing:
+		return false
+	default:
+		return false
 	}
 }
 
@@ -257,12 +351,15 @@ func MayEmpty(st *syscall.Stat_t) bool {
 type identity struct {
 	uid    uint32
 	groups []uint32
+	// mayWrite asks the system whether this process may write to and
+	// search a directory.
+	mayWrite func(path string) bool
 }
 
 // ids is the identity of this process, read once. A test may stand in
 // another one (see Stranger).
 var ids = sync.OnceValue(func() identity {
-	id := identity{uid: uint32(os.Geteuid()), groups: []uint32{uint32(os.Getegid())}}
+	id := identity{uid: uint32(os.Geteuid()), groups: []uint32{uint32(os.Getegid())}, mayWrite: mayWrite}
 
 	groups, _ := os.Getgroups()
 	for _, g := range groups {
@@ -271,6 +368,12 @@ var ids = sync.OnceValue(func() identity {
 
 	return id
 })
+
+// mayWrite asks the system whether this process may write to and
+// search the directory at path.
+func mayWrite(path string) bool {
+	return unix.Faccessat(unix.AT_FDCWD, path, unix.W_OK|unix.X_OK, 0) == nil
+}
 
 func devOf(st *syscall.Stat_t) uint64 {
 	return uint64(st.Dev) //nolint:unconvert,gosec,nolintlint // int32 on Darwin, uint64 on Linux
@@ -306,9 +409,15 @@ func Denied(err error) bool {
 // called: every folder is then another user's. It is for tests (see
 // fsscantest), which cannot make a folder of root's without root, and
 // must not run while something is measured.
+// Outside a test binary it refuses (panics): no stray call can make a
+// real scan see the user's folders as another user's.
 func Stranger() func() {
+	if !testing.Testing() {
+		panic("fsscan.Stranger is for tests")
+	}
+
 	saved := ids
-	stranger := identity{uid: saved().uid + 1}
+	stranger := identity{uid: saved().uid + 1, mayWrite: func(string) bool { return false }}
 	ids = func() identity { return stranger }
 
 	return func() { ids = saved }

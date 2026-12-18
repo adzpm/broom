@@ -186,6 +186,8 @@ partly_left.one = "{count} voce è leggibile solo in parte, quindi un clean semp
 partly_left.other = "{count} voci sono leggibili solo in parte, quindi un clean semplice le lascia: indica le loro regole con --rule per rimuovere ciò che si può leggere."
 held_left.one = "{count} voce contiene una cartella di un altro utente, quindi un clean semplice la lascia: indica la sua regola con --rule per rimuovere ciò che è tuo."
 held_left.other = "{count} voci contengono cartelle di un altro utente, quindi un clean semplice le lascia: indica le loro regole con --rule per rimuovere ciò che è tuo."
+locked_left.one = "{count} voce contiene qualcosa di bloccato nel Finder, quindi un clean semplice la lascia: sbloccalo (Ottieni informazioni) o indica la sua regola con --rule per rimuovere il resto."
+locked_left.other = "{count} voci contengono qualcosa di bloccato nel Finder, quindi un clean semplice le lascia: sbloccalo (Ottieni informazioni) o indica le loro regole con --rule per rimuovere il resto."
 leave_alone = "non toccare"
 would_trash = "andrebbe nel Cestino"
 would_remove = "verrebbe rimosso"
@@ -467,6 +469,7 @@ in_use = "in uso"
 check_first = "controlla prima"
 partly_readable = "leggibile in parte"
 held = "di altro utente"
+locked = "bloccato"
 stays = "resta"
 hard_link = "hard link"
 tags_differ = "tag diversi"
@@ -723,13 +726,15 @@ maybe_open_err = "l'elenco dei file aperti non è disponibile, quindi potrebbe e
 
 [data.hint]
 full_disk_access = "Nessun accesso. Concedi l'Accesso completo al disco al tuo terminale in Impostazioni di Sistema > Privacy e sicurezza, poi ripeti la scansione."
-permissions = "Chiuso dai permessi dei file, non dalla protezione della privacy di macOS: Full Disk Access non lo aprirebbe."
+permissions = "Chiuso dai permessi dei file, non dalla protezione della privacy di macOS: l'Accesso completo al disco non lo aprirebbe."
+both = "Nessun accesso. Concedi l'Accesso completo al disco al tuo terminale in Impostazioni di Sistema > Privacy e sicurezza, poi ripeti la scansione. Chiuso dai permessi dei file, non dalla protezione della privacy di macOS: l'Accesso completo al disco non lo aprirebbe."
 
 [data.note]
 partly_read_item = "Una parte non è stata letta; la sua dimensione è un minimo. {hint}"
 partly_read = "Una parte di questo elemento non è stata letta; la sua dimensione è un minimo. {hint}"
 macos_service = "Un servizio di macOS conserva questa cache ed è sempre in esecuzione. Non selezionato per te."
 held = "Una cartella qui appartiene a un altro utente (root, se l'ha creata un comando eseguito con sudo), quindi broom non può rimuovere ciò che contiene. Non selezionato per te."
+locked = "L'elemento, o qualcosa al suo interno, è bloccato (Finder: Ottieni informazioni, Bloccato), quindi broom non può rimuoverlo per intero: non sblocca ciò che hai bloccato. Non selezionato per te."
 maybe_running = "un'applicazione che potrebbe essere aperta"
 no_process_list = "L'elenco delle applicazioni aperte non è disponibile, quindi questo elemento non è selezionato per te."
 unattributed = "Questa cartella non porta il nome di un'applicazione, quindi broom non può sapere se contiene solo una cache. Controlla di cosa si tratta prima di selezionarla."

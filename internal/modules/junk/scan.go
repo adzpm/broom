@@ -33,9 +33,9 @@ type candidate struct {
 	order int
 	path  string
 	name  string
-	// denied is set when the entry stands for a directory the scan was
-	// not allowed to list.
-	denied bool
+	// denied is the refusal when the entry stands for a directory the
+	// scan was not allowed to list.
+	denied error
 	// unscanned is set for a place the rule does not look at: it is
 	// listed with the reason, and never measured.
 	unscanned *unscanned
@@ -233,9 +233,8 @@ func (c candidate) finding(
 		Disposal: c.spec.Disposal,
 	}
 
-	if c.denied {
-		f.Access = core.AccessNone
-		f.Note = core.FullDiskAccessHint
+	if c.denied != nil {
+		f.Access, f.Note, f.Refused = core.AccessNone, core.AccessHint(c.denied), core.RefusalOf(c.denied)
 
 		return f, true
 	}
@@ -274,6 +273,7 @@ func (c candidate) finding(
 	f.Size = usage.Bytes
 	f.Files = usage.Entries
 	f.Access, f.Note = access(usage, f.Disposal)
+	f.Refused = usage.Refused()
 
 	c.judge(ctx, &f, running, blind)
 
@@ -342,22 +342,28 @@ const (
 	noteMacOSService = "A macOS service keeps this cache and is always running. It is not selected for you."
 	noteHeld         = "Another user owns a folder here (root, if a command run with sudo made it), " +
 		"so broom cannot remove what that folder holds. It is not selected for you."
+	noteLocked = "It, or something in it, is locked (Finder: Get Info, Locked), so broom cannot remove it " +
+		"whole: it does not unlock what you locked. It is not selected for you."
 )
 
 // access is how much of an entry the scan could read and broom may
 // remove, with the note that says so when it is not everything.
 // Removed for good, what another user's folder in the entry holds
-// stays. In a move to the Trash such a folder inside goes along, but
-// the entry cannot move when it is such a folder itself.
+// stays, and so does anything locked in it. In a move to the Trash
+// such a folder, or a locked entry, inside goes along, but the entry
+// cannot move when it is such a folder, or locked, itself.
 func access(usage fsscan.Usage, disposal core.Disposal) (core.Access, string) {
-	held := disposal == core.DisposalPermanent && usage.Held > 0 ||
-		disposal == core.DisposalTrash && usage.TopHeld
+	permanent, trash := disposal == core.DisposalPermanent, disposal == core.DisposalTrash
+	held := permanent && usage.Held > 0 || trash && usage.TopHeld
+	locked := permanent && usage.Locked > 0 || trash && usage.TopLocked
 
 	switch a := usage.Access(); {
 	case a == core.AccessPartial:
 		return a, "Part of this entry could not be read; its size is a lower bound. " + usage.Hint()
 	case a == core.AccessFull && held:
 		return core.AccessHeld, noteHeld
+	case a == core.AccessFull && locked:
+		return core.AccessLocked, noteLocked
 	default:
 		return a, ""
 	}
@@ -384,6 +390,7 @@ func (c candidate) unreadable(f core.Finding, err error) (core.Finding, bool) {
 
 	f.Access = core.AccessNone
 	f.Note = core.AccessHint(err)
+	f.Refused = core.RefusalOf(err)
 
 	return f, true
 }
@@ -441,14 +448,14 @@ func (s *spec) candidates(e env.Env, all []spec) []candidate {
 
 		paths, denied := expand(t.root, strings.Split(t.pattern, "/"))
 
-		for _, dir := range denied {
+		for _, r := range denied {
 			// Several patterns below one root meet the same closed door:
 			// it is listed once.
-			if slices.ContainsFunc(out, func(c candidate) bool { return c.denied && c.path == dir }) {
+			if slices.ContainsFunc(out, func(c candidate) bool { return c.denied != nil && c.path == r.dir }) {
 				continue
 			}
 
-			out = append(out, candidate{spec: s, path: dir, name: label(t.root, dir), denied: true})
+			out = append(out, candidate{spec: s, path: r.dir, name: label(t.root, r.dir), denied: r.err})
 		}
 
 		for _, p := range paths {
@@ -542,17 +549,26 @@ func below(p, dir string) bool {
 	return strings.HasPrefix(p, dir+string(filepath.Separator))
 }
 
+// refusal is a directory the scan was not allowed to list, and why.
+type refusal struct {
+	dir string
+	err error
+}
+
 // expand matches a pattern below dir, one segment per directory level.
 // Only real directories are entered: a symbolic link in the way is not
 // followed. It returns the matches, and the directories it was not
-// allowed to list.
-//
-//nolint:nonamedreturns // two slices of the same type need their names
-func expand(dir string, segments []string) (matches, denied []string) {
+// allowed to list, with the refusal.
+func expand(dir string, segments []string) ([]string, []refusal) {
+	var (
+		matches []string
+		denied  []refusal
+	)
+
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		if fsscan.Denied(err) {
-			return nil, []string{dir}
+			return nil, []refusal{{dir: dir, err: err}}
 		}
 
 		return nil, nil // the directory does not exist: nothing to find

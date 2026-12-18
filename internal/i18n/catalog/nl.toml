@@ -186,6 +186,8 @@ partly_left.one = "{count} onderdeel was maar deels leesbaar, dus een gewone cle
 partly_left.other = "{count} onderdelen waren maar deels leesbaar, dus een gewone clean laat ze staan: noem hun regels met --rule om te verwijderen wat leesbaar is."
 held_left.one = "{count} onderdeel bevat een map van een andere gebruiker, dus een gewone clean laat het staan: noem de regel met --rule om te verwijderen wat van jou is."
 held_left.other = "{count} onderdelen bevatten mappen van een andere gebruiker, dus een gewone clean laat ze staan: noem hun regels met --rule om te verwijderen wat van jou is."
+locked_left.one = "{count} onderdeel bevat iets wat in de Finder beveiligd is, dus een gewone clean laat het staan: hef de beveiliging op (Toon info), of noem de regel met --rule om de rest te verwijderen."
+locked_left.other = "{count} onderdelen bevatten iets wat in de Finder beveiligd is, dus een gewone clean laat ze staan: hef de beveiliging op (Toon info), of noem hun regels met --rule om de rest te verwijderen."
 leave_alone = "laat staan"
 would_trash = "prullenmand"
 would_remove = "verwijderen"
@@ -467,6 +469,7 @@ in_use = "in gebruik"
 check_first = "eerst checken"
 partly_readable = "deels leesbaar"
 held = "andere eigenaar"
+locked = "beveiligd"
 stays = "blijft"
 hard_link = "harde link"
 tags_differ = "tags verschillen"
@@ -723,13 +726,15 @@ maybe_open_err = "de lijst met geopende bestanden is niet beschikbaar, dus het i
 
 [data.hint]
 full_disk_access = "Geen toegang. Geef je terminal 'Volledige schijftoegang' in Systeeminstellingen > Privacy en beveiliging en scan daarna opnieuw."
-permissions = "Afgesloten door bestandsrechten, niet door de privacybescherming van macOS: Full Disk Access opent het niet."
+permissions = "Afgesloten door bestandsrechten, niet door de privacybescherming van macOS: 'Volledige schijftoegang' opent het niet."
+both = "Geen toegang. Geef je terminal 'Volledige schijftoegang' in Systeeminstellingen > Privacy en beveiliging en scan daarna opnieuw. Afgesloten door bestandsrechten, niet door de privacybescherming van macOS: 'Volledige schijftoegang' opent het niet."
 
 [data.note]
 partly_read_item = "Een deel kon niet worden gelezen; de grootte is een ondergrens. {hint}"
 partly_read = "Een deel van dit onderdeel kon niet worden gelezen; de grootte is een ondergrens. {hint}"
 macos_service = "Een macOS-service houdt deze cache vast en draait altijd. Hij is niet voor je gekozen."
 held = "Een map hier is van een andere gebruiker (root, als een met sudo uitgevoerde opdracht hem maakte), dus broom kan niet verwijderen wat erin staat. Hij is niet voor je gekozen."
+locked = "Het, of iets erin, is beveiligd (Finder: Toon info, Beveiligd), dus broom kan het niet helemaal verwijderen: het heft niet op wat jij beveiligde. Hij is niet voor je gekozen."
 maybe_running = "een programma dat misschien geopend is"
 no_process_list = "De lijst met geopende programma's is niet beschikbaar, dus dit onderdeel is niet voor je gekozen."
 unattributed = "Deze map is niet naar een programma genoemd, dus broom kan niet zeggen of er alleen een cache in zit. Kijk wat het is voordat je het kiest."

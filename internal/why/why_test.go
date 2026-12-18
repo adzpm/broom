@@ -44,7 +44,7 @@ func TestFor(t *testing.T) {
 // Full Disk Access is offered for what macOS privacy protection refused
 // (EPERM), not for what file permissions refused (EACCES), and never
 // for an entry that holds another user's folder.
-func TestHint(t *testing.T) {
+func TestRefused(t *testing.T) {
 	refused := func(errno error) error {
 		return fmt.Errorf("%w: %w", safedelete.ErrIncomplete, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, errno))
 	}
@@ -52,10 +52,18 @@ func TestHint(t *testing.T) {
 	partly := core.Finding{Access: core.AccessPartial}
 	held := core.Finding{Access: core.AccessHeld}
 
-	assert.Equal(t, core.FullDiskAccessHint, Hint(partly, refused(unix.EPERM)))
-	assert.Equal(t, core.PermissionsHint, Hint(partly, refused(unix.EACCES)))
-	assert.Empty(t, Hint(held, refused(unix.EACCES)))
-	assert.Empty(t, Hint(partly, safedelete.ErrChanged))
+	assert.Equal(t, core.RefusedByPrivacy, Refused(partly, refused(unix.EPERM)))
+	assert.Equal(t, core.RefusedByPermissions, Refused(partly, refused(unix.EACCES)))
+	assert.Zero(t, Refused(held, refused(unix.EACCES)))
+	assert.Zero(t, Refused(core.Finding{Access: core.AccessLocked}, refused(unix.EPERM)),
+		"a locked file refuses with EPERM, which Full Disk Access does not lift")
+	assert.Zero(t, Refused(partly, safedelete.ErrChanged))
+
+	// What the scan met in the entry counts, not only what stopped the
+	// removal first.
+	mixed := core.Finding{Access: core.AccessPartial, Refused: core.RefusedByPrivacy | core.RefusedByPermissions}
+	assert.Equal(t, []string{core.FullDiskAccessHint, core.PermissionsHint},
+		Hints([]safedelete.Result{{Item: safedelete.Item{Finding: mixed}, Err: refused(unix.EACCES)}}))
 
 	results := []safedelete.Result{
 		{Item: safedelete.Item{Finding: partly}, Err: refused(unix.EACCES)},

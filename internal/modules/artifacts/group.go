@@ -232,8 +232,15 @@ func (s *Screen) leaf(it listed, label string) *ui.Node {
 		n.Badge, n.Tone = "in use", ui.ToneWarn
 	case it.finding.Access == core.AccessPartial:
 		// A move to the Trash refuses a folder it cannot look through
-		// in full.
+		// in full,
 		n.Disabled, n.Badge, n.Tone = true, "partly readable", ui.ToneWarn
+	case it.finding.Access == core.AccessHeld:
+		// another user's folder (a node_modules of root's, after sudo
+		// npm install),
+		n.Disabled, n.Badge, n.Tone = true, "another user's", ui.ToneWarn
+	case it.finding.Access == core.AccessLocked:
+		// and a locked one.
+		n.Disabled, n.Badge, n.Tone = true, "locked", ui.ToneWarn
 	}
 
 	return n

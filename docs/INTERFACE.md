@@ -41,13 +41,24 @@ Some entries cannot go whole, and are never selected for you:
   `another user's`: broom may not remove what that folder holds. Removed
   for good, it can be ticked by hand: what you own of it goes, and the
   summary lists it as failed, `another user's`. To the Trash it goes
-  whole when the folder is inside it, and not at all when the entry is
-  that folder itself, which is then marked so.
+  whole when the folder is inside it; when the entry is that folder
+  itself (a `node_modules` of root's after `sudo npm install`, a leftover
+  of root's in the uninstaller) it cannot move, and has no box. Whether
+  broom may empty a folder of another user's, the system says: a folder
+  of root's that the group `staff` may write to, or that an access
+  control list opens to you, is not another user's in this sense.
+- One that holds something locked (Finder: Get Info, Locked) is marked
+  `locked`: nothing removes a locked file, and broom does not unlock what
+  you locked. Removed for good, it can be ticked by hand: the rest of it
+  goes, and the summary lists it as failed, `locked`. To the Trash it
+  goes whole with a locked file inside, and not at all when it is locked
+  itself, which then has no box.
 
 After a failure the summary suggests Full Disk Access only when macOS
 privacy protection refused something, which it opens. What file
-permissions closed, or another user owns, it says so of instead:
-Full Disk Access would not open it.
+permissions closed it says so of instead: Full Disk Access would not open
+it; an entry that both closed gets both. Of what another user owns or
+what is locked, the mark says all there is.
 
 What another program removes (Docker's images and build cache) shows the
 command that removes it, in the details and on the confirmation, which

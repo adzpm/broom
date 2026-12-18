@@ -240,8 +240,84 @@ func TestMayEmpty(t *testing.T) {
 	} {
 		st := syscall.Stat_t{Uid: c.uid, Gid: c.gid}
 		setMode(&st.Mode, syscall.S_IFDIR|c.perm)
-		assert.Equal(t, c.want, MayEmpty(&st), "%+v", c)
+		// The system is asked about "/" when the bits say no: no.
+		assert.Equal(t, c.want, MayEmpty("/", &st), "%+v", c)
 	}
+}
+
+// When the permission bits say no, the system decides: it knows the
+// access control lists and every group of the user, which the bits
+// and the list of groups do not tell. Here the bits are made to say
+// another user's (mode 700), and the system, asked about a folder this
+// user owns, says yes.
+func TestMayEmptyAsksTheSystem(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root may empty any folder")
+	}
+
+	dir := t.TempDir()
+
+	info, err := os.Lstat(dir)
+	require.NoError(t, err)
+
+	st, ok := info.Sys().(*syscall.Stat_t)
+	require.True(t, ok)
+
+	st.Uid++
+	setMode(&st.Mode, syscall.S_IFDIR|0o700)
+	assert.True(t, MayEmpty(dir, st))
+	assert.False(t, MayEmpty("/", st))
+}
+
+// A sticky folder of another user's (/tmp is one) lets only the owner
+// of an entry remove it: its entries of other users are held, its
+// entries of this user are not.
+func TestAStickyFolderHoldsOthersEntries(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root may empty any folder")
+	}
+
+	me := uint32(os.Geteuid())
+	st := syscall.Stat_t{Uid: me + 1}
+	setMode(&st.Mode, syscall.S_IFDIR|0o1777)
+
+	h := holdingOf("/", &st)
+	require.Equal(t, holdsOthers, h)
+	assert.True(t, h.holds(&syscall.Stat_t{Uid: me + 1}))
+	assert.False(t, h.holds(&syscall.Stat_t{Uid: me}))
+
+	// The same folder without the sticky bit lets its entries go.
+	setMode(&st.Mode, syscall.S_IFDIR|0o777)
+	assert.Equal(t, holdsNothing, holdingOf("/", &st))
+}
+
+// Refusals of both kinds name both hints.
+func TestRefusalsOfBothKinds(t *testing.T) {
+	for _, c := range []struct {
+		u    Usage
+		want string
+	}{
+		{Usage{Denied: 2, Guarded: 2}, core.FullDiskAccessHint},
+		{Usage{Denied: 2}, core.PermissionsHint},
+		{Usage{Denied: 2, Guarded: 1}, core.BothHints},
+	} {
+		assert.Equal(t, c.want, c.u.Hint(), "%+v", c.u)
+	}
+
+	assert.Equal(t, core.RefusedByPrivacy|core.RefusedByPermissions, (&Usage{Denied: 2, Guarded: 1}).Refused())
+}
+
+// Stranger refuses to run outside a test binary; here it runs.
+func TestStrangerIsForTests(t *testing.T) {
+	undo := Stranger()
+	defer undo()
+
+	dir := t.TempDir()
+	envtest.Write(t, filepath.Join(dir, "tree", "x"), 10)
+
+	u, err := Measure(context.Background(), filepath.Join(dir, "tree"), nil)
+	require.NoError(t, err)
+	assert.True(t, u.TopHeld, "the system is not asked either")
 }
 
 // setMode sets the mode of a Stat_t, a uint16 on Darwin and a uint32
@@ -254,12 +330,12 @@ func TestWhatVanishesIsNotDenied(t *testing.T) {
 	var u Usage
 
 	gone := &fs.PathError{Op: "lstat", Path: "/x/gone", Err: syscall.ENOENT}
-	require.NoError(t, u.visit("/x/gone", nil, gone, 0, nil, map[string]bool{}))
+	require.NoError(t, u.visit("/x/gone", nil, gone, 0, nil, map[string]holding{}))
 	assert.Zero(t, u.Denied)
 	assert.Equal(t, core.AccessFull, u.Access())
 
 	shut := &fs.PathError{Op: "open", Path: "/x/shut", Err: syscall.EPERM}
-	require.NoError(t, u.visit("/x/shut", nil, shut, 0, nil, map[string]bool{}))
+	require.NoError(t, u.visit("/x/shut", nil, shut, 0, nil, map[string]holding{}))
 	assert.Equal(t, int64(1), u.Denied)
 }
 

@@ -473,6 +473,30 @@ func TestEntriesThatCannotGoWholeInTheList(t *testing.T) {
 	assert.False(t, trashed.Checked)
 }
 
+// An entry that holds something locked is marked so and is not
+// selected for the user; one that would go to the Trash and is another
+// user's folder, or locked, itself cannot be ticked: it cannot move.
+func TestLockedAndHeldTrashEntriesInTheList(t *testing.T) {
+	x := newFlowFixture(t)
+	x.findings[0].Access = core.AccessLocked
+	x.findings[1].Access, x.findings[1].Disposal = core.AccessHeld, core.DisposalTrash
+
+	roots := GroupByRule(x.findings, x.flow.rules)
+	locked, held := roots[0].Children[0].Children[0], roots[0].Children[0].Children[1]
+
+	assert.Equal(t, "locked", locked.Badge)
+	assert.False(t, locked.Checked)
+	assert.True(t, locked.Reserved)
+	assert.False(t, locked.Disabled, "removed for good, the rest of it can go")
+
+	assert.Equal(t, "another user's", held.Badge)
+	assert.True(t, held.Disabled)
+
+	x.findings[0].Disposal = core.DisposalTrash
+	roots = GroupByRule(x.findings, x.flow.rules)
+	assert.True(t, roots[0].Children[0].Children[0].Disabled, "a locked entry does not move")
+}
+
 // An entry that holds another user's folder fails as "another user's",
 // its mark in the list, and Full Disk Access is not offered for it:
 // it would not change who owns the folder.

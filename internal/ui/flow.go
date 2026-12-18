@@ -975,7 +975,13 @@ func findingNode(f *core.Finding, rule core.Rule) *Node {
 		n.Badge, n.Tone = why.MarkPartlyReadable, ToneWarn
 		n.Disabled = n.Disabled || f.Disposal == core.DisposalTrash
 	case f.Access == core.AccessHeld:
+		// Another user's folder that would go to the Trash cannot move.
 		n.Badge, n.Tone = why.MarkHeld, ToneWarn
+		n.Disabled = n.Disabled || f.Disposal == core.DisposalTrash
+	case f.Access == core.AccessLocked:
+		// Nor can an entry that is locked itself.
+		n.Badge, n.Tone = why.MarkLocked, ToneWarn
+		n.Disabled = n.Disabled || f.Disposal == core.DisposalTrash
 	}
 
 	return n

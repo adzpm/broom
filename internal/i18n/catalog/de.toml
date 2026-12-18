@@ -186,6 +186,8 @@ partly_left.one = "{count} Eintrag war nur teilweise lesbar, daher lässt ein ei
 partly_left.other = "{count} Einträge waren nur teilweise lesbar, daher lässt ein einfaches clean sie liegen: Nennen Sie ihre Regeln mit --rule, um zu entfernen, was davon lesbar ist."
 held_left.one = "{count} Eintrag enthält den Ordner eines anderen Benutzers, daher lässt ein einfaches clean ihn liegen: Nennen Sie seine Regel mit --rule, um zu entfernen, was davon Ihnen gehört."
 held_left.other = "{count} Einträge enthalten Ordner eines anderen Benutzers, daher lässt ein einfaches clean sie liegen: Nennen Sie ihre Regeln mit --rule, um zu entfernen, was davon Ihnen gehört."
+locked_left.one = "{count} Eintrag enthält etwas, das im Finder geschützt ist, daher lässt ein einfaches clean ihn liegen: Heben Sie den Schutz auf (Informationen) oder nennen Sie seine Regel mit --rule, um den Rest zu entfernen."
+locked_left.other = "{count} Einträge enthalten etwas, das im Finder geschützt ist, daher lässt ein einfaches clean sie liegen: Heben Sie den Schutz auf (Informationen) oder nennen Sie ihre Regeln mit --rule, um den Rest zu entfernen."
 leave_alone = "belassen"
 would_trash = "in Papierkorb"
 would_remove = "entfernen"
@@ -467,6 +469,7 @@ in_use = "in Benutzung"
 check_first = "erst prüfen"
 partly_readable = "teils lesbar"
 held = "anderer Besitzer"
+locked = "geschützt"
 stays = "bleibt"
 hard_link = "Hardlink"
 tags_differ = "Tags anders"
@@ -723,13 +726,15 @@ maybe_open_err = "die Liste der geöffneten Dateien ist nicht verfügbar, darum 
 
 [data.hint]
 full_disk_access = "Kein Zugriff. Erlauben Sie Ihrem Terminal „Festplattenvollzugriff“ in Systemeinstellungen > Datenschutz & Sicherheit und scannen Sie erneut."
-permissions = "Durch Dateirechte verschlossen, nicht durch den Datenschutz von macOS: Full Disk Access öffnet es nicht."
+permissions = "Durch Dateirechte verschlossen, nicht durch den Datenschutz von macOS: „Festplattenvollzugriff“ öffnet es nicht."
+both = "Kein Zugriff. Erlauben Sie Ihrem Terminal „Festplattenvollzugriff“ in Systemeinstellungen > Datenschutz & Sicherheit und scannen Sie erneut. Durch Dateirechte verschlossen, nicht durch den Datenschutz von macOS: „Festplattenvollzugriff“ öffnet es nicht."
 
 [data.note]
 partly_read_item = "Ein Teil konnte nicht gelesen werden; seine Größe ist eine Untergrenze. {hint}"
 partly_read = "Ein Teil dieses Objekts konnte nicht gelesen werden; seine Größe ist eine Untergrenze. {hint}"
 macos_service = "Ein macOS-Dienst hält diesen Cache und läuft immer. Er ist nicht vorgewählt."
 held = "Ein Ordner hier gehört einem anderen Benutzer (root, wenn ihn ein mit sudo ausgeführter Befehl angelegt hat), daher kann broom nicht entfernen, was darin liegt. Er ist nicht vorgewählt."
+locked = "Es oder etwas darin ist geschützt (Finder: Informationen, Geschützt), daher kann broom es nicht ganz entfernen: Es hebt nicht auf, was Sie geschützt haben. Es ist nicht vorgewählt."
 maybe_running = "ein Programm, das vielleicht läuft"
 no_process_list = "Die Liste der laufenden Programme ist nicht verfügbar, darum ist dieses Objekt nicht vorgewählt."
 unattributed = "Dieser Ordner ist nicht nach einem Programm benannt, darum kann broom nicht sagen, ob er nur einen Cache enthält. Prüfen Sie, was es ist, bevor Sie es wählen."

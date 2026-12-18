@@ -260,10 +260,15 @@ type Module interface {
   listed is `core.AccessNone` too, and a partly unreadable one
   `core.AccessPartial` (`fsscan.Usage.Access` tells them apart). An
   entry removed for good that holds another user's folder
-  (`fsscan.Usage.Held`) is `core.AccessHeld`. Neither of the last two is
-  ever preselected. Permission denied,
-  including macOS privacy protection (which reports `EPERM`), must never
-  abort a scan: use `fsscan.Denied(err)` to recognize it.
+  (`fsscan.Usage.Held`; the permission bits first, the system,
+  `access(2)`, when they say no, and the sticky bit) is
+  `core.AccessHeld`, and one that holds something locked
+  (`fsscan.Usage.Locked`, the file flags) `core.AccessLocked`. To the
+  Trash only the entry itself counts (`Usage.TopHeld`, `Usage.TopLocked`,
+  `Usage.TrashAccess`). None of the last three is ever preselected.
+  Permission denied, including macOS privacy protection (which reports
+  `EPERM`), must never abort a scan: use `fsscan.Denied(err)` to
+  recognize it.
 - It returns findings in display order.
 - It honors `opts.Config`: skip rules with `!cfg.Enabled(id)` and paths with
   `cfg.Excludes(path)`. The engine enforces exclusions anyway; skipping them

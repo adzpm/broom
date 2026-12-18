@@ -19,6 +19,7 @@ import (
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/fsscan/fsscantest"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -356,6 +357,55 @@ func TestArtifactsThatCannotBeReadInFull(t *testing.T) {
 	row := (&Screen{}).leaf(listed{finding: &partly, artifact: &a}, "node_modules")
 	assert.True(t, row.Disabled)
 	assert.Equal(t, "partly readable", row.Badge)
+}
+
+// A node_modules of root's (sudo npm install) cannot be moved to the
+// Trash: a move rewrites its link to its parent, which takes write
+// permission on it. Its row says so and cannot be ticked. The scan is
+// made to see the test's folders as another user's.
+func TestAnotherUsersArtifact(t *testing.T) {
+	e := envtest.New(t)
+	put(t, e, "code/app/package.json", "code/app/node_modules/lib/index.js")
+	fsscantest.AsAnotherUser(t)
+
+	res := scanHome(t, e, &fakeGit{})
+
+	a := artifactAt(t, e, res, "code/app/node_modules")
+	assert.Equal(t, core.AccessHeld, a.Finding.Access)
+
+	row := (&Screen{}).leaf(listed{finding: &a.Finding, artifact: &a}, "node_modules")
+	assert.True(t, row.Disabled)
+	assert.Equal(t, "another user's", row.Badge)
+}
+
+// A folder the walk could not read is "no access", with the hint its
+// refusal calls for: closed here by its permissions, which Full Disk
+// Access would not open.
+func TestAFolderTheWalkCannotRead(t *testing.T) {
+	if os.Getuid() == 0 {
+		t.Skip("root ignores file permissions")
+	}
+
+	e := envtest.New(t)
+	put(t, e, "code/shut/app/package.json", "code/shut/app/node_modules/x.js")
+
+	dir := e.HomePath("code", "shut")
+	require.NoError(t, os.Chmod(dir, 0))
+	t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
+
+	res := scanHome(t, e, &fakeGit{})
+
+	var denied []core.Finding
+
+	for _, f := range res.findings() {
+		if f.Path == dir {
+			denied = append(denied, f)
+		}
+	}
+
+	require.Len(t, denied, 1)
+	assert.Equal(t, core.AccessNone, denied[0].Access)
+	assert.Equal(t, core.PermissionsHint, denied[0].Note)
 }
 
 func TestACacheTagIsExtraEvidence(t *testing.T) {

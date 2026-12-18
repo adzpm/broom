@@ -279,7 +279,9 @@ func TestSafariWithoutFullDiskAccess(t *testing.T) {
 	found := ofRule(run(t, e, config.Config{}), "safari-history")
 	require.Len(t, found, 1)
 	assert.Equal(t, core.AccessNone, found[0].Access)
-	assert.Equal(t, core.FullDiskAccessHint, found[0].Note)
+	// Closed here by its permissions, the test's stand-in: privacy
+	// protection refuses with EPERM, and gets the Full Disk Access hint.
+	assert.Equal(t, core.PermissionsHint, found[0].Note)
 	assert.False(t, found[0].Selectable())
 }
 

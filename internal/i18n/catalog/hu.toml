@@ -185,6 +185,8 @@ partly_left.one = "{count} tételt csak részben lehetett olvasni, ezért egy si
 partly_left.other = "{count} tételt csak részben lehetett olvasni, ezért egy sima clean meghagyja őket: adja meg a szabályaikat a --rule kapcsolóval, hogy az olvasható részük törlődjön."
 held_left.one = "{count} tétel egy másik felhasználó mappáját tartalmazza, ezért egy sima clean meghagyja: adja meg a szabályát a --rule kapcsolóval, hogy az Önhöz tartozó része törlődjön."
 held_left.other = "{count} tétel más felhasználó mappáit tartalmazza, ezért egy sima clean meghagyja őket: adja meg a szabályaikat a --rule kapcsolóval, hogy az Önhöz tartozó részük törlődjön."
+locked_left.one = "{count} tétel a Finderben zárolt dolgot tartalmaz, ezért egy sima clean meghagyja: oldja fel (Infó megjelenítése), vagy adja meg a szabályát a --rule kapcsolóval, hogy a többi törlődjön."
+locked_left.other = "{count} tétel a Finderben zárolt dolgot tartalmaz, ezért egy sima clean meghagyja őket: oldja fel (Infó megjelenítése), vagy adja meg a szabályaikat a --rule kapcsolóval, hogy a többi törlődjön."
 leave_alone = "érintetlen"
 would_trash = "Kukába kerül"
 would_remove = "törlődne"
@@ -466,6 +468,7 @@ in_use = "használatban"
 check_first = "nézze meg"
 partly_readable = "részben olv."
 held = "más felhasználóé"
+locked = "zárolt"
 stays = "marad"
 hard_link = "hard link"
 tags_differ = "címkék eltérnek"
@@ -722,12 +725,14 @@ maybe_open_err = "a megnyitott fájlok listája nem érhető el, ezért lehet, h
 
 [data.hint]
 full_disk_access = "Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen újra."
-permissions = "Fájlengedélyek zárják, nem a macOS adatvédelme: a Full Disk Access sem nyitná meg."
+permissions = "Fájlengedélyek zárják, nem a macOS adatvédelme: a Teljes hozzáférés a lemezhez sem nyitná meg."
+both = "Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen újra. Fájlengedélyek zárják, nem a macOS adatvédelme: a Teljes hozzáférés a lemezhez sem nyitná meg."
 
 [data.note]
 partly_read = "Az elem egy része nem olvasható; a mérete alsó határ. {hint}"
 macos_service = "Ezt a gyorsítótárat egy macOS-szolgáltatás tartja, és mindig fut. Nincs Ön helyett kijelölve."
 held = "Itt egy mappa egy másik felhasználóé (a rooté, ha sudóval futtatott parancs hozta létre), ezért a broom nem tudja eltávolítani, ami benne van. Nincs Ön helyett kijelölve."
+locked = "Ez vagy valami benne zárolt (Finder: Infó megjelenítése, Zárolt), ezért a broom nem tudja egészben eltávolítani: nem oldja fel, amit Ön zárolt. Nincs Ön helyett kijelölve."
 maybe_running = "egy alkalmazás, amely futhat"
 no_process_list = "A futó alkalmazások listája nem érhető el, ezért ez az elem nincs Ön helyett kijelölve."
 unattributed = "Ez a mappa nem egy alkalmazásról kapta a nevét, ezért a broom nem tudja, hogy csak gyorsítótárat tartalmaz-e. Kijelölés előtt nézze meg, mi ez."
