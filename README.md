@@ -31,8 +31,9 @@ shown before it goes; one binary without sudo.
   [two things Docker and simctl take along](docs/COMPARISON.md#what-the-confirmation-does-not-name)
   are not on it.
 - **One binary, no sudo.** No administrator rights, no process of its
-  own left running, and the network only when you ask it to check your
-  applications for updates.
+  own left running (one exception: a [snapshot removal](docs/DISK-USAGE.md#removing-snapshots)
+  still going after ten minutes is left to finish), and the network only
+  when you ask it to check your applications for updates.
 
 ```sh
 brew install adzpm/tap/broom
