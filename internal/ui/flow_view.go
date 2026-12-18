@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"errors"
 	"fmt"
 	"math"
 	"slices"
@@ -13,6 +12,7 @@ import (
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/safedelete"
+	"github.com/adzpm/broom/internal/why"
 )
 
 const (
@@ -1220,7 +1220,7 @@ func thenFailed(results []safedelete.Result) int {
 // noAccess reports whether any result failed for lack of access.
 func noAccess(results []safedelete.Result) bool {
 	for _, r := range results {
-		if errors.Is(r.Err, safedelete.ErrNoAccess) {
+		if why.FullDiskAccessMayHelp(r.Item.Finding, r.Err) {
 			return true
 		}
 	}

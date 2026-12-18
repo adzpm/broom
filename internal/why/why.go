@@ -44,23 +44,51 @@ func Explain(err error) string {
 }
 
 // For is Explain for the entry that err stopped. An entry the scan
-// could read only in part, which the system then refused, is called
-// what the scan called it, "partly readable": "no access" would say
-// that nothing of it could be read. A look through it before a move to
-// the Trash says itself which folder it could not read.
+// could read only in part, or that holds another user's folder, which
+// the system then refused, is called what its mark in the list calls
+// it ("partly readable", "another user's"): "no access" would say that
+// nothing of it could be read. A look through it before a move to the
+// Trash says itself which folder it could not read.
 func For(f core.Finding, err error) string {
-	if PartlyReadable(f, err) {
-		return i18n.T("engine.partly_readable")
+	if mark := Mark(f, err); mark != "" {
+		return i18n.Text(mark)
 	}
 
 	return Explain(err)
 }
 
-// PartlyReadable reports whether the system refused an entry the scan
-// could read only in part (see For).
-func PartlyReadable(f core.Finding, err error) bool {
-	return f.Access == core.AccessPartial && errors.Is(err, safedelete.ErrNoAccess) &&
-		!errors.Is(err, safedelete.ErrUnchecked)
+// Mark is the mark in the list (in English) of an entry that err
+// stopped because of what the scan already knew of it, or "": the
+// system refused an entry the scan could read only in part, or one
+// that holds another user's folder (see For).
+func Mark(f core.Finding, err error) string {
+	if !errors.Is(err, safedelete.ErrNoAccess) || errors.Is(err, safedelete.ErrUnchecked) {
+		return ""
+	}
+
+	switch f.Access {
+	case core.AccessPartial:
+		return MarkPartlyReadable
+	case core.AccessHeld:
+		return MarkHeld
+	case core.AccessFull, core.AccessNone:
+		return ""
+	default:
+		return ""
+	}
+}
+
+// The marks in the list of an entry that cannot go whole.
+const (
+	MarkPartlyReadable = "partly readable"
+	MarkHeld           = "another user's"
+)
+
+// FullDiskAccessMayHelp reports whether err, which stopped the entry,
+// is a refusal that Full Disk Access may lift. It cannot lift one by
+// another user's folder: that is a matter of who owns it.
+func FullDiskAccessMayHelp(f core.Finding, err error) bool {
+	return errors.Is(err, safedelete.ErrNoAccess) && f.Access != core.AccessHeld
 }
 
 func explainEngine(err error) (string, bool) {

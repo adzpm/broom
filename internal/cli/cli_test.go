@@ -22,14 +22,14 @@ import (
 	"github.com/adzpm/broom/internal/safedelete"
 )
 
-// fixture is a home with a bit of everything: safe junk, caution
-// junk, junk of a running application, and data nothing may touch.
 // chrome is the process that runs in the fixture.
 var chrome = env.Proc{
 	PID: 1, Path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 	Name: "Google Chrome", BundleID: "com.google.Chrome",
 }
 
+// fixture is a home with a bit of everything: safe junk, caution
+// junk, junk of a running application, and data nothing may touch.
 func fixture(t *testing.T) env.Env {
 	t.Helper()
 

@@ -346,10 +346,16 @@ func TestArtifactsThatCannotBeReadInFull(t *testing.T) {
 	assert.Equal(t, core.AccessNone, closed.Access)
 	assert.False(t, closed.Selectable())
 
-	partly := artifactAt(t, e, res, "code/partly/node_modules").Finding
+	a := artifactAt(t, e, res, "code/partly/node_modules")
+	partly := a.Finding
 	assert.Equal(t, core.AccessPartial, partly.Access)
-	assert.True(t, partly.Selectable())
 	assert.False(t, partly.Preselected())
+
+	// It would go to the Trash, which refuses what it cannot look
+	// through: the row cannot be ticked.
+	row := (&Screen{}).leaf(listed{finding: &partly, artifact: &a}, "node_modules")
+	assert.True(t, row.Disabled)
+	assert.Equal(t, "partly readable", row.Badge)
 }
 
 func TestACacheTagIsExtraEvidence(t *testing.T) {

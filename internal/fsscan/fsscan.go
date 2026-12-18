@@ -11,6 +11,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"syscall"
 
@@ -29,6 +30,11 @@ type Usage struct {
 	// Denied is the number of directories and entries that could not
 	// be read. When it is not zero, Bytes is a lower bound.
 	Denied int64
+	// Held is the number of directories whose entries this process may
+	// not remove: another user's, which it may not write to (one a
+	// command run with sudo made belongs to root). What they hold stays
+	// when the tree is removed.
+	Held int64
 }
 
 // Access maps the usage onto the access level of a finding. A
@@ -105,24 +111,31 @@ func Measure(ctx context.Context, path string, links *Links) (Usage, error) {
 		return u, nil
 	}
 
-	err = filepath.WalkDir(path, func(_ string, d fs.DirEntry, walkErr error) error {
+	// The directories met whose entries this process may not remove,
+	// until an entry is found in them.
+	held := make(map[string]bool)
+
+	err = filepath.WalkDir(path, func(p string, d fs.DirEntry, walkErr error) error {
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
 
-		return u.visit(d, walkErr, devOf(top), links)
+		return u.visit(p, d, walkErr, devOf(top), links, held)
 	})
 
 	return u, err
 }
 
-// visit accounts for one entry of a walk.
-func (u *Usage) visit(d fs.DirEntry, walkErr error, dev uint64, links *Links) error {
+// visit accounts for one entry of a walk, at path p.
+func (u *Usage) visit(p string, d fs.DirEntry, walkErr error, dev uint64, links *Links, held map[string]bool) error {
 	if walkErr != nil {
-		// A directory that cannot be listed: count it and move on.
-		u.Denied++
+		// A directory that cannot be listed: count it and move on. One
+		// that is gone is not there to count.
+		if !errors.Is(walkErr, fs.ErrNotExist) {
+			u.Denied++
+		}
 
-		return nil //nolint:nilerr // an unreadable directory is counted, not fatal
+		return nil
 	}
 
 	info, err := d.Info()
@@ -137,6 +150,16 @@ func (u *Usage) visit(d fs.DirEntry, walkErr error, dev uint64, links *Links) er
 	st, ok := info.Sys().(*syscall.Stat_t)
 	if !ok {
 		return nil
+	}
+
+	if dir := filepath.Dir(p); held[dir] {
+		u.Held++
+
+		delete(held, dir)
+	}
+
+	if d.IsDir() && !MayEmpty(st) {
+		held[p] = true
 	}
 
 	// Another filesystem mounted inside the tree is not part of it.
@@ -163,6 +186,48 @@ func (u *Usage) add(st *syscall.Stat_t, links *Links) {
 
 	u.Bytes += st.Blocks * blockSize
 }
+
+// MayEmpty reports whether this process may remove the entries of the
+// directory st describes: it may write to it, or it owns it and may
+// make it writable, as the engine does (see internal/safedelete). The
+// permission bits decide; an access control list that grants more is
+// not looked at, so a directory may be called held that is not.
+func MayEmpty(st *syscall.Stat_t) bool {
+	const (
+		otherWrite = 0o002
+		groupWrite = 0o020
+	)
+
+	id := ids()
+	mode := uint32(st.Mode) //nolint:unconvert,nolintlint // uint16 on Darwin, uint32 on Linux
+
+	switch {
+	case id.uid == 0, st.Uid == id.uid:
+		return true
+	case mode&otherWrite != 0:
+		return true
+	default:
+		return mode&groupWrite != 0 && slices.Contains(id.groups, st.Gid)
+	}
+}
+
+// identity is who this process is, as far as permissions go.
+type identity struct {
+	uid    uint32
+	groups []uint32
+}
+
+// ids is the identity of this process, read once.
+var ids = sync.OnceValue(func() identity {
+	id := identity{uid: uint32(os.Geteuid()), groups: []uint32{uint32(os.Getegid())}}
+
+	groups, _ := os.Getgroups()
+	for _, g := range groups {
+		id.groups = append(id.groups, uint32(g))
+	}
+
+	return id
+})
 
 func devOf(st *syscall.Stat_t) uint64 {
 	return uint64(st.Dev) //nolint:unconvert,gosec,nolintlint // int32 on Darwin, uint64 on Linux

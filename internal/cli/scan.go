@@ -284,6 +284,10 @@ func (a *App) scanText(s session, findings []core.Finding, rules map[string]core
 			"taken", i18n.N("flow.items", selectedCount), "taken_size", i18n.Bytes(selected)))
 	}
 
+	if s.module == nil || !s.module.Info().Explicit {
+		a.line(partlyLeftLine(s, findings, rules))
+	}
+
 	if blind > 0 {
 		fmt.Fprintln(a.out, i18n.N("cli.scan.unreadable", blind, "hint", i18n.Text(core.FullDiskAccessHint)))
 	}
@@ -297,7 +301,9 @@ func tally(f core.Finding, taken map[string]bool, selected int64, count, blind i
 		count++
 	}
 
-	if f.Access == core.AccessNone {
+	// What is in use is not taken anyway: Full Disk Access would not
+	// change that (a macOS service's cache is always in use).
+	if f.Access == core.AccessNone && f.RunningApp == "" {
 		blind++
 	}
 
@@ -335,16 +341,16 @@ func alias(f core.Finding, rule core.Rule) string {
 // remark is the bracketed note after a path.
 func remark(f core.Finding, rule core.Rule) string {
 	switch {
-	case f.Access == core.AccessNone:
-		return "  [" + i18n.T("cli.scan.no_access") + "]"
 	case f.RunningApp != "":
 		return "  [" + i18n.T("cli.scan.in_use_by", "app", core.OneLine(f.RunningApp)) + "]"
+	case f.Access == core.AccessNone:
+		return "  [" + access(f) + "]"
 	case f.Stays != "":
 		return "  [" + i18n.T("cli.scan.stays", "why", core.OneLine(i18n.Text(f.Stays))) + "]"
 	case heldBack(f, rule):
 		return "  [" + i18n.T("cli.scan.held_back") + "]"
-	case f.Access == core.AccessPartial:
-		return "  [" + i18n.T("cli.scan.partly_readable") + "]"
+	case f.Access == core.AccessPartial, f.Access == core.AccessHeld:
+		return "  [" + access(f) + "]"
 	default:
 		return ""
 	}

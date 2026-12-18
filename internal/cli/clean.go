@@ -15,6 +15,7 @@ import (
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
+	reason "github.com/adzpm/broom/internal/why"
 )
 
 // Clean handles the clean command.
@@ -59,6 +60,7 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	summary := i18n.T("cli.clean.summary", "items", i18n.N("flow.items", len(accepted)), "size", i18n.Bytes(size))
 
 	a.takenByPathOnly(s, findings, ruleIDs(cmd))
+	defer a.line(plainLeft(s, findings, rules, cmd)) // said last, once the rest is done
 
 	switch {
 	case (m.Info().Explicit || len(cmd.StringSlice(pathFlag.Name)) > 0) && len(accepted) < len(items):
@@ -289,13 +291,8 @@ func (a *App) list(s session, checks []safedelete.Check) ([]safedelete.Item, int
 			continue
 		}
 
-		remark := ""
-		if c.Item.Finding.Access == core.AccessPartial {
-			remark = i18n.T("cli.scan.partly_readable")
-		}
-
 		fmt.Fprint(a.out, planLine(verb(c.Item.Finding.Disposal), i18n.Bytes(c.Item.Finding.Size), c.Item.Rule.ID,
-			s.entry(c.Item), remark))
+			s.entry(c.Item), access(c.Item.Finding)))
 		fmt.Fprint(a.out, thenLines(c.Item, ""))
 		fmt.Fprint(a.out, partLines(c.Item.Finding, pad("", actionColumn)+" "))
 
@@ -464,7 +461,7 @@ func choose(findings []core.Finding, rules map[string]core.Rule, only []string, 
 		switch {
 		case len(only) > 0 && !named:
 			continue
-		case len(only) == 0 && (f.Risk != core.RiskSafe || f.Access == core.AccessPartial):
+		case len(only) == 0 && (f.Risk != core.RiskSafe || f.Access != core.AccessFull):
 			// Not what the interface would preselect: an entry that
 			// is not safe, or that cannot go whole.
 			continue
@@ -474,6 +471,55 @@ func choose(findings []core.Finding, rules map[string]core.Rule, only []string, 
 	}
 
 	return items
+}
+
+// plainLeft is the line that says how many entries a plain clean
+// leaves only because the scan could read them in part, or "".
+func plainLeft(s session, findings []core.Finding, rules map[string]core.Rule, cmd *cli.Command) string {
+	if len(ruleIDs(cmd)) > 0 || len(cmd.StringSlice(pathFlag.Name)) > 0 {
+		return ""
+	}
+
+	return partlyLeftLine(s, findings, rules)
+}
+
+// partlyLeftLine says how many entries a plain clean leaves only
+// because the scan could read them in part, or is "" for none.
+func partlyLeftLine(s session, findings []core.Finding, rules map[string]core.Rule) string {
+	if n := partlyLeft(s, findings, rules); n > 0 {
+		return i18n.N("cli.clean.partly_left", n)
+	}
+
+	return ""
+}
+
+// line prints a line of its own, unless it is empty.
+func (a *App) line(text string) {
+	if text != "" {
+		fmt.Fprintln(a.out, text)
+	}
+}
+
+// partlyLeft counts the entries a plain clean leaves only because the
+// scan could read them in part: it would take them otherwise. Naming
+// their rule takes them.
+func partlyLeft(s session, findings []core.Finding, rules map[string]core.Rule) int {
+	reserved := pathRules(s.module)
+	n := 0
+
+	for _, f := range findings {
+		if f.Access != core.AccessPartial || slices.Contains(reserved, f.RuleID) {
+			continue
+		}
+
+		f.Access = core.AccessFull
+
+		if len(choose([]core.Finding{f}, rules, nil, false)) == 1 {
+			n++
+		}
+	}
+
+	return n
 }
 
 func verb(d core.Disposal) string {
@@ -538,7 +584,7 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 		case safedelete.OutcomeFailed, safedelete.OutcomeRefused:
 			failed++
 			note = whyFor(r.Item.Finding, r.Err)
-			noAccess = noAccess || errors.Is(r.Err, safedelete.ErrNoAccess)
+			noAccess = noAccess || reason.FullDiskAccessMayHelp(r.Item.Finding, r.Err)
 		}
 
 		if r.Outcome != safedelete.OutcomeTrashed {

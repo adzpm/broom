@@ -143,9 +143,12 @@ application's bundle identifier (`com.example.app`). Other folders are
 listed with `check first` and left for you to decide; a few that are known
 not to be caches (Poetry's virtual environments, Deno's storage, browsers
 installed by Playwright and Cypress) are never listed. A folder there that
-broom cannot open (one of root's, left by a command run with `sudo`, or
-one macOS protects) is listed as `no access`, and one with such a folder
-inside as `partly readable`; neither is preselected.
+broom cannot open (one of root's, or one macOS protects) is listed as
+`no access`, and one with such a folder inside as `partly readable`; one
+of root's that it can read (a command run with `sudo` makes them) is
+listed as `another user's`, since what it holds cannot be removed. None
+of them is preselected. A cache of a macOS service that macOS closes is
+listed as in use by macOS, as when it can be read.
 
 ## Safari
 

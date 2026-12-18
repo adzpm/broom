@@ -23,16 +23,28 @@ selected for you. Data of an application that is running is marked `in use`
 and is not selected for you either. An entry the scan cannot vouch for is
 marked `check first`; one that is only listed says why it stays (`needs
 admin rights`, `not scanned`, `listed only`, `booted`) and
-has no box. A folder broom cannot open at all, such as one of root's that
-a command run with `sudo` left in `~/Library/Caches`, is marked
-`no access` and has no box either. One it could read only in part is
-marked `partly readable` and is not selected for you: what it could not
-read would stay, and a move to the Trash refuses it, so it cannot go
-whole. Selected by hand, it is listed as failed, `partly readable`, once
-what can be read of it is removed (or, when it was to go to the Trash,
-with what could not be looked through). What another program removes (Docker's images and build
-cache) shows the command that removes it, in the details and on the
-confirmation, which says that it does not go to the Trash.
+has no box.
+
+Some entries cannot go whole, and are never selected for you:
+
+- A folder broom cannot open at all is marked `no access` and has no
+  box. The cache of a macOS service stays marked `in use`, open or not.
+- One it could read only in part is marked `partly readable`: what it
+  could not read would stay. Removed for good, it can be ticked by hand;
+  what can be read of it then goes, and the summary lists it as failed,
+  `partly readable`. One that would go to the Trash has no box, because
+  the move refuses a folder it cannot look through; an application in
+  the uninstaller whose own bundle is partly readable says so on its
+  row, as one that runs or needs admin rights does.
+- One that holds another user's folder, such as one of root's that a
+  command run with `sudo` left in `~/Library/Caches`, is marked
+  `another user's`: broom may not remove what that folder holds. Ticked
+  by hand, it is listed as failed, `another user's`, and the summary does
+  not suggest Full Disk Access, which would not change who owns it.
+
+What another program removes (Docker's images and build cache) shows the
+command that removes it, in the details and on the confirmation, which
+says that it does not go to the Trash.
 
 Sizes are what the files occupy on disk, hard links counted once. Freed
 space is an estimate: APFS can share blocks between files.

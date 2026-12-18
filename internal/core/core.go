@@ -58,6 +58,12 @@ const (
 	// AccessNone means the path could not be read at all (file permissions
 	// or macOS privacy protection). Such a finding cannot be selected.
 	AccessNone Access = "none"
+	// AccessHeld means the scan read everything, and a folder in it (or
+	// the entry itself) belongs to another user who alone may remove
+	// what it holds: removed for good, the entry cannot go whole. Like
+	// a partly readable finding, it may be selected, and is never
+	// selected for the user.
+	AccessHeld Access = "held"
 )
 
 // FullDiskAccessHint is shown next to every finding the scan could not read.

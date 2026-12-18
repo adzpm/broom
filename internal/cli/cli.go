@@ -307,14 +307,31 @@ func why(err error) string {
 }
 
 // whyFor is why for the entry that err stopped: an entry the scan
-// could read only in part, stopped by what could not be read, is
-// "partly readable" here as well (see why.For).
+// could not read in full, or that holds another user's folder, is
+// called here what the scan calls it (see why.For).
 func whyFor(f core.Finding, err error) string {
-	if reason.PartlyReadable(f, err) {
-		return i18n.T("engine.partly_readable")
+	if reason.Mark(f, err) != "" {
+		return access(f)
 	}
 
 	return why(err)
+}
+
+// access is what the scan says of an entry it could not read in full,
+// or that holds another user's folder; "" for any other.
+func access(f core.Finding) string {
+	switch f.Access {
+	case core.AccessNone:
+		return i18n.T("cli.scan.no_access")
+	case core.AccessPartial:
+		return i18n.T("cli.scan.partly_readable")
+	case core.AccessHeld:
+		return i18n.Text(reason.MarkHeld)
+	case core.AccessFull:
+		return ""
+	default:
+		return ""
+	}
 }
 
 // Interface opens the terminal interface.

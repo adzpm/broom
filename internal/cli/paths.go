@@ -90,6 +90,9 @@ func notByPathReason(f core.Finding, rule core.Rule) string {
 	switch {
 	case rule.RequiresAdmin:
 		return i18n.T("cli.paths.needs_admin")
+	case !f.Selectable():
+		// The rule does not take it either.
+		return i18n.T("cli.paths.unreadable")
 	case f.Stays != "":
 		return i18n.T("cli.paths.stays", "why", i18n.Text(f.Stays))
 	default:

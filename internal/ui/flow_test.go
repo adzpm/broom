@@ -446,6 +446,53 @@ func TestFlowSummaryListsFailures(t *testing.T) {
 	assert.Contains(t, view, "~/Library/Caches/com.example.one · changed since the scan")
 }
 
+// An entry that holds another user's folder is marked so, and is not
+// selected for the user; one that could be read only in part and was
+// to go to the Trash cannot be ticked at all: the move refuses it.
+func TestEntriesThatCannotGoWholeInTheList(t *testing.T) {
+	x := newFlowFixture(t)
+	x.findings[0].Access = core.AccessHeld
+	x.findings[1].Access = core.AccessPartial
+	x.findings[1].Disposal = core.DisposalTrash
+
+	roots := GroupByRule(x.findings, x.flow.rules)
+	held, trashed := roots[0].Children[0].Children[0], roots[0].Children[0].Children[1]
+
+	assert.Equal(t, "another user's", held.Badge)
+	assert.False(t, held.Checked)
+	assert.True(t, held.Reserved)
+	assert.False(t, held.Disabled, "the user may tick it")
+
+	assert.Equal(t, "partly readable", trashed.Badge)
+	assert.True(t, trashed.Disabled)
+	assert.False(t, trashed.Checked)
+
+	tree := NewTree(roots, NewTheme(false))
+	tree.SelectSuggested()
+	assert.False(t, held.Checked)
+	assert.False(t, trashed.Checked)
+}
+
+// An entry that holds another user's folder fails as "another user's",
+// its mark in the list, and Full Disk Access is not offered for it:
+// it would not change who owns the folder.
+func TestFlowSummaryCallsAHeldEntrySo(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	held := x.findings[0]
+	held.Access = core.AccessHeld
+	item := safedelete.Item{Rule: x.flow.rules["caches"], Finding: held}
+	refused := fmt.Errorf("%w: %w", safedelete.ErrIncomplete, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, unix.EACCES))
+
+	x.flow.Update(cleanDoneMsg{results: []safedelete.Result{
+		{Item: item, Outcome: safedelete.OutcomeFailed, Err: refused},
+	}})
+
+	view := x.view()
+	assert.Contains(t, view, "~/Library/Caches/com.example.one · another user's")
+	assert.NotContains(t, view, "Full Disk Access")
+}
+
 // An entry the scan could read only in part, which the system then
 // refused, fails as "partly readable", as the list called it: not as
 // "no access".
@@ -635,6 +682,11 @@ func TestGroupByRule(t *testing.T) {
 	assert.False(t, partly.Checked, "what cannot go whole is not ticked for the user")
 	assert.True(t, partly.Reserved, "nor by selecting what is suggested")
 	assert.False(t, partly.Disabled, "the user may tick it")
+
+	tree := NewTree(roots, NewTheme(false))
+	tree.SelectSuggested()
+	assert.False(t, partly.Checked, "selecting what is suggested leaves it")
+	assert.True(t, caches.Children[1].Disabled)
 
 	assert.Equal(t, "no access", blocked.Badge)
 	assert.True(t, blocked.Disabled)

@@ -31,9 +31,11 @@ func ProtectedRoot() (string, bool) {
 func Protected(t *testing.T, root string, folders ...string) {
 	t.Helper()
 
+	// Every macOS has it: a run that cannot refuse is a failure, not a
+	// skip nobody sees.
 	sandbox, err := exec.LookPath("sandbox-exec")
 	if err != nil {
-		t.Skip("sandbox-exec is not there to refuse a folder as macOS privacy protection does")
+		t.Fatalf("sandbox-exec, which refuses a folder as macOS privacy protection does: %v", err)
 	}
 
 	var profile strings.Builder
