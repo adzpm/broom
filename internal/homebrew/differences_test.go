@@ -3,6 +3,7 @@ package homebrew
 import (
 	"encoding/json"
 	"fmt"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -213,4 +214,48 @@ func TestTheTargetsOfAppStanzas(t *testing.T) {
 		assert.Equal(t, w.path, path, args)
 		assert.Equal(t, w.exact, exact, args)
 	}
+}
+
+// A caskfile is a regular file of the record: one that is a link, to a
+// file however good, is not opened, and a record that has no other is
+// not a cask Homebrew counts. The next kind of caskfile still counts.
+func TestACaskfileThatIsALinkIsNotRead(t *testing.T) {
+	e := envtest.New(t)
+
+	room := record(t, e, "zed", "1.0", "20261201120000.000", `{"uninstall_artifacts":[{"app":["Zed.app"]}]}`)
+	casks := filepath.Join(room, ".metadata", "1.0", "20261201120000.000", "Casks")
+	elsewhere := filepath.Join(e.Root, "elsewhere.json")
+	write(t, elsewhere, `{"artifacts":[{"app":["Zed.app"]}]}`)
+	require.NoError(t, os.Remove(filepath.Join(casks, "zed.json")))
+	envtest.Symlink(t, elsewhere, filepath.Join(casks, "zed.json"))
+
+	assert.Empty(t, Records(e), "a record whose only caskfile is a link")
+
+	write(t, filepath.Join(casks, "zed.internal.json"), `{"artifacts":[{"app":["Zed.app"]}]}`)
+
+	records := Records(e)
+	require.Len(t, records, 1)
+	assert.Equal(t, filepath.Join(casks, "zed.internal.json"), records[0].Caskfile)
+}
+
+// broom looks at no more than maxCasks entries of one Caskroom, the
+// first by name: a record past them is not read.
+func TestTheEntriesOfACaskroomAreBounded(t *testing.T) {
+	e := envtest.New(t)
+	room := e.SysPath("opt", "homebrew", "Caskroom")
+
+	for _, token := range []string{"a-first", "z-last"} {
+		write(t, filepath.Join(room, token, ".metadata", "1.0", "1", "Casks", token+".json"), `{}`)
+	}
+
+	for i := range maxCasks - 1 {
+		write(t, filepath.Join(room, fmt.Sprintf("f%05d", i)), "")
+	}
+
+	records := Records(e)
+	require.Len(t, records, 1)
+	assert.Equal(t, "a-first", records[0].Token)
+
+	require.NoError(t, os.Remove(filepath.Join(room, "f00000")))
+	assert.Len(t, Records(e), 2)
 }
