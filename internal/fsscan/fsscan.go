@@ -37,10 +37,11 @@ type Usage struct {
 	// refused (EPERM), which Full Disk Access lifts. The others file
 	// permissions refused (EACCES), which it does not.
 	Guarded int64
-	// Held is the number of directories whose entries this process may
-	// not remove: another user's, which it may not write to (one a
-	// command run with sudo made belongs to root). What they hold stays
-	// when the tree is removed.
+	// Held is not zero when the tree holds a directory whose entries
+	// this process may not remove: another user's, which it may not
+	// write to (one a command run with sudo made belongs to root). What
+	// it holds stays when the tree is removed. The walk stops asking at
+	// the first one, so Held is 0 or 1.
 	Held int64
 	// TopHeld says that the tree is such a directory itself. It cannot
 	// be moved to another folder either: a move rewrites its link to
@@ -375,7 +376,9 @@ func (h holding) holds(path string, st *syscall.Stat_t) bool {
 	case holdsOthers:
 		return st.Uid != ids().uid
 	case holdsUndeletable:
-		return !ids().mayDelete(path)
+		// A locked entry cannot be deleted from any folder: it is
+		// counted as locked, which is what keeps it.
+		return !lockedSt(st) && !ids().mayDelete(path)
 	case holdsNothing:
 		return false
 	default:

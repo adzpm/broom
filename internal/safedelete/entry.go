@@ -117,11 +117,11 @@ func (e *Engine) checkMove(t *target) error {
 		return classify(err)
 	}
 
+	if lock := moveLock(&t.st, &parent); lock != "" {
+		return fmt.Errorf("%w: %s", ErrNotMovable, lock)
+	}
+
 	switch {
-	case locked(&t.st):
-		return fmt.Errorf("%w: it is locked (Finder: Get Info, Locked)", ErrNotMovable)
-	case lockedFolder(&parent):
-		return fmt.Errorf("%w: its folder is locked (Finder: Get Info, Locked)", ErrNotMovable)
 	case e.env.UID == 0:
 		return nil
 	case unix.Faccessat(t.dir, ".", unix.W_OK|unix.X_OK, 0) != nil:
@@ -136,6 +136,21 @@ func (e *Engine) checkMove(t *target) error {
 	}
 
 	return nil
+}
+
+// moveLock says which flag keeps an entry from moving, from the stat of
+// the entry and of its folder, or is "": one of the entry's own
+// (sunlnk included), or one of its folder's that keeps the folder's
+// entries in it (sunlnk not: /Applications carries it).
+func moveLock(entry, parent *unix.Stat_t) string {
+	switch {
+	case locked(entry):
+		return "it is locked (Finder: Get Info, Locked)"
+	case lockedFolder(parent):
+		return "its folder is locked (Finder: Get Info, Locked)"
+	default:
+		return ""
+	}
 }
 
 // Locked reports whether the entry at a path carries a flag that keeps

@@ -198,7 +198,7 @@ func unlink(dir int, name string, st *unix.Stat_t, flags int, inside bool, t *ta
 		err = unix.Unlinkat(dir, name, flags)
 	}
 
-	if err != nil && locked(st) {
+	if err != nil && (locked(st) || folderLocked(dir)) {
 		return fmt.Errorf("%w: %w", ErrLocked, classify(err))
 	}
 
@@ -215,6 +215,14 @@ func unlink(dir int, name string, st *unix.Stat_t, flags int, inside bool, t *ta
 	}
 
 	return nil
+}
+
+// folderLocked reports whether the open directory dir carries a flag
+// that keeps its entries in it.
+func folderLocked(dir int) bool {
+	var st unix.Stat_t
+
+	return unix.Fstat(dir, &st) == nil && lockedFolder(&st)
 }
 
 // makeWritable gives the owner write access to an open directory and
