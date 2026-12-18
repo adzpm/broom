@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 
@@ -197,6 +198,26 @@ func TestCoverInnerItems(t *testing.T) {
 	assert.Positive(t, c.Items[1].Allocated)
 }
 
+// blocks: the allocated size of the paths below root (a folder has blocks
+// of its own on some file systems).
+func blocks(t *testing.T, root string, rels ...string) int64 {
+	t.Helper()
+
+	var n int64
+
+	for _, rel := range rels {
+		info, err := os.Lstat(filepath.Join(root, rel))
+		require.NoError(t, err)
+
+		st, ok := info.Sys().(*syscall.Stat_t)
+		require.True(t, ok)
+
+		n += st.Blocks * 512
+	}
+
+	return n
+}
+
 func TestCover(t *testing.T) {
 	root := t.TempDir()
 	write := func(rel string, n int) {
@@ -219,7 +240,7 @@ func TestCover(t *testing.T) {
 	a, b := c.Items[0], c.Items[1]
 	assert.Equal(t, a.Allocated, a.Covered["above"])
 	assert.Equal(t, b.Allocated, b.Covered["above"])
-	assert.Equal(t, a.Allocated/2, a.Covered["part"])
+	assert.Equal(t, blocks(t, root, "a/x", "a/x/1"), a.Covered["part"])
 	assert.Zero(t, b.Covered["part"])
 	assert.Equal(t, 1, c.Outside["part"].Entries)
 	assert.Equal(t, int64(5), c.Outside["part"].Bytes)
