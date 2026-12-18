@@ -18,8 +18,27 @@ words are longer than any real one's). It takes seconds;
 `scripts/screens.sh` does the same in tmux, slowly, for the few screens
 a test cannot capture. `scripts/demo.tape`
 records the demo GIF of the [README](../README.md) with [VHS](https://github.com/charmbracelet/vhs)
-(see the comment at its top). Tests never touch real data: inside a test binary the engine
+(see the comment at its top), and the four stills of its list of modules
+in [screenshots](screenshots), from the same sandbox; VHS records
+headless, in a terminal of its own. Tests never touch real data: inside a test binary the engine
 refuses any path outside the temporary directory.
+
+`.github/assets/social-preview.png` is the card GitHub shows for links to
+the repository; it is uploaded by hand in Settings > General > Social
+preview, as GitHub has no API for it. It is rendered from
+`social-preview.svg` beside it, 1280×640:
+
+```sh
+rsvg-convert -w 1280 -h 640 .github/assets/social-preview.svg \
+  -o .github/assets/social-preview.png      # brew install librsvg
+```
+
+The SVG holds the tile, the name on its board and the headline as
+outlines, as the banners do, and the screen as an embedded PNG: the junk
+cleanup of the demo sandbox, recorded by VHS at font size 28 in 84×24
+cells. The layout comes from the Board look of adzpm/brand (commit
+`1a4bccf`): new words or a new screen are drawn there, not edited in the
+SVG.
 
 To add a module, read [ARCHITECTURE.md](ARCHITECTURE.md). To
 add a language, read [TRANSLATING.md](TRANSLATING.md). To lay out
