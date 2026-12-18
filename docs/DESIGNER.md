@@ -339,7 +339,7 @@ drive the real interface in the process (see
   `test/export.js` with node: on CI node must be there);
 - the page's own tests fail (`node --test tools/designer/test/`);
 - the page, opened from file:// in a headless Chrome and used with the
-  mouse and the keys only (`test/browser/use.test.js`, run by
+  mouse and the keys only (`test/browser/use-*.test.js`, run by
   `TestThePageByHand` when node and Chrome are installed, as on CI),
   does not do what a person asks: one block added is one block, ⌘C ⌘V
   and Ctrl+C Ctrl+V paste once where they should, the menus, wrapping,

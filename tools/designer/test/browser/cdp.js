@@ -2,7 +2,7 @@
 // it starts a headless Chrome, opens the designer from file:// as a person
 // does, and drives it with real input events (the mouse, the keys, as
 // Chrome gets them from the system), reading back only what the page shows
-// (its DOM and what it keeps in localStorage). test/browser/use.test.js
+// (its DOM and what it keeps in localStorage). test/browser/use-*.test.js
 // runs on it; go test ./tools/designer runs that when node and Chrome are
 // there.
 'use strict';
@@ -124,9 +124,15 @@ async function launch(opts) {
   const args = ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--no-default-browser-check', '--window-size=1600,1000', 'about:blank'];
   // A Linux runner has no sandbox for Chrome to use, and a small /dev/shm.
   if (process.platform === 'linux') args.unshift('--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu');
-  const proc = spawn(exe, args, { stdio: ['ignore', 'ignore', 'pipe'], detached: true });
-  let stderr = '';
-  proc.stderr.on('data', (d) => { stderr = (stderr + d).slice(-4000); });
+  // Chrome's stderr goes to a file of the profile, not to a pipe of this
+  // process: Chrome's crash handler, which leaves Chrome's group at once
+  // (and so outlives close for half a minute or more), would hold a pipe
+  // open, and node --test waits for that before it ends a file of tests.
+  const errFile = path.join(dir, 'chrome-stderr.log');
+  const errFd = fs.openSync(errFile, 'w');
+  const proc = spawn(exe, args, { stdio: ['ignore', 'ignore', errFd], detached: true });
+  fs.closeSync(errFd);
+  const stderr = () => { try { return fs.readFileSync(errFile, 'utf8').slice(-4000); } catch (e) { return ''; } };
   let gone = false;
   const exit = new Promise((resolve) => proc.once('exit', (code, signal) => { gone = true; resolve({ code, signal }); }));
   // Chrome's helpers (GPU, network, renderers) are in its group, and can
@@ -134,10 +140,20 @@ async function launch(opts) {
   const killGroup = () => { try { process.kill(-proc.pid, 'SIGKILL'); } catch (e) { /* ESRCH: none left */ } };
 
   // A test that throws, or a process that ends, before close: no Chrome
-  // left running, and its profile removed after it is dead.
+  // left running, and its profile removed after it is dead. Nothing can
+  // be waited for in an exit handler but by blocking: the removal is
+  // tried again until the processes just killed have stopped writing into
+  // the profile (a helper that is still writing makes a folder not empty
+  // as it is removed), for at most EXIT_WAIT.
   const atExit = () => {
     killGroup();
-    try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* nothing more to do */ }
+    const until = Date.now() + EXIT_WAIT;
+    for (;;) {
+      try { fs.rmSync(dir, { recursive: true, force: true }); return; } catch (e) {
+        if (Date.now() > until) { log('cdp: could not remove the Chrome profile ' + dir + ': ' + (e.code || e.message)); return; }
+      }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+    }
   };
   const onSignal = (sig) => { atExit(); detach(); process.kill(process.pid, sig); };
   const SIGNALS = ['SIGINT', 'SIGTERM', 'SIGHUP'];
@@ -162,8 +178,9 @@ async function launch(opts) {
     detach();
     killGroup();
     const done = await within(exit, EXIT_WAIT);
+    const said = stderr();
     await removeProfile();
-    throw new Error('Chrome did not start (' + exe + (done ? ', exit ' + (done.code === null ? done.signal : done.code) : '') + '): ' + stderr);
+    throw new Error('Chrome did not start (' + exe + (done ? ', exit ' + (done.code === null ? done.signal : done.code) : '') + '): ' + said);
   }
   return {
     port, dir, proc,
