@@ -6,6 +6,7 @@ import (
 	"charm.land/bubbles/v2/key"
 	"github.com/charmbracelet/x/ansi"
 
+	"github.com/adzpm/broom/internal/demo"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -148,8 +149,10 @@ func (a *App) topRow() string {
 		}
 	}
 
+	// A recording (a build with the demo tag, in a sandbox) is drawn as
+	// a user sees broom; every other sandbox carries its chip.
 	sandbox := ""
-	if a.deps.Env.Sandboxed {
+	if a.deps.Env.Sandboxed && !demo.Build {
 		sandbox = th.Upper(i18n.T("shell.sandbox"))
 	}
 

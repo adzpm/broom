@@ -464,6 +464,8 @@ func (a *App) session() (session, error) {
 		return session{}, err
 	}
 
+	a.recordAs(e)
+
 	cfg := config.Load(e)
 
 	var known, comeAndGo []string

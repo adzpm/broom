@@ -50,6 +50,13 @@ jobs:
             exit 1
           fi
 
+      # The demo build (-tags demo, docs/DEVELOPMENT.md) is for recordings
+      # only: no release may carry a build tag. This reads GOFLAGS, the
+      # GoReleaser configuration and this workflow as YAML, before
+      # anything is published.
+      - name: Check that the release is no demo build
+        run: go run scripts/release-check.go
+
       # The release here (GITHUB_TOKEN), and the cask in adzpm/homebrew-tap
       # (an SSH deploy key with write access to that repository only).
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0

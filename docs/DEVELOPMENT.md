@@ -18,8 +18,62 @@ words are longer than any real one's). It takes seconds;
 `scripts/screens.sh` does the same in tmux, slowly, for the few screens
 a test cannot capture. `scripts/demo.tape`
 records the demo GIF of the [README](../README.md) with [VHS](https://github.com/charmbracelet/vhs)
-(see the comment at its top). Tests never touch real data: inside a test binary the engine
+(see the comment at its top), and the four stills of its list of modules
+in [screenshots](screenshots), from the same sandbox; VHS records
+headless, in a terminal of its own. The tape starts broom only once the
+build and the sandbox are ready, in one command, and waits for each
+screen it shows. An interrupted recording leaves its `/tmp/broom-demo.*`
+folder behind: remove it with `chmod -R u+w` first, as the sandbox holds
+folders without write permission.
+
+**The demo build.** The tape builds with `-tags demo`, a build no
+release is made from. In a sandbox, and only there, it changes what is
+drawn, never what is done:
+
+- the scan and the clean wait `BROOM_DEMO_PACE` milliseconds at each
+  entry, so that the progress can be seen (a sandbox is scanned in a
+  blink);
+- the disk is fixed: the VOLUME line of the main screen and Disk usage
+  show the disk of the captures of [screens](screens) (494 GB, 163 GB
+  free), so that a recording shows nothing of the Mac it is made on and
+  comes out the same on every Mac;
+- the `SANDBOX` chip is not drawn, so that the images show broom as a
+  user sees it.
+
+Nothing the sandbox does changes: it is the same fixture home, and
+Docker, simctl, tmutil and launchd are still the simulated ones. Outside
+a sandbox a demo build changes nothing: no wait, the real disk, and no
+sandbox to label. The switch is `demo.Build` (`internal/demo`), a
+constant chosen by the build tag: no variable, flag or `-ldflags` can
+set it in another build, the release workflow refuses to build with a
+tag, and `TestOnlyTheBuildTagMakesARecording` and
+`TestASandboxCarriesItsChipInEveryBuildButTheDemo` fail if a normal
+build drew a sandbox without its chip. The `check` job of CI also vets
+the whole tree with the tag and runs `go test -tags demo ./internal/demo
+./internal/shell`, so the demo build keeps compiling; under the tag the
+tests that draw a sandbox's masthead skip (`drawsTheSandboxChip`), and
+`TestADemoBuildDrawsNoSandboxChip` checks what the demo build draws
+instead.
+
+Tests never touch real data: inside a test binary the engine
 refuses any path outside the temporary directory.
+
+`.github/assets/social-preview.png` is the card GitHub shows for links to
+the repository; it is uploaded by hand in Settings > General > Social
+preview, as GitHub has no API for it. It is rendered from
+`social-preview.svg` beside it, 1280×640:
+
+```sh
+rsvg-convert -w 1280 -h 640 .github/assets/social-preview.svg \
+  -o .github/assets/social-preview.png      # brew install librsvg
+```
+
+The SVG holds the tile, the name on its board and the headline as
+outlines, as the banners do, and the screen as an embedded PNG: the junk
+cleanup of the demo sandbox, recorded by VHS with the demo build at font
+size 28 in 84×24 cells. The layout comes from the Board look of adzpm/brand (commit
+`1a4bccf`): new words or a new screen are drawn there, not edited in the
+SVG.
 
 To add a module, read [ARCHITECTURE.md](ARCHITECTURE.md). To
 add a language, read [TRANSLATING.md](TRANSLATING.md). To lay out
