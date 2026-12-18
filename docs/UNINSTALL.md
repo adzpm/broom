@@ -81,13 +81,8 @@ there of what uninstalling the cask does. It runs no `brew` command.
     password; the details name what Homebrew would also remove;
   - broom could not read its definition: it is in Ruby (`.rb`), it is
     broken, it has no artifacts, an `app` stanza has a shape broom does
-    not know (anything but a name and its `target`, a name with two dots
-    in a row or a path through `..`), or its `variations` or
-    `language_variations` (what differs on another macOS, processor or
-    language) change its artifacts. The receipt Homebrew keeps next to
-    it (`INSTALL_RECEIPT.json`) counts too: its artifacts are taken only
-    when every part of it broom reads has the type Homebrew writes, and a
-    record of more than 200 versions or timestamps is not read;
+    not know, or its `variations` or `language_variations` (what differs
+    on another macOS, processor or language) change its artifacts;
   - another application of the same cask stays installed (a cask can
     put several into place): Homebrew must keep listing the cask that
     installed it;

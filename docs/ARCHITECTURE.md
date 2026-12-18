@@ -1254,12 +1254,14 @@ Homebrew 7 through its index, or in one piece) and in the clones of its
 taps. It is the one reader of the Caskroom: the uninstaller
 (`uninstall/homebrew.go`, which decides what a record means for
 removing its application) and this list both take their records from
-`homebrew.Records`. Where the two once read a file differently, the
-stricter reading holds: a definition, receipt or `app` stanza either of
-them refused is one broom does not read (`homebrew/stricter_test.go`
-names each case). The engine still opens the Caskroom on its own, to
-move a record (`safedelete/caskroom.go`); the uninstaller's list of
-installed commands only lists the names in it.
+`homebrew.Records`. A record says what was read of it and, apart, what
+makes it uncertain: variations that change its artifacts, a receipt
+whose artifacts are broken, an `app` stanza of a shape broom does not
+fully know. The uninstaller takes any of these for an unread definition
+(its record stays); the list only needs to know which application a
+cask belongs to, and ignores them. The engine still opens the Caskroom
+on its own, to move a record (`safedelete/caskroom.go`); the
+uninstaller's list of installed commands only lists the names in it.
 
 The list takes its applications from the uninstaller: `uninstall.Inventory`
 gives what `discover` finds, and the registry (`registry/updates.go`)

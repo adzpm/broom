@@ -43,13 +43,12 @@ source as having none broom knows.
 
 **Homebrew.** broom runs no `brew` command: it reads the records in the
 Caskroom of `/opt/homebrew`, `/usr/local` and `$HOMEBREW_PREFIX` (an
-absolute path of plain characters only), as the uninstaller reads them,
-and the cask data in Homebrew's cache (`~/Library/Caches/Homebrew`, or
+absolute path of plain characters only, as for the uninstaller), and the
+cask data in Homebrew's cache (`~/Library/Caches/Homebrew`, or
 where `HOMEBREW_CACHE` and `brew.env` put it). A cask belongs to the
-application its `app` stanza puts into place; where broom does not read
-the definition (see [UNINSTALL.md](UNINSTALL.md#applications-homebrew-installed)),
-to the application named like a link Homebrew left in the record, which
-has the name the application had in the download. `brew` may update itself when it
+application its `app` stanza puts into place; where broom cannot read
+the definition (one in Ruby, say), to the application named like a link
+Homebrew left in the record. `brew` may update itself when it
 starts, and broom must not. So the answer is as fresh as Homebrew's last
 update: the list says the date of that data, and `brew update` refreshes
 it. When that data is more than a day old and offers nothing newer, the

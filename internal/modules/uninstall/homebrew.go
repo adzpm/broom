@@ -127,14 +127,26 @@ func newCask(e env.Env, r *homebrew.Record) *cask {
 		c.more = append(c.more, moreInstaller)
 	}
 
-	// An application of a shape broom does not know leaves the
-	// definition unread.
-	apps, known := r.Apps(e)
-	c.apps, c.read = apps, r.Read && known
+	// A definition whose variations change its artifacts, or whose
+	// receipt holds artifacts broom cannot read, is taken for unread:
+	// which artifacts hold on this Mac is Homebrew's to work out.
+	c.read = r.Read && !r.Varies && !r.BrokenReceipt
 
-	for _, artifact := range r.Artifacts {
-		for stanza, args := range artifact {
-			c.take(stanza, args)
+	if c.read {
+		// An application of a shape broom does not fully know leaves
+		// the definition unread.
+		for _, t := range r.Targets(e) {
+			if t.Exact {
+				c.apps = append(c.apps, t.Path)
+			} else {
+				c.read = false
+			}
+		}
+
+		for _, artifact := range r.Artifacts {
+			for stanza, args := range artifact {
+				c.take(stanza, args)
+			}
 		}
 	}
 
