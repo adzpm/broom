@@ -6,17 +6,15 @@ name: bench
 #
 # Started by hand only (Actions > bench > Run workflow, or
 # `gh workflow run bench.yml`): it is no check of a pull request or a push,
-# and takes about three and a half hours of each runner. A fork runs it the same way.
+# and takes about three and a quarter hours of each runner. A fork runs it
+# the same way.
 #
 # Mole and hyperfine come from Homebrew and broom from its tap, as a user
 # installs them; with main_build, broom built from the commit is timed as
-# well, as broom-main. The raw results of each runner and the summary are kept as
-# artifacts of the run for 90 days.
+# well, as broom-main; with mole_script, a release of Mole from its own
+# install script, labelled. The raw results of each runner and the summary
+# are kept as artifacts of the run for 90 days.
 on:
-  # TEMPORARY, while the pull request is open: runs on pushes to its
-  # branch whose commit message holds [bench].
-  push:
-    branches: [ adzpm/benchmarks-vs-mole-macos ]
   workflow_dispatch:
     inputs:
       runner:
@@ -58,7 +56,6 @@ permissions:
 jobs:
   bench:
     name: bench (runner ${{ matrix.runner }})
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[bench')
     strategy:
       fail-fast: false
       matrix:
@@ -97,10 +94,8 @@ jobs:
           BENCH_ROUNDS_JUNK_COLD: ${{ inputs.rounds_junk_cold || '5' }}
           BENCH_ROUNDS_SUDO: ${{ inputs.rounds_sudo || '4' }}
           MAIN_BUILD: ${{ inputs.main_build && 'yes' || '' }}
-          # On a push (while the pull request is open), [bench-script] in the
-          # commit message measures only Mole 1.77.0 from its install script.
-          BENCH_MOLE_SCRIPT: ${{ inputs.mole_script || (contains(github.event.head_commit.message, '[bench-script]') && '1.77.0' || '') }}
-          BENCH_SCRIPT_ONLY: ${{ (inputs.script_only || contains(github.event.head_commit.message, '[bench-script]')) && '1' || '' }}
+          BENCH_MOLE_SCRIPT: ${{ inputs.mole_script }}
+          BENCH_SCRIPT_ONLY: ${{ inputs.script_only && '1' || '' }}
         run: scripts/bench.sh "$RUNNER_TEMP/bench" "$RUNNER_TEMP/e2etty" ${MAIN_BUILD:+"$RUNNER_TEMP/broom-main"}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -112,7 +107,7 @@ jobs:
 
   summary:
     needs: bench
-    if: always() && needs.bench.result != 'skipped'
+    if: always()
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

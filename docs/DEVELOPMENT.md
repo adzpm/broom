@@ -169,7 +169,7 @@ before the install.
 `.github/workflows/bench.yml` runs the benchmark next to Mole
 (`scripts/bench.sh`, with the same guard; the method and the results are
 in [Benchmarks](BENCHMARKS.md)). It installs Mole on the runner, so it is
-started by hand only, and takes two to three hours on each of three
+started by hand only, and takes about three and a quarter hours on each of three
 runners.
 
 What a hosted runner cannot show, to check by hand on a Mac of one's own

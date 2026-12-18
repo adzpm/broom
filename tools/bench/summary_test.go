@@ -395,6 +395,7 @@ func markdown(in string, comps []Comparison) string {
 
 		switch len(verdicts) {
 		case 0:
+			b.WriteString("\n")
 		case 1:
 			for v := range verdicts {
 				fmt.Fprintf(&b, "\nEvery runner: %s.\n\n", v)
