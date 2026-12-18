@@ -72,7 +72,8 @@ or is gone) with generous bounds, and every broom and brew command is
 stopped after 300 seconds so that a hang fails with its evidence instead
 of the job's timeout. Cases can be run one at a time: `scripts/e2e.sh
 <binary> startup access`. The job builds without the Go cache: it would
-otherwise save its small build cache under the key of the `macos` job.
+otherwise save its small build cache under the key of the `macos (rest)`
+job (`macos (screens)` builds without it for the same reason).
 
 `.github/workflows/e2e-tap.yml` covers what depends on others. It checks
 the released cask (`scripts/e2e.sh tap`): `brew install --cask
@@ -137,7 +138,7 @@ git push origin v0.1.1
 ```
 
 The `release` workflow runs the same checks as every pull request (`check`,
-`macos`, `trivy`, `e2e`; they live in `.github/workflows/checks.yml`, which `ci.yml`
+`macos` (screens, and the rest), `trivy`, `e2e`; they live in `.github/workflows/checks.yml`, which `ci.yml`
 and `release.yml` both call, so the two cannot drift apart) and then
 [GoReleaser](https://goreleaser.com) (`.goreleaser.yaml`): it builds the
 universal macOS binary, creates the GitHub release with the archive and

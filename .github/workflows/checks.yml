@@ -88,18 +88,24 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Only "rest" uses the Go cache: it builds everything, and the
+      # cache it saves is the whole build. "screens" would save its
+      # smaller one under the same key when it ends first, and caches are
+      # never overwritten.
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
+          cache: ${{ matrix.part == 'rest' }}
 
       - name: Build and test
         env:
           PART: ${{ matrix.part }}
         run: |
-          go build ./...
           case "$PART" in
             screens) packages=./internal/screens ;;
-            rest) packages=$(go list ./... | grep -v -x github.com/adzpm/broom/internal/screens) ;;
+            rest)
+              go build ./...
+              packages=$(go list ./... | grep -v -x github.com/adzpm/broom/internal/screens) ;;
           esac
           # shellcheck disable=SC2086 # one package a word
           go test -timeout 480s $packages
@@ -125,7 +131,7 @@ jobs:
           persist-credentials: false
 
       # No cache: this job would save its small build cache under the key
-      # the macos job uses, before that job (which compiles every test)
+      # the macos (rest) job uses, before that job (which compiles every test)
       # finishes, and caches are never overwritten.
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
