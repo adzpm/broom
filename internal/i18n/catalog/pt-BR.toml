@@ -184,6 +184,8 @@ summary = "{items}, ≈ {size}"
 dry_run = "Simulação: {summary} seria limpo. Nada foi alterado."
 partly_left.one = "{count} item só pôde ser lido em parte, então um clean simples o deixa: indique a regra dele com --rule para remover o que pode ser lido."
 partly_left.other = "{count} itens só puderam ser lidos em parte, então um clean simples os deixa: indique as regras deles com --rule para remover o que pode ser lido."
+held_left.one = "{count} item contém uma pasta de outro usuário, então um clean simples o deixa: indique a regra dele com --rule para remover o que é seu."
+held_left.other = "{count} itens contêm pastas de outro usuário, então um clean simples os deixa: indique as regras deles com --rule para remover o que é seu."
 leave_alone = "não mexer"
 would_trash = "iria p/ Lixo"
 would_remove = "seria removido"
@@ -721,6 +723,7 @@ maybe_open_err = "a lista de arquivos abertos não está disponível, então ele
 
 [data.hint]
 full_disk_access = "Sem acesso. Conceda Acesso Total ao Disco ao seu terminal em Ajustes do Sistema > Privacidade e Segurança e verifique de novo."
+permissions = "Fechado pelas permissões de arquivo, não pela proteção de privacidade do macOS: o Full Disk Access não o abriria."
 
 [data.note]
 partly_read_item = "Parte dele não pôde ser lida; o tamanho é um mínimo. {hint}"

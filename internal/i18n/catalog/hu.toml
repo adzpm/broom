@@ -183,6 +183,8 @@ summary = "{items}, ≈ {size}"
 dry_run = "Próbafuttatás: {summary} törlődne. Semmi sem változott."
 partly_left.one = "{count} tételt csak részben lehetett olvasni, ezért egy sima clean meghagyja: adja meg a szabályát a --rule kapcsolóval, hogy az olvasható része törlődjön."
 partly_left.other = "{count} tételt csak részben lehetett olvasni, ezért egy sima clean meghagyja őket: adja meg a szabályaikat a --rule kapcsolóval, hogy az olvasható részük törlődjön."
+held_left.one = "{count} tétel egy másik felhasználó mappáját tartalmazza, ezért egy sima clean meghagyja: adja meg a szabályát a --rule kapcsolóval, hogy az Önhöz tartozó része törlődjön."
+held_left.other = "{count} tétel más felhasználó mappáit tartalmazza, ezért egy sima clean meghagyja őket: adja meg a szabályaikat a --rule kapcsolóval, hogy az Önhöz tartozó részük törlődjön."
 leave_alone = "érintetlen"
 would_trash = "Kukába kerül"
 would_remove = "törlődne"
@@ -720,6 +722,7 @@ maybe_open_err = "a megnyitott fájlok listája nem érhető el, ezért lehet, h
 
 [data.hint]
 full_disk_access = "Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen újra."
+permissions = "Fájlengedélyek zárják, nem a macOS adatvédelme: a Full Disk Access sem nyitná meg."
 
 [data.note]
 partly_read = "Az elem egy része nem olvasható; a mérete alsó határ. {hint}"

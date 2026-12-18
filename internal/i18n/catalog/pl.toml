@@ -194,6 +194,10 @@ partly_left.one = "{count} element dało się odczytać tylko częściowo, więc
 partly_left.few = "{count} elementy dało się odczytać tylko częściowo, więc zwykłe clean je pomija: wskaż ich reguły przez --rule, aby usunąć to, co da się odczytać."
 partly_left.many = "{count} elementów dało się odczytać tylko częściowo, więc zwykłe clean je pomija: wskaż ich reguły przez --rule, aby usunąć to, co da się odczytać."
 partly_left.other = "{count} elementu dało się odczytać tylko częściowo, więc zwykłe clean je pomija: wskaż ich reguły przez --rule, aby usunąć to, co da się odczytać."
+held_left.one = "{count} element zawiera folder innego użytkownika, więc zwykłe clean go pomija: wskaż jego regułę przez --rule, aby usunąć to, co należy do ciebie."
+held_left.few = "{count} elementy zawierają foldery innego użytkownika, więc zwykłe clean je pomija: wskaż ich reguły przez --rule, aby usunąć to, co należy do ciebie."
+held_left.many = "{count} elementów zawiera foldery innego użytkownika, więc zwykłe clean je pomija: wskaż ich reguły przez --rule, aby usunąć to, co należy do ciebie."
+held_left.other = "{count} elementu zawiera foldery innego użytkownika, więc zwykłe clean je pomija: wskaż ich reguły przez --rule, aby usunąć to, co należy do ciebie."
 leave_alone = "zostaw"
 would_trash = "do Kosza"
 would_remove = "usuń"
@@ -789,6 +793,7 @@ maybe_open_err = "lista otwartych plików jest niedostępna, więc może być ot
 
 [data.hint]
 full_disk_access = "Brak dostępu. Nadaj swojemu terminalowi Pełny dostęp do dysku w Ustawieniach systemowych > Prywatność i ochrona, a potem zeskanuj ponownie."
+permissions = "Zamknięte przez uprawnienia plików, a nie przez ochronę prywatności macOS: Full Disk Access tego nie otworzy."
 
 [data.note]
 partly_read_item = "Nie udało się odczytać części; rozmiar to dolna granica. {hint}"

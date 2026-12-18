@@ -956,7 +956,7 @@ func TestLeftoversThatCannotBeReadInFull(t *testing.T) {
 
 	denied := r.find("Logs/com.example.editor")
 	assert.Equal(t, core.AccessNone, denied.Access)
-	assert.Equal(t, core.FullDiskAccessHint, denied.Note)
+	assert.Equal(t, core.PermissionsHint, denied.Note)
 
 	partial := r.find("Caches/com.example.editor")
 	assert.Equal(t, core.AccessPartial, partial.Access)

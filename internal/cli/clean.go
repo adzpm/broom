@@ -473,24 +473,32 @@ func choose(findings []core.Finding, rules map[string]core.Rule, only []string, 
 	return items
 }
 
-// plainLeft is the line that says how many entries a plain clean
-// leaves only because the scan could read them in part, or "".
+// plainLeft is what a plain clean says, last, of the entries it leaves
+// only because they cannot go whole (see leftLines), or "".
 func plainLeft(s session, findings []core.Finding, rules map[string]core.Rule, cmd *cli.Command) string {
 	if len(ruleIDs(cmd)) > 0 || len(cmd.StringSlice(pathFlag.Name)) > 0 {
 		return ""
 	}
 
-	return partlyLeftLine(s, findings, rules)
+	return leftLines(s, findings, rules)
 }
 
-// partlyLeftLine says how many entries a plain clean leaves only
-// because the scan could read them in part, or is "" for none.
-func partlyLeftLine(s session, findings []core.Finding, rules map[string]core.Rule) string {
-	if n := partlyLeft(s, findings, rules); n > 0 {
-		return i18n.N("cli.clean.partly_left", n)
+// leftLines say how many entries a plain clean leaves only because
+// they cannot go whole, and how to take what can go of them: those
+// the scan could read only in part, and those that hold another
+// user's folder. "" when there are none.
+func leftLines(s session, findings []core.Finding, rules map[string]core.Rule) string {
+	var lines []string
+
+	if n := left(s, findings, rules, core.AccessPartial); n > 0 {
+		lines = append(lines, i18n.N("cli.clean.partly_left", n))
 	}
 
-	return ""
+	if n := left(s, findings, rules, core.AccessHeld); n > 0 {
+		lines = append(lines, i18n.N("cli.clean.held_left", n))
+	}
+
+	return strings.Join(lines, "\n")
 }
 
 // line prints a line of its own, unless it is empty.
@@ -500,15 +508,15 @@ func (a *App) line(text string) {
 	}
 }
 
-// partlyLeft counts the entries a plain clean leaves only because the
-// scan could read them in part: it would take them otherwise. Naming
-// their rule takes them.
-func partlyLeft(s session, findings []core.Finding, rules map[string]core.Rule) int {
+// left counts the entries of an access a plain clean leaves only
+// because of it: it would take them otherwise. Naming their rule takes
+// them.
+func left(s session, findings []core.Finding, rules map[string]core.Rule, access core.Access) int {
 	reserved := pathRules(s.module)
 	n := 0
 
 	for _, f := range findings {
-		if f.Access != core.AccessPartial || slices.Contains(reserved, f.RuleID) {
+		if f.Access != access || slices.Contains(reserved, f.RuleID) {
 			continue
 		}
 
@@ -569,7 +577,7 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 		done       int
 		failed     int
 		thenFailed int
-		noAccess   bool
+		refused    []safedelete.Result
 	)
 
 	_, err := s.engine.Execute(ctx, items, func(r safedelete.Result) {
@@ -584,7 +592,7 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 		case safedelete.OutcomeFailed, safedelete.OutcomeRefused:
 			failed++
 			note = whyFor(r.Item.Finding, r.Err)
-			noAccess = noAccess || reason.FullDiskAccessMayHelp(r.Item.Finding, r.Err)
+			refused = append(refused, r)
 		}
 
 		if r.Outcome != safedelete.OutcomeTrashed {
@@ -606,8 +614,8 @@ func (a *App) execute(ctx context.Context, s session, items []safedelete.Item) e
 	fmt.Fprintln(a.out, "\n"+i18n.N("cli.clean.cleaned", done, "size", i18n.Bytes(freed),
 		"log", s.shown(safedelete.LogPath(s.env))))
 
-	if noAccess {
-		fmt.Fprintln(a.out, i18n.Text(core.FullDiskAccessHint))
+	for _, hint := range reason.Hints(refused) {
+		fmt.Fprintln(a.out, i18n.Text(hint))
 	}
 
 	if thenFailed > 0 {

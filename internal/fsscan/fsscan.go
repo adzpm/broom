@@ -30,11 +30,41 @@ type Usage struct {
 	// Denied is the number of directories and entries that could not
 	// be read. When it is not zero, Bytes is a lower bound.
 	Denied int64
+	// Guarded is how many of the Denied macOS privacy protection
+	// refused (EPERM), which Full Disk Access lifts. The others file
+	// permissions refused (EACCES), which it does not.
+	Guarded int64
 	// Held is the number of directories whose entries this process may
 	// not remove: another user's, which it may not write to (one a
 	// command run with sudo made belongs to root). What they hold stays
 	// when the tree is removed.
 	Held int64
+	// TopHeld says that the tree is such a directory itself. It cannot
+	// be moved to another folder either: a move rewrites its link to
+	// its parent, which takes write permission on it.
+	TopHeld bool
+}
+
+// Hint is what to say of what could not be read: Full Disk Access
+// opens what macOS privacy protection closed, and not what file
+// permissions closed.
+func (u *Usage) Hint() string {
+	if u.Guarded > 0 {
+		return core.FullDiskAccessHint
+	}
+
+	return core.PermissionsHint
+}
+
+// Refusal is the error of a tree that was not read at all (AccessNone):
+// EPERM when macOS privacy protection refused it, EACCES otherwise.
+func (u *Usage) Refusal(path string) error {
+	errno := syscall.EACCES
+	if u.Guarded > 0 {
+		errno = syscall.EPERM
+	}
+
+	return &fs.PathError{Op: "open", Path: path, Err: errno}
 }
 
 // Access maps the usage onto the access level of a finding. A
@@ -111,6 +141,8 @@ func Measure(ctx context.Context, path string, links *Links) (Usage, error) {
 		return u, nil
 	}
 
+	u.TopHeld = !MayEmpty(top)
+
 	// The directories met whose entries this process may not remove,
 	// until an entry is found in them.
 	held := make(map[string]bool)
@@ -131,18 +163,14 @@ func (u *Usage) visit(p string, d fs.DirEntry, walkErr error, dev uint64, links 
 	if walkErr != nil {
 		// A directory that cannot be listed: count it and move on. One
 		// that is gone is not there to count.
-		if !errors.Is(walkErr, fs.ErrNotExist) {
-			u.Denied++
-		}
+		u.deny(walkErr)
 
 		return nil
 	}
 
 	info, err := d.Info()
 	if err != nil {
-		if !errors.Is(err, fs.ErrNotExist) {
-			u.Denied++
-		}
+		u.deny(err)
 
 		return nil
 	}
@@ -174,6 +202,20 @@ func (u *Usage) visit(p string, d fs.DirEntry, walkErr error, dev uint64, links 
 	u.add(st, links)
 
 	return nil
+}
+
+// deny counts what could not be read, and whether macOS privacy
+// protection refused it. What is gone is not counted.
+func (u *Usage) deny(err error) {
+	if errors.Is(err, fs.ErrNotExist) {
+		return
+	}
+
+	u.Denied++
+
+	if errors.Is(err, syscall.EPERM) {
+		u.Guarded++
+	}
 }
 
 func (u *Usage) add(st *syscall.Stat_t, links *Links) {
@@ -217,7 +259,8 @@ type identity struct {
 	groups []uint32
 }
 
-// ids is the identity of this process, read once.
+// ids is the identity of this process, read once. A test may stand in
+// another one (see Stranger).
 var ids = sync.OnceValue(func() identity {
 	id := identity{uid: uint32(os.Geteuid()), groups: []uint32{uint32(os.Getegid())}}
 
@@ -256,4 +299,17 @@ func Readable(dir string) error {
 // "operation not permitted".
 func Denied(err error) bool {
 	return errors.Is(err, fs.ErrPermission) || errors.Is(err, syscall.EPERM) || errors.Is(err, syscall.EACCES)
+}
+
+// Stranger makes MayEmpty answer as it would for a process of another
+// user, in none of the groups, until the function it returns is
+// called: every folder is then another user's. It is for tests (see
+// fsscantest), which cannot make a folder of root's without root, and
+// must not run while something is measured.
+func Stranger() func() {
+	saved := ids
+	stranger := identity{uid: saved().uid + 1}
+	ids = func() identity { return stranger }
+
+	return func() { ids = saved }
 }

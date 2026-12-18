@@ -18,6 +18,7 @@ import (
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
 	"github.com/adzpm/broom/internal/fsscan"
+	"github.com/adzpm/broom/internal/fsscan/fsscantest"
 	"github.com/adzpm/broom/internal/safedelete"
 	"github.com/adzpm/broom/internal/ui"
 )
@@ -460,7 +461,7 @@ func TestUnreadableLocations(t *testing.T) {
 
 	partly := find(t, findings, "user-caches", "com.example.partly")
 	assert.Equal(t, core.AccessPartial, partly.Access)
-	assert.Contains(t, partly.Note, "Full Disk Access")
+	assert.Contains(t, partly.Note, core.PermissionsHint, "permissions closed it, which Full Disk Access does not open")
 	assert.True(t, partly.Selectable())
 	assert.False(t, partly.Preselected(), "what cannot go whole is not selected for the user")
 
@@ -514,7 +515,7 @@ func TestEntriesThatCannotBeListed(t *testing.T) {
 	for rule, dir := range map[string]string{"user-caches": closed[0], "user-logs": closed[1]} {
 		f := find(t, findings, rule, filepath.Base(dir))
 		assert.Equal(t, core.AccessNone, f.Access, rule)
-		assert.Equal(t, core.FullDiskAccessHint, f.Note, rule)
+		assert.Equal(t, core.PermissionsHint, f.Note, rule)
 		assert.False(t, f.Selectable(), rule)
 		assert.False(t, f.Preselected(), rule)
 	}
@@ -538,7 +539,13 @@ func TestAccessOfAnEntry(t *testing.T) {
 		{fsscan.Usage{Entries: 3}, core.DisposalPermanent, core.AccessFull, ""},
 		{fsscan.Usage{Entries: 3, Held: 1}, core.DisposalPermanent, core.AccessHeld, noteHeld},
 		{fsscan.Usage{Entries: 3, Held: 1}, core.DisposalTrash, core.AccessFull, ""},
-		{fsscan.Usage{Entries: 3, Held: 1, Denied: 1}, core.DisposalPermanent, core.AccessPartial, "Part of"},
+		{fsscan.Usage{Entries: 3, Held: 1, TopHeld: true}, core.DisposalTrash, core.AccessHeld, noteHeld},
+		{fsscan.Usage{Entries: 1, TopHeld: true}, core.DisposalTrash, core.AccessHeld, noteHeld},
+		{fsscan.Usage{Entries: 1, TopHeld: true}, core.DisposalPermanent, core.AccessFull, ""},
+		{fsscan.Usage{Entries: 3, Held: 1, Denied: 1}, core.DisposalPermanent, core.AccessPartial,
+			core.PermissionsHint},
+		{fsscan.Usage{Entries: 3, Denied: 1, Guarded: 1}, core.DisposalPermanent, core.AccessPartial,
+			core.FullDiskAccessHint},
 	} {
 		got, note := access(c.usage, c.disposal)
 		assert.Equal(t, c.want, got, "%+v", c)
@@ -554,6 +561,30 @@ func TestAccessOfAnEntry(t *testing.T) {
 	assert.False(t, held.Preselected())
 	assert.True(t, held.Selectable())
 	assert.NotContains(t, noteHeld, "Full Disk Access", "Full Disk Access does not change who owns a folder")
+}
+
+// The scan with folders of another user's: a cache removed for good
+// that holds one, and an entry of ~/.cache, which goes to the Trash,
+// that is one itself and so cannot be moved. The scan is made to see
+// the test's folders as another user's.
+func TestHeldEntriesInTheScan(t *testing.T) {
+	e := envtest.New(t)
+	tree(t, e, map[string]int{
+		"Library/Caches/com.example.sudo/cache.db": 4096,
+		".cache/sudotool/blob":                     4096,
+	})
+	fsscantest.AsAnotherUser(t)
+
+	findings := run(t, e, config.Config{})
+
+	cache := find(t, findings, "user-caches", "com.example.sudo")
+	assert.Equal(t, core.AccessHeld, cache.Access)
+	assert.Equal(t, noteHeld, cache.Note)
+	assert.False(t, cache.Preselected())
+
+	tool := ofRule(findings, "dot-cache")
+	require.Len(t, tool, 1)
+	assert.Equal(t, core.AccessHeld, tool[0].Access, "to the Trash, another user's folder cannot move")
 }
 
 // Without Full Disk Access macOS closes some caches of its own

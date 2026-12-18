@@ -179,6 +179,7 @@ off = "設定でオフ"
 summary = "{items}、約 {size}"
 dry_run = "ドライラン: {summary} を整理します。何も変更していません。"
 partly_left.other = "{count} 件は一部しか読み取れないため、通常の clean では残ります。読み取れる部分を削除するには、そのルールを --rule で指定してください。"
+held_left.other = "{count} 件は別のユーザーのフォルダを含むため、通常の clean では残ります。自分のものを削除するには、そのルールを --rule で指定してください。"
 leave_alone = "そのまま"
 would_trash = "ゴミ箱へ"
 would_remove = "削除予定"
@@ -687,6 +688,7 @@ maybe_open_err = "開いているファイルの一覧が得られないため�
 
 [data.hint]
 full_disk_access = "アクセスできません。「システム設定 > プライバシーとセキュリティ」で、お使いのターミナルに「フルディスクアクセス」を許可してから、再スキャンしてください。"
+permissions = "macOS のプライバシー保護ではなく、ファイルのアクセス権で閉じられています。Full Disk Access では開けません。"
 
 [data.note]
 partly_read = "この項目は一部が読み取れませんでした。サイズは下限です。{hint}"

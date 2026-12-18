@@ -201,6 +201,8 @@ summary = "{items}, ≈ {size}"
 dry_run = "Dry run: {summary} would be cleaned. Nothing was changed."
 partly_left.one = "{count} item could be read only in part, so a plain clean leaves it: name its rule with --rule to remove what can be read of it."
 partly_left.other = "{count} items could be read only in part, so a plain clean leaves them: name their rules with --rule to remove what can be read of them."
+held_left.one = "{count} item holds another user's folder, so a plain clean leaves it: name its rule with --rule to remove what you own of it."
+held_left.other = "{count} items hold another user's folders, so a plain clean leaves them: name their rules with --rule to remove what you own of them."
 leave_alone = "leave alone"
 would_trash = "would trash"
 would_remove = "would remove"
@@ -777,6 +779,7 @@ maybe_open_err = "the list of open files is unavailable, so it may be open"
 
 [data.hint]
 full_disk_access = "No access. Grant Full Disk Access to your terminal in System Settings > Privacy & Security, then scan again."
+permissions = "Closed by file permissions, not by macOS privacy protection: Full Disk Access would not open it."
 
 [data.note]
 partly_read = "Part of this entry could not be read; its size is a lower bound. {hint}"

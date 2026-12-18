@@ -27,6 +27,11 @@ func TestFoldersUnderPrivacyProtection(t *testing.T) {
 		require.NoError(t, err)
 		assert.Equal(t, core.AccessNone, u.Access())
 
+		// Privacy protection closed it: Full Disk Access opens it.
+		assert.Equal(t, int64(1), u.Guarded)
+		assert.Equal(t, core.FullDiskAccessHint, u.Hint())
+		require.ErrorIs(t, u.Refusal(closed), syscall.EPERM)
+
 		u, err = Measure(context.Background(), partly, nil)
 		require.NoError(t, err)
 		assert.Equal(t, core.AccessPartial, u.Access())

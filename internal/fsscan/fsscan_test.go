@@ -138,6 +138,11 @@ func TestAFolderThatCannotBeListedIsNotReadAtAll(t *testing.T) {
 	assert.Equal(t, int64(1), u.Denied)
 	assert.Equal(t, core.AccessNone, u.Access())
 	require.ErrorIs(t, Readable(closed), syscall.EACCES)
+
+	// File permissions closed it, which Full Disk Access does not open.
+	assert.Zero(t, u.Guarded)
+	assert.Equal(t, core.PermissionsHint, u.Hint())
+	require.ErrorIs(t, u.Refusal(closed), syscall.EACCES)
 }
 
 func TestAccess(t *testing.T) {
@@ -186,6 +191,7 @@ func TestAnotherUsersFolderIsHeld(t *testing.T) {
 	u, err := Measure(context.Background(), system, nil)
 	require.NoError(t, err)
 	assert.Positive(t, u.Held, "the folder itself is counted")
+	assert.True(t, u.TopHeld, "and it is such a folder itself")
 	assert.Equal(t, core.AccessFull, u.Access(), "it was read in full")
 
 	// A folder of one's own may be emptied, even one that is not
@@ -198,6 +204,7 @@ func TestAnotherUsersFolderIsHeld(t *testing.T) {
 	u, err = Measure(context.Background(), filepath.Join(dir, "tree"), nil)
 	require.NoError(t, err)
 	assert.Zero(t, u.Held)
+	assert.False(t, u.TopHeld)
 }
 
 func TestMayEmpty(t *testing.T) {

@@ -179,6 +179,7 @@ off = "설정에서 꺼짐"
 summary = "{items}, 약 {size}"
 dry_run = "시험 실행: {summary}를 정리합니다. 아무것도 바꾸지 않았습니다."
 partly_left.other = "{count}개 항목은 일부만 읽을 수 있어 일반 clean에서는 남습니다. 읽을 수 있는 부분을 지우려면 해당 규칙을 --rule로 지정하세요."
+held_left.other = "{count}개 항목에는 다른 사용자의 폴더가 있어 일반 clean에서는 남습니다. 내 것을 지우려면 해당 규칙을 --rule로 지정하세요."
 leave_alone = "그대로 둠"
 would_trash = "휴지통으로"
 would_remove = "삭제 예정"
@@ -687,6 +688,7 @@ maybe_open_err = "열린 파일 목록을 얻을 수 없어 열려 있을 수 �
 
 [data.hint]
 full_disk_access = "접근할 수 없습니다. 시스템 설정 > 개인정보 보호 및 보안에서 터미널에 전체 디스크 접근 권한을 허용한 뒤 다시 검사하세요."
+permissions = "macOS 개인정보 보호가 아니라 파일 권한으로 닫혀 있습니다. Full Disk Access로는 열리지 않습니다."
 
 [data.note]
 partly_read = "이 항목의 일부를 읽을 수 없었습니다. 크기는 최소값입니다. {hint}"

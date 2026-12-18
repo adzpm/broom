@@ -178,6 +178,7 @@ off = "tắt trong cấu hình"
 summary = "{items}, ≈ {size}"
 dry_run = "Chạy thử: sẽ dọn {summary}. Không có gì bị thay đổi."
 partly_left.other = "{count} mục chỉ đọc được một phần, nên lệnh clean thông thường để lại: hãy nêu quy tắc của chúng bằng --rule để xóa phần đọc được."
+held_left.other = "{count} mục chứa thư mục của người dùng khác, nên lệnh clean thông thường để lại: hãy nêu quy tắc của chúng bằng --rule để xóa phần thuộc về bạn."
 leave_alone = "bỏ qua"
 would_trash = "sẽ vào rác"
 would_remove = "sẽ xóa"
@@ -686,6 +687,7 @@ maybe_open_err = "không có danh sách tệp đang mở, nên nó có thể đa
 
 [data.hint]
 full_disk_access = "Không có quyền truy cập. Cấp Quyền truy cập đầy đủ vào ổ đĩa cho terminal trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật, rồi quét lại."
+permissions = "Bị đóng bởi quyền tệp, không phải bởi bảo vệ quyền riêng tư của macOS: Full Disk Access sẽ không mở được."
 
 [data.note]
 partly_read = "Không đọc được một phần mục này; dung lượng là cận dưới. {hint}"

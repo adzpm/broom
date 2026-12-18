@@ -178,6 +178,7 @@ off = "配置中已关闭"
 summary = "{items}，约 {size}"
 dry_run = "试运行：将清理 {summary}。未更改任何内容。"
 partly_left.other = "{count} 项只能读取一部分，因此普通的 clean 会保留它们：用 --rule 指定其规则，即可删除能读取的部分。"
+held_left.other = "{count} 项包含其他用户的文件夹，因此普通的 clean 会保留它们：用 --rule 指定其规则，即可删除属于你的部分。"
 leave_alone = "不处理"
 would_trash = "将移到废纸篓"
 would_remove = "将删除"
@@ -686,6 +687,7 @@ maybe_open_err = "无法获得打开文件的列表，因此它可能正被打�
 
 [data.hint]
 full_disk_access = "无权访问。请在“系统设置 > 隐私与安全”中为你的终端授予“完全磁盘访问权限”，然后重新扫描。"
+permissions = "被文件权限关闭，而不是被 macOS 隐私保护关闭：Full Disk Access 也无法打开。"
 
 [data.note]
 partly_read = "此项有一部分无法读取；其大小是下限值。{hint}"

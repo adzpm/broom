@@ -40,3 +40,29 @@ func TestFor(t *testing.T) {
 		assert.Equal(t, c.want, For(c.f, c.err), "%s %v", c.f.Access, c.err)
 	}
 }
+
+// Full Disk Access is offered for what macOS privacy protection refused
+// (EPERM), not for what file permissions refused (EACCES), and never
+// for an entry that holds another user's folder.
+func TestHint(t *testing.T) {
+	refused := func(errno error) error {
+		return fmt.Errorf("%w: %w", safedelete.ErrIncomplete, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, errno))
+	}
+
+	partly := core.Finding{Access: core.AccessPartial}
+	held := core.Finding{Access: core.AccessHeld}
+
+	assert.Equal(t, core.FullDiskAccessHint, Hint(partly, refused(unix.EPERM)))
+	assert.Equal(t, core.PermissionsHint, Hint(partly, refused(unix.EACCES)))
+	assert.Empty(t, Hint(held, refused(unix.EACCES)))
+	assert.Empty(t, Hint(partly, safedelete.ErrChanged))
+
+	results := []safedelete.Result{
+		{Item: safedelete.Item{Finding: partly}, Err: refused(unix.EACCES)},
+		{Item: safedelete.Item{Finding: held}, Err: refused(unix.EACCES)},
+		{Item: safedelete.Item{Finding: partly}, Err: refused(unix.EPERM)},
+		{Item: safedelete.Item{Finding: partly}, Err: refused(unix.EACCES)},
+	}
+	assert.Equal(t, []string{core.FullDiskAccessHint, core.PermissionsHint}, Hints(results))
+	assert.Empty(t, Hints(results[1:2]))
+}

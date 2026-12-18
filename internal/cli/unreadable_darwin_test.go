@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/sys/unix"
 
+	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env/envtest"
 )
 
@@ -14,7 +15,9 @@ import (
 // refused as macOS privacy protection refuses them: with EPERM.
 func TestCachesUnderPrivacyProtection(t *testing.T) {
 	if root, child := envtest.ProtectedRoot(); child {
-		checkUnreadableCaches(t, envtest.At(t, root, chrome))
+		// macOS privacy protection closed them (EPERM): Full Disk
+		// Access opens them.
+		checkUnreadableCaches(t, envtest.At(t, root, chrome), core.FullDiskAccessHint)
 
 		return
 	}

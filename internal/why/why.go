@@ -84,11 +84,44 @@ const (
 	MarkHeld           = "another user's"
 )
 
-// FullDiskAccessMayHelp reports whether err, which stopped the entry,
-// is a refusal that Full Disk Access may lift. It cannot lift one by
-// another user's folder: that is a matter of who owns it.
-func FullDiskAccessMayHelp(f core.Finding, err error) bool {
-	return errors.Is(err, safedelete.ErrNoAccess) && f.Access != core.AccessHeld
+// Hint is what to say after err stopped the entry, in English (a
+// core hint), or "": Full Disk Access lifts a refusal by macOS privacy
+// protection (EPERM), and not one by file permissions (EACCES). Of an
+// entry that holds another user's folder its mark says all there is:
+// nothing lifts that but its owner.
+func Hint(f core.Finding, err error) string {
+	if !errors.Is(err, safedelete.ErrNoAccess) || f.Access == core.AccessHeld {
+		return ""
+	}
+
+	return core.AccessHint(err)
+}
+
+// Hints are the distinct hints for the results, Full Disk Access
+// first.
+func Hints(results []safedelete.Result) []string {
+	var fda, permissions bool
+
+	for _, r := range results {
+		switch Hint(r.Item.Finding, r.Err) {
+		case core.FullDiskAccessHint:
+			fda = true
+		case core.PermissionsHint:
+			permissions = true
+		}
+	}
+
+	var out []string
+
+	if fda {
+		out = append(out, core.FullDiskAccessHint)
+	}
+
+	if permissions {
+		out = append(out, core.PermissionsHint)
+	}
+
+	return out
 }
 
 func explainEngine(err error) (string, bool) {

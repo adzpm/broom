@@ -184,6 +184,8 @@ summary = "{items}, ≈ {size}"
 dry_run = "Provkörning: {summary} skulle rensas. Inget ändrades."
 partly_left.one = "{count} post gick bara att läsa delvis, så en vanlig clean lämnar den: ange dess regel med --rule för att ta bort det som går att läsa."
 partly_left.other = "{count} poster gick bara att läsa delvis, så en vanlig clean lämnar dem: ange deras regler med --rule för att ta bort det som går att läsa."
+held_left.one = "{count} post innehåller en annan användares mapp, så en vanlig clean lämnar den: ange dess regel med --rule för att ta bort det som är ditt."
+held_left.other = "{count} poster innehåller andra användares mappar, så en vanlig clean lämnar dem: ange deras regler med --rule för att ta bort det som är ditt."
 leave_alone = "lämna"
 would_trash = "till korgen"
 would_remove = "ta bort"
@@ -721,6 +723,7 @@ maybe_open_err = "listan över öppna filer är inte tillgänglig, så den kan v
 
 [data.hint]
 full_disk_access = "Ingen åtkomst. Ge din terminal Full skivtillgång i Systeminställningar > Integritet och säkerhet och sök sedan igen."
+permissions = "Stängt av filbehörigheter, inte av macOS integritetsskydd: Full Disk Access skulle inte öppna det."
 
 [data.note]
 partly_read_item = "En del kunde inte läsas; storleken är en nedre gräns. {hint}"

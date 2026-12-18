@@ -194,6 +194,10 @@ partly_left.one = "{count} položku šlo přečíst jen zčásti, takže ji pros
 partly_left.few = "{count} položky šlo přečíst jen zčásti, takže je prosté clean nechá: uveďte jejich pravidla přes --rule a odstraní se, co přečíst jde."
 partly_left.many = "{count} položky šlo přečíst jen zčásti, takže je prosté clean nechá: uveďte jejich pravidla přes --rule a odstraní se, co přečíst jde."
 partly_left.other = "{count} položek šlo přečíst jen zčásti, takže je prosté clean nechá: uveďte jejich pravidla přes --rule a odstraní se, co přečíst jde."
+held_left.one = "{count} položka obsahuje složku jiného uživatele, takže ji prosté clean nechá: uveďte její pravidlo přes --rule a odstraní se, co z ní patří vám."
+held_left.few = "{count} položky obsahují složky jiného uživatele, takže je prosté clean nechá: uveďte jejich pravidla přes --rule a odstraní se, co z nich patří vám."
+held_left.many = "{count} položky obsahuje složky jiného uživatele, takže je prosté clean nechá: uveďte jejich pravidla přes --rule a odstraní se, co z nich patří vám."
+held_left.other = "{count} položek obsahuje složky jiného uživatele, takže je prosté clean nechá: uveďte jejich pravidla přes --rule a odstraní se, co z nich patří vám."
 leave_alone = "ponechat"
 would_trash = "do koše"
 would_remove = "odstranit"
@@ -789,6 +793,7 @@ maybe_open_err = "seznam otevřených souborů není k dispozici, takže může 
 
 [data.hint]
 full_disk_access = "Bez přístupu. Udělte svému terminálu Plný přístup k disku v Nastavení systému > Soukromí a zabezpečení a pak skenujte znovu."
+permissions = "Uzavřeno oprávněními souborů, ne ochranou soukromí macOS: Full Disk Access to neotevře."
 
 [data.note]
 partly_read_item = "Část se nepodařilo přečíst; velikost je dolní mez. {hint}"

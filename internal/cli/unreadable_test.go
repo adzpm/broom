@@ -15,6 +15,7 @@ import (
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/fsscan/fsscantest"
 	"github.com/adzpm/broom/internal/safedelete"
 	reason "github.com/adzpm/broom/internal/why"
 )
@@ -46,7 +47,7 @@ const leftInPart = "1 item could be read only in part, so a plain clean leaves i
 
 // checkUnreadableCaches is what scan and clean do with the caches of
 // unreadableCaches, once the system refuses them.
-func checkUnreadableCaches(t *testing.T, e env.Env) {
+func checkUnreadableCaches(t *testing.T, e env.Env, hint string) {
 	t.Helper()
 
 	// The scan lists them, says how much of each it could read, and
@@ -57,7 +58,7 @@ func checkUnreadableCaches(t *testing.T, e env.Env) {
 	assert.Regexp(t, `com\.example\.closed\s+\[no access\]`, out)
 	assert.Regexp(t, `com\.example\.partly\s+\[partly readable\]`, out)
 	assert.Regexp(t, `com\.apple\.closedservice\s+\[in use by macOS\]`, out)
-	assert.Contains(t, out, "1 location could not be read.")
+	assert.Contains(t, out, "1 location could not be read. "+hint)
 	assert.Contains(t, out, leftInPart)
 
 	out, err = run(t, e, "", false, "scan", "--json")
@@ -112,6 +113,7 @@ func checkUnreadableCaches(t *testing.T, e env.Env) {
 	out, err = run(t, e, "", false, "clean", "--yes", "--rule", "user-caches")
 	require.ErrorIs(t, err, ErrSomeFailed)
 	assert.Regexp(t, `(?m)^failed\s+.*com\.example\.partly\s+\[partly readable\]$`, out)
+	assert.Contains(t, out, "\n"+hint+"\n")
 	assert.NotContains(t, out, "com.example.closed")
 	assert.False(t, exists(t, e, "Library/Caches/com.example.partly/open"), "what could be read is removed")
 }
@@ -129,7 +131,9 @@ func TestCachesThatCannotBeReadInFull(t *testing.T) {
 		t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
 	}
 
-	checkUnreadableCaches(t, e)
+	// File permissions closed them (EACCES): Full Disk Access is not
+	// the way in.
+	checkUnreadableCaches(t, e, core.PermissionsHint)
 }
 
 // An entry that holds another user's folder (one of root's that a
@@ -153,10 +157,63 @@ func TestAnEntryHeldByAnotherUser(t *testing.T) {
 	// folder (unlink: EACCES, and the folder cannot be made writable).
 	refused := fmt.Errorf("%w: %w", safedelete.ErrIncomplete, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, unix.EACCES))
 	assert.Equal(t, "another user's", whyFor(held, refused))
-	assert.False(t, reason.FullDiskAccessMayHelp(held, refused), "Full Disk Access does not change who owns a folder")
+	assert.Empty(t, reason.Hint(held, refused), "Full Disk Access does not change who owns a folder")
+
+	// Held back by the scan and partly readable: both are said.
+	backed := held
+	backed.Risk, backed.Access = core.RiskCaution, core.AccessPartial
+	assert.Equal(t, "  [not selected for you: check what it is; partly readable]", remark(backed, rules["user-caches"]))
 
 	partly := held
 	partly.Access = core.AccessPartial
 	assert.Equal(t, "partly readable", whyFor(partly, refused))
-	assert.True(t, reason.FullDiskAccessMayHelp(partly, refused))
+	assert.Equal(t, core.PermissionsHint, reason.Hint(partly, refused), "nor opens what permissions closed")
+
+	protected := fmt.Errorf("%w: %w", safedelete.ErrIncomplete, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, unix.EPERM))
+	assert.Equal(t, core.FullDiskAccessHint, reason.Hint(partly, protected), "it opens what privacy protection closed")
+}
+
+// The scan and the command line with an entry that holds another
+// user's folder, as `sudo go build` leaves in the Go build cache. The
+// scan is made to see the test's folders as another user's; the engine
+// still removes them, so what --rule does here is take the entry.
+func TestAHeldEntryThroughScanAndClean(t *testing.T) {
+	e := envtest.New(t)
+	envtest.Write(t, e.HomePath("Library", "Caches", "com.example.sudo", "cache.db"), 8192)
+	fsscantest.AsAnotherUser(t)
+
+	const leftHeld = "1 item holds another user's folder, so a plain clean leaves it: " +
+		"name its rule with --rule to remove what you own of it."
+
+	out, err := run(t, e, "", false, "scan")
+	require.NoError(t, err)
+	assert.Regexp(t, `com\.example\.sudo\s+\[another user's\]`, out)
+	assert.Contains(t, out, "'broom clean' would take 0 items")
+	assert.Contains(t, out, leftHeld)
+	assert.NotContains(t, out, "Full Disk Access")
+
+	out, err = run(t, e, "", false, "scan", "--json")
+	require.NoError(t, err)
+
+	var got scanJSON
+
+	require.NoError(t, json.Unmarshal([]byte(out), &got))
+	require.Len(t, got.Findings, 1)
+	assert.Equal(t, "held", got.Findings[0].Access)
+	assert.False(t, got.Findings[0].Selected)
+	assert.Contains(t, got.Findings[0].Note, "Another user owns a folder here")
+
+	out, err = run(t, e, "", false, "clean", "--yes")
+	require.NoError(t, err)
+	assert.True(t, strings.HasSuffix(out, leftHeld+"\n"), out)
+	assert.True(t, exists(t, e, "Library/Caches/com.example.sudo/cache.db"), "a plain clean leaves it")
+
+	out, err = run(t, e, "", false, "clean", "--dry-run", "--rule", "user-caches")
+	require.NoError(t, err)
+	assert.Regexp(t, `would remove\s+.*com\.example\.sudo\s+\[another user's\]`, out)
+	assert.NotContains(t, out, leftHeld, "said of a plain clean only")
+
+	_, err = run(t, e, "", false, "clean", "--yes", "--rule", "user-caches")
+	require.NoError(t, err)
+	assert.False(t, exists(t, e, "Library/Caches/com.example.sudo"), "naming the rule takes it")
 }

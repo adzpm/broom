@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"path"
 	"strings"
+	"syscall"
 )
 
 // Risk tells how careful the user has to be with a rule.
@@ -66,9 +67,26 @@ const (
 	AccessHeld Access = "held"
 )
 
-// FullDiskAccessHint is shown next to every finding the scan could not read.
+// FullDiskAccessHint is shown next to a finding that macOS privacy
+// protection kept the scan from reading (EPERM).
 const FullDiskAccessHint = "No access. Grant Full Disk Access to your terminal in " +
 	"System Settings > Privacy & Security, then scan again."
+
+// PermissionsHint is shown next to a finding that file permissions kept
+// the scan from reading (EACCES): Full Disk Access does not open it.
+const PermissionsHint = "Closed by file permissions, not by macOS privacy protection: " +
+	"Full Disk Access would not open it."
+
+// AccessHint is the hint for a refusal: Full Disk Access lifts what
+// macOS privacy protection refused (EPERM), and not what file
+// permissions refused (EACCES).
+func AccessHint(err error) string {
+	if errors.Is(err, syscall.EACCES) {
+		return PermissionsHint
+	}
+
+	return FullDiskAccessHint
+}
 
 // Root is a directory a rule is allowed to touch.
 type Root struct {

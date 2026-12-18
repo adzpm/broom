@@ -511,6 +511,26 @@ func TestFlowSummaryCallsAPartlyReadableEntrySo(t *testing.T) {
 	view := x.view()
 	assert.Contains(t, view, "~/Library/Caches/com.example.one · partly readable")
 	assert.NotContains(t, view, "no access")
+	assert.Contains(t, view, "Grant Full Disk Access", "macOS privacy protection refused it")
+}
+
+// What file permissions refused (EACCES), Full Disk Access does not
+// open: the summary says so instead of offering it.
+func TestFlowSummaryOffersFullDiskAccessOnlyForPrivacyProtection(t *testing.T) {
+	x := newFlowFixture(t).scanned()
+
+	partly := x.findings[0]
+	partly.Access = core.AccessPartial
+	item := safedelete.Item{Rule: x.flow.rules["caches"], Finding: partly}
+	refused := fmt.Errorf("%w: %w", safedelete.ErrIncomplete, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, unix.EACCES))
+
+	x.flow.Update(cleanDoneMsg{results: []safedelete.Result{
+		{Item: item, Outcome: safedelete.OutcomeFailed, Err: refused},
+	}})
+
+	view := x.view()
+	assert.NotContains(t, view, "Grant Full Disk Access")
+	assert.Contains(t, view, "Closed by file permissions")
 }
 
 func TestFlowSummaryWhenNothingCouldRun(t *testing.T) {

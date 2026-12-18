@@ -3,7 +3,6 @@ package junk
 import (
 	"cmp"
 	"context"
-	"io/fs"
 	"os"
 	"path"
 	"path/filepath"
@@ -332,7 +331,7 @@ var bundleID = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9_-]+){2,}$
 func measureEntry(ctx context.Context, path string, links *fsscan.Links) (fsscan.Usage, error) {
 	usage, err := fsscan.Measure(ctx, path, links)
 	if err == nil && usage.Access() == core.AccessNone {
-		return usage, fs.ErrPermission
+		return usage, usage.Refusal(path)
 	}
 
 	return usage, err
@@ -347,13 +346,17 @@ const (
 
 // access is how much of an entry the scan could read and broom may
 // remove, with the note that says so when it is not everything.
-// Another user's folder in an entry that goes to the Trash goes with
-// it, in one move; removed for good, what it holds stays.
+// Removed for good, what another user's folder in the entry holds
+// stays. In a move to the Trash such a folder inside goes along, but
+// the entry cannot move when it is such a folder itself.
 func access(usage fsscan.Usage, disposal core.Disposal) (core.Access, string) {
+	held := disposal == core.DisposalPermanent && usage.Held > 0 ||
+		disposal == core.DisposalTrash && usage.TopHeld
+
 	switch a := usage.Access(); {
 	case a == core.AccessPartial:
-		return a, "Part of this entry could not be read; its size is a lower bound. " + core.FullDiskAccessHint
-	case a == core.AccessFull && usage.Held > 0 && disposal == core.DisposalPermanent:
+		return a, "Part of this entry could not be read; its size is a lower bound. " + usage.Hint()
+	case a == core.AccessFull && held:
 		return core.AccessHeld, noteHeld
 	default:
 		return a, ""
@@ -380,7 +383,7 @@ func (c candidate) unreadable(f core.Finding, err error) (core.Finding, bool) {
 	}
 
 	f.Access = core.AccessNone
-	f.Note = core.FullDiskAccessHint
+	f.Note = core.AccessHint(err)
 
 	return f, true
 }

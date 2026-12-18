@@ -178,6 +178,7 @@ off = "nonaktif di konfigurasi"
 summary = "{items}, ≈ {size}"
 dry_run = "Uji coba: {summary} akan dibersihkan. Tidak ada yang diubah."
 partly_left.other = "{count} item hanya terbaca sebagian, jadi clean biasa membiarkannya: sebut aturannya dengan --rule untuk menghapus bagian yang terbaca."
+held_left.other = "{count} item berisi folder milik pengguna lain, jadi clean biasa membiarkannya: sebut aturannya dengan --rule untuk menghapus bagian milik Anda."
 leave_alone = "dibiarkan"
 would_trash = "ke Sampah"
 would_remove = "akan dihapus"
@@ -686,6 +687,7 @@ maybe_open_err = "daftar file yang terbuka tidak tersedia, jadi mungkin sedang t
 
 [data.hint]
 full_disk_access = "Tanpa akses. Beri terminal Akses Disk Penuh di Pengaturan Sistem > Privasi & Keamanan, lalu pindai ulang."
+permissions = "Tertutup oleh izin berkas, bukan oleh perlindungan privasi macOS: Full Disk Access tidak akan membukanya."
 
 [data.note]
 partly_read = "Sebagian item ini tidak dapat dibaca; ukurannya adalah batas bawah. {hint}"

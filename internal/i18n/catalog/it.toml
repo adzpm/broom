@@ -184,6 +184,8 @@ summary = "{items}, ≈ {size}"
 dry_run = "Prova: {summary} verrebbe pulito. Non è stato modificato nulla."
 partly_left.one = "{count} voce è leggibile solo in parte, quindi un clean semplice la lascia: indica la sua regola con --rule per rimuovere ciò che si può leggere."
 partly_left.other = "{count} voci sono leggibili solo in parte, quindi un clean semplice le lascia: indica le loro regole con --rule per rimuovere ciò che si può leggere."
+held_left.one = "{count} voce contiene una cartella di un altro utente, quindi un clean semplice la lascia: indica la sua regola con --rule per rimuovere ciò che è tuo."
+held_left.other = "{count} voci contengono cartelle di un altro utente, quindi un clean semplice le lascia: indica le loro regole con --rule per rimuovere ciò che è tuo."
 leave_alone = "non toccare"
 would_trash = "andrebbe nel Cestino"
 would_remove = "verrebbe rimosso"
@@ -721,6 +723,7 @@ maybe_open_err = "l'elenco dei file aperti non è disponibile, quindi potrebbe e
 
 [data.hint]
 full_disk_access = "Nessun accesso. Concedi l'Accesso completo al disco al tuo terminale in Impostazioni di Sistema > Privacy e sicurezza, poi ripeti la scansione."
+permissions = "Chiuso dai permessi dei file, non dalla protezione della privacy di macOS: Full Disk Access non lo aprirebbe."
 
 [data.note]
 partly_read_item = "Una parte non è stata letta; la sua dimensione è un minimo. {hint}"

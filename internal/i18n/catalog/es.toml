@@ -184,6 +184,8 @@ summary = "{items}, ≈ {size}"
 dry_run = "Prueba: se limpiaría {summary}. No se cambió nada."
 partly_left.one = "{count} elemento solo se pudo leer en parte, así que un clean sin más lo deja: nombra su regla con --rule para eliminar lo que se puede leer."
 partly_left.other = "{count} elementos solo se pudieron leer en parte, así que un clean sin más los deja: nombra sus reglas con --rule para eliminar lo que se puede leer."
+held_left.one = "{count} elemento contiene una carpeta de otro usuario, así que un clean sin más lo deja: nombra su regla con --rule para eliminar lo que es tuyo."
+held_left.other = "{count} elementos contienen carpetas de otro usuario, así que un clean sin más los deja: nombra sus reglas con --rule para eliminar lo que es tuyo."
 leave_alone = "no tocar"
 would_trash = "iría a Papelera"
 would_remove = "se eliminaría"
@@ -721,6 +723,7 @@ maybe_open_err = "la lista de archivos abiertos no está disponible, así que pu
 
 [data.hint]
 full_disk_access = "Sin acceso. Concede Acceso total al disco a tu terminal en Ajustes del Sistema > Privacidad y seguridad y vuelve a analizar."
+permissions = "Cerrado por los permisos de archivo, no por la protección de privacidad de macOS: Full Disk Access no lo abriría."
 
 [data.note]
 partly_read_item = "No se pudo leer una parte; su tamaño es un mínimo. {hint}"

@@ -183,6 +183,8 @@ summary = "{items}, ≈ {size}"
 dry_run = "Deneme: {summary} temizlenecekti. Hiçbir şey değiştirilmedi."
 partly_left.one = "{count} öğe yalnızca kısmen okunabildi, bu yüzden düz bir clean onu bırakır: okunabilen kısmı kaldırmak için kuralını --rule ile belirtin."
 partly_left.other = "{count} öğe yalnızca kısmen okunabildi, bu yüzden düz bir clean onları bırakır: okunabilen kısımları kaldırmak için kurallarını --rule ile belirtin."
+held_left.one = "{count} öğe başka bir kullanıcının klasörünü içeriyor, bu yüzden düz bir clean onu bırakır: size ait olanı kaldırmak için kuralını --rule ile belirtin."
+held_left.other = "{count} öğe başka kullanıcıların klasörlerini içeriyor, bu yüzden düz bir clean onları bırakır: size ait olanları kaldırmak için kurallarını --rule ile belirtin."
 leave_alone = "dokunulmaz"
 would_trash = "çöpe taşınır"
 would_remove = "kaldırılırdı"
@@ -720,6 +722,7 @@ maybe_open_err = "açık dosyaların listesi alınamıyor, bu yüzden açık ola
 
 [data.hint]
 full_disk_access = "Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam Disk Erişimi verin, sonra yeniden tarayın."
+permissions = "macOS gizlilik koruması değil, dosya izinleri kapatıyor: Full Disk Access bunu açmaz."
 
 [data.note]
 partly_read = "Bu öğenin bir kısmı okunamadı; boyutu alt sınırdır. {hint}"

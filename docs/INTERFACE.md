@@ -38,9 +38,16 @@ Some entries cannot go whole, and are never selected for you:
   row, as one that runs or needs admin rights does.
 - One that holds another user's folder, such as one of root's that a
   command run with `sudo` left in `~/Library/Caches`, is marked
-  `another user's`: broom may not remove what that folder holds. Ticked
-  by hand, it is listed as failed, `another user's`, and the summary does
-  not suggest Full Disk Access, which would not change who owns it.
+  `another user's`: broom may not remove what that folder holds. Removed
+  for good, it can be ticked by hand: what you own of it goes, and the
+  summary lists it as failed, `another user's`. To the Trash it goes
+  whole when the folder is inside it, and not at all when the entry is
+  that folder itself, which is then marked so.
+
+After a failure the summary suggests Full Disk Access only when macOS
+privacy protection refused something, which it opens. What file
+permissions closed, or another user owns, it says so of instead:
+Full Disk Access would not open it.
 
 What another program removes (Docker's images and build cache) shows the
 command that removes it, in the details and on the confirmation, which
