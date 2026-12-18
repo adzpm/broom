@@ -180,6 +180,13 @@ func readReceipts(ctx context.Context, f facts, e env.Env) ([]receipt, bool) {
 	for range min(maxWorkers, runtime.NumCPU()) {
 		wg.Go(func() {
 			for i := range jobs {
+				// Given up: the jobs still handed out are not asked
+				// about. The feeder may hand out a few more after that,
+				// as select picks among ready cases at random.
+				if ctx.Err() != nil {
+					continue
+				}
+
 				r, ok := readReceipt(ctx, f, e, look, ids[i])
 				found[i] = r
 
