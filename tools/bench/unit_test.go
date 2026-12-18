@@ -34,8 +34,9 @@ func TestShapesAreDeterministic(t *testing.T) {
 			continue
 		}
 
-		a := s.shape(rand.New(rand.NewPCG(7, 1)), 200)
-		b := s.shape(rand.New(rand.NewPCG(7, 1)), 200)
+		n := max(s.files-len(s.fixed), 0)
+		a := s.shape(rand.New(rand.NewPCG(7, 1)), n)
+		b := s.shape(rand.New(rand.NewPCG(7, 1)), n)
 		assert.Equal(t, a, b, s.kind)
 
 		unique := map[string]bool{}

@@ -160,6 +160,9 @@ func sitePackages() shape {
 
 		for pkg := 0; len(names) < n; pkg++ {
 			name := fmt.Sprintf("%s_%s", words[pkg%len(words)], words[(pkg+5)%len(words)])
+			if pkg >= len(words) {
+				name += strconv.Itoa(pkg / len(words))
+			}
 			base := "lib/python3.13/site-packages/"
 			names = append(names,
 				base+name+"/__init__.py",
