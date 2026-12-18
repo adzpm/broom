@@ -66,24 +66,49 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: "1"
 
-  # One short job on the real target: build, and the full test suite
-  # (the Trash, a mounted disk image, case-insensitive paths), which
-  # also draws the screens of every language that has captures in
-  # docs/screens and fails on any difference (internal/screens).
+  # The real target: build, and the full test suite (the Trash, a mounted
+  # disk image, case-insensitive paths), which also draws the screens of
+  # every language that has captures in docs/screens and fails on any
+  # difference (internal/screens). That package draws on all the cores of
+  # a runner for minutes; on the runner of every other package, with the
+  # designer's Chrome, it took 155 to 230 s of the 480 s limit, and up to
+  # 394 s once the browser tests of the designer ran at the same time. So
+  # it has a runner of its own, and "rest" is every other package (from go
+  # list: none left out, none twice). Two runners, so that a pull request
+  # takes three of the five macOS runners an account gets at once, with
+  # the e2e job.
   macos:
+    name: macos (${{ matrix.part }})
     runs-on: macos-26
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [ screens, rest ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Only "rest" uses the Go cache: it builds everything, and the
+      # cache it saves is the whole build. "screens" would save its
+      # smaller one under the same key when it ends first, and caches are
+      # never overwritten.
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
+          cache: ${{ matrix.part == 'rest' }}
 
       - name: Build and test
+        env:
+          PART: ${{ matrix.part }}
         run: |
-          go build ./...
-          go test -timeout 480s ./...
+          case "$PART" in
+            screens) packages=./internal/screens ;;
+            rest)
+              go build ./...
+              packages=$(go list ./... | grep -v -x github.com/adzpm/broom/internal/screens) ;;
+          esac
+          # shellcheck disable=SC2086 # one package a word
+          go test -timeout 480s $packages
 
   # The built binary against the real home folder of the runner, a real
   # macOS system thrown away after the job: junk, uninstalling an
@@ -106,7 +131,7 @@ jobs:
           persist-credentials: false
 
       # No cache: this job would save its small build cache under the key
-      # the macos job uses, before that job (which compiles every test)
+      # the macos (rest) job uses, before that job (which compiles every test)
       # finishes, and caches are never overwritten.
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:

@@ -215,6 +215,20 @@ func same(t *testing.T, path string, want []byte) {
 	assert.Equal(t, string(want), string(got), "%s is out of date: go test ./tools/designer -update", path)
 }
 
+// parallel runs a slow test (Chrome, node, the screens drawn again) at
+// the same time as the other slow ones: without -update they only read
+// the files of this folder, and write in folders of their own. With
+// -update they write what the next ones read (captures/ before
+// js/captures.js), so they run one after another, in the order of the
+// files.
+func parallel(t *testing.T) {
+	t.Helper()
+
+	if !*update {
+		t.Parallel()
+	}
+}
+
 func TestThemeFileIsBroomsTheme(t *testing.T) {
 	same(t, filepath.Join("js", "theme.js"), themeJS(t))
 }
@@ -381,6 +395,8 @@ func trimBlanks(ans []byte) []byte {
 // caught half way) cannot be drawn in the process: their text must be
 // that of docs/screens, which scripts/screens.sh --terminal writes.
 func TestCapturesAreWhatBroomDraws(t *testing.T) {
+	parallel(t)
+
 	dir, log := drawn(t)
 	list := screensList(t)
 
@@ -648,6 +664,8 @@ func TestThePage(t *testing.T) {
 	if err != nil {
 		t.Skip("node is not installed: the page's own tests are skipped")
 	}
+
+	parallel(t)
 
 	cmd := exec.CommandContext(t.Context(), node, "--test",
 		filepath.Join("test", "core.test.js"), filepath.Join("test", "clipboard.test.js"),
