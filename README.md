@@ -140,9 +140,8 @@ Settings and the configuration file:
   Docker daemon of this Mac remove only the build cache, dangling images
   and images no container uses, which a build or a pull usually makes
   again, each image alone, and shows the exact requests first); and a
-  local Time Machine
-  snapshot, a moment the Mac can be restored to, which broom removes
-  with tmutil only when you select it in Disk usage.
+  local Time Machine snapshot, a moment the Mac can be restored to,
+  which broom removes with tmutil only when you select it in Disk usage.
 - **Undo.** `broom undo` puts back what broom moved to the Trash, to the
   path it came from (Finder's "Put Back" does not know it). See
   [Undo](docs/UNDO.md).
