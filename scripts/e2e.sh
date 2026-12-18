@@ -1,0 +1,1293 @@
+#!/bin/bash
+# End-to-end run of the built broom binary against the REAL home folder of
+# a GitHub-hosted macOS runner: it puts files into ~/Library, /Applications,
+# ~/Library/LaunchAgents and Homebrew's Caskroom, has broom remove them,
+# move them to the Trash and put them back, and checks every step on disk.
+#
+# It changes the real home folder of whoever runs it. It refuses to start
+# anywhere but on a GitHub-hosted macOS runner, and only with
+# BROOM_E2E=on-a-disposable-runner set as well. Never run it on a Mac
+# someone uses: `task check` and `task sandbox` are the local ways.
+#
+# Usage: BROOM_E2E=on-a-disposable-runner scripts/e2e.sh <broom binary> [case...]
+#        BROOM_E2E=on-a-disposable-runner scripts/e2e.sh tap
+# Cases: junk uninstall-app uninstall-cask startup large artifacts diskusage
+#        dupes access (all of them, in that order, when none is named), and
+#        uninstall-itsycal, which downloads a third-party cask and runs only
+#        when named. tap checks the released broom that
+#        `brew install adzpm/tap/broom` installs.
+# Evidence (what was on disk before and after each step, every command's
+# output) goes to $BROOM_E2E_OUT, by default $RUNNER_TEMP/broom-e2e.
+#
+# Written for the bash 3.2 that macOS ships.
+
+# Sourced, it would run in the caller's shell: refuse before anything else.
+if [ "${BASH_SOURCE[0]}" != "$0" ]; then
+	echo "e2e.sh: run it, do not source it" >&2
+	return 2
+fi
+
+# --- the guard: a real home is changed only on a disposable runner -------
+#
+# The variables say what GitHub says; the rest cannot be set from the
+# environment: the programs are called by full path, the home folder of the
+# user runner comes from the directory service, and a hosted runner is a
+# virtual machine, which a Mac someone uses is not.
+
+refuse() {
+	echo "e2e.sh: refusing to run: $*" >&2
+	echo "e2e.sh: this script changes the real home folder; it runs only on a GitHub-hosted macOS runner" >&2
+	exit 2
+}
+
+[ "${BROOM_E2E:-}" = on-a-disposable-runner ] || refuse "BROOM_E2E is not set to on-a-disposable-runner"
+[ "${GITHUB_ACTIONS:-}" = true ] || refuse "GITHUB_ACTIONS is not true"
+[ "${RUNNER_ENVIRONMENT:-}" = github-hosted ] || refuse "RUNNER_ENVIRONMENT is not github-hosted"
+[ "${RUNNER_OS:-}" = macOS ] || refuse "RUNNER_OS is not macOS"
+case "${ImageOS:-}" in macos*) ;; *) refuse "ImageOS is not a macOS runner image" ;; esac
+[ "$(/usr/bin/uname -s)" = Darwin ] || refuse "not macOS"
+[ "$(/usr/bin/id -un)" = runner ] || refuse "the user is not runner"
+[ "${HOME:-}" = /Users/runner ] || refuse "HOME is not /Users/runner"
+[ "$(/usr/bin/dscl . -read /Users/runner NFSHomeDirectory 2>/dev/null | /usr/bin/awk '{print $2}')" = "$HOME" ] ||
+	refuse "the directory service does not give /Users/runner as the home folder of runner"
+[ "$(/usr/sbin/sysctl -n kern.hv_vmm_present 2>/dev/null)" = 1 ] || refuse "not a virtual machine"
+[ -n "${RUNNER_TEMP:-}" ] && [ -d "$RUNNER_TEMP" ] || refuse "RUNNER_TEMP is not a folder"
+
+set -u -o pipefail
+
+# --- setup ---------------------------------------------------------------
+
+usage() {
+	echo "usage: BROOM_E2E=on-a-disposable-runner $0 <broom binary> [case...]" >&2
+	echo "       BROOM_E2E=on-a-disposable-runner $0 tap" >&2
+	exit 2
+}
+[ $# -ge 1 ] || usage
+if [ "$1" = tap ]; then
+	[ $# -eq 1 ] || usage
+	BROOM=""
+	CASES=tap
+else
+	BROOM=$1
+	shift
+	case "$BROOM" in /*) ;; *) BROOM="$PWD/$BROOM" ;; esac
+	[ -f "$BROOM" ] && [ -x "$BROOM" ] || { echo "not an executable: $BROOM" >&2; exit 2; }
+	CASES=${*:-junk uninstall-app uninstall-cask startup large artifacts diskusage dupes access}
+	case " $CASES " in *" tap "*) usage ;; esac
+fi
+
+OUT=${BROOM_E2E_OUT:-$RUNNER_TEMP/broom-e2e}
+WORK=$RUNNER_TEMP/broom-e2e-work
+mkdir -p "$OUT" "$WORK"
+
+UID_=$(/usr/bin/id -u)
+GUI=gui/$UID_
+LOG=$HOME/Library/Logs/broom/removals.jsonl
+TRASH=$HOME/.Trash
+export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_ANALYTICS=1
+# What broom prints is in English, whatever the runner's locale.
+export BROOM_LANG=en
+
+CASE=setup
+STEP=0
+
+# Every command broom runs here ends within this many seconds, or the case
+# fails with what it has so far (instead of the job's timeout cutting off
+# the evidence). Far above what any of them takes on a loaded runner.
+CMD_LIMIT=300
+
+# bounded <seconds> <command...>: the command, stopped by SIGALRM (exit
+# 142) if it runs longer.
+bounded() { perl -e 'alarm shift; exec @ARGV or die "exec: $!"' "$@"; }
+
+say() { printf '\n[%s] %s\n' "$CASE" "$*"; }
+fail() {
+	printf '\n::error title=e2e %s::%s\n' "$CASE" "$*" >&2
+	exit 1
+}
+ok() { printf '[%s] ok: %s\n' "$CASE" "$*"; }
+
+# b <name> <args...>: runs broom, keeps its output as evidence, prints it,
+# and leaves the exit status in RC and the output in the file $LAST.
+b() {
+	local name=$1
+	shift
+	STEP=$((STEP + 1))
+	LAST=$OUT/$CASE/$(printf '%02d' "$STEP")-$name.txt
+	mkdir -p "$OUT/$CASE"
+	printf '\n[%s] $ broom %s\n' "$CASE" "$*"
+	local t0=$SECONDS
+	RC=0
+	bounded "$CMD_LIMIT" "$BROOM" "$@" >"$LAST" 2>"$LAST.stderr" || RC=$?
+	if [ "$name" = "${name%json}" ]; then cat "$LAST"; else head -c 4000 "$LAST"; echo; fi
+	cat "$LAST.stderr" >&2
+	echo "[exit $RC, $((SECONDS - t0))s]"
+	[ "$RC" -ne 142 ] || fail "broom did not end within ${CMD_LIMIT}s and was stopped"
+}
+
+expect_rc() { [ "$RC" -eq "$1" ] || fail "broom exited with $RC, expected $1 ($LAST)"; }
+
+# snap <root>: one line per entry below and including root: its path
+# relative to root, type, size, modification time, inode, mode, and the
+# SHA-256 of a regular file. Two snapshots that are equal are the same
+# tree with the same content and the same objects.
+snap() {
+	(
+		cd "$(dirname "$1")" || exit 1
+		base=$(basename "$1")
+		find "$base" -print0 | LC_ALL=C sort -z | while IFS= read -r -d '' p; do
+			line=$(stat -f '%HT|%z|%m|%i|%Lp' "$p")
+			if [ -f "$p" ] && [ ! -L "$p" ]; then
+				line="$line|$(shasum -a 256 <"$p" | cut -c1-64)"
+			fi
+			printf '.%s|%s\n' "${p#"$base"}" "$line"
+		done
+	)
+}
+
+# keep <name> <root>: a snapshot of root, kept as evidence in
+# $OUT/<case>/snap-<name>.txt.
+keep() {
+	mkdir -p "$OUT/$CASE"
+	snap "$2" >"$OUT/$CASE/snap-$1.txt" || fail "cannot read $2"
+}
+
+# unchanged <name> <root> <what>: a new snapshot of root equals the one kept
+# under before-<name>.
+unchanged() {
+	keep "now-$1" "$2"
+	same "$OUT/$CASE/snap-before-$1.txt" "$OUT/$CASE/snap-now-$1.txt" "$3"
+}
+
+same() { # same <file> <file> <what>
+	if ! cmp -s "$1" "$2"; then
+		diff "$1" "$2" | head -40
+		fail "$3: not the same (see $1 and $2)"
+	fi
+	ok "$3"
+}
+
+# tilde <path>: the path as broom prints it, ~ for the home folder.
+tilde() {
+	case "$1" in
+	"$HOME"/*) printf '~%s' "${1#"$HOME"}" ;;
+	*) printf '%s' "$1" ;;
+	esac
+}
+
+# listed <verb> <path> [remark]: the output of the last command has a line of
+# its own "<verb> ... <path>" for exactly this path (not one it is a prefix
+# of), followed by "  [remark]" when one is given, or by nothing or a remark
+# in brackets otherwise. The path may be printed with ~ for the home folder
+# or in full, after at least one space (a long rule fills its column).
+listed() {
+	local short full line
+	short=$(tilde "$2")
+	full=$2
+	while IFS= read -r line; do
+		if [ $# -ge 3 ]; then
+			case "$line" in
+			"$1 "*" $short  [$3]" | "$1 "*" $full  [$3]") return 0 ;;
+			esac
+		else
+			case "$line" in
+			"$1 "*" $short" | "$1 "*" $short  ["* | "$1 "*" $full" | "$1 "*" $full  ["*) return 0 ;;
+			esac
+		fi
+	done <"$LAST"
+	fail "broom did not print a line '$1 ... $short${3:+  [$3]}' ($LAST)"
+}
+
+# printed <text> <file>: the file holds the text, on one line.
+printed() { grep -qF -- "$1" "$2" || fail "broom did not print \"$1\" ($2)"; }
+
+absent() { [ ! -e "$1" ] && [ ! -L "$1" ] || fail "still there: $1"; }
+present() { [ -e "$1" ] || fail "missing: $1"; }
+
+# fill <path> <kilobytes>: random content, with its folders.
+fill() {
+	mkdir -p "$(dirname "$1")"
+	dd if=/dev/urandom of="$1" bs=1024 count="$2" 2>/dev/null
+}
+
+le64() { # le64 <n>: n as 8 bytes, little-endian, in hex
+	local n=$1 i=0 hex=""
+	while [ $i -lt 8 ]; do hex="$hex$(printf '%02x' $((n % 256)))"; n=$((n / 256)); i=$((i + 1)); done
+	printf '%s' "$hex"
+}
+
+# opened_long_ago <YYYYMMDDhhmm> <file>: dates of a file not touched since,
+# with the record of its last opening that Finder writes.
+opened_long_ago() {
+	touch -a -m -t "$1" "$2"
+	local sec
+	sec=$(date -j -f %Y%m%d%H%M "$1" +%s)
+	xattr -wx 'com.apple.lastuseddate#PS' "$(le64 "$sec")$(le64 0)" "$2"
+}
+
+# wait_for <seconds> <description> <command...>: polls the state until the
+# command succeeds. Nothing here depends on how fast a process starts or
+# ends; the bound is only there so that a hang ends the job.
+wait_for() {
+	local limit=$1 what=$2 i=0
+	shift 2
+	until "$@"; do
+		i=$((i + 1))
+		[ $i -ge "$limit" ] && fail "waited ${limit}s for: $what"
+		sleep 1
+	done
+	ok "$what (after ${i}s)"
+}
+
+log_sha() { if [ -e "$LOG" ]; then shasum -a 256 <"$LOG" | cut -c1-64; else echo none; fi; }
+
+# undo_json <file> [--all]: broom undo --json into the file; a failure of
+# broom fails the case, so that an empty answer is never taken for "none".
+undo_json() {
+	local file=$1
+	shift
+	bounded "$CMD_LIMIT" "$BROOM" undo --json "$@" >"$file" 2>"$file.stderr" ||
+		fail "broom undo --json $* failed with $? ($file.stderr: $(head -c 300 "$file.stderr"))"
+	jq -e '.runs | type == "array"' "$file" >/dev/null || fail "broom undo --json $* printed no list of runs ($file)"
+}
+
+# last_run: the most recent run broom recorded, in RUN.
+last_run() {
+	undo_json "$WORK/undo-last.json"
+	RUN=$(jq -r '.runs[0].run // empty' "$WORK/undo-last.json")
+	[ -n "$RUN" ] || fail "broom undo lists no run"
+}
+
+# trash_path_of <original path>: where the log says the entry is in the
+# Trash, in TP; empty when no run has it there.
+trash_path_of() {
+	undo_json "$WORK/undo-all.json" --all
+	TP=$(jq -r --arg p "$1" \
+		'[.runs[].entries[] | select(.path == $p and .state == "in_trash")][0].trash_path // empty' "$WORK/undo-all.json")
+}
+
+# restored <run> <path>: the removal log records that undo put it back.
+restored() {
+	jq -e -s --arg r "$1" --arg p "$2" \
+		'any(.[]; .event == "restore" and .undo_run == $r and .path == $p and .result == "restored")' "$LOG" >/dev/null ||
+		fail "the removal log has no restore of $2 from run $1"
+}
+
+# logged <run> <path> <result>: the removal log says so for this run.
+logged() {
+	jq -e -s --arg r "$1" --arg p "$2" --arg x "$3" \
+		'any(.[]; .run == $r and .path == $p and .event == "done" and .result == $x)' "$LOG" >/dev/null
+}
+
+# finding <json file> <path> <jq condition>: the scan lists the path so.
+finding() {
+	jq -e --arg p "$2" "any(.findings[]?; .path == \$p and ($3))" "$1" >/dev/null ||
+		fail "the scan does not list $2 with $3 ($1)"
+}
+
+# trashed <run> <original>: the entry left its place, is in the Trash as the
+# log says, and the log records it for that run. The Trash path is in T.
+trashed() {
+	absent "$2"
+	logged "$1" "$2" trashed || fail "the removal log has no 'trashed' for $2 in run $1"
+	trash_path_of "$2"
+	T=$TP
+	[ -n "$T" ] || fail "broom undo does not list $2 as in the Trash"
+	case "$T" in "$TRASH"/*) ;; *) fail "$2 went to $T, not into $TRASH" ;; esac
+	[ -e "$T" ] || fail "$2 is not in the Trash at $T"
+}
+
+# --- 1. junk ---------------------------------------------------------------
+
+case_junk() {
+	local C=$HOME/Library/Caches/com.example.broom-e2e
+	local L=$HOME/Library/Logs/com.example.broom-e2e
+	local A=$HOME/Library/Developer/Xcode/Archives/2026-12-17-broom-e2e
+	local M=$HOME/.m2/repository/broom-e2e
+	local run p
+
+	say "real files in the places the rules cover"
+	fill "$C/blobs/a.bin" 2048
+	fill "$C/index.db" 64
+	fill "$L/app.log" 300
+	fill "$L/old/app.1.log" 100
+	fill "$A/BroomE2E.xcarchive/Products/Applications/BroomE2E.app/Contents/MacOS/BroomE2E" 512
+	plutil -create xml1 "$A/BroomE2E.xcarchive/Info.plist"
+	fill "$M/broom-e2e-lib/1.0/broom-e2e-lib-1.0.jar" 256
+	echo '<project/>' >"$M/broom-e2e-lib/1.0/broom-e2e-lib-1.0.pom"
+	for p in C L A M; do keep "before-$p" "${!p}"; done
+	ls -la "$TRASH" >"$OUT/$CASE/trash-before.txt"
+	local log0
+	log0=$(log_sha)
+
+	say "scan and clean --dry-run change nothing"
+	b scan scan
+	expect_rc 0
+	b scan-json scan --json
+	expect_rc 0
+	finding "$LAST" "$C" '.rule == "user-caches" and .disposal == "permanent" and .selected'
+	finding "$LAST" "$L" '.rule == "user-logs" and .disposal == "permanent" and .selected'
+	finding "$LAST" "$A" '.rule == "xcode-archives" and .disposal == "trash"'
+	finding "$LAST" "$M" '.rule == "maven-repository" and .disposal == "trash"'
+	b clean-dry-run clean --dry-run --rule user-caches --rule user-logs --rule xcode-archives --rule maven-repository
+	expect_rc 0
+	listed "would remove" "$C"
+	listed "would remove" "$L"
+	listed "would trash" "$A"
+	listed "would trash" "$M"
+	ok "the dry run lists all four, each with what would happen to it"
+	for p in C L A M; do
+		unchanged "$p" "${!p}" "${!p} unchanged by scan and dry run"
+	done
+	ls -la "$TRASH" >"$OUT/$CASE/trash-after-dry-run.txt"
+	same "$OUT/$CASE/trash-before.txt" "$OUT/$CASE/trash-after-dry-run.txt" "the Trash unchanged by scan and dry run"
+	[ "$(log_sha)" = "$log0" ] || fail "the removal log changed during scan or dry run"
+	ok "the removal log unchanged by scan and dry run"
+
+	say "clean: what regenerates is removed, the rest goes to the Trash"
+	b clean clean --yes --rule user-caches --rule user-logs --rule xcode-archives --rule maven-repository
+	expect_rc 0
+	last_run
+	run=$RUN
+	echo "run: $run"
+	for p in C L; do
+		absent "${!p}"
+		logged "$run" "${!p}" removed || fail "the removal log has no 'removed' for ${!p}"
+		trash_path_of "${!p}"
+		[ -z "$TP" ] || fail "${!p} is in the Trash; its rule removes for good"
+		[ -e "$TRASH/$(basename "${!p}")" ] && fail "$(basename "${!p}") is in the Trash"
+		ok "${!p} removed for good, and logged"
+	done
+	for p in A M; do
+		trashed "$run" "${!p}"
+		snap "$T" >"$OUT/$CASE/snap-in-trash-$p.txt"
+		same "$OUT/$CASE/snap-before-$p.txt" "$OUT/$CASE/snap-in-trash-$p.txt" "${!p} is whole in the Trash at $T"
+	done
+
+	say "undo --last puts every trashed entry back"
+	b undo-dry-run undo --last --dry-run
+	expect_rc 0
+	for p in A M; do
+		listed "would restore" "${!p}"
+		trash_path_of "${!p}"
+		[ -n "$TP" ] || fail "the undo dry run took ${!p} out of the Trash"
+		snap "$TP" >"$OUT/$CASE/snap-after-undo-dry-run-$p.txt"
+		same "$OUT/$CASE/snap-before-$p.txt" "$OUT/$CASE/snap-after-undo-dry-run-$p.txt" "the undo dry run lists ${!p} and leaves it in the Trash"
+	done
+	b undo undo --last --yes
+	expect_rc 0
+	for p in A M; do
+		keep "after-undo-$p" "${!p}"
+		same "$OUT/$CASE/snap-before-$p.txt" "$OUT/$CASE/snap-after-undo-$p.txt" "${!p} back with the same content, the same files"
+		trash_path_of "${!p}"
+		[ -z "$TP" ] || fail "broom undo still lists ${!p} as in the Trash"
+	done
+	restored "$run" "$A"
+	restored "$run" "$M"
+	ok "the removal log records both restores"
+	for p in C L; do absent "${!p}"; done
+	ok "what was removed for good stays removed"
+	rm -rf "$A" "$M"
+	rmdir "$(dirname "$A")" 2>/dev/null || true
+
+	say "the folder .cache of the home: taken only as a path named with --path, to the Trash"
+	local X=$HOME/.cache/broom-e2e
+	fill "$X/blobs/b.bin" 512
+	keep before-X "$X"
+	b clean-rule-dot-cache clean --yes --rule dot-cache
+	expect_rc 0
+	printed "dot-cache takes entries only by path" "$LAST"
+	unchanged X "$X" "naming the rule takes nothing"
+	b clean-dot-cache clean --yes --path "$X"
+	expect_rc 0
+	last_run
+	run=$RUN
+	trashed "$run" "$X"
+	b undo-dot-cache undo --last --yes
+	expect_rc 0
+	keep after-undo-X "$X"
+	same "$OUT/$CASE/snap-before-X.txt" "$OUT/$CASE/snap-after-undo-X.txt" "$X back as it was"
+	restored "$run" "$X"
+	rm -rf "$X"
+}
+
+# --- 2a. uninstall a synthetic application ----------------------------------
+
+ID=com.example.broom-e2e.app
+APP="/Applications/Broom E2E.app"
+NAME="Broom E2E"
+
+# make_app: an ad-hoc signed application at $APP, identifier $ID, name $NAME.
+make_app() {
+	mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+	cat >"$APP/Contents/Info.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>$ID</string>
+<key>CFBundleName</key><string>$NAME</string>
+<key>CFBundleDisplayName</key><string>$NAME</string>
+<key>CFBundleExecutable</key><string>BroomE2E</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+</dict></plist>
+EOF
+	printf '#!/bin/sh\nexit 0\n' >"$APP/Contents/MacOS/BroomE2E"
+	chmod 755 "$APP/Contents/MacOS/BroomE2E"
+	fill "$APP/Contents/Resources/data.bin" 512
+	codesign --force --sign - "$APP" || fail "codesign"
+}
+
+# leftover_paths <bundle id>: where an application leaves things in
+# ~/Library, by name, in LEFT.
+leftover_paths() {
+	local id=$1
+	LEFT=(
+		"$HOME/Library/Application Support/$id"
+		"$HOME/Library/Caches/$id"
+		"$HOME/Library/Preferences/$id.plist"
+		"$HOME/Library/Saved Application State/$id.savedState"
+		"$HOME/Library/HTTPStorages/$id"
+		"$HOME/Library/Logs/$id"
+	)
+}
+
+# leftovers <bundle id>: what an application leaves in ~/Library, made.
+leftovers() {
+	leftover_paths "$1"
+	fill "${LEFT[0]}/db.sqlite" 128
+	fill "${LEFT[1]}/Cache.db" 256
+	mkdir -p "$HOME/Library/Preferences"
+	plutil -create xml1 "${LEFT[2]}"
+	plutil -insert lastRun -string broom-e2e "${LEFT[2]}"
+	fill "${LEFT[3]}/windows.plist" 4
+	fill "${LEFT[4]}/httpstorages.sqlite" 16
+	fill "${LEFT[5]}/app.log" 8
+}
+
+# uninstall_and_undo <title> <bundle> <path...>: scan, dry run and clean of
+# the rule of the application with that title, then undo. The paths are
+# what the rule must take with the bundle. Leaves the run in RUN and the
+# rule in RULE.
+uninstall_and_undo() {
+	local title=$1 app=$2 p i
+	shift 2
+	local paths=("$app" "$@")
+
+	b rules-json rules --module uninstall --json
+	expect_rc 0
+	RULE=$(jq -r --arg t "$title" '[.[] | select(.title == $t)][0].id // empty' "$LAST")
+	[ -n "$RULE" ] || fail "no uninstall rule for $title"
+	ok "the rule of $title is $RULE"
+
+	i=0
+	for p in "${paths[@]}"; do
+		keep "before-$i" "$p"
+		i=$((i + 1))
+	done
+
+	b scan-json scan --module uninstall --json
+	expect_rc 0
+	jq --arg r "$RULE" '[.findings[] | select(.rule == $r)]' "$LAST" >"$OUT/$CASE/findings-$RULE.json"
+	for p in "${paths[@]}"; do
+		finding "$LAST" "$p" ".rule == \"$RULE\" and .access == \"full\" and ((.stays // \"\") == \"\")"
+	done
+	ok "the scan lists the application and everything it left"
+
+	b clean-dry-run clean --module uninstall --rule "$RULE" --dry-run
+	expect_rc 0
+	i=0
+	for p in "${paths[@]}"; do
+		listed "would trash" "$p"
+		unchanged "$i" "$p" "$p listed by the dry run, and unchanged"
+		i=$((i + 1))
+	done
+
+	b clean clean --module uninstall --rule "$RULE" --yes
+	expect_rc 0
+	last_run
+	i=0
+	for p in "${paths[@]}"; do
+		trashed "$RUN" "$p"
+		snap "$T" >"$OUT/$CASE/snap-in-trash-$i.txt"
+		same "$OUT/$CASE/snap-before-$i.txt" "$OUT/$CASE/snap-in-trash-$i.txt" "$p is whole in the Trash"
+		i=$((i + 1))
+	done
+	after_clean
+
+	b undo undo --last --yes
+	expect_rc 0
+	i=0
+	for p in "${paths[@]}"; do
+		keep "after-undo-$i" "$p"
+		same "$OUT/$CASE/snap-before-$i.txt" "$OUT/$CASE/snap-after-undo-$i.txt" "$p back, the same files with the same content"
+		i=$((i + 1))
+	done
+	for p in "${paths[@]}"; do restored "$RUN" "$p"; done
+	ok "the removal log records every restore"
+	codesign --verify --deep --strict "$app" || fail "the signature of the restored $app does not verify"
+	ok "the restored bundle's signature verifies"
+}
+
+# after_clean is what uninstall_and_undo checks once the clean is done;
+# the cask cases set their own.
+# shellcheck disable=SC2329
+after_clean() { :; }
+
+case_uninstall_app() {
+	say "a synthetic application in /Applications, with leftovers in ~/Library"
+	rm -rf "$APP"
+	make_app
+	leftovers "$ID"
+	codesign --verify --deep --strict "$APP" || fail "codesign --verify"
+	uninstall_and_undo "Broom E2E" "$APP" "${LEFT[@]}"
+	rm -rf "$APP" "${LEFT[@]}"
+}
+
+# --- 2b. uninstall Homebrew casks ------------------------------------------
+
+# brew_ <args...>: brew, bounded like broom, kept as evidence; its exit
+# status is returned and left in BRC.
+brew_() {
+	STEP=$((STEP + 1))
+	local out
+	out=$OUT/$CASE/$(printf '%02d' "$STEP")-brew-$1.txt
+	mkdir -p "$OUT/$CASE"
+	printf '\n[%s] $ brew %s\n' "$CASE" "$*"
+	BRC=0
+	bounded "$CMD_LIMIT" brew "$@" >"$out" 2>&1 || BRC=$?
+	cat "$out"
+	echo "[brew exit $BRC]"
+	[ "$BRC" -ne 142 ] || fail "brew $* did not end within ${CMD_LIMIT}s and was stopped"
+	return "$BRC"
+}
+
+# cask_version <token>: the version Homebrew lists for the cask, in CV;
+# empty when it lists none.
+cask_version() {
+	CV=$(bounded "$CMD_LIMIT" brew list --cask --versions "$1" 2>/dev/null | awk '{print $2}')
+}
+
+# A cask of a throwaway local tap whose url is a file:// zip the case
+# builds: a real Caskroom record, brew list and brew uninstall, and no
+# download. Its definition in the record is "{}" (only casks from Homebrew's
+# API carry one there), but the receipt Homebrew writes names what
+# uninstalling it does (its app), so broom moves the record with the
+# application and Homebrew stops listing the cask until the undo.
+LOCAL_TAP=broom-e2e/local
+LOCAL_CASK=broom-e2e-cask
+LOCAL_ID=com.example.broom-e2e.cask
+LOCAL_APP="/Applications/Broom E2E Cask.app"
+
+case_uninstall_cask() {
+	local prefix record src zip sha tapdir
+	prefix=$(bounded 60 brew --prefix) || fail "brew --prefix"
+	record=$prefix/Caskroom/$LOCAL_CASK
+	src=$WORK/cask-src
+	zip=$WORK/broom-e2e-cask-1.0.zip
+
+	say "a cask of a local tap, its archive built here and named with file://"
+	[ -e "$LOCAL_APP" ] && fail "$LOCAL_APP exists already"
+	rm -rf "$src" "$zip"
+	APP="$src/Broom E2E Cask.app" ID=$LOCAL_ID NAME="Broom E2E Cask" make_app
+	(cd "$src" && /usr/bin/ditto -c -k --keepParent "Broom E2E Cask.app" "$zip") || fail "ditto"
+	sha=$(shasum -a 256 "$zip" | cut -c1-64)
+	brew_ tap-new --no-git "$LOCAL_TAP" || fail "brew tap-new $LOCAL_TAP"
+	tapdir=$(bounded 60 brew --repository "$LOCAL_TAP") || fail "brew --repository $LOCAL_TAP"
+	mkdir -p "$tapdir/Casks"
+	cat >"$tapdir/Casks/$LOCAL_CASK.rb" <<CASKFILE
+cask "$LOCAL_CASK" do
+  version "1.0"
+  sha256 "$sha"
+
+  url "file://$zip"
+  name "Broom E2E Cask"
+  desc "Throwaway application of the broom end-to-end job"
+  homepage "https://github.com/adzpm/broom"
+
+  app "Broom E2E Cask.app"
+end
+CASKFILE
+	brew_ install --cask "$LOCAL_TAP/$LOCAL_CASK" || fail "brew install --cask $LOCAL_TAP/$LOCAL_CASK"
+	cask_version "$LOCAL_CASK"
+	[ "$CV" = 1.0 ] || fail "Homebrew does not list $LOCAL_CASK 1.0 after installing it"
+	[ -d "$record" ] || fail "no Caskroom record at $record"
+	ok "Homebrew lists $LOCAL_CASK 1.0, record in $record"
+	leftovers "$LOCAL_ID"
+
+	after_clean() {
+		cask_version "$LOCAL_CASK"
+		[ -z "$CV" ] || fail "Homebrew still lists $LOCAL_CASK after broom moved its record"
+		ok "Homebrew no longer lists $LOCAL_CASK"
+	}
+	uninstall_and_undo "Broom E2E Cask" "$LOCAL_APP" "$record" "${LEFT[@]}"
+	# shellcheck disable=SC2329
+	after_clean() { :; }
+
+	cask_version "$LOCAL_CASK"
+	[ "$CV" = 1.0 ] || fail "Homebrew does not list $LOCAL_CASK 1.0 again after the undo"
+	ok "Homebrew lists $LOCAL_CASK 1.0 again"
+	brew_ uninstall --cask "$LOCAL_CASK" || fail "brew uninstall --cask $LOCAL_CASK fails after the undo"
+	absent "$LOCAL_APP"
+	absent "$record"
+	cask_version "$LOCAL_CASK"
+	[ -z "$CV" ] || fail "Homebrew still lists $LOCAL_CASK after brew uninstall"
+	ok "brew uninstall --cask removes the restored application and the record"
+	rm -rf "${LEFT[@]}"
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_uninstall_cask() {
+	bounded "$CMD_LIMIT" brew uninstall --cask --force "$LOCAL_CASK" >/dev/null 2>&1
+	rm -rf "$LOCAL_APP"
+	leftover_paths "$LOCAL_ID"
+	rm -rf "${LEFT[@]}"
+}
+
+# A real third-party cask, itsycal (its application and nothing else), as
+# Homebrew's API describes it: broom can read the definition, so the record
+# goes with the application and comes back with the undo. It needs the
+# network and a cask someone else maintains, so it runs in e2e-tap (weekly
+# and after a release), not in the job that gates pull requests.
+CASK=itsycal
+CASK_ID=com.mowglii.ItsycalApp
+CASK_APP=/Applications/Itsycal.app
+
+case_uninstall_itsycal() {
+	local prefix record version i
+	prefix=$(bounded 60 brew --prefix) || fail "brew --prefix"
+	record=$prefix/Caskroom/$CASK
+
+	say "a real cask: brew install --cask $CASK"
+	cask_version "$CASK"
+	[ -z "$CV" ] || brew_ uninstall --cask --force "$CASK" || fail "brew uninstall --cask --force $CASK"
+	for i in 1 2 3; do
+		brew_ install --cask "$CASK" && break
+		[ $i -eq 3 ] && fail "brew install --cask $CASK failed three times (network?)"
+		sleep 20
+	done
+	cask_version "$CASK"
+	version=$CV
+	[ -n "$version" ] || fail "Homebrew does not list $CASK after installing it"
+	ok "Homebrew lists $CASK $version, record in $record"
+	leftovers "$CASK_ID"
+
+	after_clean() {
+		cask_version "$CASK"
+		[ -z "$CV" ] || fail "Homebrew still lists $CASK after broom moved it"
+		[ "$(bounded "$CMD_LIMIT" brew info --cask --json=v2 "$CASK" | jq -r '.casks[0].installed // "null"')" = null ] ||
+			fail "brew info still says $CASK is installed"
+		ok "Homebrew no longer lists $CASK"
+	}
+	uninstall_and_undo Itsycal "$CASK_APP" "$record" "${LEFT[@]}"
+	# shellcheck disable=SC2329
+	after_clean() { :; }
+
+	cask_version "$CASK"
+	[ "$CV" = "$version" ] || fail "Homebrew does not list $CASK $version again after the undo"
+	ok "Homebrew lists $CASK $version again"
+	brew_ uninstall --cask "$CASK" || fail "brew uninstall --cask $CASK fails after the undo"
+	absent "$CASK_APP"
+	absent "$record"
+	ok "brew uninstall --cask works on the restored record"
+	rm -rf "${LEFT[@]}"
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_uninstall_itsycal() {
+	bounded "$CMD_LIMIT" brew uninstall --cask --force "$CASK" >/dev/null 2>&1
+	leftover_paths "$CASK_ID"
+	rm -rf "${LEFT[@]}"
+}
+
+# --- 3. startup items -------------------------------------------------------
+
+AGENT=com.example.broom-e2e.agent
+AGENT_PLIST=$HOME/Library/LaunchAgents/$AGENT.plist
+AGENT_DIR=$HOME/broom-e2e-agent
+
+loaded() { launchctl print "$GUI/$AGENT" >/dev/null 2>&1; }
+not_loaded() { ! loaded; }
+# The output is read whole before it is searched: with pipefail, grep -q
+# leaving a pipe early could fail the writer and turn a match into a miss.
+running() {
+	local out
+	out=$(launchctl print "$GUI/$AGENT" 2>/dev/null) || return 1
+	grep -Eq '^[[:space:]]*state = running' <<<"$out"
+}
+disabled() {
+	local out
+	out=$(launchctl print-disabled "$GUI") || fail "launchctl print-disabled $GUI failed"
+	grep -Eq "\"$AGENT\" => (disabled|true)" <<<"$out"
+}
+enabled() { ! disabled; }
+agent_json() { # agent_json <jq condition>: broom startup --json says so of the agent
+	bounded "$CMD_LIMIT" "$BROOM" startup --json | jq -e --arg l "$AGENT" "any(.items[]; .label == \$l and ($1))" >/dev/null
+}
+
+case_startup() {
+	local run
+
+	say "a real launch agent in ~/Library/LaunchAgents, loaded with launchctl"
+	mkdir -p "$AGENT_DIR" "$HOME/Library/LaunchAgents"
+	printf '#!/bin/sh\nexec /bin/sleep 86400\n' >"$AGENT_DIR/agent.sh"
+	chmod 755 "$AGENT_DIR/agent.sh"
+	cat >"$AGENT_PLIST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>$AGENT</string>
+<key>ProgramArguments</key><array><string>/bin/sh</string><string>$AGENT_DIR/agent.sh</string></array>
+<key>RunAtLoad</key><true/>
+</dict></plist>
+EOF
+	launchctl bootout "$GUI/$AGENT" >/dev/null 2>&1
+	launchctl enable "$GUI/$AGENT"
+	launchctl bootstrap "$GUI" "$AGENT_PLIST" || fail "launchctl bootstrap $AGENT_PLIST"
+	wait_for 120 "the agent runs" running
+	keep before-plist "$AGENT_PLIST"
+
+	b list startup
+	expect_rc 0
+	b list-json startup --json
+	expect_rc 0
+	jq -e --arg l "$AGENT" 'any(.items[]; .label == $l and .loaded and .running and .changeable and (.disabled | not))' "$LAST" >/dev/null ||
+		fail "broom startup does not list $AGENT as loaded, running and changeable"
+	ok "broom lists the agent as loaded and running"
+
+	say "disable"
+	b disable-dry-run startup disable --dry-run "$AGENT"
+	expect_rc 0
+	running || fail "the dry run stopped the agent"
+	enabled || fail "the dry run disabled the agent"
+	ok "the dry run changed nothing in launchd"
+	b disable startup disable --yes "$AGENT"
+	expect_rc 0
+	wait_for 120 "launchd has the agent disabled" disabled
+	wait_for 120 "launchd no longer has the agent loaded" not_loaded
+	unchanged plist "$AGENT_PLIST" "the property list stays as it was"
+	agent_json '.disabled and (.loaded | not)' || fail "broom startup does not list the agent as disabled and not loaded"
+	ok "broom lists it as disabled"
+	jq -e -s --arg t "$GUI/$AGENT" '[.[] | select(.event == "state-done" and .target == $t and .result != null) | .action] | (index("disable") != null and index("bootout") != null)' "$LOG" >/dev/null ||
+		fail "the removal log does not record the launchctl steps for $AGENT"
+	ok "the removal log records the launchctl steps"
+
+	say "enable undoes disable"
+	b enable startup enable --yes "$AGENT"
+	expect_rc 0
+	wait_for 120 "launchd has the agent enabled" enabled
+	wait_for 120 "the agent runs again" running
+	agent_json '.loaded and (.disabled | not)' || fail "broom startup does not list the agent as loaded again"
+
+	say "remove: the agent's program is gone, so the agent is broken"
+	rm -f "$AGENT_DIR/agent.sh"
+	agent_json '.broken' || fail "broom startup does not list the agent as broken"
+	b remove-dry-run startup remove --dry-run "$AGENT"
+	expect_rc 0
+	loaded || fail "the dry run unloaded the agent"
+	unchanged plist "$AGENT_PLIST" "the dry run leaves the property list"
+	b remove startup remove --yes "$AGENT"
+	expect_rc 0
+	wait_for 120 "launchd no longer has the agent loaded" not_loaded
+	last_run
+	run=$RUN
+	trashed "$run" "$AGENT_PLIST"
+	snap "$T" >"$OUT/$CASE/snap-in-trash.txt"
+	same "$OUT/$CASE/snap-before-plist.txt" "$OUT/$CASE/snap-in-trash.txt" "the property list is whole in the Trash"
+
+	say "undo puts the property list back"
+	b undo undo --last --yes
+	expect_rc 0
+	keep after-undo-plist "$AGENT_PLIST"
+	same "$OUT/$CASE/snap-before-plist.txt" "$OUT/$CASE/snap-after-undo-plist.txt" "the property list is back as it was"
+	restored "$run" "$AGENT_PLIST"
+	not_loaded || fail "undo loaded the agent; it only puts the file back"
+	agent_json '.broken and (.loaded | not)' || fail "broom startup does not list the restored agent"
+	ok "broom lists the restored agent, not loaded, as it should be until the next login"
+	rm -f "$AGENT_PLIST"
+	rm -rf "$AGENT_DIR"
+}
+
+# --- 4. without Full Disk Access --------------------------------------------
+#
+# Folders broom may not read come in two kinds: those the file permissions
+# close (EACCES) and those macOS's privacy protection (TCC) closes to a
+# program without Full Disk Access (EPERM, "Operation not permitted"). The
+# step shell of a hosted runner HAS Full Disk Access (the image grants it
+# to /bin/bash and to the agent that starts the job), so the case first
+# finds out what this runner enforces, then closes folders both ways: with
+# chmod, and with the macOS sandbox (sandbox-exec), which refuses the way
+# TCC does, with EPERM, while the names stay visible. The Trash is closed
+# that way too, as it is to a terminal without Full Disk Access.
+
+# tcc_probe <label>: what a process the shell starts can read of places
+# only Full Disk Access opens.
+tcc_probe() {
+	local d
+	for d in "/Library/Application Support/com.apple.TCC/TCC.db" "$HOME/Library/Mail" "$HOME/Library/Safari" "$HOME/Library/Messages"; do
+		if [ -d "$d" ]; then
+			ls "$d" >/dev/null 2>"$WORK/tcc.err" && echo "$1: readable: $d" || echo "$1: $(cat "$WORK/tcc.err")"
+		elif [ -e "$d" ]; then
+			head -c 16 "$d" >/dev/null 2>"$WORK/tcc.err" && echo "$1: readable: $d" || echo "$1: $(cat "$WORK/tcc.err")"
+		fi
+	done
+}
+
+# closed_profile <path...>: a sandbox profile that lets everything happen
+# but reading the content of these folders, which fails with EPERM.
+closed_profile() {
+	local p
+	echo '(version 1)'
+	echo '(allow default)'
+	for p in "$@"; do printf '(deny file-read-data (subpath "%s"))\n' "$p"; done
+}
+
+# sb <name> <args...>: broom in the sandbox of $PROFILE, otherwise as b.
+sb() {
+	local name=$1
+	shift
+	local saved=$BROOM
+	BROOM=$WORK/sandboxed-broom
+	b "$name" "$@"
+	BROOM=$saved
+}
+
+case_access() {
+	local archives=$HOME/Library/Developer/Xcode/Archives
+	local safari=$HOME/Library/Caches/com.apple.Safari
+	local cache_inside=$HOME/Library/Caches/com.example.broom-e2e.closed
+	local D=$HOME/BroomE2E-access
+	local M=$HOME/.m2/repository/broom-e2e-access run kind
+
+	say "what this runner's privacy protection allows the step shell"
+	tcc_probe "step shell" | tee "$OUT/$CASE/tcc-step-shell.txt"
+	if grep -q "Operation not permitted" "$OUT/$CASE/tcc-step-shell.txt"; then
+		echo "the step shell has NO Full Disk Access" | tee -a "$OUT/$CASE/tcc-step-shell.txt"
+	else
+		echo "the step shell HAS Full Disk Access" | tee -a "$OUT/$CASE/tcc-step-shell.txt"
+	fi
+	csrutil status | tee -a "$OUT/$CASE/tcc-step-shell.txt" || true
+
+	say "places closed by their permissions (EACCES) and by the sandbox (EPERM, as TCC refuses)"
+	# The root of a rule (Xcode's archives) closed by its permissions; the
+	# root of Safari's cache, which TCC closes on a Mac without Full Disk
+	# Access, closed by the sandbox; and a cache whose inside is closed.
+	[ -z "$(ls -A "$archives" 2>/dev/null)" ] || fail "$archives exists already, and holds something"
+	touch "$WORK/access-made-archives"
+	fill "$archives/2026-12-17/A.xcarchive/Info.plist" 4
+	mkdir -p "$safari"
+	fill "$cache_inside/data.bin" 64
+	fill "$D/closed-eacces/secret.bin" 64
+	fill "$D/closed-eperm/secret.bin" 64
+	fill "$D/open.bin" 64
+	chmod 000 "$archives" "$cache_inside" "$D/closed-eacces"
+	PROFILE=$WORK/closed.sb
+	closed_profile "$safari" "$D/closed-eperm" "$TRASH" >"$PROFILE"
+	cat "$PROFILE"
+	printf '#!/bin/sh\nexec /usr/bin/sandbox-exec -f "%s" "%s" "$@"\n' "$PROFILE" "$BROOM" >"$WORK/sandboxed-broom"
+	chmod 755 "$WORK/sandboxed-broom"
+	if /usr/bin/sandbox-exec -f "$PROFILE" ls "$D/closed-eperm" >/dev/null 2>"$WORK/eperm.err"; then
+		fail "the sandbox does not close $D/closed-eperm"
+	fi
+	grep -q "Operation not permitted" "$WORK/eperm.err" || fail "the sandbox closes $D/closed-eperm, but not with EPERM: $(cat "$WORK/eperm.err")"
+	/usr/bin/sandbox-exec -f "$PROFILE" ls "$TRASH" >/dev/null 2>&1 && fail "the sandbox does not close the Trash"
+	ok "the sandbox refuses to list them with 'Operation not permitted', as TCC does"
+
+	say "junk: closed roots of rules are listed as no access; the scan finishes and exits 0"
+	for kind in b sb; do
+		$kind scan-json scan --json
+		expect_rc 0
+		finding "$LAST" "$archives" '.rule == "xcode-archives" and .access == "none"'
+		[ $kind = b ] || finding "$LAST" "$safari" '.rule == "safari-cache" and .access == "none"'
+		finding "$LAST" "$cache_inside" '.access != "full"'
+		jq -r '.findings[] | select(.access != "full") | "\(.access)\t\(.selected)\t\(.rule)\t\(.path)"' "$LAST" |
+			tee "$OUT/$CASE/not-full-$kind.txt"
+		$kind scan scan
+		expect_rc 0
+		grep -qF "$(tilde "$archives")  [no access]" "$LAST" || fail "the scan does not print [no access] for $archives"
+		[ $kind = b ] || grep -qF "$(tilde "$safari")  [no access]" "$LAST" ||
+			fail "the scan does not print [no access] for $safari"
+	done
+	ok "junk: [no access] for closed roots, by permissions and as TCC closes them"
+
+	say "large files: closed folders are listed as no access, exit 0"
+	for kind in b sb; do
+		$kind large-json scan --module large --json
+		expect_rc 0
+		finding "$LAST" "$D/closed-eacces" '.access == "none"'
+		[ $kind = b ] || finding "$LAST" "$D/closed-eperm" '.access == "none"'
+	done
+	ok "large files: closed folders are no access"
+
+	say "clean and undo with the Trash closed to reading, as without Full Disk Access"
+	fill "$M/lib/1.0/lib-1.0.jar" 64
+	keep before-m2 "$M"
+	sb clean clean --yes --rule maven-repository
+	expect_rc 0
+	last_run
+	run=$RUN
+	trashed "$run" "$M"
+	ok "moved to the Trash without reading it"
+	sb undo undo --last --yes
+	expect_rc 0
+	keep after-undo-m2 "$M"
+	same "$OUT/$CASE/snap-before-m2.txt" "$OUT/$CASE/snap-after-undo-m2.txt" "put back from a Trash it could not read"
+	restored "$run" "$M"
+	sb startup-json startup --json
+	expect_rc 0
+
+	say "a cache whose inside could not be read, cleaned: nothing of it is lost half way"
+	b clean-dry-run-closed clean --dry-run --rule user-caches
+	chmod 700 "$cache_inside"
+	keep before-closed-cache "$cache_inside"
+	chmod 000 "$cache_inside"
+	b clean-closed clean --yes --rule user-caches
+	echo "exit status of a clean that meets a cache it cannot read: $RC" | tee "$OUT/$CASE/clean-closed-rc.txt"
+	chmod 700 "$cache_inside"
+	if [ -e "$cache_inside" ]; then
+		keep after-closed-cache "$cache_inside"
+		same "$OUT/$CASE/snap-before-closed-cache.txt" "$OUT/$CASE/snap-after-closed-cache.txt" "the closed cache is untouched"
+	else
+		ok "the closed cache was removed whole"
+	fi
+
+	chmod 755 "$archives" "$D/closed-eacces"
+	rm -rf "$archives" "$cache_inside" "$D" "$M"
+}
+
+# --- 5. large files, old files, duplicates ----------------------------------
+
+case_large() {
+	local D=$HOME/BroomE2E-large
+	local big=$D/Movies/broom-e2e-big.mov old=$D/Archives/broom-e2e-old.zip
+	local run p
+
+	say "a large file and an old one, named on the command line"
+	rm -rf "$D"
+	fill "$big" $((24 * 1024))
+	fill "$old" $((12 * 1024))
+	opened_long_ago 202001151200 "$old"
+	keep before-big "$big"
+	keep before-old "$old"
+
+	b scan-json scan --module large --min-size 20MB --json
+	expect_rc 0
+	finding "$LAST" "$big" '(.selected | not)'
+	finding "$LAST" "$old" '(.selected | not)'
+	ok "both are listed and neither is selected for you"
+	b clean-dry-run clean --module large --min-size 20MB --path "$big" --path "$old" --dry-run
+	expect_rc 0
+	listed "would trash" "$big"
+	listed "would trash" "$old"
+	unchanged big "$big" "the dry run lists the large file and leaves it"
+	unchanged old "$old" "the dry run lists the old file and leaves it"
+	b clean-nothing clean --module large --min-size 20MB --yes
+	expect_rc 1
+	printed "nothing was cleaned: this module takes only the entries you name with --path" "$LAST.stderr"
+	unchanged big "$big" "without --path the large file stays"
+	unchanged old "$old" "without --path the old file stays"
+
+	b clean clean --module large --min-size 20MB --path "$big" --path "$old" --yes
+	expect_rc 0
+	last_run
+	run=$RUN
+	for p in big old; do
+		trashed "$run" "${!p}"
+		snap "$T" >"$OUT/$CASE/snap-in-trash-$p.txt"
+		same "$OUT/$CASE/snap-before-$p.txt" "$OUT/$CASE/snap-in-trash-$p.txt" "${!p} is whole in the Trash"
+	done
+	b undo undo --last --yes
+	expect_rc 0
+	for p in big old; do
+		keep "after-undo-$p" "${!p}"
+		same "$OUT/$CASE/snap-before-$p.txt" "$OUT/$CASE/snap-after-undo-$p.txt" "${!p} back as it was"
+		restored "$run" "${!p}"
+	done
+	xattr -p 'com.apple.lastuseddate#PS' "$old" >/dev/null || fail "the record of the last opening did not come back with $old"
+	ok "the old file keeps its record of the last opening"
+	rm -rf "$D"
+}
+
+case_artifacts() {
+	local P=$HOME/BroomE2E-projects
+	local web=$P/web-shop nm=$P/web-shop/node_modules tgt=$P/cli-tool/target run p
+
+	say "two projects in git: node_modules next to package.json, target next to Cargo.toml"
+	rm -rf "$P"
+	mkdir -p "$web" "$P/cli-tool/src"
+	echo '{"name": "web-shop", "version": "1.0.0"}' >"$web/package.json"
+	echo 'node_modules/' >"$web/.gitignore"
+	fill "$nm/left-pad/index.js" 256
+	printf '[package]\nname = "cli-tool"\nversion = "0.1.0"\n' >"$P/cli-tool/Cargo.toml"
+	echo 'fn main() {}' >"$P/cli-tool/src/main.rs"
+	echo '/target' >"$P/cli-tool/.gitignore"
+	fill "$tgt/debug/cli-tool" 1024
+	for p in "$web" "$P/cli-tool"; do
+		{ git -C "$p" init -q && git -C "$p" add -A &&
+			git -C "$p" -c user.name=e2e -c user.email=e2e@example.com commit -qm init; } || fail "git init in $p"
+	done
+	keep before-nm "$nm"
+	keep before-tgt "$tgt"
+
+	b scan-json scan --module artifacts --json
+	expect_rc 0
+	finding "$LAST" "$nm" '(.selected | not)'
+	finding "$LAST" "$tgt" '(.selected | not)'
+	jq -e --arg p "$web/package.json" 'any(.findings[]; .path == $p) | not' "$LAST" >/dev/null || fail "a project file is listed"
+	ok "both artifacts are listed, neither is selected for you"
+	b clean-nothing clean --module artifacts --yes
+	expect_rc 1
+	printed "nothing was cleaned: this module takes only the entries you name with --path" "$LAST.stderr"
+	for p in nm tgt; do unchanged "$p" "${!p}" "without --path ${!p} stays"; done
+	b clean-dry-run clean --module artifacts --path "$nm" --path "$tgt" --dry-run
+	expect_rc 0
+	for p in nm tgt; do
+		listed "would trash" "${!p}"
+		unchanged "$p" "${!p}" "the dry run lists ${!p} and leaves it"
+	done
+	b clean clean --module artifacts --path "$nm" --path "$tgt" --yes
+	expect_rc 0
+	last_run
+	run=$RUN
+	for p in nm tgt; do
+		trashed "$run" "${!p}"
+		snap "$T" >"$OUT/$CASE/snap-in-trash-$p.txt"
+		same "$OUT/$CASE/snap-before-$p.txt" "$OUT/$CASE/snap-in-trash-$p.txt" "${!p} is whole in the Trash"
+	done
+	present "$web/package.json"
+	[ -z "$(git -C "$web" status --porcelain)" ] || fail "the repository of $web changed"
+	ok "the projects themselves are untouched"
+	b undo undo --last --yes
+	expect_rc 0
+	for p in nm tgt; do
+		keep "after-undo-$p" "${!p}"
+		same "$OUT/$CASE/snap-before-$p.txt" "$OUT/$CASE/snap-after-undo-$p.txt" "${!p} back as it was"
+		restored "$run" "${!p}"
+	done
+	rm -rf "$P"
+}
+
+case_diskusage() {
+	local D=$HOME/BroomE2E-du
+	local entry=$D/Old-Build typed run
+
+	say "a folder named with --path, typed in another letter case than the disk has"
+	rm -rf "$D"
+	fill "$entry/obj/a.o" 512
+	fill "$entry/bin/app" 256
+	keep before-entry "$entry"
+	typed=$D/old-build
+	b scan-json scan --module diskusage --path "$D" --json
+	expect_rc 0
+	jq -e --arg p "$entry" 'any(.tree.children[]?; .path == $p and .type == "dir" and .access == "full" and .size > 0)' "$LAST" >/dev/null ||
+		fail "the disk usage of $D does not list $entry ($LAST)"
+	ok "the disk usage lists the folder under the name the disk has"
+	b clean-dry-run clean --module diskusage --path "$typed" --dry-run
+	expect_rc 0
+	listed "would trash" "$entry"
+	unchanged entry "$entry" "the dry run lists the folder under its own name and leaves it"
+	b clean-nothing clean --module diskusage --yes
+	expect_rc 1
+	printed "nothing was cleaned: this module takes only the entries you name with --path" "$LAST.stderr"
+	unchanged entry "$entry" "without --path nothing is taken"
+	b clean clean --module diskusage --path "$typed" --yes
+	expect_rc 0
+	last_run
+	run=$RUN
+	trashed "$run" "$entry"
+	ok "the entry went under the name the disk has"
+	b undo undo --last --yes
+	expect_rc 0
+	unchanged entry "$entry" "the folder is back as it was, under its own name"
+	restored "$run" "$entry"
+	rm -rf "$D"
+}
+
+case_dupes() {
+	local D=$HOME/BroomE2E-dupes
+	local cfg_dir=$HOME/Library/Application\ Support/broom
+	local keep_=$D/Pictures/broom-e2e-photo.jpg copy=$D/Downloads/broom-e2e-photo\ copy.jpg other=$D/Pictures/broom-e2e-other.jpg
+	local run
+
+	say "two identical files and a third that differs, in a folder named in the configuration"
+	rm -rf "$D"
+	fill "$keep_" 2048
+	sleep 1 # the copy is the younger one by creation time, a whole second apart
+	mkdir -p "$(dirname "$copy")"
+	cp "$keep_" "$copy"
+	fill "$other" 2048
+	mkdir -p "$D/locked" && fill "$D/locked/x.jpg" 2048 && chmod 000 "$D/locked"
+	if [ -e "$cfg_dir/config.json" ]; then fail "a broom configuration exists already"; fi
+	touch "$WORK/dupes-made-config"
+	mkdir -p "$cfg_dir"
+	printf '{"duplicates": {"folders": ["%s"]}}\n' "$D" >"$cfg_dir/config.json"
+	keep before-copy "$copy"
+	keep before-keep "$keep_"
+
+	b scan-json scan --module dupes --json
+	expect_rc 0
+	finding "$LAST" "$copy" "(.selected | not) and ((.note // \"\") | contains(\"$(basename "$keep_")\"))"
+	jq -e --arg p "$keep_" 'any(.findings[]; .path == $p) | not' "$LAST" >/dev/null || fail "the copy that stays is listed as an extra copy"
+	jq -e --arg p "$other" 'any(.findings[]; .path == $p) | not' "$LAST" >/dev/null || fail "a file that differs is listed as a copy"
+	finding "$LAST" "$D/locked" '.access == "none"'
+	ok "the younger copy is the extra one, the other file is no copy, the locked folder is no access"
+
+	b clean-refused clean --module dupes --path "$keep_" --yes
+	expect_rc 1
+	listed "refused" "$keep_" "not something this scan found"
+	printed "nothing was cleaned: a path named with --path was refused" "$LAST.stderr"
+	unchanged keep "$keep_" "the copy that stays cannot be named"
+	unchanged copy "$copy" "and nothing else goes either"
+	b clean-dry-run clean --module dupes --path "$copy" --dry-run
+	expect_rc 0
+	listed "would trash" "$copy"
+	unchanged copy "$copy" "the dry run lists the copy and leaves it"
+	b clean clean --module dupes --path "$copy" --yes
+	expect_rc 0
+	last_run
+	run=$RUN
+	trashed "$run" "$copy"
+	unchanged keep "$keep_" "the copy that stays is untouched"
+	cmp -s "$keep_" "$T" || fail "the copy in the Trash differs from the one that stays"
+	ok "the copy is in the Trash, the original stays with the same content"
+	b undo undo --last --yes
+	expect_rc 0
+	keep after-undo-copy "$copy"
+	same "$OUT/$CASE/snap-before-copy.txt" "$OUT/$CASE/snap-after-undo-copy.txt" "the copy is back as it was"
+	restored "$run" "$copy"
+
+	chmod 755 "$D/locked"
+	rm -rf "$D" "$cfg_dir/config.json"
+}
+
+# --- 6. the released cask from the tap --------------------------------------
+
+case_tap() {
+	local bin real version
+	say "brew install adzpm/tap/broom: the released cask, with its quarantine step"
+	brew_ install --cask adzpm/tap/broom || fail "brew install --cask adzpm/tap/broom"
+	cask_version broom
+	version=$CV
+	[ -n "$version" ] || fail "Homebrew does not list the cask after installing it"
+	bin=$(bounded 60 brew --prefix)/bin/broom
+	[ -x "$bin" ] || fail "no broom at $bin after the install"
+	real=$(readlink -f "$bin")
+	echo "cask $version, $bin -> $real"
+	xattr -l "$real" | tee "$OUT/$CASE/xattr.txt"
+	grep -q com.apple.quarantine "$OUT/$CASE/xattr.txt" && fail "the installed binary still has the quarantine flag"
+	ok "the installed binary has no quarantine flag"
+	BROOM=$bin
+	b version --version
+	expect_rc 0
+	printed "$version" "$LAST"
+	ok "broom --version prints $version"
+	b scan scan
+	expect_rc 0
+	b scan-json scan --json
+	expect_rc 0
+	jq -e '.findings | type == "array"' "$LAST" >/dev/null || fail "broom scan --json printed no findings"
+	ok "the released binary scans the real home"
+	brew_ uninstall --cask adzpm/tap/broom || fail "brew uninstall --cask adzpm/tap/broom"
+	absent "$bin"
+	ok "brew uninstall removes it"
+}
+
+# --- cleanup ----------------------------------------------------------------
+#
+# After each case, passed or not, cleanup_<case> takes away what the case
+# made, so that a case that failed half way does not fail the next one
+# with a second, misleading error. Every path is a fixed name the case
+# itself made under the checked home folder.
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_junk() {
+	rm -rf "$HOME/Library/Caches/com.example.broom-e2e" "$HOME/Library/Logs/com.example.broom-e2e" \
+		"$HOME/Library/Developer/Xcode/Archives/2026-12-17-broom-e2e" "$HOME/.m2/repository/broom-e2e" \
+		"$HOME/.cache/broom-e2e"
+	rmdir "$HOME/Library/Developer/Xcode/Archives" 2>/dev/null
+	return 0
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_uninstall_app() {
+	rm -rf "/Applications/Broom E2E.app"
+	leftover_paths com.example.broom-e2e.app
+	rm -rf "${LEFT[@]}"
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_startup() {
+	launchctl bootout "$GUI/$AGENT" >/dev/null 2>&1
+	launchctl enable "$GUI/$AGENT" >/dev/null 2>&1
+	rm -rf "$AGENT_PLIST" "$AGENT_DIR"
+	return 0
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_large() { rm -rf "$HOME/BroomE2E-large"; }
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_artifacts() { rm -rf "$HOME/BroomE2E-projects"; }
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_diskusage() { rm -rf "$HOME/BroomE2E-du"; }
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_dupes() {
+	chmod 755 "$HOME/BroomE2E-dupes/locked" 2>/dev/null
+	rm -rf "$HOME/BroomE2E-dupes"
+	if [ -e "$WORK/dupes-made-config" ]; then
+		rm -f "$HOME/Library/Application Support/broom/config.json" "$WORK/dupes-made-config"
+	fi
+	return 0
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_access() {
+	local archives=$HOME/Library/Developer/Xcode/Archives
+	chmod 755 "$HOME/Library/Caches/com.example.broom-e2e.closed" "$HOME/BroomE2E-access/closed-eacces" 2>/dev/null
+	rm -rf "$HOME/Library/Caches/com.example.broom-e2e.closed" "$HOME/BroomE2E-access" "$HOME/.m2/repository/broom-e2e-access"
+	if [ -e "$WORK/access-made-archives" ]; then
+		chmod 755 "$archives" 2>/dev/null
+		rm -rf "$archives" "$WORK/access-made-archives"
+	fi
+	return 0
+}
+
+# --- run ------------------------------------------------------------------
+
+# Every name is checked before the first case runs.
+for c in $CASES; do
+	declare -f "case_$(echo "$c" | tr - _)" >/dev/null || { echo "unknown case: $c" >&2; exit 2; }
+done
+
+failed=""
+for c in $CASES; do
+	fn=case_$(echo "$c" | tr - _)
+	CASE=$c
+	STEP=0
+	mkdir -p "$OUT/$c"
+	echo "::group::case $c"
+	start=$(date +%s)
+	# No set -e: every check fails the case through fail, explicitly.
+	("$fn")
+	rc=$?
+	if declare -f "cleanup_${fn#case_}" >/dev/null; then
+		("cleanup_${fn#case_}") || echo "::warning title=e2e::the cleanup after case $c failed"
+	fi
+	echo "::endgroup::"
+	if [ $rc -eq 0 ]; then
+		echo "case $c: passed in $(($(date +%s) - start))s"
+	else
+		echo "::error title=e2e::case $c failed (exit $rc) after $(($(date +%s) - start))s"
+		failed="$failed $c"
+	fi
+done
+
+if [ -n "$failed" ]; then
+	echo "failed:$failed"
+	exit 1
+fi
+echo "all passed: $CASES"

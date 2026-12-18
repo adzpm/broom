@@ -27,6 +27,106 @@ a screen before it is built, open the screen designer,
 `tools/designer/index.html`, in a browser: see
 [DESIGNER.md](DESIGNER.md).
 
+## End to end on a real Mac (CI only)
+
+The tests and the sandbox work on fixture homes. The `e2e` job of
+`.github/workflows/checks.yml` builds broom and drives the built binary
+through its command line against the **real** home folder of a
+GitHub-hosted macOS runner, a real macOS system that is thrown away after
+the job, in parallel with the other checks. A pull request runs it on
+macOS 26; a push to `main` and a release tag run it on macOS 26 and
+macOS 15 (Apple silicon) and macOS 26 on Intel, so that a pull request
+takes two of the five macOS runners an account gets at once.
+`scripts/e2e.sh` is the whole of it; each case checks the result on disk,
+not only what broom prints, and every check of "nothing changed" or "came
+back" compares snapshots of the entries (each file's type, size,
+modification time, inode, mode and SHA-256):
+
+| Case | What it does on the runner |
+|---|---|
+| `junk` | Puts real files into `~/Library/Caches`, `~/Library/Logs`, Xcode's archives and `~/.m2/repository`. `scan` and `clean --dry-run` change nothing (the entries, the Trash, the removal log), and the dry run names each entry with what would happen to it; `clean` removes the caches and logs for good and moves the rest to the Trash, whole; the removal log records each; `undo --last` puts every trashed entry back as the same files with the same content. An entry of `~/.cache` goes only when named with `--path`; naming its rule says so and takes nothing. |
+| `uninstall-app` | Builds and signs a small application in `/Applications`, with leftovers in `~/Library`, and uninstalls it by its rule (`--dry-run` first, which must name every entry); checks the Trash, undoes, checks that every entry is back and the bundle's signature verifies. |
+| `uninstall-cask` | The same with a cask of a throwaway local tap whose archive the job builds (`url "file://…"`, no download): Homebrew installs it and writes a real Caskroom record, which goes with the application (broom reads what uninstalling the cask does from Homebrew's receipt), so `brew list` no longer lists the cask; after the undo it does again, and `brew uninstall --cask` works on it. On Intel the Caskroom is `/usr/local/Caskroom`. |
+| `startup` | A real launch agent in `~/Library/LaunchAgents`, loaded with `launchctl` in the login session: `broom startup disable` (checked with `launchctl print` and `print-disabled`), `enable`, `remove` once its program is gone, and `broom undo`. |
+| `large`, `artifacts`, `diskusage`, `dupes` | A large file, an old file (dated, with the record of its last opening), `node_modules` and `target` in two git repositories, a folder named in another letter case than the disk has, and a duplicate, each named with `--path`: dry run, clean, undo. Naming nothing takes nothing, with the error that says so; naming the copy that stays is refused, with the reason. |
+| `access` | Finds out what the runner's privacy protection allows: the step shell **has** Full Disk Access (the image grants it, and System Integrity Protection is off), so folders are closed two ways, by their permissions (`EACCES`) and by the macOS sandbox (`sandbox-exec`), which refuses with `EPERM` as TCC does, the Trash included. Closed places are listed as `no access`, every scan finishes and exits 0, and a clean and an undo work with the Trash closed to reading. |
+
+The script refuses to start anywhere but on a GitHub-hosted macOS runner,
+and only with `BROOM_E2E=on-a-disposable-runner` set as well. Besides
+what GitHub sets (`GITHUB_ACTIONS`, `RUNNER_ENVIRONMENT`, `RUNNER_OS`,
+`ImageOS`), it checks what the environment cannot fake: the user is
+`runner` (`/usr/bin/id`), its home folder is `/Users/runner` as the
+directory service says (`dscl`), and the machine is a virtual one
+(`kern.hv_vmm_present` is 1 on every runner image, 0 on a Mac). It refuses
+to be sourced. **Never run it on a Mac someone uses**: it removes, moves
+and restores files in that home, loads launch agents and installs a cask.
+Locally there are `task check` and the sandbox.
+
+Every case keeps its evidence, the output of each command and the
+snapshots, in an artifact of the job (`e2e-<image>-<attempt>`), and a
+failed check says which and why in an annotation. After each case, passed
+or not, the script takes away what that case made, so that one failure
+does not cause the next. Nothing asserts how fast a process starts or
+exits: the script waits on state (`launchctl print` until an agent runs
+or is gone) with generous bounds, and every broom and brew command is
+stopped after 300 seconds so that a hang fails with its evidence instead
+of the job's timeout. Cases can be run one at a time: `scripts/e2e.sh
+<binary> startup access`. The job builds without the Go cache: it would
+otherwise save its small build cache under the key of the `macos` job.
+
+`.github/workflows/e2e-tap.yml` covers what depends on others. It checks
+the released cask (`scripts/e2e.sh tap`): `brew install --cask
+adzpm/tap/broom`, that the quarantine flag is gone from the binary,
+`broom --version` against the cask's version, a scan, and `brew
+uninstall`. And it has broom of `main` uninstall a real third-party cask,
+`itsycal`, downloaded from its vendor (`scripts/e2e.sh <binary>
+uninstall-itsycal`): broom reads its definition from Homebrew's data, so
+the Caskroom record goes with the application, `brew list` no longer
+lists it, and after the undo it does again. Neither is the code of a pull request, so it runs
+after every successful `release` workflow, every Monday (Homebrew, the
+runner images and Gatekeeper change without a release of broom), and by
+hand.
+
+What a hosted runner cannot show, to check by hand on a Mac of one's own
+before a release that touches it. No step sends anything of yours to the
+Trash: each works on something made for the check, and says how to put
+things back.
+
+- **Without Full Disk Access, for real.** Remove the terminal from System
+  Settings > Privacy & Security > Full Disk Access (and quit it), then
+  `broom scan`: Safari's cache and anything else TCC closes is listed as
+  `no access`, the scan exits 0, and no permission dialog appears. Then
+  move a throwaway entry to the Trash and back:
+
+  ```sh
+  mkdir -p ~/.cache/broom-check && echo check > ~/.cache/broom-check/a
+  broom clean --path ~/.cache/broom-check --dry-run   # names only that entry
+  broom clean --path ~/.cache/broom-check --yes
+  broom undo --last --yes                            # it is back
+  rm -rf ~/.cache/broom-check
+  ```
+
+  If the undo fails, the entry is in the Trash as `broom-check`; `broom
+  undo --last` lists it, and Finder can drag it back.
+- **With Full Disk Access granted** in System Settings: the same scan
+  lists those places with their sizes, nothing `no access`.
+- **App Management.** On macOS 13 and later, with the terminal *not*
+  allowed under Privacy & Security > App Management: install a small
+  notarized application you do not use from its `.dmg` (not with
+  Homebrew), then `broom rules --module uninstall` for its rule and
+  `broom clean --module uninstall --rule <its rule> --dry-run`, then
+  without `--dry-run`. Note whether macOS asks or refuses, and that broom
+  reports a refusal as such and leaves what the application keeps with
+  it. `broom undo --last --yes` puts back whatever moved; delete the
+  application afterwards.
+- **An App Store application**: install a free one you do not use,
+  uninstall it the same way, check it is in the Trash, `broom undo
+  --last --yes`, and check it opens; then delete it.
+- **The interface**: with the throwaway `~/.cache/broom-check` entry and
+  the throwaway application above, one clean, one uninstall and one undo
+  through the screens, with only those selected; the confirmation must
+  list every entry, and nothing else.
+
 ## Releasing
 
 A release is made by pushing a tag. On `main`:
@@ -37,7 +137,7 @@ git push origin v0.1.1
 ```
 
 The `release` workflow runs the same checks as every pull request (`check`,
-`macos`, `trivy`; they live in `.github/workflows/checks.yml`, which `ci.yml`
+`macos`, `trivy`, `e2e`; they live in `.github/workflows/checks.yml`, which `ci.yml`
 and `release.yml` both call, so the two cannot drift apart) and then
 [GoReleaser](https://goreleaser.com) (`.goreleaser.yaml`): it builds the
 universal macOS binary, creates the GitHub release with the archive and
