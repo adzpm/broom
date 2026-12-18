@@ -69,8 +69,9 @@ type fetched struct {
 }
 
 // check asks every address and fills in the answers. progress is
-// called (from any goroutine) with how many of how many addresses are
-// done. now is the clock, for how long it took.
+// called with how many of how many addresses are done, by each worker
+// as it finishes one: from several goroutines at once, and not always
+// in the order of done. now is the clock, for how long it took.
 func (r *Report) check(ctx context.Context, f Fetcher, now func() time.Time, progress func(done, total int)) {
 	start := now()
 	addresses := r.addresses()

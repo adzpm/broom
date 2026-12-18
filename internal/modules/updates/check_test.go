@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strconv"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -158,10 +159,12 @@ func TestAFewAtATimeAndEachOnce(t *testing.T) {
 
 	r := survey(e, apps, nil)
 
-	var calls int
+	// The workers report their progress themselves: the callback is
+	// called from several goroutines at once.
+	var calls atomic.Int32
 
 	r.check(t.Context(), web, e.Now, func(done, total int) {
-		calls++
+		calls.Add(1)
 
 		assert.Equal(t, 10, total)
 		assert.LessOrEqual(t, done, total)
@@ -169,7 +172,7 @@ func TestAFewAtATimeAndEachOnce(t *testing.T) {
 
 	assert.Equal(t, 10, web.count(), "two applications that name one feed ask it once")
 	assert.LessOrEqual(t, web.most, parallel)
-	assert.Greater(t, calls, 1)
+	assert.Greater(t, calls.Load(), int32(1))
 
 	for _, en := range r.Entries {
 		assert.Equal(t, StatusUpdate, en.Status(), en.App.Name)

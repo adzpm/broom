@@ -313,14 +313,19 @@ func TestTheProxySeesTheSameUserAgent(t *testing.T) {
 
 		rw.WriteHeader(http.StatusOK)
 
-		down, _, err := http.NewResponseController(rw).Hijack()
+		// Hijack sends the 200 first, and the client starts its TLS
+		// handshake as soon as it has it: the server may have read the
+		// first bytes of that handshake already. They are in the reader
+		// Hijack hands back, so the tunnel reads from it, and not from
+		// the bare connection, which would lose them.
+		down, buffered, err := http.NewResponseController(rw).Hijack()
 		if err != nil {
 			_ = up.Close()
 
 			return
 		}
 
-		go func() { _, _ = io.Copy(up, down); _ = up.Close() }()
+		go func() { _, _ = io.Copy(up, buffered.Reader); _ = up.Close() }()
 
 		_, _ = io.Copy(down, up)
 		_ = down.Close()

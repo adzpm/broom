@@ -1,7 +1,6 @@
 package safedelete
 
 import (
-	"context"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -144,10 +143,7 @@ func TestRealMountPoint(t *testing.T) {
 		t.Skipf("cannot mount a disk image: %v: %s", err, out)
 	}
 
-	t.Cleanup(func() {
-		// The test's context is already canceled during cleanup.
-		_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).Run()
-	})
+	t.Cleanup(func() { envtest.DetachImage(t, mount) })
 
 	onVolume := filepath.Join(mount, "on-the-volume")
 	require.NoError(t, os.WriteFile(onVolume, []byte("data"), 0o600))

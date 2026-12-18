@@ -417,6 +417,10 @@ func TestAFailingPkgutilIsNotAskedForever(t *testing.T) {
 
 	r := scan(t, e, f)
 
+	// Once for the list; then the failures that make broom give up, and
+	// at most what the other workers had started by then, one each.
+	// Nothing is asked after giving up, however the workers are
+	// scheduled.
 	assert.Less(t, f.asked.Load(), int64(1+maxPkgutilFailures+maxWorkers), "pkgutil was asked about every package")
 	assert.Contains(t, r.find("Synth.app").Note, "broom could not read the receipts of installer packages.")
 	translatable(t, r.find("Synth.app").Note)

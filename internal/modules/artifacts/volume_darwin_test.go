@@ -5,7 +5,6 @@ package artifacts
 // temporary directory.
 
 import (
-	"context"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -42,7 +41,8 @@ func mountImage(t *testing.T, e env.Env, mount string) {
 	}
 
 	t.Cleanup(func() {
-		_ = exec.CommandContext(context.Background(), "/usr/bin/hdiutil", "detach", "-force", mount).Run()
+		envtest.DetachImage(t, mount)
+
 		_ = os.Remove(image)
 	})
 }
