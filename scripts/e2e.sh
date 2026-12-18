@@ -11,7 +11,9 @@
 #
 # Usage: BROOM_E2E=on-a-disposable-runner scripts/e2e.sh <broom binary> [case...]
 #        BROOM_E2E=on-a-disposable-runner scripts/e2e.sh tap
-# Cases: junk uninstall-app uninstall-cask startup large artifacts diskusage
+# Cases: ui-junk ui-uninstall ui-undo ui-unselectable (through the screens,
+#        first, so that the undo screen holds only their runs), then junk
+#        uninstall-app uninstall-cask startup large artifacts diskusage
 #        dupes access (all of them, in that order, when none is named), and
 #        uninstall-itsycal, which downloads a third-party cask and runs only
 #        when named. tap checks the released broom that
@@ -72,7 +74,7 @@ else
 	shift
 	case "$BROOM" in /*) ;; *) BROOM="$PWD/$BROOM" ;; esac
 	[ -f "$BROOM" ] && [ -x "$BROOM" ] || { echo "not an executable: $BROOM" >&2; exit 2; }
-	CASES=${*:-junk uninstall-app uninstall-cask startup large artifacts diskusage dupes access}
+	CASES=${*:-ui-junk ui-uninstall ui-undo ui-unselectable junk uninstall-app uninstall-cask startup large artifacts diskusage dupes access}
 	case " $CASES " in *" tap "*) usage ;; esac
 fi
 
@@ -467,6 +469,31 @@ leftovers() {
 	fill "${LEFT[5]}/app.log" 8
 }
 
+# no_other_copy <id> <installed> [inside...]: no bundle of the identifier
+# exists anywhere but the installed one, the Trash and the folders named
+# (a cask's record). broom keeps an application's leftovers when Spotlight
+# knows another copy, so a copy the script left would test that instead.
+# What Spotlight lists that is no longer on disk is noted.
+no_other_copy() {
+	local id=$1 app=$2 path dir allowed
+	shift 2
+	while IFS= read -r path; do
+		[ -n "$path" ] || continue
+		allowed=""
+		[ "$path" = "$app" ] && allowed=1
+		case "$path" in "$TRASH"/*) allowed=1 ;; esac
+		for dir in "$@"; do
+			case "$path" in "$dir"/*) allowed=1 ;; esac
+		done
+		[ -z "$allowed" ] || continue
+		if [ -e "$path" ]; then
+			fail "another bundle of $id exists at $path: broom would keep the leftovers as 'another copy is installed'"
+		fi
+		echo "[$CASE] note: Spotlight still lists $path, which is not on disk"
+	done < <(bounded 60 /usr/bin/mdfind "kMDItemCFBundleIdentifier == '$id'" 2>/dev/null)
+	ok "no other bundle of $id on disk"
+}
+
 # uninstall_and_undo <title> <bundle> <path...>: scan, dry run and clean of
 # the rule of the application with that title, then undo. The paths are
 # what the rule must take with the bundle. Leaves the run in RUN and the
@@ -488,6 +515,7 @@ uninstall_and_undo() {
 		i=$((i + 1))
 	done
 
+	no_other_copy "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" "$app" "${paths[@]:1}"
 	b scan-json scan --module uninstall --json
 	expect_rc 0
 	jq --arg r "$RULE" '[.findings[] | select(.rule == $r)]' "$LAST" >"$OUT/$CASE/findings-$RULE.json"
@@ -585,7 +613,11 @@ case_uninstall_cask() {
 	local prefix record src zip sha tapdir
 	prefix=$(bounded 60 brew --prefix) || fail "brew --prefix"
 	record=$prefix/Caskroom/$LOCAL_CASK
-	src=$WORK/cask-src
+	# The bundle the archive is packed from is built where Spotlight does
+	# not look (a folder named *.noindex), and is gone before the install:
+	# broom counts any other bundle of the identifier that Spotlight knows
+	# as "another copy is installed", and keeps the leftovers.
+	src=$WORK/cask-src.noindex
 	zip=$WORK/broom-e2e-cask-1.0.zip
 
 	say "a cask of a local tap, its archive built here and named with file://"
@@ -593,6 +625,7 @@ case_uninstall_cask() {
 	rm -rf "$src" "$zip"
 	APP="$src/Broom E2E Cask.app" ID=$LOCAL_ID NAME="Broom E2E Cask" make_app
 	(cd "$src" && /usr/bin/ditto -c -k --keepParent "Broom E2E Cask.app" "$zip") || fail "ditto"
+	rm -rf "$src"
 	sha=$(shasum -a 256 "$zip" | cut -c1-64)
 	brew_ tap-new --no-git "$LOCAL_TAP" || fail "brew tap-new $LOCAL_TAP"
 	tapdir=$(bounded 60 brew --repository "$LOCAL_TAP") || fail "brew --repository $LOCAL_TAP"
@@ -1320,6 +1353,562 @@ case_tap() {
 	brew_ uninstall --cask adzpm/tap/broom || fail "brew uninstall --cask adzpm/tap/broom"
 	absent "$bin"
 	ok "brew uninstall removes it"
+}
+
+# --- 7. the interface ---------------------------------------------------------
+#
+# The same work through the screens: the real binary in a real
+# pseudo-terminal of a fixed size, on the runner's real home. The terminal
+# is tools/e2etty, a test binary: a small server that runs broom in a pty,
+# keeps what it draws in a terminal emulator (charm.land/cvt) and answers
+# on a socket: keys in, the screen out as text. The runner images have no
+# tmux, and Homebrew builds it from source on Intel, which takes minutes;
+# old GNU screen of macOS draws nothing of broom's. Nothing
+# waits for a fixed time: after a key the script waits for what that key
+# must bring to the screen, polling, and gives up after UI_LIMIT seconds
+# with the last screen in the log. A key goes in only once the screen
+# shows the effect of the one before (an escape followed too fast by
+# another key would reach broom as one key with Alt).
+#
+# Before a removal is confirmed, the confirmation is read and the case
+# fails if it lists anything but this script's own entries, by path.
+
+UI_LIMIT=${UI_LIMIT:-120}
+UI_COLS=100
+UI_ROWS=40
+UI_SOCK=$WORK/e2etty.sock
+UI_SHOT=0
+E2ETTY=${E2ETTY:-$RUNNER_TEMP/e2etty}
+
+# tty_ <verb> [args...]: a request to the driver of this run's terminal.
+tty_() {
+	local verb=$1
+	shift
+	bounded 30 "$E2ETTY" "$verb" "$UI_SOCK" "$@"
+}
+
+# ui_start: broom's interface in a terminal of UI_COLSxUI_ROWS, English;
+# the server stays when broom ends, so that its last screen can be read.
+ui_start() {
+	[ -x "$E2ETTY" ] || fail "no terminal driver at $E2ETTY (go test -c -o \$RUNNER_TEMP/e2etty ./tools/e2etty)"
+	ui_stop
+	"$E2ETTY" serve "$UI_SOCK" "$UI_COLS" "$UI_ROWS" /usr/bin/env BROOM_LANG=en "$BROOM" \
+		>"$OUT/$CASE/e2etty.log" 2>&1 &
+	echo $! >"$WORK/e2etty.pid"
+	local start=$SECONDS
+	until tty_ status >/dev/null 2>&1; do
+		[ $((SECONDS - start)) -lt "$UI_LIMIT" ] || fail "the terminal driver did not start ($OUT/$CASE/e2etty.log)"
+		sleep 0.2
+	done
+	echo "terminal: ${UI_COLS}x${UI_ROWS} TERM=xterm-256color, broom $(tty_ status)" | tee "$OUT/$CASE/terminal.txt"
+}
+
+# ui_stop: ends broom and the driver, if one runs.
+ui_stop() {
+	local pid
+	if [ -S "$UI_SOCK" ]; then tty_ stop >/dev/null 2>&1; fi
+	pid=$(cat "$WORK/e2etty.pid" 2>/dev/null)
+	if [ -n "$pid" ]; then
+		kill "$pid" >/dev/null 2>&1
+		wait "$pid" 2>/dev/null
+	fi
+	rm -f "$UI_SOCK" "$WORK/e2etty.pid"
+	return 0
+}
+
+# ui_text: the screen now, as text.
+ui_text() { tty_ screen 2>/dev/null; }
+
+# ui_shot <name>: the screen now, kept as evidence; its path in SHOT.
+ui_shot() {
+	UI_SHOT=$((UI_SHOT + 1))
+	SHOT=$OUT/$CASE/screen-$(printf '%02d' "$UI_SHOT")-$1.txt
+	ui_text >"$SHOT"
+}
+
+# ui_key <key...>: keys by name (Enter, Escape, Space) or character. Never
+# y, which confirms a removal or a restore: only ui_confirm sends it.
+ui_key() {
+	local k
+	for k in "$@"; do
+		case "$k" in y | Y) fail "ui_key refuses $k: only ui_confirm confirms" ;; esac
+	done
+	printf '[%s] key: %s\n' "$CASE" "$*"
+	tty_ key "$@" || fail "cannot send the keys $*"
+}
+
+# ui_type <text>: the text, literally; never with a y in it.
+ui_type() {
+	case "$1" in *[yY]*) fail "ui_type refuses a text with a y in it: $1" ;; esac
+	printf '[%s] type: %s\n' "$CASE" "$1"
+	tty_ type "$1" || fail "cannot type $1"
+}
+
+# ui_confirm: y, the one way it is sent: only on the very screen that
+# confirm_lists_only passed (no other screen read since), and never in a
+# case that sets UI_NO_CONFIRM.
+UI_CHECKED=""
+ui_confirm() {
+	[ -z "${UI_NO_CONFIRM:-}" ] || fail "this case never confirms"
+	[ -n "$UI_CHECKED" ] && [ "$UI_CHECKED" = "$SHOT" ] ||
+		fail "no confirmation checked on the screen now shown ($SHOT)"
+	UI_CHECKED=""
+	printf '[%s] key: y (the confirmation in %s)\n' "$CASE" "$SHOT"
+	tty_ key y || fail "cannot send y"
+}
+
+# ui_wait <what> <command...>: polls the screen (in UI, a file) until the
+# command, run on it, succeeds. On timeout the case fails with the screen.
+UI=$WORK/screen.txt
+ui_wait() {
+	local what=$1 start=$SECONDS
+	shift
+	while :; do
+		ui_text >"$UI"
+		if "$@"; then
+			ui_shot "$(echo "$what" | tr -c 'A-Za-z0-9\n-' '-' | cut -c1-40)"
+			printf '[%s] screen: %s (after %ss)\n' "$CASE" "$what" "$((SECONDS - start))"
+			return 0
+		fi
+		if [ $((SECONDS - start)) -ge "$UI_LIMIT" ]; then
+			ui_shot timeout
+			echo "----- the last screen ($SHOT) -----" >&2
+			cat "$SHOT" >&2
+			echo "-----" >&2
+			fail "waited ${UI_LIMIT}s for the screen to show: $what"
+		fi
+		sleep 0.2
+	done
+}
+
+# Conditions on the screen in UI.
+shows() { grep -qF -- "$1" "$UI"; }
+shows_re() { grep -qE -- "$1" "$UI"; }
+lacks() { ! grep -qF -- "$1" "$UI"; }
+# details_has <line>: the details pane (between the first rule of ─ and
+# the next) has a line that is exactly this, but for the margin.
+details_has() {
+	awk -v want="$1" '
+		/^─/ { n++; next }
+		/^▔/ { exit }
+		n == 1 { sub(/^ +/, ""); sub(/ +$/, ""); if ($0 == want) found = 1 }
+		END { exit !found }' "$UI"
+}
+# row <box> <name> [badge]: a row of the tree whose box is ◼ (ticked),
+# ◻ (not ticked) or · (no box), whose label is the name, then nothing but
+# the badge, if one is given, and the size.
+row() {
+	local re
+	re="^ +$1 +$(re_escape "$2")"
+	if [ $# -ge 3 ]; then re="$re +$(re_escape "$3")"; fi
+	re="$re +[0-9.]+ (B|kB|MB|GB)$"
+	grep -qE -- "$re" "$UI"
+}
+re_escape() { printf '%s' "$1" | sed -e 's/[][\.*^$+?(){}|/]/\\&/g'; }
+selected_is() { shows_re "SELECTED $1 OF [0-9]+"; }
+
+# ui_filter <text>: the filter of a tree, typed and kept.
+ui_filter() {
+	ui_key /
+	ui_wait "the filter prompt" shows "enter  keep filter"
+	ui_type "$1"
+	ui_wait "the filter typed" shows_re "^ +/ $(re_escape "$1")\$"
+	ui_key Enter
+	ui_wait "the filter kept" shows "filter: $1 (esc clears)"
+}
+
+ui_unfilter() {
+	ui_key Escape
+	ui_wait "the filter cleared" lacks "filter: "
+}
+
+# ui_down_to <line> <max>: moves the cursor down, a key at a time, until
+# the details pane shows the line. A key's effect is the details pane
+# changing, which nothing but the cursor changes.
+ui_down_to() {
+	local want=$1 max=$2 i=0 before
+	ui_wait "the screen" true
+	while ! details_has "$want"; do
+		i=$((i + 1))
+		[ $i -le "$max" ] || fail "the cursor did not reach a row showing \"$want\" in $max moves ($SHOT)"
+		before=$(details_text)
+		ui_key j
+		ui_wait "the cursor moved" details_changed "$before"
+	done
+	ok "the cursor is on the row of $want"
+}
+details_text() { awk '/^─/ { n++; next } /^▔/ { exit } n == 1' "$UI"; }
+details_changed() { [ "$(details_text)" != "$1" ]; }
+
+# confirm_lists_only <count> <path...>: the confirmation in UI lists
+# exactly these paths, each once, and nothing else: count items, every
+# row of a size and a path one of them, and all of them shown.
+confirm_lists_only() {
+	local count=$1 line path p n=0 found
+	shift
+	shows_re "^ +(CLEAN|RESTORE) $count ITEMS? " || fail "the confirmation is not for $count items ($SHOT)"
+	if shows "Showing "; then fail "the confirmation does not show all its entries at once ($SHOT)"; fi
+	while IFS= read -r line; do
+		path=$(printf '%s\n' "$line" | sed -nE 's/^ +[0-9.]+ (B|kB|MB|GB)  (to Trash  )?((~|\/).*)$/\3/p')
+		[ -n "$path" ] || continue
+		n=$((n + 1))
+		found=""
+		for p in "$@"; do
+			if [ "$path" = "$p" ] || [ "$path" = "$(tilde "$p")" ]; then found=1; fi
+		done
+		[ -n "$found" ] || fail "the confirmation lists what is not this script's: $path ($SHOT)"
+	done <"$UI"
+	[ "$n" -eq "$count" ] || fail "the confirmation lists $n entries, not $count ($SHOT)"
+	for p in "$@"; do
+		grep -qE -- "^ +[0-9.]+ (B|kB|MB|GB)  (to Trash  )?($(re_escape "$p")|$(re_escape "$(tilde "$p")"))$" "$UI" ||
+			fail "the confirmation does not list $p ($SHOT)"
+	done
+	ok "the confirmation lists exactly this script's $count entries"
+	UI_CHECKED=$SHOT
+}
+
+# confirm_rows: every row of the confirmation shown, its path alone, one a
+# line, into $WORK/confirm-rows.txt; a list that scrolls is read to its
+# end with the arrow key, each step waiting for the list to move.
+confirm_rows() {
+	local shown total
+	: >"$WORK/confirm-rows.txt"
+	while :; do
+		sed -nE 's/^ +[0-9.]+ (B|kB|MB|GB)  (to Trash  )?((~|\/).*)$/\3/p' "$UI" >>"$WORK/confirm-rows.txt"
+		shown=$(sed -nE 's/^ +Showing [0-9]+ to ([0-9]+) of ([0-9]+)\..*/\1 \2/p' "$UI")
+		[ -n "$shown" ] || break
+		total=${shown#* }
+		[ "${shown% *}" -lt "$total" ] || break
+		ui_key Down
+		ui_wait "the list moved on" eval "! shows_re '^ +Showing [0-9]+ to ${shown% *} of $total\.'"
+	done
+	sort -u -o "$WORK/confirm-rows.txt" "$WORK/confirm-rows.txt"
+	echo "[$CASE] the confirmation lists $(wc -l <"$WORK/confirm-rows.txt" | tr -d ' ') entries"
+}
+
+# ui_home_open <number> <title> <masthead>: from the home screen just
+# opened (cursor on 01), moves to the module a key at a time, each once
+# the cursor shows on the row before, and opens it.
+ui_home_open() {
+	local i
+	ui_wait "the home screen" shows "01  Junk cleanup"
+	ui_wait "the cursor on 01" home_cursor_at 01
+	i=1
+	while [ "$i" -lt "$1" ]; do
+		ui_key j
+		i=$((i + 1))
+		ui_wait "the cursor on $(printf '%02d' "$i")" home_cursor_at "$(printf '%02d' "$i")"
+	done
+	ui_wait "the cursor on $2" home_cursor_on "$(printf '%02d' "$1")  $2"
+	ui_key Enter
+	ui_wait "$3 opened" shows "$3"
+}
+# home_cursor_at <number>: the description line is under the row of that
+# number.
+home_cursor_at() {
+	awk -v want="$1" '
+		found_row { exit !($0 ~ /^      [^ ]/) }
+		$1 == want { found_row = 1 }
+		END { if (!found_row) exit 1 }' "$UI"
+}
+
+# home_cursor_on <row>: the description line is under this row (the home
+# screen describes the row the cursor is on, and only it).
+home_cursor_on() {
+	awk -v want="$1" '
+		found_row { exit !($0 ~ /^      [^ ]/) }
+		{ line = $0; sub(/^ +/, "", line); sub(/ +$/, "", line) }
+		line == want { found_row = 1 }
+		END { if (!found_row) exit 1 }' "$UI"
+}
+
+# The junk the interface cleans, its own names so that a filter finds them
+# and nothing else; and two the interface must never select by itself.
+UI_C=$HOME/Library/Caches/com.example.broomuicache
+UI_L=$HOME/Library/Logs/com.example.broomuilog
+UI_ARCHIVES=$HOME/Library/Developer/Xcode/Archives
+UI_A=$UI_ARCHIVES/2026-12-18-broomuiarchive
+UI_HELD=$HOME/Library/Caches/com.example.broomuiheld
+UI_LOCKED=$HOME/Library/Caches/com.example.broomuilocked
+UI_CFG="$HOME/Library/Application Support/broom/config.json"
+UI_APP="/Applications/Broom E2E UI.app"
+UI_APP_ID=com.example.broomuiapp
+
+# ui_config: only the rules these cases use, so that the scan is short and
+# lists little of the runner's own; what is selected is checked anyway.
+ui_config() {
+	[ ! -e "$UI_CFG" ] || fail "a broom configuration exists already"
+	touch "$WORK/ui-made-config"
+	mkdir -p "$(dirname "$UI_CFG")"
+	bounded "$CMD_LIMIT" "$BROOM" rules --json |
+		jq '{rules: (map(select(.id != "user-caches" and .id != "user-logs" and .id != "xcode-archives") | {(.id): false}) | add)}' \
+			>"$UI_CFG" || fail "cannot write $UI_CFG"
+}
+
+# 7a. Junk cleanup: the home screen, the scan, what is ticked, select
+# nothing, tick this script's three entries by hand, read the
+# confirmation, clean; then the disk and the log.
+case_ui_junk() {
+	local p run
+	say "junk of this script's, and only three rules"
+	for p in "$UI_C" "$UI_L" "$UI_A"; do [ ! -e "$p" ] || fail "$p exists already"; done
+	[ -z "$(ls -A "$UI_ARCHIVES" 2>/dev/null)" ] || fail "$UI_ARCHIVES exists already, and holds something"
+	touch "$WORK/ui-made-archives"
+	fill "$UI_C/blobs/a.bin" 512
+	fill "$UI_C/index.db" 64
+	fill "$UI_L/app.log" 128
+	fill "$UI_A/BroomUI.xcarchive/Products/Applications/BroomUI.app/Contents/MacOS/BroomUI" 256
+	plutil -create xml1 "$UI_A/BroomUI.xcarchive/Info.plist"
+	keep before-C "$UI_C"
+	keep before-L "$UI_L"
+	keep before-A "$UI_A"
+	ui_config
+
+	say "the home screen, then Junk cleanup"
+	ui_start
+	ui_home_open 1 "Junk cleanup" "JUNK CLEANUP"
+	ui_wait "the scan done" shows_re "SELECTED [0-9]+ OF [0-9]+"
+
+	say "this script's entries: the caches and logs ticked, the archive (caution) not"
+	ui_filter broomui
+	ui_wait "the three entries listed" \
+		eval 'row ◼ com.example.broomuicache && row ◼ com.example.broomuilog && row ◻ 2026-12-18-broomuiarchive'
+	ok "the cache and the log are ticked for you; the archive, of a caution rule, is not"
+	ui_unfilter
+
+	say "select nothing, then tick this script's three by hand"
+	ui_key n
+	ui_wait "nothing selected" selected_is 0
+	ui_pick com.example.broomuicache "$(tilde "$UI_C")" 1
+	ui_pick com.example.broomuilog "$(tilde "$UI_L")" 2
+	ui_pick 2026-12-18-broomuiarchive "$(tilde "$UI_A")" 3
+
+	say "the confirmation: this script's three, nothing else"
+	ui_key c
+	ui_wait "the confirmation" shows "y  CLEAN NOW"
+	confirm_lists_only 3 "$UI_C" "$UI_L" "$UI_A"
+	unchanged C "$UI_C" "$UI_C unchanged until the confirmation"
+	unchanged L "$UI_L" "$UI_L unchanged until the confirmation"
+	unchanged A "$UI_A" "$UI_A unchanged until the confirmation"
+	ui_confirm
+	ui_wait "the summary" shows "DONE ·"
+	ui_wait "the summary of three" eval 'shows_re "Removed +2 items" && shows_re "Trashed +1 item"'
+
+	say "on disk: the cache and the log gone for good, the archive whole in the Trash, all in the log"
+	last_run
+	run=$RUN
+	echo "$run" >"$WORK/ui-junk-run"
+	for p in "$UI_C" "$UI_L"; do
+		absent "$p"
+		logged "$run" "$p" removed || fail "the removal log has no 'removed' for $p in run $run"
+		trash_path_of "$p"
+		[ -z "$TP" ] || fail "$p was removed for good, yet broom undo lists it in the Trash"
+	done
+	ok "the cache and the log are gone for good, and the log says so"
+	trashed "$run" "$UI_A"
+	snap "$T" >"$OUT/$CASE/snap-in-trash-A.txt"
+	same "$OUT/$CASE/snap-before-A.txt" "$OUT/$CASE/snap-in-trash-A.txt" "the archive is whole in the Trash"
+	ui_stop
+	rm -f "$UI_CFG" "$WORK/ui-made-config"
+}
+
+# ui_pick <filter> <path shown> <selected after>: filters down to one
+# entry, moves to it, ticks it, and clears the filter.
+ui_pick() {
+	ui_filter "$1"
+	ui_down_to "$2" 6
+	ui_key Space
+	ui_wait "$1 ticked" eval "row ◼ '$1' && selected_is $3"
+	ui_unfilter
+}
+
+# 7b. Uninstall through the screens: the list, the filter, the
+# application's tree with every entry ticked, the confirmation, the move.
+case_ui_uninstall() {
+	local i p run
+	say "a synthetic application with leftovers"
+	[ ! -e "$UI_APP" ] || fail "$UI_APP exists already"
+	leftover_paths "$UI_APP_ID"
+	for p in "${LEFT[@]}"; do [ ! -e "$p" ] || fail "$p exists already"; done
+	APP=$UI_APP ID=$UI_APP_ID NAME="Broom E2E UI" make_app
+	leftovers "$UI_APP_ID"
+	local paths=("$UI_APP" "${LEFT[@]}")
+	i=0
+	for p in "${paths[@]}"; do
+		keep "before-$i" "$p"
+		i=$((i + 1))
+	done
+
+	no_other_copy "$UI_APP_ID" "$UI_APP"
+	ui_start
+	ui_home_open 2 "Uninstall applications" "UNINSTALL APPLICATIONS"
+	ui_wait "the list of applications" shows_re "[0-9]+ APPLICATIONS"
+	ui_filter "broom e2e ui"
+	ui_wait "the application under the cursor" details_has "$UI_APP · $UI_APP_ID"
+	ui_key Enter
+	ui_wait "the application's tree" eval 'shows "UNINSTALL › BROOM E2E UI" && shows_re "SELECTED [0-9]+ OF [0-9]+"'
+	# shellcheck disable=SC2016 # expanded by eval, at each look
+	ui_wait "every entry of it ticked" eval 'row ◼ "Broom E2E UI.app" &&
+		row ◼ "Application Support/$UI_APP_ID" && row ◼ "Caches/$UI_APP_ID" &&
+		row ◼ "Preferences/$UI_APP_ID.plist" && row ◼ "Saved Application State/$UI_APP_ID.savedState" &&
+		row ◼ "HTTPStorages/$UI_APP_ID" && row ◼ "Logs/$UI_APP_ID" && selected_is 7'
+	ui_key c
+	ui_wait "the confirmation" shows "y  CLEAN NOW"
+	confirm_lists_only 7 "${paths[@]}"
+	i=0
+	for p in "${paths[@]}"; do
+		unchanged "$i" "$p" "$p unchanged until the confirmation"
+		i=$((i + 1))
+	done
+	ui_confirm
+	ui_wait "the summary" eval 'shows "DONE ·" && shows_re "Trashed +7 items"'
+
+	say "on disk: the application and its leftovers whole in the Trash"
+	last_run
+	run=$RUN
+	echo "$run" >"$WORK/ui-uninstall-run"
+	i=0
+	for p in "${paths[@]}"; do
+		trashed "$run" "$p"
+		snap "$T" >"$OUT/$CASE/snap-in-trash-$i.txt"
+		same "$OUT/$CASE/snap-before-$i.txt" "$OUT/$CASE/snap-in-trash-$i.txt" "$p is whole in the Trash"
+		i=$((i + 1))
+	done
+	ui_stop
+}
+
+# 7c. Undo through the screens: the runs of 7a and 7b, ticked by their
+# identifiers in the details pane, restored, and back as they were.
+case_ui_undo() {
+	local junk_run app_run i p
+	junk_run=$(cat "$WORK/ui-junk-run" 2>/dev/null)
+	app_run=$(cat "$WORK/ui-uninstall-run" 2>/dev/null)
+	[ -n "$junk_run" ] && [ -n "$app_run" ] || fail "ui-junk and ui-uninstall must have passed first"
+	leftover_paths "$UI_APP_ID"
+	local paths=("$UI_APP" "${LEFT[@]}")
+
+	ui_start
+	ui_home_open 9 "Undo" "UNDO"
+	ui_wait "the runs" shows_re "SELECTED 0 OF [0-9]+ THAT CAN BE RESTORED"
+	ui_down_to "$app_run" 40
+	ui_key Space
+	ui_wait "the uninstall run ticked" shows_re "SELECTED 7 OF [0-9]+ THAT CAN BE RESTORED"
+	ui_down_to "$junk_run" 40
+	ui_key Space
+	ui_wait "the junk run ticked" shows_re "SELECTED 8 OF [0-9]+ THAT CAN BE RESTORED"
+	ui_key u
+	ui_wait "the confirmation" shows "y  RESTORE NOW"
+	confirm_lists_only 8 "${paths[@]}" "$UI_A"
+	ui_confirm
+	ui_wait "the summary" eval 'shows "DONE ·" && shows_re "Restored +8 items"'
+
+	say "on disk: all of it back, the same files with the same content"
+	i=0
+	for p in "${paths[@]}"; do
+		snap "$p" >"$OUT/$CASE/snap-after-undo-$i.txt" || fail "cannot read $p after the undo"
+		same "$OUT/ui-uninstall/snap-before-$i.txt" "$OUT/$CASE/snap-after-undo-$i.txt" "$p back as it was"
+		restored "$app_run" "$p"
+		i=$((i + 1))
+	done
+	snap "$UI_A" >"$OUT/$CASE/snap-after-undo-A.txt" || fail "cannot read $UI_A after the undo"
+	same "$OUT/ui-junk/snap-before-A.txt" "$OUT/$CASE/snap-after-undo-A.txt" "$UI_A back as it was"
+	restored "$junk_run" "$UI_A"
+	for p in "$UI_C" "$UI_L"; do absent "$p"; done
+	ok "what went for good stays gone"
+	codesign --verify --deep --strict "$UI_APP" || fail "the signature of the restored $UI_APP does not verify"
+	ui_stop
+}
+
+# 7d. What is never selected for you: a cache of root's, as sudo leaves one
+# ("another user's"), and one holding a locked file ("locked"). Each is
+# listed with its badge and an empty box, before and after "select
+# suggested" (a), while a cache of this script's next to them is ticked.
+case_ui_unselectable() {
+	# The runner's own suggested caches are on this case's confirmation:
+	# it reads it and declines, and ui_confirm refuses to send y here.
+	local UI_NO_CONFIRM=1 p
+	say "a cache of root's, a cache with a locked file, and an ordinary one"
+	for p in "$UI_HELD" "$UI_LOCKED" "$UI_C"; do [ ! -e "$p" ] || fail "$p exists already"; done
+	sudo -n /bin/mkdir -m 755 "$UI_HELD" || fail "cannot make $UI_HELD with sudo"
+	sudo -n /bin/dd if=/dev/urandom of="$UI_HELD/cache.db" bs=1024 count=64 2>/dev/null || fail "cannot write $UI_HELD/cache.db"
+	fill "$UI_LOCKED/cache.db" 64
+	chflags uchg "$UI_LOCKED/cache.db" || fail "cannot lock $UI_LOCKED/cache.db"
+	fill "$UI_C/index.db" 64
+	keep before-held "$UI_HELD"
+	keep before-locked "$UI_LOCKED"
+	ui_config
+
+	ui_start
+	ui_home_open 1 "Junk cleanup" "JUNK CLEANUP"
+	ui_wait "the scan done" shows_re "SELECTED [0-9]+ OF [0-9]+"
+	ui_filter broomui
+	ui_wait "the badges, and no tick" eval "row ◻ com.example.broomuiheld \"ANOTHER USER'S\" &&
+		row ◻ com.example.broomuilocked LOCKED && row ◼ com.example.broomuicache"
+	ok "another user's and locked: listed with their badges, not ticked for you"
+	ui_unfilter
+	ui_key n
+	ui_wait "nothing selected" selected_is 0
+	ui_key a
+	ui_wait "the suggestions selected" eval '! selected_is 0'
+	ui_filter broomui
+	ui_wait "the suggestions, without the two" eval "row ◻ com.example.broomuiheld \"ANOTHER USER'S\" &&
+		row ◻ com.example.broomuilocked LOCKED && row ◼ com.example.broomuicache"
+	ok "select suggested ticks the ordinary cache and neither of the two"
+
+	say "the confirmation of what is selected: the ordinary cache, neither of the two; declined"
+	ui_unfilter
+	ui_key c
+	ui_wait "the confirmation" shows "y  CLEAN NOW"
+	confirm_rows
+	grep -qxF -- "$(tilde "$UI_C")" "$WORK/confirm-rows.txt" || fail "the confirmation does not list $UI_C ($WORK/confirm-rows.txt)"
+	for p in "$UI_HELD" "$UI_LOCKED"; do
+		if grep -qxF -e "$(tilde "$p")" -e "$p" "$WORK/confirm-rows.txt"; then fail "the confirmation lists $p"; fi
+	done
+	ok "the confirmation lists the ordinary cache and neither of the two"
+	ui_key n
+	ui_wait "back on the tree, nothing removed" eval 'lacks "CLEAN NOW" && shows_re "SELECTED [0-9]+ OF [0-9]+"'
+	ui_key q
+	ui_stop
+	unchanged held "$UI_HELD" "the cache of root's is untouched"
+	unchanged locked "$UI_LOCKED" "the cache with a locked file is untouched"
+	rm -f "$UI_CFG" "$WORK/ui-made-config"
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_ui_junk() {
+	ui_stop
+	rm -rf "$UI_C" "$UI_L" "$UI_A"
+	if [ -e "$WORK/ui-made-config" ]; then rm -f "$UI_CFG" "$WORK/ui-made-config"; fi
+	return 0
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_ui_uninstall() {
+	ui_stop
+	rm -rf "$UI_APP"
+	leftover_paths "$UI_APP_ID"
+	rm -rf "${LEFT[@]}"
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_ui_undo() {
+	cleanup_ui_uninstall
+	rm -rf "$UI_A"
+	if [ -e "$WORK/ui-made-archives" ]; then
+		rmdir "$UI_ARCHIVES" 2>/dev/null
+		rm -f "$WORK/ui-made-archives"
+	fi
+	return 0
+}
+
+# shellcheck disable=SC2329 # called by name, after the case
+cleanup_ui_unselectable() {
+	ui_stop
+	sudo -n /bin/rm -rf "$HOME/Library/Caches/com.example.broomuiheld" 2>/dev/null
+	chflags -R nouchg "$UI_LOCKED" 2>/dev/null
+	rm -rf "$UI_LOCKED" "$UI_C"
+	if [ -e "$WORK/ui-made-config" ]; then rm -f "$UI_CFG" "$WORK/ui-made-config"; fi
+	return 0
 }
 
 # --- cleanup ----------------------------------------------------------------

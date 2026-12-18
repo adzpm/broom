@@ -111,10 +111,12 @@ jobs:
           go test -timeout 480s $packages
 
   # The built binary against the real home folder of the runner, a real
-  # macOS system thrown away after the job: junk, uninstalling an
-  # application and a Homebrew cask, a launch agent, large files and
-  # duplicates, closed folders, each checked on disk, and undone
-  # (scripts/e2e.sh; docs/DEVELOPMENT.md). A pull request runs it on
+  # macOS system thrown away after the job: through its interface, in a
+  # pseudo-terminal (junk, an uninstall, undo, what is never selected),
+  # and through its command line (junk, uninstalling an application and a
+  # Homebrew cask, a launch agent, large files and duplicates, closed
+  # folders), each checked on disk, and undone (scripts/e2e.sh;
+  # docs/DEVELOPMENT.md). A pull request runs it on
   # macOS 26; pushes to main and release tags on the two newest macOS and
   # on Intel, so that a pull request takes two of the five macOS runners
   # an account gets at once, not four.
@@ -138,8 +140,11 @@ jobs:
           go-version-file: go.mod
           cache: false
 
+      # broom, and the terminal its interface cases drive it in.
       - name: Build
-        run: go build -o "$RUNNER_TEMP/broom" ./cmd/broom
+        run: |
+          go build -o "$RUNNER_TEMP/broom" ./cmd/broom
+          go test -c -o "$RUNNER_TEMP/e2etty" ./tools/e2etty
 
       # The script refuses to run anywhere but on a GitHub-hosted macOS
       # runner, and without this variable.
