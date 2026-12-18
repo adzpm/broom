@@ -1101,3 +1101,32 @@ func TestADeviceNoLongerInTheSetStays(t *testing.T) {
 	require.ErrorIs(t, results[0].Err, errDeviceUnknown)
 	assert.DirExists(t, device)
 }
+
+// An image built on another says that the other stays when it goes
+// (broom removes it with noprune); only when its parent's size could not
+// be read does it say that its size may count layers of that other one.
+func TestAnImageBuiltOnAnotherSaysSo(t *testing.T) {
+	enabled := func(string) bool { return true }
+	img := docker.Image{ID: imgParent, Refs: []string{"app:dev"}, Size: 10, Containers: 0}
+
+	f, ok := imageFinding(img, enabled)
+	require.True(t, ok)
+	assert.Empty(t, f.Note)
+
+	img.Parent = "sha256:" + strings.Repeat("5", 64)
+	f, ok = imageFinding(img, enabled)
+	require.True(t, ok)
+	assert.Equal(t, noteParent, f.Note)
+
+	// Its parent's size could not be read: its size may count layers
+	// that stay, and the note says so.
+	img.Unsized = true
+	f, ok = imageFinding(img, enabled)
+	require.True(t, ok)
+	assert.Equal(t, noteParentUnsized, f.Note)
+
+	// The command an odd name gives the user does not prune either.
+	img.Odd = true
+	f, _ = imageFinding(img, enabled)
+	assert.Contains(t, f.Note, "docker image rm --no-prune "+imgParent)
+}

@@ -697,6 +697,8 @@ partly_read = "此項目有一部分無法讀取；其大小是下限值。{hint
 macos_service = "某個 macOS 服務在使用此快取，並且一直在執行。未替你選擇。"
 held = "這裡有一個資料夾屬於其他使用者（如果是用 sudo 執行的命令建立的，就屬於 root），因此 broom 無法刪除其中的內容。未替你選擇。"
 locked = "它或其中的某些內容已被鎖定（Finder：「取得資訊」，「已鎖定」），broom 不會解鎖你鎖定的內容，因此無法將其整個刪除。未替你選擇。"
+docker_parent = "它建置在另一個映像檔之上，刪除它時那個映像檔會保留；沒有名稱的那個隨後會作為懸空映像檔列出。在 Docker 的 containerd 映像檔儲存中，釋放的空間可能多於這個大小。"
+docker_parent_unsized = "它建置在另一個映像檔之上，刪除它時那個映像檔會保留；沒有名稱的那個隨後會作為懸空映像檔列出。在 Docker 的 containerd 映像檔儲存中，它的大小可能包含其基礎映像檔的層，因此釋放的空間可能更少。"
 maybe_running = "可能正在執行的應用程式"
 no_process_list = "無法取得正在執行的應用程式列表，因此未替你選擇此項目。"
 unattributed = "此檔案夾不是以某個應用程式命名的，因此 broom 無法判斷其中是否只有快取。請先確認它是什麼，再選擇。"
@@ -1800,6 +1802,12 @@ print_the_version = "輸出版本"
 help_command = "顯示指令列表，或某個指令的說明"
 remove_this_local_time_machine_snapshot = "依日期永久刪除這個時光機本機快照，日期以 broom scan --module diskusage 列出的為準（2026-12-17-174129）；可重複指定多個，全部刪除或全不刪除（僅限 --module diskusage）"
 
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+pair.other = "{count} 台模擬器裝置與其他裝置配對（手錶與手機）：simctl 忘記裝置時會解除配對，broom undo 復原裝置時不會復原配對。"
+maybe_pair.other = "{count} 台模擬器裝置可能與其他裝置配對（broom 無法讀取配對資訊）：simctl 會解除配對，broom undo 不會復原它。"
+
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
@@ -1839,7 +1847,7 @@ back.other = "{count} 台模擬器裝置已回到其檔案夾。模擬器服務�
 docker_build_cache = "Docker 建置快取"
 docker_build_cache_description = "此 Mac 上 Docker 常駐程式的建置快取中，目前沒有建置在用、也沒有映像檔共用的記錄，依各自的 ID 指定。下次建置會重新產生。"
 dangling_images = "懸空 Docker 映像檔"
-dangling_images_description = "沒有名稱且沒有容器使用的映像檔，在較新的建置取走其名稱後遺留下來。沒有任何東西參照它們。"
+dangling_images_description = "沒有名稱、沒有容器使用、也沒有其他映像檔建置在其上的映像檔，在較新的建置取走其名稱，或建置在其上的映像檔被刪除後遺留下來。沒有任何東西參照它們。"
 unused_images = "未使用的 Docker 映像檔"
 unused_images_description = "沒有任何容器（執行中或已停止）使用的映像檔。"
 unused_images_caution = "需要時 Docker 會重新拉取或建置映像檔，這需要時間和網路連線。Docker 映像檔不會進入垃圾桶：broom undo 無法還原。"

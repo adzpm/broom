@@ -70,7 +70,7 @@
 | `jetbrains-logs` | safe | for good | Log files of JetBrains IDEs. |
 | `android-studio-caches` | safe | for good | The index and tmp folders of Android Studio: search indexes and temporary files. It builds its indexes again on the next start, which takes a while. Nothing else of the IDE is touched: its file system cache and Local History stay. |
 | `docker-build-cache` | safe | by Docker | One entry: the records of the build cache no build uses and no image shares, pruned by their IDs. The next build makes them again. |
-| `docker-dangling-images` | safe | by Docker | Images without a name that no container uses, removed by ID, never forced. |
+| `docker-dangling-images` | safe | by Docker | Images without a name that no container uses and no other image is built on, removed by ID, never forced, one at a time: one left without a name by an image that went is listed at the next scan. |
 | `docker-unused-images` | caution | by Docker | Images no container uses, one by one, by ID or by every tag. Docker pulls or builds them again when needed. |
 | `docker-stopped-containers` | listed only | nothing | Containers that are not running, with the command to remove them yourself. |
 | `docker-volumes` | listed only | nothing | Volumes no container uses, with the command to remove them yourself. |

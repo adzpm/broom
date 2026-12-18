@@ -735,6 +735,8 @@ partly_read = "Parte deste item não pôde ser lida; o tamanho é um mínimo. {h
 macos_service = "Um serviço do macOS mantém este cache e está sempre em execução. Não é marcado por você."
 held = "Uma pasta aqui pertence a outro usuário (root, se um comando executado com sudo a criou), então o broom não pode remover o que ela contém. Não é marcado por você."
 locked = "Ele, ou algo dentro dele, está bloqueado (Finder: Obter Informações, Bloqueado), então o broom não pode removê-lo por inteiro: ele não desbloqueia o que você bloqueou. Não é marcado por você."
+docker_parent = "Ela é construída sobre outra imagem, que fica quando ela sai; uma sem nome passa então a aparecer como imagem órfã. No armazenamento de imagens containerd do Docker pode ser liberado mais do que este tamanho."
+docker_parent_unsized = "Ela é construída sobre outra imagem, que fica quando ela sai; uma sem nome passa então a aparecer como imagem órfã. No armazenamento de imagens containerd do Docker o tamanho dela pode contar camadas da imagem sobre a qual foi construída, então pode ser liberado menos."
 maybe_running = "um aplicativo que pode estar aberto"
 no_process_list = "A lista de aplicativos abertos não está disponível, então este item não é marcado por você."
 unattributed = "Esta pasta não tem o nome de um aplicativo, então o broom não sabe se ela contém só cache. Confira o que é antes de marcá-la."
@@ -1931,6 +1933,14 @@ print_the_version = "imprime a versão"
 help_command = "Mostra uma lista de comandos ou a ajuda de um deles"
 remove_this_local_time_machine_snapshot = "remover definitivamente este snapshot local do Time Machine, pela data como broom scan --module diskusage a lista (2026-12-17-174129); repita para vários, todos ou nenhum (só --module diskusage)"
 
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+pair.one = "{count} dispositivo de simulador está emparelhado com outro (um relógio com um telefone): o simctl desfaz o par ao esquecer o dispositivo, e o broom undo traz o dispositivo de volta sem ele."
+pair.other = "{count} dispositivos de simulador estão emparelhados com outros (um relógio com um telefone): o simctl desfaz os pares ao esquecer os dispositivos, e o broom undo traz os dispositivos de volta sem eles."
+maybe_pair.one = "{count} dispositivo de simulador talvez esteja emparelhado com outro (o broom não conseguiu ler os pares): o simctl desfaria o par, e o broom undo não o traz de volta."
+maybe_pair.other = "{count} dispositivos de simulador talvez estejam emparelhados com outros (o broom não conseguiu ler os pares): o simctl desfaria os pares, e o broom undo não os traz de volta."
+
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
@@ -1977,7 +1987,7 @@ back.other = "{count} dispositivos de simulador voltaram para as pastas deles. O
 docker_build_cache = "Cache de build do Docker"
 docker_build_cache_description = "Registros do cache de build do daemon do Docker deste Mac que nenhum build usa agora e nenhuma imagem compartilha, nomeados pelos IDs. O próximo build os cria de novo."
 dangling_images = "Imagens Docker órfãs"
-dangling_images_description = "Imagens sem nome que nenhum contêiner usa, deixadas para trás quando um build mais novo ficou com o nome delas. Nada se refere a elas."
+dangling_images_description = "Imagens sem nome que nenhum contêiner usa e sobre as quais nenhuma outra imagem é construída: deixadas para trás quando um build mais novo ficou com o nome delas, ou quando a imagem construída sobre elas saiu. Nada se refere a elas."
 unused_images = "Imagens Docker sem uso"
 unused_images_description = "Imagens que nenhum contêiner usa, em execução ou parado."
 unused_images_caution = "O Docker baixa ou constrói uma imagem de novo quando ela é necessária, o que leva tempo e exige conexão de rede. Imagens Docker não vão para o Lixo: o broom undo não consegue trazê-las de volta."

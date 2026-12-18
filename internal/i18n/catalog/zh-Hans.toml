@@ -697,6 +697,8 @@ partly_read = "此项有一部分无法读取；其大小是下限值。{hint}"
 macos_service = "某个 macOS 服务在使用此缓存，并且一直在运行。未替你选择。"
 held = "这里有一个文件夹属于其他用户（如果是用 sudo 运行的命令创建的，就属于 root），因此 broom 无法删除其中的内容。未替你选择。"
 locked = "它或其中的某些内容已被锁定（访达：显示简介，已锁定），broom 不会解锁你锁定的内容，因此无法将其整个删除。未替你选择。"
+docker_parent = "它构建在另一个镜像之上，删除它时那个镜像会保留；没有名称的那个随后会作为悬空镜像列出。在 Docker 的 containerd 镜像存储中，释放的空间可能多于这个大小。"
+docker_parent_unsized = "它构建在另一个镜像之上，删除它时那个镜像会保留；没有名称的那个随后会作为悬空镜像列出。在 Docker 的 containerd 镜像存储中，它的大小可能包含其基础镜像的层，因此释放的空间可能更少。"
 maybe_running = "可能正在运行的应用程序"
 no_process_list = "无法获得正在运行的应用程序列表，因此未替你选择此项。"
 unattributed = "此文件夹不是以某个应用程序命名的，因此 broom 无法判断其中是否只有缓存。请先确认它是什么，再选择。"
@@ -1800,6 +1802,12 @@ print_the_version = "输出版本"
 help_command = "显示命令列表，或某个命令的帮助"
 remove_this_local_time_machine_snapshot = "按日期永久删除这个时间机器本地快照，日期以 broom scan --module diskusage 列出的为准（2026-12-17-174129）；可重复指定多个，全部删除或全不删除（仅限 --module diskusage）"
 
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+pair.other = "{count} 台模拟器设备与其他设备配对（手表与手机）：simctl 忘记设备时会解除配对，broom undo 恢复设备时不会恢复配对。"
+maybe_pair.other = "{count} 台模拟器设备可能与其他设备配对（broom 无法读取配对信息）：simctl 会解除配对，broom undo 不会恢复它。"
+
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
@@ -1839,7 +1847,7 @@ back.other = "{count} 台模拟器设备已回到其文件夹。模拟器服务�
 docker_build_cache = "Docker 构建缓存"
 docker_build_cache_description = "此 Mac 上 Docker 守护进程的构建缓存中，当前没有构建在用、也没有镜像共享的记录，按各自的 ID 指定。下次构建会重新生成。"
 dangling_images = "悬空 Docker 镜像"
-dangling_images_description = "没有名称且没有容器使用的镜像，在较新的构建取走其名称后遗留下来。没有任何东西引用它们。"
+dangling_images_description = "没有名称、没有容器使用、也没有其他镜像构建在其上的镜像，在较新的构建取走其名称，或构建在其上的镜像被删除后遗留下来。没有任何东西引用它们。"
 unused_images = "未使用的 Docker 镜像"
 unused_images_description = "没有任何容器（运行中或已停止）使用的镜像。"
 unused_images_caution = "需要时 Docker 会重新拉取或构建镜像，这需要时间和网络连接。Docker 镜像不会进入废纸篓：broom undo 无法恢复。"

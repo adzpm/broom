@@ -698,6 +698,8 @@ partly_read = "이 항목의 일부를 읽을 수 없었습니다. 크기는 최
 macos_service = "macOS 서비스가 이 캐시를 쓰고 있으며 항상 실행 중입니다. 자동으로 선택되지 않습니다."
 held = "여기 있는 폴더의 소유자가 다른 사용자입니다(sudo로 실행한 명령이 만들었다면 root). 그래서 broom은 그 안의 내용을 지울 수 없습니다. 자동으로 선택되지 않습니다."
 locked = "이 항목 또는 그 안의 무언가가 잠겨 있습니다(Finder: 정보 가져오기, 잠금). broom은 잠금을 풀지 않으므로 전부 지울 수 없습니다. 자동으로 선택되지 않습니다."
+docker_parent = "이 이미지는 다른 이미지 위에 만들어졌으며, 이것을 지워도 그 이미지는 남습니다. 이름 없는 이미지는 그 뒤 댕글링 이미지로 목록에 나옵니다. Docker의 containerd 이미지 저장소에서는 이 크기보다 더 많은 공간이 비워질 수 있습니다."
+docker_parent_unsized = "이 이미지는 다른 이미지 위에 만들어졌으며, 이것을 지워도 그 이미지는 남습니다. 이름 없는 이미지는 그 뒤 댕글링 이미지로 목록에 나옵니다. Docker의 containerd 이미지 저장소에서는 크기에 바탕 이미지의 레이어가 포함될 수 있어, 실제로 비워지는 공간은 더 적을 수 있습니다."
 maybe_running = "실행 중일 수 있는 응용 프로그램"
 no_process_list = "실행 중인 응용 프로그램 목록을 가져올 수 없으므로 이 항목은 자동으로 선택되지 않습니다."
 unattributed = "이 폴더는 응용 프로그램 이름을 딴 것이 아니라서 캐시만 들어 있는지 broom이 알 수 없습니다. 선택하기 전에 무엇인지 확인하세요."
@@ -1801,6 +1803,12 @@ print_the_version = "버전을 출력합니다"
 help_command = "명령 목록 또는 한 명령의 도움말을 표시합니다"
 remove_this_local_time_machine_snapshot = "이 Time Machine 로컬 스냅샷을 broom scan --module diskusage가 보여 주는 날짜(2026-12-17-174129)로 영구 삭제합니다. 여러 개는 반복해서 지정하며, 모두 삭제하거나 하나도 삭제하지 않습니다(--module diskusage 전용)"
 
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+pair.other = "시뮬레이터 기기 {count}대가 다른 기기와 페어링되어 있습니다(워치와 전화). simctl은 기기를 잊을 때 페어링을 해제하고, broom undo는 페어링 없이 기기를 되돌립니다."
+maybe_pair.other = "시뮬레이터 기기 {count}대가 다른 기기와 페어링되어 있을 수 있습니다(broom이 페어링을 읽지 못했습니다). simctl이 페어링을 해제하며, broom undo는 이를 되돌리지 않습니다."
+
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
@@ -1840,7 +1848,7 @@ back.other = "시뮬레이터 기기 {count}대가 폴더로 돌아왔습니다.
 docker_build_cache = "Docker 빌드 캐시"
 docker_build_cache_description = "이 Mac의 Docker 데몬 빌드 캐시 중 지금 어떤 빌드도 사용하지 않고 어떤 이미지도 공유하지 않는 레코드로, ID로 지정합니다. 다음 빌드에서 다시 만들어집니다."
 dangling_images = "댕글링 Docker 이미지"
-dangling_images_description = "어떤 컨테이너도 사용하지 않는 이름 없는 이미지로, 새 빌드가 이름을 가져가면서 남았습니다. 아무것도 이를 참조하지 않습니다."
+dangling_images_description = "어떤 컨테이너도 사용하지 않고 다른 이미지의 바탕도 아닌 이름 없는 이미지로, 새 빌드가 이름을 가져가거나 그 위에 만들어진 이미지가 사라지면서 남았습니다. 아무것도 이를 참조하지 않습니다."
 unused_images = "사용하지 않는 Docker 이미지"
 unused_images_description = "실행 중이든 중지되었든 어떤 컨테이너도 사용하지 않는 이미지."
 unused_images_caution = "필요하면 Docker가 이미지를 다시 받거나 빌드하며, 시간과 네트워크 연결이 필요합니다. Docker 이미지는 휴지통으로 가지 않으며 broom undo로 되돌릴 수 없습니다."

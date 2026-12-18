@@ -733,6 +733,8 @@ partly_read = "Bu öğenin bir kısmı okunamadı; boyutu alt sınırdır. {hint
 macos_service = "Bir macOS hizmeti bu önbelleği tutuyor ve her zaman çalışıyor. Sizin için seçilmedi."
 held = "Buradaki bir klasör başka bir kullanıcıya ait (sudo ile çalıştırılan bir komut oluşturduysa root'a), bu yüzden broom içindekileri kaldıramaz. Sizin için seçilmedi."
 locked = "Bu öğe ya da içindeki bir şey kilitli (Finder: Bilgi Ver, Kilitli), bu yüzden broom onu tamamen kaldıramaz: kilitlediğinizi açmaz. Sizin için seçilmedi."
+docker_parent = "Başka bir imajın üzerine kurulu; bu gidince o kalır, adsız olan da ardından sahipsiz imaj olarak listelenir. Docker'ın containerd imaj deposunda bu boyuttan daha fazla yer açılabilir."
+docker_parent_unsized = "Başka bir imajın üzerine kurulu; bu gidince o kalır, adsız olan da ardından sahipsiz imaj olarak listelenir. Docker'ın containerd imaj deposunda boyutu, üzerine kurulduğu imajın katmanlarını da sayabilir; bu yüzden daha az yer açılabilir."
 maybe_running = "çalışıyor olabilecek bir uygulama"
 no_process_list = "Çalışan uygulamaların listesi alınamıyor, bu yüzden bu öğe sizin için seçilmedi."
 unattributed = "Bu klasör bir uygulamanın adını taşımıyor, bu yüzden broom içinde yalnızca önbellek olup olmadığını bilemez. Seçmeden önce ne olduğuna bakın."
@@ -1930,6 +1932,14 @@ print_the_version = "sürümü yazdırır"
 help_command = "Komutların listesini veya bir komutun yardımını gösterir"
 remove_this_local_time_machine_snapshot = "bu yerel Time Machine anlık görüntüsünü, broom scan --module diskusage'ın gösterdiği tarihiyle (2026-12-17-174129) kalıcı olarak kaldır; birden fazlası için tekrarlayın, hepsi ya da hiçbiri (yalnızca --module diskusage)"
 
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+pair.one = "{count} simülatör aygıtı başka biriyle eşli (bir saat bir telefonla): simctl aygıtı unutunca eşleşmeyi kaldırır ve broom undo aygıtı eşleşme olmadan geri getirir."
+pair.other = "{count} simülatör aygıtı başkalarıyla eşli (bir saat bir telefonla): simctl aygıtları unutunca eşleşmeleri kaldırır ve broom undo aygıtları eşleşmeler olmadan geri getirir."
+maybe_pair.one = "{count} simülatör aygıtı başka biriyle eşli olabilir (broom eşleşmeleri okuyamadı): simctl eşleşmeyi kaldırır ve broom undo onu geri getirmez."
+maybe_pair.other = "{count} simülatör aygıtı başkalarıyla eşli olabilir (broom eşleşmeleri okuyamadı): simctl eşleşmeleri kaldırır ve broom undo onları geri getirmez."
+
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
@@ -1976,7 +1986,7 @@ back.other = "{count} simülatör aygıtı klasörlerine döndü. Simülatör hi
 docker_build_cache = "Docker derleme önbelleği"
 docker_build_cache_description = "Bu Mac’teki Docker arka plan programının derleme önbelleğinde şu anda hiçbir derlemenin kullanmadığı ve hiçbir görüntünün paylaşmadığı kayıtlar, kimlikleriyle. Bir sonraki derleme onları yeniden oluşturur."
 dangling_images = "Sahipsiz Docker imajları"
-dangling_images_description = "Hiçbir konteynerin kullanmadığı adsız imajlar; daha yeni bir derleme adlarını aldığında geride kaldılar. Hiçbir şey onlara başvurmaz."
+dangling_images_description = "Hiçbir konteynerin kullanmadığı ve başka hiçbir imajın üzerine kurulmadığı adsız imajlar; daha yeni bir derleme adlarını aldığında ya da üzerlerine kurulan imaj gittiğinde geride kaldılar. Hiçbir şey onlara başvurmaz."
 unused_images = "Kullanılmayan Docker imajları"
 unused_images_description = "Çalışan ya da durdurulmuş hiçbir konteynerin kullanmadığı imajlar."
 unused_images_caution = "Docker bir imaja ihtiyaç duyulduğunda onu yeniden indirir ya da derler; bu zaman ve ağ bağlantısı ister. Docker imajları Çöp Sepeti'ne gitmez: broom undo onları geri getiremez."

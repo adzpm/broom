@@ -308,6 +308,11 @@ func (a *App) list(s session, checks []safedelete.Check) ([]safedelete.Item, int
 		fmt.Fprintln(a.out, "\n"+i18n.N("flow.commands.not_undone", commanded))
 	}
 
+	// What goes with an entry besides what its line names.
+	if along := ui.AlongLines(accepted); len(along) > 0 {
+		fmt.Fprintln(a.out, "\n"+strings.Join(along, "\n"))
+	}
+
 	return accepted, size
 }
 

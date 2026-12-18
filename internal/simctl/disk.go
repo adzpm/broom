@@ -34,6 +34,10 @@ type Device struct {
 	// Runtime is the identifier of its runtime:
 	// "com.apple.CoreSimulator.SimRuntime.iOS-18-4".
 	Runtime string
+	// Type is the identifier of its device type:
+	// "com.apple.CoreSimulator.SimDeviceType.iPhone-16"; "" when
+	// device.plist does not say.
+	Type string
 	// State is StateShutdown, StateBooted, another state, or
 	// StateUnknown.
 	State int
@@ -44,6 +48,14 @@ type Device struct {
 
 // Shutdown reports whether device.plist says the device is shut down.
 func (d Device) Shutdown() bool { return d.State == StateShutdown }
+
+// MayPair reports whether a device of its type can be paired: a phone
+// with a watch. One whose type device.plist does not say may.
+func (d Device) MayPair() bool {
+	const prefix = "com.apple.CoreSimulator.SimDeviceType."
+
+	return d.Type == "" || strings.HasPrefix(d.Type, prefix+"iPhone") || strings.HasPrefix(d.Type, prefix+"Apple-Watch")
+}
 
 // plistLimits bound one property list of a device or of the runtime
 // images.
@@ -78,6 +90,47 @@ func ReadSet(dir string) ([]Device, error) {
 	return devices, nil
 }
 
+// ReadPairs reads which devices of a device set are paired with another
+// (a watch with a phone), from the set's device_set.plist, under
+// DevicePairs: each pair names its two devices, "companion" and
+// "gizmo". It starts nothing. known is false when the file is there and
+// cannot be read: then no one can tell from disk which devices are
+// paired. No file is no pair.
+func ReadPairs(dir string) (map[string]bool, bool) {
+	paired := make(map[string]bool)
+
+	values, err := plist.ReadDict(filepath.Join(dir, "device_set.plist"), plistLimits)
+
+	switch {
+	case errors.Is(err, fs.ErrNotExist):
+		return paired, true
+	case err != nil:
+		return paired, false
+	}
+
+	pairs, ok := values["DevicePairs"].(map[string]any)
+	if !ok {
+		_, there := values["DevicePairs"]
+
+		return paired, !there // there, and not a dictionary: unreadable
+	}
+
+	for _, v := range pairs {
+		pair, ok := v.(map[string]any)
+		if !ok {
+			return paired, false
+		}
+
+		for _, key := range []string{"companion", "gizmo"} {
+			if udid, _ := pair[key].(string); ValidID(udid) {
+				paired[udid] = true
+			}
+		}
+	}
+
+	return paired, true
+}
+
 // ReadDevice reads one device folder's device.plist.
 func ReadDevice(folder string) (Device, bool) {
 	values, err := plist.ReadDict(filepath.Join(folder, "device.plist"), plistLimits)
@@ -97,7 +150,8 @@ func ReadDevice(folder string) (Device, bool) {
 	d := Device{UDID: udid, State: StateUnknown, LastBooted: lastBoot(values)}
 	d.Name, _ = values["name"].(string)
 	d.Runtime, _ = values["runtime"].(string)
-	d.Name, d.Runtime = name(d.Name), name(d.Runtime)
+	d.Type, _ = values["deviceType"].(string)
+	d.Name, d.Runtime, d.Type = name(d.Name), name(d.Runtime), name(d.Type)
 
 	if state, ok := values["state"].(int64); ok {
 		d.State = int(state)

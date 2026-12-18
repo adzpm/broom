@@ -10,6 +10,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -292,8 +293,12 @@ func newDaemon(t *testing.T, answers map[string]string) *daemon {
 		}
 
 		key := r.Method + " " + path
-		if r.URL.RawQuery != "" {
-			key += "?" + r.URL.Query().Get("filters")
+
+		switch q := r.URL.Query(); {
+		case q.Has("noprune"):
+			key += "?noprune=" + q.Get("noprune")
+		case r.URL.RawQuery != "":
+			key += "?" + q.Get("filters")
 		}
 
 		d.mu.Lock()
@@ -476,10 +481,10 @@ func TestRemovalsGoToTheSocketTheyName(t *testing.T) {
 	prune := func(ids ...string) string { return `POST /build/prune?{"id":["^(` + strings.Join(ids, "|") + `)$"]}` }
 
 	d := newDaemon(t, map[string]string{
-		"DELETE /images/" + idA:            recordedAnswer(t, "image-delete-tag-one.json"),
-		"DELETE /images/app:1":             recordedAnswer(t, "image-delete-tag-two.json"),
-		prune(five...):                     recordedAnswer(t, "build-prune-five.json"),
-		prune("ii9sjv08k4isylvc7l62c09pc"): recordedAnswer(t, "build-prune-kept.json"),
+		"DELETE /images/" + idA + "?noprune=1": recordedAnswer(t, "image-delete-tag-one.json"),
+		"DELETE /images/app:1?noprune=1":       recordedAnswer(t, "image-delete-tag-two.json"),
+		prune(five...):                         recordedAnswer(t, "build-prune-five.json"),
+		prune("ii9sjv08k4isylvc7l62c09pc"):     recordedAnswer(t, "build-prune-kept.json"),
 		"GET /images/" + idA + "/json": `{"Id":"` + idA + `","RepoTags":["node:20","node@sha256:` +
 			strings.Repeat("ab", 32) + `"]}`,
 		`GET /containers/json?{"ancestor":["` + idA + `"]}`: recordedAnswer(t, "containers-ancestor.json"),
@@ -798,4 +803,92 @@ func TestWhoAnswersIsAskedOfTheConnection(t *testing.T) {
 	t.Cleanup(func() { _ = conn.Close() })
 
 	require.NoError(t, checkPeer(conn), "the test's own daemon runs as the user")
+}
+
+// An image goes alone: the removal names noprune=1, so that the classic
+// image store does not take the untagged parents along, unlisted. A
+// removal without it, or with pruning, is not a request broom sends.
+func TestAnImageIsRemovedWithoutItsParents(t *testing.T) {
+	const (
+		socket = "/var/run/docker.sock"
+		id     = "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+	)
+
+	r := RemoveRequest(socket, id)
+	assert.Equal(t, url.Values{"noprune": {"1"}}, r.Query)
+	assert.True(t, Allowed(r))
+	assert.Contains(t, core.CommandLine(r.Argv()), "--data-urlencode noprune=1")
+
+	pruning := Request{Socket: socket, Method: http.MethodDelete, Path: "/images/" + id, Version: APIVersion}
+	assert.False(t, Allowed(pruning))
+
+	pruning.Query = url.Values{"noprune": {"0"}}
+	assert.False(t, Allowed(pruning))
+
+	// The command of a removal as it was before, read back, is not run.
+	parsed, err := ParseArgv([]string{"curl", "--unix-socket", socket, "-X", "DELETE",
+		"http://localhost/v" + APIVersion + "/images/" + id})
+	if err == nil {
+		assert.False(t, Allowed(parsed), "a removal that prunes is not allowed")
+	}
+}
+
+// The image's own answer names the image it is built on: one the legacy
+// builder made, on either image store (tried on Docker Engine 28.0.4).
+// The scan keeps it for the note of the entry.
+func TestTheParentOfAnImageIsRead(t *testing.T) {
+	const (
+		built  = "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+		pulled = "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+		parent = "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+	)
+
+	sim := NewSim(SimState{Images: []SimImage{
+		{ID: built, Tags: []string{"app:dev"}, Size: 1, Created: "2026-12-01T10:00:00Z", Parent: parent},
+		{ID: pulled, Tags: []string{"node:20"}, Size: 1, Created: "2026-12-01T10:00:00Z"},
+	}})
+
+	inv, err := New(sim, "/var/run/docker.sock").Inventory(context.Background())
+	require.NoError(t, err)
+
+	parents := map[string]string{}
+	for _, img := range inv.Images {
+		parents[img.ID] = img.Parent
+	}
+
+	assert.Equal(t, map[string]string{built: parent, pulled: ""}, parents)
+}
+
+// An image built on another is sized as its own size less its parent's,
+// as each says of itself, and never more than the listing's: on the
+// containerd store the listing counts the parent's layers too, which
+// stay (tried on Docker Engine 28.0.4). When the parent cannot be read
+// the listing's size stands, and the image says it is unsized.
+func TestAnImageBuiltOnAnotherIsSizedAsWhatGoes(t *testing.T) {
+	const (
+		child  = "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+		parent = "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+		gone   = "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+		orphan = "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+	)
+
+	sim := NewSim(SimState{Images: []SimImage{
+		{ID: child, Tags: []string{"app:dev"}, Size: 10_000, Created: "2026-12-01T10:00:00Z", Parent: parent},
+		{ID: parent, Tags: []string{"base:1"}, Size: 7_000, Created: "2026-12-01T10:00:00Z"},
+		{ID: orphan, Tags: []string{"app:old"}, Size: 9_000, Created: "2026-12-01T10:00:00Z", Parent: gone},
+	}})
+
+	inv, err := New(sim, "/var/run/docker.sock").Inventory(context.Background())
+	require.NoError(t, err)
+
+	byID := map[string]Image{}
+	for _, img := range inv.Images {
+		byID[img.ID] = img
+	}
+
+	assert.Equal(t, int64(3_000), byID[child].Size, "10,000 less the parent's 7,000")
+	assert.False(t, byID[child].Unsized)
+	assert.Equal(t, int64(7_000), byID[parent].Size, "an image built on none keeps the listing's size")
+	assert.Equal(t, int64(9_000), byID[orphan].Size, "a parent that cannot be read: the listing's size")
+	assert.True(t, byID[orphan].Unsized)
 }

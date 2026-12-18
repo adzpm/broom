@@ -54,6 +54,9 @@ type SimImage struct {
 	Created string `json:"created"`
 	// Dangling is an image without a tag that no image is built on.
 	Dangling bool `json:"dangling,omitempty"`
+	// Parent is the image it is built on, as an image the legacy
+	// builder made names one; "" otherwise.
+	Parent string `json:"parent,omitempty"`
 }
 
 // SimContainer is one container of a Sim.
@@ -403,7 +406,10 @@ func (s *Sim) inspect(id string) Response {
 		refs = []string{}
 	}
 
-	return s.json(s.t.inspect.with(map[string]any{"Id": s.state.Images[i].ID, keyRepoTags: refs}))
+	return s.json(s.t.inspect.with(map[string]any{
+		"Id": s.state.Images[i].ID, keyRepoTags: refs, "Parent": s.state.Images[i].Parent,
+		keySize: s.state.Images[i].Size,
+	}))
 }
 
 // remove answers DELETE /images/{ref} as the daemon does, never forced:

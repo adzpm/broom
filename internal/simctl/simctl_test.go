@@ -297,3 +297,58 @@ func TestTheRealToolsAreNeverRunByATest(t *testing.T) {
 	_, err := System{}.Run(context.Background(), argvDevices)
 	require.ErrorIs(t, err, ErrTestGuard)
 }
+
+// Which devices are paired is read from the device set's
+// device_set.plist, DevicePairs; no file is no pair, and a file that
+// cannot be read tells nothing.
+func TestReadPairs(t *testing.T) {
+	const (
+		phone = "11111111-2222-3333-4444-555555555555"
+		watch = "66666666-7777-8888-9999-AAAAAAAAAAAA"
+	)
+
+	dir := t.TempDir()
+
+	paired, known := ReadPairs(dir)
+	assert.True(t, known)
+	assert.Empty(t, paired)
+
+	write := func(content string) {
+		require.NoError(t, os.WriteFile(filepath.Join(dir, "device_set.plist"), []byte(content), 0o600))
+	}
+
+	write(`<plist version="1.0"><dict><key>DefaultDevices</key><dict/><key>DevicePairs</key><dict/>` +
+		`<key>Version</key><integer>0</integer></dict></plist>`)
+
+	paired, known = ReadPairs(dir)
+	assert.True(t, known)
+	assert.Empty(t, paired)
+
+	write(`<plist version="1.0"><dict><key>DevicePairs</key><dict><key>AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE</key>` +
+		`<dict><key>companion</key><string>` + phone + `</string><key>gizmo</key><string>` + watch + `</string>` +
+		`</dict></dict></dict></plist>`)
+
+	paired, known = ReadPairs(dir)
+	assert.True(t, known)
+	assert.Equal(t, map[string]bool{phone: true, watch: true}, paired)
+
+	write("not a property list")
+
+	_, known = ReadPairs(dir)
+	assert.False(t, known)
+}
+
+// Only a phone or a watch pairs; a device whose type device.plist does
+// not say may.
+func TestMayPair(t *testing.T) {
+	for typ, want := range map[string]bool{
+		"com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro":                 true,
+		"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-10-46mm":    true,
+		"com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3":           false,
+		"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K": false,
+		"com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro":              false,
+		"": true,
+	} {
+		assert.Equal(t, want, Device{Type: typ}.MayPair(), typ)
+	}
+}

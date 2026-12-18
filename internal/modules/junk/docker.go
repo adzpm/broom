@@ -86,8 +86,8 @@ func (b *builder) docker() {
 	}
 
 	b.add(byCommand(safe(ruleDockerDangling, "Dangling Docker images", catDev,
-		"Images without a name that no container uses, left behind when a newer build took their name. "+
-			"Nothing refers to them."), images))
+		"Images without a name that no container uses and no other image is built on: left behind when a "+
+			"newer build took their name, or when the image built on them went. Nothing refers to them."), images))
 
 	unused := caution(ruleDockerImages, "Unused Docker images", catDev,
 		"Images no container uses, running or stopped.",
@@ -488,13 +488,21 @@ func imageFinding(img docker.Image, enabled func(string) bool) (core.Finding, bo
 	}
 
 	switch {
+	case img.Parent != "" && img.Unsized:
+		f.Note = noteParentUnsized
+	case img.Parent != "":
+		f.Note = noteParent
+	}
+
+	switch {
 	case img.Dangling && enabled(ruleDockerDangling):
 		f.RuleID, f.Risk = ruleDockerDangling, core.RiskSafe
 	case len(img.Refs) > 0 && enabled(ruleDockerImages):
 		f.RuleID, f.Risk = ruleDockerImages, core.RiskCaution
 	default:
 		// An image without a name that another image is built on: it
-		// goes with that one.
+		// stays when that one goes (noprune), and is listed as dangling
+		// once nothing is built on it.
 		return core.Finding{}, false
 	}
 
@@ -502,11 +510,25 @@ func imageFinding(img docker.Image, enabled func(string) bool) (core.Finding, bo
 		// A name broom does not put into a request: listed, never named.
 		f.Stays = stayListed
 		f.Note = "Its name has characters broom does not put into a command. To remove it yourself: " +
-			"docker image rm " + img.ID
+			"docker image rm --no-prune " + img.ID
 	}
 
 	return f, true
 }
+
+// noteParent is the note of an image built on another, as the legacy
+// builder and a commit make them: broom removes it alone (noprune). Its
+// size is its own size less its parent's (docker.Image.Size): what goes
+// on the classic store, and less than goes on the containerd store.
+const noteParent = "It is built on another image, which stays when it goes; one without a name is then " +
+	"listed as a dangling image. On Docker's containerd image store, more than this size may be freed."
+
+// noteParentUnsized is noteParent for an image whose parent's size could
+// not be read: its size is then Docker's figure, which on the
+// containerd store counts layers of the parent.
+const noteParentUnsized = "It is built on another image, which stays when it goes; one without a name is then " +
+	"listed as a dangling image. On Docker's containerd image store its size can count layers of the " +
+	"image it is built on, so less may be freed."
 
 // listedFinding is a finding of a rule that only lists, with the
 // command that removes it, for the user to run.

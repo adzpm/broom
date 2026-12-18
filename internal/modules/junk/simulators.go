@@ -174,7 +174,9 @@ func simulatorFindings(
 		return []core.Finding{f}
 	}
 
-	devices, _ := simctl.ReadSet(e.HomePath(filepath.FromSlash(devicesDir)))
+	set := e.HomePath(filepath.FromSlash(devicesDir))
+	devices, _ := simctl.ReadSet(set)
+	paired, pairsKnown := simctl.ReadPairs(set)
 	runtimes, known := simctl.ReadRuntimes(e.Root)
 
 	installed := make(map[string]bool, len(runtimes))
@@ -195,6 +197,15 @@ func simulatorFindings(
 		}
 
 		if f, ok := deviceFinding(ctx, e, d, rule, enabled, excluded, links); ok {
+			// What simctl drops with the device, which undo does not
+			// bring back, is said in the confirmation.
+			switch {
+			case !pairsKnown && d.MayPair():
+				f.Along = core.AlongMaybePair
+			case paired[d.UDID]:
+				f.Along = core.AlongPair
+			}
+
 			out = append(out, judge(f))
 		}
 	}

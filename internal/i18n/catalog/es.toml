@@ -735,6 +735,8 @@ partly_read = "No se pudo leer una parte de este elemento; su tamaño es un mín
 macos_service = "Un servicio de macOS mantiene esta caché y está siempre en marcha. No se elige por ti."
 held = "Una carpeta de aquí pertenece a otro usuario (a root, si la creó un comando ejecutado con sudo), así que broom no puede eliminar lo que contiene. No se elige por ti."
 locked = "Esto, o algo dentro, está bloqueado (Finder: Obtener información, Bloquear), así que broom no puede eliminarlo entero: no desbloquea lo que tú bloqueaste. No se elige por ti."
+docker_parent = "Está construida sobre otra imagen, que se queda cuando ella se va; una sin nombre aparece entonces como imagen huérfana. En el almacén de imágenes containerd de Docker puede liberarse más que este tamaño."
+docker_parent_unsized = "Está construida sobre otra imagen, que se queda cuando ella se va; una sin nombre aparece entonces como imagen huérfana. En el almacén de imágenes containerd de Docker su tamaño puede contar capas de la imagen sobre la que está construida, así que puede liberarse menos."
 maybe_running = "una aplicación que puede estar abierta"
 no_process_list = "La lista de aplicaciones abiertas no está disponible, así que este elemento no se elige por ti."
 unattributed = "Esta carpeta no lleva el nombre de una aplicación, así que broom no puede saber si contiene solo una caché. Comprueba qué es antes de elegirla."
@@ -1931,6 +1933,14 @@ print_the_version = "imprime la versión"
 help_command = "Muestra una lista de comandos o la ayuda de uno"
 remove_this_local_time_machine_snapshot = "eliminar definitivamente esta instantánea local de Time Machine, por su fecha tal como la lista broom scan --module diskusage (2026-12-17-174129); repetir para varias, todas o ninguna (solo --module diskusage)"
 
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+pair.one = "{count} dispositivo de simulador está emparejado con otro (un reloj con un teléfono): simctl deshace el par cuando olvida el dispositivo, y broom undo devuelve el dispositivo sin él."
+pair.other = "{count} dispositivos de simulador están emparejados con otros (un reloj con un teléfono): simctl deshace los pares cuando olvida los dispositivos, y broom undo devuelve los dispositivos sin ellos."
+maybe_pair.one = "{count} dispositivo de simulador quizá esté emparejado con otro (broom no pudo leer los pares): simctl desharía el par, y broom undo no lo devuelve."
+maybe_pair.other = "{count} dispositivos de simulador quizá estén emparejados con otros (broom no pudo leer los pares): simctl desharía los pares, y broom undo no los devuelve."
+
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
@@ -1977,7 +1987,7 @@ back.other = "{count} dispositivos de simulador han vuelto a su carpeta. Xcode y
 docker_build_cache = "Caché de compilación de Docker"
 docker_build_cache_description = "Registros de la caché de compilación del daemon de Docker de este Mac que ninguna compilación usa ahora y ninguna imagen comparte, nombrados por su ID. La próxima compilación los vuelve a crear."
 dangling_images = "Imágenes de Docker huérfanas"
-dangling_images_description = "Imágenes sin nombre que ningún contenedor usa, que quedaron cuando una compilación más nueva se llevó su nombre. Nada se refiere a ellas."
+dangling_images_description = "Imágenes sin nombre que ningún contenedor usa y sobre las que no se construye ninguna otra imagen: quedaron cuando una compilación más nueva se llevó su nombre, o cuando se fue la imagen construida sobre ellas. Nada se refiere a ellas."
 unused_images = "Imágenes de Docker sin usar"
 unused_images_description = "Imágenes que ningún contenedor usa, ni en marcha ni detenido."
 unused_images_caution = "Docker descarga o compila de nuevo una imagen cuando hace falta, lo que lleva tiempo y conexión a la red. Las imágenes de Docker no van a la Papelera: broom undo no puede recuperarlas."

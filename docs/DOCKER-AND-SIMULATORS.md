@@ -113,7 +113,7 @@ show each request as the `curl` command that sends the same request
 over the same socket, for instance
 
 ```sh
-curl --unix-socket /Users/me/.docker/run/docker.sock -X DELETE http://localhost/v1.44/images/sha256:a1b2...
+curl --unix-socket /Users/me/.docker/run/docker.sock -X DELETE -G --data-urlencode noprune=1 http://localhost/v1.44/images/sha256:a1b2...
 ```
 
 so that you can run or check it yourself. broom sends the requests
@@ -175,7 +175,7 @@ refused before a connection is made.
   the scan is never named. Never `docker builder prune --all`, never a
   prune without a filter.
 - **An image of one reference, or none**: `DELETE /images/<ID>`, never
-  forced.
+  forced, never pruning (`noprune=1`, below).
 - **An image of several references**: `DELETE /images/<reference>`, one
   request a reference, every one you saw: its tags, and a reference by
   digest the containerd store keeps for an image pulled by digest (by
@@ -187,10 +187,83 @@ refused before a connection is made.
   exactly the references you saw and that no container uses it. The
   daemon takes a reference off an image that keeps others even while a
   container uses it, and refuses only the last; if it refuses one, the
-  summary says how many of the requests ran and what the daemon said. On
-  the classic image store an unforced removal also takes the untagged
-  parent images nothing else uses; the containerd store, which Docker
-  Desktop uses, has no such parents.
+  summary says how many of the requests ran and what the daemon said.
+- **Alone**: every removal of an image names `noprune=1` ("Do not delete
+  untagged parent images", API 1.44). Without it, an unforced removal
+  also takes the images without a name the image is built on, when no
+  other image uses them, and no line names them. An image the legacy
+  builder made (`DOCKER_BUILDKIT=0`), or a commit, is built on such
+  images, on the classic store and on the containerd store alike. With
+  `noprune` they stay; one left without a child and without a name is a
+  dangling image, which the next scan lists, so every image is seen
+  before it goes. A chain of them goes one a clean: each clean of the
+  dangling images takes the last one, and the one below it is dangling
+  at the next scan. Tried on a GitHub-hosted runner, Docker Engine
+  28.0.4, with images built for it (two chains of `FROM busybox` and
+  three `RUN` steps each):
+  - on the classic store (`overlay2`), `docker rmi`, which prunes, took
+    the image and its two parents without a name (3,000,004 bytes freed,
+    where the image's own size was 2 bytes); broom's removal took the
+    image alone (2 bytes, its size as broom shows it), and two more
+    cleans of the dangling images took the two parents (3,000,000 bytes,
+    then 2), each the size broom showed;
+  - on the containerd store (`io.containerd.snapshotter.v1`) the same:
+    `docker rmi` took three images, broom's removal one, and two cleans
+    the other two.
+- **The size of an image built on another**: on the containerd store
+  the listing (`GET /system/df`) leaves out the images without a name
+  that others are built on, so it counts none of their layers as
+  shared, and the size it gives an image counts the layers of the images
+  below it, which stay (8.3 MB for an image whose removal freed 20 kB).
+  For an image that names a parent broom reads both images
+  (`GET /images/<ID>/json`, one more read for such an image only) and
+  shows its own `Size` less its parent's, never more than the
+  listing's figure. Tried on a GitHub-hosted runner, Docker Engine
+  28.0.4, with the chains above and one whose middle step writes 3 MB
+  of zeros; for each image, the size shown (the daemon does not say
+  what a removal frees, so it is also what the summary reports), what
+  the daemon's disk usage (`LayersSize`) says went, and what `du` of
+  `/var/lib/docker` and `/var/lib/containerd` says went:
+
+  | store | image | shown | `LayersSize` | `du` |
+  |---|---|---:|---:|---:|
+  | classic | the tagged one (2-byte file) | 2 | 2 | 77,824 |
+  | classic | below it (3 MB random) | 3,000,000 | 3,000,000 | 3,072,000 |
+  | classic | the bottom one (2-byte file) | 2 | 2 | 73,728 |
+  | containerd | the tagged one (2-byte file) | 472 | 20,480 | 57,344 |
+  | containerd | below it (3 MB random) | 3,002,513 | 3,018,752 | 6,053,888 |
+  | containerd | below it (3 MB of zeros) | 6,359 | 3,018,752 | 3,059,712 |
+  | containerd | the bottom one, on `busybox` | 2,244,656 | 36,864 | 73,728 |
+
+  - On the classic store the size shown is what goes, to the byte
+    (`du` counts the folders and blocks of a layer too).
+  - On the containerd store the difference of the two `Size`s is the
+    image's own layer as the store keeps it, compressed; its unpacked
+    copy goes too. The size shown is then less than goes: about half
+    for data that does not compress, far less for data that does. A
+    cleaner showing less than it frees is the safe way round, and such
+    an image says in its details that more than its size may be freed
+    there.
+  - An image built on one that was pulled (`busybox` above) is
+    different: the pulled image's `Size` counts more than its layers,
+    and is above its child's. broom then shows the listing's figure,
+    which counts the parent's layers, and the details say that less
+    may be freed. An entry says one of the two, never both. This is
+    the bottom image of every chain the legacy builder makes on a
+    pulled base (its first step, on `FROM <base>`): once it is
+    dangling, its size counts the base's layers, which stay, so the
+    larger the base, the more it overstates.
+  - The test `TestOnADaemonAnImageGoesAloneAndIsSizedAsWhatGoes`
+    (`internal/docker/daemon_test.go`) builds such a chain on the
+    runner of the Linux check job (classic store) and checks, level by
+    level, that broom's removal leaves the parent, that the parent is
+    then listed as dangling, and that the size shown is what went. It
+    runs only where `BROOM_DAEMON_TEST=hosted-runner`,
+    `GITHUB_ACTIONS=true`, `RUNNER_ENVIRONMENT=github-hosted` and
+    `RUNNER_OS=Linux` are set, and skips everywhere else; asked for
+    that way, it fails when there is no `docker` command or no daemon
+    answers. It names what it builds `broom-daemon-test/…`, and
+    removes only those, by name.
 
 Never a prune of images, containers, volumes or the system, never
 `force`.
@@ -311,7 +384,20 @@ made for the test:
 
 A paired phone and watch lose their pairing: `simctl delete` drops the
 pair from `device_set.plist`, and `broom undo` puts the device back, not
-the pair.
+the pair. The confirmation, and the listing of `broom clean`, say so for
+a device in a pair: the scan reads the pairs from the device set's
+`device_set.plist` (`DevicePairs`, each pair naming its phone as
+`companion` and its watch as `gizmo`), from disk, as it reads the
+devices, and starts nothing. When that file is there and cannot be read,
+it says that a phone or a watch may be paired.
+
+Tried on a GitHub-hosted runner (macOS 15, Xcode with iOS and watchOS
+26.2), with a phone and a watch made and paired for the test: deleting
+either drops the pair from `device_set.plist` within two seconds, and
+nothing else changes in it (`DefaultDevices` keeps naming a default
+device that was deleted). Nothing else under
+`~/Library/Developer/CoreSimulator` or `~/Library/Logs` goes: the
+device's logs, `~/Library/Logs/CoreSimulator/<UDID>`, stay.
 
 ### The device's own stores
 

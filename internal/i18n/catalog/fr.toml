@@ -735,6 +735,8 @@ partly_read = "Une partie de cet élément n'a pas pu être lue ; sa taille est 
 macos_service = "Un service de macOS conserve ce cache et tourne en permanence. Non coché pour vous."
 held = "Un dossier ici appartient à un autre utilisateur (root, si une commande lancée avec sudo l'a créé) : broom ne peut donc pas supprimer ce qu'il contient. Non coché pour vous."
 locked = "Cet élément, ou quelque chose dedans, est verrouillé (Finder : Lire les informations, Verrouillé) : broom ne peut donc pas le supprimer en entier, il ne déverrouille pas ce que vous avez verrouillé. Non coché pour vous."
+docker_parent = "Elle est bâtie sur une autre image, qui reste quand elle part ; une image sans nom apparaît alors comme image orpheline. Dans le magasin d'images containerd de Docker, plus que cette taille peut être libéré."
+docker_parent_unsized = "Elle est bâtie sur une autre image, qui reste quand elle part ; une image sans nom apparaît alors comme image orpheline. Dans le magasin d'images containerd de Docker, sa taille peut compter des couches de l'image sur laquelle elle est bâtie : moins peut être libéré."
 maybe_running = "une application peut-être ouverte"
 no_process_list = "La liste des applications ouvertes n'est pas disponible, donc cet élément n'est pas coché pour vous."
 unattributed = "Ce dossier ne porte pas le nom d'une application, donc broom ne peut pas savoir s'il ne contient qu'un cache. Vérifiez ce que c'est avant de le cocher."
@@ -1931,6 +1933,14 @@ print_the_version = "affiche la version"
 help_command = "Affiche la liste des commandes ou l'aide d'une commande"
 remove_this_local_time_machine_snapshot = "supprimer définitivement ce snapshot local Time Machine, par sa date telle que la liste broom scan --module diskusage (2026-12-17-174129) ; à répéter pour plusieurs, tous ou aucun (--module diskusage seulement)"
 
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+pair.one = "{count} appareil de simulateur est jumelé à un autre (une montre à un téléphone) : simctl défait la paire quand il oublie l'appareil, et broom undo rend l'appareil sans elle."
+pair.other = "{count} appareils de simulateur sont jumelés à d'autres (une montre à un téléphone) : simctl défait les paires quand il oublie les appareils, et broom undo rend les appareils sans elles."
+maybe_pair.one = "{count} appareil de simulateur est peut-être jumelé à un autre (broom n'a pas pu lire les paires) : simctl déferait la paire, et broom undo ne la rend pas."
+maybe_pair.other = "{count} appareils de simulateur sont peut-être jumelés à d'autres (broom n'a pas pu lire les paires) : simctl déferait les paires, et broom undo ne les rend pas."
+
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
@@ -1977,7 +1987,7 @@ back.other = "{count} appareils de simulateur sont de retour dans leur dossier. 
 docker_build_cache = "Cache de build Docker"
 docker_build_cache_description = "Enregistrements du cache de build du démon Docker de ce Mac qu’aucun build n’utilise et qu’aucune image ne partage, nommés par leur ID. Le prochain build les recrée."
 dangling_images = "Images Docker orphelines"
-dangling_images_description = "Images sans nom qu'aucun conteneur n'utilise, laissées quand un build plus récent a pris leur nom. Rien n'y fait référence."
+dangling_images_description = "Images sans nom qu'aucun conteneur n'utilise et sur lesquelles aucune autre image n'est bâtie : laissées quand un build plus récent a pris leur nom, ou quand l'image bâtie dessus est partie. Rien n'y fait référence."
 unused_images = "Images Docker inutilisées"
 unused_images_description = "Images qu'aucun conteneur n'utilise, en cours ou arrêté."
 unused_images_caution = "Docker télécharge ou reconstruit une image quand on en a besoin, ce qui prend du temps et une connexion réseau. Les images Docker ne vont pas dans la Corbeille : broom undo ne peut pas les remettre."
