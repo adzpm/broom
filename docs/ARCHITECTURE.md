@@ -339,6 +339,7 @@ type Rule struct {
     Apps          []App     // owners, to detect a running application
     OwnerByName   bool      // entries are named after their owner (caches, logs)
     OwnerFolder   func(path string) string  // optional: the folder on the way that carries the owner's name
+    HeldBy        func(path string, process func(pid int) (string, bool)) string  // optional: a process the disk says holds it
     Guard         func(ctx, Finding) error  // optional last check before the engine acts
 }
 
@@ -451,6 +452,10 @@ How to fill a finding:
   caches of an Electron application lie in its data folder
   (`~/Library/Application Support/Slack/Code Cache` is Slack's), and
   `Rule.OwnerName` gives the name the scan and the flow both ask about.
+  `Rule.HeldBy` tells from the disk, whatever the names, which running
+  process holds an entry: the junk module reads Chromium's `SingletonLock`
+  in an Electron application's data folder, a link to `<host>-<pid>`,
+  and the flow asks the same function again before its confirmation.
   A rule whose entries belong to an
   application declares one of the two; `TestEveryRuleSaysWhoOwnsItsEntries`
   (`internal/registry`) lists the rules that have neither, and a new rule

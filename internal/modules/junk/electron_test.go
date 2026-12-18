@@ -123,7 +123,7 @@ func TestElectronCachesNeedAChromiumProfile(t *testing.T) {
 
 	// A launcher of games that keeps its own cache, and an application
 	// with folders of Chromium's names but none of its files.
-	fill(t, filepath.Join(as, "PrismLauncher"), "cache/FlamePacks", "meta")
+	fill(t, filepath.Join(as, "GameLauncher"), "cache/packs", "meta")
 	fill(t, filepath.Join(as, "Other"), "Cache", "Cache/Cache_Data", "Code Cache", "GPUCache", "CachedData")
 
 	// One of the two files only.

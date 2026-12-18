@@ -341,6 +341,13 @@ type Rule struct {
 	// (~/Library/Application Support/Slack/Cache/Cache_Data), which is
 	// named after the application.
 	OwnerFolder func(path string) string
+	// HeldBy, when set, names a running process that holds the entry by
+	// what is on disk, whatever the names: Chromium's lock in the data
+	// folder of an Electron application that runs names its process.
+	// process says whether a process of that id runs, and its name.
+	// The scan asks it, and so does the flow right before its
+	// confirmation, besides Apps and OwnerByName.
+	HeldBy func(path string, process func(pid int) (string, bool)) string
 	// Guard, when set, is asked by the engine right before it acts on
 	// a finding of the rule, after every check of its own has passed.
 	// An error leaves the entry alone and is the reason reported. It

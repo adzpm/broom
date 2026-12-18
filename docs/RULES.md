@@ -5,7 +5,7 @@
 | Rule | Risk | Goes | What it removes |
 |---|---|---|---|
 | `user-caches` | safe | for good | Per-application caches in ~/Library/Caches. Applications rebuild them when needed. |
-| `electron-caches` | safe | for good | Caches of Electron applications (Slack, VS Code, Discord and others) in ~/Library/Application Support: downloaded pages and images, compiled scripts, graphics shaders. Applications rebuild them when needed. |
+| `electron-caches` | safe | for good | Caches of Electron applications (Slack, VS Code, Discord and others) in ~/Library/Application Support: downloaded pages and images, compiled scripts, graphics shaders, and the extension packages VS Code downloaded. Applications rebuild them, or download them again, when needed. |
 | `user-logs` | safe | for good | Log files applications wrote to ~/Library/Logs. |
 | `crash-reports` | safe | for good | Reports written when an application crashed or hung. Useful only while investigating that crash. |
 | `trash` | caution | for good | Everything in the Trash of your home volume. |
@@ -226,22 +226,65 @@ Left out on purpose:
   that keep their data there are not looked at.
 
 A cache goes for good, as the caches in `~/Library/Caches` do, and is
-selected for you unless its application runs. The application is known
-by the name of its data folder, which Electron names after the
-application (`Slack`, `Code`, `discord`): while one of that name runs
-(ignoring the letter case), its caches are listed as in use and not
-selected, and right before the confirmation broom asks again. Without the
-list of running applications nothing of the rule is selected. A cache of
-an application that runs can still be selected; Chromium rebuilds it,
-but the application may misbehave until it is started again.
+selected for you unless its application runs. Whether it runs is told
+two ways, and either is enough:
+
+- **Chromium's lock.** While a Chromium application runs with a single
+  instance, its process singleton keeps `SingletonLock` in the data
+  folder: a symbolic link whose target is no file but
+  `<host>-<process id>`
+  ([chrome_constants.h](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/chrome/common/chrome_constants.h#L127-L128),
+  [how it is made](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/chrome/browser/process_singleton_posix.cc#L1110-L1120),
+  [how it is read](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/chrome/common/process_singleton_lock_posix.cc#L13-L46)).
+  Chrome takes it always; an Electron application when it asks for a
+  single instance
+  ([`app.requestSingleInstanceLock`](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/api/electron_api_app.cc#L1117-L1148),
+  built from Chromium's code on macOS,
+  [BUILD.gn](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/chromium_src/BUILD.gn#L150-L152)),
+  which most do. The lock goes when the application quits. After a crash
+  it stays, and Chromium's next start removes it when no process of that
+  id runs
+  ([process_singleton_posix.cc](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/chrome/browser/process_singleton_posix.cc#L909-L944)).
+  broom reads the link's target, never follows it: when a process of that
+  id runs, the data folder and its partitions are in use, by that
+  process. A lock left by a crash whose process id now belongs to
+  another process counts too, which errs toward in use. A lock taken on
+  another host (a home folder shared over the network) counts as in use,
+  as Chromium treats it. A lock of this host whose process is gone, a
+  regular file of that name, or a link whose target is not
+  `<host>-<process id>` says nothing.
+- **The name.** The data folder is named after the application
+  (`Slack`, `Code`, `discord`): while one of that name runs (ignoring the
+  letter case), its caches are in use. Not every folder is named so
+  (Discord PTB keeps `discordptb`): for those, the lock is what tells.
+
+A cache in use is listed as such and not selected, and right before the
+confirmation broom asks both again. Without the list of running
+applications nothing of the rule is selected. An application that keeps
+no lock and whose folder is named otherwise is not seen to run; a cache
+of an application that runs can be selected by hand. Chromium rebuilds
+it either way, but the application may misbehave until it is started
+again.
 
 Only real folders are entered and taken: a symbolic link in the place of
-a data folder, of `Partitions`, of a cache or of a folder on the way to
-one is not followed, and one inside a cache goes as a link. The engine
-refuses, under this rule, anything in Application Support but the
-folders above, whatever a scan reports. The duplicate finder never keeps
-a copy in one of those caches, and still searches the rest of Application
-Support when you choose a folder there.
+a data folder, of `Partitions` or of a partition, of a cache or of a
+folder on the way to one is not followed, and one inside a cache goes as
+a link. A file of a cache's name is not a cache. A data folder,
+`Partitions` or `Cache` the scan cannot read is passed over; a cache it
+cannot read is listed as `no access`, and cannot be selected. A cache on
+another volume than Application Support, or below a folder that is, is
+not listed: the engine would not remove it.
+
+The engine refuses, under this rule, any name in Application Support but
+the folders above, whatever a scan reports. Right before it removes one,
+the rule looks again at what the scan looked at, and the engine refuses
+the entry when it no longer holds: every folder on the way is a real
+folder of exactly its listed name, the profile it is in still has both of
+Chromium's files (and so does the data folder above a partition), and
+VS Code's two folders still have `User` beside them. A dry run lists
+what the names allow; that last look comes only at the removal. The
+duplicate finder never keeps a copy in one of those caches, and still
+searches the rest of Application Support when you choose a folder there.
 
 ## Safari
 

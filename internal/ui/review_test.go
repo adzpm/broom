@@ -378,4 +378,24 @@ func TestAFolderNamedLikeARunningApplicationIsNotItsData(t *testing.T) {
 
 	p = plan(item(inFolder, "Library/Application Support/Slack/Code Cache"))
 	assert.Len(t, p.items, 1, "the cache of an application that does not run goes")
+
+	// A rule that tells from the disk which process holds an entry
+	// (Chromium's lock names one) is asked again too, whatever the names.
+	held := inFolder
+	held.HeldBy = func(path string, process func(int) (string, bool)) string {
+		if filepath.Base(filepath.Dir(path)) != "discordptb" {
+			return ""
+		}
+
+		name, _ := process(4242)
+
+		return name
+	}
+
+	p = plan(item(held, "Library/Application Support/discordptb/Code Cache"))
+	require.Len(t, p.refused, 1)
+	require.ErrorIs(t, p.refused[0].Err, errStarted)
+
+	p = plan(item(held, "Library/Application Support/Other/Code Cache"))
+	assert.Len(t, p.items, 1)
 }

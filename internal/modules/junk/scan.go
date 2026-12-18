@@ -295,7 +295,7 @@ func (c candidate) judge(ctx context.Context, f *core.Finding, running env.Snaps
 		f.Note = noteMacOSService
 	case f.RunningApp != "":
 	case blind && (len(c.spec.Apps) > 0 || c.spec.OwnerByName):
-		f.RunningApp = "an application that may be running"
+		f.RunningApp = maybeRunning
 		f.Note = "The list of running applications is unavailable, so this entry is not selected for you."
 	case c.spec.knownOwnersOnly && !bundleID.MatchString(base):
 		f.Risk = core.RiskCaution
@@ -336,6 +336,10 @@ func measureEntry(ctx context.Context, path string, links *fsscan.Links) (fsscan
 
 	return usage, err
 }
+
+// maybeRunning names the owner of an entry that may be in use by an
+// application broom cannot name.
+const maybeRunning = "an application that may be running"
 
 // Notes of what keeps an entry from being selected for the user.
 const (
@@ -410,6 +414,12 @@ var systemCaches = []string{"CloudKit", "FamilyCircle", "GeoServices", "SiriTTS"
 func (c candidate) owner(running env.Snapshot) string {
 	if name := running.AnyApp(c.spec.Apps); name != "" {
 		return name
+	}
+
+	if c.spec.HeldBy != nil {
+		if name := c.spec.HeldBy(c.path, running.Process); name != "" {
+			return name
+		}
 	}
 
 	if !c.spec.OwnerByName {

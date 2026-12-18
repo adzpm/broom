@@ -873,7 +873,9 @@ func makePlan(ctx context.Context, e env.Env, engine *safedelete.Engine, in chec
 // startedSince reports whether an application that owns the entry is
 // running now: one the rule names or, for a rule whose entries are
 // named after their owner (core.Rule.OwnerByName), one the entry, or
-// the folder the rule says (core.Rule.OwnerFolder), is named after.
+// the folder the rule says (core.Rule.OwnerFolder), is named after;
+// or a process that what is on disk says holds it (core.Rule.HeldBy),
+// asked by the same function the scan asked.
 //
 // Who owns an entry is the rule's to say. A name alone is not
 // ownership: a folder of the user's that happens to be called like a
@@ -882,6 +884,10 @@ func makePlan(ctx context.Context, e env.Env, engine *safedelete.Engine, in chec
 // refuse it with a reason that is not true.
 func startedSince(running env.Snapshot, it safedelete.Item) bool {
 	if running.AnyApp(it.Rule.Apps) != "" {
+		return true
+	}
+
+	if it.Rule.HeldBy != nil && it.Rule.HeldBy(it.Finding.Path, running.Process) != "" {
 		return true
 	}
 
