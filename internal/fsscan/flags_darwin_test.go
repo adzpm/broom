@@ -109,3 +109,47 @@ func TestADropBoxFolderIsHeld(t *testing.T) {
 		assert.Equal(t, c.held, u.Held > 0, c.acl)
 	}
 }
+
+// A locked file in a folder of another user's that the system lets
+// this user write to is locked, not a sign that the folder is another
+// user's: whatever the folder's list allows, a locked file is not
+// deleted. The entry is "locked", which is what keeps it.
+func TestALockedFileInAFolderTheSystemOpens(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root may empty any folder")
+	}
+
+	me, err := user.Current()
+	require.NoError(t, err)
+
+	saved := ids
+
+	t.Cleanup(func() { ids = saved })
+
+	stranger := saved()
+	stranger.uid++
+	stranger.groups = nil
+	ids = func() identity { return stranger }
+
+	for _, acl := range []string{"allow add_file,add_subdirectory", "allow add_file,add_subdirectory,delete_child"} {
+		tree := filepath.Join(t.TempDir(), "tree")
+		dir := filepath.Join(tree, "drop")
+		file := filepath.Join(dir, "f")
+
+		envtest.Write(t, file, 10)
+		require.NoError(t, unix.Chflags(file, unix.UF_IMMUTABLE))
+		require.NoError(t, os.Chmod(dir, 0o555))
+		out, err := exec.CommandContext(t.Context(), "/bin/chmod", "+a", me.Username+" "+acl, dir).CombinedOutput()
+		require.NoError(t, err, string(out))
+		t.Cleanup(func() {
+			_ = unix.Chflags(file, 0)
+			_ = exec.CommandContext(context.Background(), "/bin/chmod", "-N", dir).Run()
+			_ = os.Chmod(dir, 0o755)
+		})
+
+		u, err := Measure(context.Background(), tree, nil)
+		require.NoError(t, err)
+		assert.Zero(t, u.Held, acl)
+		assert.Equal(t, int64(1), u.Locked, acl)
+	}
+}

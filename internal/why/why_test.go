@@ -59,6 +59,12 @@ func TestRefused(t *testing.T) {
 		"a locked file refuses with EPERM, which Full Disk Access does not lift")
 	assert.Zero(t, Refused(partly, safedelete.ErrChanged))
 
+	// A file locked after the scan, in an entry read in full: unlocking
+	// it is the way, not Full Disk Access.
+	lockedLate := fmt.Errorf("%w: %w", safedelete.ErrIncomplete,
+		fmt.Errorf("%w: %w", safedelete.ErrLocked, fmt.Errorf("%w: %w", safedelete.ErrNoAccess, unix.EPERM)))
+	assert.Zero(t, Refused(core.Finding{}, lockedLate))
+
 	// What the scan met in the entry counts, not only what stopped the
 	// removal first.
 	mixed := core.Finding{Access: core.AccessPartial, Refused: core.RefusedByPrivacy | core.RefusedByPermissions}

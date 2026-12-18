@@ -50,10 +50,10 @@ Some entries cannot go whole, and are never selected for you:
   sense; one whose list only lets you add to it is.
 - One that is locked, or holds something locked (Finder: Get Info,
   Locked), is marked `locked`: nothing removes a locked file, and broom
-  does not unlock what you locked. Removed for good, it can be ticked by hand: the rest of it
-  goes, and the summary lists it as failed, `locked`. To the Trash it
-  goes whole with a locked file inside, and not at all when it is locked
-  itself, which then has no box.
+  does not unlock what you locked. Removed for good, it can be ticked by
+  hand: the rest of it goes, and the summary lists it as failed,
+  `locked`. To the Trash it goes whole with a locked file inside, and
+  not at all when it is locked itself, which then has no box.
 
 After a failure the summary suggests Full Disk Access only when macOS
 privacy protection refused something, which it opens. What file

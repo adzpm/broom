@@ -155,3 +155,62 @@ func TestSunlnkPinsTheEntryNotWhatItHolds(t *testing.T) {
 	assert.True(t, locked(&st))
 	assert.True(t, lockedFolder(&st))
 }
+
+// moveLock is the part of checkMove that reads flags: the same answers
+// for every combination of the entry's flags and its folder's as the
+// checks it replaced (locked(entry), then lockedFolder(parent)). The
+// expected answers are spelled out here, not taken from the code.
+func TestMoveLock(t *testing.T) {
+	const (
+		itself = "it is locked (Finder: Get Info, Locked)"
+		folder = "its folder is locked (Finder: Get Info, Locked)"
+	)
+
+	flags := []uint32{
+		0, unix.UF_IMMUTABLE, unix.UF_APPEND, unix.SF_IMMUTABLE, unix.SF_APPEND, unix.SF_NOUNLINK,
+		unix.UF_HIDDEN, unix.UF_IMMUTABLE | unix.SF_NOUNLINK, unix.UF_HIDDEN | unix.SF_NOUNLINK,
+	}
+
+	// What keeps an entry itself in place, and what keeps a folder's
+	// entries in it (sunlnk keeps a folder, not what it holds).
+	pins := uint32(unix.UF_IMMUTABLE | unix.UF_APPEND | unix.SF_IMMUTABLE | unix.SF_APPEND | unix.SF_NOUNLINK)
+	holds := uint32(unix.UF_IMMUTABLE | unix.UF_APPEND | unix.SF_IMMUTABLE | unix.SF_APPEND)
+
+	for _, ef := range flags {
+		for _, pf := range flags {
+			want := ""
+
+			switch {
+			case ef&pins != 0:
+				want = itself
+			case pf&holds != 0:
+				want = folder
+			}
+
+			entry, parent := unix.Stat_t{Flags: ef}, unix.Stat_t{Flags: pf}
+			assert.Equal(t, want, moveLock(&entry, &parent), "entry %#x, folder %#x", ef, pf)
+		}
+	}
+
+	// /Applications carries sunlnk: what is in it moves.
+	applications := unix.Stat_t{Flags: unix.SF_NOUNLINK}
+	assert.Empty(t, moveLock(&unix.Stat_t{}, &applications))
+}
+
+// What a locked folder holds stays, and the result (and so the removal
+// log) says why: the folder is locked, so its entries are too.
+func TestTheEntriesOfALockedFolderStayAsLocked(t *testing.T) {
+	f := newFixture(t)
+	dir := filepath.Join(f.root, "with-locked-folder")
+	shut := filepath.Join(dir, "shut")
+
+	envtest.Write(t, filepath.Join(shut, "kept"), 10)
+	require.NoError(t, unix.Chflags(shut, unix.UF_IMMUTABLE))
+	t.Cleanup(func() { _ = unix.Chflags(shut, 0) })
+
+	results := f.run(f.item(dir))
+
+	require.ErrorIs(t, results[0].Err, ErrLocked)
+	require.Len(t, results[0].Left, 1)
+	assert.Equal(t, Left{Path: "shut/kept", Reason: "locked"}, results[0].Left[0])
+}

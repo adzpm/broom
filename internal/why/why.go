@@ -97,7 +97,9 @@ const (
 // Access lifts neither.
 func Refused(f core.Finding, err error) core.Refusals {
 	switch {
-	case !errors.Is(err, safedelete.ErrNoAccess), f.Access == core.AccessHeld, f.Access == core.AccessLocked:
+	case !errors.Is(err, safedelete.ErrNoAccess), f.Access == core.AccessHeld, f.Access == core.AccessLocked,
+		errors.Is(err, safedelete.ErrLocked):
+		// A lock (one set after the scan, too) is lifted by unlocking.
 		return 0
 	case f.Access == core.AccessPartial && f.Refused != 0:
 		return f.Refused
