@@ -37,7 +37,7 @@ internal/modules/diskusage
                        disk usage; THE ONLY PLACE THAT REMOVES A LOCAL SNAPSHOT (tmutil.go)
 internal/modules/updates
                        the list of outdated applications; THE ONLY PLACE THAT GOES ONLINE
-internal/homebrew      reads Homebrew's Caskroom and its cask data on disk (runs no brew)
+internal/homebrew      THE ONE READER OF HOMEBREW'S CASKROOM, and of its cask data on disk (runs no brew)
 internal/modules/artifacts
                        project artifacts: dependency and build folders, vouched for by git
 internal/ui            theme, motion, checkbox tree, Flow (scan/review/confirm/clean/summary)
@@ -1251,8 +1251,17 @@ goes online, and nothing goes online on start, in the background, or in
 Homebrew is read, never run: `internal/homebrew` reads the records in the
 Caskroom and the cask data Homebrew keeps in its cache (the API data of
 Homebrew 7 through its index, or in one piece) and in the clones of its
-taps. It is meant to be the one reader of the Caskroom: the uninstaller's
-own reading of casks can build on `homebrew.Records`.
+taps. It is the one reader of the Caskroom: the uninstaller
+(`uninstall/homebrew.go`, which decides what a record means for
+removing its application) and this list both take their records from
+`homebrew.Records`. A record says what was read of it and, apart, what
+makes it uncertain: variations that change its artifacts, a receipt
+whose artifacts are broken, an `app` stanza of a shape broom does not
+fully know. The uninstaller takes any of these for an unread definition
+(its record stays); the list only needs to know which application a
+cask belongs to, and ignores them. The engine still opens the Caskroom
+on its own, to move a record (`safedelete/caskroom.go`); the
+uninstaller's list of installed commands only lists the names in it.
 
 The list takes its applications from the uninstaller: `uninstall.Inventory`
 gives what `discover` finds, and the registry (`registry/updates.go`)

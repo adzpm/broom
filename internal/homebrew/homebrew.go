@@ -2,19 +2,28 @@
 // installed, and about the casks it could install: the records in its
 // Caskroom, and the cask data of its local API cache and its taps. It
 // reads files and lists folders; it runs no brew command, because brew
-// may update itself when it starts, and it changes nothing.
+// may update itself when it starts, and it changes nothing. It is the
+// one reader of the Caskroom: the uninstaller and the list of updates
+// both take their records from Records.
 //
 // Everything here is a file nobody vouches for: only regular files are
 // opened, never through a link, and never more than a limit of each.
+// A record says what was read of it and, apart, what makes it uncertain
+// (variations that change the artifacts, a receipt whose artifacts are
+// broken, an app stanza of a shape broom does not fully know): whether
+// a record may be moved is the uninstaller's to decide, which
+// application a cask belongs to is enough for the list of updates.
 //
 // What Homebrew reads to decide that a cask is installed (checked in its
-// source, Library/Homebrew/cask/caskroom.rb and cask_loader.rb): the
-// folder <prefix>/Caskroom/<token>, a real folder and not a link, that
-// holds .metadata/<version>/<timestamp>/Casks/<token>.json (or
-// .internal.json, or .rb), the latest timestamp counting. What
-// uninstalling does is the definition kept there: the artifacts of the
-// installed caskfile, or, where that has none (Homebrew 7 writes {}),
-// the uninstall_artifacts of .metadata/INSTALL_RECEIPT.json.
+// source, Library/Homebrew/cask/caskroom.rb: Caskroom.paths,
+// Caskroom.cask_installed_caskfile): the folder <prefix>/Caskroom/<token>,
+// a real folder and not a link, that holds
+// .metadata/<version>/<timestamp>/Casks/<token>.json (or .internal.json,
+// or .rb), the latest timestamp counting. What uninstalling does is the
+// definition kept there: the artifacts of the installed caskfile, or,
+// where that has none (Homebrew 7 writes {}), the uninstall_artifacts of
+// .metadata/INSTALL_RECEIPT.json (cask_loader.rb: FromAPILoader#load,
+// recover_from_installed_caskfile).
 package homebrew
 
 import (
@@ -45,9 +54,14 @@ const (
 	maxFile = 4 << 20
 	// maxCasks bounds how many records of one Caskroom are read.
 	maxCasks = 5000
-	// maxVersionFolders bounds the folders looked at in a record.
-	maxVersionFolders = 200
+	// maxPrefix bounds the length of a prefix taken from the
+	// environment.
+	maxPrefix = 1024
 )
+
+// StanzaApp is the stanza of a definition that puts an application
+// into place.
+const StanzaApp = "app"
 
 // token is the shape of the token of a cask, as Homebrew writes them:
 // lower-case letters, digits, and a few marks. A name of another shape
@@ -58,6 +72,15 @@ var token = regexp.MustCompile(`^[a-z0-9][a-z0-9@._+-]{0,127}$`)
 // ValidToken reports whether a name has the shape of a cask's token.
 func ValidToken(name string) bool { return token.MatchString(name) }
 
+// safePath is the shape of a path broom puts into a command it prints:
+// absolute, of letters, digits and . _ + @ - only.
+var safePath = regexp.MustCompile(`^/[A-Za-z0-9._+@/-]+$`)
+
+// SafePath reports whether a path may stand in a command the user is
+// told to paste: an absolute path of letters, digits and . _ + @ -
+// only. A space, a control character, a quote or shell syntax may not.
+func SafePath(path string) bool { return safePath.MatchString(path) }
+
 // Artifact is one stanza of a cask's definition: {"app": ["Zed.app"]}.
 type Artifact map[string]json.RawMessage
 
@@ -67,6 +90,9 @@ type Record struct {
 	Token string
 	// Prefix is where that Homebrew is installed: /opt/homebrew.
 	Prefix string
+	// FromEnv is set for a Homebrew that is not in one of the two
+	// standard places: one only HOMEBREW_PREFIX names.
+	FromEnv bool
 	// Path is the folder of the cask in the Caskroom: Homebrew lists the
 	// cask exactly while it is there.
 	Path string
@@ -76,11 +102,19 @@ type Record struct {
 	Caskfile string
 	// Artifacts are the stanzas of that definition: those of the
 	// installed caskfile, or those the receipt recorded. Read tells
-	// whether either could be read; a caskfile in Ruby is not.
+	// whether either could be read (see definition).
 	Artifacts []Artifact
 	Read      bool
+	// Varies is set when the variations of the definition (another
+	// macOS, processor or language) change its artifacts: which of them
+	// hold on this Mac is Homebrew's to work out.
+	Varies bool
+	// BrokenReceipt is set when the receipt holds uninstall_artifacts
+	// that are not a list of stanzas.
+	BrokenReceipt bool
 	// FlightBlocks is set when the receipt says the definition has
-	// blocks of Ruby that run on uninstall.
+	// blocks of Ruby that run on uninstall, or says it in a way broom
+	// cannot read.
 	FlightBlocks bool
 	// AppDir is where this Homebrew put applications, below the root of
 	// the environment.
@@ -104,58 +138,129 @@ func (r *Record) Command(brew string, args ...string) string {
 	return strings.Join(append([]string{cmp.Or(brew, "brew")}, args...), " ")
 }
 
+// Standard are the two places Homebrew is installed in: Apple
+// silicon's and Intel's.
+func Standard(e env.Env) []string {
+	return []string{e.SysPath("opt", "homebrew"), e.SysPath("usr", "local")}
+}
+
 // Prefixes are the folders Homebrew may be installed in: Apple
 // silicon's, Intel's and, on the real machine, the one HOMEBREW_PREFIX
-// names. A sandbox and a test never look at the real machine.
+// names, when it passes the check of envPrefix and is not one of the
+// two standard folders under another spelling. A sandbox and a test
+// never look at the real machine.
 func Prefixes(e env.Env) []string {
-	prefixes := []string{e.SysPath("opt", "homebrew"), e.SysPath("usr", "local")}
+	prefixes := Standard(e)
 
-	if e.Sandboxed || e.Root != "/" {
-		return prefixes
-	}
-
-	if p := os.Getenv(prefixVar); filepath.IsAbs(p) && filepath.Clean(p) == p && !slices.Contains(prefixes, p) {
+	if p, ok := envPrefix(e); ok && !slices.ContainsFunc(prefixes, func(std string) bool { return sameDir(std, p) }) {
 		prefixes = append(prefixes, p)
 	}
 
 	return prefixes
 }
 
-// Records reads the records of the casks in every Caskroom, sorted by
-// prefix and token. It reads files and lists folders, and runs nothing.
-func Records(e env.Env) []*Record {
+// envPrefix is the prefix HOMEBREW_PREFIX names, on the real machine,
+// when it passes a strict check: an absolute, clean path of letters,
+// digits and . _ + @ - only. Anything else (a space, a control
+// character, a quote, shell syntax) and the variable is not used: the
+// path ends up in a command the user is told to paste.
+func envPrefix(e env.Env) (string, bool) {
+	if e.Sandboxed || e.Root != "/" {
+		return "", false
+	}
+
+	p := os.Getenv(prefixVar)
+
+	return p, len(p) <= maxPrefix && SafePath(p) && filepath.Clean(p) == p
+}
+
+// sameDir reports whether two paths are the same folder: spelled alike,
+// or the same folder on disk under another spelling (/opt/Homebrew on
+// a volume that does not tell letter cases apart).
+func sameDir(a, b string) bool {
+	if a == b {
+		return true
+	}
+
+	x, err := os.Stat(a)
+	if err != nil {
+		return false
+	}
+
+	y, err := os.Stat(b)
+
+	return err == nil && os.SameFile(x, y)
+}
+
+// Records reads the records of the casks in every Caskroom, in the
+// order of Prefixes and by token. It reads files and lists folders, and
+// runs nothing.
+func Records(e env.Env) []*Record { return RecordsFrom(e, Prefixes(e)) }
+
+// RecordsFrom reads the Caskrooms of the given prefixes; the same
+// Caskroom under another spelling is read once. A record under a prefix
+// that is not one of the two standard ones is marked FromEnv.
+func RecordsFrom(e env.Env, prefixes []string) []*Record {
+	var (
+		records []*Record
+		read    []string
+	)
+
+	standard := Standard(e)
+
+	for _, prefix := range prefixes {
+		if slices.ContainsFunc(read, func(done string) bool {
+			return sameDir(filepath.Join(done, caskroomName), filepath.Join(prefix, caskroomName))
+		}) {
+			continue
+		}
+
+		read = append(read, prefix)
+
+		for _, r := range readRoom(e, prefix) {
+			r.FromEnv = !slices.Contains(standard, prefix)
+			records = append(records, r)
+		}
+	}
+
+	return records
+}
+
+// readRoom reads the Caskroom of one prefix.
+func readRoom(e env.Env, prefix string) []*Record {
+	room := filepath.Join(prefix, caskroomName)
+
+	base := e.Root
+	if Inside(room, e.Home) {
+		base = e.Home
+	}
+
+	// A Caskroom that is a link, or is reached through one, is not
+	// one broom knows the place of.
+	if !RealDir(base, room) {
+		return nil
+	}
+
+	entries, err := os.ReadDir(room)
+	if err != nil {
+		return nil
+	}
+
 	var records []*Record
 
-	for _, prefix := range Prefixes(e) {
-		room := filepath.Join(prefix, caskroomName)
-
-		base := e.Root
-		if Inside(room, e.Home) {
-			base = e.Home
-		}
-
-		// A Caskroom that is a link, or is reached through one, is not
-		// one broom knows the place of.
-		if !RealDir(base, room) {
+	for _, d := range entries[:min(len(entries), maxCasks)] {
+		// Homebrew passes over a link in the Caskroom, and so does
+		// broom: a record is a real folder. A name that is not the
+		// shape of a token is no cask broom knows how to name: its
+		// record is left alone, and a command shown can hold nothing
+		// but a token.
+		if strings.HasPrefix(d.Name(), ".") || !d.IsDir() || d.Type()&os.ModeSymlink != 0 ||
+			!ValidToken(d.Name()) {
 			continue
 		}
 
-		entries, err := os.ReadDir(room)
-		if err != nil {
-			continue
-		}
-
-		for _, d := range entries[:min(len(entries), maxCasks)] {
-			// Homebrew passes over a link in the Caskroom, and so does
-			// broom: a record is a real folder.
-			if strings.HasPrefix(d.Name(), ".") || !d.IsDir() || d.Type()&os.ModeSymlink != 0 ||
-				!ValidToken(d.Name()) {
-				continue
-			}
-
-			if r, ok := readRecord(e, prefix, room, d.Name()); ok {
-				records = append(records, r)
-			}
+		if r, ok := readRecord(e, prefix, room, d.Name()); ok {
+			records = append(records, r)
 		}
 	}
 
@@ -173,16 +278,11 @@ func readRecord(e env.Env, prefix, room, name string) (*Record, bool) {
 		return nil, false
 	}
 
-	var rec receipt
+	rec := readReceipt(filepath.Join(meta, receiptName))
+	r.FlightBlocks, r.BrokenReceipt = rec.flights, !rec.artifactsOK
+	r.Tap, r.TapFile, r.FromAPI = rec.tap, rec.tapFile, rec.fromAPI
 
-	recRead := readJSON(filepath.Join(meta, receiptName), &rec)
-	if recRead {
-		r.FlightBlocks = rec.FlightBlocks
-		r.Tap, r.TapFile = rec.Source.Tap, rec.Source.Path
-		r.FromAPI = rec.FromAPI || rec.FromInternalAPI
-	}
-
-	r.Artifacts, r.Read = definition(r.Caskfile, rec, recRead)
+	r.Artifacts, r.Read, r.Varies = definition(r.Caskfile, rec)
 	r.AppDir = appDir(e, filepath.Join(meta, configName))
 	r.Staged = staged(filepath.Join(r.Path, r.Version))
 
@@ -191,18 +291,6 @@ func readRecord(e env.Env, prefix, room, name string) (*Record, bool) {
 	r.Version, r.Tap = Printable(r.Version), Printable(r.Tap)
 
 	return r, true
-}
-
-// receipt is what broom reads of INSTALL_RECEIPT.json.
-type receipt struct {
-	Artifacts       []Artifact `json:"uninstall_artifacts"`
-	FlightBlocks    bool       `json:"uninstall_flight_blocks"`
-	FromAPI         bool       `json:"loaded_from_api"`
-	FromInternalAPI bool       `json:"loaded_from_internal_api"`
-	Source          struct {
-		Tap  string `json:"tap"`
-		Path string `json:"path"`
-	} `json:"source"`
 }
 
 // installedCaskfile finds the definition Homebrew installed the cask
@@ -217,13 +305,13 @@ func installedCaskfile(meta, name string) (string, string) {
 	var latest, version string
 
 	versions, _ := os.ReadDir(meta)
-	for _, v := range versions[:min(len(versions), maxVersionFolders)] {
+	for _, v := range versions {
 		if !v.IsDir() || v.Type()&os.ModeSymlink != 0 || strings.HasPrefix(v.Name(), ".") {
 			continue
 		}
 
 		stamps, _ := os.ReadDir(filepath.Join(meta, v.Name()))
-		for _, s := range stamps[:min(len(stamps), maxVersionFolders)] {
+		for _, s := range stamps {
 			if s.IsDir() && s.Type()&os.ModeSymlink == 0 && !strings.HasPrefix(s.Name(), ".") &&
 				s.Name() > filepath.Base(latest) {
 				latest, version = filepath.Join(meta, v.Name(), s.Name()), v.Name()
@@ -245,49 +333,168 @@ func installedCaskfile(meta, name string) (string, string) {
 	return "", ""
 }
 
-// definition reads what the cask installed: the artifacts of the
-// installed caskfile when it has them, otherwise those the receipt
-// recorded. A definition in Ruby is not read: broom does not run Ruby.
-func definition(caskfile string, rec receipt, recRead bool) ([]Artifact, bool) {
+// receipt is what broom reads of INSTALL_RECEIPT.json. Each part is
+// taken when it has the type Homebrew writes, and left out otherwise.
+type receipt struct {
+	// artifacts are its uninstall_artifacts; artifactsOK is false when
+	// they are there and are not a list of stanzas.
+	artifacts   []Artifact
+	artifactsOK bool
+	// flights is set when it says the definition has flight blocks, or
+	// says it in a way broom cannot read, or its artifacts are broken.
+	flights bool
+	// tap, tapFile and fromAPI say where the definition came from.
+	tap, tapFile string
+	fromAPI      bool
+}
+
+// readReceipt reads the receipt of a cask, with its keys exactly as
+// Homebrew writes them. A receipt that is not a JSON object, or is over
+// the limit, is not read at all.
+func readReceipt(path string) receipt {
+	object, ok := readObject(path)
+	if !ok {
+		return receipt{artifactsOK: true}
+	}
+
+	var (
+		rec            receipt
+		source         map[string]json.RawMessage
+		api, internals bool
+		tap, tapFile   string
+	)
+
+	rec.artifactsOK = decodes(object["uninstall_artifacts"], &rec.artifacts)
+	if !rec.artifactsOK {
+		rec.artifacts = nil
+	}
+
+	rec.flights = !decodes(object["uninstall_flight_blocks"], new(bool)) || isTrue(object["uninstall_flight_blocks"]) ||
+		!rec.artifactsOK
+
+	if decodes(object["source"], &source) {
+		if decodes(source["tap"], &tap) {
+			rec.tap = tap
+		}
+
+		if decodes(source["path"], &tapFile) {
+			rec.tapFile = tapFile
+		}
+	}
+
+	rec.fromAPI = (decodes(object["loaded_from_api"], &api) && api) ||
+		(decodes(object["loaded_from_internal_api"], &internals) && internals)
+
+	return rec
+}
+
+// definition reads what uninstalling the cask does: the artifacts of
+// the installed caskfile when it has them, otherwise the
+// uninstall_artifacts of the receipt. It reports whether anything could
+// be read, and whether the variations of the caskfile change its
+// artifacts.
+//
+// Keys are read exactly as Homebrew reads them: "artifacts", not
+// "Artifacts". A definition in Ruby (.rb) is not read: broom does not
+// run Ruby. Nor is a caskfile that is not a JSON object. Variations are
+// what differs on another macOS, processor or language, which Homebrew
+// lays over the top level before it uninstalls
+// (Homebrew::API.merge_variations); the top level is read all the same.
+func definition(caskfile string, rec receipt) ([]Artifact, bool, bool) {
 	if strings.HasSuffix(caskfile, ".rb") {
-		return nil, false
+		return nil, false, false
 	}
 
-	var installed struct {
-		Artifacts []Artifact `json:"artifacts"`
+	installed, ok := readObject(caskfile)
+	if !ok {
+		return nil, false, false
 	}
 
-	if !readJSON(caskfile, &installed) {
-		return nil, false
+	varies := variesInArtifacts(installed["variations"]) || variesInArtifacts(installed["language_variations"])
+
+	if raw, has := installed["artifacts"]; has && string(raw) != "null" {
+		var artifacts []Artifact
+		if !decodes(raw, &artifacts) {
+			return nil, false, varies
+		}
+
+		return artifacts, true, varies
 	}
 
-	if installed.Artifacts != nil {
-		return installed.Artifacts, true
+	if rec.artifacts != nil {
+		return rec.artifacts, true, varies
 	}
 
-	if recRead && rec.Artifacts != nil {
-		return rec.Artifacts, true
+	return nil, false, varies
+}
+
+// variesInArtifacts reports whether variations of a definition change
+// what broom reads of it: their artifacts. Homebrew lays two kinds over
+// the top level before it uninstalls, those of a platform
+// ("variations") and those of a language ("language_variations",
+// CaskStructGenerator.generate_cask_struct_hash and CaskStruct#localise),
+// and either may sit inside the other. An "artifacts" key anywhere below
+// them counts; variations of the download (url, sha256, version) do
+// not. Variations broom cannot read are taken to change everything.
+func variesInArtifacts(raw json.RawMessage) bool {
+	if raw == nil || string(raw) == "null" {
+		return false
 	}
 
-	return nil, false
+	var tree any
+	if json.Unmarshal(raw, &tree) != nil {
+		return true
+	}
+
+	switch tree.(type) {
+	case map[string]any, []any: // the variations of a platform, of a language
+		return hasKey(tree, "artifacts")
+	default:
+		return true
+	}
+}
+
+// hasKey reports whether an object anywhere in a decoded JSON value has
+// the key.
+func hasKey(v any, key string) bool {
+	switch v := v.(type) {
+	case map[string]any:
+		if _, ok := v[key]; ok {
+			return true
+		}
+
+		for _, inner := range v {
+			if hasKey(inner, key) {
+				return true
+			}
+		}
+	case []any:
+		for _, inner := range v {
+			if hasKey(inner, key) {
+				return true
+			}
+		}
+	}
+
+	return false
 }
 
 // appDir is where this Homebrew puts applications: the appdir of the
 // cask's config.json, as given on the command line or by default;
 // /Applications when it says nothing.
 func appDir(e env.Env, config string) string {
-	var cfg struct {
-		Explicit struct {
-			AppDir string `json:"appdir"`
-		} `json:"explicit"`
-		Default struct {
-			AppDir string `json:"appdir"`
-		} `json:"default"`
+	cfg, _ := readObject(config)
+
+	appdir := func(section string) string {
+		var values map[string]json.RawMessage
+		if json.Unmarshal(cfg[section], &values) != nil {
+			return ""
+		}
+
+		return textOf(values["appdir"])
 	}
 
-	readJSON(config, &cfg)
-
-	return RealPath(e, cmp.Or(cfg.Explicit.AppDir, cfg.Default.AppDir, "/Applications"))
+	return RealPath(e, cmp.Or(appdir("explicit"), appdir("default"), "/Applications"))
 }
 
 // staged names the application bundles in the folder of the installed
@@ -300,7 +507,7 @@ func staged(dir string) []string {
 
 	var names []string
 
-	for _, d := range entries[:min(len(entries), maxVersionFolders)] {
+	for _, d := range entries {
 		if strings.EqualFold(filepath.Ext(d.Name()), appSuffix) {
 			names = append(names, d.Name())
 		}
@@ -309,10 +516,39 @@ func staged(dir string) []string {
 	return names
 }
 
+// Target is where one app stanza of the definition puts its bundle.
+type Target struct {
+	// Path is the bundle, absolute and below the root of the
+	// environment; empty when the stanza names none broom can place.
+	Path string
+	// Exact is set when the stanza has nothing broom passed over: a
+	// name, and options whose target is a name.
+	Exact bool
+}
+
+// Targets are the app stanzas of the definition, in order. There are
+// none when the definition was not read.
+func (r *Record) Targets(e env.Env) []Target {
+	if !r.Read {
+		return nil
+	}
+
+	var targets []Target
+
+	for _, artifact := range r.Artifacts {
+		if args, ok := artifact[StanzaApp]; ok {
+			path, exact := target(e, r.AppDir, args)
+			targets = append(targets, Target{Path: path, Exact: exact})
+		}
+	}
+
+	return targets
+}
+
 // Apps are the application bundles the definition puts into place,
-// absolute and below the root of the environment. It reports false
-// when the definition was not read, or has an app stanza of a shape
-// broom does not know: the applications are then not all known.
+// absolute and below the root of the environment: which application a
+// cask belongs to. It reports false when the definition was not read,
+// or has an app stanza broom does not fully know.
 func (r *Record) Apps(e env.Env) ([]string, bool) {
 	if !r.Read {
 		return nil, false
@@ -322,45 +558,59 @@ func (r *Record) Apps(e env.Env) ([]string, bool) {
 
 	known := true
 
-	for _, artifact := range r.Artifacts {
-		args, ok := artifact["app"]
-		if !ok {
-			continue
+	for _, t := range r.Targets(e) {
+		if t.Path != "" {
+			apps = append(apps, t.Path)
 		}
 
-		if app := appTarget(e, r.AppDir, args); app != "" {
-			apps = append(apps, app)
-		} else {
-			known = false
-		}
+		known = known && t.Exact
 	}
 
 	return apps, known
 }
 
-// appTarget is where an app stanza puts its bundle: ["Zed.app"] goes
-// into the application folder under its own name, ["Zed.app",
-// {"target": "Zed Preview.app"}] under the target's.
+// appTarget is where an app stanza puts its bundle, or nothing.
 func appTarget(e env.Env, appdir string, args json.RawMessage) string {
+	path, _ := target(e, appdir, args)
+
+	return path
+}
+
+// target is where an app stanza puts its bundle: ["Zed.app"] goes into
+// the application folder under its own name, ["Zed.app", {"target":
+// "Zed Preview.app"}] under the target's. Something after the name that
+// is not an object of options, or a target that is not a name, is
+// passed over, and the stanza is not exact. A stanza without a name, a
+// name that does not end in .app and a path through ".." (as a whole
+// element: "0 A.D..app" is a name) place nothing.
+func target(e env.Env, appdir string, args json.RawMessage) (string, bool) {
 	var list []json.RawMessage
 	if json.Unmarshal(args, &list) != nil || len(list) == 0 {
-		return ""
+		return "", false
 	}
 
 	var source string
 	if json.Unmarshal(list[0], &source) != nil || source == "" {
-		return ""
+		return "", false
 	}
 
 	name := filepath.Base(source)
+	exact := true
 
 	for _, extra := range list[1:] {
-		var opts struct {
-			Target string `json:"target"`
+		var opts map[string]json.RawMessage
+		if json.Unmarshal(extra, &opts) != nil {
+			exact = false
+
+			continue
 		}
 
-		if json.Unmarshal(extra, &opts) == nil && opts.Target != "" {
-			name = opts.Target
+		if raw, ok := opts["target"]; ok {
+			if t := textOf(raw); t != "" {
+				name = t
+			} else {
+				exact = false
+			}
 		}
 	}
 
@@ -373,22 +623,47 @@ func appTarget(e env.Env, appdir string, args json.RawMessage) string {
 		path = filepath.Join(appdir, name)
 	}
 
-	if !strings.EqualFold(filepath.Ext(path), appSuffix) || strings.Contains(name, "..") {
+	if !strings.EqualFold(filepath.Ext(path), appSuffix) || slices.Contains(strings.Split(source+"/"+name, "/"), "..") {
+		return "", false
+	}
+
+	return path, exact
+}
+
+// readObject reads a regular file of Homebrew, within the limit, as a
+// JSON object whose keys are taken as they are written.
+func readObject(path string) (map[string]json.RawMessage, bool) {
+	data, err := plist.ReadRegular(path, maxFile)
+	if err != nil {
+		return nil, false
+	}
+
+	var object map[string]json.RawMessage
+
+	return object, json.Unmarshal(data, &object) == nil && object != nil
+}
+
+// decodes reports whether a value, when there is one, decodes into v.
+// No value decodes into anything.
+func decodes(raw json.RawMessage, v any) bool {
+	return raw == nil || json.Unmarshal(raw, v) == nil
+}
+
+// isTrue reports whether a value is the JSON true.
+func isTrue(raw json.RawMessage) bool {
+	var b bool
+
+	return json.Unmarshal(raw, &b) == nil && b
+}
+
+// textOf is the string a value holds, or nothing.
+func textOf(raw json.RawMessage) string {
+	var str string
+	if json.Unmarshal(raw, &str) != nil {
 		return ""
 	}
 
-	return path
-}
-
-// readJSON decodes a regular file of Homebrew, within the limit. It
-// reports false for anything else.
-func readJSON(path string, v any) bool {
-	data, err := plist.ReadRegular(path, maxFile)
-	if err != nil {
-		return false
-	}
-
-	return json.Unmarshal(data, v) == nil
+	return str
 }
 
 // Printable is a text from Homebrew's files as broom keeps it: every
