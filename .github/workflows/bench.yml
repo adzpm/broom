@@ -1,0 +1,63 @@
+name: bench
+
+# TEMPORARY probe while the benchmark is written: learns what a hosted
+# runner gives (disk, cores, Mole's behaviour without a terminal).
+on:
+  push:
+    branches: [ adzpm/benchmarks-vs-mole-macos ]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - name: Probe
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+          HOMEBREW_NO_ANALYTICS: "1"
+          HOMEBREW_NO_ENV_HINTS: "1"
+        run: |
+          set -x
+          sw_vers; uname -m; sysctl -n hw.ncpu hw.memsize machdep.cpu.brand_string; echo "$ImageOS $ImageVersion"
+          df -h / /System/Volumes/Data
+          ls -la /Applications | head -40; touch /Applications/probe-x && echo apps-writable && rm /Applications/probe-x
+          ls ~ ~/Library ~/Library/Caches | head -80
+          du -sh ~/Library/Caches ~/Library/Application\ Support ~/Library/Logs 2>/dev/null
+          time brew install mole hyperfine
+          brew info mole | head -5; mo --version; hyperfine --version
+          du -sh "$(brew --prefix mole)" "$(brew --cellar mole)"; find "$(brew --cellar mole)" -type f | wc -l
+          time brew install --cask adzpm/tap/broom
+          broom --version; ls -la "$(command -v broom)"; du -sh "$(brew --prefix)/Caskroom/broom"
+          mkdir -p "$RUNNER_TEMP/nosudo"; printf '#!/bin/sh\nexit 1\n' > "$RUNNER_TEMP/nosudo/sudo"; chmod +x "$RUNNER_TEMP/nosudo/sudo"
+          time (PATH="$RUNNER_TEMP/nosudo:$PATH" mo clean --dry-run > "$RUNNER_TEMP/mo-clean-user.txt" 2>&1); echo rc=$?
+          cat "$RUNNER_TEMP/mo-clean-user.txt" | tail -80
+          cp ~/.config/mole/clean-list.txt "$RUNNER_TEMP/clean-list-user.txt"; head -60 "$RUNNER_TEMP/clean-list-user.txt"
+          time (mo clean --dry-run > "$RUNNER_TEMP/mo-clean-sudo.txt" 2>&1); echo rc=$?
+          tail -60 "$RUNNER_TEMP/mo-clean-sudo.txt"; wc -l ~/.config/mole/clean-list.txt
+          grep -c . ~/.config/mole/clean-list.txt; grep "===" ~/.config/mole/clean-list.txt
+          time (broom scan --json > "$RUNNER_TEMP/broom-junk.json"); echo rc=$?; head -c 3000 "$RUNNER_TEMP/broom-junk.json"
+          time (broom scan > /dev/null)
+          mkdir -p ~/Projects/demo/node_modules/x && echo '{}' > ~/Projects/demo/package.json && echo 1 > ~/Projects/demo/node_modules/x/a.js
+          touch -t 202501010000 ~/Projects/demo/node_modules/x/a.js ~/Projects/demo/node_modules/x ~/Projects/demo/node_modules
+          time (mo purge --dry-run 2>&1 | tail -30)
+          time (broom scan --module artifacts 2>&1 | tail -20)
+          time (mo analyze --json ~ > "$RUNNER_TEMP/mo-analyze.json"); head -c 2000 "$RUNNER_TEMP/mo-analyze.json"
+          time (mo analyze --json ~ > /dev/null)
+          ls -la ~/.cache/mole || true; du -sh ~/.cache/mole || true
+          time (broom scan --module diskusage --json --path ~ > "$RUNNER_TEMP/broom-du.json"); head -c 2000 "$RUNNER_TEMP/broom-du.json"
+          time (mo uninstall --list > "$RUNNER_TEMP/mo-apps.json"); head -c 1500 "$RUNNER_TEMP/mo-apps.json"
+          time (broom scan --module uninstall --json > "$RUNNER_TEMP/broom-un.json"); head -c 1500 "$RUNNER_TEMP/broom-un.json"
+          time (mo installer --dry-run 2>&1 | tail -20)
+          /usr/bin/time -l broom scan --module diskusage --json --path ~ 2>&1 >/dev/null | egrep "real|maximum resident"
+          /usr/bin/time -l mo analyze --json ~ 2>&1 >/dev/null | egrep "real|maximum resident"
+          ls ~/.config/mole ~/Library/Logs/mole || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: probe
+          path: ${{ runner.temp }}/*.t*
+          retention-days: 3
