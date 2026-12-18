@@ -47,6 +47,11 @@ type Item struct {
 	// AgeMin and AgeMax are the ages of its files in days.
 	AgeMin int `json:"age_min_days"`
 	AgeMax int `json:"age_max_days"`
+	// Before: the files the item's folder held before it was written (the
+	// runner has some of these folders already: Homebrew's downloads, pip's
+	// cache). They are not the benchmark's and are left out of what a tool
+	// is said to have found of the item. Paths relative to Path.
+	Before []string `json:"before,omitempty"`
 }
 
 // Manifest is what home wrote.
@@ -130,8 +135,10 @@ func writeHome(home, apps string, seed uint64, scale, count float64, now time.Ti
 		}
 
 		path := expand(s.path, home, apps)
-		if _, err := os.Lstat(path); err == nil {
-			return nil, fmt.Errorf("%w: %s", errExists, path)
+
+		before, err := existing(path)
+		if err != nil {
+			return nil, err
 		}
 
 		r := rand.New(rand.NewPCG(seed, uint64(i)+1))
@@ -141,6 +148,7 @@ func writeHome(home, apps string, seed uint64, scale, count float64, now time.Ti
 			return nil, err
 		}
 
+		item.Before = before
 		m.Items = append(m.Items, item)
 		m.Files += item.Files
 		m.Bytes += item.Bytes
@@ -158,6 +166,35 @@ func writeHome(home, apps string, seed uint64, scale, count float64, now time.Ti
 	}
 
 	return m, nil
+}
+
+// existing lists the files below a folder that is there already. A file
+// in the place of an item is refused: the data adds to folders, and never
+// writes over a file (each of its files is created exclusively).
+func existing(path string) ([]string, error) {
+	info, err := os.Lstat(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	} else if err != nil {
+		return nil, err
+	}
+
+	if !info.IsDir() {
+		return nil, fmt.Errorf("%w: %s", errExists, path)
+	}
+
+	var files []string
+
+	err = filepath.WalkDir(path, func(p string, d fs.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			rel, _ := filepath.Rel(path, p)
+			files = append(files, rel)
+		}
+
+		return err
+	})
+
+	return files, err
 }
 
 func expand(p, home, apps string) string {

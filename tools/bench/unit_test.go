@@ -104,7 +104,7 @@ func TestWriteHomeSmall(t *testing.T) {
 	assert.WithinDuration(t, day.Add(-500*24*time.Hour), info.ModTime(), 25*time.Hour)
 
 	_, err = writeHome(home, apps, DefaultSeed, 0.0005, 0.002, time.Now(), false)
-	require.Error(t, err, "the second time, the items are there and it refuses")
+	require.ErrorIs(t, err, fs.ErrExist, "the second time, its files are there and it writes over none")
 }
 
 func TestMoleLines(t *testing.T) {

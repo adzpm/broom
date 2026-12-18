@@ -19,8 +19,8 @@
 # BENCH_ROUNDS_WARM, BENCH_ROUNDS_COLD (see below). Results go to
 # $BENCH_OUT, by default $RUNNER_TEMP/broom-bench.
 #
-# Every path it writes or removes is one of its own: the items of the
-# manifest (refused if any is there already), its work folder in
+# Every path it writes or removes is one of its own: the files of the
+# manifest (each created new, never over a file that is there), its work folder in
 # $RUNNER_TEMP, broom's configuration file (absent on a fresh runner), one
 # file of the freshness check, and Mole's own cache folder ~/.cache/mole,
 # emptied before a cold run so that the run is Mole's first look.

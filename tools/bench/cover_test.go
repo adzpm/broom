@@ -407,6 +407,11 @@ func cover(m *Manifest, listings []*Listing) (*Coverage, error) {
 func coverItem(it Item, listings []*Listing, seen map[[2]uint64]bool) (ItemCoverage, error) {
 	ic := ItemCoverage{Item: it, Covered: map[string]int64{}, Entries: map[string]int{}}
 
+	before := map[string]bool{}
+	for _, b := range it.Before {
+		before[b] = true
+	}
+
 	err := filepath.WalkDir(it.Path, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -414,6 +419,10 @@ func coverItem(it Item, listings []*Listing, seen map[[2]uint64]bool) (ItemCover
 
 		if d.IsDir() && d.Name() == ".git" {
 			return filepath.SkipDir
+		}
+
+		if rel, _ := filepath.Rel(it.Path, p); before[rel] {
+			return nil
 		}
 
 		info, err := d.Info()

@@ -131,8 +131,11 @@ A developer's Mac after a year, written by `tools/bench`
 [`tools/bench/table_test.go`](../tools/bench/table_test.go),
 deterministically from the seed **20270112**: the same names, sizes,
 contents and dates on every runner. It goes into the runner's real home
-folder (`/Users/runner`) and `/Applications`, where both tools look; the
-script refuses to write an item that is there already. File contents are
+folder (`/Users/runner`) and `/Applications`, where both tools look. Every
+file is created new and none is written over; where the runner has a
+folder of the table already (Homebrew's downloads after installing Mole,
+pip's cache, the crash reports), its files are recorded and left out of
+what a tool is said to have found of the data. File contents are
 random bytes (a 64 MB pool from ChaCha8 with the seed, a different stretch
 and header for every file), so that no two files are equal unless the
 table makes a copy. Each file's modification time is set to an age drawn
@@ -254,7 +257,7 @@ each runner:
 
 It refuses to run anywhere but on a GitHub-hosted macOS runner (the guard
 of `scripts/e2e.sh`), and every path it writes or removes is one of its
-own: the items of the data, its work folder, broom's configuration file
+own: the files of the data, its work folder, broom's configuration file
 (absent on a runner), the file of the freshness check, and Mole's cache
 folder, emptied before a cold run.
 
