@@ -17,7 +17,7 @@ Only commands that do the same work, on the same tree, in the same job.
 |---|---|---|---|
 | Junk: what can be cleaned from caches, logs and the Trash | `broom scan --json` | `mo clean --dry-run` | Both list what their junk cleanup would take, with a size for each entry, and change nothing. The scopes differ, and the comparison says how: Mole's dry run also looks for what removed applications left (broom does that in its uninstall module), checks for large files and project folders to hint at, and asks developer tools such as `npm` and `brew` about their caches; broom's scan also lists browser history, cookies and sessions (never selected for you). Mole's `--debug` prints the time of each of its steps, so the share of the steps broom has no counterpart for is shown next to the total. |
 | Project build folders (`node_modules`, `target`, `.venv`...) | `broom scan --module artifacts --json`, searching `~/Projects` | `mo purge --dry-run` | Both find and size the dependency and build folders of projects. Mole searches a fixed list of folders (`~/Projects`, `~/dev`, `~/Code` and others; on the runner only `~/Projects` exists); broom searches the whole home folder unless told otherwise. broom is told `~/Projects` in its configuration, so both walk the same tree; broom at its default (the whole home) is timed as well, as `broom-home`. Without a terminal, Mole's dry run lists only the folders not changed in the last 7 days; it measures all of them first. |
-| Disk usage of the home folder | `broom scan --module diskusage --json --path ~` | `mo analyze --json ~` | Both measure every file below the home folder and give the size of each folder in it. broom also asks macOS for the volume's free and purgeable space and its snapshots. Mole keeps the measurement of each folder in a cache (`~/.cache/mole`) for 7 days and reuses it while the folder's own modification time is unchanged; broom keeps none. Both are timed with Mole's cache emptied before every run (`walk`: what each takes to measure) and with the cache Mole's previous run left (`warm`: what a second look costs a user). |
+| Disk usage of the home folder | `broom scan --module diskusage --json --path ~` | `mo analyze --json ~` | Both measure every file below the home folder and give the size of each folder in it. broom also asks macOS for the volume's free and purgeable space and its snapshots. Mole keeps the measurement of each folder in a cache (`~/.cache/mole`) for 7 days and reuses it while the folder's own modification time is unchanged; broom keeps none. Both are timed on a **first look**, Mole's cache emptied before every run (mode `walk`: what each takes to measure), and on a **repeat look**, with the cache Mole's previous run left (mode `warm`), where broom walks again. |
 
 Each pair is timed **cold** and **warm**:
 
@@ -27,8 +27,9 @@ Each pair is timed **cold** and **warm**:
 - **warm**: each command runs once untimed, then every run follows the one
   before it with nothing emptied: the tree is in memory, and Mole's cache
   holds what its previous run left.
-- **walk** (disk usage only): the file system cache stays warm, Mole's cache
-  is removed before each of its runs.
+- **walk** (disk usage only), the *first look*: the file system cache stays
+  warm, Mole's cache is removed before each of its runs. For disk usage,
+  `warm` is the *repeat look*.
 
 Mole has administrator rights for part of its junk cleanup: system caches,
 logs and more, in `clean_deep_system` and the other steps of its *System*
@@ -73,16 +74,32 @@ units with one or two decimals; broom counts allocated blocks).
   command and all it ran, and its peak resident memory, as hyperfine 2
   records them for each run, next to every timing.
 
-### Freshness
+### Freshness, the other half of a repeat look
 
-Because Mole reuses its measurement of a folder while that folder's own
-modification time is unchanged, a file added deeper down is seen only when
-a folder on the way up changes, or after 7 days
-([cache.go](https://github.com/tw93/Mole/blob/V1.76.0/cmd/analyze/cache.go#L629-L664),
-[TTL](https://github.com/tw93/Mole/blob/V1.76.0/cmd/analyze/constants.go#L18)).
-After the warm disk-usage rounds the script writes a file of 1 GiB two
-folders deep in `~/Documents/Work` and records what each tool then says
-`~/Documents` holds, before and after.
+Mole keeps what `mo analyze` measured of each folder in `~/.cache/mole`
+and uses it again for 7 days, as long as that folder's own modification
+time and identity are unchanged
+([loadCacheFromDisk](https://github.com/tw93/Mole/blob/V1.76.0/cmd/analyze/cache.go#L629-L664),
+[7 days](https://github.com/tw93/Mole/blob/V1.76.0/cmd/analyze/constants.go#L18));
+a folder's modification time changes when an entry is added, removed or
+renamed in it, not below it. On its screen, `r` measures the folder shown
+again with its cache dropped for it and everything below
+([update.go](https://github.com/tw93/Mole/blob/V1.76.0/cmd/analyze/update.go#L830-L864)).
+broom keeps nothing between runs and walks again every time. So next to
+the timing of a repeat look stands what it returns: after the warm
+disk-usage rounds the script writes a file of 1 GiB into an existing folder
+two levels below `~/Documents/Work` and records what each tool says
+`~/Documents` holds, before and after. By hand:
+
+```sh
+mo analyze --json ~ >/dev/null              # a first look fills Mole's cache
+d=$(find ~/Documents/Work -mindepth 2 -maxdepth 2 -type d | sort | head -1)
+mo analyze --json ~ | jq '.entries[] | select(.name == "Documents") | .size'
+dd if=/dev/urandom of="$d/bench-freshness.bin" bs=1048576 count=1024
+mo analyze --json ~ | jq '.entries[] | select(.name == "Documents") | .size'
+broom scan --module diskusage --json --path ~ | jq '.tree.children[] | select(.name == "Documents") | .size'
+rm "$d/bench-freshness.bin"
+```
 
 ### What is not compared, and why
 
