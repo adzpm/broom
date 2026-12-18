@@ -583,10 +583,9 @@ func (f *Flow) warnings(c confirmation) []string {
 }
 
 // AlongLines say what goes with the items besides what their lines
-// name, before anything goes: the images without a name an image of
-// Docker's classic store is built on, which Docker removes with it when
-// no other image uses them, and the pair of a simulator device, which
-// simctl drops and broom undo does not bring back.
+// name, before anything goes: the pair of a simulator device, which
+// simctl drops and broom undo does not bring back. (An image of Docker
+// goes alone: broom removes it with noprune, see docker.RemoveRequest.)
 func AlongLines(items []safedelete.Item) []string {
 	counts := make(map[core.Along]int)
 
@@ -597,10 +596,6 @@ func AlongLines(items []safedelete.Item) []string {
 	}
 
 	var lines []string
-
-	if n := counts[core.AlongParents]; n > 0 {
-		lines = append(lines, i18n.N("flow.along.parents", n))
-	}
 
 	if n := counts[core.AlongPair]; n > 0 {
 		lines = append(lines, i18n.N("flow.along.pair", n))

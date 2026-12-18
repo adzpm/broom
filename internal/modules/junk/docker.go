@@ -86,8 +86,8 @@ func (b *builder) docker() {
 	}
 
 	b.add(byCommand(safe(ruleDockerDangling, "Dangling Docker images", catDev,
-		"Images without a name that no container uses, left behind when a newer build took their name. "+
-			"Nothing refers to them."), images))
+		"Images without a name that no container uses and no other image is built on: left behind when a "+
+			"newer build took their name, or when the image built on them went. Nothing refers to them."), images))
 
 	unused := caution(ruleDockerImages, "Unused Docker images", catDev,
 		"Images no container uses, running or stopped.",
@@ -488,7 +488,7 @@ func imageFinding(img docker.Image, enabled func(string) bool) (core.Finding, bo
 	}
 
 	if img.Parent != "" {
-		f.Along = core.AlongParents
+		f.Note = noteParent
 	}
 
 	switch {
@@ -511,6 +511,14 @@ func imageFinding(img docker.Image, enabled func(string) bool) (core.Finding, bo
 
 	return f, true
 }
+
+// noteParent is the note of an image built on another, as the legacy
+// builder and a commit make them: broom removes it alone (noprune), and
+// on the containerd store the size Docker gives it counts layers of the
+// image it is built on, which stay (tried on Docker Engine 28.0.4).
+const noteParent = "It is built on another image, which stays when it goes; one without a name is then " +
+	"listed as a dangling image. On Docker's containerd image store its size can count layers of the " +
+	"image it is built on, so less may be freed."
 
 // listedFinding is a finding of a rule that only lists, with the
 // command that removes it, for the user to run.

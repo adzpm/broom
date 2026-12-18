@@ -697,6 +697,7 @@ partly_read = "Sebagian item ini tidak dapat dibaca; ukurannya adalah batas bawa
 macos_service = "Layanan macOS menyimpan cache ini dan selalu berjalan. Tidak dipilihkan untuk Anda."
 held = "Sebuah folder di sini milik pengguna lain (root, jika dibuat oleh perintah yang dijalankan dengan sudo), jadi broom tidak dapat menghapus isinya. Tidak dipilihkan untuk Anda."
 locked = "Item ini, atau sesuatu di dalamnya, terkunci (Finder: Dapatkan Info, Dikunci), jadi broom tidak dapat menghapusnya utuh: broom tidak membuka kunci yang Anda pasang. Tidak dipilihkan untuk Anda."
+docker_parent = "Image ini dibangun di atas image lain, yang tetap ada saat ini dihapus; image tanpa nama lalu tampil sebagai image yatim. Di penyimpanan image containerd milik Docker, ukurannya bisa menghitung lapisan image yang menjadi dasarnya, jadi yang dibebaskan bisa lebih sedikit."
 maybe_running = "aplikasi yang mungkin sedang berjalan"
 no_process_list = "Daftar aplikasi yang berjalan tidak tersedia, jadi item ini tidak dipilihkan untuk Anda."
 unattributed = "Folder ini tidak dinamai menurut aplikasi, jadi broom tidak dapat memastikan isinya hanya cache. Periksa dulu apa itu sebelum memilihnya."
@@ -1800,16 +1801,15 @@ print_the_version = "cetak versi"
 help_command = "Menampilkan daftar perintah atau bantuan untuk satu perintah"
 remove_this_local_time_machine_snapshot = "hapus permanen snapshot lokal Time Machine ini, menurut tanggalnya seperti yang ditampilkan broom scan --module diskusage (2026-12-17-174129); ulangi untuk beberapa, semua atau tidak sama sekali (hanya --module diskusage)"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.other = "{count} image Docker dibangun di atas image tanpa nama: Docker ikut menghapus yang tidak dipakai image lain, dan daftar tidak menyebutnya."
 pair.other = "{count} perangkat simulator dipasangkan dengan perangkat lain (jam dengan ponsel): simctl melepas pasangannya saat melupakan perangkat, dan broom undo mengembalikan perangkat tanpa pasangannya."
 maybe_pair.other = "{count} perangkat simulator mungkin dipasangkan dengan perangkat lain (broom tidak dapat membaca pasangannya): simctl akan melepas pasangannya, dan broom undo tidak mengembalikannya."
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 fate = "dihapus oleh programnya sendiri"
 confirm = "Dihapus oleh programnya"
@@ -1846,7 +1846,7 @@ back.other = "{count} perangkat simulator kembali ke foldernya. Xcode dan simctl
 docker_build_cache = "Cache build Docker"
 docker_build_cache_description = "Catatan cache build daemon Docker di Mac ini yang kini tidak dipakai build mana pun dan tidak dibagi image mana pun, disebut dengan ID-nya. Build berikutnya membuatnya lagi."
 dangling_images = "Image Docker yatim"
-dangling_images_description = "Image tanpa nama yang tidak dipakai kontainer mana pun, tertinggal saat build yang lebih baru mengambil namanya. Tidak ada yang merujuk ke sana."
+dangling_images_description = "Image tanpa nama yang tidak dipakai kontainer mana pun dan tidak menjadi dasar image lain: tertinggal saat build yang lebih baru mengambil namanya, atau saat image yang dibangun di atasnya pergi. Tidak ada yang merujuk ke sana."
 unused_images = "Image Docker yang tak dipakai"
 unused_images_description = "Image yang tidak dipakai kontainer mana pun, yang berjalan maupun yang berhenti."
 unused_images_caution = "Docker mengunduh atau membangun image lagi saat diperlukan, yang memakan waktu dan butuh koneksi jaringan. Image Docker tidak masuk ke Tong Sampah: broom undo tidak dapat mengembalikannya."

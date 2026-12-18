@@ -101,10 +101,6 @@ func AccessHint(err error) string {
 type Along string
 
 const (
-	// AlongParents is an image of Docker's classic store built on images
-	// without a name. Docker's unforced removal takes those no other
-	// image uses along with it.
-	AlongParents Along = "parents"
 	// AlongPair is a simulator device paired with another (a watch with
 	// a phone). simctl drops the pair when it forgets the device, and
 	// broom undo brings the device back without it.

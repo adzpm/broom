@@ -733,6 +733,7 @@ partly_read = "Az elem egy része nem olvasható; a mérete alsó határ. {hint}
 macos_service = "Ezt a gyorsítótárat egy macOS-szolgáltatás tartja, és mindig fut. Nincs Ön helyett kijelölve."
 held = "Itt egy mappa egy másik felhasználóé (a rooté, ha sudóval futtatott parancs hozta létre), ezért a broom nem tudja eltávolítani, ami benne van. Nincs Ön helyett kijelölve."
 locked = "Ez vagy valami benne zárolt (Finder: Infó megjelenítése, Zárolt), ezért a broom nem tudja egészben eltávolítani: nem oldja fel, amit Ön zárolt. Nincs Ön helyett kijelölve."
+docker_parent = "Egy másik image-re épül, amely megmarad, amikor ez megy; egy név nélküli ezután árva image-ként jelenik meg. A Docker containerd image-tárában a mérete tartalmazhatja annak az image-nek a rétegeit, amelyre épül, így kevesebb szabadulhat fel."
 maybe_running = "egy alkalmazás, amely futhat"
 no_process_list = "A futó alkalmazások listája nem érhető el, ezért ez az elem nincs Ön helyett kijelölve."
 unattributed = "Ez a mappa nem egy alkalmazásról kapta a nevét, ezért a broom nem tudja, hogy csak gyorsítótárat tartalmaz-e. Kijelölés előtt nézze meg, mi ez."
@@ -1930,19 +1931,17 @@ print_the_version = "kiírja a verziót"
 help_command = "Megjeleníti a parancsok listáját vagy egy parancs súgóját"
 remove_this_local_time_machine_snapshot = "e helyi Time Machine-pillanatkép végleges törlése a dátuma alapján, ahogy a broom scan --module diskusage mutatja (2026-12-17-174129); többhöz ismételje, mind vagy egyik sem (csak --module diskusage)"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.one = "{count} Docker-image név nélküli image-ekre épül: amelyeket más image nem használ, azokat a Docker vele együtt eltávolítja, és a lista nem nevezi meg őket."
-parents.other = "{count} Docker-image név nélküli image-ekre épül: amelyeket más image nem használ, azokat a Docker velük együtt eltávolítja, és a lista nem nevezi meg őket."
 pair.one = "{count} szimulátoreszköz párban van egy másikkal (egy óra egy telefonnal): a simctl megszünteti a párt, amikor elfelejti az eszközt, a broom undo pedig pár nélkül hozza vissza az eszközt."
 pair.other = "{count} szimulátoreszköz párban van másokkal (egy óra egy telefonnal): a simctl megszünteti a párokat, amikor elfelejti az eszközöket, a broom undo pedig párok nélkül hozza vissza az eszközöket."
 maybe_pair.one = "{count} szimulátoreszköz talán párban van egy másikkal (a broom nem tudta beolvasni a párokat): a simctl megszüntetné a párt, és a broom undo nem hozza vissza."
 maybe_pair.other = "{count} szimulátoreszköz talán párban van másokkal (a broom nem tudta beolvasni a párokat): a simctl megszüntetné a párokat, és a broom undo nem hozza vissza őket."
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 fate = "a saját programja törli"
 confirm = "A programjuk törli"
@@ -1986,7 +1985,7 @@ back.other = "{count} szimulátoreszköz visszakerült a mappájába. Az Xcode �
 docker_build_cache = "Docker build-gyorsítótár"
 docker_build_cache_description = "A Mac Docker-démonjának buildgyorsítótárából azok a rekordok, amelyeket most egyetlen build sem használ, és egyetlen image sem oszt meg, azonosítójuk szerint. A következő build újra létrehozza őket."
 dangling_images = "Árva Docker-image-ek"
-dangling_images_description = "Név nélküli image-ek, amelyeket egy konténer sem használ; akkor maradtak hátra, amikor egy újabb build elvette a nevüket. Semmi sem hivatkozik rájuk."
+dangling_images_description = "Név nélküli image-ek, amelyeket egy konténer sem használ, és amelyekre más image nem épül: akkor maradtak hátra, amikor egy újabb build elvette a nevüket, vagy amikor a rájuk épülő image elment. Semmi sem hivatkozik rájuk."
 unused_images = "Nem használt Docker-image-ek"
 unused_images_description = "Image-ek, amelyeket egy konténer sem használ, se futó, se leállított."
 unused_images_caution = "A Docker újra letölti vagy felépíti az image-et, amikor szükség van rá, ami időbe telik és hálózatot igényel. A Docker-image-ek nem kerülnek a Kukába: a broom undo nem tudja visszahozni őket."

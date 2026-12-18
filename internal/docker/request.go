@@ -273,8 +273,13 @@ func ImageRequest(socket, id string) Request {
 // RemoveRequest removes one image by its ID, or one reference of it (a
 // tag, or a reference by digest), never forced: Docker refuses an image
 // a container uses, or an image of several references named by its ID.
+// And never pruning (noprune=1): on the classic image store an unforced
+// removal would also take the untagged parent images nothing else uses,
+// which no line names. With noprune they stay, without a child and
+// without a name, and the next scan lists each as a dangling image.
 func RemoveRequest(socket, ref string) Request {
-	return Request{Socket: socket, Method: methodDelete, Path: "/images/" + ref, Version: APIVersion}
+	return Request{Socket: socket, Method: methodDelete, Path: "/images/" + ref, Version: APIVersion,
+		Query: url.Values{"noprune": {"1"}}}
 }
 
 // MaxPruned is how many records one prune names at most: the request

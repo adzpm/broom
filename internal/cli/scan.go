@@ -32,6 +32,10 @@ type findingJSON struct {
 	Stays string `json:"stays,omitempty"`
 	// Selected tells whether clean without --rule would take the finding.
 	Selected bool `json:"selected"`
+	// Along is what goes with the entry that its line does not name:
+	// "pair" (a simulator device paired with another), "maybe-pair"
+	// (one whose pairs could not be read); absent for nothing.
+	Along string `json:"along,omitempty"`
 	// Parts are what an entry another program keeps is made of, each
 	// named in its commands: the records of the build cache, the
 	// references of an image.
@@ -210,6 +214,7 @@ func (a *App) scanJSON(s session, findings []core.Finding, rules map[string]core
 			Module: f.Module, Rule: f.RuleID, Category: rules[f.RuleID].Category, Path: f.Path,
 			Size: f.Size, Files: f.Files, Risk: string(f.Risk), Disposal: string(f.Disposal),
 			Access: access, RunningApp: f.RunningApp, Note: f.Note, Stays: f.Stays, Selected: taken[f.Path],
+			Along: string(f.Along),
 			Parts: partsJSON(f),
 		})
 

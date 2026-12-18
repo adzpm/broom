@@ -337,3 +337,18 @@ func TestReadPairs(t *testing.T) {
 	_, known = ReadPairs(dir)
 	assert.False(t, known)
 }
+
+// Only a phone or a watch pairs; a device whose type device.plist does
+// not say may.
+func TestMayPair(t *testing.T) {
+	for typ, want := range map[string]bool{
+		"com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro":                 true,
+		"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-10-46mm":    true,
+		"com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3":           false,
+		"com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K": false,
+		"com.apple.CoreSimulator.SimDeviceType.Apple-Vision-Pro":              false,
+		"": true,
+	} {
+		assert.Equal(t, want, Device{Type: typ}.MayPair(), typ)
+	}
+}

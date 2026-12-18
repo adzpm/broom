@@ -735,6 +735,7 @@ partly_read = "Ein Teil dieses Objekts konnte nicht gelesen werden; seine Größ
 macos_service = "Ein macOS-Dienst hält diesen Cache und läuft immer. Er ist nicht vorgewählt."
 held = "Ein Ordner hier gehört einem anderen Benutzer (root, wenn ihn ein mit sudo ausgeführter Befehl angelegt hat), daher kann broom nicht entfernen, was darin liegt. Er ist nicht vorgewählt."
 locked = "Es oder etwas darin ist geschützt (Finder: Informationen, Geschützt), daher kann broom es nicht ganz entfernen: Es hebt nicht auf, was Sie geschützt haben. Es ist nicht vorgewählt."
+docker_parent = "Es baut auf einem anderen Image auf, das bleibt, wenn es geht; eines ohne Namen erscheint dann als verwaistes Image. Im containerd-Image-Speicher von Docker kann seine Größe Schichten des Images enthalten, auf dem es aufbaut, sodass weniger frei werden kann."
 maybe_running = "ein Programm, das vielleicht läuft"
 no_process_list = "Die Liste der laufenden Programme ist nicht verfügbar, darum ist dieses Objekt nicht vorgewählt."
 unattributed = "Dieser Ordner ist nicht nach einem Programm benannt, darum kann broom nicht sagen, ob er nur einen Cache enthält. Prüfen Sie, was es ist, bevor Sie es wählen."
@@ -1931,19 +1932,17 @@ print_the_version = "die Version ausgeben"
 help_command = "Zeigt eine Liste der Befehle oder die Hilfe zu einem Befehl"
 remove_this_local_time_machine_snapshot = "diesen lokalen Time-Machine-Schnappschuss endgültig entfernen, nach seinem Datum, wie broom scan --module diskusage es zeigt (2026-12-17-174129); für mehrere wiederholen, alle oder keiner (nur --module diskusage)"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.one = "{count} Docker-Image baut auf Images ohne Namen auf: Docker entfernt die, die kein anderes Image nutzt, mit ihm, und die Liste nennt sie nicht."
-parents.other = "{count} Docker-Images bauen auf Images ohne Namen auf: Docker entfernt die, die kein anderes Image nutzt, mit ihnen, und die Liste nennt sie nicht."
 pair.one = "{count} Simulatorgerät ist mit einem anderen gekoppelt (eine Uhr mit einem Telefon): simctl löst das Paar, wenn es das Gerät vergisst, und broom undo bringt das Gerät ohne das Paar zurück."
 pair.other = "{count} Simulatorgeräte sind mit anderen gekoppelt (eine Uhr mit einem Telefon): simctl löst die Paare, wenn es die Geräte vergisst, und broom undo bringt die Geräte ohne die Paare zurück."
 maybe_pair.one = "{count} Simulatorgerät ist vielleicht mit einem anderen gekoppelt (broom konnte die Paare nicht lesen): simctl würde das Paar lösen, und broom undo bringt es nicht zurück."
 maybe_pair.other = "{count} Simulatorgeräte sind vielleicht mit anderen gekoppelt (broom konnte die Paare nicht lesen): simctl würde die Paare lösen, und broom undo bringt sie nicht zurück."
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 fate = "von seinem Programm entfernt"
 confirm = "Von ihrem Programm entfernt"
@@ -1987,7 +1986,7 @@ back.other = "{count} Simulatorgeräte sind wieder in ihren Ordnern. Xcode und s
 docker_build_cache = "Docker-Build-Cache"
 docker_build_cache_description = "Einträge des Build-Caches des Docker-Daemons dieses Macs, die kein Build gerade nutzt und kein Image teilt, nach ihren IDs benannt. Der nächste Build erzeugt sie wieder."
 dangling_images = "Verwaiste Docker-Images"
-dangling_images_description = "Images ohne Namen, die kein Container nutzt; sie blieben zurück, als ein neuerer Build ihren Namen übernahm. Nichts verweist auf sie."
+dangling_images_description = "Images ohne Namen, die kein Container nutzt und auf denen kein anderes Image aufbaut; sie blieben zurück, als ein neuerer Build ihren Namen übernahm oder das Image ging, das auf ihnen aufbaute. Nichts verweist auf sie."
 unused_images = "Ungenutzte Docker-Images"
 unused_images_description = "Images, die kein Container nutzt, weder ein laufender noch ein gestoppter."
 unused_images_caution = "Docker lädt oder baut ein Image erneut, wenn es gebraucht wird, was Zeit und eine Netzwerkverbindung kostet. Docker-Images kommen nicht in den Papierkorb: broom undo kann sie nicht zurückholen."

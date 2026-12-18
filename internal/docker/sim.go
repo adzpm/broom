@@ -54,8 +54,8 @@ type SimImage struct {
 	Created string `json:"created"`
 	// Dangling is an image without a tag that no image is built on.
 	Dangling bool `json:"dangling,omitempty"`
-	// Parent is the image it is built on, as the classic image store
-	// names one for an image built on the Mac; "" otherwise.
+	// Parent is the image it is built on, as an image the legacy
+	// builder made names one; "" otherwise.
 	Parent string `json:"parent,omitempty"`
 }
 

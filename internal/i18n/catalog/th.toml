@@ -697,6 +697,7 @@ partly_read = "อ่านบางส่วนของรายการน�
 macos_service = "บริการของ macOS เก็บแคชนี้ไว้และทำงานอยู่ตลอด จึงไม่ได้เลือกให้"
 held = "โฟลเดอร์ในนี้เป็นของผู้ใช้อื่น (root หากคำสั่งที่รันด้วย sudo สร้างขึ้น) broom จึงลบสิ่งที่อยู่ข้างในไม่ได้ จึงไม่ได้เลือกให้"
 locked = "รายการนี้หรือบางอย่างข้างในถูกล็อกไว้ (Finder: ขอรายละเอียด, ล็อค) broom จึงลบทั้งหมดไม่ได้ เพราะไม่ปลดล็อกสิ่งที่คุณล็อกไว้ จึงไม่ได้เลือกให้"
+docker_parent = "อิมเมจนี้สร้างอยู่บนอิมเมจอื่น ซึ่งจะยังอยู่เมื่ออิมเมจนี้ถูกลบ อิมเมจที่ไม่มีชื่อจะแสดงเป็นอิมเมจที่ไร้ชื่อหลังจากนั้น ในที่เก็บอิมเมจ containerd ของ Docker ขนาดของอิมเมจนี้อาจนับรวมเลเยอร์ของอิมเมจฐาน จึงอาจได้พื้นที่คืนน้อยกว่านั้น"
 maybe_running = "แอปที่อาจกำลังทำงานอยู่"
 no_process_list = "ไม่มีรายการแอปที่กำลังทำงาน จึงไม่ได้เลือกรายการนี้ให้"
 unattributed = "โฟลเดอร์นี้ไม่ได้ตั้งชื่อตามแอป broom จึงบอกไม่ได้ว่ามีแต่แคชหรือไม่ ตรวจสอบก่อนว่าคืออะไรแล้วค่อยเลือก"
@@ -1800,16 +1801,15 @@ print_the_version = "พิมพ์เวอร์ชัน"
 help_command = "แสดงรายการคำสั่งหรือวิธีใช้ของคำสั่งหนึ่ง"
 remove_this_local_time_machine_snapshot = "ลบสแนปช็อตในเครื่องของ Time Machine นี้ถาวร ตามวันที่ที่ broom scan --module diskusage แสดง (2026-12-17-174129) ระบุซ้ำได้หลายรายการ ลบทั้งหมดหรือไม่ลบเลย (เฉพาะ --module diskusage)"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.other = "อิมเมจ Docker {count} รายการสร้างอยู่บนอิมเมจที่ไม่มีชื่อ: Docker จะลบอิมเมจเหล่านั้นที่ไม่มีอิมเมจอื่นใช้ไปพร้อมกัน และรายการไม่ได้ระบุชื่อไว้"
 pair.other = "อุปกรณ์เครื่องจำลอง {count} เครื่องจับคู่กับอุปกรณ์อื่นอยู่ (นาฬิกากับโทรศัพท์): simctl จะยกเลิกการจับคู่เมื่อลืมอุปกรณ์ และ broom undo จะคืนอุปกรณ์มาโดยไม่มีการจับคู่"
 maybe_pair.other = "อุปกรณ์เครื่องจำลอง {count} เครื่องอาจจับคู่กับอุปกรณ์อื่นอยู่ (broom อ่านการจับคู่ไม่ได้): simctl จะยกเลิกการจับคู่ และ broom undo จะไม่คืนให้"
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 fate = "โปรแกรมของมันเองเป็นผู้ลบ"
 confirm = "โปรแกรมของมันลบ"
@@ -1846,7 +1846,7 @@ back.other = "อุปกรณ์เครื่องจำลอง {count} 
 docker_build_cache = "แคชบิลด์ของ Docker"
 docker_build_cache_description = "ระเบียนในแคชบิลด์ของ Docker daemon บน Mac เครื่องนี้ที่ตอนนี้ไม่มีบิลด์ใดใช้และไม่มีอิมเมจใดแชร์ เรียกตาม ID บิลด์ถัดไปจะสร้างขึ้นใหม่"
 dangling_images = "อิมเมจ Docker ที่ไร้ชื่อ"
-dangling_images_description = "อิมเมจที่ไม่มีชื่อและไม่มีคอนเทนเนอร์ใดใช้ เหลือค้างเมื่อการบิลด์ที่ใหม่กว่าเอาชื่อไป ไม่มีสิ่งใดอ้างถึง"
+dangling_images_description = "อิมเมจที่ไม่มีชื่อ ไม่มีคอนเทนเนอร์ใดใช้ และไม่มีอิมเมจอื่นสร้างอยู่บน เหลือค้างเมื่อการบิลด์ที่ใหม่กว่าเอาชื่อไป หรือเมื่ออิมเมจที่สร้างอยู่บนมันถูกลบไป ไม่มีสิ่งใดอ้างถึง"
 unused_images = "อิมเมจ Docker ที่ไม่ได้ใช้"
 unused_images_description = "อิมเมจที่ไม่มีคอนเทนเนอร์ใดใช้ ทั้งที่ทำงานอยู่และที่หยุดแล้ว"
 unused_images_caution = "Docker จะดาวน์โหลดหรือบิลด์อิมเมจใหม่เมื่อต้องใช้ ซึ่งใช้เวลาและต้องต่อเครือข่าย อิมเมจ Docker ไม่ไปที่ถังขยะ: broom undo นำกลับมาไม่ได้"

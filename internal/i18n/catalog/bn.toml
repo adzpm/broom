@@ -733,6 +733,7 @@ partly_read = "এই আইটেমের একটি অংশ পড়া 
 macos_service = "একটি macOS পরিষেবা এই ক্যাশ রাখে এবং সব সময় চলে। আপনার হয়ে এটি বাছা হয়নি।"
 held = "এখানে একটি ফোল্ডারের মালিক অন্য ব্যবহারকারী (sudo দিয়ে চালানো কোনো কমান্ড সেটি বানালে root), তাই সেই ফোল্ডারে যা আছে broom তা সরাতে পারে না। আপনার হয়ে এটি বাছা হয়নি।"
 locked = "এটি বা এর ভেতরের কিছু লক করা আছে (Finder: তথ্য নিন, লক করা), তাই broom এটি পুরোটা সরাতে পারে না: আপনি যা লক করেছেন broom তা খোলে না। আপনার হয়ে এটি বাছা হয়নি।"
+docker_parent = "এটি অন্য একটি ইমেজের ওপর তৈরি, এটি গেলেও সেটি থেকে যায়; নামহীন হলে সেটি তখন ঝুলে থাকা ইমেজ হিসেবে তালিকায় আসে। Docker-এর containerd ইমেজ স্টোরে এর আকারে সেই ইমেজের স্তরও গোনা হতে পারে, তাই কম জায়গা খালি হতে পারে।"
 maybe_running = "একটি অ্যাপ্লিকেশন যা চলতে পারে"
 no_process_list = "চলমান অ্যাপ্লিকেশনের তালিকা পাওয়া যাচ্ছে না, তাই এই আইটেম আপনার হয়ে বাছা হয়নি।"
 unattributed = "এই ফোল্ডারের নাম কোনো অ্যাপ্লিকেশনের নামে নয়, তাই broom বলতে পারে না এতে শুধু ক্যাশ আছে কি না। বাছার আগে দেখে নিন এটি কী।"
@@ -1930,19 +1931,17 @@ print_the_version = "সংস্করণ ছাপুন"
 help_command = "কমান্ডের তালিকা বা একটি কমান্ডের সহায়তা দেখায়"
 remove_this_local_time_machine_snapshot = "এই লোকাল Time Machine স্ন্যাপশটটি তার তারিখ দিয়ে স্থায়ীভাবে সরান, যেমন broom scan --module diskusage দেখায় (2026-12-17-174129); একাধিকের জন্য আবার দিন, সব বা কোনোটিই নয় (শুধু --module diskusage)"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.one = "{count}টি Docker ইমেজ নামহীন ইমেজের ওপর তৈরি: অন্য কোনো ইমেজ যেগুলো ব্যবহার করে না, Docker সেগুলোও এর সঙ্গে সরিয়ে দেয়, আর তালিকায় সেগুলোর নাম নেই।"
-parents.other = "{count}টি Docker ইমেজ নামহীন ইমেজের ওপর তৈরি: অন্য কোনো ইমেজ যেগুলো ব্যবহার করে না, Docker সেগুলোও এদের সঙ্গে সরিয়ে দেয়, আর তালিকায় সেগুলোর নাম নেই।"
 pair.one = "{count}টি সিমুলেটর ডিভাইস অন্য একটির সঙ্গে জোড়া বাঁধা (একটি ঘড়ি একটি ফোনের সঙ্গে): ডিভাইসটি ভুলে যাওয়ার সময় simctl জোড়াটি মুছে দেয়, আর broom undo ডিভাইসটি ফেরায়, জোড়াটি নয়।"
 pair.other = "{count}টি সিমুলেটর ডিভাইস অন্যগুলোর সঙ্গে জোড়া বাঁধা (একটি ঘড়ি একটি ফোনের সঙ্গে): ডিভাইসগুলো ভুলে যাওয়ার সময় simctl জোড়াগুলো মুছে দেয়, আর broom undo ডিভাইসগুলো ফেরায়, জোড়াগুলো নয়।"
 maybe_pair.one = "{count}টি সিমুলেটর ডিভাইস হয়তো অন্য একটির সঙ্গে জোড়া বাঁধা (broom জোড়াগুলো পড়তে পারেনি): simctl জোড়াটি মুছে দেবে, আর broom undo তা ফেরায় না।"
 maybe_pair.other = "{count}টি সিমুলেটর ডিভাইস হয়তো অন্যগুলোর সঙ্গে জোড়া বাঁধা (broom জোড়াগুলো পড়তে পারেনি): simctl জোড়াগুলো মুছে দেবে, আর broom undo সেগুলো ফেরায় না।"
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 fate = "তার নিজের প্রোগ্রাম সরায়"
 confirm = "তাদের প্রোগ্রাম সরায়"
@@ -1986,7 +1985,7 @@ back.other = "{count}টি সিমুলেটর ডিভাইস নি�
 docker_build_cache = "Docker বিল্ড ক্যাশ"
 docker_build_cache_description = "এই Mac-এর Docker ডেমনের বিল্ড ক্যাশের সেই রেকর্ডগুলো যা এখন কোনো বিল্ড ব্যবহার করে না এবং কোনো ইমেজ ভাগ করে না, তাদের ID দিয়ে। পরের বিল্ড এগুলো আবার তৈরি করে।"
 dangling_images = "ঝুলে থাকা Docker ইমেজ"
-dangling_images_description = "নামহীন ইমেজ যা কোনো কন্টেইনার ব্যবহার করে না; নতুন কোনো বিল্ড এদের নাম নিয়ে নেওয়ায় এগুলো রয়ে গেছে। কিছুই এদের উল্লেখ করে না।"
+dangling_images_description = "নামহীন ইমেজ যা কোনো কন্টেইনার ব্যবহার করে না এবং যার ওপর অন্য কোনো ইমেজ তৈরি নয়: নতুন কোনো বিল্ড এদের নাম নিয়ে নেওয়ায়, বা এদের ওপর তৈরি ইমেজটি চলে যাওয়ায় এগুলো রয়ে গেছে। কিছুই এদের উল্লেখ করে না।"
 unused_images = "অব্যবহৃত Docker ইমেজ"
 unused_images_description = "যে ইমেজ কোনো কন্টেইনার ব্যবহার করে না, চলমান বা থামানো।"
 unused_images_caution = "দরকার হলে Docker ইমেজ আবার ডাউনলোড বা বিল্ড করে, যাতে সময় ও নেটওয়ার্ক সংযোগ লাগে। Docker ইমেজ ট্র্যাশে যায় না: broom undo এগুলো ফেরাতে পারে না।"

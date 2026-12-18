@@ -771,6 +771,7 @@ partly_read = "O parte din acest element n-a putut fi citită; mărimea lui e un
 macos_service = "Un serviciu macOS păstrează acest cache și rulează mereu. Neselectat pentru tine."
 held = "Un dosar de aici aparține altui utilizator (lui root, dacă l-a creat o comandă rulată cu sudo), așa că broom nu poate șterge ce conține. Neselectat pentru tine."
 locked = "El sau ceva din el e blocat (Finder: Obțineți informații, Blocat), așa că broom nu îl poate șterge întreg: nu deblochează ce ai blocat. Neselectat pentru tine."
+docker_parent = "E construită pe o altă imagine, care rămâne când ea pleacă; una fără nume apare apoi ca imagine orfană. În depozitul de imagini containerd al Docker, dimensiunea ei poate număra straturi ale imaginii pe care e construită, așa că se poate elibera mai puțin."
 maybe_running = "o aplicație care poate fi deschisă"
 no_process_list = "Lista aplicațiilor deschise nu e disponibilă, așa că acest element nu e selectat pentru tine."
 unattributed = "Acest dosar nu poartă numele unei aplicații, așa că broom nu poate ști dacă conține doar cache. Verifică ce este înainte să-l selectezi."
@@ -2061,15 +2062,9 @@ print_the_version = "afișează versiunea"
 help_command = "Arată o listă de comenzi sau ajutorul pentru o comandă"
 remove_this_local_time_machine_snapshot = "șterge definitiv acest instantaneu local Time Machine, după dată, cum îl listează broom scan --module diskusage (2026-12-17-174129); repetă pentru mai multe, toate sau niciunul (doar --module diskusage)"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.one = "{count} imagine Docker e construită pe imagini fără nume: Docker le șterge odată cu ea pe cele pe care nu le folosește nicio altă imagine, iar lista nu le numește."
-parents.few = "{count} imagini Docker sunt construite pe imagini fără nume: Docker le șterge odată cu ele pe cele pe care nu le folosește nicio altă imagine, iar lista nu le numește."
-parents.other = "{count} de imagini Docker sunt construite pe imagini fără nume: Docker le șterge odată cu ele pe cele pe care nu le folosește nicio altă imagine, iar lista nu le numește."
 pair.one = "{count} dispozitiv de simulator e asociat cu altul (un ceas cu un telefon): simctl desface perechea când uită dispozitivul, iar broom undo aduce dispozitivul înapoi fără ea."
 pair.few = "{count} dispozitive de simulator sunt asociate cu altele (un ceas cu un telefon): simctl desface perechile când uită dispozitivele, iar broom undo aduce dispozitivele înapoi fără ele."
 pair.other = "{count} de dispozitive de simulator sunt asociate cu altele (un ceas cu un telefon): simctl desface perechile când uită dispozitivele, iar broom undo aduce dispozitivele înapoi fără ele."
@@ -2077,6 +2072,9 @@ maybe_pair.one = "{count} dispozitiv de simulator poate e asociat cu altul (broo
 maybe_pair.few = "{count} dispozitive de simulator poate sunt asociate cu altele (broom nu a putut citi perechile): simctl ar desface perechile, iar broom undo nu le aduce înapoi."
 maybe_pair.other = "{count} de dispozitive de simulator poate sunt asociate cu altele (broom nu a putut citi perechile): simctl ar desface perechile, iar broom undo nu le aduce înapoi."
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 fate = "șters de propriul program"
 confirm = "Șterse de programul lor"
@@ -2127,7 +2125,7 @@ back.other = "{count} de dispozitive de simulator s-au întors în dosarele lor.
 docker_build_cache = "Cache-ul de build Docker"
 docker_build_cache_description = "Înregistrări din memoria cache de build a daemonului Docker de pe acest Mac pe care niciun build nu le folosește acum și nicio imagine nu le partajează, numite după ID. Următorul build le creează din nou."
 dangling_images = "Imagini Docker orfane"
-dangling_images_description = "Imagini fără nume pe care nu le folosește niciun container, rămase când un build mai nou le-a luat numele. Nimic nu face referire la ele."
+dangling_images_description = "Imagini fără nume pe care nu le folosește niciun container și pe care nu e construită nicio altă imagine: rămase când un build mai nou le-a luat numele sau când a plecat imaginea construită pe ele. Nimic nu face referire la ele."
 unused_images = "Imagini Docker nefolosite"
 unused_images_description = "Imagini pe care nu le folosește niciun container, pornit sau oprit."
 unused_images_caution = "Docker descarcă sau construiește din nou o imagine când e nevoie de ea, ceea ce durează și cere o conexiune la rețea. Imaginile Docker nu ajung în Coș: broom undo nu le poate aduce înapoi."

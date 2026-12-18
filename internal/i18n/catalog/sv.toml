@@ -735,6 +735,7 @@ partly_read = "En del av det här objektet kunde inte läsas; dess storlek är e
 macos_service = "En macOS-tjänst håller den här cachen och körs alltid. Den är inte vald åt dig."
 held = "En mapp här ägs av en annan användare (root, om ett kommando som körts med sudo skapade den), så broom kan inte ta bort det som finns i den. Den är inte vald åt dig."
 locked = "Den, eller något i den, är låst (Finder: Visa info, Låst), så broom kan inte ta bort den helt: den låser inte upp det du har låst. Den är inte vald åt dig."
+docker_parent = "Den bygger på en annan avbild, som blir kvar när den försvinner; en utan namn visas sedan som en hängande avbild. I Dockers containerd-avbildslager kan dess storlek räkna med lager från avbilden den bygger på, så mindre kan frigöras."
 maybe_running = "ett program som kanske körs"
 no_process_list = "Listan över program som körs är inte tillgänglig, så det här objektet är inte valt åt dig."
 unattributed = "Den här mappen är inte uppkallad efter ett program, så broom kan inte avgöra om den bara innehåller en cache. Kontrollera vad det är innan du väljer den."
@@ -1931,19 +1932,17 @@ print_the_version = "skriv ut versionen"
 help_command = "Visar en lista över kommandon eller hjälp för ett kommando"
 remove_this_local_time_machine_snapshot = "ta bort den här lokala ögonblicksbilden från Time Machine permanent, efter datumet som broom scan --module diskusage visar det (2026-12-17-174129); upprepa för flera, alla eller ingen (bara --module diskusage)"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.one = "{count} Docker-avbild bygger på avbilder utan namn: Docker tar bort dem som ingen annan avbild använder tillsammans med den, och listan nämner dem inte."
-parents.other = "{count} Docker-avbilder bygger på avbilder utan namn: Docker tar bort dem som ingen annan avbild använder tillsammans med dem, och listan nämner dem inte."
 pair.one = "{count} simulatorenhet är parkopplad med en annan (en klocka med en telefon): simctl tar bort paret när den glömmer enheten, och broom undo tar tillbaka enheten utan paret."
 pair.other = "{count} simulatorenheter är parkopplade med andra (en klocka med en telefon): simctl tar bort paren när den glömmer enheterna, och broom undo tar tillbaka enheterna utan paren."
 maybe_pair.one = "{count} simulatorenhet kan vara parkopplad med en annan (broom kunde inte läsa paren): simctl skulle ta bort paret, och broom undo tar inte tillbaka det."
 maybe_pair.other = "{count} simulatorenheter kan vara parkopplade med andra (broom kunde inte läsa paren): simctl skulle ta bort paren, och broom undo tar inte tillbaka dem."
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 fate = "tas bort av sitt eget program"
 confirm = "Tas bort av sitt program"
@@ -1987,7 +1986,7 @@ back.other = "{count} simulatorenheter är tillbaka i sina mappar. Xcode och sim
 docker_build_cache = "Dockers byggcache"
 docker_build_cache_description = "Poster i byggcachen hos Docker-daemonen på den här Macen som inget bygge använder nu och ingen avbild delar, namngivna efter sina ID. Nästa bygge skapar dem igen."
 dangling_images = "Hängande Docker-avbilder"
-dangling_images_description = "Avbilder utan namn som ingen behållare använder, kvarlämnade när ett nyare bygge tog deras namn. Inget hänvisar till dem."
+dangling_images_description = "Avbilder utan namn som ingen behållare använder och som ingen annan avbild bygger på: kvarlämnade när ett nyare bygge tog deras namn, eller när avbilden som byggde på dem försvann. Inget hänvisar till dem."
 unused_images = "Oanvända Docker-avbilder"
 unused_images_description = "Avbilder som ingen behållare använder, vare sig igång eller stoppad."
 unused_images_caution = "Docker hämtar eller bygger en avbild igen när den behövs, vilket tar tid och kräver nätverk. Docker-avbilder hamnar inte i papperskorgen: broom undo kan inte få tillbaka dem."

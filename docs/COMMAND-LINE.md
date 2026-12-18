@@ -28,9 +28,9 @@ preselected: naming their rule takes nothing, and `--path` takes them by
 the name `broom scan` prints (`docker:image/sha256:...`,
 `simctl:runtime/...`, a device's folder), all of them or none. The
 listing says, after the entries, what goes with them that their lines do
-not name: the images without a name an image of Docker's classic store
-is built on, and the pairing of a paired simulator device (see
-[Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md)).
+not name: the pairing of a paired simulator device (see
+[Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md)). An image of
+Docker goes alone, without the images it is built on.
 With `--rule` it takes exactly those rules, caution ones included. Data of
 running applications is skipped unless `--include-running` is given.
 Entries a scan holds back on its own (caches of macOS services, folders it
@@ -91,7 +91,10 @@ something locked in Finder, or is locked and goes to the Trash
 (`locked`; a locked file by itself too). Whether broom may empty a
 folder of another user's, the system says, access control lists and
 groups included: a list that lets you add entries and not delete them
-does not count. Only `full` is ever `selected`.
+does not count. Only `full` is ever `selected`. `along`, when there, is
+what goes with the entry that its line does not name: `pair`, a simulator
+device paired with another, whose pair simctl drops; `maybe-pair`, a
+phone or a watch whose pairs broom could not read.
 
 `broom updates` is the one command that can go online, and only with
 `--check`: it then asks the Sparkle feed each application names and

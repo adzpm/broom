@@ -200,7 +200,7 @@ func simulatorFindings(
 			// What simctl drops with the device, which undo does not
 			// bring back, is said in the confirmation.
 			switch {
-			case !pairsKnown:
+			case !pairsKnown && d.MayPair():
 				f.Along = core.AlongMaybePair
 			case paired[d.UDID]:
 				f.Along = core.AlongPair

@@ -64,11 +64,11 @@ what is locked, the mark says all there is.
 What another program removes (Docker's images and build cache) shows the
 command that removes it, in the details and on the confirmation, which
 says that it does not go to the Trash. The confirmation also says what
-goes with an entry that its line does not name: the images without a
-name that an image of Docker's classic store is built on, which Docker
-removes along with it when no other image uses them, and the pairing of
-a simulator device paired with another (a watch with a phone), which
-simctl drops and `broom undo` does not bring back.
+goes with an entry that its line does not name: the pairing of a
+simulator device paired with another (a watch with a phone), which
+simctl drops and `broom undo` does not bring back. An image of Docker
+goes alone: the images it is built on stay, and the next scan lists each
+one without a name as a dangling image.
 
 Sizes are what the files occupy on disk, hard links counted once. Freed
 space is an estimate: APFS can share blocks between files.

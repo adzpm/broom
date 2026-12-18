@@ -698,6 +698,7 @@ partly_read = "この項目は一部が読み取れませんでした。サイ�
 macos_service = "macOS のサービスがこのキャッシュを使っており、常に動いています。自動では選ばれません。"
 held = "ここにあるフォルダは別のユーザーのものです（sudo で実行したコマンドが作ったなら root）。そのため broom はその中身を削除できません。自動では選ばれません。"
 locked = "これ、またはその中の何かがロックされています（Finder: 情報を見る、ロック）。broom はロックを解除しないため、まるごとは削除できません。自動では選ばれません。"
+docker_parent = "これは別のイメージの上に作られていて、削除してもそのイメージは残ります。名前のないものは、そのあと宙に浮いたイメージとして一覧に出ます。Docker の containerd イメージストアでは、サイズに元のイメージのレイヤーが含まれることがあり、空く容量はそれより少ないことがあります。"
 maybe_running = "実行中かもしれないアプリケーション"
 no_process_list = "実行中のアプリケーションの一覧を取得できないため、この項目は自動では選ばれません。"
 unattributed = "このフォルダはアプリケーション名にちなんだ名前ではないため、キャッシュだけを含むのか broom には判断できません。選ぶ前に何かを確認してください。"
@@ -1801,16 +1802,15 @@ print_the_version = "バージョンを出力します"
 help_command = "コマンドの一覧、または1つのコマンドのヘルプを表示します"
 remove_this_local_time_machine_snapshot = "この Time Machine ローカルスナップショットを、broom scan --module diskusage が示す日付（2026-12-17-174129）で完全に削除します。複数なら繰り返し指定し、すべて削除するか何も削除しません（--module diskusage のみ）"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.other = "{count} 個の Docker イメージは名前のないイメージの上に作られています。ほかのイメージが使っていないものは Docker が一緒に削除し、一覧には名前が出ません。"
 pair.other = "{count}台のシミュレータデバイスがほかのデバイスとペアになっています（ウォッチと電話）。simctl はデバイスを忘れるときにペアを解除し、broom undo はペアなしでデバイスを戻します。"
 maybe_pair.other = "{count}台のシミュレータデバイスがほかのデバイスとペアになっているかもしれません（broom はペアを読めませんでした）。simctl はペアを解除し、broom undo はそれを戻しません。"
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 fate = "そのプログラム自身が削除"
 confirm = "各プログラムが削除"
@@ -1847,7 +1847,7 @@ back.other = "{count}台のシミュレータデバイスがフォルダに戻�
 docker_build_cache = "Docker のビルドキャッシュ"
 docker_build_cache_description = "この Mac の Docker デーモンのビルドキャッシュのうち、今どのビルドも使わず、どのイメージも共有していないレコード。それぞれ ID で指定します。次のビルドで再び作られます。"
 dangling_images = "宙に浮いた Docker イメージ"
-dangling_images_description = "どのコンテナも使っていない名前のないイメージ。新しいビルドに名前を取られて残ったものです。何からも参照されていません。"
+dangling_images_description = "どのコンテナも使っておらず、ほかのイメージの土台にもなっていない名前のないイメージ。新しいビルドに名前を取られたか、その上に作られたイメージがなくなって残ったものです。何からも参照されていません。"
 unused_images = "使われていない Docker イメージ"
 unused_images_description = "実行中・停止中を問わず、どのコンテナも使っていないイメージ。"
 unused_images_caution = "必要になると Docker はイメージを再びダウンロードまたはビルドしますが、時間とネットワーク接続が必要です。Docker イメージはゴミ箱に入らず、broom undo で戻すことはできません。"

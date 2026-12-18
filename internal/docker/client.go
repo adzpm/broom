@@ -39,10 +39,9 @@ type Image struct {
 	// puts into a request: the image is listed, never named.
 	Odd bool
 	// Parent is the image this one is built on, as the image itself
-	// says: only the classic image store names one, for an image built
-	// on this Mac. An unforced removal takes, with the image, the
-	// untagged parents no other image uses; the containerd store has
-	// no such parents.
+	// says ("" when it names none): an image the legacy builder made,
+	// or a commit, on either image store. broom removes the image
+	// alone (noprune), so the parent stays.
 	Parent string
 }
 
@@ -175,6 +174,15 @@ func (c *Client) Users(ctx context.Context, id string) (int, error) {
 // Refs returns the references an image goes by now, tags and
 // references by digest; ErrGone when the image is gone.
 func (c *Client) Refs(ctx context.Context, id string) ([]string, error) {
+	if !ValidID(id) {
+		return nil, ErrNotAllowed
+	}
+
+	err := c.speaks(ctx)
+	if err != nil {
+		return nil, err
+	}
+
 	refs, _, err := c.look(ctx, id)
 
 	return refs, err
@@ -279,23 +287,14 @@ func (c *Client) Run(ctx context.Context, argv []string) (core.Ran, error) {
 }
 
 // look reads an image: the references it goes by now, and the image it
-// is built on ("" when the image names none).
+// is built on ("" when it names none).
 func (c *Client) look(ctx context.Context, id string) ([]string, string, error) {
-	if !ValidID(id) {
-		return nil, "", ErrNotAllowed
-	}
-
-	err := c.speaks(ctx)
-	if err != nil {
-		return nil, "", err
-	}
-
 	var image struct {
 		RepoTags []string `json:"RepoTags"` //nolint:tagliatelle // the name the API gives
 		Parent   string   `json:"Parent"`   //nolint:tagliatelle // the name the API gives
 	}
 
-	err = c.get(ctx, ImageRequest(c.socket, id), &image)
+	err := c.get(ctx, ImageRequest(c.socket, id), &image)
 	if err != nil {
 		return nil, "", err
 	}

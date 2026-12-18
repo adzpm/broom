@@ -10,6 +10,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -292,8 +293,12 @@ func newDaemon(t *testing.T, answers map[string]string) *daemon {
 		}
 
 		key := r.Method + " " + path
-		if r.URL.RawQuery != "" {
-			key += "?" + r.URL.Query().Get("filters")
+
+		switch q := r.URL.Query(); {
+		case q.Has("noprune"):
+			key += "?noprune=" + q.Get("noprune")
+		case r.URL.RawQuery != "":
+			key += "?" + q.Get("filters")
 		}
 
 		d.mu.Lock()
@@ -476,10 +481,10 @@ func TestRemovalsGoToTheSocketTheyName(t *testing.T) {
 	prune := func(ids ...string) string { return `POST /build/prune?{"id":["^(` + strings.Join(ids, "|") + `)$"]}` }
 
 	d := newDaemon(t, map[string]string{
-		"DELETE /images/" + idA:            recordedAnswer(t, "image-delete-tag-one.json"),
-		"DELETE /images/app:1":             recordedAnswer(t, "image-delete-tag-two.json"),
-		prune(five...):                     recordedAnswer(t, "build-prune-five.json"),
-		prune("ii9sjv08k4isylvc7l62c09pc"): recordedAnswer(t, "build-prune-kept.json"),
+		"DELETE /images/" + idA + "?noprune=1": recordedAnswer(t, "image-delete-tag-one.json"),
+		"DELETE /images/app:1?noprune=1":       recordedAnswer(t, "image-delete-tag-two.json"),
+		prune(five...):                         recordedAnswer(t, "build-prune-five.json"),
+		prune("ii9sjv08k4isylvc7l62c09pc"):     recordedAnswer(t, "build-prune-kept.json"),
 		"GET /images/" + idA + "/json": `{"Id":"` + idA + `","RepoTags":["node:20","node@sha256:` +
 			strings.Repeat("ab", 32) + `"]}`,
 		`GET /containers/json?{"ancestor":["` + idA + `"]}`: recordedAnswer(t, "containers-ancestor.json"),
@@ -800,10 +805,37 @@ func TestWhoAnswersIsAskedOfTheConnection(t *testing.T) {
 	require.NoError(t, checkPeer(conn), "the test's own daemon runs as the user")
 }
 
-// The image's own answer names the image it is built on, which only the
-// classic image store does, for an image built on the Mac; the scan
-// keeps it, so that the confirmation can say what goes along. The
-// containerd store names none (its recorded answer has "Parent": "").
+// An image goes alone: the removal names noprune=1, so that the classic
+// image store does not take the untagged parents along, unlisted. A
+// removal without it, or with pruning, is not a request broom sends.
+func TestAnImageIsRemovedWithoutItsParents(t *testing.T) {
+	const (
+		socket = "/var/run/docker.sock"
+		id     = "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+	)
+
+	r := RemoveRequest(socket, id)
+	assert.Equal(t, url.Values{"noprune": {"1"}}, r.Query)
+	assert.True(t, Allowed(r))
+	assert.Contains(t, core.CommandLine(r.Argv()), "--data-urlencode noprune=1")
+
+	pruning := Request{Socket: socket, Method: http.MethodDelete, Path: "/images/" + id, Version: APIVersion}
+	assert.False(t, Allowed(pruning))
+
+	pruning.Query = url.Values{"noprune": {"0"}}
+	assert.False(t, Allowed(pruning))
+
+	// The command of a removal as it was before, read back, is not run.
+	parsed, err := ParseArgv([]string{"curl", "--unix-socket", socket, "-X", "DELETE",
+		"http://localhost/v" + APIVersion + "/images/" + id})
+	if err == nil {
+		assert.False(t, Allowed(parsed), "a removal that prunes is not allowed")
+	}
+}
+
+// The image's own answer names the image it is built on: one the legacy
+// builder made, on either image store (tried on Docker Engine 28.0.4).
+// The scan keeps it for the note of the entry.
 func TestTheParentOfAnImageIsRead(t *testing.T) {
 	const (
 		built  = "sha256:1111111111111111111111111111111111111111111111111111111111111111"

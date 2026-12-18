@@ -113,7 +113,7 @@ show each request as the `curl` command that sends the same request
 over the same socket, for instance
 
 ```sh
-curl --unix-socket /Users/me/.docker/run/docker.sock -X DELETE http://localhost/v1.44/images/sha256:a1b2...
+curl --unix-socket /Users/me/.docker/run/docker.sock -X DELETE -G --data-urlencode noprune=1 http://localhost/v1.44/images/sha256:a1b2...
 ```
 
 so that you can run or check it yourself. broom sends the requests
@@ -175,7 +175,7 @@ refused before a connection is made.
   the scan is never named. Never `docker builder prune --all`, never a
   prune without a filter.
 - **An image of one reference, or none**: `DELETE /images/<ID>`, never
-  forced.
+  forced, never pruning (`noprune=1`, below).
 - **An image of several references**: `DELETE /images/<reference>`, one
   request a reference, every one you saw: its tags, and a reference by
   digest the containerd store keeps for an image pulled by digest (by
@@ -187,17 +187,32 @@ refused before a connection is made.
   exactly the references you saw and that no container uses it. The
   daemon takes a reference off an image that keeps others even while a
   container uses it, and refuses only the last; if it refuses one, the
-  summary says how many of the requests ran and what the daemon said. On
-  the classic image store an unforced removal also takes the untagged
-  parent images nothing else uses; the containerd store, which Docker
-  Desktop uses, has no such parents. The confirmation, and the listing
-  of `broom clean`, say so for every image that has a parent: the
-  image's own answer (`GET /images/<ID>/json`, which the scan reads
-  anyway) names it under `Parent`, which only the classic store fills,
-  for an image built on the Mac. Which of the parents go, the scan does
-  not know: that takes every image the daemon keeps and what each is
-  built on, which it does not list. So the confirmation says that those
-  no other image uses go, without naming them.
+  summary says how many of the requests ran and what the daemon said.
+- **Alone**: every removal of an image names `noprune=1` ("Do not delete
+  untagged parent images", API 1.44). Without it, an unforced removal
+  also takes the images without a name the image is built on, when no
+  other image uses them, and no line names them. An image the legacy
+  builder made (`DOCKER_BUILDKIT=0`), or a commit, is built on such
+  images, on the classic store and on the containerd store alike. With
+  `noprune` they stay; one left without a child and without a name is a
+  dangling image, which the next scan lists, so every image is seen
+  before it goes. A chain of them goes one a clean: each clean of the
+  dangling images takes the last one, and the one below it is dangling
+  at the next scan. Tried on a GitHub-hosted runner, Docker Engine
+  28.0.4, with images built for it (two chains of `FROM busybox` and
+  three `RUN` steps each):
+  - on the classic store (`overlay2`), `docker rmi`, which prunes, took
+    the image and its two parents without a name (3,000,004 bytes freed,
+    where the image's own size was 2 bytes); broom's removal took the
+    image alone (2 bytes, its size as broom shows it), and two more
+    cleans of the dangling images took the two parents (3,000,000 bytes,
+    then 2), each the size broom showed;
+  - on the containerd store (`io.containerd.snapshotter.v1`) the same:
+    `docker rmi` took three images, broom's removal one, and two cleans
+    the other two. There the size Docker gives an image built on another
+    counts layers of that other one, which stay: 8.3 MB shown for an
+    image whose removal freed 20 kB. Such an image says so in its
+    details.
 
 Never a prune of images, containers, volumes or the system, never
 `force`.
@@ -320,10 +335,18 @@ A paired phone and watch lose their pairing: `simctl delete` drops the
 pair from `device_set.plist`, and `broom undo` puts the device back, not
 the pair. The confirmation, and the listing of `broom clean`, say so for
 a device in a pair: the scan reads the pairs from the device set's
-`device_set.plist` (`DevicePairs`, each naming its `companion` and its
-`gizmo`), from disk, as it reads the devices, and starts nothing. When
-that file is there and cannot be read, it says that the device may be
-paired.
+`device_set.plist` (`DevicePairs`, each pair naming its phone as
+`companion` and its watch as `gizmo`), from disk, as it reads the
+devices, and starts nothing. When that file is there and cannot be read,
+it says that a phone or a watch may be paired.
+
+Tried on a GitHub-hosted runner (macOS 15, Xcode with iOS and watchOS
+26.2), with a phone and a watch made and paired for the test: deleting
+either drops the pair from `device_set.plist` within two seconds, and
+nothing else changes in it (`DefaultDevices` keeps naming a default
+device that was deleted). Nothing else under
+`~/Library/Developer/CoreSimulator` or `~/Library/Logs` goes: the
+device's logs, `~/Library/Logs/CoreSimulator/<UDID>`, stay.
 
 ### The device's own stores
 

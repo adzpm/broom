@@ -807,6 +807,7 @@ partly_read = "Část této položky se nepodařilo přečíst; její velikost j
 macos_service = "Službu macOS drží tuto mezipaměť a běží stále. Není vybrána za vás."
 held = "Složku zde vlastní jiný uživatel (root, pokud ji vytvořil příkaz spuštěný přes sudo), takže broom nemůže odstranit, co v ní je. Není vybrána za vás."
 locked = "Položka nebo něco v ní je uzamčeno (Finder: Informace, Zamčeno), takže ji broom nemůže odstranit celou: neodemyká, co jste zamkli. Není vybrána za vás."
+docker_parent = "Stojí na jiném obrazu, který po jeho odstranění zůstane; obraz bez názvu se pak ukáže jako visící. V úložišti obrazů containerd Dockeru může jeho velikost zahrnovat vrstvy obrazu, na kterém stojí, takže se může uvolnit méně."
 maybe_running = "aplikace, která může běžet"
 no_process_list = "Seznam běžících aplikací není dostupný, proto tato položka není vybrána za vás."
 unattributed = "Tato složka není pojmenována podle aplikace, takže broom nepozná, zda obsahuje jen mezipaměť. Než ji vyberete, zjistěte, co to je."
@@ -2191,16 +2192,9 @@ print_the_version = "vypíše verzi"
 help_command = "Zobrazí seznam příkazů nebo nápovědu k jednomu příkazu"
 remove_this_local_time_machine_snapshot = "trvale odstranit tento místní snímek Time Machine, podle data, jak ho vypíše broom scan --module diskusage (2026-12-17-174129); lze opakovat: všechny, nebo žádný (jen --module diskusage)"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.one = "{count} obraz Dockeru stojí na obrazech bez názvu: ty, které nepoužívá žádný jiný obraz, Docker odstraní spolu s ním a seznam je neuvádí."
-parents.few = "{count} obrazy Dockeru stojí na obrazech bez názvu: ty, které nepoužívá žádný jiný obraz, Docker odstraní spolu s nimi a seznam je neuvádí."
-parents.many = "{count} obrazu Dockeru stojí na obrazech bez názvu: ty, které nepoužívá žádný jiný obraz, Docker odstraní spolu s nimi a seznam je neuvádí."
-parents.other = "{count} obrazů Dockeru stojí na obrazech bez názvu: ty, které nepoužívá žádný jiný obraz, Docker odstraní spolu s nimi a seznam je neuvádí."
 pair.one = "{count} zařízení simulátoru je spárováno s jiným (hodinky s telefonem): simctl při zapomenutí zařízení zruší pár a broom undo vrátí zařízení bez něj."
 pair.few = "{count} zařízení simulátoru jsou spárována s jinými (hodinky s telefonem): simctl při zapomenutí zařízení zruší páry a broom undo vrátí zařízení bez nich."
 pair.many = "{count} zařízení simulátoru je spárováno s jinými (hodinky s telefonem): simctl při zapomenutí zařízení zruší páry a broom undo vrátí zařízení bez nich."
@@ -2210,6 +2204,9 @@ maybe_pair.few = "{count} zařízení simulátoru mohou být spárována s jiný
 maybe_pair.many = "{count} zařízení simulátoru může být spárováno s jinými (broom nedokázal páry přečíst): simctl by páry zrušil a broom undo je nevrátí."
 maybe_pair.other = "{count} zařízení simulátoru může být spárováno s jinými (broom nedokázal páry přečíst): simctl by páry zrušil a broom undo je nevrátí."
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 fate = "odstraní ho jeho program"
 confirm = "Odstraní je jejich program"
@@ -2267,7 +2264,7 @@ back.other = "{count} zařízení simulátoru je zpět ve svých složkách. Xco
 docker_build_cache = "Mezipaměť sestavení Dockeru"
 docker_build_cache_description = "Záznamy mezipaměti sestavení démona Dockeru na tomto Macu, které teď žádné sestavení nepoužívá a žádný obraz nesdílí, pojmenované svými ID. Další sestavení je vytvoří znovu."
 dangling_images = "Visící obrazy Dockeru"
-dangling_images_description = "Obrazy bez názvu, které nepoužívá žádný kontejner, zbylé poté, co jejich název převzalo novější sestavení. Nic na ně neodkazuje."
+dangling_images_description = "Obrazy bez názvu, které nepoužívá žádný kontejner a na kterých nestojí žádný jiný obraz: zbyly poté, co jejich název převzalo novější sestavení, nebo co zmizel obraz postavený na nich. Nic na ně neodkazuje."
 unused_images = "Nepoužívané obrazy Dockeru"
 unused_images_description = "Obrazy, které nepoužívá žádný kontejner, spuštěný ani zastavený."
 unused_images_caution = "Docker obraz znovu stáhne nebo sestaví, až bude potřeba, což zabere čas a vyžaduje síť. Obrazy Dockeru nejdou do Koše: broom undo je nemůže vrátit."

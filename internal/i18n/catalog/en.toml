@@ -790,6 +790,7 @@ partly_read = "Part of this entry could not be read; its size is a lower bound. 
 macos_service = "A macOS service keeps this cache and is always running. It is not selected for you."
 held = "Another user owns a folder here (root, if a command run with sudo made it), so broom cannot remove what that folder holds. It is not selected for you."
 locked = "It, or something in it, is locked (Finder: Get Info, Locked), so broom cannot remove it whole: it does not unlock what you locked. It is not selected for you."
+docker_parent = "It is built on another image, which stays when it goes; one without a name is then listed as a dangling image. On Docker's containerd image store its size can count layers of the image it is built on, so less may be freed."
 maybe_running = "an application that may be running"
 no_process_list = "The list of running applications is unavailable, so this entry is not selected for you."
 unattributed = "This folder is not named after an application, so broom cannot tell whether it holds only a cache. Check what it is before selecting it."
@@ -2087,19 +2088,17 @@ show_help = "show help"
 print_the_version = "print the version"
 help_command = "Shows a list of commands or help for one command"
 
-# What another program removes by its own command: the Docker daemon of
-# this Mac removes an image or a record of its build cache, and simctl
-# forgets a simulator device once broom moved its folder to the Trash.
 [flow.along]
 # What goes with an entry besides what its line names, said in the
 # confirmation and after the listing of clean.
-parents.one = "1 Docker image is built on images without a name: Docker removes those that no other image uses along with it, and the list does not name them."
-parents.other = "{count} Docker images are built on images without a name: Docker removes those that no other image uses along with them, and the list does not name them."
 pair.one = "1 simulator device is paired with another (a watch with a phone): simctl drops the pair when it forgets the device, and broom undo brings the device back without it."
 pair.other = "{count} simulator devices are paired with others (a watch with a phone): simctl drops the pairs when it forgets the devices, and broom undo brings the devices back without them."
 maybe_pair.one = "1 simulator device may be paired with another (broom could not read the pairs): simctl would drop the pair, and broom undo does not bring it back."
 maybe_pair.other = "{count} simulator devices may be paired with others (broom could not read the pairs): simctl would drop the pairs, and broom undo does not bring them back."
 
+# What another program removes by its own command: the Docker daemon of
+# this Mac removes an image or a record of its build cache, and simctl
+# forgets a simulator device once broom moved its folder to the Trash.
 [flow.commands]
 # After the risk in the details pane, as fate_trash and fate_permanent.
 fate = "removed by its own program"
@@ -2153,7 +2152,7 @@ back.other = "{count} simulator devices are back in their folder. Xcode and simc
 docker_build_cache = "Docker build cache"
 docker_build_cache_description = "Records of the build cache of the Docker daemon of this Mac that no build uses now and no image shares, named by their IDs. The next build makes them again."
 dangling_images = "Dangling Docker images"
-dangling_images_description = "Images without a name that no container uses, left behind when a newer build took their name. Nothing refers to them."
+dangling_images_description = "Images without a name that no container uses and no other image is built on: left behind when a newer build took their name, or when the image built on them went. Nothing refers to them."
 unused_images = "Unused Docker images"
 unused_images_description = "Images no container uses, running or stopped."
 unused_images_caution = "Docker pulls or builds an image again when it is needed, which takes time and a network connection. Docker images do not go to the Trash: broom undo cannot bring them back."
