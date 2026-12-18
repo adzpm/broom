@@ -13,6 +13,10 @@
 #
 # Usage: BROOM_BENCH=on-a-disposable-runner scripts/bench.sh <bench tool> <e2etty> [<broom of main>]
 #
+# With BENCH_MOLE_SCRIPT=<version>, that release of Mole is also installed
+# with its own install script and measured again (see the end); with
+# BENCH_SCRIPT_ONLY=1 as well, only that is measured.
+#
 # <bench tool> and <e2etty> are the test binaries of tools/bench and
 # tools/e2etty (go test -c). With a broom built from main, that build is
 # timed as well, labelled broom-main. The numbers of rounds come from
@@ -84,6 +88,8 @@ ROUNDS_JUNK_WARM=${BENCH_ROUNDS_JUNK_WARM:-10}
 ROUNDS_JUNK_COLD=${BENCH_ROUNDS_JUNK_COLD:-5}
 ROUNDS_SUDO=${BENCH_ROUNDS_SUDO:-4}
 REPS_MEMORY=${BENCH_REPS_MEMORY:-2}
+ROUNDS_SCRIPT=${BENCH_ROUNDS_SCRIPT:-10}
+ROUNDS_SCRIPT_JUNK=${BENCH_ROUNDS_SCRIPT_JUNK:-5}
 REPS_STARTUP=${BENCH_REPS_STARTUP:-15}
 BROOM_VERSION=${BENCH_BROOM_VERSION:-0.2.0}
 
@@ -206,12 +212,12 @@ cmd() {
 #   warm: nothing changed since the previous run
 prepare() {
 	case "$2" in
-	mole*) case "$1" in cold | walk) rm -rf "$HOME/.cache/mole" ;; esac ;;
+	mole*) case "${1%%-*}" in cold | walk) rm -rf "$HOME/.cache/mole" ;; esac ;;
 	esac
 	case "$2" in
 	broom-home) mv "$CFG" "$CFG.aside" ;;
 	esac
-	if [ "$1" = cold ]; then
+	if [ "${1%%-*}" = cold ]; then
 		sync
 		sudo purge || fail "sudo purge"
 	fi
@@ -244,7 +250,7 @@ rounds() {
 	local pair=$1 mode=$2 n=$3 r t list
 	shift 3
 	say "$pair, $mode: $n rounds of $*"
-	if [ "$mode" != cold ]; then
+	if [ "${mode%%-*}" != cold ]; then
 		for t in "$@"; do
 			prepare "$mode" "$t"
 			# shellcheck disable=SC2046,SC2091 # the command line, as words
@@ -263,18 +269,45 @@ rounds() {
 MAIN=""
 [ -z "$BROOM_MAIN" ] || MAIN=broom-main
 
-# --- what each finds -------------------------------------------------------
-
-say "what each finds, one run each"
-F=$OUT/findings
-mkdir -p "$F"
-keep() { # keep <file> <command...>: the output, and how long it took
+# keep <file> <command...>, into $F: the output, and how long it took.
+keep() {
 	local file=$1 t0
 	shift
 	t0=$(now)
 	"$@" >"$F/$file" 2>"$F/$file.stderr"
 	echo "$file	$?	$(echo "$(now) - $t0" | bc)" >>"$F/runs.tsv"
 }
+
+# The applications of the data, by name, for mo uninstall.
+/usr/bin/python3 -c 'import json,sys; [print(a["path"]) for a in json.load(open(sys.argv[1]))["items"] if a["group"]=="app"]' \
+	"$OUT/manifest.json" | sed 's#.*/##; s#\.app$##' >"$WORK/apps.txt"
+
+# The freshness check: a file appears two folders deep in ~/Documents.
+deep=$(find "$HOME/Documents/Work" -mindepth 2 -maxdepth 2 -type d | sort | head -1)
+[ -n "$deep" ] || fail "no folder two levels deep in ~/Documents/Work"
+FRESH="$deep/bench-freshness.bin"
+docs_size() { # docs_size <broom|mole> <json>: what it says ~/Documents holds
+	/usr/bin/python3 -c '
+import json, sys
+tool, path, home = sys.argv[1], sys.argv[2], sys.argv[3]
+d = json.load(open(path))
+entries = d["tree"]["children"] if tool == "broom" else d["entries"]
+for e in entries:
+    if e["path"] == home + "/Documents":
+        print(e["size"]); break
+else:
+    print("missing")' "$1" "$2" "$HOME"
+}
+
+# BENCH_SCRIPT_ONLY: only the check of Mole from its install script (below),
+# on a runner of its own.
+if [ -z "${BENCH_SCRIPT_ONLY:-}" ]; then
+
+# --- what each finds -------------------------------------------------------
+
+say "what each finds, one run each"
+F=$OUT/findings
+mkdir -p "$F"
 printf 'output\texit\tseconds\n' >"$F/runs.tsv"
 keep broom-junk.json "$BROOM" scan --json
 keep broom-junk.txt "$BROOM" scan
@@ -294,8 +327,6 @@ keep mole-purge-debug.txt mo_user purge --dry-run --debug
 keep broom-uninstall.json "$BROOM" scan --module uninstall --json
 keep broom-uninstall.txt "$BROOM" scan --module uninstall
 keep mole-uninstall-list.json mo_user uninstall --list
-/usr/bin/python3 -c 'import json,sys; [print(a["path"]) for a in json.load(open(sys.argv[1]))["items"] if a["group"]=="app"]' \
-	"$OUT/manifest.json" | sed 's#.*/##; s#\.app$##' >"$WORK/apps.txt"
 i=0
 : >"$F/mole-uninstall-all.txt"
 while IFS= read -r app; do
@@ -339,21 +370,6 @@ rounds diskusage warm "$ROUNDS_WARM" broom mole
 # in ~/Documents; what each says ~/Documents holds now, with Mole's cache as
 # the warm rounds left it.
 say "freshness: a file added deep in ~/Documents"
-deep=$(find "$HOME/Documents/Work" -mindepth 2 -maxdepth 2 -type d | sort | head -1)
-[ -n "$deep" ] || fail "no folder two levels deep in ~/Documents/Work"
-FRESH="$deep/bench-freshness.bin"
-docs_size() { # docs_size <broom|mole> <json>: what it says ~/Documents holds
-	/usr/bin/python3 -c '
-import json, sys
-tool, path, home = sys.argv[1], sys.argv[2], sys.argv[3]
-d = json.load(open(path))
-entries = d["tree"]["children"] if tool == "broom" else d["entries"]
-for e in entries:
-    if e["path"] == home + "/Documents":
-        print(e["size"]); break
-else:
-    print("missing")' "$1" "$2" "$HOME"
-}
 {
 	printf 'step\tbroom_documents_bytes\tmole_documents_bytes\n'
 	"$BROOM" scan --module diskusage --json --path "$HOME" >"$WORK/b.json"
@@ -462,6 +478,78 @@ first_screen() { # first_screen <marker> <command...>
 	done
 } >"$OUT/startup.tsv"
 cat "$OUT/startup.tsv"
+
+fi # BENCH_SCRIPT_ONLY
+
+# --- Mole from its install script ---------------------------------------------
+#
+# Homebrew can lag behind Mole's releases. With BENCH_MOLE_SCRIPT=<version>,
+# that release is installed with its own install script (from its tag) into
+# this script's work folder, beside Homebrew's, and the commands its changes
+# touch are measured again, labelled with the version: what it finds, and
+# warm rounds against broom's release.
+if [ -n "${BENCH_MOLE_SCRIPT:-}" ]; then
+	V=$BENCH_MOLE_SCRIPT
+	say "Mole $V from its install script"
+	M2=$WORK/mole-$V
+	mkdir -p "$M2/bin" "$M2/config"
+	curl -fsSL "https://raw.githubusercontent.com/tw93/Mole/V$V/install.sh" -o "$WORK/mole-install-$V.sh" ||
+		fail "cannot download Mole's install script of V$V"
+	# Without Homebrew on the PATH the script installs beside Homebrew's Mole
+	# instead of pointing at it.
+	env PATH=/usr/bin:/bin:/usr/sbin:/sbin bash "$WORK/mole-install-$V.sh" --prefix "$M2/bin" --config "$M2/config" "$V" \
+		>"$WORK/mole-install-$V.txt" 2>&1 || { cat "$WORK/mole-install-$V.txt"; fail "Mole's install script of V$V"; }
+	MO=$M2/bin/mo
+	[ -x "$MO" ] || MO=$M2/bin/mole
+	[ -x "$MO" ] || fail "no mo after Mole's install script ($(ls "$M2/bin"))"
+	echo "mole_script=$("$MO" --version | awk '/^Mole version/ {print $3}') at $MO (install script of V$V)" | tee -a "$OUT/env.txt"
+	MO_USER="/usr/bin/env PATH=$NOSUDO:$PATH $MO"
+	L=v$V
+	F=$OUT/findings-$L
+	mkdir -p "$F"
+	printf 'output\texit\tseconds\n' >"$F/runs.tsv"
+	keep mole-clean.txt mo_user clean --dry-run
+	cp "$HOME/.config/mole/clean-list.txt" "$F/mole-clean-list.txt"
+	keep mole-clean-debug.txt mo_user clean --dry-run --debug
+	keep mole-purge.txt mo_user purge --dry-run
+	i=0
+	: >"$F/mole-uninstall-all.txt"
+	while IFS= read -r app; do
+		i=$((i + 1))
+		keep "mole-uninstall-$i.txt" mo_user uninstall --dry-run "$app"
+		cat "$F/mole-uninstall-$i.txt" >>"$F/mole-uninstall-all.txt"
+	done <"$WORK/apps.txt"
+	keep mole-installer.txt mo_user installer --dry-run
+	rm -rf "$HOME/.cache/mole"
+	keep mole-analyze.json mo_user analyze --json "$HOME"
+	"$BENCH" cover --manifest "$OUT/manifest.json" --out "$OUT/coverage-$L.json" \
+		"Mole $L=mole-list:$F/mole-clean-list.txt" \
+		"Mole $L purge=mole-dry:$F/mole-purge.txt" \
+		"Mole $L uninstall=mole-paths:$F/mole-uninstall-all.txt" \
+		"Mole $L analyze large files=mole-analyze:$F/mole-analyze.json" \
+		"Mole $L installer=mole-installer:$F/mole-installer.txt" ||
+		echo "::warning title=bench::the coverage of Mole $L could not be measured"
+
+	rounds artifacts "warm-$L" "$ROUNDS_SCRIPT" broom mole
+	rounds diskusage "walk-$L" "$ROUNDS_SCRIPT" broom mole
+	rounds diskusage "warm-$L" "$ROUNDS_SCRIPT" broom mole
+
+	say "freshness, Mole $L"
+	{
+		printf 'step\tbroom_documents_bytes\tmole_documents_bytes\n'
+		"$BROOM" scan --module diskusage --json --path "$HOME" >"$WORK/b.json"
+		mo_user analyze --json "$HOME" >"$WORK/m.json"
+		printf 'before\t%s\t%s\n' "$(docs_size broom "$WORK/b.json")" "$(docs_size mole "$WORK/m.json")"
+		dd if=/dev/urandom of="$FRESH" bs=1048576 count=1024 2>/dev/null
+		"$BROOM" scan --module diskusage --json --path "$HOME" >"$WORK/b.json"
+		mo_user analyze --json "$HOME" >"$WORK/m.json"
+		printf 'after adding 1 GiB\t%s\t%s\n' "$(docs_size broom "$WORK/b.json")" "$(docs_size mole "$WORK/m.json")"
+		rm -f "$FRESH"
+	} >"$OUT/freshness-$L.tsv"
+	cat "$OUT/freshness-$L.tsv"
+
+	rounds junk "warm-$L" "$ROUNDS_SCRIPT_JUNK" broom mole
+fi
 
 # Did Mole say a step timed out or a size is unknown, in any timed run?
 find "$OUT/outputs" -name '*-mole*.txt' -print0 | xargs -0 grep -lE "timed out|timeout|size unknown|unmeasured|incomplete|partial" \

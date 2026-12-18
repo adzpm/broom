@@ -362,6 +362,8 @@ func secs(v float64) string {
 func markdown(in string, comps []Comparison) string {
 	var b strings.Builder
 
+	b.WriteString(versions(in))
+
 	type pm struct{ pair, mode string }
 
 	var order []pm
@@ -639,4 +641,40 @@ func coverageTable(c *Coverage) string {
 	b.WriteString("\n")
 
 	return b.String()
+}
+
+// versions: what each runner measured, from its env.txt.
+func versions(in string) string {
+	files, _ := filepath.Glob(filepath.Join(in, "*", "env.txt"))
+	sort.Strings(files)
+
+	keys := []string{"image", "macos", "cpu", "broom", "mole", "mole_script", "hyperfine", "started", "finished"}
+
+	var b strings.Builder
+
+	fmt.Fprintf(&b, "| runner | %s |\n|---|%s\n", strings.Join(keys, " | "), strings.Repeat("---|", len(keys)))
+
+	for _, f := range files {
+		data, err := os.ReadFile(f)
+		if err != nil {
+			continue
+		}
+
+		vals := map[string]string{}
+
+		for line := range strings.SplitSeq(string(data), "\n") {
+			if k, v, ok := strings.Cut(line, "="); ok {
+				vals[k] = v
+			}
+		}
+
+		row := make([]string, 0, len(keys))
+		for _, k := range keys {
+			row = append(row, vals[k])
+		}
+
+		fmt.Fprintf(&b, "| %s | %s |\n", filepath.Base(filepath.Dir(f)), strings.Join(row, " | "))
+	}
+
+	return b.String() + "\n"
 }
