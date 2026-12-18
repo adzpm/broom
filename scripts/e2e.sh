@@ -469,6 +469,31 @@ leftovers() {
 	fill "${LEFT[5]}/app.log" 8
 }
 
+# no_other_copy <id> <installed> [inside...]: no bundle of the identifier
+# exists anywhere but the installed one, the Trash and the folders named
+# (a cask's record). broom keeps an application's leftovers when Spotlight
+# knows another copy, so a copy the script left would test that instead.
+# What Spotlight lists that is no longer on disk is noted.
+no_other_copy() {
+	local id=$1 app=$2 path dir allowed
+	shift 2
+	while IFS= read -r path; do
+		[ -n "$path" ] || continue
+		allowed=""
+		[ "$path" = "$app" ] && allowed=1
+		case "$path" in "$TRASH"/*) allowed=1 ;; esac
+		for dir in "$@"; do
+			case "$path" in "$dir"/*) allowed=1 ;; esac
+		done
+		[ -z "$allowed" ] || continue
+		if [ -e "$path" ]; then
+			fail "another bundle of $id exists at $path: broom would keep the leftovers as 'another copy is installed'"
+		fi
+		echo "[$CASE] note: Spotlight still lists $path, which is not on disk"
+	done < <(bounded 60 /usr/bin/mdfind "kMDItemCFBundleIdentifier == '$id'" 2>/dev/null)
+	ok "no other bundle of $id on disk"
+}
+
 # uninstall_and_undo <title> <bundle> <path...>: scan, dry run and clean of
 # the rule of the application with that title, then undo. The paths are
 # what the rule must take with the bundle. Leaves the run in RUN and the
@@ -490,6 +515,7 @@ uninstall_and_undo() {
 		i=$((i + 1))
 	done
 
+	no_other_copy "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" "$app" "${paths[@]:1}"
 	b scan-json scan --module uninstall --json
 	expect_rc 0
 	jq --arg r "$RULE" '[.findings[] | select(.rule == $r)]' "$LAST" >"$OUT/$CASE/findings-$RULE.json"
@@ -587,7 +613,11 @@ case_uninstall_cask() {
 	local prefix record src zip sha tapdir
 	prefix=$(bounded 60 brew --prefix) || fail "brew --prefix"
 	record=$prefix/Caskroom/$LOCAL_CASK
-	src=$WORK/cask-src
+	# The bundle the archive is packed from is built where Spotlight does
+	# not look (a folder named *.noindex), and is gone before the install:
+	# broom counts any other bundle of the identifier that Spotlight knows
+	# as "another copy is installed", and keeps the leftovers.
+	src=$WORK/cask-src.noindex
 	zip=$WORK/broom-e2e-cask-1.0.zip
 
 	say "a cask of a local tap, its archive built here and named with file://"
@@ -595,6 +625,7 @@ case_uninstall_cask() {
 	rm -rf "$src" "$zip"
 	APP="$src/Broom E2E Cask.app" ID=$LOCAL_ID NAME="Broom E2E Cask" make_app
 	(cd "$src" && /usr/bin/ditto -c -k --keepParent "Broom E2E Cask.app" "$zip") || fail "ditto"
+	rm -rf "$src"
 	sha=$(shasum -a 256 "$zip" | cut -c1-64)
 	brew_ tap-new --no-git "$LOCAL_TAP" || fail "brew tap-new $LOCAL_TAP"
 	tapdir=$(bounded 60 brew --repository "$LOCAL_TAP") || fail "brew --repository $LOCAL_TAP"
@@ -1395,16 +1426,35 @@ ui_shot() {
 	ui_text >"$SHOT"
 }
 
-# ui_key <key...>: keys by name (Enter, Escape, Space) or character.
+# ui_key <key...>: keys by name (Enter, Escape, Space) or character. Never
+# y, which confirms a removal or a restore: only ui_confirm sends it.
 ui_key() {
+	local k
+	for k in "$@"; do
+		case "$k" in y | Y) fail "ui_key refuses $k: only ui_confirm confirms" ;; esac
+	done
 	printf '[%s] key: %s\n' "$CASE" "$*"
 	tty_ key "$@" || fail "cannot send the keys $*"
 }
 
-# ui_type <text>: the text, literally.
+# ui_type <text>: the text, literally; never with a y in it.
 ui_type() {
+	case "$1" in *[yY]*) fail "ui_type refuses a text with a y in it: $1" ;; esac
 	printf '[%s] type: %s\n' "$CASE" "$1"
 	tty_ type "$1" || fail "cannot type $1"
+}
+
+# ui_confirm: y, the one way it is sent: only on the very screen that
+# confirm_lists_only passed (no other screen read since), and never in a
+# case that sets UI_NO_CONFIRM.
+UI_CHECKED=""
+ui_confirm() {
+	[ -z "${UI_NO_CONFIRM:-}" ] || fail "this case never confirms"
+	[ -n "$UI_CHECKED" ] && [ "$UI_CHECKED" = "$SHOT" ] ||
+		fail "no confirmation checked on the screen now shown ($SHOT)"
+	UI_CHECKED=""
+	printf '[%s] key: y (the confirmation in %s)\n' "$CASE" "$SHOT"
+	tty_ key y || fail "cannot send y"
 }
 
 # ui_wait <what> <command...>: polls the screen (in UI, a file) until the
@@ -1514,22 +1564,54 @@ confirm_lists_only() {
 			fail "the confirmation does not list $p ($SHOT)"
 	done
 	ok "the confirmation lists exactly this script's $count entries"
+	UI_CHECKED=$SHOT
+}
+
+# confirm_rows: every row of the confirmation shown, its path alone, one a
+# line, into $WORK/confirm-rows.txt; a list that scrolls is read to its
+# end with the arrow key, each step waiting for the list to move.
+confirm_rows() {
+	local shown total
+	: >"$WORK/confirm-rows.txt"
+	while :; do
+		sed -nE 's/^ +[0-9.]+ (B|kB|MB|GB)  (to Trash  )?((~|\/).*)$/\3/p' "$UI" >>"$WORK/confirm-rows.txt"
+		shown=$(sed -nE 's/^ +Showing [0-9]+ to ([0-9]+) of ([0-9]+)\..*/\1 \2/p' "$UI")
+		[ -n "$shown" ] || break
+		total=${shown#* }
+		[ "${shown% *}" -lt "$total" ] || break
+		ui_key Down
+		ui_wait "the list moved on" eval "! shows_re '^ +Showing [0-9]+ to ${shown% *} of $total\.'"
+	done
+	sort -u -o "$WORK/confirm-rows.txt" "$WORK/confirm-rows.txt"
+	echo "[$CASE] the confirmation lists $(wc -l <"$WORK/confirm-rows.txt" | tr -d ' ') entries"
 }
 
 # ui_home_open <number> <title> <masthead>: from the home screen just
-# opened (cursor on 01), moves to the module and opens it.
+# opened (cursor on 01), moves to the module a key at a time, each once
+# the cursor shows on the row before, and opens it.
 ui_home_open() {
 	local i
 	ui_wait "the home screen" shows "01  Junk cleanup"
+	ui_wait "the cursor on 01" home_cursor_at 01
 	i=1
 	while [ "$i" -lt "$1" ]; do
 		ui_key j
 		i=$((i + 1))
+		ui_wait "the cursor on $(printf '%02d' "$i")" home_cursor_at "$(printf '%02d' "$i")"
 	done
 	ui_wait "the cursor on $2" home_cursor_on "$(printf '%02d' "$1")  $2"
 	ui_key Enter
 	ui_wait "$3 opened" shows "$3"
 }
+# home_cursor_at <number>: the description line is under the row of that
+# number.
+home_cursor_at() {
+	awk -v want="$1" '
+		found_row { exit !($0 ~ /^      [^ ]/) }
+		$1 == want { found_row = 1 }
+		END { if (!found_row) exit 1 }' "$UI"
+}
+
 # home_cursor_on <row>: the description line is under this row (the home
 # screen describes the row the cursor is on, and only it).
 home_cursor_on() {
@@ -1569,6 +1651,7 @@ ui_config() {
 case_ui_junk() {
 	local p run
 	say "junk of this script's, and only three rules"
+	for p in "$UI_C" "$UI_L" "$UI_A"; do [ ! -e "$p" ] || fail "$p exists already"; done
 	[ -z "$(ls -A "$UI_ARCHIVES" 2>/dev/null)" ] || fail "$UI_ARCHIVES exists already, and holds something"
 	touch "$WORK/ui-made-archives"
 	fill "$UI_C/blobs/a.bin" 512
@@ -1607,7 +1690,7 @@ case_ui_junk() {
 	unchanged C "$UI_C" "$UI_C unchanged until the confirmation"
 	unchanged L "$UI_L" "$UI_L unchanged until the confirmation"
 	unchanged A "$UI_A" "$UI_A unchanged until the confirmation"
-	ui_key y
+	ui_confirm
 	ui_wait "the summary" shows "DONE ·"
 	ui_wait "the summary of three" eval 'shows_re "Removed +2 items" && shows_re "Trashed +1 item"'
 
@@ -1645,6 +1728,8 @@ case_ui_uninstall() {
 	local i p run
 	say "a synthetic application with leftovers"
 	[ ! -e "$UI_APP" ] || fail "$UI_APP exists already"
+	leftover_paths "$UI_APP_ID"
+	for p in "${LEFT[@]}"; do [ ! -e "$p" ] || fail "$p exists already"; done
 	APP=$UI_APP ID=$UI_APP_ID NAME="Broom E2E UI" make_app
 	leftovers "$UI_APP_ID"
 	local paths=("$UI_APP" "${LEFT[@]}")
@@ -1654,6 +1739,7 @@ case_ui_uninstall() {
 		i=$((i + 1))
 	done
 
+	no_other_copy "$UI_APP_ID" "$UI_APP"
 	ui_start
 	ui_home_open 2 "Uninstall applications" "UNINSTALL APPLICATIONS"
 	ui_wait "the list of applications" shows_re "[0-9]+ APPLICATIONS"
@@ -1674,7 +1760,7 @@ case_ui_uninstall() {
 		unchanged "$i" "$p" "$p unchanged until the confirmation"
 		i=$((i + 1))
 	done
-	ui_key y
+	ui_confirm
 	ui_wait "the summary" eval 'shows "DONE ·" && shows_re "Trashed +7 items"'
 
 	say "on disk: the application and its leftovers whole in the Trash"
@@ -1713,7 +1799,7 @@ case_ui_undo() {
 	ui_key u
 	ui_wait "the confirmation" shows "y  RESTORE NOW"
 	confirm_lists_only 8 "${paths[@]}" "$UI_A"
-	ui_key y
+	ui_confirm
 	ui_wait "the summary" eval 'shows "DONE ·" && shows_re "Restored +8 items"'
 
 	say "on disk: all of it back, the same files with the same content"
@@ -1738,6 +1824,9 @@ case_ui_undo() {
 # listed with its badge and an empty box, before and after "select
 # suggested" (a), while a cache of this script's next to them is ticked.
 case_ui_unselectable() {
+	# The runner's own suggested caches are on this case's confirmation:
+	# it reads it and declines, and ui_confirm refuses to send y here.
+	local UI_NO_CONFIRM=1 p
 	say "a cache of root's, a cache with a locked file, and an ordinary one"
 	for p in "$UI_HELD" "$UI_LOCKED" "$UI_C"; do [ ! -e "$p" ] || fail "$p exists already"; done
 	sudo -n /bin/mkdir -m 755 "$UI_HELD" || fail "cannot make $UI_HELD with sudo"
@@ -1765,6 +1854,19 @@ case_ui_unselectable() {
 	ui_wait "the suggestions, without the two" eval "row ◻ com.example.broomuiheld \"ANOTHER USER'S\" &&
 		row ◻ com.example.broomuilocked LOCKED && row ◼ com.example.broomuicache"
 	ok "select suggested ticks the ordinary cache and neither of the two"
+
+	say "the confirmation of what is selected: the ordinary cache, neither of the two; declined"
+	ui_unfilter
+	ui_key c
+	ui_wait "the confirmation" shows "y  CLEAN NOW"
+	confirm_rows
+	grep -qxF -- "$(tilde "$UI_C")" "$WORK/confirm-rows.txt" || fail "the confirmation does not list $UI_C ($WORK/confirm-rows.txt)"
+	for p in "$UI_HELD" "$UI_LOCKED"; do
+		if grep -qxF -e "$(tilde "$p")" -e "$p" "$WORK/confirm-rows.txt"; then fail "the confirmation lists $p"; fi
+	done
+	ok "the confirmation lists the ordinary cache and neither of the two"
+	ui_key n
+	ui_wait "back on the tree, nothing removed" eval 'lacks "CLEAN NOW" && shows_re "SELECTED [0-9]+ OF [0-9]+"'
 	ui_key q
 	ui_stop
 	unchanged held "$UI_HELD" "the cache of root's is untouched"

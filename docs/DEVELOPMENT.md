@@ -48,7 +48,7 @@ modification time, inode, mode and SHA-256):
 | `ui-junk` | Through the screens, in a pseudo-terminal of 100x40: the home screen, Junk cleanup, the scan. The script's own cache and log are listed ticked, its Xcode archive (a caution rule) unticked; it selects nothing (`n`), ticks its three entries by hand through the filter, reads the confirmation (exactly those three, nothing of the runner's), confirms; on disk the cache and log are gone for good, the archive is whole in the Trash, the removal log says so. The configuration switches off every other rule. |
 | `ui-uninstall` | A synthetic application with six leftovers, found through the list's filter, opened, every entry ticked, the confirmation read (exactly those seven), confirmed; all of it whole in the Trash. |
 | `ui-undo` | The Undo screen: the runs of `ui-uninstall` and `ui-junk`, found by their identifiers in the details pane, ticked, the confirmation read (exactly the eight entries in the Trash), restored; every entry back, the same files with the same content, the bundle's signature verifies, what went for good stays gone. |
-| `ui-unselectable` | A cache of root's (made with `sudo`) and one holding a locked file are listed with their badges, `ANOTHER USER'S` and `LOCKED`, and not ticked; "select suggested" (`a`) ticks an ordinary cache next to them and neither of the two; nothing is cleaned. |
+| `ui-unselectable` | A cache of root's (made with `sudo`) and one holding a locked file are listed with their badges, `ANOTHER USER'S` and `LOCKED`, and not ticked; "select suggested" (`a`) ticks an ordinary cache next to them and neither of the two, and the confirmation (read to its end) lists the ordinary one and neither of the two. It is declined: this case cannot send `y`. |
 | `junk` | Puts real files into `~/Library/Caches`, `~/Library/Logs`, Xcode's archives and `~/.m2/repository`. `scan` and `clean --dry-run` change nothing (the entries, the Trash, the removal log), and the dry run names each entry with what would happen to it; `clean` removes the caches and logs for good and moves the rest to the Trash, whole; the removal log records each; `undo --last` puts every trashed entry back as the same files with the same content. An entry of `~/.cache` goes only when named with `--path`; naming its rule says so and takes nothing. |
 | `uninstall-app` | Builds and signs a small application in `/Applications`, with leftovers in `~/Library`, and uninstalls it by its rule (`--dry-run` first, which must name every entry); checks the Trash, undoes, checks that every entry is back and the bundle's signature verifies. |
 | `uninstall-cask` | The same with a cask of a throwaway local tap whose archive the job builds (`url "file://…"`, no download): Homebrew installs it and writes a real Caskroom record, which goes with the application (broom reads what uninstalling the cask does from Homebrew's receipt), so `brew list` no longer lists the cask; after the undo it does again, and `brew uninstall --cask` works on it. On Intel the Caskroom is `/usr/local/Caskroom`. |
@@ -103,7 +103,14 @@ for a fixed time: after each key the script waits, up to two minutes, for
 what the key must bring to the screen, and a timeout fails the case with
 the last screen in the log. Before a removal is confirmed the script reads
 the confirmation and fails if it lists anything but its own entries. They
-run first, so that the Undo screen holds only their runs.
+run first, so that the Undo screen holds only their runs. Only one helper
+sends `y`, and only on the very screen whose list it has just checked; the others refuse a `y`
+as a key or in typed text. Before an uninstall is scanned, the script
+checks that no other bundle of the application's identifier exists
+anywhere (broom keeps the leftovers of an application Spotlight knows
+another copy of): the bundle the cask's archive is packed from is built
+in a folder named `*.noindex`, which Spotlight does not index, and removed
+before the install.
 
 What a hosted runner cannot show, to check by hand on a Mac of one's own
 before a release that touches it. No step sends anything of yours to the
@@ -140,6 +147,16 @@ things back.
 - **An App Store application**: install a free one you do not use,
   uninstall it the same way, check it is in the Trash, `broom undo
   --last --yes`, and check it opens; then delete it.
+- **The interface in your own terminal.** The cases draw in an emulator
+  at 100x40, on a runner whose shell has Full Disk Access. In your own
+  terminal application, at its usual size and once wider than 118
+  columns (where the details move beside the list), with the terminal
+  not in Full Disk Access: open Junk cleanup, select nothing (`n`), tick
+  only the throwaway `~/.cache/broom-check` entry, check that the
+  confirmation lists only it, clean, then put it back on the Undo
+  screen. Uninstall the App Management test application above through
+  the screens, note how a refusal is shown, and put back what moved on
+  the Undo screen.
 
 ## Releasing
 

@@ -63,6 +63,9 @@ func TestMain(m *testing.M) {
 	os.Exit(m.Run())
 }
 
+// requestWait is how long the server waits for a request's line.
+const requestWait = 5 * time.Second
+
 // Errors of the driver.
 var (
 	errUsage   = errors.New("usage: e2etty serve, key, type, screen, status or stop, then the socket")
@@ -220,7 +223,7 @@ func serve(sock string, args []string) error {
 	// What the program draws goes into the emulator; what the emulator
 	// answers (device attributes, modes, colors) goes back to it.
 	go s.draw()
-	go func() { _, _ = io.Copy(ptmx, s.emu) }()
+	go s.answer()
 	go s.wait(cmd)
 
 	// A fresh name: an old socket is not removed, it is refused.
@@ -242,6 +245,28 @@ func serve(sock string, args []string) error {
 	}
 }
 
+// answer passes what the emulator answers the program back to it. It
+// never stops reading, also when the program is gone and the write
+// fails: the emulator writes its answers into a pipe while draw holds
+// the lock, and an answer nobody read would hold the lock for good, and
+// with it every screen.
+func (s *session) answer() {
+	buf := make([]byte, 4096)
+
+	for {
+		n, err := s.emu.Read(buf)
+		if n > 0 {
+			_, _ = s.ptmx.Write(buf[:n])
+		}
+
+		if err != nil {
+			return
+		}
+	}
+}
+
+// draw puts what the program writes into the emulator. The lock is held
+// for a whole write, so that a screen is never read half drawn.
 func (s *session) draw() {
 	buf := make([]byte, 1<<16)
 
@@ -275,6 +300,9 @@ func (s *session) wait(cmd *exec.Cmd) {
 // handle answers one request; it reports whether the server must stop.
 func (s *session) handle(conn net.Conn) bool {
 	defer conn.Close()
+
+	// A client that connects and sends nothing does not hold the server.
+	_ = conn.SetReadDeadline(time.Now().Add(requestWait))
 
 	line, err := bufio.NewReader(conn).ReadString('\n')
 	if err != nil {
