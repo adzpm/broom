@@ -60,6 +60,12 @@ jobs:
       - name: Vet and test the demo build
         run: go vet -tags demo ./... && go test -tags demo ./internal/demo ./internal/shell
 
+      # The release workflow refuses a build with a build tag before it
+      # publishes anything (scripts/release-check.go). Run here too, so a
+      # change that breaks the check shows on a pull request, not on a tag.
+      - name: Check that a release would be no demo build
+        run: go run scripts/release-check.go
+
   trivy:
     runs-on: ubuntu-24.04
     steps:
