@@ -45,11 +45,12 @@ Some entries cannot go whole, and are never selected for you:
   itself (a `node_modules` of root's after `sudo npm install`, a leftover
   of root's in the uninstaller) it cannot move, and has no box. Whether
   broom may empty a folder of another user's, the system says: a folder
-  of root's that the group `staff` may write to, or that an access
-  control list opens to you, is not another user's in this sense.
-- One that holds something locked (Finder: Get Info, Locked) is marked
-  `locked`: nothing removes a locked file, and broom does not unlock what
-  you locked. Removed for good, it can be ticked by hand: the rest of it
+  of root's that the group `staff` may write to, or whose access control
+  list lets you delete what is in it, is not another user's in this
+  sense; one whose list only lets you add to it is.
+- One that is locked, or holds something locked (Finder: Get Info,
+  Locked), is marked `locked`: nothing removes a locked file, and broom
+  does not unlock what you locked. Removed for good, it can be ticked by hand: the rest of it
   goes, and the summary lists it as failed, `locked`. To the Trash it
   goes whole with a locked file inside, and not at all when it is locked
   itself, which then has no box.

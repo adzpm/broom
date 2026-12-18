@@ -198,6 +198,10 @@ func unlink(dir int, name string, st *unix.Stat_t, flags int, inside bool, t *ta
 		err = unix.Unlinkat(dir, name, flags)
 	}
 
+	if err != nil && locked(st) {
+		return fmt.Errorf("%w: %w", ErrLocked, classify(err))
+	}
+
 	if err != nil {
 		return classify(err)
 	}

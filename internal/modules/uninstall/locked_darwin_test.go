@@ -60,3 +60,26 @@ func TestAnApplicationLockedInFinderSaysSo(t *testing.T) {
 	require.NoError(t, unix.Chflags(path, 0))
 	assert.ElementsMatch(t, []string{"Editor.app", "Caches/com.example.editor"}, scan(t, e, &fake{}).covers(editorID))
 }
+
+// A leftover locked in Finder, a file by itself, does not move to the
+// Trash: its row says so and cannot be ticked, instead of being ticked
+// and refused at the confirmation.
+func TestALockedLeftoverFile(t *testing.T) {
+	e := envtest.New(t)
+
+	editor(t, e)
+	leave(t, e, "Preferences/com.example.editor.plist")
+
+	plist := e.HomePath("Library", "Preferences", "com.example.editor.plist")
+	require.NoError(t, unix.Chflags(plist, unix.UF_IMMUTABLE))
+	t.Cleanup(func() { _ = unix.Chflags(plist, 0) })
+
+	r := scan(t, e, &fake{})
+
+	leftover := r.find("Preferences/com.example.editor.plist")
+	assert.Equal(t, core.AccessLocked, leftover.Access)
+
+	n := leaf(&leftover, item{path: leftover.Path, state: stateGoes, ruleID: leftover.RuleID})
+	assert.True(t, n.Disabled)
+	assert.Equal(t, "locked", n.Badge)
+}

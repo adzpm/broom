@@ -85,8 +85,10 @@ const PermissionsHint = "Closed by file permissions, not by macOS privacy protec
 	"Full Disk Access would not open it."
 
 // BothHints are both hints, for an entry that refusals of both kinds
-// kept from being read in full.
-const BothHints = FullDiskAccessHint + " " + PermissionsHint
+// kept from being read in full: Full Disk Access, and that it would
+// not open the part file permissions closed.
+const BothHints = FullDiskAccessHint + " " +
+	"Part of it is closed by file permissions, which Full Disk Access would not open."
 
 // AccessHint is the hint for a refusal: Full Disk Access lifts what
 // macOS privacy protection refused (EPERM), and not what file

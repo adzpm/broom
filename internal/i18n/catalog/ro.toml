@@ -763,7 +763,7 @@ maybe_open_err = "lista fișierelor deschise nu e disponibilă, așa că poate f
 [data.hint]
 full_disk_access = "Fără acces. Acordă Acces complet la disc terminalului tău în Configurări sistem > Intimitate și securitate, apoi scanează din nou."
 permissions = "Închis de permisiunile fișierelor, nu de protecția confidențialității din macOS: Accesul complet la disc nu l-ar deschide."
-both = "Fără acces. Acordă Acces complet la disc terminalului tău în Configurări sistem > Intimitate și securitate, apoi scanează din nou. Închis de permisiunile fișierelor, nu de protecția confidențialității din macOS: Accesul complet la disc nu l-ar deschide."
+both = "Fără acces. Acordă Acces complet la disc terminalului tău în Configurări sistem > Intimitate și securitate, apoi scanează din nou. O parte e închisă de permisiunile fișierelor, pe care Accesul complet la disc nu le-ar deschide."
 
 [data.note]
 partly_read_item = "O parte n-a putut fi citită; mărimea ei e un minim. {hint}"

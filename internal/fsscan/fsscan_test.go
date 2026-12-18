@@ -283,8 +283,8 @@ func TestAStickyFolderHoldsOthersEntries(t *testing.T) {
 
 	h := holdingOf("/", &st)
 	require.Equal(t, holdsOthers, h)
-	assert.True(t, h.holds(&syscall.Stat_t{Uid: me + 1}))
-	assert.False(t, h.holds(&syscall.Stat_t{Uid: me}))
+	assert.True(t, h.holds("/x", &syscall.Stat_t{Uid: me + 1}))
+	assert.False(t, h.holds("/x", &syscall.Stat_t{Uid: me}))
 
 	// The same folder without the sticky bit lets its entries go.
 	setMode(&st.Mode, syscall.S_IFDIR|0o777)

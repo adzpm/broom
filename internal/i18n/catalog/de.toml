@@ -727,7 +727,7 @@ maybe_open_err = "die Liste der geöffneten Dateien ist nicht verfügbar, darum 
 [data.hint]
 full_disk_access = "Kein Zugriff. Erlauben Sie Ihrem Terminal „Festplattenvollzugriff“ in Systemeinstellungen > Datenschutz & Sicherheit und scannen Sie erneut."
 permissions = "Durch Dateirechte verschlossen, nicht durch den Datenschutz von macOS: „Festplattenvollzugriff“ öffnet es nicht."
-both = "Kein Zugriff. Erlauben Sie Ihrem Terminal „Festplattenvollzugriff“ in Systemeinstellungen > Datenschutz & Sicherheit und scannen Sie erneut. Durch Dateirechte verschlossen, nicht durch den Datenschutz von macOS: „Festplattenvollzugriff“ öffnet es nicht."
+both = "Kein Zugriff. Erlauben Sie Ihrem Terminal „Festplattenvollzugriff“ in Systemeinstellungen > Datenschutz & Sicherheit und scannen Sie erneut. Ein Teil ist durch Dateirechte verschlossen, die „Festplattenvollzugriff“ nicht öffnet."
 
 [data.note]
 partly_read_item = "Ein Teil konnte nicht gelesen werden; seine Größe ist eine Untergrenze. {hint}"

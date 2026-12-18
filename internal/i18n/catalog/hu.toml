@@ -726,7 +726,7 @@ maybe_open_err = "a megnyitott fájlok listája nem érhető el, ezért lehet, h
 [data.hint]
 full_disk_access = "Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen újra."
 permissions = "Fájlengedélyek zárják, nem a macOS adatvédelme: a Teljes hozzáférés a lemezhez sem nyitná meg."
-both = "Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen újra. Fájlengedélyek zárják, nem a macOS adatvédelme: a Teljes hozzáférés a lemezhez sem nyitná meg."
+both = "Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen újra. Egy részét fájlengedélyek zárják, ezt a Teljes hozzáférés a lemezhez sem nyitná meg."
 
 [data.note]
 partly_read = "Az elem egy része nem olvasható; a mérete alsó határ. {hint}"

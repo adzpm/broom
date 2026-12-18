@@ -727,7 +727,7 @@ maybe_open_err = "la lista de archivos abiertos no está disponible, así que pu
 [data.hint]
 full_disk_access = "Sin acceso. Concede Acceso total al disco a tu terminal en Ajustes del Sistema > Privacidad y seguridad y vuelve a analizar."
 permissions = "Cerrado por los permisos de archivo, no por la protección de privacidad de macOS: el Acceso total al disco no lo abriría."
-both = "Sin acceso. Concede Acceso total al disco a tu terminal en Ajustes del Sistema > Privacidad y seguridad y vuelve a analizar. Cerrado por los permisos de archivo, no por la protección de privacidad de macOS: el Acceso total al disco no lo abriría."
+both = "Sin acceso. Concede Acceso total al disco a tu terminal en Ajustes del Sistema > Privacidad y seguridad y vuelve a analizar. Una parte está cerrada por los permisos de archivo, que el Acceso total al disco no abriría."
 
 [data.note]
 partly_read_item = "No se pudo leer una parte; su tamaño es un mínimo. {hint}"

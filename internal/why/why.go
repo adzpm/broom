@@ -123,6 +123,7 @@ func explainEngine(err error) (string, bool) {
 		is   error
 		text string
 	}{
+		{safedelete.ErrLocked, i18n.Text("locked")},
 		{safedelete.ErrNoAccess, i18n.T("engine.no_access")},
 		{safedelete.ErrCrossDevice, i18n.T("engine.cross_device")},
 		{safedelete.ErrSymlinkInPath, i18n.T("engine.symlink")},

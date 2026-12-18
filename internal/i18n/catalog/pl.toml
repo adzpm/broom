@@ -799,7 +799,7 @@ maybe_open_err = "lista otwartych plików jest niedostępna, więc może być ot
 [data.hint]
 full_disk_access = "Brak dostępu. Nadaj swojemu terminalowi Pełny dostęp do dysku w Ustawieniach systemowych > Prywatność i ochrona, a potem zeskanuj ponownie."
 permissions = "Zamknięte przez uprawnienia plików, a nie przez ochronę prywatności macOS: Pełny dostęp do dysku tego nie otworzy."
-both = "Brak dostępu. Nadaj swojemu terminalowi Pełny dostęp do dysku w Ustawieniach systemowych > Prywatność i ochrona, a potem zeskanuj ponownie. Zamknięte przez uprawnienia plików, a nie przez ochronę prywatności macOS: Pełny dostęp do dysku tego nie otworzy."
+both = "Brak dostępu. Nadaj swojemu terminalowi Pełny dostęp do dysku w Ustawieniach systemowych > Prywatność i ochrona, a potem zeskanuj ponownie. Część jest zamknięta przez uprawnienia plików, których Pełny dostęp do dysku nie otworzy."
 
 [data.note]
 partly_read_item = "Nie udało się odczytać części; rozmiar to dolna granica. {hint}"

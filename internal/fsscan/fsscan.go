@@ -177,6 +177,11 @@ func Measure(ctx context.Context, path string, links *Links) (Usage, error) {
 	if !info.IsDir() {
 		u.add(top, links)
 
+		// A file locked by itself is as locked as one in a folder.
+		if lockedSt(top) {
+			u.Locked, u.TopLocked = 1, true
+		}
+
 		return u, nil
 	}
 
@@ -221,20 +226,10 @@ func (u *Usage) visit(p string, d fs.DirEntry, walkErr error, dev uint64, links 
 		return nil
 	}
 
-	if dir := filepath.Dir(p); held[dir].holds(st) {
-		u.Held++
-
-		delete(held, dir)
-	}
+	u.hold(p, d, st, held)
 
 	if lockedSt(st) {
 		u.Locked++
-	}
-
-	if d.IsDir() {
-		if h := holdingOf(p, st); h != holdsNothing {
-			held[p] = h
-		}
 	}
 
 	// Another filesystem mounted inside the tree is not part of it.
@@ -249,6 +244,29 @@ func (u *Usage) visit(p string, d fs.DirEntry, walkErr error, dev uint64, links 
 	u.add(st, links)
 
 	return nil
+}
+
+// hold counts another user's directory whose entries this process may
+// not remove, once it meets such an entry in it. One is enough to tell
+// that the tree cannot go whole: after it, nothing more is asked (a
+// root's application bundle would otherwise ask the system of each of
+// its folders).
+func (u *Usage) hold(p string, d fs.DirEntry, st *syscall.Stat_t, held map[string]holding) {
+	if u.Held > 0 {
+		return
+	}
+
+	if dir := filepath.Dir(p); held[dir].holds(p, st) {
+		u.Held++
+
+		return
+	}
+
+	if d.IsDir() {
+		if h := holdingOf(p, st); h != holdsNothing {
+			held[p] = h
+		}
+	}
 }
 
 // deny counts what could not be read, and whether macOS privacy
@@ -276,13 +294,21 @@ func (u *Usage) add(st *syscall.Stat_t, links *Links) {
 	u.Bytes += st.Blocks * blockSize
 }
 
-// MayEmpty reports whether this process may remove the entries of the
-// directory at path, which st describes: it may write to it, or it
-// owns it and may make it writable, as the engine does (see
-// internal/safedelete). When the permission bits say no, the system is
-// asked (access(2)): it knows the access control lists and every group
-// this user is in, which the bits and the list of groups do not tell.
+// MayEmpty reports whether this process may write to the directory
+// at path, which st describes, and so add and remove its entries: it
+// may by the permission bits, or it owns it and may make it writable,
+// as the engine does (see internal/safedelete). When the bits say no,
+// the system is asked (access(2)): it knows the access control lists
+// and every group this user is in, which the bits and the list of
+// groups do not tell. The system's yes is about adding entries; that
+// they can be removed, holdingOf asks of each.
 func MayEmpty(path string, st *syscall.Stat_t) bool {
+	return bitsLetWrite(st) || ids().mayWrite(path)
+}
+
+// bitsLetWrite reports whether the permission bits, and owning the
+// directory, let this process write to it.
+func bitsLetWrite(st *syscall.Stat_t) bool {
 	const (
 		otherWrite = 0o002
 		groupWrite = 0o020
@@ -296,10 +322,8 @@ func MayEmpty(path string, st *syscall.Stat_t) bool {
 		return true
 	case mode&otherWrite != 0:
 		return true
-	case mode&groupWrite != 0 && slices.Contains(id.groups, st.Gid):
-		return true
 	default:
-		return id.mayWrite(path)
+		return mode&groupWrite != 0 && slices.Contains(id.groups, st.Gid)
 	}
 }
 
@@ -313,6 +337,11 @@ const (
 	// holdsOthers: a sticky directory of another user's, which lets
 	// only the owner of an entry remove it (/tmp is one).
 	holdsOthers
+	// holdsUndeletable: another user's directory that an access
+	// control list lets this process write to. Adding entries is not
+	// removing them (add_file without delete_child): the system is
+	// asked of each entry whether it may be deleted.
+	holdsUndeletable
 )
 
 // holdingOf says which entries of the directory at path this process
@@ -323,23 +352,30 @@ func holdingOf(path string, st *syscall.Stat_t) holding {
 	id := ids()
 
 	switch {
-	case !MayEmpty(path, st):
+	case bitsLetWrite(st):
+	case !id.mayWrite(path):
 		return holdsAll
-	case id.uid != 0 && st.Uid != id.uid && uint32(st.Mode)&sticky != 0: //nolint:unconvert,nolintlint // uint16 on Darwin
-		return holdsOthers
 	default:
-		return holdsNothing
+		return holdsUndeletable
 	}
+
+	if id.uid != 0 && st.Uid != id.uid && uint32(st.Mode)&sticky != 0 { //nolint:unconvert,nolintlint // uint16 on Darwin
+		return holdsOthers
+	}
+
+	return holdsNothing
 }
 
-// holds reports whether an entry st describes, in a directory of this
-// holding, stays when the directory is emptied.
-func (h holding) holds(st *syscall.Stat_t) bool {
+// holds reports whether the entry at path, which st describes, stays
+// when a directory of this holding is emptied.
+func (h holding) holds(path string, st *syscall.Stat_t) bool {
 	switch h {
 	case holdsAll:
 		return true
 	case holdsOthers:
 		return st.Uid != ids().uid
+	case holdsUndeletable:
+		return !ids().mayDelete(path)
 	case holdsNothing:
 		return false
 	default:
@@ -352,14 +388,18 @@ type identity struct {
 	uid    uint32
 	groups []uint32
 	// mayWrite asks the system whether this process may write to and
-	// search a directory.
-	mayWrite func(path string) bool
+	// search a directory; mayDelete whether it may delete an entry.
+	mayWrite  func(path string) bool
+	mayDelete func(path string) bool
 }
 
 // ids is the identity of this process, read once. A test may stand in
 // another one (see Stranger).
 var ids = sync.OnceValue(func() identity {
-	id := identity{uid: uint32(os.Geteuid()), groups: []uint32{uint32(os.Getegid())}, mayWrite: mayWrite}
+	id := identity{
+		uid: uint32(os.Geteuid()), groups: []uint32{uint32(os.Getegid())},
+		mayWrite: mayWrite, mayDelete: mayDelete,
+	}
 
 	groups, _ := os.Getgroups()
 	for _, g := range groups {
@@ -370,9 +410,10 @@ var ids = sync.OnceValue(func() identity {
 })
 
 // mayWrite asks the system whether this process may write to and
-// search the directory at path.
+// search the directory at path. A link is not followed: the walk met
+// a directory there.
 func mayWrite(path string) bool {
-	return unix.Faccessat(unix.AT_FDCWD, path, unix.W_OK|unix.X_OK, 0) == nil
+	return unix.Faccessat(unix.AT_FDCWD, path, unix.W_OK|unix.X_OK, accessFlags) == nil
 }
 
 func devOf(st *syscall.Stat_t) uint64 {
@@ -417,7 +458,8 @@ func Stranger() func() {
 	}
 
 	saved := ids
-	stranger := identity{uid: saved().uid + 1, mayWrite: func(string) bool { return false }}
+	no := func(string) bool { return false }
+	stranger := identity{uid: saved().uid + 1, mayWrite: no, mayDelete: no}
 	ids = func() identity { return stranger }
 
 	return func() { ids = saved }

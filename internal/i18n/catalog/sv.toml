@@ -727,7 +727,7 @@ maybe_open_err = "listan över öppna filer är inte tillgänglig, så den kan v
 [data.hint]
 full_disk_access = "Ingen åtkomst. Ge din terminal Full skivtillgång i Systeminställningar > Integritet och säkerhet och sök sedan igen."
 permissions = "Stängt av filbehörigheter, inte av macOS integritetsskydd: Full skivtillgång skulle inte öppna det."
-both = "Ingen åtkomst. Ge din terminal Full skivtillgång i Systeminställningar > Integritet och säkerhet och sök sedan igen. Stängt av filbehörigheter, inte av macOS integritetsskydd: Full skivtillgång skulle inte öppna det."
+both = "Ingen åtkomst. Ge din terminal Full skivtillgång i Systeminställningar > Integritet och säkerhet och sök sedan igen. En del är stängd av filbehörigheter, som Full skivtillgång inte skulle öppna."
 
 [data.note]
 partly_read_item = "En del kunde inte läsas; storleken är en nedre gräns. {hint}"

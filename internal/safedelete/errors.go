@@ -54,6 +54,10 @@ var (
 	// ErrNoAccess: the system denied the operation (file permissions or
 	// macOS privacy protection).
 	ErrNoAccess = errors.New("no access")
+	// ErrLocked: the entry carries a flag that keeps it in place
+	// (Finder: Get Info, Locked). It wraps ErrNoAccess as well: the
+	// system refused.
+	ErrLocked = errors.New("locked")
 	// ErrNotMovable: the entry cannot be moved to the Trash: it, or
 	// the folder it is in, belongs to another user or is locked. The
 	// error that wraps it says which.
@@ -133,6 +137,16 @@ func classify(err error) error {
 	}
 }
 
+// explainNoAccess is Explain for a refusal of the system: of a locked
+// entry, that it is locked.
+func explainNoAccess(err error) string {
+	if errors.Is(err, ErrLocked) {
+		return "locked"
+	}
+
+	return "no access"
+}
+
 // Explain turns an engine error into a short phrase for the user.
 func Explain(err error) string {
 	var denied *DeniedError
@@ -150,7 +164,7 @@ func Explain(err error) string {
 		errors.Is(err, ErrGuard), errors.Is(err, ErrNotMovable):
 		return explainCheck(err)
 	case errors.Is(err, ErrNoAccess):
-		return "no access"
+		return explainNoAccess(err)
 	case errors.Is(err, ErrCrossDevice):
 		return "on another volume"
 	case errors.Is(err, ErrSymlinkInPath):

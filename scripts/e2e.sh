@@ -864,6 +864,9 @@ case_access() {
 	local root_cache=$HOME/Library/Caches/com.example.broom-e2e.sudo
 	local group_cache=$HOME/Library/Caches/com.example.broom-e2e.staff
 	local acl_cache=$HOME/Library/Caches/com.example.broom-e2e.acl
+	# And one of root's whose list lets runner add entries and not delete
+	# them: the system's yes to writing is not a yes to emptying.
+	local drop_cache=$HOME/Library/Caches/com.example.broom-e2e.dropbox
 	local cfg="$HOME/Library/Application Support/broom/config.json"
 	local D=$HOME/BroomE2E-access
 	local M=$HOME/.m2/repository/broom-e2e-access run kind
@@ -967,35 +970,41 @@ case_access() {
 	keep after-closed-cache "$cache_inside"
 	same "$OUT/$CASE/snap-before-closed-cache.txt" "$OUT/$CASE/snap-after-closed-cache.txt" "the closed cache is untouched"
 
-	say "caches of root's: mode 755 is held; mode 775 of the group staff, and an ACL for runner, go whole"
-	for p in "$root_cache" "$group_cache" "$acl_cache"; do [ ! -e "$p" ] || fail "$p exists already"; done
+	say "caches of root's: mode 755 and an ACL that only adds are held; mode 775 of the group staff, and an ACL for runner, go whole"
+	for p in "$root_cache" "$group_cache" "$acl_cache" "$drop_cache"; do [ ! -e "$p" ] || fail "$p exists already"; done
 	[ ! -e "$cfg" ] || fail "a broom configuration exists already"
 	sudo -n /bin/mkdir -m 755 "$root_cache" || fail "cannot make $root_cache with sudo"
 	sudo -n /bin/mkdir -m 775 "$group_cache" || fail "cannot make $group_cache with sudo"
 	sudo -n /bin/mkdir -m 755 "$acl_cache" || fail "cannot make $acl_cache with sudo"
 	sudo -n /bin/chmod +a "runner allow add_file,add_subdirectory,delete_child" "$acl_cache" ||
 		fail "cannot give runner an ACL on $acl_cache"
-	for p in "$root_cache" "$group_cache" "$acl_cache"; do
+	sudo -n /bin/mkdir -m 755 "$drop_cache" || fail "cannot make $drop_cache with sudo"
+	sudo -n /bin/chmod +a "runner allow add_file,add_subdirectory" "$drop_cache" ||
+		fail "cannot give runner an ACL on $drop_cache"
+	for p in "$root_cache" "$group_cache" "$acl_cache" "$drop_cache"; do
 		sudo -n /bin/dd if=/dev/urandom of="$p/cache.db" bs=1024 count=64 2>/dev/null ||
 			fail "cannot write $p/cache.db with sudo"
 		[ "$(stat -f %Su "$p")" = root ] && [ "$(stat -f %Su "$p/cache.db")" = root ] || fail "$p is not root's"
 	done
 	{
-		stat -f '%Sp %Su:%Sg %N' "$root_cache" "$root_cache/cache.db" "$group_cache" "$acl_cache"
-		/bin/ls -led "$acl_cache"
+		stat -f '%Sp %Su:%Sg %N' "$root_cache" "$root_cache/cache.db" "$group_cache" "$acl_cache" "$drop_cache"
+		/bin/ls -led "$acl_cache" "$drop_cache"
 		/usr/bin/id -Gn
 	} | tee "$OUT/$CASE/root-cache.txt"
 	[ "$(stat -f %Sg "$group_cache")" = staff ] || fail "$group_cache does not have the group staff"
 	case " $(/usr/bin/id -Gn) " in *" staff "*) ;; *) fail "runner is not in the group staff" ;; esac
 	keep before-root-cache "$root_cache"
+	keep before-drop-cache "$drop_cache"
 	b scan-json-root scan --json
 	expect_rc 0
 	finding "$LAST" "$root_cache" '.access == "held" and (.selected | not)'
 	finding "$LAST" "$group_cache" '.access == "full" and .selected'
 	finding "$LAST" "$acl_cache" '.access == "full" and .selected'
+	finding "$LAST" "$drop_cache" '.access == "held" and (.selected | not)'
 	b scan-root scan
 	expect_rc 0
 	printed "$(tilde "$root_cache")  [another user's]" "$LAST"
+	printed "$(tilde "$drop_cache")  [another user's]" "$LAST"
 	held_left
 	# A plain clean, with every rule but user-caches switched off: what
 	# it leaves is the point here, not the rest of the runner's junk.
@@ -1007,16 +1016,20 @@ case_access() {
 	b clean-dry-run-root clean --dry-run
 	expect_rc 0
 	not_named "$root_cache"
+	not_named "$drop_cache"
 	listed "would remove" "$group_cache"
 	listed "would remove" "$acl_cache"
+	only_ours
 	held_left
 	b clean-root clean --yes
 	expect_rc 0
 	not_named "$root_cache"
+	not_named "$drop_cache"
 	listed removed "$group_cache"
 	listed removed "$acl_cache"
 	held_left
 	unchanged root-cache "$root_cache" "a plain clean leaves the cache of root's"
+	unchanged drop-cache "$drop_cache" "a plain clean leaves the cache of root's whose list only adds"
 	for p in "$group_cache" "$acl_cache"; do
 		absent "$p"
 		last_done "$p" '.result == "removed"'
@@ -1025,8 +1038,10 @@ case_access() {
 	b clean-rule-root clean --yes --rule user-caches
 	expect_rc 1
 	listed failed "$root_cache" "another user's"
+	listed failed "$drop_cache" "another user's"
 	if grep -q "Full Disk Access" "$LAST"; then fail "Full Disk Access is suggested for a folder of root's ($LAST)"; fi
 	unchanged root-cache "$root_cache" "named, nothing of it goes: all of it is root's"
+	unchanged drop-cache "$drop_cache" "named, nothing of the cache whose list only adds goes"
 	last_done "$root_cache" '.result == "failed" and any(.left[]?; .path == "cache.db")'
 	rm -f "$cfg" "$WORK/access-made-config"
 	ok "the cache of root's: held, left by a plain clean, named it fails as another user's, and the log says what stayed"
@@ -1034,7 +1049,21 @@ case_access() {
 	chmod 755 "$archives" "$D/closed-eacces"
 	rm -rf "$archives" "$cache_inside" "$D" "$M"
 	sudo -n /bin/rm -rf "$HOME/Library/Caches/com.example.broom-e2e.sudo" \
-		"$HOME/Library/Caches/com.example.broom-e2e.staff" "$HOME/Library/Caches/com.example.broom-e2e.acl"
+		"$HOME/Library/Caches/com.example.broom-e2e.staff" "$HOME/Library/Caches/com.example.broom-e2e.acl" \
+		"$HOME/Library/Caches/com.example.broom-e2e.dropbox"
+}
+
+# only_ours: a plain dry run here would take nothing but this script's
+# own caches: every "would remove" line names a com.example.broom-e2e.*
+# entry. Checked before the real clean runs.
+only_ours() {
+	local line
+	while IFS= read -r line; do
+		case "$line" in
+		"would remove "*" ~/Library/Caches/com.example.broom-e2e."*) ;;
+		"would remove "*) fail "a plain clean would take what is not this script's: $line ($LAST)" ;;
+		esac
+	done <"$LAST"
 }
 
 # last_done <path> <jq condition>: the last line of the removal log that
@@ -1349,7 +1378,8 @@ cleanup_access() {
 	chmod 755 "$HOME/Library/Caches/com.example.broom-e2e.closed" "$HOME/BroomE2E-access/closed-eacces" 2>/dev/null
 	rm -rf "$HOME/Library/Caches/com.example.broom-e2e.closed" "$HOME/BroomE2E-access" "$HOME/.m2/repository/broom-e2e-access"
 	sudo -n /bin/rm -rf "$HOME/Library/Caches/com.example.broom-e2e.sudo" \
-		"$HOME/Library/Caches/com.example.broom-e2e.staff" "$HOME/Library/Caches/com.example.broom-e2e.acl" 2>/dev/null
+		"$HOME/Library/Caches/com.example.broom-e2e.staff" "$HOME/Library/Caches/com.example.broom-e2e.acl" \
+		"$HOME/Library/Caches/com.example.broom-e2e.dropbox" 2>/dev/null
 	if [ -e "$WORK/access-made-config" ]; then
 		rm -f "$HOME/Library/Application Support/broom/config.json" "$WORK/access-made-config"
 	fi

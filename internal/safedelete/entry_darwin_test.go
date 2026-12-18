@@ -120,3 +120,26 @@ func TestLinkIntoAProtectedTreeHoweverItIsSpelled(t *testing.T) {
 		assert.True(t, envtest.Exists(t, filepath.Join(apps, name)), name)
 	}
 }
+
+// A locked file inside an entry removed for good stays, and the result
+// (and so the removal log) says why: it is locked, not "no access".
+func TestALockedFileStaysAsLocked(t *testing.T) {
+	f := newFixture(t)
+	dir := filepath.Join(f.root, "with-locked")
+	file := filepath.Join(dir, "kept")
+
+	envtest.Write(t, filepath.Join(dir, "free"), 10)
+	envtest.Write(t, file, 10)
+	require.NoError(t, unix.Chflags(file, unix.UF_IMMUTABLE))
+	t.Cleanup(func() { _ = unix.Chflags(file, 0) })
+
+	results := f.run(f.item(dir))
+
+	assert.Equal(t, OutcomeFailed, results[0].Outcome)
+	require.ErrorIs(t, results[0].Err, ErrLocked)
+	require.ErrorIs(t, results[0].Err, ErrNoAccess, "the system refused, as before")
+	require.Len(t, results[0].Left, 1)
+	assert.Equal(t, Left{Path: "kept", Reason: "locked"}, results[0].Left[0])
+	assert.FileExists(t, file)
+	assert.NoFileExists(t, filepath.Join(dir, "free"))
+}

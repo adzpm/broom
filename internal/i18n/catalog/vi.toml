@@ -690,7 +690,7 @@ maybe_open_err = "không có danh sách tệp đang mở, nên nó có thể đa
 [data.hint]
 full_disk_access = "Không có quyền truy cập. Cấp Quyền truy cập đầy đủ vào ổ đĩa cho terminal trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật, rồi quét lại."
 permissions = "Bị đóng bởi quyền tệp, không phải bởi bảo vệ quyền riêng tư của macOS: Quyền truy cập đầy đủ vào ổ đĩa sẽ không mở được."
-both = "Không có quyền truy cập. Cấp Quyền truy cập đầy đủ vào ổ đĩa cho terminal trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật, rồi quét lại. Bị đóng bởi quyền tệp, không phải bởi bảo vệ quyền riêng tư của macOS: Quyền truy cập đầy đủ vào ổ đĩa sẽ không mở được."
+both = "Không có quyền truy cập. Cấp Quyền truy cập đầy đủ vào ổ đĩa cho terminal trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật, rồi quét lại. Một phần bị đóng bởi quyền tệp, mà Quyền truy cập đầy đủ vào ổ đĩa sẽ không mở được."
 
 [data.note]
 partly_read = "Không đọc được một phần mục này; dung lượng là cận dưới. {hint}"

@@ -727,7 +727,7 @@ maybe_open_err = "la liste des fichiers ouverts n'est pas disponible, donc il es
 [data.hint]
 full_disk_access = "Accès refusé. Accordez l'Accès complet au disque à votre terminal dans Réglages Système > Confidentialité et sécurité, puis analysez à nouveau."
 permissions = "Fermé par les permissions de fichiers, pas par la protection de la vie privée de macOS : l'Accès complet au disque ne l'ouvrirait pas."
-both = "Accès refusé. Accordez l'Accès complet au disque à votre terminal dans Réglages Système > Confidentialité et sécurité, puis analysez à nouveau. Fermé par les permissions de fichiers, pas par la protection de la vie privée de macOS : l'Accès complet au disque ne l'ouvrirait pas."
+both = "Accès refusé. Accordez l'Accès complet au disque à votre terminal dans Réglages Système > Confidentialité et sécurité, puis analysez à nouveau. Une partie est fermée par les permissions de fichiers, que l'Accès complet au disque n'ouvrirait pas."
 
 [data.note]
 partly_read_item = "Une partie n'a pas pu être lue ; sa taille est un minimum. {hint}"

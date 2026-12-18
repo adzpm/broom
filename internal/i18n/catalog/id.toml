@@ -690,7 +690,7 @@ maybe_open_err = "daftar file yang terbuka tidak tersedia, jadi mungkin sedang t
 [data.hint]
 full_disk_access = "Tanpa akses. Beri terminal Akses Disk Penuh di Pengaturan Sistem > Privasi & Keamanan, lalu pindai ulang."
 permissions = "Tertutup oleh izin berkas, bukan oleh perlindungan privasi macOS: Akses Disk Penuh tidak akan membukanya."
-both = "Tanpa akses. Beri terminal Akses Disk Penuh di Pengaturan Sistem > Privasi & Keamanan, lalu pindai ulang. Tertutup oleh izin berkas, bukan oleh perlindungan privasi macOS: Akses Disk Penuh tidak akan membukanya."
+both = "Tanpa akses. Beri terminal Akses Disk Penuh di Pengaturan Sistem > Privasi & Keamanan, lalu pindai ulang. Sebagian tertutup oleh izin berkas, yang tidak akan dibuka oleh Akses Disk Penuh."
 
 [data.note]
 partly_read = "Sebagian item ini tidak dapat dibaca; ukurannya adalah batas bawah. {hint}"

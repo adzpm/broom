@@ -799,7 +799,7 @@ maybe_open_err = "seznam otevřených souborů není k dispozici, takže může 
 [data.hint]
 full_disk_access = "Bez přístupu. Udělte svému terminálu Plný přístup k disku v Nastavení systému > Soukromí a zabezpečení a pak skenujte znovu."
 permissions = "Uzavřeno oprávněními souborů, ne ochranou soukromí macOS: Plný přístup k disku to neotevře."
-both = "Bez přístupu. Udělte svému terminálu Plný přístup k disku v Nastavení systému > Soukromí a zabezpečení a pak skenujte znovu. Uzavřeno oprávněními souborů, ne ochranou soukromí macOS: Plný přístup k disku to neotevře."
+both = "Bez přístupu. Udělte svému terminálu Plný přístup k disku v Nastavení systému > Soukromí a zabezpečení a pak skenujte znovu. Část je uzavřena oprávněními souborů, které Plný přístup k disku neotevře."
 
 [data.note]
 partly_read_item = "Část se nepodařilo přečíst; velikost je dolní mez. {hint}"

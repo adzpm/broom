@@ -783,7 +783,7 @@ maybe_open_err = "the list of open files is unavailable, so it may be open"
 [data.hint]
 full_disk_access = "No access. Grant Full Disk Access to your terminal in System Settings > Privacy & Security, then scan again."
 permissions = "Closed by file permissions, not by macOS privacy protection: Full Disk Access would not open it."
-both = "No access. Grant Full Disk Access to your terminal in System Settings > Privacy & Security, then scan again. Closed by file permissions, not by macOS privacy protection: Full Disk Access would not open it."
+both = "No access. Grant Full Disk Access to your terminal in System Settings > Privacy & Security, then scan again. Part of it is closed by file permissions, which Full Disk Access would not open."
 
 [data.note]
 partly_read = "Part of this entry could not be read; its size is a lower bound. {hint}"

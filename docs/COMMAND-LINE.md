@@ -84,9 +84,10 @@ read and may remove: `full`; `partial`, part of it could not be read
 `held`, it holds a folder of another user's that broom may not empty, or
 is one and goes to the Trash (`another user's`); `locked`, it holds
 something locked in Finder, or is locked and goes to the Trash
-(`locked`). Whether broom may empty a folder of another user's, the
-system says, access control lists and groups included. Only `full` is
-ever `selected`.
+(`locked`; a locked file by itself too). Whether broom may empty a
+folder of another user's, the system says, access control lists and
+groups included: a list that lets you add entries and not delete them
+does not count. Only `full` is ever `selected`.
 
 `broom updates` is the one command that can go online, and only with
 `--check`: it then asks the Sparkle feed each application names and

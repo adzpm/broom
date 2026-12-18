@@ -727,7 +727,7 @@ maybe_open_err = "l'elenco dei file aperti non è disponibile, quindi potrebbe e
 [data.hint]
 full_disk_access = "Nessun accesso. Concedi l'Accesso completo al disco al tuo terminale in Impostazioni di Sistema > Privacy e sicurezza, poi ripeti la scansione."
 permissions = "Chiuso dai permessi dei file, non dalla protezione della privacy di macOS: l'Accesso completo al disco non lo aprirebbe."
-both = "Nessun accesso. Concedi l'Accesso completo al disco al tuo terminale in Impostazioni di Sistema > Privacy e sicurezza, poi ripeti la scansione. Chiuso dai permessi dei file, non dalla protezione della privacy di macOS: l'Accesso completo al disco non lo aprirebbe."
+both = "Nessun accesso. Concedi l'Accesso completo al disco al tuo terminale in Impostazioni di Sistema > Privacy e sicurezza, poi ripeti la scansione. Una parte è chiusa dai permessi dei file, che l'Accesso completo al disco non aprirebbe."
 
 [data.note]
 partly_read_item = "Una parte non è stata letta; la sua dimensione è un minimo. {hint}"

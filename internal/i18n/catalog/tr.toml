@@ -726,7 +726,7 @@ maybe_open_err = "açık dosyaların listesi alınamıyor, bu yüzden açık ola
 [data.hint]
 full_disk_access = "Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam Disk Erişimi verin, sonra yeniden tarayın."
 permissions = "macOS gizlilik koruması değil, dosya izinleri kapatıyor: Tam Disk Erişimi bunu açmaz."
-both = "Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam Disk Erişimi verin, sonra yeniden tarayın. macOS gizlilik koruması değil, dosya izinleri kapatıyor: Tam Disk Erişimi bunu açmaz."
+both = "Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam Disk Erişimi verin, sonra yeniden tarayın. Bir kısmını dosya izinleri kapatıyor; Tam Disk Erişimi onu açmaz."
 
 [data.note]
 partly_read = "Bu öğenin bir kısmı okunamadı; boyutu alt sınırdır. {hint}"
