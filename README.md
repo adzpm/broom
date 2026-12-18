@@ -12,8 +12,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/adzpm/broom?color=EEEEFB&amp;label=license&amp;labelColor=1A1AC8&amp;style=flat-square" alt="License"></a>
 </p>
 
-**A full-screen Mac cleaner in your terminal.** Every kind of clutter
-in one window, every entry shown before it goes, one binary without sudo.
+**A full-screen Mac cleaner in your terminal.** Caches, Docker,
+simulators, apps, duplicates and disk usage in one window; every entry
+shown before it goes; one binary without sudo.
 
 <p>
   <img src="docs/broom.gif" width="830" alt="broom: the home screen with its modules, a scan of the junk cleanup, a simulator device ticked, the confirmation naming what goes and how, and what was freed">
@@ -26,10 +27,11 @@ in one window, every entry shown before it goes, one binary without sudo.
   startup items; applications that have a newer version.
 - **You see every entry before it goes.** Each module lists what it found
   with its size and what it is; you tick what goes, and the confirmation
-  names every entry and how it goes: for good, to the Trash, or removed
-  by Docker.
-- **One binary, no sudo.** No administrator rights, nothing left running
-  in the background, and the network only when you ask it to check your
+  names every entry and what happens to it;
+  [two things Docker and simctl take along](docs/COMPARISON.md#what-the-confirmation-does-not-name)
+  are not on it.
+- **One binary, no sudo.** No administrator rights, no process of its
+  own left running, and the network only when you ask it to check your
   applications for updates.
 
 ```sh
@@ -76,11 +78,11 @@ cleaner for the Mac terminal, and it does more. Where the two differ:
 
 | | broom | Mole |
 |---|---|---|
-| One window | every module in one full-screen interface | `mo` opens a menu that runs each command; `analyze` and `status` are full-screen |
+| One window | every module in one full-screen interface | `mo` opens a menu that runs each command on its own; `analyze` and `status` are full-screen, and `uninstall`, `installer`, `slim` and `purge` show full-screen lists to pick from |
 | Before anything goes | every entry listed; you tick; the confirmation names each | `mo clean` has no list to confirm (`--dry-run` previews); `uninstall`, `purge`, `installer`, `analyze` and `slim` show what they would remove and ask |
-| Administrator rights | never asked for | asked for when a task needs them |
-| In the background | nothing; the network only for the update check you start | looks for a newer Mole when an interactive command runs |
-| What goes for good | caches, logs, crash reports, Docker's build cache and dangling images; what you might want back only when you pick it; the rest to the Trash, for `broom undo` | what `clean`, `purge` and `installer` remove; `uninstall`, `analyze` and `slim` use the Trash |
+| Administrator rights | never asked for; what needs them is listed and left alone | asked for when a task needs them |
+| In the background | no process of its own left running; the network only for the update check you start | looks for a newer Mole when an interactive command runs |
+| What goes for good | caches, logs, crash reports, firmware downloads, Docker's build cache and dangling images; what you might want back only when you pick it; the rest to the Trash, for `broom undo` | what `clean`, `purge` and `installer` remove; `uninstall`, `analyze` and `slim` use the Trash |
 | Only in Mole | — | `mo optimize` (maintenance), `mo status` (system monitor), Intel-code removal, installers in Downloads, Windows and Linux versions, a formula in Homebrew's own repository |
 
 Sources, and mac-cleanup-py too: [docs/COMPARISON.md](docs/COMPARISON.md)
@@ -136,7 +138,8 @@ Settings and the configuration file:
   selected for you. Two things cannot go to the Trash, and for them the
   confirmation says first that `broom undo` cannot bring them back:
   Docker images and build cache, which live inside Docker (broom has the
-  Docker daemon of this Mac remove only what a build or a pull makes
+  Docker daemon of this Mac remove only the build cache, dangling images
+  and images no container uses, which a build or a pull usually makes
   again, and shows the exact requests first); and a local Time Machine
   snapshot, a moment the Mac can be restored to, which broom removes
   with tmutil only when you select it in Disk usage.
