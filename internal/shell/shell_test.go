@@ -149,6 +149,8 @@ func quits(cmd tea.Cmd) bool {
 }
 
 func TestHomeListsTheModules(t *testing.T) {
+	drawsTheSandboxChip(t)
+
 	app, _ := newApp(t)
 	view := text(app)
 
@@ -178,6 +180,8 @@ func TestHomeNavigation(t *testing.T) {
 }
 
 func TestOpenAndCloseAModule(t *testing.T) {
+	drawsTheSandboxChip(t)
+
 	app, screen := newApp(t)
 
 	press(app, "enter")

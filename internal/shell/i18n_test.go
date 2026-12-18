@@ -75,6 +75,8 @@ func TestTheFrameFitsWordsOfAnyLengthAndWidth(t *testing.T) {
 }
 
 func TestTheMastheadShowsWhereThereIsRoom(t *testing.T) {
+	drawsTheSandboxChip(t)
+
 	app, _ := newHome(t, 3, 80, 24)
 	assert.True(t, hasFacts(text(app)), "the main screen has the facts from 80x24")
 	assert.Contains(t, text(app), "HOME     ~ ", "home is the home, and the chip says it is a sandbox")

@@ -50,6 +50,15 @@ jobs:
             exit 1
           fi
 
+      # The demo build (-tags demo, docs/DEVELOPMENT.md) is for recordings
+      # only: no release may carry a build tag, from GOFLAGS or the config.
+      - name: Check that the release is no demo build
+        run: |
+          if go env GOFLAGS | grep -qw demo || grep -Eq '^\s*(tags|flags):|-tags' .goreleaser.yaml; then
+            echo "::error::The release would be built with build tags; the demo build is for recordings only"
+            exit 1
+          fi
+
       # The release here (GITHUB_TOKEN), and the cask in adzpm/homebrew-tap
       # (an SSH deploy key with write access to that repository only).
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0

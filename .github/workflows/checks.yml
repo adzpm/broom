@@ -54,6 +54,12 @@ jobs:
           GOOS: darwin
         run: task vet lint
 
+      # The demo build (-tags demo) records the README's demo
+      # (scripts/demo.tape) and is built nowhere else: this keeps it
+      # compiling and its own tests passing. A few seconds.
+      - name: Vet and test the demo build
+        run: go vet -tags demo ./... && go test -tags demo ./internal/demo ./internal/shell
+
   trivy:
     runs-on: ubuntu-24.04
     steps:

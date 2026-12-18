@@ -41,13 +41,21 @@ drawn, never what is done:
   user sees it.
 
 Nothing the sandbox does changes: it is the same fixture home, and
-Docker, simctl, tmutil and launchd are still the simulated ones. The switch is `demo.Build` (`internal/demo`), a constant chosen by
-the build tag: no variable, flag or `-ldflags` can set it in another
-build, and `TestOnlyTheBuildTagMakesARecording` and
+Docker, simctl, tmutil and launchd are still the simulated ones. Outside
+a sandbox a demo build changes nothing: no wait, the real disk, and no
+sandbox to label. The switch is `demo.Build` (`internal/demo`), a
+constant chosen by the build tag: no variable, flag or `-ldflags` can
+set it in another build, the release workflow refuses to build with a
+tag, and `TestOnlyTheBuildTagMakesARecording` and
 `TestASandboxCarriesItsChipInEveryBuildButTheDemo` fail if a normal
-build drew a sandbox without its chip. `go test -tags demo
-./internal/demo` and `go test -tags demo -run
-TestADemoBuildDrawsNoSandboxChip ./internal/shell` check the demo side. Tests never touch real data: inside a test binary the engine
+build drew a sandbox without its chip. The `check` job of CI also vets
+the whole tree with the tag and runs `go test -tags demo ./internal/demo
+./internal/shell`, so the demo build keeps compiling; under the tag the
+tests that draw a sandbox's masthead skip (`drawsTheSandboxChip`), and
+`TestADemoBuildDrawsNoSandboxChip` checks what the demo build draws
+instead.
+
+Tests never touch real data: inside a test binary the engine
 refuses any path outside the temporary directory.
 
 `.github/assets/social-preview.png` is the card GitHub shows for links to

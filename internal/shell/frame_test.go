@@ -13,6 +13,8 @@ import (
 )
 
 func TestTheMastheadIsDrawnAsTheOwnerDrewIt(t *testing.T) {
+	drawsTheSandboxChip(t)
+
 	app, _ := newHome(t, 7, 80, 24)
 	lines := strings.Split(text(app), "\n")
 	require.Len(t, lines, 24)
@@ -40,6 +42,8 @@ func TestTheMastheadIsDrawnAsTheOwnerDrewIt(t *testing.T) {
 }
 
 func TestTheMastheadOnASmallTerminal(t *testing.T) {
+	drawsTheSandboxChip(t)
+
 	// The smallest terminal: no air over the masthead and under the
 	// keys, and no facts.
 	app, _ := newHome(t, 8, minWidth, minHeight)
