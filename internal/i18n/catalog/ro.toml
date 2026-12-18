@@ -2064,6 +2064,19 @@ remove_this_local_time_machine_snapshot = "șterge definitiv acest instantaneu l
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} imagine Docker e construită pe imagini fără nume: Docker le șterge odată cu ea pe cele pe care nu le folosește nicio altă imagine, iar lista nu le numește."
+parents.few = "{count} imagini Docker sunt construite pe imagini fără nume: Docker le șterge odată cu ele pe cele pe care nu le folosește nicio altă imagine, iar lista nu le numește."
+parents.other = "{count} de imagini Docker sunt construite pe imagini fără nume: Docker le șterge odată cu ele pe cele pe care nu le folosește nicio altă imagine, iar lista nu le numește."
+pair.one = "{count} dispozitiv de simulator e asociat cu altul (un ceas cu un telefon): simctl desface perechea când uită dispozitivul, iar broom undo aduce dispozitivul înapoi fără ea."
+pair.few = "{count} dispozitive de simulator sunt asociate cu altele (un ceas cu un telefon): simctl desface perechile când uită dispozitivele, iar broom undo aduce dispozitivele înapoi fără ele."
+pair.other = "{count} de dispozitive de simulator sunt asociate cu altele (un ceas cu un telefon): simctl desface perechile când uită dispozitivele, iar broom undo aduce dispozitivele înapoi fără ele."
+maybe_pair.one = "{count} dispozitiv de simulator poate e asociat cu altul (broom nu a putut citi perechile): simctl ar desface perechea, iar broom undo nu o aduce înapoi."
+maybe_pair.few = "{count} dispozitive de simulator poate sunt asociate cu altele (broom nu a putut citi perechile): simctl ar desface perechile, iar broom undo nu le aduce înapoi."
+maybe_pair.other = "{count} de dispozitive de simulator poate sunt asociate cu altele (broom nu a putut citi perechile): simctl ar desface perechile, iar broom undo nu le aduce înapoi."
+
 [flow.commands]
 fate = "șters de propriul program"
 confirm = "Șterse de programul lor"

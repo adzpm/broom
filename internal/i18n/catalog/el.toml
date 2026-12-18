@@ -1933,6 +1933,16 @@ remove_this_local_time_machine_snapshot = "οριστική αφαίρεση α�
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} εικόνα Docker είναι χτισμένη πάνω σε εικόνες χωρίς όνομα: όσες δεν χρησιμοποιεί άλλη εικόνα, το Docker τις αφαιρεί μαζί της, και η λίστα δεν τις ονομάζει."
+parents.other = "{count} εικόνες Docker είναι χτισμένες πάνω σε εικόνες χωρίς όνομα: όσες δεν χρησιμοποιεί άλλη εικόνα, το Docker τις αφαιρεί μαζί τους, και η λίστα δεν τις ονομάζει."
+pair.one = "{count} συσκευή προσομοιωτή είναι σε ζεύγος με άλλη (ένα ρολόι με ένα τηλέφωνο): το simctl διαλύει το ζεύγος όταν ξεχνά τη συσκευή, και το broom undo επαναφέρει τη συσκευή χωρίς αυτό."
+pair.other = "{count} συσκευές προσομοιωτή είναι σε ζεύγος με άλλες (ένα ρολόι με ένα τηλέφωνο): το simctl διαλύει τα ζεύγη όταν ξεχνά τις συσκευές, και το broom undo επαναφέρει τις συσκευές χωρίς αυτά."
+maybe_pair.one = "{count} συσκευή προσομοιωτή ίσως είναι σε ζεύγος με άλλη (το broom δεν μπόρεσε να διαβάσει τα ζεύγη): το simctl θα διέλυε το ζεύγος, και το broom undo δεν το επαναφέρει."
+maybe_pair.other = "{count} συσκευές προσομοιωτή ίσως είναι σε ζεύγος με άλλες (το broom δεν μπόρεσε να διαβάσει τα ζεύγη): το simctl θα διέλυε τα ζεύγη, και το broom undo δεν τα επαναφέρει."
+
 [flow.commands]
 fate = "το αφαιρεί το δικό του πρόγραμμα"
 confirm = "Τα αφαιρεί το πρόγραμμά τους"

@@ -1934,6 +1934,16 @@ remove_this_local_time_machine_snapshot = "ta bort den här lokala ögonblicksbi
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} Docker-avbild bygger på avbilder utan namn: Docker tar bort dem som ingen annan avbild använder tillsammans med den, och listan nämner dem inte."
+parents.other = "{count} Docker-avbilder bygger på avbilder utan namn: Docker tar bort dem som ingen annan avbild använder tillsammans med dem, och listan nämner dem inte."
+pair.one = "{count} simulatorenhet är parkopplad med en annan (en klocka med en telefon): simctl tar bort paret när den glömmer enheten, och broom undo tar tillbaka enheten utan paret."
+pair.other = "{count} simulatorenheter är parkopplade med andra (en klocka med en telefon): simctl tar bort paren när den glömmer enheterna, och broom undo tar tillbaka enheterna utan paren."
+maybe_pair.one = "{count} simulatorenhet kan vara parkopplad med en annan (broom kunde inte läsa paren): simctl skulle ta bort paret, och broom undo tar inte tillbaka det."
+maybe_pair.other = "{count} simulatorenheter kan vara parkopplade med andra (broom kunde inte läsa paren): simctl skulle ta bort paren, och broom undo tar inte tillbaka dem."
+
 [flow.commands]
 fate = "tas bort av sitt eget program"
 confirm = "Tas bort av sitt program"

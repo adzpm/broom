@@ -2194,6 +2194,22 @@ remove_this_local_time_machine_snapshot = "trvale odstranit tento místní sním
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} obraz Dockeru stojí na obrazech bez názvu: ty, které nepoužívá žádný jiný obraz, Docker odstraní spolu s ním a seznam je neuvádí."
+parents.few = "{count} obrazy Dockeru stojí na obrazech bez názvu: ty, které nepoužívá žádný jiný obraz, Docker odstraní spolu s nimi a seznam je neuvádí."
+parents.many = "{count} obrazu Dockeru stojí na obrazech bez názvu: ty, které nepoužívá žádný jiný obraz, Docker odstraní spolu s nimi a seznam je neuvádí."
+parents.other = "{count} obrazů Dockeru stojí na obrazech bez názvu: ty, které nepoužívá žádný jiný obraz, Docker odstraní spolu s nimi a seznam je neuvádí."
+pair.one = "{count} zařízení simulátoru je spárováno s jiným (hodinky s telefonem): simctl při zapomenutí zařízení zruší pár a broom undo vrátí zařízení bez něj."
+pair.few = "{count} zařízení simulátoru jsou spárována s jinými (hodinky s telefonem): simctl při zapomenutí zařízení zruší páry a broom undo vrátí zařízení bez nich."
+pair.many = "{count} zařízení simulátoru je spárováno s jinými (hodinky s telefonem): simctl při zapomenutí zařízení zruší páry a broom undo vrátí zařízení bez nich."
+pair.other = "{count} zařízení simulátoru je spárováno s jinými (hodinky s telefonem): simctl při zapomenutí zařízení zruší páry a broom undo vrátí zařízení bez nich."
+maybe_pair.one = "{count} zařízení simulátoru může být spárováno s jiným (broom nedokázal páry přečíst): simctl by pár zrušil a broom undo ho nevrátí."
+maybe_pair.few = "{count} zařízení simulátoru mohou být spárována s jinými (broom nedokázal páry přečíst): simctl by páry zrušil a broom undo je nevrátí."
+maybe_pair.many = "{count} zařízení simulátoru může být spárováno s jinými (broom nedokázal páry přečíst): simctl by páry zrušil a broom undo je nevrátí."
+maybe_pair.other = "{count} zařízení simulátoru může být spárováno s jinými (broom nedokázal páry přečíst): simctl by páry zrušil a broom undo je nevrátí."
+
 [flow.commands]
 fate = "odstraní ho jeho program"
 confirm = "Odstraní je jejich program"

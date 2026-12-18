@@ -558,6 +558,9 @@ func (f *Flow) warnings(c confirmation) []string {
 		warnings = append(warnings, i18n.N("flow.commands.not_undone", c.commanded))
 	}
 
+	// And what goes with an entry besides what its line names.
+	warnings = append(warnings, AlongLines(f.plan.items)...)
+
 	warnings = append(append(warnings, c.cautions...), f.plan.notes...)
 
 	if len(c.running) > 0 {
@@ -577,6 +580,37 @@ func (f *Flow) warnings(c confirmation) []string {
 	}
 
 	return warnings
+}
+
+// AlongLines say what goes with the items besides what their lines
+// name, before anything goes: the images without a name an image of
+// Docker's classic store is built on, which Docker removes with it when
+// no other image uses them, and the pair of a simulator device, which
+// simctl drops and broom undo does not bring back.
+func AlongLines(items []safedelete.Item) []string {
+	counts := make(map[core.Along]int)
+
+	for _, it := range items {
+		if it.Finding.Along != "" {
+			counts[it.Finding.Along]++
+		}
+	}
+
+	var lines []string
+
+	if n := counts[core.AlongParents]; n > 0 {
+		lines = append(lines, i18n.N("flow.along.parents", n))
+	}
+
+	if n := counts[core.AlongPair]; n > 0 {
+		lines = append(lines, i18n.N("flow.along.pair", n))
+	}
+
+	if n := counts[core.AlongMaybePair]; n > 0 {
+		lines = append(lines, i18n.N("flow.along.maybe_pair", n))
+	}
+
+	return lines
 }
 
 // confirmList names every entry about to go, in at most rows lines

@@ -487,6 +487,10 @@ func imageFinding(img docker.Image, enabled func(string) bool) (core.Finding, bo
 		f.Parts = append(f.Parts, core.Part{ID: ref})
 	}
 
+	if img.Parent != "" {
+		f.Along = core.AlongParents
+	}
+
 	switch {
 	case img.Dangling && enabled(ruleDockerDangling):
 		f.RuleID, f.Risk = ruleDockerDangling, core.RiskSafe

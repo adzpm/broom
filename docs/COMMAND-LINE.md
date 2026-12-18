@@ -26,7 +26,11 @@ images, which Docker removes by the commands the listing shows; see
 Docker images, simulator devices and simulator runtimes are never
 preselected: naming their rule takes nothing, and `--path` takes them by
 the name `broom scan` prints (`docker:image/sha256:...`,
-`simctl:runtime/...`, a device's folder), all of them or none.
+`simctl:runtime/...`, a device's folder), all of them or none. The
+listing says, after the entries, what goes with them that their lines do
+not name: the images without a name an image of Docker's classic store
+is built on, and the pairing of a paired simulator device (see
+[Docker and Xcode simulators](DOCKER-AND-SIMULATORS.md)).
 With `--rule` it takes exactly those rules, caution ones included. Data of
 running applications is skipped unless `--include-running` is given.
 Entries a scan holds back on its own (caches of macOS services, folders it

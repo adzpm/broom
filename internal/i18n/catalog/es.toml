@@ -1934,6 +1934,16 @@ remove_this_local_time_machine_snapshot = "eliminar definitivamente esta instant
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} imagen de Docker está construida sobre imágenes sin nombre: Docker elimina con ella las que ninguna otra imagen usa, y la lista no las nombra."
+parents.other = "{count} imágenes de Docker están construidas sobre imágenes sin nombre: Docker elimina con ellas las que ninguna otra imagen usa, y la lista no las nombra."
+pair.one = "{count} dispositivo de simulador está emparejado con otro (un reloj con un teléfono): simctl deshace el par cuando olvida el dispositivo, y broom undo devuelve el dispositivo sin él."
+pair.other = "{count} dispositivos de simulador están emparejados con otros (un reloj con un teléfono): simctl deshace los pares cuando olvida los dispositivos, y broom undo devuelve los dispositivos sin ellos."
+maybe_pair.one = "{count} dispositivo de simulador quizá esté emparejado con otro (broom no pudo leer los pares): simctl desharía el par, y broom undo no lo devuelve."
+maybe_pair.other = "{count} dispositivos de simulador quizá estén emparejados con otros (broom no pudo leer los pares): simctl desharía los pares, y broom undo no los devuelve."
+
 [flow.commands]
 fate = "lo elimina su propio programa"
 confirm = "Los elimina su programa"

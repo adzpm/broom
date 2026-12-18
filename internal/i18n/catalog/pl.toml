@@ -2194,6 +2194,22 @@ remove_this_local_time_machine_snapshot = "usuń na stałe tę lokalną migawkę
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} obraz Dockera jest zbudowany na obrazach bez nazwy: te, których nie używa żaden inny obraz, Docker usuwa razem z nim, a lista ich nie wymienia."
+parents.few = "{count} obrazy Dockera są zbudowane na obrazach bez nazwy: te, których nie używa żaden inny obraz, Docker usuwa razem z nimi, a lista ich nie wymienia."
+parents.many = "{count} obrazów Dockera jest zbudowanych na obrazach bez nazwy: te, których nie używa żaden inny obraz, Docker usuwa razem z nimi, a lista ich nie wymienia."
+parents.other = "{count} obrazu Dockera jest zbudowane na obrazach bez nazwy: te, których nie używa żaden inny obraz, Docker usuwa razem z nimi, a lista ich nie wymienia."
+pair.one = "{count} urządzenie symulatora jest sparowane z innym (zegarek z telefonem): simctl usuwa parę, gdy zapomina urządzenie, a broom undo przywraca urządzenie bez niej."
+pair.few = "{count} urządzenia symulatora są sparowane z innymi (zegarek z telefonem): simctl usuwa pary, gdy zapomina urządzenia, a broom undo przywraca urządzenia bez nich."
+pair.many = "{count} urządzeń symulatora jest sparowanych z innymi (zegarek z telefonem): simctl usuwa pary, gdy zapomina urządzenia, a broom undo przywraca urządzenia bez nich."
+pair.other = "{count} urządzenia symulatora jest sparowane z innymi (zegarek z telefonem): simctl usuwa pary, gdy zapomina urządzenia, a broom undo przywraca urządzenia bez nich."
+maybe_pair.one = "{count} urządzenie symulatora może być sparowane z innym (broom nie mógł odczytać par): simctl usunąłby parę, a broom undo jej nie przywraca."
+maybe_pair.few = "{count} urządzenia symulatora mogą być sparowane z innymi (broom nie mógł odczytać par): simctl usunąłby pary, a broom undo ich nie przywraca."
+maybe_pair.many = "{count} urządzeń symulatora może być sparowanych z innymi (broom nie mógł odczytać par): simctl usunąłby pary, a broom undo ich nie przywraca."
+maybe_pair.other = "{count} urządzenia symulatora może być sparowane z innymi (broom nie mógł odczytać par): simctl usunąłby pary, a broom undo ich nie przywraca."
+
 [flow.commands]
 fate = "usuwa go jego program"
 confirm = "Usuwa je ich program"

@@ -2193,6 +2193,22 @@ remove_this_local_time_machine_snapshot = "видалити цей локаль�
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} образ Docker побудовано на образах без імені: ті з них, яких не використовує інший образ, Docker видаляє разом із ним, і список їх не називає."
+parents.few = "{count} образи Docker побудовано на образах без імені: ті з них, яких не використовує інший образ, Docker видаляє разом із ними, і список їх не називає."
+parents.many = "{count} образів Docker побудовано на образах без імені: ті з них, яких не використовує інший образ, Docker видаляє разом із ними, і список їх не називає."
+parents.other = "{count} образу Docker побудовано на образах без імені: ті з них, яких не використовує інший образ, Docker видаляє разом із ними, і список їх не називає."
+pair.one = "{count} пристрій симулятора поєднано в пару з іншим (годинник із телефоном): simctl розриває пару, коли забуває пристрій, а broom undo повертає пристрій без неї."
+pair.few = "{count} пристрої симулятора поєднано в пари з іншими (годинник із телефоном): simctl розриває пари, коли забуває пристрої, а broom undo повертає пристрої без них."
+pair.many = "{count} пристроїв симулятора поєднано в пари з іншими (годинник із телефоном): simctl розриває пари, коли забуває пристрої, а broom undo повертає пристрої без них."
+pair.other = "{count} пристрою симулятора поєднано в пари з іншими (годинник із телефоном): simctl розриває пари, коли забуває пристрої, а broom undo повертає пристрої без них."
+maybe_pair.one = "{count} пристрій симулятора, можливо, поєднано в пару з іншим (broom не зміг прочитати пари): simctl розірвав би пару, а broom undo її не поверне."
+maybe_pair.few = "{count} пристрої симулятора, можливо, поєднано в пари з іншими (broom не зміг прочитати пари): simctl розірвав би пари, а broom undo їх не поверне."
+maybe_pair.many = "{count} пристроїв симулятора, можливо, поєднано в пари з іншими (broom не зміг прочитати пари): simctl розірвав би пари, а broom undo їх не поверне."
+maybe_pair.other = "{count} пристрою симулятора, можливо, поєднано в пари з іншими (broom не зміг прочитати пари): simctl розірвав би пари, а broom undo їх не поверне."
+
 [flow.commands]
 fate = "видаляє своя програма"
 confirm = "Видаляє їхня програма"

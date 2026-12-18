@@ -1804,6 +1804,13 @@ remove_this_local_time_machine_snapshot = "이 Time Machine 로컬 스냅샷을 
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.other = "Docker 이미지 {count}개가 이름 없는 이미지 위에 만들어졌습니다. 다른 이미지가 쓰지 않는 것은 Docker가 함께 지우며, 목록에는 이름이 나오지 않습니다."
+pair.other = "시뮬레이터 기기 {count}대가 다른 기기와 페어링되어 있습니다(워치와 전화). simctl은 기기를 잊을 때 페어링을 해제하고, broom undo는 페어링 없이 기기를 되돌립니다."
+maybe_pair.other = "시뮬레이터 기기 {count}대가 다른 기기와 페어링되어 있을 수 있습니다(broom이 페어링을 읽지 못했습니다). simctl이 페어링을 해제하며, broom undo는 이를 되돌리지 않습니다."
+
 [flow.commands]
 fate = "자체 프로그램이 삭제"
 confirm = "해당 프로그램이 삭제"

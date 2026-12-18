@@ -1933,6 +1933,16 @@ remove_this_local_time_machine_snapshot = "इस लोकल Time Machine स�
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} Docker इमेज बिना नाम की इमेज पर बनी है: जिन्हें कोई और इमेज इस्तेमाल नहीं करती, Docker उन्हें भी इसके साथ हटा देता है, और सूची में उनका नाम नहीं है।"
+parents.other = "{count} Docker इमेज बिना नाम की इमेज पर बनी हैं: जिन्हें कोई और इमेज इस्तेमाल नहीं करती, Docker उन्हें भी इनके साथ हटा देता है, और सूची में उनका नाम नहीं है।"
+pair.one = "{count} सिम्युलेटर डिवाइस किसी दूसरे के साथ जोड़ा गया है (घड़ी फ़ोन के साथ): डिवाइस भूलते समय simctl जोड़ी हटा देता है, और broom undo डिवाइस को जोड़ी के बिना लौटाता है।"
+pair.other = "{count} सिम्युलेटर डिवाइस दूसरों के साथ जोड़े गए हैं (घड़ी फ़ोन के साथ): डिवाइस भूलते समय simctl जोड़ियाँ हटा देता है, और broom undo डिवाइसों को जोड़ियों के बिना लौटाता है।"
+maybe_pair.one = "{count} सिम्युलेटर डिवाइस शायद किसी दूसरे के साथ जोड़ा गया है (broom जोड़ियाँ नहीं पढ़ सका): simctl जोड़ी हटा देगा, और broom undo उसे नहीं लौटाता।"
+maybe_pair.other = "{count} सिम्युलेटर डिवाइस शायद दूसरों के साथ जोड़े गए हैं (broom जोड़ियाँ नहीं पढ़ सका): simctl जोड़ियाँ हटा देगा, और broom undo उन्हें नहीं लौटाता।"
+
 [flow.commands]
 fate = "उसका अपना प्रोग्राम हटाता है"
 confirm = "उनका प्रोग्राम हटाता है"

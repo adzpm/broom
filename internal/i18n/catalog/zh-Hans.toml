@@ -1803,6 +1803,13 @@ remove_this_local_time_machine_snapshot = "按日期永久删除这个时间机�
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.other = "{count} 个 Docker 镜像构建在没有名称的镜像之上：没有其他镜像使用的那些，Docker 会一并删除，列表中不会列出它们。"
+pair.other = "{count} 台模拟器设备与其他设备配对（手表与手机）：simctl 忘记设备时会解除配对，broom undo 恢复设备时不会恢复配对。"
+maybe_pair.other = "{count} 台模拟器设备可能与其他设备配对（broom 无法读取配对信息）：simctl 会解除配对，broom undo 不会恢复它。"
+
 [flow.commands]
 fate = "由其自身程序删除"
 confirm = "由其程序删除"

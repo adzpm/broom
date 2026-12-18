@@ -190,7 +190,14 @@ refused before a connection is made.
   summary says how many of the requests ran and what the daemon said. On
   the classic image store an unforced removal also takes the untagged
   parent images nothing else uses; the containerd store, which Docker
-  Desktop uses, has no such parents.
+  Desktop uses, has no such parents. The confirmation, and the listing
+  of `broom clean`, say so for every image that has a parent: the
+  image's own answer (`GET /images/<ID>/json`, which the scan reads
+  anyway) names it under `Parent`, which only the classic store fills,
+  for an image built on the Mac. Which of the parents go, the scan does
+  not know: that takes every image the daemon keeps and what each is
+  built on, which it does not list. So the confirmation says that those
+  no other image uses go, without naming them.
 
 Never a prune of images, containers, volumes or the system, never
 `force`.
@@ -311,7 +318,12 @@ made for the test:
 
 A paired phone and watch lose their pairing: `simctl delete` drops the
 pair from `device_set.plist`, and `broom undo` puts the device back, not
-the pair.
+the pair. The confirmation, and the listing of `broom clean`, say so for
+a device in a pair: the scan reads the pairs from the device set's
+`device_set.plist` (`DevicePairs`, each naming its `companion` and its
+`gizmo`), from disk, as it reads the devices, and starts nothing. When
+that file is there and cannot be read, it says that the device may be
+paired.
 
 ### The device's own stores
 

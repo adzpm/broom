@@ -1933,6 +1933,16 @@ remove_this_local_time_machine_snapshot = "bu yerel Time Machine anlık görünt
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} Docker imajı adsız imajların üzerine kurulu: başka bir imajın kullanmadıklarını Docker onunla birlikte kaldırır ve liste bunları adlandırmaz."
+parents.other = "{count} Docker imajı adsız imajların üzerine kurulu: başka bir imajın kullanmadıklarını Docker onlarla birlikte kaldırır ve liste bunları adlandırmaz."
+pair.one = "{count} simülatör aygıtı başka biriyle eşli (bir saat bir telefonla): simctl aygıtı unutunca eşleşmeyi kaldırır ve broom undo aygıtı eşleşme olmadan geri getirir."
+pair.other = "{count} simülatör aygıtı başkalarıyla eşli (bir saat bir telefonla): simctl aygıtları unutunca eşleşmeleri kaldırır ve broom undo aygıtları eşleşmeler olmadan geri getirir."
+maybe_pair.one = "{count} simülatör aygıtı başka biriyle eşli olabilir (broom eşleşmeleri okuyamadı): simctl eşleşmeyi kaldırır ve broom undo onu geri getirmez."
+maybe_pair.other = "{count} simülatör aygıtı başkalarıyla eşli olabilir (broom eşleşmeleri okuyamadı): simctl eşleşmeleri kaldırır ve broom undo onları geri getirmez."
+
 [flow.commands]
 fate = "kendi programı kaldırır"
 confirm = "Programları kaldırır"

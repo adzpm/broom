@@ -799,3 +799,30 @@ func TestWhoAnswersIsAskedOfTheConnection(t *testing.T) {
 
 	require.NoError(t, checkPeer(conn), "the test's own daemon runs as the user")
 }
+
+// The image's own answer names the image it is built on, which only the
+// classic image store does, for an image built on the Mac; the scan
+// keeps it, so that the confirmation can say what goes along. The
+// containerd store names none (its recorded answer has "Parent": "").
+func TestTheParentOfAnImageIsRead(t *testing.T) {
+	const (
+		built  = "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+		pulled = "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+		parent = "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+	)
+
+	sim := NewSim(SimState{Images: []SimImage{
+		{ID: built, Tags: []string{"app:dev"}, Size: 1, Created: "2026-12-01T10:00:00Z", Parent: parent},
+		{ID: pulled, Tags: []string{"node:20"}, Size: 1, Created: "2026-12-01T10:00:00Z"},
+	}})
+
+	inv, err := New(sim, "/var/run/docker.sock").Inventory(context.Background())
+	require.NoError(t, err)
+
+	parents := map[string]string{}
+	for _, img := range inv.Images {
+		parents[img.ID] = img.Parent
+	}
+
+	assert.Equal(t, map[string]string{built: parent, pulled: ""}, parents)
+}

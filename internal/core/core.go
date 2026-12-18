@@ -97,6 +97,23 @@ func AccessHint(err error) string {
 	return RefusalOf(err).Hint()
 }
 
+// Along is what goes with an entry besides what its line names.
+type Along string
+
+const (
+	// AlongParents is an image of Docker's classic store built on images
+	// without a name. Docker's unforced removal takes those no other
+	// image uses along with it.
+	AlongParents Along = "parents"
+	// AlongPair is a simulator device paired with another (a watch with
+	// a phone). simctl drops the pair when it forgets the device, and
+	// broom undo brings the device back without it.
+	AlongPair Along = "pair"
+	// AlongMaybePair is a simulator device of a device set whose pairs
+	// could not be read: it may be paired.
+	AlongMaybePair Along = "maybe-pair"
+)
+
 // Refusals are the kinds of refusal the scan met in an entry.
 type Refusals uint8
 
@@ -451,6 +468,9 @@ type Finding struct {
 	// Refused are the kinds of refusal the scan met in the entry, when
 	// it could not read all of it.
 	Refused Refusals
+	// Along says what goes with the entry that its line does not name,
+	// for the confirmation to say: "" for nothing.
+	Along Along
 	// RunningApp is the name of a running application that owns the data,
 	// or empty.
 	RunningApp string

@@ -2090,6 +2090,16 @@ help_command = "Shows a list of commands or help for one command"
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "1 Docker image is built on images without a name: Docker removes those that no other image uses along with it, and the list does not name them."
+parents.other = "{count} Docker images are built on images without a name: Docker removes those that no other image uses along with them, and the list does not name them."
+pair.one = "1 simulator device is paired with another (a watch with a phone): simctl drops the pair when it forgets the device, and broom undo brings the device back without it."
+pair.other = "{count} simulator devices are paired with others (a watch with a phone): simctl drops the pairs when it forgets the devices, and broom undo brings the devices back without them."
+maybe_pair.one = "1 simulator device may be paired with another (broom could not read the pairs): simctl would drop the pair, and broom undo does not bring it back."
+maybe_pair.other = "{count} simulator devices may be paired with others (broom could not read the pairs): simctl would drop the pairs, and broom undo does not bring them back."
+
 [flow.commands]
 # After the risk in the details pane, as fate_trash and fate_permanent.
 fate = "removed by its own program"

@@ -822,3 +822,40 @@ func TestThemeHelpers(t *testing.T) {
 	assert.Empty(t, th.Bar(0, 1))
 	assert.Equal(t, "───", stripANSI(th.Line(3)))
 }
+
+// The confirmation says what goes with an entry besides what its line
+// names, when it does and only then: the images without a name an
+// image of Docker's classic store is built on, and the pair of a
+// simulator device.
+func TestTheConfirmationSaysWhatGoesAlong(t *testing.T) {
+	x := newFlowFixture(t)
+	x.findings[0].Along = core.AlongParents
+	x.findings[1].Along = core.AlongPair
+
+	x.scanned()
+	x.keys("c")
+
+	view := x.view()
+	assert.Contains(t, view, "Docker image is built on images without a name")
+	assert.Contains(t, view, "simulator device is paired with another")
+
+	plain := newFlowFixture(t)
+	plain.scanned()
+	plain.keys("c")
+
+	view = plain.view()
+	assert.NotContains(t, view, "images without a name")
+	assert.NotContains(t, view, "paired")
+}
+
+func TestAlongLines(t *testing.T) {
+	item := func(a core.Along) safedelete.Item { return safedelete.Item{Finding: core.Finding{Along: a}} }
+
+	assert.Empty(t, AlongLines([]safedelete.Item{item(""), item("")}))
+	assert.Equal(t, []string{
+		"2 Docker images are built on images without a name: Docker removes those that no other image uses " +
+			"along with them, and the list does not name them.",
+		"1 simulator device may be paired with another (broom could not read the pairs): simctl would drop " +
+			"the pair, and broom undo does not bring it back.",
+	}, AlongLines([]safedelete.Item{item(core.AlongParents), item(core.AlongMaybePair), item(core.AlongParents)}))
+}

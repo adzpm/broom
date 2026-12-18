@@ -1934,6 +1934,16 @@ remove_this_local_time_machine_snapshot = "verwijder deze lokale Time Machine-sn
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.one = "{count} Docker-image is gebouwd op images zonder naam: Docker verwijdert met dat image de images die geen ander image gebruikt, en de lijst noemt ze niet."
+parents.other = "{count} Docker-images zijn gebouwd op images zonder naam: Docker verwijdert met die images de images die geen ander image gebruikt, en de lijst noemt ze niet."
+pair.one = "{count} simulatorapparaat is gekoppeld aan een ander (een horloge aan een telefoon): simctl verbreekt de koppeling als het het apparaat vergeet, en broom undo zet het apparaat terug zonder koppeling."
+pair.other = "{count} simulatorapparaten zijn gekoppeld aan andere (een horloge aan een telefoon): simctl verbreekt de koppelingen als het de apparaten vergeet, en broom undo zet de apparaten terug zonder koppeling."
+maybe_pair.one = "{count} simulatorapparaat is misschien gekoppeld aan een ander (broom kon de koppelingen niet lezen): simctl zou de koppeling verbreken, en broom undo zet die niet terug."
+maybe_pair.other = "{count} simulatorapparaten zijn misschien gekoppeld aan andere (broom kon de koppelingen niet lezen): simctl zou de koppelingen verbreken, en broom undo zet die niet terug."
+
 [flow.commands]
 fate = "verwijderd door het eigen programma"
 confirm = "Verwijderd door hun programma"

@@ -1803,6 +1803,13 @@ remove_this_local_time_machine_snapshot = "xóa vĩnh viễn ảnh chụp nhanh 
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.other = "{count} image Docker được dựng trên các image không tên: Docker xóa cùng lúc những image mà không image nào khác dùng, và danh sách không nêu tên chúng."
+pair.other = "{count} thiết bị mô phỏng đang ghép đôi với thiết bị khác (đồng hồ với điện thoại): simctl bỏ cặp ghép khi quên thiết bị, và broom undo đưa thiết bị trở lại mà không có cặp ghép."
+maybe_pair.other = "{count} thiết bị mô phỏng có thể đang ghép đôi với thiết bị khác (broom không đọc được các cặp ghép): simctl sẽ bỏ cặp ghép, và broom undo không đưa nó trở lại."
+
 [flow.commands]
 fate = "do chính chương trình của nó xóa"
 confirm = "Do chương trình của chúng xóa"

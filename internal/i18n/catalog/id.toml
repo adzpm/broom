@@ -1803,6 +1803,13 @@ remove_this_local_time_machine_snapshot = "hapus permanen snapshot lokal Time Ma
 # What another program removes by its own command: the Docker daemon of
 # this Mac removes an image or a record of its build cache, and simctl
 # forgets a simulator device once broom moved its folder to the Trash.
+[flow.along]
+# What goes with an entry besides what its line names, said in the
+# confirmation and after the listing of clean.
+parents.other = "{count} image Docker dibangun di atas image tanpa nama: Docker ikut menghapus yang tidak dipakai image lain, dan daftar tidak menyebutnya."
+pair.other = "{count} perangkat simulator dipasangkan dengan perangkat lain (jam dengan ponsel): simctl melepas pasangannya saat melupakan perangkat, dan broom undo mengembalikan perangkat tanpa pasangannya."
+maybe_pair.other = "{count} perangkat simulator mungkin dipasangkan dengan perangkat lain (broom tidak dapat membaca pasangannya): simctl akan melepas pasangannya, dan broom undo tidak mengembalikannya."
+
 [flow.commands]
 fate = "dihapus oleh programnya sendiri"
 confirm = "Dihapus oleh programnya"

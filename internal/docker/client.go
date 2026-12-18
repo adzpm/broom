@@ -38,6 +38,12 @@ type Image struct {
 	// Odd is set when a reference of the image is not of a form broom
 	// puts into a request: the image is listed, never named.
 	Odd bool
+	// Parent is the image this one is built on, as the image itself
+	// says: only the classic image store names one, for an image built
+	// on this Mac. An unforced removal takes, with the image, the
+	// untagged parents no other image uses; the containerd store has
+	// no such parents.
+	Parent string
 }
 
 // Container is a container that is not running.
@@ -169,25 +175,9 @@ func (c *Client) Users(ctx context.Context, id string) (int, error) {
 // Refs returns the references an image goes by now, tags and
 // references by digest; ErrGone when the image is gone.
 func (c *Client) Refs(ctx context.Context, id string) ([]string, error) {
-	if !ValidID(id) {
-		return nil, ErrNotAllowed
-	}
+	refs, _, err := c.look(ctx, id)
 
-	err := c.speaks(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	var image struct {
-		RepoTags []string `json:"RepoTags"` //nolint:tagliatelle // the name the API gives
-	}
-
-	err = c.get(ctx, ImageRequest(c.socket, id), &image)
-	if err != nil {
-		return nil, err
-	}
-
-	return refs(image.RepoTags), nil
+	return refs, err
 }
 
 // Cache reads every record of the build cache the daemon has now, by
@@ -288,6 +278,36 @@ func (c *Client) Run(ctx context.Context, argv []string) (core.Ran, error) {
 	return ran, nil
 }
 
+// look reads an image: the references it goes by now, and the image it
+// is built on ("" when the image names none).
+func (c *Client) look(ctx context.Context, id string) ([]string, string, error) {
+	if !ValidID(id) {
+		return nil, "", ErrNotAllowed
+	}
+
+	err := c.speaks(ctx)
+	if err != nil {
+		return nil, "", err
+	}
+
+	var image struct {
+		RepoTags []string `json:"RepoTags"` //nolint:tagliatelle // the name the API gives
+		Parent   string   `json:"Parent"`   //nolint:tagliatelle // the name the API gives
+	}
+
+	err = c.get(ctx, ImageRequest(c.socket, id), &image)
+	if err != nil {
+		return nil, "", err
+	}
+
+	parent := ""
+	if ValidID(image.Parent) {
+		parent = image.Parent
+	}
+
+	return refs(image.RepoTags), parent, nil
+}
+
 // spoken remembers, for each daemon (a sender and a socket), that it
 // was asked once in this run which versions of the API it speaks, and
 // the answer.
@@ -360,7 +380,7 @@ func (c *Client) withRefs(ctx context.Context, imgs []Image) ([]Image, error) {
 			continue
 		}
 
-		refs, err := c.Refs(ctx, img.ID)
+		refs, parent, err := c.look(ctx, img.ID)
 
 		switch {
 		case errors.Is(err, ErrGone):
@@ -369,7 +389,7 @@ func (c *Client) withRefs(ctx context.Context, imgs []Image) ([]Image, error) {
 			return nil, err
 		}
 
-		imgs[i].Refs, imgs[i].Odd = nil, false
+		imgs[i].Refs, imgs[i].Odd, imgs[i].Parent = nil, false, parent
 
 		for _, ref := range refs {
 			if !ValidReference(ref) {
