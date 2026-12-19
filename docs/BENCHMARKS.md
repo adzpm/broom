@@ -1,0 +1,902 @@
+# broom next to Mole: benchmarks
+
+How long broom and [Mole](https://github.com/tw93/Mole) take for the same
+work, what each finds on the same data, and what each costs to run. The
+method comes first; the script, the data generator and the workflow that
+produce the numbers are in this repository, and anyone can run them on a
+fork.
+
+Every number here was measured on GitHub-hosted CI virtual machines with 3
+cores, on a synthetic developer's home written for the purpose. **No real
+Mac was measured.** A number is never without the command line that
+produced it, and each headline carries its limit.
+
+In short, from three runners on 2026-12-19, of the released **broom 0.2.0**
+and Mole 1.77.0: broom's junk scan took about 7 times less time than Mole's
+dry run (6.95 to 7.81), and its search for project folders 6.61 to 10.28
+times less. Of the data's caches, logs and Trash, broom 0.2.0's defaults
+take 9.69 GB and Mole's dry run 9.48 GB: about the same, not the same
+things; counting the applications' own caches too, which broom selects and
+Mole keeps when it cannot confirm without administrator rights that a cache
+database is idle, 10.15 against 9.64. Mole measured the disk in 0.74 to
+0.75 of broom's time from a cold cache and in 0.24 to 0.28 on a repeat look
+from its cache, which did not see a file added below unchanged folders; on
+a warm first look the three runners did not agree, so no conclusion.
+broom's disk-usage view used 7.9 to 8.8 times Mole's memory (largest process, per runner), its
+junk scan 52 to 53% of Mole's (largest process). Start-up showed no
+measurable difference. All of it on a synthetic home on a 3-core CI virtual machine. broom's defaults have
+changed on its main branch since 0.2.0 (see *Results*); another run follows
+its next release.
+
+## What is compared
+
+Only commands that do the same work, on the same tree, in the same job.
+
+| Work | broom | Mole | Same work? |
+|---|---|---|---|
+| Junk: what can be cleaned from caches, logs and the Trash | `broom scan --json` | `mo clean --dry-run` | Both list what their junk cleanup would take and change nothing. The scopes differ: Mole's dry run also looks for what removed applications left (broom does that in its uninstall module), checks for large files and project folders to hint at, and asks developer tools such as `go`, `npm` and `brew` about their caches; broom's scan also lists browser history, cookies and sessions (never selected for you). Mole's `--debug` prints the time of each of its steps, so the share of the steps broom has no counterpart for is shown next to the total. |
+| Project build folders (`node_modules`, `target`, `.venv`...) | `broom scan --module artifacts --json` | `mo purge --dry-run` | Both find and size the dependency and build folders of projects, in `~/Projects`. Mole reads the folders to search from `~/.config/mole/purge_paths` (`mo purge --paths` edits it); without that file its first run discovers them (a default list, plus every folder of the home folder that holds a project within two levels) and saves them ([project.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/project.sh#L102-L151)). The script writes that file with `~/Projects` alone, Mole's best case, and keeps it in the results; broom is told `~/Projects` in its configuration file. broom at its default, the whole home folder, is timed as well (`broom-home`). |
+| Disk usage of the home folder | `broom scan --module diskusage --json --path ~` | `mo analyze --json ~` | Both measure every file below the home folder and give the size of each folder in it. broom also asks macOS for the volume's free and purgeable space and its snapshots. Mole keeps the measurement of each folder in a cache (`~/.cache/mole`) for 7 days and reuses it while the folder's own modification time is unchanged; broom keeps none and walks again every time. Both are timed on a **first look** (Mole's cache emptied before every run) and on a **repeat look** (the cache Mole's previous run left). |
+
+The modes:
+
+- **cold**: before every run the file system cache is emptied (`sync; sudo
+  purge`) and, for Mole, its own cache folder `~/.cache/mole` is removed:
+  the first look at the tree.
+- **warm**: each command runs once untimed, then every run follows the one
+  before it with nothing emptied: the tree is in memory, and Mole's cache
+  holds what its previous run left. For disk usage this is the **repeat
+  look**.
+- **walk** (disk usage only), the **first look**: the file system cache
+  stays warm, Mole's cache is removed before each of its runs.
+
+Mole has administrator rights for part of its junk cleanup (system caches,
+logs and more, in the steps of its *System* section), run only when `sudo`
+already works without a password. On a user's Mac that is only after
+`sudo -v`; on the runner `sudo` never asks. So Mole is run **without**
+administrator rights for the comparison (a `sudo` that refuses stands first
+on its `PATH`; Mole calls `sudo -n -v` by name,
+[sudo.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/sudo.sh#L313)),
+and once more **with** them, as `mole-sudo`, reported beside it and not
+compared with broom: broom never asks for administrator rights, and what
+Mole does with them is work broom leaves alone.
+
+### What each finds
+
+Timings say nothing about what was found. After the data is written, each
+command is run once more and what it lists is kept:
+
+- broom: its `--json`, every entry it lists, and apart from that what it
+  selects for you (`selected`).
+- Mole's junk dry run: `~/.config/mole/clean-list.txt`, the file its dry
+  run writes, one path and size a line; and the rows of its output that
+  say a tool's own command would clean a cache (`Go module cache · would
+  clean`: `go clean -modcache`, `npm cache clean --force`, `pip3 cache
+  purge`, `uv cache prune`, `corepack cache clean`, `pnpm store prune`).
+  Those write no line to the list; each is counted as found at the root
+  Mole hands the tool, resolved on the runner the way Mole resolves it
+  (`go env GOMODCACHE`, `npm config get cache`, `pip3 cache dir`, `uv
+  cache dir` and so on; [dev.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/dev.sh#L82-L186)).
+  `uv cache prune` and `pnpm store prune` remove only what nothing uses,
+  so for those two this would count more than they remove. A row with no
+  known root is kept in `mole-would-clean-unmapped.txt`. Whether Mole runs
+  a tool at all depends on the tool being installed: where it is not, Mole
+  falls back to rules of its own (see the results for uv and pnpm on the
+  runner).
+- `mo purge --dry-run`, `mo uninstall --dry-run <name>` for each
+  application of the data, the large files of `mo analyze --json`, and
+  `mo installer --dry-run`.
+
+Then one walk of our own (`bench cover`) measures, for every item of the
+data, the space of its files that lie in or below a path a tool listed:
+allocated blocks, a file with several names once, the same rule for both
+tools. A tool that lists a folder above an item covers all of it, one that
+lists part of it covers that part. What a tool lists outside the data (the
+runner's own caches) is counted apart.
+
+The comparison is like with like: **what each would remove by default**,
+broom's preselection against Mole's dry run, with what broom lists and does
+not select as a column of its own. Where they differ, the results name the
+reason item by item, and where it is a deliberate choice of either tool, it
+is named as such with its source.
+
+### The cost of the tool itself
+
+- **Size on disk**: what `brew install` put down and what it downloaded
+  (`du -sk`, KiB, given here in MB).
+- **Start-up**: from starting the program in a terminal of 100x40
+  (`tools/e2etty`, the repository's pseudo-terminal driver) to its first
+  full screen: broom's home screen down to its last row (`09  Undo`),
+  Mole's menu down to its last entry (`Status  Monitor system health`).
+  Polled every 20 ms; the resolution is a few tens of milliseconds.
+- **Memory**: the peak of the largest single process (`/usr/bin/time -l`),
+  and the peak of the sum of the resident memory of every process of the
+  command (sampled every 50 ms from its process group). Mole is a shell
+  script that runs many programs; their shared pages are counted once per
+  process in that sum, which overstates it, so the largest process is the
+  figure to compare.
+- **CPU time and memory of every timed run**, as hyperfine 2 records them,
+  next to every timing.
+
+### Freshness, the other half of a repeat look
+
+Mole keeps what `mo analyze` measured of each folder in `~/.cache/mole`
+and uses it again for 7 days, as long as that folder's own modification
+time and identity are unchanged. That is by design: the comment in
+[cache.go](https://github.com/tw93/Mole/blob/V1.77.0/cmd/analyze/cache.go#L775-L787)
+says a changed folder is refused and an unchanged one reused, and the
+entry expires after
+[7 days](https://github.com/tw93/Mole/blob/V1.77.0/cmd/analyze/constants.go#L18).
+A folder's modification time changes when an entry is added, removed or
+renamed in it, not below it. Mole's screen offers `r`, which measures the
+folder shown again: since [#812](https://github.com/tw93/Mole/issues/812)
+(April 2026) it drops the cache of the folder and its direct children, and
+since [#1278](https://github.com/tw93/Mole/issues/1278) (July 2026) it
+bypasses the cache through every level
+([update.go](https://github.com/tw93/Mole/blob/V1.77.0/cmd/analyze/update.go#L912-L947));
+both were reported by users and fixed by Mole's author. `mo analyze --json`
+has no option to bypass the cache (its only flag is `--json`); removing
+`~/.cache/mole` does. broom keeps nothing between runs.
+
+So next to the timing of a repeat look stands what it returns: after the
+warm disk-usage rounds, the script writes a file of 1 GiB into an existing
+folder two levels below `~/Documents/Work` and records what each tool says
+`~/Documents` holds, before and after. On a runner (the data lives only
+there):
+
+```sh
+mo analyze --json ~ >/dev/null              # a first look fills Mole's cache
+d=$(find ~/Documents/Work -mindepth 2 -maxdepth 2 -type d | sort | head -1)
+mo analyze --json ~ | jq '.entries[] | select(.name == "Documents") | .size'
+dd if=/dev/urandom of="$d/bench-freshness.bin" bs=1048576 count=1024
+mo analyze --json ~ | jq '.entries[] | select(.name == "Documents") | .size'
+broom scan --module diskusage --json --path ~ | jq '.tree.children[] | select(.name == "Documents") | .size'
+rm "$d/bench-freshness.bin"
+```
+
+### What is not compared, and why
+
+- **Removing.** No removal is timed. Mole's `clean` removes for good what
+  its rules match, after one question about system caches; broom's
+  `clean` takes what its rules preselect, caches for good and the rest to
+  the Trash. They do not remove the same things, so their times would not
+  be of the same work. The dry runs are the comparable unit.
+- **Uninstalling.** `broom scan --module uninstall` finds what every
+  installed application left, and what removed ones left, in one command;
+  Mole finds the leftovers of the applications it is given (`mo uninstall
+  --dry-run <name>`), and those of removed applications inside `mo clean`.
+  No pair does the same work, so only what each finds is compared.
+- **Large files, installers.** Mole lists the largest files it met as a
+  by-product of `mo analyze` (and a 1 GB hint inside `mo clean`), and
+  installer files in Downloads and other places with `mo installer`;
+  broom has a module for large and old files with its own limits (100 MB,
+  or a year unused and 10 MB) and lists only macOS installers in
+  `/Applications`. What each finds of the planted files is shown; there is
+  no timing pair.
+- **Duplicates, startup items, application updates**: broom only.
+  **Optimize, status, slim, Touch ID**: Mole only. Nothing to compare.
+- **Interactive screens.** `mo clean` has none to drive (it is the same
+  command as the dry run, with removal); Mole's `purge`, `uninstall` and
+  `analyze` screens are driven by their dry-run or JSON forms, which do the
+  same scan. broom's interface is not timed apart from its first screen:
+  its scans are the ones its command line runs.
+- **Mole's own update check** runs in the background of its interactive
+  menu only; it does not delay the first screen measured.
+
+## The machine
+
+GitHub-hosted runners with the `macos-26` label: a virtual Apple M1 with 3
+cores and 7 GB of memory, APFS, macOS 26. Each runner is a fresh virtual
+machine, thrown away after the job; the image behind the label can differ
+between runners of one run, and each runner's `env.txt` records it with
+the macOS build. They are shared hosts and their timings vary: every
+measurement is repeated, the two tools take turns, and the whole benchmark
+runs on three runners at once.
+
+What on such a machine may favour one tool or the other, and is recorded
+or stated rather than controlled:
+
+- The runner's shell has Full Disk Access, so neither tool meets a privacy
+  refusal.
+- Spotlight indexing is on (`env.txt`, `spotlight=`), and indexes the half
+  million new files during the first hour of the runs; both tools meet it,
+  the first pairs most.
+- Mole runs thousands of short processes; creating a process costs more in
+  a virtual machine than on a Mac.
+- Mole's `run_with_timeout` uses `gtimeout` when coreutils is installed
+  and a Perl helper otherwise (`env.txt`, `gtimeout=`).
+- The runner image holds the Android SDK, .NET and the Azure CLI, which
+  Mole's developer steps look at.
+
+## The data
+
+### How the table was chosen
+
+A developer's Mac after a year, written by `tools/bench` (`bench home`)
+from the table in [`tools/bench/table_test.go`](../tools/bench/table_test.go),
+deterministically from the seed **20270112**: the same names, sizes,
+contents and dates on every runner. It is meant to be a fair home for both
+tools, not a showcase of either: the caches of the browsers, applications
+and developer tools such a Mac has whether or not a tool has a rule for
+them, and in particular the kinds Mole cleans and broom 0.2.0 did not select
+or had no rule for (the tool caches in `~/.cache`, the `Code Cache`,
+`GPUCache` and Dawn folders of Electron applications, Gradle's build cache,
+Cursor), as well as the kinds broom 0.2.0 selected and Mole leaves alone on
+purpose (Spotify's cache, the newest iOS DeviceSupport). Sizes are of the
+order such caches reach; they are not measured from a population of Macs,
+and the totals of what each tool finds depend on them.
+
+Every item is laid out the way the tool or application that writes it lays
+it out: the number of entries at its top, the depth and fan-out of its
+folders, the names, after the source in the column *Layout after* (listed
+below the table). Where no source was found, the plainest layout is used
+and the row says `plainest`. File sizes inside an item follow a log-normal
+spread (σ = 1.3) for every kind; no source gives real distributions. No
+layout was tuned toward a result: the first version of this benchmark
+used two-hex-digit folders for most caches, and that choice changed one
+result by a factor of two (see *Sensitivity* below), which is why every
+kind now follows its source.
+
+Applications that are sandboxed keep their caches, preferences and data in
+their container, `~/Library/Containers/<identifier>/Data/Library`; the
+others in `~/Library` itself
+([Apple, The Mac Application Environment](https://developer.apple.com/library/archive/documentation/General/Conceptual/MOSXAppProgrammingGuide/AppRuntime/AppRuntime.html): "for apps running in a sandbox \[...\] the home directory is the app's container directory").
+The projects are git repositories with their sources committed and their
+build folders ignored; a Node project has npm's lockfile and the record npm
+keeps in `node_modules` (`.package-lock.json`), newer than every file it
+installed: what `npm install` writes, and what Mole requires before it
+offers a `node_modules`
+([project.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/project.sh#L826-L858)).
+File contents are random bytes (a 64 MB pool from ChaCha8 with the seed, a
+different stretch and header for every file), so that no two files are
+equal unless the table makes a copy. Each file's modification time is set
+to an age drawn from its row (days before the day of the run); folders the
+data created get the time of their newest entry. The person's own files
+carry the record of their last opening that Finder writes
+(`com.apple.lastuseddate#PS`).
+
+What the table cannot show: how often each kind occurs on real Macs and
+how large it grows; the files' status-change times (all the day of the
+run); APFS clones, compression, files synced by a cloud client; the Go
+module cache's read-only permissions (written read-write here); and the
+applications' own state (a running Slack holds its cache open, which both
+tools treat with care).
+
+### Where it goes, and what it must never touch
+
+The data goes into the runner's real home folder (`/Users/runner`) and
+`/Applications`, where both tools look. **`bench home` is for a
+disposable machine only**: it writes half a million files into the home
+folder it is given. It creates every file new and writes over none; where
+the runner has a folder of the table already (Homebrew's downloads after
+installing Mole, pip's cache, the Go caches the workflow's own build
+fills, two caches of macOS services), it adds its files and records what
+the folder held, which is left out of what a tool is said to have found; a
+file of the table the machine already has under that name (Go's
+`README` in its build cache) is left as it is. It refuses a project folder
+that is there already (it then stops part-way, with the items before it
+written); it runs git only in the project folders it created,
+and sets the dates only of what it created.
+
+The runner's home holds about 490,000 entries of its own before the data
+(Xcode simulators, toolchains, the runner itself); the tools see those as
+well, and what each lists of them is counted apart.
+
+### The table
+
+`bench table` prints it:
+
+| Group | What | Where (the first) | Items | Files | Size | Age (days) | Layout after |
+|---|---|---|---|---|---|---|---|
+| cache | Chrome disk cache | `~/Library/Caches/Google/Chrome/Default/Cache/Cache_Data` | 1 | 24000 | 600 MB | 0–365 | chromium-simple |
+| cache | Chrome code cache | `~/Library/Caches/Google/Chrome/Default/Code Cache/js` | 1 | 6000 | 120 MB | 0–365 | chromium-simple |
+| cache | Chrome (second profile) disk cache | `~/Library/Caches/Google/Chrome/Profile 1/Cache/Cache_Data` | 1 | 6000 | 150 MB | 0–365 | chromium-simple |
+| cache | Chrome (second profile) code cache | `~/Library/Caches/Google/Chrome/Profile 1/Code Cache/js` | 1 | 1500 | 30 MB | 0–365 | chromium-simple |
+| cache | Chrome service worker cache | `~/Library/Application Support/Google/Chrome/Default/Service Worker/CacheStorage` | 1 | 4000 | 150 MB | 0–365 | chromium-cachestorage |
+| cache | Firefox cache | `~/Library/Caches/Firefox/Profiles/k3x9q2va.default-release/cache2` | 1 | 10000 | 300 MB | 0–365 | firefox-cache2 |
+| cache | Safari cache | `~/Library/Caches/com.apple.Safari/WebKitCache` | 1 | 3000 | 100 MB | 0–365 | webkit-cache |
+| cache | Brave disk cache | `~/Library/Caches/BraveSoftware/Brave-Browser/Default/Cache/Cache_Data` | 1 | 3000 | 90 MB | 0–365 | chromium-simple |
+| cache | Brave code cache | `~/Library/Caches/BraveSoftware/Brave-Browser/Default/Code Cache/js` | 1 | 750 | 18 MB | 0–365 | chromium-simple |
+| cache | Edge disk cache | `~/Library/Caches/Microsoft Edge/Default/Cache/Cache_Data` | 1 | 3000 | 110 MB | 0–365 | chromium-simple |
+| cache | Edge code cache | `~/Library/Caches/Microsoft Edge/Default/Code Cache/js` | 1 | 750 | 22 MB | 0–365 | chromium-simple |
+| cache | Arc disk cache | `~/Library/Caches/Arc/User Data/Default/Cache/Cache_Data` | 1 | 3000 | 80 MB | 0–365 | chromium-simple |
+| cache | Arc code cache | `~/Library/Caches/Arc/User Data/Default/Code Cache/js` | 1 | 750 | 16 MB | 0–365 | chromium-simple |
+| cache | Vivaldi disk cache | `~/Library/Caches/Vivaldi/Default/Cache/Cache_Data` | 1 | 2000 | 60 MB | 0–365 | chromium-simple |
+| cache | Vivaldi code cache | `~/Library/Caches/Vivaldi/Default/Code Cache/js` | 1 | 500 | 12 MB | 0–365 | chromium-simple |
+| cache | Spotify cache | `~/Library/Caches/com.spotify.client/Data` | 1 | 1500 | 500 MB | 0–365 | spotify-path |
+| cache | Slack HTTP cache | `~/Library/Application Support/Slack/Cache/Cache_Data` | 1 | 6000 | 200 MB | 0–120 | chromium-simple |
+| cache | Slack code cache | `~/Library/Application Support/Slack/Code Cache/js` | 2 | 2012 | 69 MB | 0–120 | chromium-simple |
+| cache | Slack GPU and Dawn caches | `~/Library/Application Support/Slack/GPUCache` | 3 | 19 | 9 MB | 0–120 | chromium-block |
+| cache | Slack service worker cache | `~/Library/Application Support/Slack/Service Worker/CacheStorage` | 1 | 3000 | 100 MB | 0–120 | chromium-cachestorage |
+| cache | VS Code HTTP cache | `~/Library/Application Support/Code/Cache/Cache_Data` | 1 | 2000 | 80 MB | 0–120 | chromium-simple |
+| cache | VS Code code cache | `~/Library/Application Support/Code/Code Cache/js` | 2 | 678 | 29 MB | 0–120 | chromium-simple |
+| cache | VS Code GPU and Dawn caches | `~/Library/Application Support/Code/GPUCache` | 3 | 19 | 9 MB | 0–120 | chromium-block |
+| cache | Discord HTTP cache | `~/Library/Application Support/discord/Cache/Cache_Data` | 1 | 3000 | 120 MB | 0–120 | chromium-simple |
+| cache | Discord code cache | `~/Library/Application Support/discord/Code Cache/js` | 2 | 1012 | 42 MB | 0–120 | chromium-simple |
+| cache | Discord GPU and Dawn caches | `~/Library/Application Support/discord/GPUCache` | 3 | 19 | 9 MB | 0–120 | chromium-block |
+| cache | Cursor HTTP cache | `~/Library/Application Support/Cursor/Cache/Cache_Data` | 1 | 2000 | 90 MB | 0–120 | chromium-simple |
+| cache | Cursor code cache | `~/Library/Application Support/Cursor/Code Cache/js` | 2 | 678 | 32 MB | 0–120 | chromium-simple |
+| cache | Cursor GPU and Dawn caches | `~/Library/Application Support/Cursor/GPUCache` | 3 | 19 | 9 MB | 0–120 | chromium-block |
+| cache | VS Code cached data | `~/Library/Application Support/Code/CachedData` | 1 | 1500 | 120 MB | 0–365 | vscode-cacheddata |
+| cache | Cursor cached data | `~/Library/Application Support/Cursor/CachedData` | 1 | 900 | 70 MB | 0–365 | vscode-cacheddata |
+| cache | Slack updates | `~/Library/Caches/com.tinyspeck.slackmacgap.ShipIt` | 1 | 300 | 150 MB | 0–365 | shipit |
+| cache | VS Code updates | `~/Library/Caches/com.microsoft.VSCode.ShipIt` | 1 | 300 | 120 MB | 0–365 | shipit |
+| cache | Cursor updates | `~/Library/Caches/com.todesktop.230313mzl4w4u92.ShipIt` | 1 | 300 | 130 MB | 0–365 | shipit |
+| cache | Homebrew downloads | `~/Library/Caches/Homebrew/downloads` | 1 | 40 | 800 MB | 0–365 | homebrew |
+| cache | npm cache | `~/.npm/_cacache` | 1 | 48000 | 720 MB | 0–365 | cacache |
+| cache | pip cache | `~/Library/Caches/pip` | 1 | 4200 | 250 MB | 0–365 | pip-cache |
+| cache | Yarn cache | `~/Library/Caches/Yarn/v6` | 1 | 12000 | 300 MB | 0–365 | yarn-cache |
+| cache | pnpm store | `~/Library/pnpm/store/v10` | 1 | 15000 | 250 MB | 0–365 | pnpm-store |
+| cache | Go build cache | `~/Library/Caches/go-build` | 1 | 25000 | 500 MB | 0–365 | go-build-cache |
+| cache | Go module cache | `~/go/pkg/mod` | 1 | 53000 | 550 MB | 0–365 | go-module-cache |
+| cache | Gradle dependency cache | `~/.gradle/caches/modules-2` | 1 | 12000 | 450 MB | 0–365 | gradle-dirs |
+| cache | Gradle build cache | `~/.gradle/caches/build-cache-1` | 1 | 3000 | 300 MB | 0–365 | gradle-dirs |
+| cache | Gradle transforms | `~/.gradle/caches/transforms-3` | 1 | 4000 | 120 MB | 0–365 | gradle-dirs |
+| cache | Gradle version caches | `~/.gradle/caches/9.2` | 1 | 2000 | 60 MB | 0–365 | gradle-dirs |
+| cache | Maven repository | `~/.m2/repository` | 1 | 6000 | 350 MB | 0–365 | maven-layout |
+| cache | Cargo registry index cache | `~/.cargo/registry/index/index.crates.io-1949cf8c6b5b557f` | 1 | 900 | 40 MB | 0–365 | cargo-index |
+| cache | Cargo downloaded crates | `~/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f` | 1 | 900 | 90 MB | 0–365 | cargo-home |
+| cache | Cargo unpacked sources | `~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f` | 1 | 20000 | 360 MB | 0–365 | cargo-home |
+| cache | CocoaPods cache | `~/Library/Caches/CocoaPods` | 1 | 3000 | 150 MB | 0–365 | cocoapods-cache |
+| cache | JetBrains caches | `~/Library/Caches/JetBrains/IntelliJIdea2026.2` | 1 | 6000 | 300 MB | 0–365 | jetbrains-dirs |
+| cache | Xcode DerivedData | `~/Library/Developer/Xcode/DerivedData/IosApp-bhxkzqlrgfkyafgzeuzkmuxfdkyy` | 3 | 19000 | 1100 MB | 0–365 | xcode-deriveddata |
+| cache | Xcode module cache | `~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex` | 1 | 1000 | 100 MB | 0–365 | xcode-deriveddata |
+| cache | iOS DeviceSupport | `~/Library/Developer/Xcode/iOS DeviceSupport/iPhone16,2 18.5 (22F76)` | 4 | 2000 | 1200 MB | 30–300 | plainest |
+| cache | uv cache | `~/.cache/uv` | 1 | 6000 | 400 MB | 0–365 | uv-cache |
+| cache | pre-commit cache | `~/.cache/pre-commit` | 1 | 2500 | 80 MB | 0–365 | pre-commit-store |
+| cache | Corepack cache | `~/.cache/node/corepack/v1` | 1 | 600 | 40 MB | 0–365 | corepack-home |
+| log | application logs | `~/Library/Logs/JetBrains/IntelliJIdea2026.2` | 2 | 240 | 90 MB | 0–365 | jetbrains-dirs, plainest |
+| log | crash reports | `~/Library/Logs/DiagnosticReports` | 1 | 250 | 25 MB | 0–365 | plainest |
+| trash | Trash | `~/.Trash` | 1 | 120 | 200 MB | 1–60 | plainest |
+| cache | other application caches | `~/Library/Caches/com.figma.Desktop` | 20 | 5000 | 400 MB | 0–365 | nsurlcache |
+| project | project source | `~/Projects/shop-web` | 26 | 3120 | 78 MB | 2–730 | plainest |
+| artifact | node_modules | `~/Projects/shop-web/node_modules` | 12 | 112000 | 1710 MB | 2–730 | npm-folders |
+| artifact | .next | `~/Projects/shop-web/.next` | 3 | 4250 | 145 MB | 3–730 | nextjs |
+| artifact | dist | `~/Projects/admin-panel/dist` | 9 | 540 | 56 MB | 2–640 | plainest |
+| artifact | target | `~/Projects/ray-tracer/target` | 4 | 14000 | 3500 MB | 5–480 | cargo-build-cache |
+| artifact | .venv | `~/Projects/ml-notebooks/.venv` | 4 | 15000 | 1020 MB | 40–590 | python-venv |
+| artifact | __pycache__ | `~/Projects/ml-notebooks/src/__pycache__` | 4 | 160 | 4 MB | 40–590 | python-pycache |
+| artifact | build (Gradle) | `~/Projects/android-app/build` | 2 | 4500 | 500 MB | 95–240 | plainest |
+| artifact | .gradle | `~/Projects/android-app/.gradle` | 2 | 900 | 62 MB | 95–240 | plainest |
+| artifact | Pods | `~/Projects/ios-app/Pods` | 2 | 5000 | 340 MB | 60–430 | cocoapods-pods |
+| app | application | `/Applications/Lumen Notes.app` | 8 | 2400 | 1420 MB | 20–90 | plainest |
+| leftover | Application Support | `~/Library/Application Support/Lumen Notes` | 8 | 1760 | 480 MB | 1–200 | plainest |
+| leftover | Caches | `~/Library/Caches/com.lumensoft.LumenNotes` | 8 | 1200 | 320 MB | 1–200 | nsurlcache |
+| leftover | Preferences | `~/Library/Preferences/com.lumensoft.LumenNotes.plist` | 8 | 8 | 0 MB | 1–200 | app-library, app-sandbox |
+| leftover | Saved Application State | `~/Library/Saved Application State/com.lumensoft.LumenNotes.savedState` | 8 | 24 | 2 MB | 1–200 | app-library, app-sandbox |
+| leftover | HTTPStorages | `~/Library/HTTPStorages/com.lumensoft.LumenNotes` | 8 | 24 | 1 MB | 1–200 | app-library, app-sandbox |
+| leftover | WebKit | `~/Library/WebKit/com.lumensoft.LumenNotes` | 8 | 320 | 64 MB | 1–200 | plainest |
+| leftover | Logs | `~/Library/Logs/Lumen Notes` | 8 | 240 | 48 MB | 1–200 | plainest |
+| leftover | container metadata | `~/Library/Containers/de.fernweh.Maps/.com.apple.containermanagerd.metadata.plist` | 2 | 2 | 0 MB | 1–140 | app-sandbox |
+| orphan | Application Support | `~/Library/Application Support/Gone Painter` | 6 | 1320 | 360 MB | 90–320 | plainest |
+| orphan | Caches | `~/Library/Caches/com.gonesoft.Painter` | 6 | 900 | 240 MB | 90–320 | nsurlcache |
+| orphan | Preferences | `~/Library/Preferences/com.gonesoft.Painter.plist` | 6 | 6 | 0 MB | 90–320 | app-library, app-sandbox |
+| orphan | Saved Application State | `~/Library/Saved Application State/com.gonesoft.Painter.savedState` | 6 | 18 | 1 MB | 90–320 | app-library, app-sandbox |
+| orphan | HTTPStorages | `~/Library/HTTPStorages/com.gonesoft.Painter` | 6 | 18 | 1 MB | 90–320 | app-library, app-sandbox |
+| orphan | WebKit | `~/Library/WebKit/com.gonesoft.Painter` | 6 | 240 | 48 MB | 90–320 | plainest |
+| orphan | Logs | `~/Library/Logs/Gone Painter` | 6 | 180 | 36 MB | 90–320 | plainest |
+| orphan | container metadata | `~/Library/Containers/com.postboxlegacy.mail/.com.apple.containermanagerd.metadata.plist` | 2 | 2 | 0 MB | 170–320 | app-sandbox |
+| user | documents | `~/Documents/Work` | 1 | 3000 | 300 MB | 1–1500 | plainest |
+| user | pictures | `~/Pictures/Exports` | 1 | 400 | 800 MB | 10–900 | plainest |
+| user | downloads | `~/Downloads/misc` | 1 | 300 | 200 MB | 1–700 | plainest |
+| user | desktop | `~/Desktop/notes` | 1 | 80 | 50 MB | 1–200 | plainest |
+| large | film, 1.2 GB, opened 500 days ago | `~/Movies/holiday-2025.mov` | 1 | 1 | 1200 MB | 500–500 | plainest |
+| large | film, 700 MB, opened 30 days ago | `~/Movies/conference-talk.mp4` | 1 | 1 | 700 MB | 30–30 | plainest |
+| large | screen recording, 400 MB, opened 800 days ago | `~/Movies/Screen Recording 2024-10-02.mov` | 1 | 1 | 400 MB | 800–800 | plainest |
+| large | disk image, 600 MB, opened 450 days ago | `~/Downloads/ubuntu-24.04.1-live-server-arm64.iso` | 1 | 1 | 600 MB | 450–450 | plainest |
+| large | archive, 40 MB, opened 420 days ago | `~/Documents/old-backup-2025.zip` | 1 | 1 | 40 MB | 420–420 | plainest |
+| installer | disk image | `~/Downloads/Quarry-3.2.dmg` | 2 | 2 | 330 MB | 35–200 | plainest |
+| installer | installer package | `~/Downloads/LumenNotes-2.1.pkg` | 2 | 2 | 170 MB | 300–400 | plainest |
+| installer | zip archive | `~/Downloads/Tessellate-mac.zip` | 1 | 1 | 60 MB | 120–120 | plainest |
+| duplicate | original | `~/Documents/Archive/core-lexer-000.jpg` | 120 | 120 | 1260 MB | 100–219 | plainest |
+| duplicate | copy | `~/Downloads/core-lexer-000 (1).jpg` | 160 | 160 | 1680 MB | 20–69 | plainest |
+| | **all** | | | **517458** | **31.2 GB** | | |
+
+Layout sources (`plainest`: none found, the plainest layout):
+
+- `chromium-simple`: Chromium's simple cache backend, an `index`, `index-dir/the-real-index` and one `<16 hex>_0` file per entry ([simple_util.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/simple/simple_util.cc#L71), [simple_index_file.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/simple/simple_index_file.cc#L246-L248)); a browser's cache folder is `~/Library/Caches/<its profile's path below Application Support>` ([user_data_dir.md](https://github.com/chromium/chromium/blob/d453d40ab6df/docs/user_data_dir.md#L193-L205)).
+- `chromium-block`: the blockfile backend of the GPU and Dawn caches, `index`, `data_0` to `data_3`, `f_<6 hex>` ([backend_impl.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/blockfile/backend_impl.cc#L60), [block_files.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/blockfile/block_files.cc#L28), [f_](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/blockfile/backend_impl.cc#L777)).
+- `chromium-cachestorage`: the service workers' cache, a folder per origin with `index.txt` and a cache per UUID ([cache_storage.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/content/browser/cache_storage/cache_storage.cc#L65), [L311](https://github.com/chromium/chromium/blob/d453d40ab6df/content/browser/cache_storage/cache_storage.cc#L311)).
+- `firefox-cache2`: `entries/<SHA-1>`, `doomed/` and `index` ([CacheFileIOManager.h](https://github.com/mozilla/gecko-dev/blob/5836a062726f/netwerk/cache2/CacheFileIOManager.h#L41-L42), [CacheIndex.cpp](https://github.com/mozilla/gecko-dev/blob/5836a062726f/netwerk/cache2/CacheIndex.cpp#L33)).
+- `webkit-cache`: Safari's network cache, `Version <n>/Blobs` and `Version <n>/Records/<partition>/Resource` ([NetworkCacheStorage.cpp](https://github.com/WebKit/WebKit/blob/497fa9a6c751/Source/WebKit/NetworkProcess/cache/NetworkCacheStorage.cpp#L55-L57), [L579](https://github.com/WebKit/WebKit/blob/497fa9a6c751/Source/WebKit/NetworkProcess/cache/NetworkCacheStorage.cpp#L579-L583)).
+- `nsurlcache`: Foundation's URL cache in `~/Library/Caches/<identifier>`, `Cache.db` with `-shm` and `-wal`, and `fsCachedData/<UUID>` ([Apple Developer Forums](https://developer.apple.com/forums/thread/74020), [IIJ, mac_apt plugin](https://www.iij.ad.jp/en/dev/iir/pdf/iir_vol55_focus1_EN.pdf)).
+- `shipit`: Squirrel.Mac's update cache, `ShipItState.plist` and `update.<random>/` with the downloaded application ([SQRLUpdater.m](https://github.com/Squirrel/Squirrel.Mac/blob/4ad097499fab/Squirrel/SQRLUpdater.m#L52), [SQRLDirectoryManager.m](https://github.com/Squirrel/Squirrel.Mac/blob/4ad097499fab/Squirrel/SQRLDirectoryManager.m#L106)).
+- `vscode-cacheddata`: one folder per build commit ([codeCacheCleaner.ts](https://github.com/microsoft/vscode/blob/c8a9e84ff2ee/src/vs/code/electron-utility/sharedProcess/contrib/codeCacheCleaner.ts#L48)); the files inside: plainest.
+- `spotify-path`: the path, `~/Library/Caches/com.spotify.client/Data` ([Spotify Community](https://community.spotify.com/t5/Desktop-Mac/Desktop-version-on-MacOs-Data-Cache/td-p/5634556)); inside: plainest (256 folders by two hex digits).
+- `homebrew`: `<SHA-256>--<name>--<version>.<tag>.bottle.tar.gz`, as Homebrew names the files it downloads there itself on the runner (listed in each manifest's `before`).
+- `cacache`: npm's cache, `content-v2/sha512/<2>/<2>/<rest>` and `index-v5/<2>/<2>/<rest>` ([hash-to-segments.js](https://github.com/npm/cacache/blob/247ca3c5ff43/lib/util/hash-to-segments.js#L6), [path.js](https://github.com/npm/cacache/blob/247ca3c5ff43/lib/content/path.js#L28), [entry-index.js](https://github.com/npm/cacache/blob/247ca3c5ff43/lib/entry-index.js#L283)).
+- `pip-cache`: `http-v2/<5 one-character folders>/<hash>` with `.body`, and `wheels/<2>/<2>/<2>/<rest>/` ([network/cache.py](https://github.com/pypa/pip/blob/4a5856756699/src/pip/_internal/network/cache.py#L67-L73), [cache.py](https://github.com/pypa/pip/blob/4a5856756699/src/pip/_internal/cache.py#L73)).
+- `yarn-cache`: Yarn 1's `npm-<name>-<version>-<hash>-integrity/node_modules/<name>/` with `.yarn-metadata.json` and `.yarn-tarball.tgz` ([config.js](https://github.com/yarnpkg/yarn/blob/c2dda503f375/src/config.js#L525-L540), [constants.js](https://github.com/yarnpkg/yarn/blob/c2dda503f375/src/constants.js#L89-L90)).
+- `pnpm-store`: pnpm 10's store, `files/` and `index/` ([pnpm 10.0.0 release notes](https://github.com/pnpm/pnpm/releases/tag/v10.0.0)); the names inside: content hashes by two hex digits, after the same notes.
+- `go-build-cache`: `<2 hex>/<64 hex>-a` and `-d` ([cache.go](https://github.com/golang/go/blob/203c30e5a71d/src/cmd/go/internal/cache/cache.go#L149)).
+- `go-module-cache`: `<module>@<version>/` and `cache/download/<module>/@v/` ([Go Modules Reference, module cache](https://go.dev/ref/mod#module-cache)).
+- `gradle-dirs`: `caches/modules-2`, `build-cache-1`, `transforms-3` and the version-specific folders ([Gradle, Gradle-managed directories](https://docs.gradle.org/current/userguide/directory_layout.html)); inside `modules-2`, `files-2.1/<group>/<module>/<version>/<SHA-1>/<file>`.
+- `maven-layout`: `<group path>/<artifact>/<version>/<artifact>-<version>.jar` and `.pom` with their checksums ([Maven, repository layout](https://maven.apache.org/repositories/layout.html)).
+- `cargo-home`, `cargo-index`: `registry/cache` holds the `.crate` archives, `registry/src` the unpacked crates, `registry/index` the index ([Cargo Home](https://doc.rust-lang.org/cargo/guide/cargo-home.html), [Registry Index](https://doc.rust-lang.org/cargo/reference/registry-index.html)); the bytes split about one to four between archives and sources, as compressed sources against unpacked ones.
+- `cocoapods-cache`: `Pods/Release/<pod>/<version>-<hash>/`, `Pods/Specs/Release/` and `Pods/VERSION` ([cache.rb](https://github.com/CocoaPods/CocoaPods/blob/a4c819bb1be6/lib/cocoapods/downloader/cache.rb#L51-L52)).
+- `jetbrains-dirs`: the system directory `~/Library/Caches/JetBrains/<product><version>` and the logs in `~/Library/Logs/JetBrains/<product><version>` ([JetBrains, directories used by the IDE](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html)); inside: plainest.
+- `xcode-deriveddata`: `Build/Intermediates.noindex` and `Build/Products` ([Apple, build settings reference](https://developer.apple.com/documentation/xcode/build-settings-reference), OBJROOT and SYMROOT), the index store and logs as Xcode writes them; the module cache in `ModuleCache.noindex`; inside: plainest.
+- `uv-cache`: `CACHEDIR.TAG`, `.gitignore` and versioned buckets (`archive-v0`, `wheels-v8`, `simple-v28`) in `~/.cache/uv` ([uv-cache/src/lib.rs](https://github.com/astral-sh/uv/blob/3f339bd8176a/crates/uv-cache/src/lib.rs#L1379-L1383), [uv, cache directory](https://docs.astral.sh/uv/concepts/cache/)).
+- `pre-commit-store`: `README`, `db.db`, `.lock` and a `repo<random>` clone per hook repository ([store.py](https://github.com/pre-commit/pre-commit/blob/60fc0f46df50/pre_commit/store.py#L64-L162)).
+- `corepack-home`: `$HOME/.cache/node/corepack` ([Corepack README](https://github.com/nodejs/corepack/blob/8dd7b42c5627/README.md#L349-L351)); inside: plainest.
+- `app-library`, `app-sandbox`: where an application keeps its data: `~/Library`, or for a sandboxed one its container ([Apple](https://developer.apple.com/library/archive/documentation/General/Conceptual/MOSXAppProgrammingGuide/AppRuntime/AppRuntime.html)); `HTTPStorages` and `Saved Application State` hold the files their names give; inside the rest: plainest.
+- `npm-folders`: `node_modules` with a folder per package, scoped packages, nested `node_modules`, `.bin` ([npm, folders](https://docs.npmjs.com/cli/v11/configuring-npm/folders)).
+- `nextjs`: `.next` with its build output and `.next/cache` ([Next.js, build caching](https://nextjs.org/docs/app/guides/ci-build-caching)).
+- `cargo-build-cache`: `target/debug/deps`, `build`, `.fingerprint`, `incremental` ([Cargo, build cache](https://doc.rust-lang.org/cargo/reference/build-cache.html)).
+- `python-venv`, `python-pycache`: `bin/`, `pyvenv.cfg`, `lib/python3.x/site-packages` ([venv](https://docs.python.org/3/library/venv.html)); `__pycache__/<module>.cpython-3xx.pyc` ([modules](https://docs.python.org/3/tutorial/modules.html)).
+- `cocoapods-pods`: `Pods/` with `Manifest.lock`, `Pods.xcodeproj` and a folder per pod ([CocoaPods, using CocoaPods](https://guides.cocoapods.org/using/using-cocoapods.html)).
+
+### Sensitivity: what the layout of a cache does to the junk timing
+
+In the first version of this benchmark, the caches of twenty applications
+in `~/Library/Caches` and VS Code's `CachedData` were folders of 150 to 260
+entries named by two hex digits, a layout of the generator, not of the
+applications. Mole handles each top-level entry of a cache it knows by
+name as an item ("Figma cache · 162 items", "VS Code cache · 257 items"),
+at 60 to 80 ms an item on these runners, and twelve of its rules (Figma,
+Notion, Obsidian, Teams, Postman, Opera, WhatsApp, Telegram, Edge, Zoom,
+Help, VS Code) took about half of its junk dry run; broom's time does not
+depend on how a cache is laid out. A probe by the independent reviewer of
+this benchmark, on the same runner image, with the same files and bytes but
+those caches laid out as their applications lay them out (an NSURLCache
+folder; two build folders in `CachedData`), four rounds per runner:
+
+| Run, runner | Layout | broom (median) | Mole (median) | Mole / broom (95% interval) |
+|---|---|---|---|---|
+| [50403207401](https://github.com/adzpm/broom/actions/runs/50403207401), 1 | the first version's | 9.75 s | 166.9 s | 17.1 (12.5–20.3) |
+| 50403207401, 2 | the first version's | 9.20 s | 181.4 s | 19.7 (11.0–23.7) |
+| [50403922319](https://github.com/adzpm/broom/actions/runs/50403922319), 3 | the applications' | 7.24 s | 76.8 s | 10.6 (8.1–13.6) |
+| 50403922319, 4 | the applications' | 10.7 s | 85.7 s | 8.0 (7.2–10.4) |
+
+What Mole found did not change (7.27 GB against 7.34). So when a cache Mole
+knows by name has hundreds of top-level entries, Mole's time grows with
+them and broom's does not. The first version's published junk ratio was
+16.4 to 20.4; with every kind of the data laid out as its source says, it is
+6.95 to 7.81 (below). The same holds for any folder Mole handles entry by
+entry: while the data was reworked, a layout that put each file of
+Chrome's service worker cache in a folder of its own made Mole's junk run
+take several times longer, until it was corrected to the cache's real
+layout.
+
+## How it runs
+
+Everything is in [`scripts/bench.sh`](../scripts/bench.sh), started by the
+workflow [`bench.yml`](../.github/workflows/bench.yml) by hand only. One
+command measures given releases, on the default branch of this repository
+or of a fork (add `-R <owner>/<repo>`):
+
+```sh
+gh workflow run bench.yml -f broom_version=0.2.0 -f mole_version=1.77.0
+```
+
+`any` for either takes whatever the tap or Homebrew gives that day; each
+runner records what it installed. On each runner:
+
+1. `brew update`, `brew install mole hyperfine` and `brew install --cask
+   adzpm/tap/broom`, as a user installs them (a user's `brew install`
+   updates Homebrew first; a runner image holds the formulae of the day it
+   was built). The script stops if the releases installed are not the ones
+   named.
+2. `bench home` writes the data (above); the script writes broom's
+   configuration and Mole's `purge_paths` (above).
+3. Each command once, its output kept (what each finds), and Mole once
+   more with `--debug` for the time of each of its steps.
+4. The timings. Each round runs every command of a pair once under
+   [hyperfine](https://github.com/sharkdp/hyperfine) (`hyperfine -N -i
+   --runs 1`, no shell in between, a non-zero exit kept), the order
+   reversed in every other round, so that neither tool always runs after
+   the other. Rounds per runner: 10 cold and 20 warm for project folders
+   and disk usage (and 20 walk); 5 cold and 10 warm for junk, and 4 with
+   Mole's administrator rights. The first runs showed junk runs of minutes
+   for Mole and a ratio far from 1 with a spread of a few percent; the
+   other pairs are closer and get more rounds.
+5. The freshness check, memory (2 runs of each command), start-up (15 of
+   each, alternating).
+
+It refuses to run anywhere but on a GitHub-hosted macOS runner (the guard
+of `scripts/e2e.sh`), and every path it writes or removes is one of its
+own: the files of the data, its work folder, broom's configuration file
+and Mole's `purge_paths` (both absent on a runner, and refused if there),
+the file of the freshness check, and Mole's cache folder, emptied before a
+cold run. Workflow inputs: `broom_version`, `mole_version`, the numbers
+of rounds, `quick` (two rounds of everything, to check the script; not
+results), `main_build` (also time broom built from the commit, labelled
+`broom-main`) and `mole_script` (also measure a release of Mole installed
+by its own install script, labelled, for when Homebrew lags behind).
+
+### How the numbers are summed up
+
+For each command, mode and runner: the median of the wall-clock times, the
+interquartile range (25th to 75th percentile), the minimum and maximum, and
+the median CPU time and peak memory. A run that ended with an error is
+kept and counted (`exit≠0`): Mole's `purge` exits 1 when, after its whole
+scan, it skipped a folder it found in use; its time is that of the same
+work. Which process held the folder is not recorded; Spotlight's indexer,
+which runs on these runners, is a guess. For each pair, the ratio of Mole's
+median to broom's with a 95% bootstrap interval (10,000 resamples of both
+samples, fixed seed). The verdict on a runner: broom is faster if the whole
+interval lies above 1, Mole if below 1, and **no measurable difference** if
+it holds 1. A conclusion is drawn only when every runner gives the same
+verdict. With 5 runs (junk, cold) the interval is coarse: it decides a
+verdict at a ratio far from 1, and is not quoted as precision. `bench
+summary` writes every table here from the raw results, including the
+ranges over the runners that the text quotes and the start-up ratios.
+
+### By hand, on a disposable machine
+
+These are the commands the script runs, for a GitHub-hosted runner or any
+machine you will throw away. They write into the home folder of whoever
+runs them; never run `bench home` on a Mac someone uses.
+
+```sh
+brew update && brew install mole hyperfine && brew install --cask adzpm/tap/broom
+go test -c -o bench ./tools/bench
+./bench home --home "$HOME" --apps /Applications --manifest manifest.json
+
+mkdir -p ~/Library/Application\ Support/broom ~/.config/mole
+printf '{"artifacts": {"folders": ["~/Projects"]}}\n' >~/Library/Application\ Support/broom/config.json
+printf '%s\n' "$HOME/Projects" >~/.config/mole/purge_paths
+mkdir -p /tmp/nosudo && printf '#!/bin/sh\nexit 1\n' >/tmp/nosudo/sudo && chmod +x /tmp/nosudo/sudo
+
+# junk
+hyperfine -N -i --runs 1 'broom scan --json'
+hyperfine -N -i --runs 1 "env PATH=/tmp/nosudo:$PATH mo clean --dry-run"
+# project folders
+hyperfine -N -i --runs 1 'broom scan --module artifacts --json'
+hyperfine -N -i --runs 1 "env PATH=/tmp/nosudo:$PATH mo purge --dry-run"
+# disk usage
+hyperfine -N -i --runs 1 "broom scan --module diskusage --json --path $HOME"
+hyperfine -N -i --runs 1 "env PATH=/tmp/nosudo:$PATH mo analyze --json $HOME"
+# cold: before each run; walk (Mole's first look): the last command alone
+sync && sudo purge && rm -rf ~/.cache/mole
+```
+
+## Results
+
+**These are the numbers of the released broom 0.2.0.** Since that release,
+broom's main branch lists the caches Electron applications keep in
+`~/Library/Application Support`
+([#67](https://github.com/adzpm/broom/pull/67)), and no longer selects
+Spotify's cache, the two newest DeviceSupport versions, Gradle's
+`modules-*`, Cargo's crate archives, or the caches of password managers,
+VPN and proxy clients, container and VM tools and launchers, and marks what
+a process holds open as in use, asking `lsof` on every scan
+([#68](https://github.com/adzpm/broom/pull/68)). Both change what broom
+finds and how long it takes; neither is measured here. Another run follows
+the next release of broom. Where this page describes broom's defaults, it
+describes 0.2.0's.
+
+Measured on 2026-12-19 with **broom 0.2.0** (its tap) and **Mole 1.77.0**
+(Homebrew's formula, a bottle), hyperfine 2.0.0, on three `macos-26`
+runners of run [50469311758](https://github.com/adzpm/broom/actions/runs/50469311758):
+macOS 26.7.3 (25G342), image 20261207.0551.1 on runner 1 and
+20261215.0569.1 on runners 2 and 3, no `gtimeout`, Spotlight indexing on.
+A run took 1 h 53 min to 2 h 1 min on each runner.
+
+### Time
+
+Each cell: broom's median (interquartile range) / Mole's median
+(interquartile range); then **Mole's median over broom's** and its 95%
+interval. Above 1, broom is faster.
+
+| Work | Mode | Runner 1 | Runner 2 | Runner 3 | Verdict |
+|---|---|---|---|---|---|
+| Junk | cold | 15.8 s (15.7–17.6) / 123.5 s (119.5–124.7); **7.81** (6.76–8.15) | 14.8 s (14.7–16.2) / 104.2 s (95.5–112.1); **7.06** (5.08–8.28) | 16.0 s (15.2–17.7) / 115.2 s (113.1–119.0); **7.18** (5.87–8.95) | broom faster on every runner |
+| Junk | warm | 12.4 s (10.5–15.7) / 94.0 s (82.4–101.5); **7.55** (5.67–9.50) | 14.0 s (13.7–14.9) / 97.3 s (94.8–105.5); **6.95** (6.41–7.63) | 15.4 s (12.8–17.3) / 106.8 s (99.7–117.6); **6.96** (5.92–8.95) | broom faster on every runner |
+| Project folders | cold | 5.14 s (3.84–5.37) / 34.0 s (31.5–39.0); **6.61** (5.89–9.87) | 4.71 s (4.14–5.76) / 40.4 s (37.3–42.0); **8.59** (6.57–10.25) | 4.92 s (4.59–5.45) / 36.6 s (35.4–42.4); **7.45** (6.53–8.93) | broom faster on every runner |
+| Project folders | warm | 3.05 s (2.56–3.71) / 31.3 s (28.1–39.5); **10.28** (8.54–13.47) | 4.03 s (3.56–4.75) / 35.6 s (34.6–38.7); **8.83** (7.47–10.00) | 3.52 s (2.95–4.15) / 33.4 s (29.5–35.7); **9.50** (7.62–11.45) | broom faster on every runner |
+| Disk usage | cold | 25.3 s (24.7–27.4) / 19.0 s (17.7–20.0); **0.75** (0.65–0.82) | 25.3 s (24.3–26.8) / 18.6 s (18.3–19.0); **0.74** (0.68–0.78) | 16.1 s (15.6–17.9) / 12.0 s (11.8–12.9); **0.75** (0.65–0.82) | Mole faster on every runner |
+| Disk usage | first look (walk) | 24.1 s (23.5–25.6) / 18.5 s (17.7–19.4); **0.77** (0.72–0.81) | 21.6 s (18.9–24.3) / 15.0 s (14.5–15.9); **0.69** (0.61–0.79) | 18.8 s (15.3–21.3) / 15.8 s (12.0–17.0); **0.84** (0.66–1.06) | runners disagree: Mole faster on two, no measurable difference on one; **no conclusion** |
+| Disk usage | repeat look (warm) | 24.3 s (24.0–25.8) / 6.57 s (6.17–6.99); **0.27** (0.25–0.29) | 20.1 s (17.7–22.8) / 4.83 s (4.37–5.81); **0.24** (0.20–0.28) | 21.7 s (20.2–23.6) / 6.06 s (5.35–6.66); **0.28** (0.25–0.31) | Mole faster on every runner |
+
+n per runner: junk 5 cold and 10 warm runs of each tool, project folders 10
+and 20, disk usage 10, 20 and 20. Mole's `purge` exited 1 in 0, 2 and 2 of
+the warm runs (a folder skipped as in use), kept in the figures. With 5
+runs the intervals of the junk cold row are coarse; the verdict holds, the
+bounds are not precision.
+
+Over the runners: junk 6.95 to 7.81 times less time for broom; project
+folders 6.61 to 10.28; disk usage, Mole 0.74 to 0.75 of broom's time cold,
+0.69 to 0.84 on a first look (no conclusion), 0.24 to 0.28 on a repeat
+look.
+
+Beside the pairs:
+
+- broom at its default for project folders, searching the whole home
+  folder instead of `~/Projects`: 4.49 s, 4.88 s and 4.51 s (warm
+  medians), 6.97 to 7.41 times less than Mole's search of `~/Projects`.
+- Mole's junk dry run with administrator rights (`mole-sudo`, not a pair):
+  119.8 s, 106.2 s and 115.3 s; broom in the same rounds 12.0 s, 14.1 s
+  and 12.4 s. It adds 38.6 to 38.9 GB outside the data, almost all of it
+  Xcode's simulator caches in `/Library`, which broom does not touch.
+- **Where Mole's junk time goes.** Its `--debug` run (not a timed run; the
+  step times sum to 79.7, 90.5 and 78.1 s): the steps broom has no
+  counterpart for in its junk scan (leftovers of removed applications, the
+  large-file and project hints, launch agent and container checks) take
+  7.8 to 9.0 s, 9.7 to 10.0%. The largest steps are its developer tools
+  (32 to 39 s) and the user's caches and logs (19 to 22 s).
+- **Where broom's disk-usage time goes.** Its own walk (`scanned_ms` in its
+  JSON) is a median of 92 to 93% of its wall-clock time (50 runs per
+  runner); the rest is starting, asking macOS about the volume and writing
+  JSON. broom lists each folder and then calls `fstatat` for every entry;
+  Mole reads a folder's entries with their attributes in batches with
+  `getattrlistbulk`
+  ([read_dir_darwin.go](https://github.com/tw93/Mole/blob/V1.77.0/cmd/analyze/read_dir_darwin.go#L224-L270)).
+
+### Freshness of the repeat look
+
+On every runner, `~/Documents` measured 1,599,998,483 bytes by Mole and
+1,606,275,072 by broom before; after a file of 1 GiB (1,073,741,824 bytes)
+was written into an existing folder two levels below `~/Documents/Work`,
+Mole's `analyze --json` gave 1,599,998,483 again, and broom
+2,680,016,896. That is the cache rule described above: the folders between
+the home folder and the new file did not change, so their cached sizes were
+used. The first published runs (four runners, run
+[50364149283](https://github.com/adzpm/broom/actions/runs/50364149283) and
+[50349055150](https://github.com/adzpm/broom/actions/runs/50349055150)) and a
+check with Mole 1.77.0 installed by its own script (three runners, run
+[50313213853](https://github.com/adzpm/broom/actions/runs/50313213853)) gave
+the same on their data.
+
+### Cost of the tool
+
+| | broom | Mole |
+|---|---|---|
+| Installed (Homebrew; `du -sk`) | 42.3 MB (40.4 MiB), 3 files | 14.8 MB (14.1 MiB), 67 files |
+| Downloaded | 15.3 MB | 5.3 MB |
+| Start-up to the first full screen (median of 15, per runner) | 379, 218, 209 ms | 405, 221, 257 ms |
+| Peak memory, junk scan (largest process / all processes) | 54 to 55 MB / 55 to 56 MB | 103 to 104 MB / 192 to 195 MB |
+| Peak memory, project folders | 46 to 47 MB / 53 to 56 MB | 12 MB / 85 to 90 MB |
+| Peak memory, disk usage of the home (1.16 to 1.19 million entries) | 282 to 310 MB / 305 to 328 MB | 34 to 36 MB / 35 to 37 MB |
+
+Start-up: no measurable difference on any runner (Mole's median over
+broom's 1.07, 1.01 and 1.23; the intervals 0.85–1.29, 0.77–1.20 and
+0.60–1.34 all hold 1). Memory: 2 runs each; Mole's sum over its processes
+counts shared pages once per process, so its largest process is the figure
+to compare. broom's disk-usage view keeps every folder and file it measured,
+with its name, size, identity and dates, so that the screen can be
+browsed; a heap profile of the same walk over the earlier data alone
+(572,000 entries, in a test on a Mac) held 71 MB live, about 130 bytes an
+entry, and the Go heap's headroom comes on top. In the junk scan it is the
+other way round: broom used 52 to 53% of Mole's largest process.
+
+### What each finds
+
+Of the data, measured by `bench cover` (GB of allocated space; the same to
+0.01 GB on all three runners). broom 0.2.0's "selected" is what `broom
+clean` takes without being told more; Mole's is what its dry run says it
+would remove, the tool-run rows included. The first three rows are what the
+two junk commands (`broom scan`, `mo clean --dry-run`) take; the others are
+other commands.
+
+| Data | Size | broom selects | broom lists, not selected | Mole would remove |
+|---|---|---|---|---|
+| Caches, logs, Trash (61 kinds, 98 folders) | 13.66 | 9.69 | 2.33 | 9.48 |
+| The applications' own caches and logs, installed and removed (`~/Library/Caches/<identifier>`, `~/Library/Logs/<name>`), in the junk scans | 0.46 | 0.46 | 0.00 | 0.06 |
+| `.next/cache` inside projects, in `mo clean` | 0.10 | — | — | 0.10 |
+| **All the two junk commands would take of the data** | | **10.15** | | **9.64** |
+| Project build folders (42 in 26 projects) | 7.67 | — (selects none; lists 7.67) | 7.67 | 6.26 (not the 3 projects changed this week) |
+| Applications and what they left (8) | 2.35 | — (per application; lists 2.35) | 2.35 | 1.98 (`mo uninstall --dry-run <name>`, each) |
+| What removed applications left (6) | 0.69 | — | 0.31 (`--module uninstall`) | 0.03 (`mo clean`) |
+| Large and old files (5) | 2.94 | — | 2.94 (`--module large`) | 2.90 (largest files of `mo analyze`) |
+| Installers in Downloads (5) | 0.56 | — | 0.42 (as large files) | 0.50 (`mo installer`) |
+| Copies of files (160 copies of 120) | 1.68 of copies | — | 1.68 (`--module dupes`) | — |
+
+Of the caches, logs and Trash, like with like, broom 0.2.0's defaults take
+9.69 GB and Mole's dry run 9.48 GB: about the same, not the same things.
+Two of Mole's figures depend on what is installed on the runner, in
+opposite directions: uv's cache (0.41) is counted because uv is not
+installed there, and pnpm's store (0.28) is not counted for the same reason
+(both below). Over everything the junk commands would take, applications'
+own caches included, it is 10.15 against 9.64. Kind by kind, where they
+differ (the bullets describe broom 0.2.0; see the note at the top of the
+results for what main changed since):
+
+- **Mole would remove, broom does not offer**: the caches Electron
+  applications keep in `~/Library/Application Support` (Slack, VS Code,
+  Discord and Cursor: HTTP caches, code caches, GPU and Dawn caches, and VS
+  Code's and Cursor's `CachedData`; 0.93 GB) and Chrome's service worker
+  cache (0.16). Mole has rules for them by name
+  ([Slack, Discord](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/app_caches.sh#L1171-L1179),
+  [VS Code](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/app_caches.sh#L626-L632))
+  and a pass over every folder of `Application Support` for Chromium's
+  cache folders
+  ([user.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/user.sh#L2950-L2967),
+  [candidates](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/user.sh#L3025-L3039));
+  broom 0.2.0 has no rule for them (main lists them since #67). The
+  generator writes random bytes into each service worker origin's
+  `index.txt`, where Mole reads the origin to protect the caches of web
+  editors it knows
+  ([caches.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/caches.sh#L139-L160));
+  so it protected none here, and on a real Mac it would keep some: the 0.16
+  is an upper bound.
+- **Mole would remove, broom lists without selecting**: the Go module cache
+  (0.67, which Mole empties with `go clean -modcache`), uv's, pre-commit's
+  and Corepack's caches in `~/.cache` (0.51; broom lists the entries of
+  `~/.cache` for you to check), Yarn's cache (0.33), the Trash (0.20; broom
+  empties it only when you pick it). uv's 0.41 of those is there because uv
+  is not installed on the runner: Mole then removes the whole cache by its
+  own rule, once no uv process runs
+  ([dev.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/dev.sh#L247-L265));
+  with uv installed, as it is wherever a uv cache grows, Mole runs `uv
+  cache prune`, which removes only what nothing uses.
+- **broom selects, Mole leaves on purpose**: Spotify's cache (0.50; Mole
+  protects it, as it can hold offline music,
+  [app_caches.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/app_caches.sh#L2091-L2094));
+  the two newest iOS DeviceSupport versions (0.60; Mole keeps the two most
+  recent, [dev.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/dev.sh#L2841-L2844));
+  everything in Gradle's caches (0.98: the dependency cache, the build
+  cache, the transforms; Mole's default whitelist keeps `~/.gradle/caches`,
+  [base.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/base.sh#L222-L244));
+  the sources Cargo unpacked (0.40; Mole cleans only the downloaded
+  archives, and explains why,
+  [dev.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/dev.sh#L1784-L1792));
+  JetBrains' indexes (0.19; Mole's default whitelist, same lines); the
+  caches of 1Password, Docker, Raycast, JetBrains Toolbox and VLC (0.12 GB
+  of the "other application caches"; kept by Mole's whitelist and its list
+  of protected applications,
+  [app_protection_data.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh));
+  Signal's (0.01), kept by the guard described next;
+  the updates VS Code and Cursor downloaded (0.25; Mole lists Slack's, and
+  this benchmark did not trace which of its rules keeps the other two).
+- **broom selects, Mole keeps without administrator rights**: the caches
+  the applications of the data keep in `~/Library/Caches/<identifier>` and
+  their logs (0.46, the second row; Mole takes 0.06). They
+  are Foundation URL caches, a `Cache.db` database with its files, as a
+  real application writes them. Mole removes such a cache only when it can
+  tell that no process has its database open, and for that it needs an
+  `lsof` that sees every process; without administrator rights it asks
+  `sudo -n lsof`, the refusing `sudo` makes the answer unknown, and it keeps
+  the cache ("SQLite under user cache dir not conclusively idle, keep",
+  [file_ops.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/file_ops.sh#L716-L790),
+  [L1105](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/file_ops.sh#L1105)).
+  With administrator rights Mole takes them (0.36 of the installed
+  applications' leftovers and 0.27 of the removed ones'). This is Mole on a
+  Mac where `sudo` has not been used recently. On the first version of the
+  data, without `Cache.db`, Mole took 0.28 of the removed applications'
+  leftovers.
+- **Mole would remove, broom lists without selecting**, among the "other
+  application caches": Notion's and Obsidian's (0.04), and of the caches of
+  macOS services, which broom never selects, Help's (0.01).
+- **broom lists, Mole leaves**: Maven's repository (0.36; Mole excludes it
+  on purpose, same comment) and Safari's cache (0.11; Mole has a rule, and
+  kept it because a Safari process was running on the runner: "Live user
+  cache owner running, keep").
+- **Neither**: Slack's service worker cache (0.11), Cargo's index cache
+  (0.04) and pnpm's store (0.28; pnpm is not installed on the runner, and
+  Mole then leaves the store "for manual review"; with pnpm installed it
+  would run `pnpm store prune`, counted here at the whole store; broom's
+  pnpm rule is the metadata cache in `~/Library/Caches/pnpm`, and it has no
+  rule for the store, pnpm's default place on macOS).
+- **Project folders**: broom lists every one and selects none; Mole's dry
+  run without a terminal lists the folders of projects not changed in the
+  last 7 days, and its screen shows the three recent ones too, unselected.
+- **Applications**: Mole keeps by default the personal data it finds by an
+  application's name (`Application Support/<name>`, 0.36 here; `mo
+  uninstall --with-data` takes it).
+- **Removed applications**: broom's uninstall module found five of the six
+  and left Postbox Legacy (`com.postboxlegacy.mail`) on purpose: it does
+  not offer leftovers whose identifier shares a telling word with an
+  installed application (here Sparrowhawk Mail), and it never treats a
+  folder named after an application's display name as a leftover of a
+  removed one, only folders named after a bundle identifier
+  ([Uninstalling](UNINSTALL.md) describes both, under "leftovers of
+  removed applications"). Mole's `clean` found their logs and saved state.
+- Outside the data, on the runner's own folders: broom listed 124 entries
+  (1.05 to 1.06 GB, 15 of them selected), Mole 111 (0.49 GB); with
+  administrator rights Mole 117 to 210 (38.6 to 38.9 GB).
+
+### broom 0.2.0's own choices a reader will ask about
+
+The data shows defaults of broom 0.2.0 that matter as much as its speed:
+it selected Spotify's cache, which Mole keeps because it can hold offline
+music; all four DeviceSupport versions, including the newest, which Xcode
+copies again on the next connection of that device; the whole of Gradle's
+caches, its dependency store included; Cargo's crate archives; the caches
+of 1Password, Docker and Raycast; and on the runner, the log of the running
+agent (`~/Library/Logs/hca.log`). It listed `~/.cache` without selecting
+any of it, and had no rule for pnpm's store or for Electron applications'
+caches in `Application Support`. Since 0.2.0, main holds back Spotify's
+cache, the two newest DeviceSupport versions, Gradle's dependency cache,
+Cargo's archives, the caches of password managers, VPN and proxy clients,
+container and VM tools and launchers, and whatever a process holds open
+([#68](https://github.com/adzpm/broom/pull/68)), and lists the Electron
+caches ([#67](https://github.com/adzpm/broom/pull/67)). Those changes were
+made after this run and are not measured here.
+
+### What this says
+
+- **broom 0.2.0's junk scan took about 7 times less time than Mole's dry
+  run** (6.95 to 7.81 over three runners, cold and warm), on a synthetic
+  home on a 3-core CI virtual machine, with the caches laid out as their
+  applications lay them out. With the first version's layout (hundreds of
+  folders at the top of twenty caches) it was 16.4 to 20.4 times; see
+  *Sensitivity*. broom's main since lists the Electron caches and asks
+  `lsof` on every scan, which adds time not measured here. Of the data's
+  caches, logs and Trash, broom 0.2.0's defaults take 9.69 GB and Mole's dry
+  run 9.48 GB: about the same, not the same things; with the applications'
+  own caches, which Mole keeps without administrator rights, 10.15 against
+  9.64; Mole's figure includes uv's cache, which it empties whole only
+  because uv is not installed on the runner. broom's largest process used
+  52 to 53% of Mole's.
+- **broom found project folders 6.61 to 10.28 times faster**, both
+  searching the same `~/Projects`.
+- **Mole measured the disk faster from a cold cache and on a repeat look**:
+  0.74 to 0.75 of broom's time from a cold cache; 0.24 to 0.28 on a repeat
+  look, answering from its cache, which did not see a file added below
+  unchanged folders. On a warm first look the runners disagree (0.69 to
+  0.84, one interval holding 1), so no conclusion. broom's disk-usage view took 7.9 to 8.8 times Mole's memory (largest process, per runner).
+- **No measurable difference** in start-up.
+- No real Mac was measured.
+
+## Raw data
+
+The numbers above come from run
+[50469311758](https://github.com/adzpm/broom/actions/runs/50469311758) of
+`bench.yml` (its artifacts `bench-runner-1` to `-3` and `bench-summary`),
+started by a push to the branch of the pull request that reworked the
+benchmark, with the script and workflow of that commit. Each runner's
+artifact holds everything: `env.txt` (versions, image, install times,
+`gtimeout`, Spotlight), `manifest.json` (every item of the data, its size,
+its files, and what a folder held before), `mole-purge_paths.txt` (before
+and after the runs), `findings/` (each command's output once, Mole's
+`--debug` step times, the roots of its tool-run cleanups),
+`coverage.json`, `timings/` (one hyperfine export per run), `outputs/`
+(what every timed run printed), `memory.tsv`, `startup.tsv`, `sizes.tsv`,
+`freshness.tsv` and the first screens. The tables here are `bench summary`
+over the three runner folders. Artifacts are kept 90 days, until
+2027-03-19; the summary numbers are copied above.
+
+Earlier runs, not used for the numbers above, and why:
+
+- [50312077160](https://github.com/adzpm/broom/actions/runs/50312077160),
+  the first full run: Homebrew's formulae on the runner images were of
+  different days, and two runners installed Mole 1.76.0, one 1.77.0. With
+  1.76.0 the disk-usage first look showed no measurable difference on both
+  runners, and in cold mode one of them had broom faster (1.14, 1.03–1.28),
+  where 1.77.0 was faster than broom. Those two runners were also on the
+  older image (20261207), so release and image were confounded; in the next
+  runs a runner on that image with Mole 1.77.0 had Mole faster too (0.79),
+  which puts the difference on the release. Since then the script updates
+  Homebrew first and stops unless it gets the release named. Junk, project
+  folders and the repeat look gave the same verdicts as the other runs.
+  The changes between the two releases
+  ([V1.76.0...V1.77.0](https://github.com/tw93/Mole/compare/V1.76.0...V1.77.0))
+  touch `clean`, `purge`, `uninstall` and `analyze`.
+- [50364149283](https://github.com/adzpm/broom/actions/runs/50364149283) and
+  [50349055150](https://github.com/adzpm/broom/actions/runs/50349055150), the
+  first published numbers (four runners), on the first version of the data:
+  most caches laid out as folders named by two hex digits, no `~/.cache`
+  tool caches, no Electron `Code Cache` or GPU folders, Gradle and Cargo
+  each one item. Their junk ratio, 16.4 to 20.4, was mostly that layout
+  (see *Sensitivity*); their disk-usage, project-folder and start-up
+  verdicts were those above. An independent review found the layout, a
+  count of what Mole finds that left out its tool-run cleanups (the Go
+  module cache), and other errors; this version answers it.
+- [50313213853](https://github.com/adzpm/broom/actions/runs/50313213853):
+  Mole 1.77.0 installed by its own install script (`mole_script`), beside
+  Homebrew's, on three runners and the first data: junk warm 15.8 to 19.0,
+  project folders warm 6.9 to 10.1, disk usage first look 0.70 to 0.81 and
+  repeat look 0.24 to 0.25, the same verdicts as Homebrew's 1.77.0 on that
+  data; and the freshness check, with the same result.
+- [50403207401](https://github.com/adzpm/broom/actions/runs/50403207401) and
+  [50403922319](https://github.com/adzpm/broom/actions/runs/50403922319): the
+  reviewer's probe of the layouts (see *Sensitivity*).
+- [50410760476](https://github.com/adzpm/broom/actions/runs/50410760476) and
+  [50411322619](https://github.com/adzpm/broom/actions/runs/50411322619):
+  `quick` runs that checked the reworked script (two rounds; not results).
+  The second, with a check of the generated tree, showed layouts that still
+  put one folder per file (the service workers' caches, uv's archives, the
+  sources of Go modules and Cargo crates), which made Mole's junk run
+  several times longer; they were fixed before the run above.
+
+To run it again on a fork: Actions > bench > Run workflow on its default
+branch, or
+
+```sh
+gh workflow run bench.yml -R <owner>/<repo> -f broom_version=0.2.0 -f mole_version=1.77.0
+```
+
+with `any` for a release that is whatever the tap or Homebrew gives that
+day. A run takes two to three and a half hours of three macOS runners at
+once, then a summary job.
