@@ -18,7 +18,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 3,7 GB   SEÇİLEN 23 / 47   filtre: docker (esc temizler)
+   ≈ 3,6 GB   SEÇİLEN 20 / 47   filtre: docker (esc temizler)
 
    space  seç   enter  genişlet   /  filtre   c  seçileni temizle   ?  yardım
 

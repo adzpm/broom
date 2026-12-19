@@ -85,7 +85,8 @@ and only the programs named for them, by constants holding an absolute
 path: `internal/env/procs.go` (`ps`, `lsappinfo`),
 `internal/modules/large/commands.go` (`lsof`, `mdls`, `open -R`),
 `internal/modules/junk/commands.go` (`lsof`, for the files of Safari's
-history and cookies),
+history and cookies, and for every file the user's processes hold open,
+which every rule that removes for good asks about),
 `internal/modules/uninstall/tools.go` (`codesign`, `mdls`, `mdfind`,
 `launchctl list`, `pkgutil --pkgs`, `--pkg-info-plist` and `--files`),
 `internal/modules/diskusage/tools.go` (`osascript -l JavaScript -e`,
@@ -1352,7 +1353,10 @@ fixed clock (`envtest.Epoch`) and the processes you pass. `envtest.Write`,
 
 By hand: `scripts/sandbox.sh <dir>` builds a fixture home, and
 `BROOM_SANDBOX=<dir> broom` runs against it (the masthead says `SANDBOX`).
-`<dir>/processes.json` lists what "runs" there, `<dir>/uninstall.json`
+`<dir>/processes.json` lists what "runs" there, `<dir>/open-files.json`
+what its processes hold open, in place of lsof (`{"open": {"<path below
+dir>": "<process>"}}`, or `{"error": "…"}` for an lsof that cannot be
+run), `<dir>/uninstall.json`
 says what `codesign`, Spotlight and `pkgutil` would say about its
 applications (Homebrew's records are files: the sandbox has a Caskroom
 in `<dir>/opt/homebrew`), `<dir>/volume.json` what Foundation and

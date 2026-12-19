@@ -1,20 +1,20 @@
 
    BROOM  · PEMBERSIHAN SAMPAH                          KONFIRMASI ·  SANDBOX
 
-  BERSIHKAN 21 ITEM · ≈ 83 MB
+  BERSIHKAN 18 ITEM · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Dihapus permanen  21 item  ≈ 83 MB
+  Dihapus permanen  18 item  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
-  Tampil 1–5 dari 21. Gulir dengan panah untuk melihat semua.
+    123 KB  ~/Library/Logs/zoom.us
+  Tampil 1–5 dari 18. Gulir dengan panah untuk melihat semua.
 
   ┌──────────────┐   ┌────────────┐
   │ y  BERSIHKAN │   │ n  KEMBALI │

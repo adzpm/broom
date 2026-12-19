@@ -361,6 +361,8 @@ func alias(f core.Finding, rule core.Rule) string {
 // remark is the bracketed note after a path.
 func remark(f core.Finding, rule core.Rule) string {
 	switch {
+	case f.RunningApp == core.OpenFilesUnknown:
+		return "  [" + i18n.T("cli.scan.open_files_unknown") + "]"
 	case f.RunningApp != "":
 		return "  [" + i18n.T("cli.scan.in_use_by", "app", core.OneLine(f.RunningApp)) + "]"
 	case f.Access == core.AccessNone:

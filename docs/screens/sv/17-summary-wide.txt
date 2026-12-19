@@ -1,13 +1,13 @@
 
    BROOM  · SKRÄPRENSNING                                                                           KLART ·  SANDLÅDA
 
-  KLART · ≈ 83 MB frigjort
+  KLART · ≈ 59 MB frigjort
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Borttaget  21 objekt
+  Borttaget  18 objekt
 
   Frigjort utrymme är en uppskattning. Logg: ~/Library/Logs/broom/removals.jsonl
 

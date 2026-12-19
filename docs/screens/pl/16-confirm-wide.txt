@@ -1,15 +1,14 @@
 
    BROOM  · CZYSZCZENIE ŚMIECI                                                               POTWIERDŹ ·  PIASKOWNICA
 
-  WYCZYŚĆ 21 ELEMENTÓW · ≈ 83 MB
+  WYCZYŚĆ 18 ELEMENTÓW · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Usunięto na stałe  21 elementów  ≈ 83 MB
+  Usunięto na stałe  18 elementów  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
@@ -21,12 +20,13 @@
     1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-  Pokazano od 1 do 17 z 21. Przewijaj strzałkami, aby zobaczyć wszystkie.
+    5,2 MB  ~/Library/Caches/go-build
+    6,8 MB  ~/Library/Caches/JetBrains/GoLand2026.2/index
+  Pokazano od 1 do 17 z 18. Przewijaj strzałkami, aby zobaczyć wszystkie.
 
   ┌────────────────┐   ┌─────────┐
   │ y  CZYŚĆ TERAZ │   │ n  WRÓĆ │

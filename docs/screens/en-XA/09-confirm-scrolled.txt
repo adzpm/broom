@@ -1,20 +1,20 @@
 
    BROOM  · ĴÜÑĶ~~ ÇĹÉÁÑÜÞ~~~                        ÇÖÑƑÍŔⱮ~~~ ·  ŠÁÑĐɃÖẊ~~~
 
-  ÇĹÉÁÑ~~ 21 ÍŢÉⱮŠ~~ · ≈ 83 ṀƁ~
+  ÇĹÉÁÑ~~ 18 ÍŢÉⱮŠ~~ · ≈ 59 ṀƁ~
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ ṀƁ~
 
-  Ŕéɱöṽéđ~~~ þéŕɱáñéñţĺý~~~~~  21 íţéɱš~~  ≈ 83 ṀƁ~
+  Ŕéɱöṽéđ~~~ þéŕɱáñéñţĺý~~~~~  18 íţéɱš~~  ≈ 59 ṀƁ~
 
-   2.2 ṀƁ~  ~/Library/Caches/com.apple.Safari/WebKitCache
    1.5 ṀƁ~  ~/Library/Caches/Firefox/Profiles/abc.default
     12 ṀƁ~  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
    4.1 ṀƁ~  ~/Library/Developer/Xcode/DerivedData/Other-123456
-   7.2 ṀƁ~  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-  Šĥöŵíñĝ~~~ 9 ţö~ 13 öƒ~ 21. Šçŕöĺĺ~~~ ŵíţĥ~~ ţĥé~~ áŕŕöŵ~~ ķéýš~~ ţö~ šéé~~…
+   8.2 ṀƁ~  ~/Library/Caches/Homebrew/downloads
+   3.4 ṀƁ~  ~/.npm/_cacache
+  Šĥöŵíñĝ~~~ 9 ţö~ 13 öƒ~ 18. Šçŕöĺĺ~~~ ŵíţĥ~~ ţĥé~~ áŕŕöŵ~~ ķéýš~~ ţö~ šéé~~…
 
   ┌──────────────────┐   ┌───────────────┐
   │ y  ÇĹÉÁÑ~~ ÑÖŴ~~ │   │ n  ĜÖ~ ɃÁÇĶ~~ │

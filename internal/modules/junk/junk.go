@@ -70,5 +70,6 @@ func (m Module) Screen(deps ui.Deps) ui.Screen {
 		Scan: func(ctx context.Context, emit func(ui.ScanEvent)) ([]core.Finding, error) {
 			return scan(ctx, deps.Env, deps.Config, emit, nil)
 		},
+		InUse: inUse(deps.Env),
 	}, deps)
 }

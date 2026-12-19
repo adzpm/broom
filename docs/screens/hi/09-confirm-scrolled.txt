@@ -1,20 +1,20 @@
 
    BROOM  · कबाड़ की सफ़ाई                                       पुष्टि ·  सैंडबॉक्स
 
-  21 आइटम साफ़ करें · ≈ 83 MB
+  18 आइटम साफ़ करें · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  स्थायी रूप से हटाया गया  21 आइटम  ≈ 83 MB
+  स्थायी रूप से हटाया गया  18 आइटम  ≈ 59 MB
 
-    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
     1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-  21 में से 9 से 13 दिख रहे हैं। सब देखने के लिए तीर कुंजियों से स्क्रोल करें।
+    8.2 MB  ~/Library/Caches/Homebrew/downloads
+    3.4 MB  ~/.npm/_cacache
+  18 में से 9 से 13 दिख रहे हैं। सब देखने के लिए तीर कुंजियों से स्क्रोल करें।
 
   ┌───────────────┐   ┌─────────────┐
   │ y  अभी साफ़ करें │   │ n  वापस जाएँ │

@@ -7,7 +7,7 @@
   ◻ ▾ 2026-12-14 12:00:15 · junk                             2 items    3.5 MB
   ◻     ~/Library/Deve…ode/Archives/2026-01-01                          2.6 MB
   ◻     ~/.m2/repository/org                            PATH IS TAKEN   922 kB
-  ◻ ▸ Removed permanently             CANNOT BE RESTORED    21 items     83 MB
+  ◻ ▸ Removed permanently             CANNOT BE RESTORED    18 items     59 MB
 
 
 ────────────────────────────────────────────────────────────────────────────────

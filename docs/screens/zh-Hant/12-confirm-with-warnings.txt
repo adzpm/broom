@@ -1,20 +1,20 @@
 
    BROOM  · 垃圾清理                                             確認 ·  沙盒
 
-  清理 23 個項目 · ≈ 88 MB
+  清理 20 個項目 · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  永久刪除  23 個項目  ≈ 88 MB
+  永久刪除  20 個項目  ≈ 64 MB
   ! 垃圾桶: 垃圾桶清空之後，其中的項目就無法再放回。
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2.5 MB  ~/Library/Caches/com.example.editor
     1.9 MB  ~/Library/Caches/com.gone.painter
-  顯示第 1 至 4 項，共 23 項。用方向鍵捲動可檢視全部。
+    463 KB  ~/Library/Logs/Example App
+  顯示第 1 至 4 項，共 20 項。用方向鍵捲動可檢視全部。
 
   ┌─────────────┐   ┌─────────┐
   │ y  立即清理 │   │ n  返回 │

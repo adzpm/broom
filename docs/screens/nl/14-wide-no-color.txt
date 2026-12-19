@@ -30,7 +30,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 83 MB   21 VAN 40 GEKOZEN   filter: old-installer (esc wist)
+   ≈ 59 MB   18 VAN 40 GEKOZEN   filter: old-installer (esc wist)
 
    space  kies   enter  uitklappen   /  filter   c  opruimen   ?  help
 

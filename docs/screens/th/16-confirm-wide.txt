@@ -1,15 +1,14 @@
 
    BROOM  · ล้างขยะ                                                                                   ยืนยัน ·  แซนด์บ็อกซ์
 
-  ล้าง 21 รายการ · ≈ 83 MB
+  ล้าง 18 รายการ · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  ลบถาวร  21 รายการ  ≈ 83 MB
+  ลบถาวร  18 รายการ  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2.5 MB  ~/Library/Caches/com.example.editor
     1.9 MB  ~/Library/Caches/com.gone.painter
@@ -21,12 +20,13 @@
     1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8.2 MB  ~/Library/Caches/Homebrew/downloads
     3.4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1.1 MB  ~/Library/Caches/pip/http-v2
-  แสดง 1 ถึง 17 จาก 21 เลื่อนด้วยปุ่มลูกศรเพื่อดูทั้งหมด
+    5.2 MB  ~/Library/Caches/go-build
+    6.8 MB  ~/Library/Caches/JetBrains/GoLand2026.2/index
+  แสดง 1 ถึง 17 จาก 18 เลื่อนด้วยปุ่มลูกศรเพื่อดูทั้งหมด
 
   ┌───────────┐   ┌───────────┐
   │ y  ล้างเลย │   │ n  ย้อนกลับ │

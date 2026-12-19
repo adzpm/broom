@@ -1,15 +1,14 @@
 
    BROOM  · জঞ্জাল পরিষ্কার                                                                      নিশ্চিত করুন ·  স্যান্ডবক্স
 
-  ২১টি আইটেম মুছুন · ≈ ৮৩ MB
+  ১৮টি আইটেম মুছুন · ≈ ৫৯ MB
 
 
 
-  ≈ ৮৩ MB
+  ≈ ৫৯ MB
 
-  স্থায়ীভাবে সরানো হয়েছে  ২১টি আইটেম  ≈ ৮৩ MB
+  স্থায়ীভাবে সরানো হয়েছে  ১৮টি আইটেম  ≈ ৫৯ MB
 
-     ১২ MB  ~/Library/Caches/com.spotify.client
     ৫.২ MB  ~/Library/Caches/com.example.editor.ShipIt
     ২.৫ MB  ~/Library/Caches/com.example.editor
     ১.৯ MB  ~/Library/Caches/com.gone.painter
@@ -21,12 +20,13 @@
     ১.৫ MB  ~/Library/Caches/Firefox/Profiles/abc.default
      ১২ MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     ৪.১ MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    ৭.২ MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     ৮.২ MB  ~/Library/Caches/Homebrew/downloads
     ৩.৪ MB  ~/.npm/_cacache
      ৩৩ KB  ~/.npm/_logs
     ১.১ MB  ~/Library/Caches/pip/http-v2
-  ২১-এর ১ থেকে ১৭ দেখানো হচ্ছে। সব দেখতে তীর কী দিয়ে স্ক্রল করুন।
+    ৫.২ MB  ~/Library/Caches/go-build
+    ৬.৮ MB  ~/Library/Caches/JetBrains/GoLand2026.2/index
+  ১৮-এর ১ থেকে ১৭ দেখানো হচ্ছে। সব দেখতে তীর কী দিয়ে স্ক্রল করুন।
 
   ┌─────────────┐   ┌─────────────┐
   │ y  এখনই মুছুন │   │ n  ফিরে যান │

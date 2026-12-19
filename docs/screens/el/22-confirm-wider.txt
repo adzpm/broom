@@ -1,15 +1,14 @@
 
    BROOM  · ΚΑΘΑΡΙΣΜΟΣ ΣΚΟΥΠΙΔΙΩΝ                                      ΕΠΙΒΕΒΑΙΩΣΗ ·  ΔΟΚΙΜΑΣΤΙΚΟ
 
-  ΚΑΘΑΡΙΣΜΟΣ 21 ΣΤΟΙΧΕΙΩΝ · ≈ 83 MB
+  ΚΑΘΑΡΙΣΜΟΣ 18 ΣΤΟΙΧΕΙΩΝ · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Αφαιρούνται οριστικά  21 στοιχεία  ≈ 83 MB
+  Αφαιρούνται οριστικά  18 στοιχεία  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
@@ -18,7 +17,8 @@
      94 KB  ~/Library/Logs/Example Editor
      41 KB  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
     2,2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
-  Εμφανίζονται 1 έως 9 από 21. Κυλίστε με τα βέλη για να τα δείτε όλα.
+    1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
+  Εμφανίζονται 1 έως 9 από 18. Κυλίστε με τα βέλη για να τα δείτε όλα.
 
   ┌────────────────────┐   ┌──────────────┐
   │ y  ΚΑΘΑΡΙΣΜΟΣ ΤΩΡΑ │   │ n  ΕΠΙΣΤΡΟΦΗ │

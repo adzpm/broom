@@ -1,13 +1,13 @@
 
    BROOM  · SZEMÉT ELTAKARÍTÁSA                                                                      KÉSZ ·  HOMOKOZÓ
 
-  KÉSZ · ≈ 83 MB felszabadítva
+  KÉSZ · ≈ 59 MB felszabadítva
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Törölve  21 elem
+  Törölve  18 elem
 
   A felszabadított hely becslés. Napló: ~/Library/Logs/broom/removals.jsonl
 

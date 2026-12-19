@@ -1,20 +1,20 @@
 
    BROOM  · DỌN RÁC                                       XÁC NHẬN ·  HỘP CÁT
 
-  DỌN 23 MỤC · ≈ 88 MB
+  DỌN 20 MỤC · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Xóa vĩnh viễn  23 mục  ≈ 88 MB
+  Xóa vĩnh viễn  20 mục  ≈ 64 MB
   ! Thùng rác: Các mục trong Thùng rác không thể đặt về chỗ cũ nữa sau khi dọn
     sạch.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-  Hiển thị 1 đến 3 trên 23. Dùng phím mũi tên để cuộn xem tất cả.
+    1,9 MB  ~/Library/Caches/com.gone.painter
+  Hiển thị 1 đến 3 trên 20. Dùng phím mũi tên để cuộn xem tất cả.
 
   ┌─────────────┐   ┌─────────────┐
   │ y  DỌN NGAY │   │ n  QUAY LẠI │

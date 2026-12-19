@@ -1,20 +1,20 @@
 
    BROOM  · ОЧИСТКА ОТ МУСОРА                      ПОДТВЕРЖДЕНИЕ ·  ПЕСОЧНИЦА
 
-  ОЧИСТИТЬ 21 ОБЪЕКТ · ≈ 83 МБ
+  ОЧИСТИТЬ 18 ОБЪЕКТОВ · ≈ 59 МБ
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ МБ
 
-  Удаляется навсегда  21 объект  ≈ 83 МБ
+  Удаляется навсегда  18 объектов  ≈ 59 МБ
 
-    2,2 МБ  ~/Library/Caches/com.apple.Safari/WebKitCache
     1,5 МБ  ~/Library/Caches/Firefox/Profiles/abc.default
      12 МБ  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4,1 МБ  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7,2 МБ  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-  Показаны 9–13 из 21. Прокручивайте стрелками, чтобы увидеть все.
+    8,2 МБ  ~/Library/Caches/Homebrew/downloads
+    3,4 МБ  ~/.npm/_cacache
+  Показаны 9–13 из 18. Прокручивайте стрелками, чтобы увидеть все.
 
   ┌─────────────┐   ┌──────────┐
   │ y  ОЧИСТИТЬ │   │ n  НАЗАД │

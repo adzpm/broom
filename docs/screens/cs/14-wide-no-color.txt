@@ -30,7 +30,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 83 MB   VYBRÁNO 21 Z 40   filtr: old-installer (esc smaže)
+   ≈ 59 MB   VYBRÁNO 18 Z 40   filtr: old-installer (esc smaže)
 
    space  vybrat   enter  rozbalit   /  filtr   c  vyčistit vybrané   ?  nápověda
 

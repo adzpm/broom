@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"slices"
 	"strings"
 
@@ -62,8 +63,66 @@ func (a *App) Clean(ctx context.Context, cmd *cli.Command) error {
 	a.takenByPathOnly(s, findings, ruleIDs(cmd))
 	defer a.line(plainLeft(s, findings, rules, cmd)) // said last, once the rest is done
 
+	// A run that could not read which files are open took none of what
+	// goes for good: when it was asked for some, it ends with an error,
+	// after what it could take.
+	blind := openFilesUnknown(s, findings, cmd)
+	if blind && len(accepted) == 0 {
+		return ErrOpenFilesUnknown
+	}
+
+	err = a.settle(ctx, s, cmd, len(items), accepted, summary)
+	if err == nil && blind {
+		return ErrOpenFilesUnknown
+	}
+
+	return err
+}
+
+// openFilesUnknown reports whether a clean that was to remove could not
+// read which files are open, and so left an entry it was asked for: one
+// held back as "open files unknown" among its named paths, else among
+// its named rules, else among what a plain clean takes (the entries of
+// safe rules the scan did not hold back). Not a dry run, which only
+// shows what it would do, nor one with --include-running, which takes
+// what is in use anyway. A run that asked only for what does not go for
+// good (a rule that moves to the Trash, an entry of ~/.cache by path)
+// did all it was asked.
+func openFilesUnknown(s session, findings []core.Finding, cmd *cli.Command) bool {
+	if !slices.Contains(s.warnings, core.WarnOpenFilesUnknown) ||
+		cmd.Bool(dryRunFlag.Name) || cmd.Bool(includeRunningFlag.Name) {
+		return false
+	}
+
+	paths := make([]string, 0, len(cmd.StringSlice(pathFlag.Name)))
+	for _, p := range cmd.StringSlice(pathFlag.Name) {
+		paths = append(paths, filepath.Clean(p))
+	}
+
+	only := ruleIDs(cmd)
+
+	return slices.ContainsFunc(findings, func(f core.Finding) bool {
+		switch {
+		case f.RunningApp != core.OpenFilesUnknown:
+			return false
+		case len(paths) > 0:
+			return slices.Contains(paths, f.Path)
+		case len(only) > 0:
+			return slices.Contains(only, f.RuleID)
+		default:
+			return f.Risk == core.RiskSafe
+		}
+	})
+}
+
+// settle ends a clean whose plan is made: it refuses named paths that
+// cannot all go, says when there is nothing to do or what a dry run
+// would do, asks unless --yes was given, and runs the plan.
+func (a *App) settle(
+	ctx context.Context, s session, cmd *cli.Command, asked int, accepted []safedelete.Item, summary string,
+) error {
 	switch {
-	case (m.Info().Explicit || len(cmd.StringSlice(pathFlag.Name)) > 0) && len(accepted) < len(items):
+	case (s.module.Info().Explicit || len(cmd.StringSlice(pathFlag.Name)) > 0) && len(accepted) < asked:
 		// Named paths go all together or not at all.
 		fmt.Fprintln(a.out)
 

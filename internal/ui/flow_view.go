@@ -425,7 +425,7 @@ func summarize(items []safedelete.Item) confirmation {
 		if app := it.Finding.RunningApp; app != "" && !seen["app:"+app] {
 			seen["app:"+app] = true
 
-			c.running = append(c.running, app)
+			c.running = append(c.running, i18n.Text(app))
 		}
 	}
 

@@ -1,15 +1,14 @@
 
    BROOM  · ĴÜÑĶ~~ ÇĹÉÁÑÜÞ~~~                                                                ÇÖÑƑÍŔⱮ~~~ ·  ŠÁÑĐɃÖẊ~~~
 
-  ÇĹÉÁÑ~~ 21 ÍŢÉⱮŠ~~ · ≈ 83 ṀƁ~
+  ÇĹÉÁÑ~~ 18 ÍŢÉⱮŠ~~ · ≈ 59 ṀƁ~
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ ṀƁ~
 
-  Ŕéɱöṽéđ~~~ þéŕɱáñéñţĺý~~~~~  21 íţéɱš~~  ≈ 83 ṀƁ~
+  Ŕéɱöṽéđ~~~ þéŕɱáñéñţĺý~~~~~  18 íţéɱš~~  ≈ 59 ṀƁ~
 
-    12 ṀƁ~  ~/Library/Caches/com.spotify.client
    5.2 ṀƁ~  ~/Library/Caches/com.example.editor.ShipIt
    2.5 ṀƁ~  ~/Library/Caches/com.example.editor
    1.9 ṀƁ~  ~/Library/Caches/com.gone.painter
@@ -21,12 +20,13 @@
    1.5 ṀƁ~  ~/Library/Caches/Firefox/Profiles/abc.default
     12 ṀƁ~  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
    4.1 ṀƁ~  ~/Library/Developer/Xcode/DerivedData/Other-123456
-   7.2 ṀƁ~  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
    8.2 ṀƁ~  ~/Library/Caches/Homebrew/downloads
    3.4 ṀƁ~  ~/.npm/_cacache
     33 ķƁ~  ~/.npm/_logs
    1.1 ṀƁ~  ~/Library/Caches/pip/http-v2
-  Šĥöŵíñĝ~~~ 1 ţö~ 17 öƒ~ 21. Šçŕöĺĺ~~~ ŵíţĥ~~ ţĥé~~ áŕŕöŵ~~ ķéýš~~ ţö~ šéé~~ áĺĺ~~ öƒ~ ţĥéɱ~~.
+   5.2 ṀƁ~  ~/Library/Caches/go-build
+   6.8 ṀƁ~  ~/Library/Caches/JetBrains/GoLand2026.2/index
+  Šĥöŵíñĝ~~~ 1 ţö~ 17 öƒ~ 18. Šçŕöĺĺ~~~ ŵíţĥ~~ ţĥé~~ áŕŕöŵ~~ ķéýš~~ ţö~ šéé~~ áĺĺ~~ öƒ~ ţĥéɱ~~.
 
   ┌──────────────────┐   ┌───────────────┐
   │ y  ÇĹÉÁÑ~~ ÑÖŴ~~ │   │ n  ĜÖ~ ɃÁÇĶ~~ │

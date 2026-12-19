@@ -88,7 +88,7 @@ func openNow(e env.Env) func(ctx context.Context, c candidate, f *core.Finding, 
 
 		switch {
 		case err != nil:
-			f.RunningApp, f.Note = "an application that may be running", noteMaybeOpen
+			f.RunningApp, f.Note = core.OpenFilesUnknown, noteMaybeOpen
 		case held[c.path] != "":
 			f.RunningApp = held[c.path]
 		}

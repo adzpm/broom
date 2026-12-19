@@ -51,19 +51,19 @@
 | Rule | Risk | Goes | What it removes |
 |---|---|---|---|
 | `xcode-derived-data` | safe | for good | Build products, indexes and logs of Xcode projects. The next build recreates them. |
-| `xcode-device-support` | safe | for good | Debug symbols copied from connected devices. Xcode copies them again when a device connects. |
+| `xcode-device-support` | safe | for good | Debug symbols copied from connected devices, a folder per version of their system. Xcode copies them again when a device connects. The two newest versions of each kind of device are listed and not selected: copying them again takes minutes. |
 | `xcode-archives` | caution | to Trash | Archived builds of your applications, kept by the Xcode Organizer. |
 | `simulator-caches` | safe | for good | Caches of the iOS Simulator runtimes. |
 | `simulator-unavailable` | caution | to Trash | Simulator devices whose runtime is not installed: they cannot boot. Read from disk; then simctl forgets each, so that Xcode no longer lists it. |
 | `simulator-devices` | caution | to Trash | Every other simulator device, with what apps keep in it and when it last booted. Read from disk; a device that is not shut down stays. Then simctl forgets each. |
 | `simulator-runtimes` | listed only | nothing | Simulator runtimes, read from disk, with the devices that use each and the command to remove one yourself. |
 | `homebrew-cache` | safe | for good | Downloaded bottles and source archives. Homebrew downloads them again when needed. |
-| `npm-cache` | safe | for good | Downloaded packages, npx installs and npm logs. npm downloads packages again when needed. |
-| `pnpm-cache` | safe | for good | Package metadata cached by pnpm. pnpm fetches it again when needed. |
+| `npm-cache` | safe | for good | Downloaded packages and npm logs, which npm downloads or writes again when needed. The packages of the commands npx runs are listed and not selected: a command started with npx runs from them. |
+| `pnpm-cache` | safe | for good | Package metadata cached by pnpm, which it fetches again when needed. The packages of the commands pnpm dlx runs are listed and not selected: a command started with pnpm dlx runs from them. |
 | `pip-cache` | safe | for good | Wheels and downloads cached by pip. pip downloads them again when needed. |
 | `go-build-cache` | safe | for good | Compiled packages and test results. The next build recompiles what it needs. |
 | `go-module-cache` | caution | for good | Source code of every Go module downloaded so far. |
-| `gradle-cache` | safe | for good | Downloaded dependencies and build caches of Gradle. Gradle fetches and rebuilds them when needed. |
+| `gradle-cache` | safe | for good | Build caches of Gradle, which it makes again when needed: compiled build scripts, transformed and instrumented libraries, the local build cache. Its dependency cache (modules-2) is listed and not selected: the next build would download every dependency again. |
 | `maven-repository` | caution | to Trash | Artifacts Maven downloaded or installed into ~/.m2/repository. |
 | `cocoapods-cache` | safe | for good | Downloaded pods. CocoaPods downloads them again on the next install. |
 | `cargo-registry-cache` | safe | for good | Downloaded crate archives and their unpacked sources. Cargo downloads and unpacks them again when needed. |
@@ -140,7 +140,8 @@ select or name, and says so first (see
 [Removing snapshots](DISK-USAGE.md#removing-snapshots)).
 
 In `~/Library/Caches` broom preselects only folders named like an
-application's bundle identifier (`com.example.app`). Other folders are
+application's bundle identifier (`com.example.app`), and not those of the
+table in [What is listed and not selected](#what-is-listed-and-not-selected). Other folders are
 listed with `check first` and left for you to decide; a few that are known
 not to be caches (Poetry's virtual environments, Deno's storage, browsers
 installed by Playwright and Cypress) are never listed. A folder there that
@@ -150,6 +151,68 @@ of root's that it can read (a command run with `sudo` makes them) is
 listed as `another user's`, since what it holds cannot be removed. None
 of them is preselected. A cache of a macOS service that macOS closes is
 listed as in use by macOS, as when it can be read.
+
+## What is listed and not selected
+
+A rule over junk may still find an entry that is not junk, or one whose
+removal costs something you would notice. Such an entry is listed with a
+note that says what it holds and what removing it costs, and is held
+back the way an entry of a caution rule is: it is never preselected,
+neither `--rule` nor `--include-running` takes it, and it goes only when
+you check it in the interface.
+
+| Rule | Entry | What it holds, and why it stays | Source |
+|---|---|---|---|
+| `user-caches` | `org.R-project.R` | Files of R packages, and the global package cache of renv, which the library of every renv project links to: removed, those projects break until renv installs each package again, downloading or compiling it. | renv's default cache path on macOS, [R/paths.R](https://github.com/rstudio/renv/blob/main/R/paths.R); "renv will just add a link from the project library to the global cache", [Introduction to renv](https://rstudio.github.io/renv/articles/renv.html) |
+| `user-caches` | `com.spotify.client` | Music and podcasts downloaded to play offline can be kept with Spotify's cache: removed, they have to be downloaded again. | Spotify asks to "turn off any cache clearing" apps when downloads fail, [Listen offline](https://support.spotify.com/us/article/listen-offline/) |
+| `user-caches` | `org.Zellij-Contributors.Zellij` | The sessions Zellij can bring back after they ended, and the permissions given to its plugins (`permissions.kdl`). | `ZELLIJ_CACHE_DIR`, `ZELLIJ_SESSION_INFO_CACHE_DIR`, `ZELLIJ_PLUGIN_PERMISSIONS_CACHE`, [zellij-utils/src/consts.rs](https://github.com/zellij-org/zellij/blob/main/zellij-utils/src/consts.rs) |
+| `xcode-device-support` | the two newest folders of each `* DeviceSupport` | The symbols of the system a connected device ran last, which Xcode copies again from the device at its next connection, in minutes. Older versions are selected as before. Newest is the folder that changed last (Xcode makes it when it copies); of folders of the same time, the one of the higher system version, compared as versions (10.2 after 9.3). A DeviceSupport folder that cannot be read keeps every version. | Mole keeps the two newest too (`clean_xcode_device_support`, [dev.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/dev.sh#L2841-L2844)) |
+| `gradle-cache` | `modules-*` | Gradle's dependency cache: what it downloaded, which every build reads from there. Removed, the next build of each project downloads it all again, and fails offline. Gradle removes what goes unused for 30 days itself. Everything else in `~/.gradle/caches` Gradle makes itself, and stays selected. | [Gradle-managed directories](https://docs.gradle.org/current/userguide/directory_layout.html): `modules-2` holds "downloaded module dependencies"; version caches "are recreated on first use", the build cache and transforms are made locally |
+| `npm-cache` | `_npx` | The packages of the commands npx runs: a command started with npx (a language server, an MCP server) runs from them, and can fail when they go while it runs. npx installs them again the next time. | "the package will be installed to a folder in the npm cache", [npm exec](https://docs.npmjs.com/cli/v11/commands/npm-exec) |
+| `pnpm-cache` | `dlx` | The same for `pnpm dlx`. | `dlx-cache-max-age`, [pnpm settings](https://pnpm.io/settings#dlxcachemaxage) |
+
+The rule over application caches selects a folder named like an
+application (`com.example.app`) when that application does not run:
+macOS asks applications to keep in `~/Library/Caches` only what they can
+make again ([File System Programming Guide](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/MacOSXDirectories/MacOSXDirectories.html):
+"cached data that can be regenerated as needed. Apps should never rely on
+the existence of cache files"). The folders of the table are those known
+to break that rule. The others are taken on trust: an application that
+keeps something it cannot make again in its cache folder, and is not in
+the table, loses it.
+
+## In use
+
+An entry is in use, and not selected for you, when the application it
+belongs to runs (by its name, its bundle identifier, or a lock it keeps),
+or when a process of yours holds it open, or a file in it, whatever the
+process is. A log that a background agent keeps writing, a cache a
+command-line program holds open, a socket a daemon listens on in its
+cache folder, the shared cache a booted simulator maps: none is named
+after an application that runs, and each is in use. Removed, a file that
+is open goes from its folder and not from the disk: the process keeps
+writing into it unseen, or fails when it looks for the next file it
+expects there.
+
+Every rule that removes for good asks this, once a scan: lsof lists the
+files your processes hold open (`lsof -u <you>`; without administrator
+rights it sees your processes, not those of root). What broom itself and
+the lsof it started hold open, or work in, counts for nobody: broom
+started from inside a cache folder does not keep that folder. A name
+lsof prints escaped (one with a line feed, a tab or a backslash) is read
+back to the name it is. Right before the
+confirmation broom asks again, for what you checked, and right before
+each entry goes the engine asks once more (an answer stands for a
+second, so that a clean of many entries does not ask once an entry). An
+entry that turned open since is left. When lsof cannot be asked, any
+entry may be open: nothing that goes for good is selected, each is
+marked `open files unknown`, and the scan says so once, as a warning
+(in `warnings` of `broom scan --json`, and printed by `scan` and
+`clean`). A `clean` that was asked for such an entry (not `--dry-run`,
+not `--include-running`) then ends with an error after what it could take,
+as described in [Command line](COMMAND-LINE.md). An entry the scan said was in use, and that you checked yourself
+(or took with `--include-running`), goes all the same, as before.
+Safari's history and cookies ask lsof about their own files instead.
 
 ## Caches in Application Support
 

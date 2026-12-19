@@ -18,7 +18,7 @@
   http://localhost/v1.44/build/prune
     180 MB  b7f2h9d4s1l6j8g3a5e0u2o4i  [3/4] COPY . .
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 3.7 GB   SELECTED 23 OF 47   filter: docker (esc clears)
+   ≈ 3.6 GB   SELECTED 20 OF 47   filter: docker (esc clears)
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

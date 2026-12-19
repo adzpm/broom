@@ -1,20 +1,20 @@
 
    BROOM  · NETTOYAGE DES FICHIERS INUTILES          CONFIRMER ·  BAC À SABLE
 
-  NETTOYER 23 ÉLÉMENTS · ≈ 88 Mo
+  NETTOYER 20 ÉLÉMENTS · ≈ 64 Mo
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ Mo
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ Mo
 
-  Supprimé définitivement  23 éléments  ≈ 88 Mo
+  Supprimé définitivement  20 éléments  ≈ 64 Mo
   ! Corbeille: Les éléments de la Corbeille ne peuvent plus être remis à leur
     place une fois celle-ci vidée.
 
-     12 Mo  ~/Library/Caches/com.spotify.client
     5,2 Mo  ~/Library/Caches/com.example.editor.ShipIt
     2,5 Mo  ~/Library/Caches/com.example.editor
-  Affichage de 1 à 3 sur 23. Faites défiler avec les flèches pour tout voir.
+    1,9 Mo  ~/Library/Caches/com.gone.painter
+  Affichage de 1 à 3 sur 20. Faites défiler avec les flèches pour tout voir.
 
   ┌─────────────┐   ┌────────────┐
   │ y  NETTOYER │   │ n  REVENIR │

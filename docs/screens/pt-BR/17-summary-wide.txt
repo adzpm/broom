@@ -1,13 +1,13 @@
 
    BROOM  · LIMPEZA DE LIXO                                                                     CONCLUÍDO ·  SIMULADO
 
-  CONCLUÍDO · ≈ 83 MB liberados
+  CONCLUÍDO · ≈ 59 MB liberados
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Removidos  21 itens
+  Removidos  18 itens
 
   O espaço liberado é uma estimativa. Registro: ~/Library/Logs/broom/removals.jsonl
 

@@ -1,20 +1,20 @@
 
    BROOM  · 垃圾清理                                             確認 ·  沙盒
 
-  清理 21 個項目 · ≈ 83 MB
+  清理 18 個項目 · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  永久刪除  21 個項目  ≈ 83 MB
+  永久刪除  18 個項目  ≈ 59 MB
 
-    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
     1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-  顯示第 9 至 13 項，共 21 項。用方向鍵捲動可檢視全部。
+    8.2 MB  ~/Library/Caches/Homebrew/downloads
+    3.4 MB  ~/.npm/_cacache
+  顯示第 9 至 13 項，共 18 項。用方向鍵捲動可檢視全部。
 
   ┌─────────────┐   ┌─────────┐
   │ y  立即清理 │   │ n  返回 │

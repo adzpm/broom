@@ -1,15 +1,14 @@
 
    BROOM  · ĴÜÑĶ~~ ÇĹÉÁÑÜÞ~~~                                            ÇÖÑƑÍŔⱮ~~~ ·  ŠÁÑĐɃÖẊ~~~
 
-  ÇĹÉÁÑ~~ 21 ÍŢÉⱮŠ~~ · ≈ 83 ṀƁ~
+  ÇĹÉÁÑ~~ 18 ÍŢÉⱮŠ~~ · ≈ 59 ṀƁ~
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ ṀƁ~
 
-  Ŕéɱöṽéđ~~~ þéŕɱáñéñţĺý~~~~~  21 íţéɱš~~  ≈ 83 ṀƁ~
+  Ŕéɱöṽéđ~~~ þéŕɱáñéñţĺý~~~~~  18 íţéɱš~~  ≈ 59 ṀƁ~
 
-    12 ṀƁ~  ~/Library/Caches/com.spotify.client
    5.2 ṀƁ~  ~/Library/Caches/com.example.editor.ShipIt
    2.5 ṀƁ~  ~/Library/Caches/com.example.editor
    1.9 ṀƁ~  ~/Library/Caches/com.gone.painter
@@ -18,7 +17,8 @@
     94 ķƁ~  ~/Library/Logs/Example Editor
     41 ķƁ~  ~/Library/Logs/DiagnosticReports/Example_2026-01-01.ips
    2.2 ṀƁ~  ~/Library/Caches/com.apple.Safari/WebKitCache
-  Šĥöŵíñĝ~~~ 1 ţö~ 9 öƒ~ 21. Šçŕöĺĺ~~~ ŵíţĥ~~ ţĥé~~ áŕŕöŵ~~ ķéýš~~ ţö~ šéé~~ áĺĺ~~ öƒ~ ţĥéɱ~~.
+   1.5 ṀƁ~  ~/Library/Caches/Firefox/Profiles/abc.default
+  Šĥöŵíñĝ~~~ 1 ţö~ 9 öƒ~ 18. Šçŕöĺĺ~~~ ŵíţĥ~~ ţĥé~~ áŕŕöŵ~~ ķéýš~~ ţö~ šéé~~ áĺĺ~~ öƒ~ ţĥéɱ~~.
 
   ┌──────────────────┐   ┌───────────────┐
   │ y  ÇĹÉÁÑ~~ ÑÖŴ~~ │   │ n  ĜÖ~ ɃÁÇĶ~~ │

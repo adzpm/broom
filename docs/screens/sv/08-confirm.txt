@@ -1,20 +1,20 @@
 
    BROOM  · SKRÄPRENSNING                                BEKRÄFTA ·  SANDLÅDA
 
-  RENSA 21 OBJEKT · ≈ 83 MB
+  RENSA 18 OBJEKT · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Tas bort permanent  21 objekt  ≈ 83 MB
+  Tas bort permanent  18 objekt  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 kB  ~/Library/Logs/Example App
-  Visar 1 till 5 av 21. Rulla med piltangenterna för att se alla.
+    123 kB  ~/Library/Logs/zoom.us
+  Visar 1 till 5 av 18. Rulla med piltangenterna för att se alla.
 
   ┌─────────────┐   ┌────────────────┐
   │ y  RENSA NU │   │ n  GÅ TILLBAKA │

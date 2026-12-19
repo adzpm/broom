@@ -1,20 +1,20 @@
 
    BROOM  · ล้างขยะ                                           ยืนยัน ·  แซนด์บ็อกซ์
 
-  ล้าง 21 รายการ · ≈ 83 MB
+  ล้าง 18 รายการ · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  ลบถาวร  21 รายการ  ≈ 83 MB
+  ลบถาวร  18 รายการ  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2.5 MB  ~/Library/Caches/com.example.editor
     1.9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
-  แสดง 1 ถึง 5 จาก 21 เลื่อนด้วยปุ่มลูกศรเพื่อดูทั้งหมด
+    123 KB  ~/Library/Logs/zoom.us
+  แสดง 1 ถึง 5 จาก 18 เลื่อนด้วยปุ่มลูกศรเพื่อดูทั้งหมด
 
   ┌───────────┐   ┌───────────┐
   │ y  ล้างเลย │   │ n  ย้อนกลับ │
