@@ -257,18 +257,26 @@ every profile, each a regular file of exactly its name
   in the profile folder; a profile made after the change has them in
   `Network` only
   ([network_sandbox.cc](https://github.com/chromium/chromium/blob/0fa6d857316cddedd8ef2037a348a7be9e2a0105/content/browser/network_sandbox.cc#L584-L677)).
-  So an Electron application keeps the file in the profile folder up to
-  Chromium 160, in `Network` from an Electron built on Chromium 161,
-  and in both while a migration runs or after one that stopped half way.
-  Each of these is recognized, and what is listed is the same in each.
-  Which Chromium a given application runs is not something the rule
-  knows or needs.
+  Electron runs no field trials of Chromium's, only those given with
+  `--force-fieldtrials`, and has no seed of variations
+  ([`InitializeFieldTrials`, feature_list.cc](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/feature_list.cc#L130-L136)),
+  so the default the feature is built with decides. So an Electron
+  application keeps the file in the profile folder up to Chromium 160,
+  in `Network` from an Electron built on Chromium 161, and in both
+  while a migration runs or after one that stopped half way. An
+  application may also switch the feature on or off itself (with
+  `--enable-features` or `--disable-features`); the rule does not
+  depend on it, since both places count. Each of these is recognized,
+  and what is listed is the same in each. Which Chromium a given
+  application runs is not something the rule knows or needs.
 
-Nothing else on a Mac holds a `Preferences` file beside a
-`Network/Network Persistent State`: the second is a file of Chromium's
-network service, by its exact name in a folder of Chromium's name, so a
-folder with both is a profile of Chromium, of the browser or of an
-application built on it. The file counts nowhere else: not in a
+That nothing else holds a `Preferences` file beside a
+`Network/Network Persistent State` is reasoning from the names, not
+something a source proves: both are exact names of Chromium's, and the
+second is the file of Chromium's network service, in the folder
+Chromium names for it. So a folder with both is taken to be a profile
+of Chromium, of a browser or of an application built on it. The file
+counts nowhere else: not in a
 `Network` that is a link, not as a folder or a link of that name, not
 deeper in `Network` or anywhere else in the profile, and the marker
 `NetworkDataMigrated` alone is no evidence. The rule never takes

@@ -135,6 +135,11 @@ func TestElectronCachesTheNetworkFileOnlyInItsTwoPlaces(t *testing.T) {
 		"LowerCase": func(dir string) {
 			envtest.Write(t, filepath.Join(dir, "network", "network persistent state"), 512)
 		},
+		// The file's name right, the folder's not: on a volume that
+		// ignores the letter case, a look for Network would find it.
+		"LowerCaseFolder": func(dir string) {
+			envtest.Write(t, filepath.Join(dir, "network", markNetwork), 512)
+		},
 	}
 
 	for name, shape := range cases {
@@ -156,6 +161,28 @@ func TestElectronCachesTheNetworkFileOnlyInItsTwoPlaces(t *testing.T) {
 	assert.Empty(t, labels(electronFindings(t, e)), "no folder, no partition of these is a profile")
 }
 
+// Preferences counts in the profile folder only, where Chromium and
+// Electron write it: not in Network, beside the network file.
+func TestElectronCachesPreferencesOnlyInTheProfileFolder(t *testing.T) {
+	e := envtest.New(t)
+	as := e.HomePath("Library", "Application Support")
+
+	shape := func(dir string) {
+		envtest.Write(t, filepath.Join(dir, networkData, "Preferences"), 512)
+		envtest.Write(t, filepath.Join(dir, networkData, markNetwork), 512)
+		envtest.Write(t, filepath.Join(dir, networkData, "NetworkDataMigrated"), 0)
+		fill(t, dir, "Code Cache", "GPUCache")
+	}
+
+	shape(filepath.Join(as, "App"))
+
+	app := filepath.Join(as, "Parted")
+	networkLayouts[0].make(t, app)
+	shape(filepath.Join(app, "Partitions", "p"))
+
+	assert.Empty(t, labels(electronFindings(t, e)))
+}
+
 // The guard looks again at the evidence in its two places right before
 // removal: with the network file gone from where it was, the entry is
 // refused and stays; with it still in one of the two places (a
@@ -169,17 +196,25 @@ func TestElectronCachesTheGuardInEveryLayout(t *testing.T) {
 			findings := electronFindings(t, e)
 			cache := find(t, findings, ruleElectron, "App/Code Cache")
 			inPart := find(t, findings, ruleElectron, "App/Partitions/p/Code Cache")
-			gpu := find(t, findings, ruleElectron, "App/GPUCache")
 
 			// The migration finishes between the scan and the removal:
 			// the old file goes. Where it was also copied, the profile is
 			// still one.
 			if l.root && l.inFolder {
-				require.NoError(t, os.Remove(filepath.Join(app, markNetwork)))
+				for _, dir := range []string{app, part} {
+					require.NoError(t, os.Remove(filepath.Join(dir, markNetwork)))
+				}
+			}
 
-				r := executeOne(t, e, gpu)
-				require.NoError(t, r.Err)
-				assert.Equal(t, safedelete.OutcomeRemoved, r.Outcome)
+			// With the evidence in place, the guard lets a cache of the
+			// data folder and one of the partition go.
+			for _, label := range []string{"App/GPUCache", "App/Partitions/p/GPUCache"} {
+				f := find(t, findings, ruleElectron, label)
+
+				r := executeOne(t, e, f)
+				require.NoError(t, r.Err, label)
+				assert.Equal(t, safedelete.OutcomeRemoved, r.Outcome, label)
+				assert.False(t, envtest.Exists(t, f.Path), "%s is gone", label)
 			}
 
 			// The evidence goes from every place it was.
