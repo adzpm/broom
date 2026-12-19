@@ -144,7 +144,7 @@ func TestFindingRefusesWhatTheScanCannotVouchFor(t *testing.T) {
 			require.ErrorIs(t, err, want)
 		}
 
-		f := &File{Name: "y", Flags: fileUnread}
+		f := &File{Flags: fileUnread}
 		_, err := finding(e, config.Config{}, trashRule(e), res, res.Root, Row{Name: "y", File: f})
 		require.ErrorIs(t, err, errUnread)
 	})

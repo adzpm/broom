@@ -74,6 +74,14 @@ code. Two things enforce it:
   with plain `go test`.
 - `forbidigo` in `.golangci.yml` reports the same calls at lint time.
 
+A function of the C library is called past `golang.org/x/sys/unix` in
+one place: the disk usage module lists folders with `getattrlistbulk`,
+which that package does not wrap, through a trampoline of its own
+(`internal/modules/diskusage/bulk_darwin.go` and its two assembly
+files). The same test holds the directives that reach the C library
+(`//go:cgo_import_dynamic`, `//go:linkname`) and every assembly file to
+that one function, written out (`libcDirectives`, `libcAssembly`).
+
 The settings file is the one other file broom writes, and writing over a
 file destroys what it held: `safedelete.WriteSettings` writes it, to
 `~/Library/Application Support/broom/config.json` and nowhere else,
@@ -635,6 +643,47 @@ binary runs nothing. The scan reads the simulators from disk
 daemon or a program answers is untrusted: bounded, parsed field by
 field, identifiers checked against their form before they go into
 another request.
+
+### How the disk usage module measures
+
+`diskusage.Scan` walks a tree with its own code (`walk.go`), not with
+`internal/fsscan`, which the other modules use to size what they find and
+which this module shares nothing with but `fsscan.Denied`. On APFS and
+HFS+ a folder is listed with `getattrlistbulk(2)` (`bulk_darwin.go`):
+one call gives some hundreds of entries with the attributes the walk
+uses, where listing the names and calling `fstatat` for each entry took
+a call per entry, and a vnode of the kernel per entry too. The record of
+an entry is taken as it is only when it holds what `lstat` gives, field
+for field; an entry whose attributes `lstat` takes elsewhere (a mount
+point, an automount trigger, a firmlink of the system volume), one the
+record lacks something of, and one with an error of its own are examined
+on their own with `fstatat`, as before. A folder the bulk call fails on,
+at once or part-way, is listed again by name from its first entry, what
+was read dropped. Other filesystems (ExFAT, FAT, network volumes) are
+listed by name throughout: ExFAT supports the call and gives times of
+creation to the hundredth of a second where `lstat` gives them to the
+second, so the kind of the scanned volume decides (`listsInBulk`).
+
+`equivalence_darwin_test.go` holds the walk to the one it replaced,
+kept verbatim in `walk_legacy_darwin_test.go`: generated trees (seeded,
+with every case a temporary folder can hold, the sweep checks it met
+each), disk images of six filesystems mounted inside one, and the folders
+of the system the walk meets at the root of a disk, measured every way
+(in bulk, by name, in bulk failing part-way or refused, in one goroutine
+or many) must give the same tree and the same reports to the byte. A
+change to the walk, or to what it records, runs it.
+
+Every folder is opened relative to its parent's descriptor, also when
+another goroutine walks it, so that a path longer than `PATH_MAX` is
+measured; the walk it replaced opened such a folder by its path when it
+handed it to another goroutine, and then marked it unreadable, by chance.
+
+The tree is the memory of the module: a `File` holds no pointer (its
+name is in its folder's `names`, cut by `Dir.FileName`), so that the
+collector never looks into the files, and a `Dir` keeps what few folders
+have (a note, the time of a measurement again) apart. While a walk runs
+the collector's target is lowered (`walkGCPercent`): the walk makes
+little garbage, and at the default the heap stands near twice the tree.
 
 ## The safe-delete engine
 

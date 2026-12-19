@@ -312,14 +312,14 @@ func (s *Screen) rowDetail(r Row) string {
 	switch {
 	case r.Dir == nil:
 		return fileDetail(r.File)
-	case r.Dir.Flags&flagDenied != 0 && r.Dir.Note != "":
-		return i18n.T("diskusage.detail_unreadable", "why", i18n.Text(r.Dir.Note))
+	case r.Dir.Flags&flagDenied != 0 && r.Dir.Note() != "":
+		return i18n.T("diskusage.detail_unreadable", "why", i18n.Text(r.Dir.Note()))
 	case r.Dir.Flags&flagDenied != 0:
 		return i18n.T("diskusage.detail_no_access")
 	case r.Dir.Flags&flagMount != 0:
 		return i18n.T("diskusage.detail_mount")
 	case r.Dir.Flags&flagAlias != 0:
-		return i18n.T("diskusage.detail_alias", "path", r.Dir.Note)
+		return i18n.T("diskusage.detail_alias", "path", r.Dir.Note())
 	case r.Dir.Flags&flagHoldsMount != 0:
 		return i18n.T("diskusage.detail_holds_mount")
 	case r.Dir.Unread > 0:
@@ -335,7 +335,7 @@ func fileDetail(f *File) string {
 		return i18n.T("diskusage.detail_file_unread")
 	case f.Flags&fileShared != 0:
 		return i18n.T("diskusage.detail_hard_link")
-	case f.Kind == kindLink:
+	case f.Kind() == kindLink:
 		return i18n.T("diskusage.detail_symlink")
 	default:
 		return i18n.T("diskusage.detail_file")

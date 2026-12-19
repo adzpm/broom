@@ -9,6 +9,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"golang.org/x/sys/unix"
 
 	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env"
@@ -57,7 +58,7 @@ func file(t *testing.T, d *Dir, name string) *File {
 	t.Helper()
 
 	for i := range d.Files {
-		if d.Files[i].Name == name {
+		if d.FileName(&d.Files[i]) == name {
 			return &d.Files[i]
 		}
 	}
@@ -101,11 +102,20 @@ func TestScanAgreesWithFsscan(t *testing.T) {
 	assert.Zero(t, res.Root.Unread)
 	assert.Equal(t, e.Home, res.Path)
 
-	// Each folder is the sum of what is inside it.
+	// Each folder is the sum of what is inside it: itself, its files and
+	// its folders.
 	var check func(d *Dir)
 
 	check = func(d *Dir) {
-		size, items := d.own, d.ownItems
+		var st unix.Stat_t
+
+		require.NoError(t, unix.Lstat(d.Path(res.Path), &st))
+
+		size, items := allocated(&st), 1+int64(len(d.Files))
+		for i := range d.Files {
+			size += counted(&d.Files[i])
+		}
+
 		for _, c := range d.Dirs {
 			check(c)
 
@@ -151,7 +161,7 @@ func TestScanNeverFollowsLinks(t *testing.T) {
 	res := scan(t, e.Home)
 
 	link := file(t, res.Root, "link")
-	assert.Equal(t, kindLink, link.Kind)
+	assert.Equal(t, kindLink, link.Kind())
 	assert.Less(t, res.Root.Size, int64(1<<20), "what the link points to is not counted")
 	assert.Equal(t, "link, not followed", rowMark(Row{File: link}))
 
@@ -227,7 +237,7 @@ func TestScanCountsFirmlinkedFoldersOnce(t *testing.T) {
 	users := child(t, data, "Users")
 
 	assert.NotZero(t, users.Flags&flagAlias, "shown at the top, counted there")
-	assert.Equal(t, e.SysPath("Users"), users.Note)
+	assert.Equal(t, e.SysPath("Users"), users.Note())
 	assert.Zero(t, users.Size)
 	assert.Equal(t, "counted at "+e.SysPath("Users"), rowMark(Row{Dir: users}))
 	assert.Zero(t, child(t, data, ".Spotlight-V100").Flags, "what has no firmlink is counted on the data volume")
@@ -332,13 +342,9 @@ func TestProgressFollowsTheScan(t *testing.T) {
 }
 
 func TestRowsAreSorted(t *testing.T) {
-	d := &Dir{
-		Dirs: []*Dir{{Name: "b", Size: 10, Items: 50}, {Name: "A", Size: 30, Items: 2}},
-		Files: []File{
-			{Name: "c", Size: 20},
-			{Name: "a", Size: 10},
-		},
-	}
+	d := &Dir{Dirs: []*Dir{{Name: "b", Size: 10, Items: 50}, {Name: "A", Size: 30, Items: 2}}}
+	d.addFile("c", File{Size: 20})
+	d.addFile("a", File{Size: 10})
 
 	names := func(o order) []string {
 		list := rows(d, o)

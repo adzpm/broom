@@ -108,19 +108,26 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 		return err
 	}
 
+	// macOS is asked about the volume while the place is measured, as
+	// the view does: its programs take a while to start, most of all
+	// from a cold disk, and nothing of the measure depends on them.
+	vol, volErr := VolumeOf(path)
+	known := volErr == nil
+	space := make(chan Space, 1)
+
+	if known {
+		go func() { space <- Inspect(ctx, e, vol) }()
+	} else {
+		space <- Space{}
+	}
+
 	res, err := Scan(ctx, path, nil, e.Now)
 	if err != nil {
 		return err
 	}
 
 	depth := max(opts.Depth, 0)
-	vol, volErr := VolumeOf(path)
-	known := volErr == nil
-
-	var sp Space
-	if known {
-		sp = Inspect(ctx, e, vol)
-	}
+	sp := <-space
 
 	if opts.JSON {
 		return reportJSONTo(out, res, depth, vol, known, sp)
@@ -314,7 +321,7 @@ func rowMark(r Row) string {
 		return i18n.T("diskusage.mark_no_access")
 	case r.File.Flags&fileShared != 0:
 		return i18n.T("diskusage.mark_hard_link")
-	case r.File.Kind == kindLink:
+	case r.File.Kind() == kindLink:
 		return i18n.T("diskusage.mark_link")
 	default:
 		return ""
@@ -328,7 +335,7 @@ func dirMark(d *Dir) string {
 	case d.Flags&flagMount != 0:
 		return i18n.T("diskusage.mark_other_volume")
 	case d.Flags&flagAlias != 0:
-		return i18n.T("diskusage.mark_counted_at", "path", d.Note)
+		return i18n.T("diskusage.mark_counted_at", "path", d.Note())
 	case d.Flags&flagHoldsMount != 0:
 		return i18n.T("diskusage.mark_volume_inside")
 	case d.Unread > 0:
@@ -398,11 +405,11 @@ func dirNote(d *Dir) string {
 	case d.Flags&flagMount != 0:
 		return "another filesystem is mounted here; not entered"
 	case d.Flags&flagAlias != 0:
-		return "the same folder as " + d.Note + ", counted there"
+		return "the same folder as " + d.Note() + ", counted there"
 	case d.Flags&flagHoldsMount != 0:
 		return "another volume is mounted inside; it is not counted"
-	case d.Flags&flagDenied != 0 && d.Note != "":
-		return "could not be read: " + d.Note
+	case d.Flags&flagDenied != 0 && d.Note() != "":
+		return "could not be read: " + d.Note()
 	case d.Flags&flagDenied != 0:
 		return strings.TrimSpace("could not be read. " + core.FullDiskAccessHint)
 	default:
@@ -411,7 +418,7 @@ func dirNote(d *Dir) string {
 }
 
 func fileType(f *File) string {
-	switch f.Kind {
+	switch f.Kind() {
 	case kindLink:
 		return "symlink"
 	case kindOther:

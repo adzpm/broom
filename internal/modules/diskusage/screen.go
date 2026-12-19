@@ -515,7 +515,7 @@ func (s *Screen) measureDone(msg measureDoneMsg) (ui.Screen, tea.Cmd) {
 	}
 
 	s.refresh(s.cursor)
-	s.say(toneMuted, i18n.T("diskusage.measured_again", "time", seconds(msg.fresh.took)))
+	s.say(toneMuted, i18n.T("diskusage.measured_again", "time", seconds(took(msg.fresh))))
 
 	return s, nil
 }
@@ -844,7 +844,7 @@ func (s *Screen) open() {
 	case row.Dir.Flags&flagMount != 0:
 		s.say(toneWarn, i18n.T("diskusage.mounted_here"))
 	case row.Dir.Flags&flagAlias != 0:
-		s.say(toneMuted, i18n.T("diskusage.same_folder", "path", row.Dir.Note))
+		s.say(toneMuted, i18n.T("diskusage.same_folder", "path", row.Dir.Note()))
 	case row.Dir.Flags&flagDenied != 0 && len(row.Dir.Dirs)+len(row.Dir.Files) == 0:
 		s.say(toneBad, i18n.T("diskusage.unreadable_folder", "hint", i18n.Text(core.FullDiskAccessHint)))
 	default:
@@ -939,4 +939,11 @@ func (s *Screen) closeChild() {
 
 func seconds(d time.Duration) string {
 	return i18n.T("diskusage.seconds", "seconds", i18n.Decimal(d.Seconds(), 1))
+}
+
+// took is how long measuring the folder again took.
+func took(d *Dir) time.Duration {
+	_, t := d.measuredAgain()
+
+	return t
 }
