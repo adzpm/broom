@@ -711,6 +711,11 @@ kept_fails_while_running = "실행 중에 삭제하면 실패할 수 있습니�
 kept_npx_again = "npx는 다음에 명령을 실행할 때 다시 설치합니다."
 kept_pnpm_dlx = "pnpm dlx가 실행하는 명령의 패키지입니다. pnpm dlx로 시작한 명령이 여기서 실행됩니다."
 kept_pnpm_again = "pnpm은 다음에 명령을 실행할 때 다시 설치합니다."
+kept_passwords = "암호 관리자나 인증 앱의 것입니다."
+kept_network = "VPN이나 프록시 클라이언트의 것입니다."
+kept_machines = "컨테이너나 가상 머신을 실행하는 도구의 것입니다."
+kept_launcher = "런처의 것입니다."
+kept_unvouched = "제작사가 여기에 무엇을 두는지 문서로 밝히지 않아, broom은 다른 정리 도구처럼 조심하는 뜻에서 보류합니다. 알려진 손실은 없습니다."
 
 [data.hint]
 full_disk_access = "접근할 수 없습니다. 시스템 설정 > 개인정보 보호 및 보안에서 터미널에 전체 디스크 접근 권한을 허용한 뒤 다시 검사하세요."

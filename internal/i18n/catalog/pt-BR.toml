@@ -747,6 +747,11 @@ kept_fails_while_running = "Removidos enquanto ele roda, ele pode falhar."
 kept_npx_again = "O npx os instala de novo na próxima vez que executar um."
 kept_pnpm_dlx = "Os pacotes dos comandos que o pnpm dlx executa: um comando iniciado com pnpm dlx roda a partir deles."
 kept_pnpm_again = "O pnpm os instala de novo na próxima vez que executar um."
+kept_passwords = "Pertence a um gerenciador de senhas ou a um app autenticador."
+kept_network = "Pertence a um cliente de VPN ou proxy."
+kept_machines = "Pertence a uma ferramenta que executa contêineres ou máquinas virtuais."
+kept_launcher = "Pertence a um lançador."
+kept_unvouched = "O fabricante não documenta o que ele guarda aqui, então o broom o retém por cautela, como outros limpadores; nenhuma perda é conhecida."
 
 [data.hint]
 full_disk_access = "Sem acesso. Conceda Acesso Total ao Disco ao seu terminal em Ajustes do Sistema > Privacidade e Segurança e verifique de novo."

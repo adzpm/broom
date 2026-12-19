@@ -3,6 +3,7 @@ package junk
 import (
 	"context"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/adzpm/broom/internal/core"
@@ -217,7 +218,7 @@ func (b *builder) system() {
 	// working files of running programs.
 	caches.skip = []string{"pypoetry", "deno", "ms-playwright", "Cypress", "TemporaryItems"}
 	caches.tagged = true
-	caches.keep = keepByName(keptCaches)
+	caches.keep = keepByName(slices.Concat(keptCaches, keptApps))
 	b.add(caches, b.at("Library/Caches", "*"))
 
 	b.electron()

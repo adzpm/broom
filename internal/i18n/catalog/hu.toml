@@ -746,6 +746,11 @@ kept_fails_while_running = "Ha futás közben törlődnek, a parancs hibával le
 kept_npx_again = "Az npx újra telepíti őket, amikor legközelebb futtat egyet."
 kept_pnpm_dlx = "A pnpm dlx által futtatott parancsok csomagjai: a pnpm dlx-szel indított parancs ezekből fut."
 kept_pnpm_again = "A pnpm újra telepíti őket, amikor legközelebb futtat egyet."
+kept_passwords = "Egy jelszókezelőhöz vagy hitelesítő alkalmazáshoz tartozik."
+kept_network = "Egy VPN- vagy proxykliens tartozéka."
+kept_machines = "Egy konténereket vagy virtuális gépeket futtató eszközhöz tartozik."
+kept_launcher = "Egy indítóalkalmazáshoz tartozik."
+kept_unvouched = "A készítője nem dokumentálja, mit tárol itt, ezért a broom óvatosságból visszatartja, ahogy más tisztítók is; veszteség nem ismert."
 
 [data.hint]
 full_disk_access = "Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen újra."

@@ -710,6 +710,11 @@ kept_fails_while_running = "在命令运行时删除，命令可能出错。"
 kept_npx_again = "npx 下次运行命令时会重新安装它们。"
 kept_pnpm_dlx = "pnpm dlx 运行的命令的软件包：用 pnpm dlx 启动的命令就从这里运行。"
 kept_pnpm_again = "pnpm 下次运行命令时会重新安装它们。"
+kept_passwords = "它属于密码管理器或身份验证器。"
+kept_network = "它属于 VPN 或代理客户端。"
+kept_machines = "它属于运行容器或虚拟机的工具。"
+kept_launcher = "它属于启动器。"
+kept_unvouched = "其开发者没有说明它在这里保存了什么，因此 broom 和其他清理工具一样出于谨慎将其保留；目前未知会有任何损失。"
 
 [data.hint]
 full_disk_access = "无权访问。请在“系统设置 > 隐私与安全”中为你的终端授予“完全磁盘访问权限”，然后重新扫描。"

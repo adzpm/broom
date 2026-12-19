@@ -747,6 +747,11 @@ kept_fails_while_running = "Entfernt, während er läuft, kann er fehlschlagen."
 kept_npx_again = "npx installiert sie erneut, wenn es das nächste Mal einen ausführt."
 kept_pnpm_dlx = "Die Pakete der Befehle, die pnpm dlx ausführt: ein mit pnpm dlx gestarteter Befehl läuft aus ihnen."
 kept_pnpm_again = "pnpm installiert sie erneut, wenn es das nächste Mal einen ausführt."
+kept_passwords = "Er gehört zu einem Passwortmanager oder einer Authentifizierungs-App."
+kept_network = "Er gehört zu einem VPN- oder Proxy-Client."
+kept_machines = "Er gehört zu einem Werkzeug, das Container oder virtuelle Maschinen betreibt."
+kept_launcher = "Er gehört zu einem Launcher."
+kept_unvouched = "Sein Hersteller dokumentiert nicht, was er hier ablegt, darum hält broom ihn aus Vorsicht zurück, wie andere Aufräumprogramme; ein Verlust ist nicht bekannt."
 
 [data.hint]
 full_disk_access = "Kein Zugriff. Erlauben Sie Ihrem Terminal „Festplattenvollzugriff“ in Systemeinstellungen > Datenschutz & Sicherheit und scannen Sie erneut."

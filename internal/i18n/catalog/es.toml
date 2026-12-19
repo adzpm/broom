@@ -747,6 +747,11 @@ kept_fails_while_running = "Si se quitan mientras se ejecuta, puede fallar."
 kept_npx_again = "npx los instala de nuevo la próxima vez que ejecute una."
 kept_pnpm_dlx = "Los paquetes de las órdenes que ejecuta pnpm dlx: una orden iniciada con pnpm dlx se ejecuta desde ellos."
 kept_pnpm_again = "pnpm los instala de nuevo la próxima vez que ejecute una."
+kept_passwords = "Pertenece a un gestor de contraseñas o a una app de autenticación."
+kept_network = "Pertenece a un cliente de VPN o de proxy."
+kept_machines = "Pertenece a una herramienta que ejecuta contenedores o máquinas virtuales."
+kept_launcher = "Pertenece a un lanzador."
+kept_unvouched = "Su fabricante no documenta qué guarda aquí, así que broom lo retiene por precaución, como otros limpiadores; no se conoce ninguna pérdida."
 
 [data.hint]
 full_disk_access = "Sin acceso. Concede Acceso total al disco a tu terminal en Ajustes del Sistema > Privacidad y seguridad y vuelve a analizar."

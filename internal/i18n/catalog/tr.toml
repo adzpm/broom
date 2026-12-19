@@ -746,6 +746,11 @@ kept_fails_while_running = "Komut çalışırken silinirse başarısız olabilir
 kept_npx_again = "npx bir dahaki sefer bir komut çalıştırdığında onları yeniden kurar."
 kept_pnpm_dlx = "pnpm dlx'in çalıştırdığı komutların paketleri: pnpm dlx ile başlatılan bir komut onlardan çalışır."
 kept_pnpm_again = "pnpm bir dahaki sefer bir komut çalıştırdığında onları yeniden kurar."
+kept_passwords = "Bir parola yöneticisine ya da doğrulayıcı uygulamaya ait."
+kept_network = "Bir VPN ya da vekil sunucu istemcisine ait."
+kept_machines = "Kapsayıcı ya da sanal makine çalıştıran bir araca ait."
+kept_launcher = "Bir başlatıcıya ait."
+kept_unvouched = "Yapımcısı burada ne tuttuğunu belgelemiyor, bu yüzden broom diğer temizleyiciler gibi onu tedbiren bekletiyor; bilinen bir kayıp yok."
 
 [data.hint]
 full_disk_access = "Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam Disk Erişimi verin, sonra yeniden tarayın."

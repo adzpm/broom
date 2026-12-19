@@ -59,6 +59,56 @@ var keptCaches = []kept{
 		"the permissions you gave its plugins. Removed, both are lost. " + noteNotSelected},
 }
 
+// Applications whose caches are held back out of caution, not for a
+// known loss: their makers do not document what they keep in
+// ~/Library/Caches, and they are password managers, VPN and proxy
+// clients, tools that run containers or virtual machines, and
+// launchers, whose failure would cost more than the little space their
+// caches take. Other cleaners keep them out the same way: Mole, in
+// should_protect_data and DATA_PROTECTED_BUNDLES
+// (lib/core/app_protection*.sh), without a more specific reason. The
+// identifiers are those the applications' bundles carry, from public
+// sources (docs/RULES.md lists them).
+const noteUnvouched = "Its maker does not document what it keeps here, so broom holds it back out of " +
+	"caution, as other cleaners do; no loss is known. " + noteNotSelected
+
+const (
+	notePasswords = "It belongs to a password manager or an authenticator. " + noteUnvouched
+	noteNetwork   = "It belongs to a VPN or proxy client. " + noteUnvouched
+	noteMachines  = "It belongs to a tool that runs containers or virtual machines. " + noteUnvouched
+	noteLauncher  = "It belongs to a launcher. " + noteUnvouched
+)
+
+// keptApps are the caches of those applications, by bundle identifier.
+var keptApps = []kept{
+	{"com.1password.*", notePasswords}, {"com.agilebits.*", notePasswords},
+	{"com.lastpass.*", notePasswords}, {"com.dashlane.*", notePasswords},
+	{"com.bitwarden.*", notePasswords}, {"org.keepassxc.*", notePasswords},
+	{"com.authy.*", notePasswords}, {"com.yubico.*", notePasswords},
+	{"me.proton.pass.*", notePasswords}, {"com.nordsec.nordpass*", notePasswords},
+	{"in.sinew.Enpass*", notePasswords}, {"com.keepersecurity.*", notePasswords},
+	{"com.hicknhacksoftware.MacPass", notePasswords},
+
+	{"*tailscale*", noteNetwork}, {"*wireguard*", noteNetwork}, {"*zerotier*", noteNetwork},
+	{"*1dot1dot1dot1*", noteNetwork}, {"*nordvpn*", noteNetwork}, {"*expressvpn*", noteNetwork},
+	{"*protonvpn*", noteNetwork}, {"*surfshark*", noteNetwork}, {"*windscribe*", noteNetwork},
+	{"*mullvad*", noteNetwork}, {"*privateinternetaccess*", noteNetwork}, {"*openvpn*", noteNetwork},
+	{"org.amnezia.*", noteNetwork}, {"com.nssurge.*", noteNetwork}, {"com.clash.*", noteNetwork},
+	{"com.west2online.ClashX*", noteNetwork}, {"*clash-verge*", noteNetwork}, {"*v2ray*", noteNetwork},
+	{"*sing-box*", noteNetwork}, {"com.qiuyuzhou.*", noteNetwork},
+	{"net.tunnelblick.*", noteNetwork}, {"com.viscosityvpn.*", noteNetwork},
+	{"com.cisco.secureclient.*", noteNetwork}, {"com.paloaltonetworks.GlobalProtect*", noteNetwork},
+
+	{"com.docker.*", noteMachines}, {"dev.orbstack.*", noteMachines}, {"dev.kdrag0n.MacVirt", noteMachines},
+	{"com.utmapp.*", noteMachines}, {"com.vmware.fusion", noteMachines}, {"com.parallels.*", noteMachines},
+	{"org.virtualbox.*", noteMachines}, {"io.rancherdesktop.*", noteMachines},
+	{"io.podmandesktop.*", noteMachines}, {"codes.rambo.VirtualBuddy", noteMachines},
+
+	{"com.raycast.*", noteLauncher}, {"com.raycast-x.*", noteLauncher},
+	{"com.runningwithcrayons.Alfred*", noteLauncher}, {"com.blacktree.Quicksilver", noteLauncher},
+	{"at.obdev.LaunchBar", noteLauncher},
+}
+
 // keptNote returns the note of the first of the folders whose name
 // matches, or "".
 func keptNote(list []kept, name string) string {

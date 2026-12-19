@@ -819,6 +819,11 @@ kept_fails_while_running = "Usunięte w trakcie działania polecenia mogą spraw
 kept_npx_again = "npx zainstaluje je ponownie, gdy następnym razem uruchomi polecenie."
 kept_pnpm_dlx = "Pakiety poleceń uruchamianych przez pnpm dlx: polecenie uruchomione przez pnpm dlx działa z nich."
 kept_pnpm_again = "pnpm zainstaluje je ponownie, gdy następnym razem uruchomi polecenie."
+kept_passwords = "Należy do menedżera haseł albo aplikacji uwierzytelniającej."
+kept_network = "Należy do klienta VPN albo proxy."
+kept_machines = "Należy do narzędzia, które uruchamia kontenery albo maszyny wirtualne."
+kept_launcher = "Należy do programu uruchamiającego."
+kept_unvouched = "Jego twórca nie dokumentuje, co tu trzyma, więc broom wstrzymuje go z ostrożności, jak inne programy czyszczące; żadna strata nie jest znana."
 
 [data.hint]
 full_disk_access = "Brak dostępu. Nadaj swojemu terminalowi Pełny dostęp do dysku w Ustawieniach systemowych > Prywatność i ochrona, a potem zeskanuj ponownie."

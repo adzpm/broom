@@ -747,6 +747,11 @@ kept_fails_while_running = "Supprimés pendant qu'elle tourne, elle peut échoue
 kept_npx_again = "npx les réinstalle la prochaine fois qu'il en lance une."
 kept_pnpm_dlx = "Les paquets des commandes que lance pnpm dlx : une commande lancée avec pnpm dlx tourne à partir d'eux."
 kept_pnpm_again = "pnpm les réinstalle la prochaine fois qu'il en lance une."
+kept_passwords = "Il appartient à un gestionnaire de mots de passe ou à une app d'authentification."
+kept_network = "Il appartient à un client VPN ou proxy."
+kept_machines = "Il appartient à un outil qui fait tourner des conteneurs ou des machines virtuelles."
+kept_launcher = "Il appartient à un lanceur."
+kept_unvouched = "Son éditeur ne documente pas ce qu'il garde ici, donc broom le retient par prudence, comme d'autres nettoyeurs ; aucune perte n'est connue."
 
 [data.hint]
 full_disk_access = "Accès refusé. Accordez l'Accès complet au disque à votre terminal dans Réglages Système > Confidentialité et sécurité, puis analysez à nouveau."

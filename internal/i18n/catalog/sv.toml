@@ -747,6 +747,11 @@ kept_fails_while_running = "Tas de bort medan det körs kan det misslyckas."
 kept_npx_again = "npx installerar dem igen nästa gång den kör ett."
 kept_pnpm_dlx = "Paketen för kommandon som pnpm dlx kör: ett kommando som startats med pnpm dlx körs från dem."
 kept_pnpm_again = "pnpm installerar dem igen nästa gång den kör ett."
+kept_passwords = "Den hör till en lösenordshanterare eller en autentiseringsapp."
+kept_network = "Den hör till en VPN- eller proxyklient."
+kept_machines = "Den hör till ett verktyg som kör behållare eller virtuella maskiner."
+kept_launcher = "Den hör till en startapp."
+kept_unvouched = "Tillverkaren dokumenterar inte vad den har här, så broom håller tillbaka den av försiktighet, som andra rensare gör; ingen förlust är känd."
 
 [data.hint]
 full_disk_access = "Ingen åtkomst. Ge din terminal Full skivtillgång i Systeminställningar > Integritet och säkerhet och sök sedan igen."

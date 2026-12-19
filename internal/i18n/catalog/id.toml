@@ -710,6 +710,11 @@ kept_fails_while_running = "Jika dihapus saat perintah berjalan, perintah itu bi
 kept_npx_again = "npx memasangnya lagi saat berikutnya menjalankan perintah."
 kept_pnpm_dlx = "Paket dari perintah yang dijalankan pnpm dlx: perintah yang dimulai dengan pnpm dlx berjalan dari paket itu."
 kept_pnpm_again = "pnpm memasangnya lagi saat berikutnya menjalankan perintah."
+kept_passwords = "Ini milik pengelola kata sandi atau aplikasi autentikator."
+kept_network = "Ini milik klien VPN atau proksi."
+kept_machines = "Ini milik alat yang menjalankan kontainer atau mesin virtual."
+kept_launcher = "Ini milik peluncur."
+kept_unvouched = "Pembuatnya tidak mendokumentasikan apa yang disimpan di sini, jadi broom menahannya demi kehati-hatian, seperti pembersih lain; tidak ada kerugian yang diketahui."
 
 [data.hint]
 full_disk_access = "Tanpa akses. Beri terminal Akses Disk Penuh di Pengaturan Sistem > Privasi & Keamanan, lalu pindai ulang."

@@ -783,6 +783,11 @@ kept_fails_while_running = "Șterse cât timp rulează, comanda poate eșua."
 kept_npx_again = "npx le instalează din nou data viitoare când rulează una."
 kept_pnpm_dlx = "Pachetele comenzilor pe care le rulează pnpm dlx: o comandă pornită cu pnpm dlx rulează din ele."
 kept_pnpm_again = "pnpm le instalează din nou data viitoare când rulează una."
+kept_passwords = "Aparține unui manager de parole sau unei aplicații de autentificare."
+kept_network = "Aparține unui client VPN sau proxy."
+kept_machines = "Aparține unui instrument care rulează containere sau mașini virtuale."
+kept_launcher = "Aparține unui lansator."
+kept_unvouched = "Producătorul nu documentează ce ține aici, așa că broom îl reține din prudență, ca alte programe de curățare; nu se cunoaște nicio pierdere."
 
 [data.hint]
 full_disk_access = "Fără acces. Acordă Acces complet la disc terminalului tău în Configurări sistem > Intimitate și securitate, apoi scanează din nou."

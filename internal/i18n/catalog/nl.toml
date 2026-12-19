@@ -747,6 +747,11 @@ kept_fails_while_running = "Verwijderd terwijl die draait, kan die mislukken."
 kept_npx_again = "npx installeert ze opnieuw de volgende keer dat het er een uitvoert."
 kept_pnpm_dlx = "De pakketten van de opdrachten die pnpm dlx uitvoert: een opdracht die met pnpm dlx is gestart draait daaruit."
 kept_pnpm_again = "pnpm installeert ze opnieuw de volgende keer dat het er een uitvoert."
+kept_passwords = "Het hoort bij een wachtwoordbeheerder of een authenticator-app."
+kept_network = "Het hoort bij een VPN- of proxyclient."
+kept_machines = "Het hoort bij een hulpmiddel dat containers of virtuele machines draait."
+kept_launcher = "Het hoort bij een starter."
+kept_unvouched = "De maker documenteert niet wat hij hier bewaart, dus houdt broom het uit voorzorg achter, zoals andere opruimers doen; er is geen verlies bekend."
 
 [data.hint]
 full_disk_access = "Geen toegang. Geef je terminal 'Volledige schijftoegang' in Systeeminstellingen > Privacy en beveiliging en scan daarna opnieuw."

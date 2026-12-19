@@ -805,6 +805,11 @@ kept_fails_while_running = "Removed while it runs, it can fail."
 kept_npx_again = "npx installs them again the next time it runs one."
 kept_pnpm_dlx = "The packages of the commands pnpm dlx runs: a command started with pnpm dlx runs from them."
 kept_pnpm_again = "pnpm installs them again the next time it runs one."
+kept_passwords = "It belongs to a password manager or an authenticator."
+kept_network = "It belongs to a VPN or proxy client."
+kept_machines = "It belongs to a tool that runs containers or virtual machines."
+kept_launcher = "It belongs to a launcher."
+kept_unvouched = "Its maker does not document what it keeps here, so broom holds it back out of caution, as other cleaners do; no loss is known."
 
 [data.hint]
 full_disk_access = "No access. Grant Full Disk Access to your terminal in System Settings > Privacy & Security, then scan again."

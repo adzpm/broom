@@ -710,6 +710,11 @@ kept_fails_while_running = "Nếu xóa khi lệnh đang chạy, lệnh có thể
 kept_npx_again = "npx cài lại chúng vào lần tới khi chạy một lệnh."
 kept_pnpm_dlx = "Gói của các lệnh mà pnpm dlx chạy: lệnh khởi động bằng pnpm dlx chạy từ chúng."
 kept_pnpm_again = "pnpm cài lại chúng vào lần tới khi chạy một lệnh."
+kept_passwords = "Thuộc về một trình quản lý mật khẩu hoặc ứng dụng xác thực."
+kept_network = "Thuộc về một ứng dụng VPN hoặc proxy."
+kept_machines = "Thuộc về một công cụ chạy container hoặc máy ảo."
+kept_launcher = "Thuộc về một trình khởi chạy."
+kept_unvouched = "Nhà phát triển không công bố nó giữ gì ở đây, nên broom giữ lại để thận trọng, như các trình dọn dẹp khác; chưa biết mất mát nào."
 
 [data.hint]
 full_disk_access = "Không có quyền truy cập. Cấp Quyền truy cập đầy đủ vào ổ đĩa cho terminal trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật, rồi quét lại."
