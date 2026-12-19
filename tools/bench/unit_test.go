@@ -173,6 +173,39 @@ func TestWriteHomeLeavesWhatIsThere(t *testing.T) {
 	require.ErrorIs(t, err, errExists, "a project folder that is there stops it")
 }
 
+// An Electron application's data folder is a Chromium profile, as a real
+// one is: Preferences and Network Persistent State, regular files, beside
+// its caches; VS Code and Cursor also have their User folder.
+func TestElectronDataFoldersAreProfiles(t *testing.T) {
+	smallPool(t)
+
+	root := t.TempDir()
+	home, apps := filepath.Join(root, "home"), filepath.Join(root, "Applications")
+	require.NoError(t, os.MkdirAll(apps, 0o755))
+
+	_, err := writeHome(home, apps, DefaultSeed, 0.0005, 0.002, time.Now(), false)
+	require.NoError(t, err)
+
+	for _, folder := range []string{"Slack", "Code", "discord", "Cursor"} {
+		dir := filepath.Join(home, "Library/Application Support", folder)
+
+		for _, f := range []string{"Preferences", "Network Persistent State"} {
+			info, err := os.Lstat(filepath.Join(dir, f))
+			require.NoError(t, err, "%s/%s", folder, f)
+			assert.True(t, info.Mode().IsRegular(), "%s/%s", folder, f)
+		}
+
+		for _, cache := range []string{"Cache/Cache_Data", "Code Cache/js", "GPUCache", "GrShaderCache"} {
+			assert.DirExists(t, filepath.Join(dir, cache))
+		}
+	}
+
+	for _, folder := range []string{"Code", "Cursor"} {
+		assert.DirExists(t, filepath.Join(home, "Library/Application Support", folder, "User"))
+		assert.DirExists(t, filepath.Join(home, "Library/Application Support", folder, "CachedExtensionVSIXs"))
+	}
+}
+
 func TestMoleLines(t *testing.T) {
 	for _, c := range []struct {
 		format, line, path string
