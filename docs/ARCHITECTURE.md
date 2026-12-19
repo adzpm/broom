@@ -667,11 +667,13 @@ second, so the kind of the scanned volume decides (`listsInBulk`).
 `equivalence_darwin_test.go` holds the walk to the one it replaced,
 kept verbatim in `walk_legacy_darwin_test.go`: generated trees (seeded,
 with every case a temporary folder can hold, the sweep checks it met
-each), disk images of six filesystems mounted inside one, and the folders
-of the system the walk meets at the root of a disk, measured every way
-(in bulk, by name, in bulk failing part-way or refused, in one goroutine
-or many) must give the same tree and the same reports to the byte. A
-change to the walk, or to what it records, runs it.
+each), disk images of four other filesystems mounted inside one, and
+the folders of the system the walk meets at the root of a disk, measured
+every way (in bulk, by name, in bulk failing part-way or refused, in one
+goroutine or many) must give the same tree and the same reports to the
+byte. A change to the walk, or to what it records, runs it, and a longer
+sweep too: `BROOM_EQUIVALENCE_SEEDS=200 go test -run
+TestTheBulkWalkGivesTheSameAnswers ./internal/modules/diskusage`.
 
 Every folder is opened relative to its parent's descriptor, also when
 another goroutine walks it, so that a path longer than `PATH_MAX` is

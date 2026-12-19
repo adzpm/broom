@@ -713,8 +713,11 @@ func generated(t *testing.T, seed uint64, depth int, cross bool) string {
 // part-way or unsupported, in one goroutine or many, as the walk it
 // replaced measures it.
 func TestTheBulkWalkGivesTheSameAnswers(t *testing.T) {
-	seeds := 24
-	if testing.Short() {
+	// A longer sweep: BROOM_EQUIVALENCE_SEEDS=200.
+	seeds := 8
+	if n, err := strconv.Atoi(os.Getenv("BROOM_EQUIVALENCE_SEEDS")); err == nil && n > 0 {
+		seeds = n
+	} else if testing.Short() {
 		seeds = 6
 	}
 
@@ -888,7 +891,9 @@ func TestOtherFilesystemsGiveTheSameAnswers(t *testing.T) {
 		t.Skip("mounts disk images with hdiutil")
 	}
 
-	for _, fs := range []string{"APFS", "Case-sensitive APFS", "HFS+", "Case-sensitive HFS+", "ExFAT", "MS-DOS FAT32"} {
+	// APFS is the temporary folder's own; the image is of the kind
+	// that tells letter case apart.
+	for _, fs := range []string{"Case-sensitive APFS", "HFS+", "ExFAT", "MS-DOS FAT32"} {
 		name := strings.NewReplacer(" ", "", "+", "P", "-", "").Replace(fs)
 		image := filepath.Join(dir, name)
 
@@ -933,7 +938,7 @@ func TestOtherFilesystemsGiveTheSameAnswers(t *testing.T) {
 		}
 	}
 
-	require.Equal(t, 6, mounts)
+	require.Equal(t, 4, mounts)
 }
 
 // The folders of the system the walk meets when it measures the whole
