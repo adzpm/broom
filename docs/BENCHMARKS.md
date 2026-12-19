@@ -293,8 +293,10 @@ data folder by those two files,
 [#67](https://github.com/adzpm/broom/pull/67)). The data also has the
 `GrShaderCache` Electron keeps there, and VS Code's and Cursor's
 downloaded extensions (`CachedExtensionVSIXs`). That adds 72 files and 72
-MB (68 MB of them caches); no layout of the other rows changed. The
-results of broom 0.2.0 were measured on the data before it, run
+MB (68 MB of them caches). Every other file is as it was, with the same
+name, size and date: the added rows draw their random numbers from their
+own paths, not from their place in the table. The results of broom 0.2.0
+were measured on the data before it, run
 [50469311758](https://github.com/adzpm/broom/actions/runs/50469311758),
 and the next run measures this one.
 

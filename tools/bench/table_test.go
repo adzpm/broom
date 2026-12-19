@@ -583,7 +583,7 @@ func electronApp(label, folder string, cacheFiles int, cacheMB float64, serviceW
 	}
 
 	profile := spec{group: "appdata", kind: label + " profile data (not caches)", path: strings.TrimSuffix(base, "/"),
-		files: 7, mb: 1, ageMin: 0, ageMax: 30, source: "chromium-profile",
+		files: 7, mb: 1, ageMin: 0, ageMax: 30, source: "chromium-profile", byPath: true,
 		shape: names("Local Storage/leveldb/CURRENT", "Local Storage/leveldb/LOCK", "Local Storage/leveldb/LOG",
 			"Local Storage/leveldb/MANIFEST-000001", "Local Storage/leveldb/000003.log"),
 		fixed: map[string]string{
@@ -606,8 +606,14 @@ func electronApp(label, folder string, cacheFiles int, cacheMB float64, serviceW
 		c(label+" GPU and Dawn caches", "GPUCache", 7, 4, chromiumBlock(), "chromium-block"),
 		c(label+" GPU and Dawn caches", "DawnGraphiteCache", 6, 3, chromiumBlock(), "chromium-block"),
 		c(label+" GPU and Dawn caches", "DawnWebGPUCache", 6, 2, chromiumBlock(), "chromium-block"),
-		c(label+" GPU and Dawn caches", "GrShaderCache", 6, 2, chromiumBlock(), "electron-shader-cache"),
 	}
+
+	// The rows added after the data of the published run (the profile
+	// above, the shader cache, the extension downloads) are drawn by their
+	// paths, so that the rows of the table keep their draws.
+	shader := c(label+" GPU and Dawn caches", "GrShaderCache", 6, 2, chromiumBlock(), "electron-shader-cache")
+	shader.byPath = true
+	s = append(s, shader)
 
 	if serviceWorker {
 		s = append(s, c(label+" service worker cache", "Service Worker/CacheStorage", cacheFiles/2, cacheMB/2,
@@ -615,8 +621,10 @@ func electronApp(label, folder string, cacheFiles int, cacheMB float64, serviceW
 	}
 
 	if vscode {
-		s = append(s, c(label+" extension downloads", "CachedExtensionVSIXs", 8, 30,
-			flat("publisher.extension-%d.0.0"), "vscode-vsix-cache"))
+		vsix := c(label+" extension downloads", "CachedExtensionVSIXs", 8, 30,
+			flat("publisher.extension-%d.0.0"), "vscode-vsix-cache")
+		vsix.byPath = true
+		s = append(s, vsix)
 	}
 
 	return s

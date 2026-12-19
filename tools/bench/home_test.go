@@ -90,6 +90,11 @@ type spec struct {
 	// fixed are files with a given content, written first (a project's
 	// manifest, a CACHEDIR.TAG); they count among files.
 	fixed map[string]string
+	// byPath: the row draws from a stream of its own path, not of its place
+	// in the table. Rows added after the data of a published run do, so
+	// that adding them leaves every other row's names, sizes and dates as
+	// they were.
+	byPath bool
 }
 
 // shape lays out n files below a folder.
@@ -144,7 +149,9 @@ func writeHomeWith(w *writer, home, apps string, seed uint64, scale, count float
 	ref := now.UTC().Truncate(24 * time.Hour)
 	m := &Manifest{Seed: seed, Scale: scale, Home: home, Apps: apps, Reference: ref}
 
-	for i, s := range table() {
+	var place uint64
+
+	for _, s := range table() {
 		files := max(int(math.Round(float64(s.files)*count)), len(s.fixed))
 		if s.files > 0 {
 			files = max(files, 1+len(s.fixed))
@@ -163,7 +170,7 @@ func writeHomeWith(w *writer, home, apps string, seed uint64, scale, count float
 			}
 		}
 
-		r := rand.New(rand.NewPCG(seed, uint64(i)+1))
+		r := rand.New(rand.NewPCG(seed, stream(s, &place)))
 
 		item, err := w.item(r, s, path, files, int64(s.mb*scale*1e6), ref)
 		if err != nil {
@@ -188,6 +195,22 @@ func writeHomeWith(w *writer, home, apps string, seed uint64, scale, count float
 	}
 
 	return m, nil
+}
+
+// stream is the random stream of a row: its place among the rows drawn by
+// place, or, for a row drawn by its path, a hash of the path with the top
+// bit set, which no place reaches.
+func stream(s spec, place *uint64) uint64 {
+	if !s.byPath {
+		*place++
+
+		return *place
+	}
+
+	h := fnv.New64a()
+	_, _ = h.Write([]byte(s.path))
+
+	return h.Sum64() | 1<<63
 }
 
 // existing lists the files below a folder that is there already. A file
