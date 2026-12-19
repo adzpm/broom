@@ -111,6 +111,20 @@ fail() {
 	exit 1
 }
 
+# BENCH_PAIRS: only these pairs (of junk, artifacts, diskusage), for a
+# shorter run; what each finds and the start-up are measured only when
+# every pair is. A name of no pair fails the run before anything is done.
+PAIRS=${BENCH_PAIRS:-junk artifacts diskusage}
+for p in $PAIRS; do
+	case $p in
+	junk | artifacts | diskusage) ;;
+	*) fail "BENCH_PAIRS names no pair \"$p\": junk, artifacts or diskusage" ;;
+	esac
+done
+want() { case " $PAIRS " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
+ALL=""
+[ -n "${BENCH_PAIRS:-}" ] || ALL=1
+
 # now: seconds since the epoch, to the microsecond.
 now() { perl -MTime::HiRes=time -e 'printf "%.6f\n", time'; }
 
@@ -331,13 +345,6 @@ rounds() {
 MAIN=""
 [ -z "$BROOM_MAIN" ] || MAIN=broom-main
 
-# BENCH_PAIRS: only these pairs (of junk, artifacts, diskusage), for a
-# shorter run; what each finds and the start-up are measured only when
-# every pair is.
-PAIRS=${BENCH_PAIRS:-junk artifacts diskusage}
-want() { case " $PAIRS " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
-ALL=""
-[ -n "${BENCH_PAIRS:-}" ] || ALL=1
 
 # keep <file> <command...>, into $F: the output, and how long it took.
 keep() {

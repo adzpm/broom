@@ -19,7 +19,11 @@ Measuring a home folder of two million entries takes about ten seconds.
 | `x` | on the volume page: remove the snapshots selected, for good (lists them and asks first) |
 
 A folder broom cannot read shows `unknown`, not zero, and the folders
-above it show their size as a lower bound (`≥`). Moving to the Trash goes
+above it show their size as a lower bound (`≥`). An entry whose access
+control list denies reading its attributes (`chmod +a "everyone deny
+readattr"`; `ls -l` cannot show it either) is measured all the same on
+APFS and HFS+, from the listing of its folder; broom 0.2.0 showed it as
+`unknown`. It cannot be moved to the Trash from here, as before. Moving to the Trash goes
 through the same checks and confirmation as cleaning: protected places are
 refused with their reason, and no file is ever removed for good (the one
 thing this view removes for good is a local Time Machine snapshot you

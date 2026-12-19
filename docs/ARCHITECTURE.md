@@ -80,7 +80,11 @@ which that package does not wrap, through a trampoline of its own
 (`internal/modules/diskusage/bulk_darwin.go` and its two assembly
 files). The same test holds the directives that reach the C library
 (`//go:cgo_import_dynamic`, `//go:linkname`) and every assembly file to
-that one function, written out (`libcDirectives`, `libcAssembly`).
+that one function, written out (`libcDirectives`, `libcAssembly`). It
+depends on the runtime's `syscall.syscall6`, which Go keeps for
+`golang.org/x/sys/unix` (go.dev/issue/67401), and on the linker taking
+`//go:cgo_import_dynamic` without cgo: a Go release that removed or
+changed either would fail the build, at the link, not the walk.
 
 The settings file is the one other file broom writes, and writing over a
 file destroys what it held: `safedelete.WriteSettings` writes it, to
@@ -653,26 +657,59 @@ HFS+ a folder is listed with `getattrlistbulk(2)` (`bulk_darwin.go`):
 one call gives some hundreds of entries with the attributes the walk
 uses, where listing the names and calling `fstatat` for each entry took
 a call per entry, and a vnode of the kernel per entry too. The record of
-an entry is taken as it is only when it holds what `lstat` gives, field
-for field; an entry whose attributes `lstat` takes elsewhere (a mount
-point, an automount trigger, a firmlink of the system volume), one the
-record lacks something of, and one with an error of its own are examined
-on their own with `fstatat`, as before. A folder the bulk call fails on,
-at once or part-way, is listed again by name from its first entry, what
-was read dropped. Other filesystems (ExFAT, FAT, network volumes) are
-listed by name throughout: ExFAT supports the call and gives times of
-creation to the hundredth of a second where `lstat` gives them to the
-second, so the kind of the scanned volume decides (`listsInBulk`).
+an entry is taken as it is when it holds every attribute the walk uses.
+These are examined on their own with `fstatat`, as before:
+
+- an entry whose attributes `lstat` takes elsewhere: a mount point, an
+  automount trigger, a firmlink of the system volume;
+- a record that lacks something, and an entry with an error of its own.
+
+A folder the bulk call fails on, at once or part-way, is listed again by
+name from its first entry, what was read dropped. Other filesystems
+(ExFAT, FAT, network volumes) are listed by name throughout: ExFAT
+supports the call and gives times of creation to the hundredth of a
+second where `lstat` gives them to the second, so the kind of the
+scanned volume decides (`listsInBulk`).
+
+Two answers differ from the walk it replaced, both admitted, both where
+the old answer was the less complete one:
+
+- **An entry `lstat` is refused by its access control list.** A list
+  that denies its owner `readattr` or `readsecurity` (`chmod +a
+  "everyone deny readattr"`) makes `lstat` fail with EACCES, while the
+  bulk listing describes the entry all the same. The old walk listed it
+  as unreadable: no size, counted in `Unread`, a folder a leaf. This one
+  measures it, as the kernel describes it, and walks into such a folder
+  (relative to its descriptor, following no link). The removal check is
+  unaffected: the Trash action takes the entry's stamp with `lstat`,
+  which meets the same refusal, so such an entry is refused with its
+  reason, as before; what is below such a folder is offered with its own
+  stamp, which the engine checks again. Asking the bulk call for the
+  lists, which makes it refuse those entries too, gave the same answers
+  as before but cost about a quarter of the walk on runners (run
+  [50501644235](https://github.com/adzpm/broom/actions/runs/50501644235)),
+  for lists macOS itself does not set (its own deny `delete` only).
+- **A folder whose path is longer than `PATH_MAX`**: below.
 
 `equivalence_darwin_test.go` holds the walk to the one it replaced,
-kept verbatim in `walk_legacy_darwin_test.go`: generated trees (seeded,
-with every case a temporary folder can hold, the sweep checks it met
-each), disk images of four other filesystems mounted inside one, and
-the folders of the system the walk meets at the root of a disk, measured
+kept as it was on main in `walk_legacy_darwin_test.go`, with its own
+records of the tree, the helpers that fill them and the code of the
+reports, so that the two share nothing but the comparison: generated
+trees (seeded, with every case a temporary folder can hold, access
+control lists of every kind among them; the sweep checks it met each),
+disk images of four other filesystems mounted inside one, and the
+folders of the system the walk meets at the root of a disk, measured
 every way (in bulk, by name, in bulk failing part-way or refused, in one
 goroutine or many) must give the same tree and the same reports to the
-byte. A change to the walk, or to what it records, runs it, and a longer
-sweep too: `BROOM_EQUIVALENCE_SEEDS=200 go test -run
+byte, but for the first admitted difference: the two may differ only at
+an entry `lstat` is refused and below it, in the totals above it, and in
+which name of a file with several counts it; then the lists are taken
+off those entries, and the old walk of the same tree without them must
+give what the new one gave, field for field (`admitted_darwin_test.go`
+holds the edges: hard links across such a folder, a link and a volume
+inside it, the Trash action refused). A change to the walk, or to what
+it records, runs it, and a longer sweep too:
+`BROOM_EQUIVALENCE_SEEDS=200 go test -run
 TestTheBulkWalkGivesTheSameAnswers ./internal/modules/diskusage`.
 
 Every folder is opened relative to its parent's descriptor, also when

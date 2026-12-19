@@ -88,13 +88,10 @@ const (
 // maxLinks is the most links st_nlink, 16 bits, counts.
 const maxLinks = 0xffff
 
-// errBulkUnsupported: the filesystem of the folder does not list this
-// way; the folder is listed by name and each entry examined on its own.
-var errBulkUnsupported = errors.New("getattrlistbulk is not supported here")
-
 // listsInBulk reports whether the folders of the filesystem of path
 // are listed in bulk: on APFS and HFS+, whose bulk listing gives what
-// Lstat gives, field for field (equivalence_darwin_test.go). Others
+// Lstat gives (equivalence_darwin_test.go), but of an entry Lstat is
+// refused by its access control list (attributes). Others
 // may support it and answer otherwise: ExFAT gives the times of
 // creation to the hundredth of a second where Lstat gives them to the
 // second. Those, and the network filesystems, are listed by name.
@@ -119,9 +116,8 @@ func listsInBulk(path string) bool {
 // attributes Lstat takes elsewhere (a mount point, a firmlink): the
 // caller then examines that entry on its own, by name.
 //
-// It returns errBulkUnsupported, having called each for nothing, when
-// the filesystem does not list this way; any other error may come
-// after some entries were given.
+// An error may come after some entries were given; the caller then
+// lists the folder by name from its first entry, whatever the error.
 func readBulk(fd int, buf []byte, each func(name []byte, st *unix.Stat_t, full bool)) error {
 	list := unix.Attrlist{
 		Bitmapcount: unix.ATTR_BIT_MAP_COUNT,
@@ -130,23 +126,17 @@ func readBulk(fd int, buf []byte, each func(name []byte, st *unix.Stat_t, full b
 		Fileattr:    bulkFile,
 	}
 
-	first := true
-
 	for {
-		n, err := getattrlistbulk(fd, &list, buf, 0)
+		n, err := bulkCall(fd, &list, buf, 0)
 
 		switch {
 		case errors.Is(err, unix.EINTR):
 			continue
-		case err != nil && first && unsupported(err):
-			return errBulkUnsupported
 		case err != nil:
 			return err
 		case n == 0:
 			return nil
 		}
-
-		first = false
 
 		rest := buf
 
@@ -177,12 +167,8 @@ func readBulk(fd int, buf []byte, each func(name []byte, st *unix.Stat_t, full b
 // errBulkRecord: a record of getattrlistbulk did not read as described.
 var errBulkRecord = errors.New("getattrlistbulk gave a record that does not read")
 
-// unsupported reports whether an error of the first call means the
-// filesystem does not list in bulk.
-func unsupported(err error) bool {
-	return errors.Is(err, unix.ENOTSUP) || errors.Is(err, unix.EOPNOTSUPP) || errors.Is(err, unix.EINVAL) ||
-		errors.Is(err, unix.ENOSYS)
-}
+// bulkCall is getattrlistbulk; tests give records of their own.
+var bulkCall = getattrlistbulk
 
 // bulkRecord reads the fields of one record in turn.
 type bulkRecord struct {
@@ -297,6 +283,14 @@ func (r *bulkRecord) attributes(st *unix.Stat_t, dir, file uint32) bool {
 
 	// A firmlink is a folder whose attributes Lstat takes from where it
 	// leads; the system volume's own record is not that.
+	//
+	// An entry whose access control list denies reading its attributes
+	// or its list is one lstat is refused and this call describes:
+	// taken as described, it is measured where the walk by name lists
+	// it as unreadable. That is the one difference of the two listings,
+	// admitted (docs/ARCHITECTURE.md): asking this call for the list,
+	// which makes it refuse such an entry too, costs a quarter of the
+	// walk on runners.
 	if !known || flags&unix.SF_FIRMLINK != 0 {
 		return false
 	}

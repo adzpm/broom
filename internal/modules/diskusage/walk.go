@@ -75,6 +75,9 @@ type Result struct {
 	opts    walkOptions
 	// bulk: the folders of the scan are listed in bulk.
 	bulk bool
+	// described and examined count the entries a bulk listing gave as
+	// they are, and those examined on their own with fstatat.
+	described, examined atomic.Int64
 }
 
 // walkOptions are how a scan lists folders. Only tests change them:
@@ -151,6 +154,7 @@ type walker struct {
 	bulk     bool
 	read     bulkReader
 	listers  sync.Pool
+	counts   *Result
 }
 
 // lister is what one goroutine of the walk reuses from folder to
@@ -375,6 +379,7 @@ func (r *Result) walk(ctx context.Context, d *Dir, path string, progress *Progre
 		progress: progress,
 		bulk:     r.bulk,
 		read:     r.opts.read,
+		counts:   r,
 	}
 
 	if w.read == nil {
@@ -712,7 +717,10 @@ func (w *walker) byName(d *Dir, fd int, path string, l *lister) {
 func (w *walker) count(d *Dir, fd int, path string, l *lister) {
 	names := string(l.names)
 
-	var t tally
+	var (
+		t                   tally
+		described, examined int64
+	)
 
 	l.files, l.dirs = l.files[:0], l.dirs[:0]
 
@@ -726,11 +734,18 @@ func (w *walker) count(d *Dir, fd int, path string, l *lister) {
 			rec.st.stat(&st)
 			w.entry(d, path, names, start, end, &st, &t, l)
 
+			described++
+
 			continue
 		}
 
 		w.examine(d, fd, path, names, start, end, &t, l)
+
+		examined++
 	}
+
+	w.counts.described.Add(described)
+	w.counts.examined.Add(examined)
 
 	// Each list as long as it is.
 	d.names = names

@@ -10,7 +10,10 @@ import (
 	"bytes"
 	"cmp"
 	"context"
+	"encoding/json"
+	"errors"
 	"fmt"
+	"maps"
 	"math/rand/v2"
 	"os"
 	"os/exec"
@@ -22,6 +25,7 @@ import (
 	"time"
 	"unsafe"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/sys/unix"
 
@@ -35,6 +39,7 @@ type walkWay struct {
 	name   string
 	scan   func(ctx context.Context, path string) (*Result, error)
 	serial bool
+	byName bool
 }
 
 func walkWays() []walkWay {
@@ -42,19 +47,20 @@ func walkWays() []walkWay {
 		{name: "bulk", serial: true, scan: func(ctx context.Context, path string) (*Result, error) {
 			return scanWith(ctx, path, nil, fixedNow, walkOptions{workers: 1})
 		}},
-		{name: "by name", serial: true, scan: func(ctx context.Context, path string) (*Result, error) {
+		{name: "by name", serial: true, byName: true, scan: func(ctx context.Context, path string) (*Result, error) {
 			return scanWith(ctx, path, nil, fixedNow, walkOptions{workers: 1, byName: true})
 		}},
 		{name: "bulk, failing part-way", serial: true, scan: func(ctx context.Context, path string) (*Result, error) {
 			return scanWith(ctx, path, nil, fixedNow, walkOptions{workers: 1, read: failingBulk(3)})
 		}},
-		{name: "bulk, unsupported", serial: true, scan: func(ctx context.Context, path string) (*Result, error) {
+		{name: "bulk, unsupported", serial: true, byName: true, scan: func(ctx context.Context, path string,
+		) (*Result, error) {
 			return scanWith(ctx, path, nil, fixedNow, walkOptions{workers: 1, read: unsupportedBulk})
 		}},
 		{name: "bulk, parallel", scan: func(ctx context.Context, path string) (*Result, error) {
 			return scanWith(ctx, path, nil, fixedNow, walkOptions{})
 		}},
-		{name: "by name, parallel", scan: func(ctx context.Context, path string) (*Result, error) {
+		{name: "by name, parallel", byName: true, scan: func(ctx context.Context, path string) (*Result, error) {
 			return scanWith(ctx, path, nil, fixedNow, walkOptions{byName: true})
 		}},
 	}
@@ -96,19 +102,15 @@ func failingBulk(after int) bulkReader {
 
 // unsupportedBulk is a filesystem that does not list in bulk.
 func unsupportedBulk(int, []byte, func(name []byte, st *unix.Stat_t, full bool)) error {
-	return errBulkUnsupported
-}
-
-// legacyWays are the walk as it was: in one goroutine, and as it ran.
-func legacySerial(ctx context.Context, path string) (*Result, error) { return legacyScan(ctx, path, 0) }
-func legacyParallel(ctx context.Context, path string) (*Result, error) {
-	return legacyScan(ctx, path, -1)
+	return unix.ENOTSUP
 }
 
 // sameAnswers walks root every way and compares each with the walk as
 // it was. crossLinks: the tree has files with several names in several
 // folders, which folder counts them depends on the order of the walk,
-// so only walks in one goroutine are compared in full.
+// so only walks in one goroutine are compared in full. It returns the
+// tree as the walk as it was measured it. built, when given, is what
+// the generator made of the entries it gave an access control list.
 //
 // The walk as it was opened a folder it handed to another goroutine by
 // its path, which the system refuses past 1024 bytes: such a folder
@@ -118,98 +120,509 @@ func legacyParallel(ctx context.Context, path string) (*Result, error) {
 // first answer always: in parallel, it is compared with the walk as it
 // was in one goroutine, and with the walk as it was in parallel only
 // where no path is that long.
-func sameAnswers(t *testing.T, root string, crossLinks bool) *Result {
+//
+// The one other difference is admitted (docs/ARCHITECTURE.md): an
+// entry lstat is refused (EACCES) by its access control list, which the
+// bulk listing describes all the same. The walk as it was listed it as
+// unreadable, a leaf; this one measures it, and walks into it when it
+// is a folder. The comparison holds it to that, and no wider: the two
+// walks must match everywhere but at such entries and below them, in
+// the totals above them, and in which name of a file with several
+// counts it when one is below them. Then the lists are taken off those
+// entries, and the walk as it was, measuring the same tree without
+// them, must give what this one gave, field for field: the truth.
+func sameAnswers(t *testing.T, root string, crossLinks bool, built ...map[string]builtEntry) (*node, map[string]bool) {
 	t.Helper()
 
 	ctx := t.Context()
 
-	want, err := legacySerial(ctx, root)
+	legacy, err := legacyScan(ctx, root, nil, fixedNow, 0)
 	require.NoError(t, err)
 
-	wantParallel, err := legacyParallel(ctx, root)
+	legacyParallel, err := legacyScan(ctx, root, nil, fixedNow, -1)
 	require.NoError(t, err)
 
-	for _, way := range walkWays() {
-		got, err := way.scan(ctx, root)
-		require.NoError(t, err, way.name)
+	c := comparison{
+		t: t, root: root, crossLinks: crossLinks,
+		want: legacyNode(legacy.Root), wantParallel: legacyNode(legacyParallel.Root),
+		denied: map[string]bool{},
+	}
+	c.wantJSON, c.wantText = legacyReport(t, legacy, reportDepth)
+	c.parallelJSON, c.parallelText = legacyReport(t, legacyParallel, reportDepth)
 
+	ways := walkWays()
+	all := make([]walked, 0, len(ways))
+
+	for _, way := range ways {
+		all = append(all, c.walk(way))
+	}
+
+	var fs unix.Statfs_t
+
+	require.NoError(t, unix.Statfs(root, &fs))
+
+	if len(c.denied) == 0 || fs.Flags&unix.MNT_RDONLY != 0 {
+		return c.want, c.denied // nothing excepted, or a volume whose lists cannot be taken off
+	}
+
+	for _, b := range built {
+		asBuilt(t, root, all[0].got, c.denied, b)
+	}
+
+	c.toTheTruth(all)
+
+	return c.want, c.denied
+}
+
+// comparison is what sameAnswers compares with: the walk as it was, in
+// one goroutine and in many, and its reports.
+type comparison struct {
+	t                          *testing.T
+	root                       string
+	crossLinks                 bool
+	want, wantParallel         *node
+	wantJSON, wantText         string
+	parallelJSON, parallelText string
+	// denied are the entries lstat is refused, found below the
+	// excepted ones.
+	denied map[string]bool
+}
+
+// walked is one way's tree and reports.
+type walked struct {
+	way        walkWay
+	got        *node
+	json, text string
+	excepted   bool
+}
+
+// walk measures the tree one way and compares it with the walk as it
+// was: in full where nothing is excepted, everywhere else otherwise.
+func (c *comparison) walk(way walkWay) walked {
+	t := c.t
+	t.Helper()
+
+	res, err := way.scan(t.Context(), c.root)
+	require.NoError(t, err, way.name)
+
+	got := nodeOf(res.Root)
+	gotJSON, gotText := newReport(t, res)
+
+	excepted, linked := exceptions(c.want, got, c.root)
+	if way.byName {
+		require.Empty(t, excepted, way.name+": listed by name, as the walk as it was")
+	}
+
+	for p := range excepted {
+		deniedBelow(got, c.root, p, c.denied)
+	}
+
+	// Everywhere else, the same; in parallel, with files of several
+	// names in several folders, but for which name counts them.
+	if way.serial || !c.crossLinks {
+		var diffs []string
+
+		compareExcept(&diffs, c.root, c.want, got, excepted, linked)
+		require.Empty(t, diffs, way.name)
+	}
+
+	w := walked{way, got, gotJSON, gotText, len(excepted) > 0}
+
+	switch {
+	case w.excepted:
+	case way.serial:
+		sameTree(t, way.name, c.root, c.want, got)
+		sameReports(t, way.name, c.wantJSON, c.wantText, gotJSON, gotText)
+	case !c.crossLinks:
+		serial := way.name + " (to the walk as it was in one goroutine)"
+		sameTree(t, serial, c.root, c.want, got)
+		sameReports(t, serial, c.wantJSON, c.wantText, gotJSON, gotText)
+
+		if !longPaths(c.want, c.root) {
+			sameTree(t, way.name, c.root, c.wantParallel, got)
+			sameReports(t, way.name, c.parallelJSON, c.parallelText, gotJSON, gotText)
+		}
+	default:
+		sameTotals(t, way.name, c.want, got)
+	}
+
+	return w
+}
+
+// toTheTruth takes the lists off the entries lstat was refused, measures
+// the tree again as it was, and holds every way that measured those
+// entries to it, field for field.
+func (c *comparison) toTheTruth(all []walked) {
+	t := c.t
+	t.Helper()
+
+	paths := slices.Sorted(maps.Keys(c.denied))
+	out, err := exec.CommandContext(t.Context(), "/bin/chmod", append([]string{"-N"}, paths...)...).CombinedOutput()
+	require.NoError(t, err, "%s", out)
+
+	truth, err := legacyScan(t.Context(), c.root, nil, fixedNow, 0)
+	require.NoError(t, err)
+
+	truthJSON, truthText := legacyReport(t, truth, reportDepth)
+	truthNode := legacyNode(truth.Root)
+
+	for _, w := range all {
 		switch {
-		case way.serial:
-			sameResult(t, way.name, want, got)
-		case !crossLinks:
-			sameResult(t, way.name+" (to the walk as it was in one goroutine)", want, got)
-
-			if !longPaths(want) {
-				sameResult(t, way.name, wantParallel, got)
-			}
+		case !w.excepted || w.way.name == "bulk, failing part-way":
+			// Matched the walk as it was, or listed some folders by name.
+		case w.way.serial || !c.crossLinks:
+			sameTree(t, w.way.name+" (to the truth)", c.root, truthNode, w.got)
+			sameReports(t, w.way.name+" (to the truth)", truthJSON, truthText, w.json, w.text)
 		default:
-			sameTotals(t, way.name, want, got)
+			sameTotals(t, w.way.name+" (to the truth)", truthNode, w.got)
+		}
+	}
+}
+
+// exceptions are the entries the walk as it was listed as unreadable and
+// the new one measured (by their paths), and the files of several names
+// measured below them, by device and inode.
+func exceptions(want, got *node, path string) (map[string]bool, map[[2]uint64]bool) {
+	excepted, linked := map[string]bool{}, map[[2]uint64]bool{}
+
+	var walk func(w, g *node, path string)
+
+	walk = func(w, g *node, path string) {
+		for _, f := range w.Files {
+			if f.Flags&fileUnread == 0 {
+				continue
+			}
+
+			gf := slices.IndexFunc(g.Files, func(x namedFile) bool { return x.Name == f.Name })
+			gd := slices.IndexFunc(g.Dirs, func(x *node) bool { return x.Name == f.Name })
+
+			switch {
+			case gf >= 0 && g.Files[gf].Flags&fileUnread == 0:
+				excepted[path+"/"+f.Name] = true
+				linked[[2]uint64{g.Dev, g.Files[gf].Ino}] = true
+			case gd >= 0:
+				excepted[path+"/"+f.Name] = true
+
+				filesBelow(g.Dirs[gd], linked)
+			}
+		}
+
+		for _, d := range w.Dirs {
+			if i := slices.IndexFunc(g.Dirs, func(x *node) bool { return x.Name == d.Name }); i >= 0 {
+				walk(d, g.Dirs[i], path+"/"+d.Name)
+			}
 		}
 	}
 
-	return want
+	walk(want, got, path)
+
+	return excepted, linked
+}
+
+func filesBelow(n *node, linked map[[2]uint64]bool) {
+	for _, f := range n.Files {
+		linked[[2]uint64{n.Dev, f.Ino}] = true
+	}
+
+	for _, d := range n.Dirs {
+		filesBelow(d, linked)
+	}
+}
+
+// deniedBelow adds to denied the entries at or below the excepted path
+// p of the tree got that lstat is refused.
+func deniedBelow(got *node, root, p string, denied map[string]bool) {
+	var st unix.Stat_t
+
+	if errors.Is(unix.Lstat(p, &st), unix.EACCES) {
+		denied[p] = true
+	}
+
+	n := nodeAt(got, root, p)
+	if n == nil {
+		return
+	}
+
+	for _, f := range n.Files {
+		if f.Flags&fileUnread == 0 && errors.Is(unix.Lstat(p+"/"+f.Name, &st), unix.EACCES) {
+			denied[p+"/"+f.Name] = true
+		}
+	}
+
+	for _, d := range n.Dirs {
+		deniedBelow(got, root, p+"/"+d.Name, denied)
+	}
+}
+
+// nodeAt is the folder of the tree at path, or nil.
+func nodeAt(n *node, root, path string) *node {
+	rel, ok := strings.CutPrefix(path, root)
+	if !ok {
+		return nil
+	}
+
+	for name := range strings.SplitSeq(strings.TrimPrefix(rel, "/"), "/") {
+		if name == "" {
+			continue
+		}
+
+		i := slices.IndexFunc(n.Dirs, func(x *node) bool { return x.Name == name })
+		if i < 0 {
+			return nil
+		}
+
+		n = n.Dirs[i]
+	}
+
+	return n
+}
+
+// compareExcept lists the differences of two trees but at the excepted
+// entries and below them, in the totals of the folders above them, and
+// in whether a file of several names is counted where it is, when one
+// of its names is below them.
+func compareExcept(diffs *[]string, path string, want, got *node, excepted map[string]bool,
+	linked map[[2]uint64]bool,
+) {
+	field := func(name string, a, b any) {
+		if a != b {
+			*diffs = append(*diffs, fmt.Sprintf("%s: %s %v, want %v", path, name, b, a))
+		}
+	}
+
+	above := false
+
+	for p := range excepted {
+		above = above || strings.HasPrefix(p, path+"/")
+	}
+
+	field("name", want.Name, got.Name)
+	field("dev", want.Dev, got.Dev)
+	field("ino", want.Ino, got.Ino)
+	field("born", want.Born, got.Born)
+	field("modified", want.Modified, got.Modified)
+	field("flags", want.Flags&^flagHoldsMount, got.Flags&^flagHoldsMount)
+	field("note", want.Note, got.Note)
+	field("linked to its parent", want.linked, got.linked)
+
+	if !above && len(linked) == 0 {
+		field("size", want.Size, got.Size)
+		field("items", want.Items, got.Items)
+		field("unread", want.Unread, got.Unread)
+		field("flags", want.Flags, got.Flags)
+	}
+
+	keep := func(name string) bool { return !excepted[path+"/"+name] }
+	wantFiles := slices.DeleteFunc(slices.Clone(want.Files), func(f namedFile) bool { return !keep(f.Name) })
+	gotFiles := slices.DeleteFunc(slices.Clone(got.Files), func(f namedFile) bool { return !keep(f.Name) })
+	wantDirs := slices.DeleteFunc(slices.Clone(want.Dirs), func(d *node) bool { return !keep(d.Name) })
+	gotDirs := slices.DeleteFunc(slices.Clone(got.Dirs), func(d *node) bool { return !keep(d.Name) })
+
+	field("files", len(wantFiles), len(gotFiles))
+	field("folders", len(wantDirs), len(gotDirs))
+
+	for i := range min(len(wantFiles), len(gotFiles)) {
+		w, g := wantFiles[i], gotFiles[i]
+		if linked[[2]uint64{got.Dev, g.Ino}] {
+			w.Flags &^= fileShared
+			g.Flags &^= fileShared
+		}
+
+		if w != g {
+			*diffs = append(*diffs, fmt.Sprintf("%s: file %+v, want %+v", path, g, w))
+		}
+	}
+
+	for i := range min(len(wantDirs), len(gotDirs)) {
+		compareExcept(diffs, path+"/"+wantDirs[i].Name, wantDirs[i], gotDirs[i], excepted, linked)
+	}
+}
+
+// builtEntry is what the generator made at a path: a file of a length,
+// or a folder of files of their lengths.
+type builtEntry struct {
+	dir      bool
+	length   int64
+	children map[string]int64
+}
+
+// asBuilt holds each entry lstat was refused, of those the generator
+// made, to what it made: its kind, its length, its files.
+func asBuilt(t *testing.T, root string, got *node, denied map[string]bool, built map[string]builtEntry) {
+	t.Helper()
+
+	for p, b := range built {
+		if !denied[p] {
+			continue
+		}
+
+		parent := nodeAt(got, root, filepath.Dir(p))
+		require.NotNil(t, parent, p)
+
+		name := filepath.Base(p)
+
+		if !b.dir {
+			i := slices.IndexFunc(parent.Files, func(f namedFile) bool { return f.Name == name })
+			require.GreaterOrEqual(t, i, 0, "%s: measured, as a file", p)
+			assert.Equal(t, b.length, parent.Files[i].Length, p)
+			assert.Equal(t, kindFile, parent.Files[i].Kind, p)
+			assert.Zero(t, parent.Files[i].Flags&fileUnread, p)
+
+			continue
+		}
+
+		i := slices.IndexFunc(parent.Dirs, func(d *node) bool { return d.Name == name })
+		require.GreaterOrEqual(t, i, 0, "%s: measured, as a folder", p)
+
+		children := map[string]int64{}
+		for _, f := range parent.Dirs[i].Files {
+			children[f.Name] = f.Length
+		}
+
+		assert.Equal(t, b.children, children, p)
+	}
+}
+
+// reportDepth is how deep the reports compared go: all the way.
+const reportDepth = 1000
+
+// newReport writes the tree of a scan as the report does: the JSON's
+// tree and the text.
+func newReport(t *testing.T, res *Result) (string, string) {
+	t.Helper()
+
+	var j, txt bytes.Buffer
+
+	enc := json.NewEncoder(&j)
+	enc.SetIndent("", "  ")
+	require.NoError(t, enc.Encode(entry(res.Path, res.Root, reportDepth)))
+
+	text(&txt, res.Root, res.Root.Size, reportDepth, "")
+
+	return j.String(), txt.String()
 }
 
 // longPaths reports whether a folder of the tree has a path longer
 // than the system resolves at once.
-func longPaths(res *Result) bool {
-	var long func(d *Dir, path string) bool
-
-	long = func(d *Dir, path string) bool {
-		if len(path) >= pathMax {
-			return true
-		}
-
-		return slices.ContainsFunc(d.Dirs, func(c *Dir) bool { return long(c, path+"/"+c.Name) })
+func longPaths(n *node, path string) bool {
+	if len(path) >= pathMax {
+		return true
 	}
 
-	return long(res.Root, res.Path)
+	return slices.ContainsFunc(n.Dirs, func(c *node) bool { return longPaths(c, path+"/"+c.Name) })
 }
 
-// sameResult compares two scans: the tree as the screen browses it,
-// and both reports to the byte.
-func sameResult(t *testing.T, way string, want, got *Result) {
+// sameTree compares two measured trees, and lists the differences.
+func sameTree(t *testing.T, way, root string, want, got *node) {
 	t.Helper()
 
 	var diffs []string
 
-	compareDirs(&diffs, want.Path, want.Root, got.Root)
+	compareNodes(&diffs, root, want, got)
 
 	if len(diffs) > 0 {
 		t.Errorf("%s: %d differences, the first:\n%s", way, len(diffs), strings.Join(diffs[:min(len(diffs), 20)], "\n"))
-
-		return
 	}
+}
 
-	require.Equal(t, reportOf(t, want, true), reportOf(t, got, true), way+": JSON report")
-	require.Equal(t, reportOf(t, want, false), reportOf(t, got, false), way+": text report")
+// sameReports compares the reports to the byte.
+func sameReports(t *testing.T, way, wantJSON, wantText, gotJSON, gotText string) {
+	t.Helper()
+
+	require.Equal(t, wantJSON, gotJSON, way+": JSON report") //nolint:testifylint // to the byte, not as JSON
+	require.Equal(t, wantText, gotText, way+": text report")
 }
 
 // sameTotals compares what does not depend on the order of the walk.
-func sameTotals(t *testing.T, way string, want, got *Result) {
+func sameTotals(t *testing.T, way string, want, got *node) {
 	t.Helper()
 
-	require.Equal(t, want.Root.Size, got.Root.Size, way+": size")
-	require.Equal(t, want.Root.Items, got.Root.Items, way+": items")
-	require.Equal(t, want.Root.Unread, got.Root.Unread, way+": unread")
+	require.Equal(t, want.Size, got.Size, way+": size")
+	require.Equal(t, want.Items, got.Items, way+": items")
+	require.Equal(t, want.Unread, got.Unread, way+": unread")
 }
 
-func reportOf(t *testing.T, res *Result, json bool) string {
-	t.Helper()
+// node is a measured folder as the screen can browse it, whichever
+// walk measured it: every value of the folder, its files by name and
+// its folders, each list in the order of the names.
+type node struct {
+	Name                                string
+	Size, Items, Unread, Born, Modified int64
+	Dev, Ino                            uint64
+	Flags                               uint8
+	Note                                string
+	Files                               []namedFile
+	Dirs                                []*node
+	linked                              bool
+}
 
-	var out bytes.Buffer
+// namedFile is a file with its name and every value it holds.
+type namedFile struct {
+	Name                         string
+	Size, Born, Modified, Length int64
+	Ino                          uint64
+	Type                         os.FileMode
+	Kind, Flags                  uint8
+}
 
-	if json {
-		require.NoError(t, reportJSONTo(&out, res, 1000, Volume{}, false, Space{}))
-	} else {
-		text(&out, res.Root, res.Root.Size, 1000, "")
+// nodeOf is a folder of the new walk.
+func nodeOf(d *Dir) *node {
+	n := &node{
+		Name: d.Name, Size: d.Size, Items: d.Items, Unread: d.Unread, Born: d.Born, Modified: d.Modified,
+		Dev: d.Dev, Ino: d.Ino, Flags: d.Flags, Note: d.Note(), linked: true,
 	}
 
-	return out.String()
+	for i := range d.Files {
+		f := &d.Files[i]
+		n.Files = append(n.Files, namedFile{
+			Name: d.FileName(f), Size: f.Size, Born: f.Born, Modified: f.Modified, Length: f.Length,
+			Ino: f.Ino, Type: f.Type(), Kind: f.Kind(), Flags: f.Flags,
+		})
+	}
+
+	for _, c := range d.Dirs {
+		child := nodeOf(c)
+		child.linked = c.Parent == d
+		n.Dirs = append(n.Dirs, child)
+	}
+
+	sorted(n)
+
+	return n
 }
 
-// compareDirs lists every difference between two measured folders.
-func compareDirs(diffs *[]string, path string, want, got *Dir) {
+// legacyNode is a folder of the walk as it was.
+func legacyNode(d *legacyDir) *node {
+	n := &node{
+		Name: d.Name, Size: d.Size, Items: d.Items, Unread: d.Unread, Born: d.Born, Modified: d.Modified,
+		Dev: d.Dev, Ino: d.Ino, Flags: d.Flags, Note: d.Note, linked: true,
+	}
+
+	for _, f := range d.Files {
+		n.Files = append(n.Files, namedFile{
+			Name: f.Name, Size: f.Size, Born: f.Born, Modified: f.Modified, Length: f.Length,
+			Ino: f.Ino, Type: f.Type, Kind: f.Kind, Flags: f.Flags,
+		})
+	}
+
+	for _, c := range d.Dirs {
+		child := legacyNode(c)
+		child.linked = c.Parent == d
+		n.Dirs = append(n.Dirs, child)
+	}
+
+	sorted(n)
+
+	return n
+}
+
+func sorted(n *node) {
+	slices.SortFunc(n.Files, func(a, b namedFile) int { return cmp.Compare(a.Name, b.Name) })
+	slices.SortFunc(n.Dirs, func(a, b *node) int { return cmp.Compare(a.Name, b.Name) })
+}
+
+// compareNodes lists every difference between two measured folders.
+func compareNodes(diffs *[]string, path string, want, got *node) {
 	field := func(name string, a, b any) {
 		if a != b {
 			*diffs = append(*diffs, fmt.Sprintf("%s: %s %v, want %v", path, name, b, a))
@@ -225,58 +638,20 @@ func compareDirs(diffs *[]string, path string, want, got *Dir) {
 	field("born", want.Born, got.Born)
 	field("modified", want.Modified, got.Modified)
 	field("flags", want.Flags, got.Flags)
-	field("note", want.Note(), got.Note())
+	field("note", want.Note, got.Note)
+	field("linked to its parent", want.linked, got.linked)
 	field("files", len(want.Files), len(got.Files))
 	field("folders", len(want.Dirs), len(got.Dirs))
 
-	wantFiles, gotFiles := namedFiles(want), namedFiles(got)
-	for i := range min(len(wantFiles), len(gotFiles)) {
-		if wantFiles[i] != gotFiles[i] {
-			*diffs = append(*diffs, fmt.Sprintf("%s: file %+v, want %+v", path, gotFiles[i], wantFiles[i]))
+	for i := range min(len(want.Files), len(got.Files)) {
+		if want.Files[i] != got.Files[i] {
+			*diffs = append(*diffs, fmt.Sprintf("%s: file %+v, want %+v", path, got.Files[i], want.Files[i]))
 		}
 	}
 
-	wantDirs, gotDirs := sortedDirs(want), sortedDirs(got)
-	for i := range min(len(wantDirs), len(gotDirs)) {
-		if gotDirs[i].Parent != got {
-			*diffs = append(*diffs, path+"/"+gotDirs[i].Name+": not linked to its parent")
-		}
-
-		compareDirs(diffs, path+"/"+wantDirs[i].Name, wantDirs[i], gotDirs[i])
+	for i := range min(len(want.Dirs), len(got.Dirs)) {
+		compareNodes(diffs, path+"/"+want.Dirs[i].Name, want.Dirs[i], got.Dirs[i])
 	}
-}
-
-// namedFile is a file with its name, and what it holds but where its
-// name is kept.
-type namedFile struct {
-	Name                         string
-	Size, Born, Modified, Length int64
-	Ino                          uint64
-	Type                         os.FileMode
-	Kind, Flags                  uint8
-}
-
-func namedFiles(d *Dir) []namedFile {
-	files := make([]namedFile, 0, len(d.Files))
-
-	for i := range d.Files {
-		f := &d.Files[i]
-		files = append(files, namedFile{
-			Name: d.FileName(f), Size: f.Size, Born: f.Born, Modified: f.Modified, Length: f.Length,
-			Ino: f.Ino, Type: f.Type(), Kind: f.Kind(), Flags: f.Flags,
-		})
-	}
-
-	slices.SortFunc(files, func(a, b namedFile) int { return cmp.Compare(a.Name, b.Name) })
-
-	return files
-}
-
-func sortedDirs(d *Dir) []*Dir {
-	dirs := slices.Clone(d.Dirs)
-	slices.SortFunc(dirs, func(a, b *Dir) int { return cmp.Compare(a.Name, b.Name) })
-
-	return dirs
 }
 
 // The trees.
@@ -295,15 +670,88 @@ type genTree struct {
 	cross   bool
 	// small keeps sizes down, for a volume of a disk image.
 	small bool
-	// locked and closed are undone before the temporary folder goes.
+	// locked, closed and listed (with an access control list) are
+	// undone before the temporary folder goes.
 	locked []string
 	closed []string
+	listed []string
+	// made counts the access control lists set, by kind; built is what
+	// was made at the paths of acls.
+	made  map[string]int
+	built map[string]builtEntry
+}
+
+// The access control lists a generated tree sets, as chmod +a takes
+// them, each for everyone: those that deny reading what lstat reads
+// (the attributes, the extended attributes, the list itself), alone
+// and together, those that deny listing or searching a folder, and
+// those that change nothing of a measure, as the home folder's own
+// (deny delete).
+var (
+	fileACLs = []string{
+		"deny readattr", "deny readextattr", "deny readsecurity", "deny readattr,readextattr",
+		"deny readextattr,readsecurity", "deny readattr,readextattr,readsecurity", "deny delete",
+		"deny delete,writeattr", "allow read",
+	}
+	folderACLs = append(slices.Clone(fileACLs), "deny list", "deny search", "deny list,search",
+		"deny add_file,delete_child", "deny delete,file_inherit,directory_inherit")
+)
+
+// acl gives p an access control list of everyone: rule, by chmod +a.
+func (tr *genTree) acl(p, rule, kind string) {
+	out, err := exec.CommandContext(tr.t.Context(), "/bin/chmod", "+a", "everyone "+rule, p).CombinedOutput()
+	if err != nil {
+		require.True(tr.t, tr.small, "chmod +a %q %s: %v: %s", rule, p, err, out) // FAT has none
+
+		return
+	}
+
+	tr.listed = append(tr.listed, p)
+	tr.made[kind+": "+rule]++
+}
+
+// acls makes a folder of one file and one folder (with a file inside)
+// for every access control list there is, so that each tree meets
+// them all.
+func (tr *genTree) acls(dir string) {
+	base := filepath.Join(dir, "acl")
+	require.NoError(tr.t, os.Mkdir(base, 0o755))
+
+	for i, rule := range fileACLs {
+		p := filepath.Join(base, "f"+strconv.Itoa(i))
+		size := tr.size()
+
+		if tr.write(p, size) {
+			tr.built[p] = builtEntry{length: int64(size)}
+			tr.acl(p, rule, "file")
+		}
+	}
+
+	for i, rule := range folderACLs {
+		p := filepath.Join(base, "d"+strconv.Itoa(i))
+		require.NoError(tr.t, os.Mkdir(p, 0o755))
+
+		children := map[string]int64{}
+
+		for j := range 1 + i%3 {
+			size := tr.size()
+			if tr.write(filepath.Join(p, "inside-"+strconv.Itoa(j)), size) {
+				children["inside-"+strconv.Itoa(j)] = int64(size)
+			}
+		}
+
+		tr.built[p] = builtEntry{dir: true, children: children}
+		tr.acl(p, rule, "folder")
+	}
 }
 
 func newTree(t *testing.T, root string, seed uint64, cross bool) *genTree {
 	t.Helper()
 
-	tr := &genTree{t: t, r: rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)), root: root, cross: cross}
+	tr := &genTree{
+		t: t, r: rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)), root: root, cross: cross,
+		made: map[string]int{}, built: map[string]builtEntry{},
+	}
 	tr.outside = t.TempDir()
 
 	t.Cleanup(tr.undo)
@@ -323,6 +771,10 @@ func (tr *genTree) undo() {
 
 		for _, p := range slices.Backward(tr.closed) {
 			_ = os.Chmod(p, 0o755)
+		}
+
+		if len(tr.listed) > 0 {
+			_ = exec.CommandContext(context.Background(), "/bin/chmod", append([]string{"-N"}, tr.listed...)...).Run()
 		}
 	}
 }
@@ -450,6 +902,8 @@ func (tr *genTree) folder(dir string, depth int) {
 }
 
 // entry makes one entry of a folder, of some kind.
+//
+//nolint:cyclop // one case a kind
 func (tr *genTree) entry(dir string, i int) {
 	p := filepath.Join(dir, tr.name(i))
 
@@ -476,6 +930,10 @@ func (tr *genTree) entry(dir string, i int) {
 		tr.socket(p)
 	case k < 88:
 		tr.flagged(p)
+	case k < 90:
+		if tr.write(p, tr.size()) {
+			tr.acl(p, fileACLs[tr.r.IntN(len(fileACLs))], "file")
+		}
 	default:
 		if tr.write(p, tr.r.IntN(100)) {
 			tr.date(p)
@@ -571,6 +1029,16 @@ func (tr *genTree) fork(p string) {
 
 	_ = unix.Setxattr(p, "com.apple.ResourceFork", bytes.Repeat([]byte{7}, 1+tr.r.IntN(100000)), 0)
 	_ = unix.Setxattr(p, "org.example.large", bytes.Repeat([]byte{9}, 1+tr.r.IntN(10000)), 0)
+
+	// The marks macOS puts on what was downloaded, and on what an
+	// application wrote, which guard opening the file, not reading it.
+	if unix.Setxattr(p, "com.apple.quarantine", []byte("0081;676f6f64;Safari;"), 0) == nil {
+		tr.made["quarantined file"]++
+	}
+
+	if unix.Setxattr(p, "com.apple.provenance", []byte{1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0}, 0) == nil {
+		tr.made["file with a provenance"]++
+	}
 }
 
 // socket leaves a Unix socket in the folder.
@@ -627,6 +1095,8 @@ func (tr *genTree) special(dir string) {
 		}
 	case 5, 6:
 		tr.compressed(dir)
+	case 7:
+		tr.acl(dir, folderACLs[tr.r.IntN(len(folderACLs))], "folder")
 	}
 }
 
@@ -683,13 +1153,14 @@ func (tr *genTree) deep(dir string) {
 }
 
 // generated writes a tree of the seed into a new folder and returns it.
-func generated(t *testing.T, seed uint64, depth int, cross bool) string {
+func generated(t *testing.T, seed uint64, depth int, cross bool) (string, *genTree) {
 	t.Helper()
 
 	root := filepath.Join(t.TempDir(), "tree")
 	require.NoError(t, os.Mkdir(root, 0o755))
 
 	tr := newTree(t, root, seed, cross)
+	tr.acls(root)
 	tr.folder(root, depth)
 
 	if seed%3 == 0 {
@@ -705,7 +1176,7 @@ func generated(t *testing.T, seed uint64, depth int, cross bool) string {
 		}
 	}
 
-	return root
+	return root, tr
 }
 
 // TestTheBulkWalkGivesTheSameAnswers sweeps generated trees: each the
@@ -727,8 +1198,21 @@ func TestTheBulkWalkGivesTheSameAnswers(t *testing.T) {
 		cross := seed%2 == 1
 
 		t.Run(fmt.Sprintf("seed %d", seed), func(t *testing.T) {
-			res := sameAnswers(t, generated(t, seed, 4, cross), cross)
-			casesOf(res, seen)
+			root, tr := generated(t, seed, 4, cross)
+			legacy, denied := sameAnswers(t, root, cross, tr.built)
+			casesOf(legacy, root, seen)
+
+			for p := range denied {
+				if b, made := tr.built[p]; made && b.dir {
+					seen["a folder lstat is refused, measured"]++
+				} else {
+					seen["a file lstat is refused, measured"]++
+				}
+			}
+
+			for kind, n := range tr.made {
+				seen[kind] += n
+			}
 		})
 	}
 
@@ -741,14 +1225,26 @@ func TestTheBulkWalkGivesTheSameAnswers(t *testing.T) {
 		require.Positive(t, seen[c], c)
 	}
 
+	for _, rule := range fileACLs {
+		require.Positive(t, seen["file: "+rule], "a file with the access control list "+rule)
+	}
+
+	require.Positive(t, seen["quarantined file"])
+	require.Positive(t, seen["a file lstat is refused, measured"])
+	require.Positive(t, seen["a folder lstat is refused, measured"])
+
+	for _, rule := range folderACLs {
+		require.Positive(t, seen["folder: "+rule], "a folder with the access control list "+rule)
+	}
+
 	t.Logf("cases: %v", seen)
 }
 
 // casesOf counts the cases a measured tree holds.
-func casesOf(res *Result, seen map[string]int) {
-	var walk func(d *Dir, path string)
+func casesOf(root *node, path string, seen map[string]int) {
+	var walk func(d *node, path string)
 
-	walk = func(d *Dir, path string) {
+	walk = func(d *node, path string) {
 		count := func(c string, yes bool) {
 			if yes {
 				seen[c]++
@@ -762,7 +1258,7 @@ func casesOf(res *Result, seen map[string]int) {
 		count("empty folder", len(d.Files)+len(d.Dirs) == 0 && d.Flags&flagDenied == 0)
 		count("date before 1970", d.Modified < 0 || d.Born < 0)
 
-		for _, f := range namedFiles(d) {
+		for _, f := range d.Files {
 			count("unreadable entry", f.Flags&fileUnread != 0)
 			count("hard link counted elsewhere", f.Flags&fileShared != 0)
 			count("symbolic link", f.Kind == kindLink)
@@ -778,14 +1274,15 @@ func casesOf(res *Result, seen map[string]int) {
 		}
 	}
 
-	walk(res.Root, res.Path)
+	walk(root, path)
 }
 
 // The bulk listing describes each entry as Lstat does, field for
 // field, on every kind of entry a generated tree holds.
 func TestABulkListingDescribesEachEntryAsLstatDoes(t *testing.T) {
 	for seed := range uint64(4) {
-		listedAsLstat(t, generated(t, 100+seed, 3, true))
+		root, _ := generated(t, 100+seed, 3, true)
+		listedAsLstat(t, root)
 	}
 }
 
@@ -845,7 +1342,14 @@ func sameAsLstat(t *testing.T, dir string) (int, int) {
 
 		var want unix.Stat_t
 
-		require.NoError(t, unix.Fstatat(fd, string(name), &want, unix.AT_SYMLINK_NOFOLLOW))
+		// The admitted difference: an entry lstat is refused (by its
+		// access control list), which the listing describes.
+		err := unix.Fstatat(fd, string(name), &want, unix.AT_SYMLINK_NOFOLLOW)
+		if errors.Is(err, unix.EACCES) {
+			return
+		}
+
+		require.NoError(t, err)
 
 		where := filepath.Join(dir, string(name))
 		require.Equal(t, want.Dev, st.Dev, where)
@@ -885,7 +1389,7 @@ func sameAsLstat(t *testing.T, dir string) (int, int) {
 // ExFAT) give the same answers as the walk as it was.
 func TestOtherFilesystemsGiveTheSameAnswers(t *testing.T) {
 	dir := t.TempDir()
-	root := generated(t, 7, 2, true)
+	root, _ := generated(t, 7, 2, true)
 
 	if testing.Short() {
 		t.Skip("mounts disk images with hdiutil")
@@ -897,8 +1401,13 @@ func TestOtherFilesystemsGiveTheSameAnswers(t *testing.T) {
 		name := strings.NewReplacer(" ", "", "+", "P", "-", "").Replace(fs)
 		image := filepath.Join(dir, name)
 
-		out, err := exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "create", "-size", "200m", "-type", "SPARSE",
+		ctx, cancel := context.WithTimeout(t.Context(), hdiutilTimeout)
+		out, err := exec.CommandContext(ctx, "/usr/bin/hdiutil", "create", "-size", "200m", "-type", "SPARSE",
 			"-fs", fs, "-volname", name, image).CombinedOutput()
+
+		require.NoError(t, ctx.Err(), "hdiutil create took longer than %v", hdiutilTimeout)
+		cancel()
+
 		if err != nil {
 			t.Skipf("cannot create a disk image: %v: %s", err, out)
 		}
@@ -944,21 +1453,61 @@ func TestOtherFilesystemsGiveTheSameAnswers(t *testing.T) {
 // The folders of the system the walk meets when it measures the whole
 // disk: firmlinks of the data volume at the root, the volumes mounted
 // in /System/Volumes and /Volumes, the devices of /dev. Each folder is
-// listed once, both ways, and not walked: what is found there is not
-// recorded anywhere.
+// listed by name, in bulk, and by name again, and not walked: what is
+// found there is not recorded anywhere. These folders change on their
+// own (a terminal opened makes a device in /dev, a service a file in
+// /private/var): only the entries the same in both listings by name
+// are compared, and each must be in the listing in bulk, the same.
 func TestFoldersOfTheSystemAreListedAsLstatListsThem(t *testing.T) {
-	for _, dir := range []string{"/", "/System/Volumes", "/System/Volumes/Data", "/Volumes", "/dev", "/private/var"} {
+	for _, dir := range []string{
+		"/", "/System", "/System/Library", "/System/Volumes", "/System/Volumes/Data", "/Volumes", "/dev",
+		"/private/var", "/usr", "/usr/bin", "/Library",
+	} {
 		if _, err := os.Stat(dir); err != nil {
 			continue
 		}
 
-		bulk, byName := listOnce(t, dir, false), listOnce(t, dir, true)
+		before := nodeOf(listOnce(t, dir, true))
+		bulk := nodeOf(listOnce(t, dir, false))
+		after := nodeOf(listOnce(t, dir, true))
 
-		var diffs []string
+		stable := 0
 
-		compareDirs(&diffs, dir, byName, bulk)
-		require.Empty(t, diffs, dir)
+		for _, f := range before.Files {
+			if !slices.Contains(after.Files, f) {
+				continue
+			}
+
+			stable++
+
+			i := slices.IndexFunc(bulk.Files, func(b namedFile) bool { return b.Name == f.Name })
+			require.GreaterOrEqual(t, i, 0, "%s/%s: not in the listing in bulk", dir, f.Name)
+			require.Equal(t, f, bulk.Files[i], "%s/%s", dir, f.Name)
+		}
+
+		for _, d := range before.Dirs {
+			j := slices.IndexFunc(after.Dirs, func(a *node) bool { return a.Name == d.Name })
+			if j < 0 || !sameEntry(d, after.Dirs[j]) {
+				continue
+			}
+
+			stable++
+
+			i := slices.IndexFunc(bulk.Dirs, func(b *node) bool { return b.Name == d.Name })
+			require.GreaterOrEqual(t, i, 0, "%s/%s: not in the listing in bulk", dir, d.Name)
+			require.True(t, sameEntry(d, bulk.Dirs[i]), "%s/%s: %+v, in bulk %+v", dir, d.Name, d, bulk.Dirs[i])
+		}
+
+		require.Positive(t, stable, dir)
 	}
+}
+
+// sameEntry compares what a listing says of a folder in it: its own
+// values, not what is below.
+func sameEntry(a, b *node) bool {
+	return a.Name == b.Name && a.Size == b.Size && a.Items == b.Items && a.Unread == b.Unread &&
+		a.Born == b.Born && a.Modified == b.Modified && a.Dev == b.Dev && a.Ino == b.Ino &&
+		a.Flags == b.Flags && a.Note == b.Note
 }
 
 // listOnce lists one folder as the walk does, without going down.
@@ -981,7 +1530,7 @@ func listOnce(t *testing.T, path string, byName bool) *Dir {
 
 	w := &walker{
 		ctx: t.Context(), dev: res.dev, links: res.links, aliases: res.aliases, progress: &Progress{},
-		bulk: !byName, read: readBulk,
+		bulk: !byName, read: readBulk, counts: res,
 	}
 	w.listers.New = func() any { return &lister{} }
 
@@ -1029,3 +1578,46 @@ func TestAFolderChangingDuringTheWalk(t *testing.T) {
 // pathMax is the longest path the system resolves, MAXPATHLEN of
 // <sys/param.h>, its terminating NUL included.
 const pathMax = 1024
+
+// A volume mounted with other options than the system's own: read only,
+// and with the owners of its files ignored (as an external disk often
+// is), measured on its own and inside a tree.
+func TestAVolumeMountedOtherwiseGivesTheSameAnswers(t *testing.T) {
+	if testing.Short() {
+		t.Skip("mounts a disk image with hdiutil")
+	}
+
+	dir := t.TempDir()
+	image := filepath.Join(dir, "options")
+
+	ctx, cancel := context.WithTimeout(t.Context(), hdiutilTimeout)
+	out, err := exec.CommandContext(ctx, "/usr/bin/hdiutil", "create", "-size", "200m", "-type", "SPARSE",
+		"-fs", "APFS", "-volname", "options", image).CombinedOutput()
+
+	require.NoError(t, ctx.Err(), "hdiutil create took longer than %v", hdiutilTimeout)
+	cancel()
+
+	if err != nil {
+		t.Skipf("cannot create a disk image: %v: %s", err, out)
+	}
+
+	root, _ := generated(t, 11, 1, true)
+	mount := filepath.Join(root, "mounted")
+
+	// Filled while it can be written, then mounted again read only.
+	detach := volAttach(t, image+".sparseimage", mount)
+	tr := newTree(t, mount, 11, true)
+	tr.small = true
+	tr.acls(mount)
+	tr.folder(mount, 2)
+	detach()
+
+	volAttach(t, image+".sparseimage", mount, "-readonly", "-owners", "off")
+
+	res, err := Scan(t.Context(), mount, nil, fixedNow)
+	require.NoError(t, err)
+	require.Positive(t, res.Root.Items)
+
+	sameAnswers(t, mount, true)
+	sameAnswers(t, root, true)
+}

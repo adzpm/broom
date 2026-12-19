@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/ui"
@@ -111,23 +112,16 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 	// macOS is asked about the volume while the place is measured, as
 	// the view does: its programs take a while to start, most of all
 	// from a cold disk, and nothing of the measure depends on them.
-	vol, volErr := VolumeOf(path)
-	known := volErr == nil
-	space := make(chan Space, 1)
-
-	if known {
-		go func() { space <- Inspect(ctx, e, vol) }()
-	} else {
-		space <- Space{}
-	}
+	vol, known, answer := askAbout(ctx, e, path)
 
 	res, err := Scan(ctx, path, nil, e.Now)
+
+	sp := answer(err != nil)
 	if err != nil {
 		return err
 	}
 
 	depth := max(opts.Depth, 0)
-	sp := <-space
 
 	if opts.JSON {
 		return reportJSONTo(out, res, depth, vol, known, sp)
@@ -160,6 +154,35 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 	}
 
 	return nil
+}
+
+// askAbout asks macOS about the volume of path, if it can be read, in
+// a goroutine of its own. answer waits for what macOS said; called off,
+// it ends the question first. Either way no program of it outlives the
+// call of answer.
+func askAbout(ctx context.Context, e env.Env, path string) (Volume, bool, func(callOff bool) Space) {
+	vol, err := VolumeOf(path)
+	if err != nil {
+		return vol, false, func(bool) Space { return Space{} }
+	}
+
+	asking, cancel := context.WithCancel(ctx)
+	space := make(chan Space, 1)
+	inspect := Inspect
+
+	go func() { space <- inspect(asking, e, vol) }()
+
+	return vol, true, func(callOff bool) Space {
+		if callOff {
+			cancel()
+		}
+
+		sp := <-space
+
+		cancel()
+
+		return sp
+	}
 }
 
 func reportJSONTo(out io.Writer, res *Result, depth int, vol Volume, known bool, sp Space) error {
@@ -355,6 +378,8 @@ func percent(size, total int64) string {
 }
 
 // entry builds the JSON of a folder down to depth levels below it.
+//
+//nolint:dupl,nolintlint // walk_legacy_darwin_test.go keeps it as it was (macOS only), to compare
 func entry(path string, d *Dir, depth int) entryJSON {
 	out := entryJSON{
 		Name: filepath.Base(path), Path: path, Type: "dir", Size: d.Size, Items: d.Items,
