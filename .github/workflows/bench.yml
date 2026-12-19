@@ -26,7 +26,7 @@ on:
     inputs:
       broom_version:
         description: "The release of broom the tap must install (any: whatever it installs)"
-        default: "0.2.0"
+        default: "0.2.1"
       runner:
         description: "Runner image label"
         default: macos-26
