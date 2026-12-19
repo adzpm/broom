@@ -526,8 +526,11 @@ the file of the freshness check, and Mole's cache folder, emptied before a
 cold run. Workflow inputs: `broom_version`, `mole_version`, the numbers
 of rounds, `quick` (two rounds of everything, to check the script; not
 results), `main_build` (also time broom built from the commit, labelled
-`broom-main`) and `mole_script` (also measure a release of Mole installed
-by its own install script, labelled, for when Homebrew lags behind).
+`broom-main`), `mole_script` (also measure a release of Mole installed
+by its own install script, labelled, for when Homebrew lags behind) and
+`pairs` (time only the pairs named, `diskusage` for instance, with their
+memory; what each finds and the start-up are measured only in a run of
+every pair).
 
 ### How the numbers are summed up
 

@@ -331,6 +331,14 @@ rounds() {
 MAIN=""
 [ -z "$BROOM_MAIN" ] || MAIN=broom-main
 
+# BENCH_PAIRS: only these pairs (of junk, artifacts, diskusage), for a
+# shorter run; what each finds and the start-up are measured only when
+# every pair is.
+PAIRS=${BENCH_PAIRS:-junk artifacts diskusage}
+want() { case " $PAIRS " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
+ALL=""
+[ -n "${BENCH_PAIRS:-}" ] || ALL=1
+
 # keep <file> <command...>, into $F: the output, and how long it took.
 keep() {
 	local file=$1 t0
@@ -367,6 +375,7 @@ if [ -z "${BENCH_SCRIPT_ONLY:-}" ]; then
 
 # --- what each finds -------------------------------------------------------
 
+if [ -n "$ALL" ]; then
 say "what each finds, one run each"
 F=$OUT/findings
 mkdir -p "$F"
@@ -421,18 +430,24 @@ say "measuring what each found against the manifest"
 	"Mole installer=mole-installer:$F/mole-installer.txt" \
 	"broom duplicates=broom-json:$F/broom-dupes.json" ||
 	echo "::warning title=bench::the coverage could not be measured"
+fi
 
 # --- the timings --------------------------------------------------------------
 
-rounds artifacts cold "$ROUNDS_COLD" broom mole
-rounds artifacts warm "$ROUNDS_WARM" broom mole broom-home $MAIN
-rounds diskusage cold "$ROUNDS_COLD" broom mole
-rounds diskusage walk "$ROUNDS_WARM" broom mole $MAIN
-rounds diskusage warm "$ROUNDS_WARM" broom mole
+if want artifacts; then
+	rounds artifacts cold "$ROUNDS_COLD" broom mole
+	rounds artifacts warm "$ROUNDS_WARM" broom mole broom-home $MAIN
+fi
+if want diskusage; then
+	rounds diskusage cold "$ROUNDS_COLD" broom mole $MAIN
+	rounds diskusage walk "$ROUNDS_WARM" broom mole $MAIN
+	rounds diskusage warm "$ROUNDS_WARM" broom mole $MAIN
+fi
 
 # Freshness: after the warm rounds, a file of 1 GB appears three folders deep
 # in ~/Documents; what each says ~/Documents holds now, with Mole's cache as
 # the warm rounds left it.
+if want diskusage; then
 say "freshness: a file added deep in ~/Documents"
 {
 	printf 'step\tbroom_documents_bytes\tmole_documents_bytes\n'
@@ -447,10 +462,13 @@ say "freshness: a file added deep in ~/Documents"
 } >"$OUT/freshness.tsv"
 echo "the file: $FRESH" >>"$OUT/freshness.tsv"
 cat "$OUT/freshness.tsv"
+fi
 
-rounds junk cold "$ROUNDS_JUNK_COLD" broom mole
-rounds junk warm "$ROUNDS_JUNK_WARM" broom mole $MAIN
-rounds junk sudo "$ROUNDS_SUDO" broom mole-sudo
+if want junk; then
+	rounds junk cold "$ROUNDS_JUNK_COLD" broom mole
+	rounds junk warm "$ROUNDS_JUNK_WARM" broom mole $MAIN
+	rounds junk sudo "$ROUNDS_SUDO" broom mole-sudo
+fi
 
 # --- memory -------------------------------------------------------------------
 #
@@ -480,9 +498,11 @@ peak() { # peak <file> <command...>: prints wall seconds, largest process MB, gr
 	printf 'pair\ttool\twall_s\tlargest_process_mb\tall_processes_mb\n'
 	rep=1
 	while [ "$rep" -le "$REPS_MEMORY" ]; do
-		for pt in junk/broom junk/mole artifacts/broom artifacts/mole diskusage/broom diskusage/mole; do
+		for pt in junk/broom junk/mole artifacts/broom artifacts/mole diskusage/broom diskusage/mole \
+			${MAIN:+diskusage/broom-main}; do
 			pair=${pt%/*}
 			tool=${pt#*/}
+			want "$pair" || continue
 			prepare walk "$tool"
 			# shellcheck disable=SC2046
 			printf '%s\t%s\t%s\n' "$pair" "$tool" "$(peak "$WORK/time.txt" $(cmd "$pair" "$tool"))"
@@ -499,6 +519,7 @@ cat "$OUT/memory.tsv"
 # first full screen: broom's home screen down to its last row, Mole's menu
 # down to its last entry. Polled; the resolution is the time a poll takes.
 
+if [ -n "$ALL" ]; then
 say "start-up"
 SOCK=$WORK/tty.sock
 first_screen() { # first_screen <marker> <command...>
@@ -542,6 +563,7 @@ first_screen() { # first_screen <marker> <command...>
 	done
 } >"$OUT/startup.tsv"
 cat "$OUT/startup.tsv"
+fi
 
 fi # BENCH_SCRIPT_ONLY
 
