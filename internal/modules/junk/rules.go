@@ -218,7 +218,7 @@ func (b *builder) system() {
 	// working files of running programs.
 	caches.skip = []string{"pypoetry", "deno", "ms-playwright", "Cypress", "TemporaryItems"}
 	caches.tagged = true
-	caches.keep = keepByName(slices.Concat(keptCaches, keptApps))
+	caches.keep = keepByName(slices.Concat(keptCaches, keptAppCaches()))
 	b.add(caches, b.at("Library/Caches", "*"))
 
 	b.electron()

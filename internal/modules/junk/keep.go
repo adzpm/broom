@@ -60,53 +60,112 @@ var keptCaches = []kept{
 }
 
 // Applications whose caches are held back out of caution, not for a
-// known loss: their makers do not document what they keep in
-// ~/Library/Caches, and they are password managers, VPN and proxy
-// clients, tools that run containers or virtual machines, and
-// launchers, whose failure would cost more than the little space their
-// caches take. Other cleaners keep them out the same way: Mole, in
-// should_protect_data and DATA_PROTECTED_BUNDLES
-// (lib/core/app_protection*.sh), without a more specific reason. The
-// identifiers are those the applications' bundles carry, from public
-// sources (docs/RULES.md lists them).
+// known loss: their makers do not document what they keep in their
+// caches, and they are password managers, VPN and proxy clients, tools
+// that run containers or virtual machines, and launchers, whose failure
+// would cost more than the little space their caches take. Other
+// cleaners keep them out the same way: Mole, in should_protect_data and
+// DATA_PROTECTED_BUNDLES (lib/core/app_protection*.sh), without a more
+// specific reason. The reason does not depend on where a cache is: one
+// table, keptApps, holds both what the rule over ~/Library/Caches looks
+// for (the bundle identifier) and what the rule over the caches of
+// Electron applications looks for (the data folder). The identifiers
+// and folders come from public sources (docs/RULES.md lists them).
 const noteUnvouched = "Its maker does not document what it keeps here, so broom holds it back out of " +
 	"caution, as other cleaners do; no loss is known. " + noteNotSelected
 
+// noteChromiumUnvouched ends the note of a cache of such an application
+// that the rule over Electron caches finds: what it is, Chromium
+// documents, and it is held back all the same.
+const noteChromiumUnvouched = "These are Chromium's documented caches, which it makes again; broom holds " +
+	"them back out of caution, as it does this application's other caches, not for a known loss. " +
+	noteNotSelected
+
+// The kinds of applications held back, each a sentence of the note.
 const (
-	notePasswords = "It belongs to a password manager or an authenticator. " + noteUnvouched
-	noteNetwork   = "It belongs to a VPN or proxy client. " + noteUnvouched
-	noteMachines  = "It belongs to a tool that runs containers or virtual machines. " + noteUnvouched
-	noteLauncher  = "It belongs to a launcher. " + noteUnvouched
+	kindPasswords = "It belongs to a password manager or an authenticator."
+	kindNetwork   = "It belongs to a VPN or proxy client."
+	kindMachines  = "It belongs to a tool that runs containers or virtual machines."
+	kindLauncher  = "It belongs to a launcher."
 )
 
-// keptApps are the caches of those applications, by bundle identifier.
-var keptApps = []kept{
-	{"com.1password.*", notePasswords}, {"com.agilebits.*", notePasswords},
-	{"com.lastpass.*", notePasswords}, {"com.dashlane.*", notePasswords},
-	{"com.bitwarden.*", notePasswords}, {"org.keepassxc.*", notePasswords},
-	{"com.authy.*", notePasswords}, {"com.yubico.*", notePasswords},
-	{"me.proton.pass.*", notePasswords}, {"com.nordsec.nordpass*", notePasswords},
-	{"in.sinew.Enpass*", notePasswords}, {"com.keepersecurity.*", notePasswords},
-	{"com.hicknhacksoftware.MacPass", notePasswords},
+// keptApp is an application held back out of caution: the pattern of
+// its bundle identifier, which names its folder in ~/Library/Caches;
+// its kind; and, for one built on Electron, the name of its data folder
+// in ~/Library/Application Support, where Chromium keeps its caches
+// (app.getPath("userData"), from the product's name). A data folder is
+// matched whole, ignoring the letter case only.
+type keptApp struct {
+	id      string
+	kind    string
+	folders []string
+}
 
-	{"*tailscale*", noteNetwork}, {"*wireguard*", noteNetwork}, {"*zerotier*", noteNetwork},
-	{"*1dot1dot1dot1*", noteNetwork}, {"*nordvpn*", noteNetwork}, {"*expressvpn*", noteNetwork},
-	{"*protonvpn*", noteNetwork}, {"*surfshark*", noteNetwork}, {"*windscribe*", noteNetwork},
-	{"*mullvad*", noteNetwork}, {"*privateinternetaccess*", noteNetwork}, {"*openvpn*", noteNetwork},
-	{"org.amnezia.*", noteNetwork}, {"com.nssurge.*", noteNetwork}, {"com.clash.*", noteNetwork},
-	{"com.west2online.ClashX*", noteNetwork}, {"*clash-verge*", noteNetwork}, {"*v2ray*", noteNetwork},
-	{"*sing-box*", noteNetwork}, {"com.qiuyuzhou.*", noteNetwork},
-	{"net.tunnelblick.*", noteNetwork}, {"com.viscosityvpn.*", noteNetwork},
-	{"com.cisco.secureclient.*", noteNetwork}, {"com.paloaltonetworks.GlobalProtect*", noteNetwork},
+func keptPassword(id string, folders ...string) keptApp { return keptApp{id, kindPasswords, folders} }
+func keptNetwork(id string, folders ...string) keptApp  { return keptApp{id, kindNetwork, folders} }
+func keptMachines(id string, folders ...string) keptApp { return keptApp{id, kindMachines, folders} }
+func keptLauncher(id string) keptApp                    { return keptApp{id: id, kind: kindLauncher} }
 
-	{"com.docker.*", noteMachines}, {"dev.orbstack.*", noteMachines}, {"dev.kdrag0n.MacVirt", noteMachines},
-	{"com.utmapp.*", noteMachines}, {"com.vmware.fusion", noteMachines}, {"com.parallels.*", noteMachines},
-	{"org.virtualbox.*", noteMachines}, {"io.rancherdesktop.*", noteMachines},
-	{"io.podmandesktop.*", noteMachines}, {"codes.rambo.VirtualBuddy", noteMachines},
+// keptApps are those applications. Where one is built on Electron, its
+// data folder is given beside its identifier.
+var keptApps = []keptApp{
+	keptPassword("com.1password.*"), keptPassword("com.agilebits.*"),
+	keptPassword("com.lastpass.*"), keptPassword("com.dashlane.*"),
+	keptPassword("com.bitwarden.*", "Bitwarden"), keptPassword("org.keepassxc.*"),
+	keptPassword("com.authy.*"), keptPassword("com.yubico.*"),
+	keptPassword("me.proton.pass.*", "Proton Pass"), keptPassword("com.nordsec.nordpass*", "NordPass"),
+	keptPassword("in.sinew.Enpass*"), keptPassword("com.keepersecurity.*", "Keeper Password Manager"),
+	keptPassword("com.hicknhacksoftware.MacPass"),
+	keptPassword("net.antelle.keeweb", "KeeWeb"), keptPassword("pw.buttercup.desktop", "Buttercup"),
 
-	{"com.raycast.*", noteLauncher}, {"com.raycast-x.*", noteLauncher},
-	{"com.runningwithcrayons.Alfred*", noteLauncher}, {"com.blacktree.Quicksilver", noteLauncher},
-	{"at.obdev.LaunchBar", noteLauncher},
+	keptNetwork("*tailscale*"), keptNetwork("*wireguard*"), keptNetwork("*zerotier*"),
+	keptNetwork("*1dot1dot1dot1*"), keptNetwork("*nordvpn*"), keptNetwork("*expressvpn*"),
+	keptNetwork("*protonvpn*"), keptNetwork("*surfshark*"), keptNetwork("*windscribe*"),
+	keptNetwork("*mullvad*", "Mullvad VPN"), keptNetwork("*privateinternetaccess*"),
+	keptNetwork("*openvpn*", "OpenVPN Connect"),
+	keptNetwork("org.amnezia.*"), keptNetwork("com.nssurge.*"), keptNetwork("com.clash.*"),
+	keptNetwork("com.west2online.ClashX*"), keptNetwork("*clash-verge*"), keptNetwork("*v2ray*"),
+	keptNetwork("*sing-box*"), keptNetwork("com.qiuyuzhou.*"),
+	keptNetwork("net.tunnelblick.*"), keptNetwork("com.viscosityvpn.*"),
+	keptNetwork("com.cisco.secureclient.*"), keptNetwork("com.paloaltonetworks.GlobalProtect*"),
+	keptNetwork("party.mihomo.*", "mihomo-party"), keptNetwork("net.ivpn.*", "IVPN"),
+	// Packaged with @electron/packager and no appBundleId, so its bundle
+	// identifier is packager's default for the name Pritunl.
+	keptNetwork("com.electron.pritunl", "pritunl"),
+
+	keptMachines("com.docker.*", "Docker Desktop"), keptMachines("dev.orbstack.*"), keptMachines("dev.kdrag0n.MacVirt"),
+	keptMachines("com.utmapp.*"), keptMachines("com.vmware.fusion"), keptMachines("com.parallels.*"),
+	keptMachines("org.virtualbox.*"), keptMachines("io.rancherdesktop.*", "Rancher Desktop"),
+	keptMachines("io.podmandesktop.*", "Podman Desktop"), keptMachines("codes.rambo.VirtualBuddy"),
+
+	keptLauncher("com.raycast.*"), keptLauncher("com.raycast-x.*"),
+	keptLauncher("com.runningwithcrayons.Alfred*"), keptLauncher("com.blacktree.Quicksilver"),
+	keptLauncher("at.obdev.LaunchBar"),
+}
+
+// keptAppCaches are keptApps as the rule over ~/Library/Caches looks
+// for them, by bundle identifier.
+func keptAppCaches() []kept {
+	out := make([]kept, 0, len(keptApps))
+	for _, a := range keptApps {
+		out = append(out, kept{a.id, a.kind + " " + noteUnvouched})
+	}
+
+	return out
+}
+
+// keptAppFolder returns the note for the data folder of an application
+// of keptApps built on Electron, by its whole name, or "".
+func keptAppFolder(folder string) string {
+	for _, a := range keptApps {
+		for _, f := range a.folders {
+			if strings.EqualFold(f, folder) {
+				return a.kind + " " + noteChromiumUnvouched
+			}
+		}
+	}
+
+	return ""
 }
 
 // keptNote returns the note of the first of the folders whose name

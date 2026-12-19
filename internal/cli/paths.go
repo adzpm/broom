@@ -95,6 +95,9 @@ func notByPathReason(f core.Finding, rule core.Rule) string {
 		return i18n.T("cli.paths.unreadable")
 	case f.Stays != "":
 		return i18n.T("cli.paths.stays", "why", i18n.Text(f.Stays))
+	case heldBack(f, rule):
+		// Held back by the scan: --rule does not take it either.
+		return i18n.T("cli.paths.held_back")
 	default:
 		return i18n.T("cli.paths.by_rule", "rule", f.RuleID)
 	}

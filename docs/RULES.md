@@ -166,7 +166,7 @@ you check it in the interface.
 | `user-caches` | `org.R-project.R` | Files of R packages, and the global package cache of renv, which the library of every renv project links to: removed, those projects break until renv installs each package again, downloading or compiling it. | renv's default cache path on macOS, [R/paths.R](https://github.com/rstudio/renv/blob/main/R/paths.R); "renv will just add a link from the project library to the global cache", [Introduction to renv](https://rstudio.github.io/renv/articles/renv.html) |
 | `user-caches` | `com.spotify.client` | Music and podcasts downloaded to play offline can be kept with Spotify's cache: removed, they have to be downloaded again. | Spotify asks to "turn off any cache clearing" apps when downloads fail, [Listen offline](https://support.spotify.com/us/article/listen-offline/) |
 | `user-caches` | `org.Zellij-Contributors.Zellij` | The sessions Zellij can bring back after they ended, and the permissions given to its plugins (`permissions.kdl`). | `ZELLIJ_CACHE_DIR`, `ZELLIJ_SESSION_INFO_CACHE_DIR`, `ZELLIJ_PLUGIN_PERMISSIONS_CACHE`, [zellij-utils/src/consts.rs](https://github.com/zellij-org/zellij/blob/main/zellij-utils/src/consts.rs) |
-| `user-caches` | caches of password managers and authenticators (1Password, Bitwarden, LastPass, Dashlane, KeePassXC, Proton Pass, NordPass, Enpass, Keeper, MacPass, Authy, Yubico), VPN and proxy clients (Tailscale, WireGuard, ZeroTier, Cloudflare WARP, NordVPN, ExpressVPN, Proton VPN, Surfshark, Windscribe, Mullvad, Private Internet Access, OpenVPN, Tunnelblick, Viscosity, Cisco Secure Client, GlobalProtect, Amnezia, Surge, Clash, V2Ray, sing-box, ShadowsocksX), tools that run containers or virtual machines (Docker, OrbStack, Rancher Desktop, Podman Desktop, UTM, VirtualBuddy, Parallels, VMware Fusion, VirtualBox) and launchers (Raycast, Alfred, LaunchBar, Quicksilver) | **Held back out of caution, not for a known loss.** Their makers do not document what they keep in `~/Library/Caches`, and a mistake with any of them (a password manager, the network connection, a virtual machine) would cost more than the little space their caches take; other cleaners keep them out the same way. The patterns are `keptApps` in `internal/modules/junk/keep.go`. | The practice: Mole, [app_protection.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection.sh) (`should_protect_data`) and [app_protection_data.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) (`DATA_PROTECTED_BUNDLES`). The identifiers the list adds to Mole's: the `zap` and `quit` stanzas of their Homebrew casks, which name the applications' own bundles and cache folders ([proton-pass](https://formulae.brew.sh/cask/proton-pass), [nordpass](https://formulae.brew.sh/cask/nordpass), [enpass](https://formulae.brew.sh/cask/enpass), [keeper-password-manager](https://formulae.brew.sh/cask/keeper-password-manager), [macpass](https://formulae.brew.sh/cask/macpass), [tunnelblick](https://formulae.brew.sh/cask/tunnelblick), [viscosity](https://formulae.brew.sh/cask/viscosity), [rancher](https://formulae.brew.sh/cask/rancher), [podman-desktop](https://formulae.brew.sh/cask/podman-desktop), [virtualbuddy](https://formulae.brew.sh/cask/virtualbuddy), [launchbar](https://formulae.brew.sh/cask/launchbar)); Cisco Secure Client's `com.cisco.secureclient.gui` in [Cisco's own code](https://github.com/cisco-ai-defense/defenseclaw/blob/8142d1cee0b7fde99797c3f5519d8f7c55c7f684/internal/config/managed.go); GlobalProtect's `com.paloaltonetworks.GlobalProtect.client` in [Microsoft's Intune profile for it](https://github.com/microsoft/shell-intune-samples/blob/a4f5eeaefe395fb36c70ea41823dabac94fa4db2/macOS/Custom%20Profiles/GlobalProtect/GlobalProtect%20Enforcer/GlobalProtectEnforcer.mobileconfig) |
+| `user-caches`, `electron-caches` | the caches of password managers, VPN and proxy clients, tools that run containers or virtual machines, and launchers | **Held back out of caution, not for a known loss**: see [Held back out of caution](#held-back-out-of-caution). | |
 | `xcode-device-support` | the two newest folders of each `* DeviceSupport` | The symbols of the system a connected device ran last, which Xcode copies again from the device at its next connection, in minutes. Older versions are selected as before. Newest is the folder that changed last (Xcode makes it when it copies); of folders of the same time, the one of the higher system version, compared as versions (10.2 after 9.3). A DeviceSupport folder that cannot be read keeps every version. | Mole keeps the two newest too (`clean_xcode_device_support`, [dev.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/dev.sh#L2841-L2844)) |
 | `cargo-registry-cache` | the folders of `~/.cargo/registry/cache` | The crate archives Cargo downloaded. Without one, Cargo downloads the crate again, even when its sources are still unpacked, and builds fail offline. The unpacked sources in `~/.cargo/registry/src` stay selected: a crate whose sources are gone is unpacked again from its archive, without a download. Cargo 1.88 and later remove what goes unused themselves. | `download`, [registry/download.rs](https://github.com/rust-lang/cargo/blob/8bb896a712175641ccf8fe9d10791d092b39b883/src/sources/registry/download.rs#L25-L82) (an archive that is there is ready, any other is downloaded); `unpack_package`, [registry/mod.rs](https://github.com/rust-lang/cargo/blob/8bb896a712175641ccf8fe9d10791d092b39b883/src/sources/registry/mod.rs#L556-L600) (sources marked `.cargo-ok` are used, others are unpacked from the archive) |
 | `gradle-cache` | `modules-*` | Gradle's dependency cache: what it downloaded, which every build reads from there. Removed, the next build of each project downloads it all again, and fails offline. Gradle removes what goes unused for 30 days itself. Everything else in `~/.gradle/caches` Gradle makes itself, and stays selected. | [Gradle-managed directories](https://docs.gradle.org/current/userguide/directory_layout.html): `modules-2` holds "downloaded module dependencies"; version caches "are recreated on first use", the build cache and transforms are made locally |
@@ -182,6 +182,123 @@ the existence of cache files"). The folders of the table are those known
 to break that rule. The others are taken on trust: an application that
 keeps something it cannot make again in its cache folder, and is not in
 the table, loses it.
+
+
+### Held back out of caution
+
+The caches of four kinds of applications are listed and not selected,
+wherever they are: password managers and authenticators, VPN and proxy
+clients, tools that run containers or virtual machines, and launchers.
+Not for a known loss: their makers do not document what they keep in
+their caches, and a mistake with any of them (a password manager, the
+network connection, a virtual machine) would cost more than the little
+space the caches take.
+
+In `~/Library/Caches` other cleaners keep them out the same way: Mole
+matches these applications by bundle identifier, in
+`should_protect_data` and `DATA_PROTECTED_BUNDLES`
+([app_protection.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection.sh),
+[app_protection_data.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh)).
+The Chromium caches in their data folders are another matter: Mole's
+generic pass over `~/Library/Application Support`,
+`clean_application_support_logs`
+([user.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/user.sh#L2969-L3060)),
+takes `Code Cache`, `GPUCache` and the others of every folder whose name
+its lists do not match. Of the data folders below its lists match only
+`OpenVPN Connect`, `Mullvad VPN` and `mihomo-party`, and Mole takes
+mihomo-party's caches all the same, in a step of its own that names them
+([app_caches.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/app_caches.sh#L2299-L2308)).
+Holding those caches back is
+broom's own caution, for the same reason and to treat each application's
+caches alike, not the practice of other cleaners.
+
+One table, `keptApps` in `internal/modules/junk/keep.go`, serves two
+rules, so that they cannot disagree:
+
+- `user-caches` holds back a folder of `~/Library/Caches` named like the
+  application's bundle identifier (the pattern below, matched whole,
+  ignoring the letter case);
+- `electron-caches` holds back the Chromium caches (`Cache/Cache_Data`,
+  `Code Cache`, `GPUCache` and the others of
+  [Caches in Application Support](#caches-in-application-support)) in the
+  data folder of an application of the table that is built on Electron,
+  and in its partitions. These are Chromium's documented caches, which
+  it makes again, and the note says so: they are held back for the same
+  caution, not because they hold anything else. The application is
+  known by the name of its data folder alone, matched whole (ignoring
+  the letter case): `Docker` or `Docker Desktop Helper` is not `Docker
+  Desktop`. A data folder carries no bundle identifier that the rule
+  could read while the application is closed, so the name comes from
+  the application's own source where it is public (its Electron
+  `productName`, which names `app.getPath("userData")`), and otherwise
+  from the `zap` stanza of its Homebrew cask, which names the folders
+  the application leaves.
+
+An application not built on Electron has no data folder in the table.
+One built on Electron whose data folder is not named by a public source,
+or that keeps it deeper than one level (as Rancher Desktop does now) or
+outside Application Support, is not held back there: the rule does not
+know the folder, or does not look into those places.
+
+| Kind | Application | Bundle identifier (`user-caches`) | Its source | Data folder (`electron-caches`) | Its source |
+|---|---|---|---|---|---|
+| Password managers and authenticators | 1Password | `com.1password.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — | 1Password 8 keeps its data, and so its Chromium caches, in its group container, `~/Library/Group Containers/2BUA8C4S2C.com.1password` ([1Password's SSH agent docs](https://developer.1password.com/docs/ssh/get-started/) use that container; a 1Password founder's [opbookmarks](https://github.com/dteare/opbookmarks/blob/5f17b64f8f050ccacc0b01386dc08ff544c5ff48/src/main.rs#L79) reads its `Library/Application Support/1Password/Data`), where the rule does not look: there is nothing to hold back |
+| Password managers and authenticators | 1Password 7 | `com.agilebits.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Password managers and authenticators | LastPass | `com.lastpass.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Password managers and authenticators | Dashlane | `com.dashlane.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Password managers and authenticators | Bitwarden | `com.bitwarden.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh); the bundle: `com.bitwarden.desktop`, [cask bitwarden](https://formulae.brew.sh/cask/bitwarden) `quit` | `Bitwarden` | `productName`, [electron-builder.json](https://github.com/bitwarden/clients/blob/f16227fe3714f06768fb207ef7f40ba87412cb35/apps/desktop/electron-builder.json#L6) |
+| Password managers and authenticators | KeePassXC | `org.keepassxc.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Password managers and authenticators | Authy | `com.authy.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Password managers and authenticators | Yubico Authenticator | `com.yubico.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Password managers and authenticators | Proton Pass | `me.proton.pass.*` | [cask proton-pass](https://formulae.brew.sh/cask/proton-pass); the bundle: `me.proton.pass.electron`, the cask's `zap` | `Proton Pass` | `productName`, [package.json](https://github.com/ProtonMail/WebClients/blob/c11609448d30d8e414ec61d45c1ebfec99d2703e/applications/pass-desktop/package.json#L94) |
+| Password managers and authenticators | NordPass | `com.nordsec.nordpass*` | [cask nordpass](https://formulae.brew.sh/cask/nordpass); the bundle: `com.nordsec.nordpass`, the cask's `quit` | `NordPass` | [cask nordpass](https://formulae.brew.sh/cask/nordpass) `zap` (closed source) |
+| Password managers and authenticators | Enpass | `in.sinew.Enpass*` | [cask enpass](https://formulae.brew.sh/cask/enpass) | — |  |
+| Password managers and authenticators | Keeper | `com.keepersecurity.*` | [cask keeper-password-manager](https://formulae.brew.sh/cask/keeper-password-manager); the bundle: `com.keepersecurity.passwordmanager`, the cask's `zap` | `Keeper Password Manager` | [cask keeper-password-manager](https://formulae.brew.sh/cask/keeper-password-manager) `zap` (closed source) |
+| Password managers and authenticators | MacPass | `com.hicknhacksoftware.MacPass` | [cask macpass](https://formulae.brew.sh/cask/macpass) | — |  |
+| Password managers and authenticators | KeeWeb | `net.antelle.keeweb` | `appBundleId`, [Gruntfile.js](https://github.com/keeweb/keeweb/blob/ad7891de92cf666400a6b4c859eeb731b0f68761/Gruntfile.js#L398) | `KeeWeb` | `name`, [desktop/package.json](https://github.com/keeweb/keeweb/blob/ad7891de92cf666400a6b4c859eeb731b0f68761/desktop/package.json#L2); [cask keeweb](https://formulae.brew.sh/cask/keeweb) `zap` |
+| Password managers and authenticators | Buttercup | `pw.buttercup.desktop` | `appId`, [package.json](https://github.com/buttercup/buttercup-desktop/blob/cb98fe711b555fb1b0e3f7ffdc3a85cd844d7307/package.json#L68) | `Buttercup` | `name`, [package.json](https://github.com/buttercup/buttercup-desktop/blob/cb98fe711b555fb1b0e3f7ffdc3a85cd844d7307/package.json#L2); [cask buttercup](https://formulae.brew.sh/cask/buttercup) `zap` |
+| VPN and proxy clients | Tailscale | `*tailscale*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | WireGuard | `*wireguard*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | ZeroTier | `*zerotier*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | Cloudflare WARP | `*1dot1dot1dot1*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | NordVPN | `*nordvpn*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | ExpressVPN | `*expressvpn*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | Proton VPN | `*protonvpn*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | Surfshark | `*surfshark*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | Windscribe | `*windscribe*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | Mullvad VPN | `*mullvad*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh); the bundle: `net.mullvad.vpn`, [cask mullvad-vpn](https://formulae.brew.sh/cask/mullvad-vpn) `quit` | `Mullvad VPN` | `productName`, [package.json](https://github.com/mullvad/mullvadvpn-app/blob/08618b4407b05afb4e7dc5bf6361171505aef56d/desktop/packages/mullvad-vpn/package.json#L4) |
+| VPN and proxy clients | Private Internet Access | `*privateinternetaccess*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | OpenVPN Connect | `*openvpn*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh); the bundle: `org.openvpn.client.app`, [cask openvpn-connect](https://formulae.brew.sh/cask/openvpn-connect) `quit` | `OpenVPN Connect` | [cask openvpn-connect](https://formulae.brew.sh/cask/openvpn-connect) `zap` (closed source) |
+| VPN and proxy clients | Amnezia | `org.amnezia.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | Surge | `com.nssurge.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | Clash | `com.clash.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | ClashX | `com.west2online.ClashX*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | Clash Verge | `*clash-verge*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | V2Ray clients | `*v2ray*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | sing-box | `*sing-box*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | ShadowsocksX | `com.qiuyuzhou.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| VPN and proxy clients | Tunnelblick | `net.tunnelblick.*` | [cask tunnelblick](https://formulae.brew.sh/cask/tunnelblick) | — |  |
+| VPN and proxy clients | Viscosity | `com.viscosityvpn.*` | [cask viscosity](https://formulae.brew.sh/cask/viscosity) | — |  |
+| VPN and proxy clients | Cisco Secure Client | `com.cisco.secureclient.*` | [Cisco's code](https://github.com/cisco-ai-defense/defenseclaw/blob/8142d1cee0b7fde99797c3f5519d8f7c55c7f684/internal/config/managed.go) | — |  |
+| VPN and proxy clients | GlobalProtect | `com.paloaltonetworks.GlobalProtect*` | [Microsoft's Intune profile](https://github.com/microsoft/shell-intune-samples/blob/a4f5eeaefe395fb36c70ea41823dabac94fa4db2/macOS/Custom%20Profiles/GlobalProtect/GlobalProtect%20Enforcer/GlobalProtectEnforcer.mobileconfig) | — |  |
+| VPN and proxy clients | Clash Party (mihomo-party) | `party.mihomo.*` | `appId`, [electron-builder.yml](https://github.com/mihomo-party-org/clash-party/blob/dac2888116770f1acc8de645ce1e39be8e2d534e/electron-builder.yml#L1); the bundle: `party.mihomo.app`, which electron-builder, its macOS build, takes from that `appId` | `mihomo-party` | `name`, [package.json](https://github.com/mihomo-party-org/clash-party/blob/dac2888116770f1acc8de645ce1e39be8e2d534e/package.json#L2); [cask clash-party](https://formulae.brew.sh/cask/clash-party) `zap`. Current versions move their Chromium caches into `mihomo-party/cache` ([dirs.ts](https://github.com/mihomo-party-org/clash-party/blob/dac2888116770f1acc8de645ce1e39be8e2d534e/src/main/utils/dirs.ts#L30-L68)), two levels down, where the rule does not look |
+| VPN and proxy clients | IVPN | `net.ivpn.*` | [cask ivpn](https://formulae.brew.sh/cask/ivpn) `quit` (`net.ivpn.client.IVPN`) | `IVPN` | `productName`, [ui/package.json](https://github.com/ivpn/desktop-app/blob/e9f49b8e0b3f8e77c71f06214454b5d17af52808/ui/package.json#L4) |
+| VPN and proxy clients | Pritunl Client | `com.electron.pritunl` | its macOS build calls `@electron/packager` with the name `Pritunl` and no `appBundleId` ([client/package.js](https://github.com/pritunl/pritunl-client-electron/blob/8cd3c77cf5271b9c93c237b8a3a874c63cb53603/client/package.js#L11-L14)), so the bundle gets packager's default, `com.electron.` and the name in lower case ([mac.ts](https://github.com/electron/packager/blob/319389d106ea82806a8bd4c5fa67804ae806b143/src/mac.ts#L222)); [cask pritunl](https://formulae.brew.sh/cask/pritunl) signals and zaps `com.electron.pritunl`. (The `appId` in package.json's `build` section is electron-builder's, which the macOS build does not use.) | `pritunl` | `name` (the application's name, as Electron reads it), [client/package.json](https://github.com/pritunl/pritunl-client-electron/blob/8cd3c77cf5271b9c93c237b8a3a874c63cb53603/client/package.json#L2); [cask pritunl](https://formulae.brew.sh/cask/pritunl) `zap` |
+| Containers and virtual machines | Docker Desktop | `com.docker.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh); the bundle: `com.docker.docker`, [cask docker-desktop](https://formulae.brew.sh/cask/docker-desktop) `quit` | `Docker Desktop` | [cask docker-desktop](https://formulae.brew.sh/cask/docker-desktop) `zap` (closed source) |
+| Containers and virtual machines | OrbStack | `dev.orbstack.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Containers and virtual machines | OrbStack (earlier) | `dev.kdrag0n.MacVirt` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Containers and virtual machines | UTM | `com.utmapp.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Containers and virtual machines | VMware Fusion | `com.vmware.fusion` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Containers and virtual machines | Parallels Desktop | `com.parallels.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Containers and virtual machines | VirtualBox | `org.virtualbox.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Containers and virtual machines | Rancher Desktop | `io.rancherdesktop.*` | [cask rancher](https://formulae.brew.sh/cask/rancher); the bundle: `io.rancherdesktop.app`, the cask's `quit` | `Rancher Desktop` | `OldUserData`, [paths_darwin.go](https://github.com/rancher-sandbox/rancher-desktop/blob/a33b8765d418baaadfb1ea300193af786b0119bc/src/go/rdctl/pkg/paths/paths_darwin.go#L47): the data folder of earlier versions; current ones keep it in `rancher-desktop/electron` ([background.ts](https://github.com/rancher-sandbox/rancher-desktop/blob/a33b8765d418baaadfb1ea300193af786b0119bc/background.ts#L67)), two levels down, where the rule does not look |
+| Containers and virtual machines | Podman Desktop | `io.podmandesktop.*` | [cask podman-desktop](https://formulae.brew.sh/cask/podman-desktop); the bundle: `io.podmandesktop.PodmanDesktop`, the cask's `quit` | `Podman Desktop` | `name`, [product.json](https://github.com/containers/podman-desktop/blob/4ac90a5dae9241d2ee5628deb2f0e28c39e4c215/product.json#L3), the `productName` of its build |
+| Containers and virtual machines | VirtualBuddy | `codes.rambo.VirtualBuddy` | [cask virtualbuddy](https://formulae.brew.sh/cask/virtualbuddy) | — |  |
+| Launchers | Raycast | `com.raycast.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Launchers | Raycast (new) | `com.raycast-x.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Launchers | Alfred | `com.runningwithcrayons.Alfred*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Launchers | Quicksilver | `com.blacktree.Quicksilver` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
+| Launchers | LaunchBar | `at.obdev.LaunchBar` | [cask launchbar](https://formulae.brew.sh/cask/launchbar) | — |  |
 
 ## In use
 
@@ -341,7 +458,8 @@ Left out on purpose:
   that keep their data there are not looked at.
 
 A cache goes for good, as the caches in `~/Library/Caches` do, and is
-selected for you unless its application runs. Whether it runs is told
+selected for you unless its application runs, or is one of those
+[held back out of caution](#held-back-out-of-caution). Whether it runs is told
 two ways, and either is enough:
 
 - **Chromium's lock.** While a Chromium application runs with a single

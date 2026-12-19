@@ -135,6 +135,10 @@ func (b *builder) electron() {
 			"and the extension packages VS Code downloaded. Applications rebuild them, or download them again, "+
 			"when needed.")
 	s.catchAll = true
+	// The caches of an application held back out of caution (keptApps)
+	// are listed, not selected, as its folder in ~/Library/Caches is:
+	// known by its data folder, the first below root.
+	s.keep = func(path string) string { return keptAppFolder(firstName(root, path)) }
 	// The data folder is named after the application, as Electron names
 	// it (app.getPath("userData")): the name tells whether it runs.
 	s.OwnerByName = true

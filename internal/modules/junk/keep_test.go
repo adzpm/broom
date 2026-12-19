@@ -38,7 +38,7 @@ func TestCachesThatHoldMoreThanACacheAreKept(t *testing.T) {
 	e := envtest.New(t)
 
 	files := map[string]int{"Library/Caches/com.example.app/blob": 4096}
-	for _, k := range slices.Concat(keptCaches, keptApps) {
+	for _, k := range slices.Concat(keptCaches, keptAppCaches()) {
 		files["Library/Caches/"+fixtureName(k.name)+"/blob"] = 4096
 	}
 
@@ -49,7 +49,7 @@ func TestCachesThatHoldMoreThanACacheAreKept(t *testing.T) {
 	assert.True(t, find(t, found, "user-caches", "com.example.app").Preselected(),
 		"a cache of an application that does not run is still selected")
 
-	for _, k := range slices.Concat(keptCaches, keptApps) {
+	for _, k := range slices.Concat(keptCaches, keptAppCaches()) {
 		t.Run(k.name, func(t *testing.T) {
 			keptBack(t, find(t, found, "user-caches", fixtureName(k.name)), k.note)
 		})
@@ -244,10 +244,16 @@ func TestTheNotesOfKeptEntriesAreTranslated(t *testing.T) {
 	require.NoError(t, i18n.Set("ru"))
 	t.Cleanup(func() { _ = i18n.Set(i18n.Source) })
 
-	notes := make([]string, 0, 5+len(keptCaches)+len(keptApps))
+	notes := make([]string, 0, 5+len(keptCaches)+2*len(keptApps))
 	notes = append(notes, noteNewestSymbols, noteGradleModules, noteNpx, notePnpmDlx, noteCrateArchives)
 
-	for _, k := range slices.Concat(keptCaches, keptApps) {
+	for _, app := range keptApps {
+		if len(app.folders) > 0 {
+			notes = append(notes, keptAppFolder(app.folders[0]))
+		}
+	}
+
+	for _, k := range slices.Concat(keptCaches, keptAppCaches()) {
 		notes = append(notes, k.note)
 	}
 
@@ -263,7 +269,7 @@ func TestTheNotesOfKeptEntriesAreTranslated(t *testing.T) {
 // give.
 func withoutKeptNames(s string) string {
 	for _, name := range []string{"broom", "Xcode", "Gradle", "modules-2", "npx", "pnpm dlx", "pnpm", "MCP",
-		"renv", "Spotify", "Zellij", "Cargo", "crate"} {
+		"renv", "Spotify", "Zellij", "Cargo", "crate", "Chromium"} {
 		s = strings.ReplaceAll(s, name, "")
 	}
 
