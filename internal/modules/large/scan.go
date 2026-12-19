@@ -156,7 +156,10 @@ type result struct {
 	denied []string
 	// placeholders counts the iCloud placeholders left out.
 	placeholders int
-	env          env.Env
+	// openUnknown says that the list of open files could not be read:
+	// every file is marked as possibly open.
+	openUnknown bool
+	env         env.Env
 }
 
 // findings returns the findings in display order: files largest
@@ -250,7 +253,7 @@ func scan(
 	}
 
 	s.res.files = s.judge(ctx, dedupe(s.res.files), probes.Spotlight)
-	markOpen(ctx, s.res.files, probes.OpenFiles)
+	s.res.openUnknown = markOpen(ctx, s.res.files, probes.OpenFiles)
 
 	slices.SortFunc(s.res.files, func(a, b File) int {
 		return cmp.Or(cmp.Compare(b.Finding.Size, a.Finding.Size), cmp.Compare(a.Finding.Path, b.Finding.Path))
@@ -505,10 +508,11 @@ func dedupe(files []File) []File {
 
 // markOpen marks the files that a running process holds open. When the
 // list of open files is unavailable, every file counts as possibly
-// open: none is then taken without the user pointing at it.
-func markOpen(ctx context.Context, files []File, openFiles OpenFiles) {
+// open: none is then taken without the user pointing at it, and it
+// reports so.
+func markOpen(ctx context.Context, files []File, openFiles OpenFiles) bool {
 	if len(files) == 0 || openFiles == nil {
-		return
+		return false
 	}
 
 	open, err := openFiles(ctx)
@@ -525,6 +529,8 @@ func markOpen(ctx context.Context, files []File, openFiles OpenFiles) {
 
 		f.Finding.Note = f.note()
 	}
+
+	return err != nil
 }
 
 // unknownHolder stands for a process that may hold a file open, when

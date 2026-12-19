@@ -858,6 +858,7 @@ limits_hint = "サイズは 100MB や 1.5GB、期間は 1y、18m（月）、6w�
 
 [data.large]
 unknown_holder = "開いているかもしれないプロセス"
+open_files_unknown = "broom はどのファイルが開いているかを読み取れなかったため、すべてのファイルを開いている可能性ありとし、--include-running を付けたときだけ対象にします"
 not_an_age = "設定が正しくありません: {value} は 1y、18m（月）、6w、90d のような期間ではありません"
 note_open_unknown = "開いているファイルの一覧を取得できないため、このファイルは自動では選ばれません。"
 note_open_in = "{app} で開かれています。"

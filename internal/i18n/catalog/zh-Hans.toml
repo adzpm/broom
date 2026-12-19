@@ -857,6 +857,7 @@ limits_hint = "大小写法如 100MB 或 1.5GB。时间写法如 1y、18m（月�
 
 [data.large]
 unknown_holder = "可能已将其打开的进程"
+open_files_unknown = "broom 无法读取哪些文件处于打开状态，因此每个文件都标记为可能已打开，只有加上 --include-running 才会处理"
 not_an_age = "设置有误：{value} 不是 1y、18m（月）、6w 或 90d 这样的时间"
 note_open_unknown = "无法获得已打开文件的列表，因此未替你选择此文件。"
 note_open_in = "已在 {app} 中打开。"
