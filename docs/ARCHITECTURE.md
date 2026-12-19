@@ -702,10 +702,12 @@ folders of the system the walk meets at the root of a disk, measured
 every way (in bulk, by name, in bulk failing part-way or refused, in one
 goroutine or many) must give the same tree and the same reports to the
 byte, but for the first admitted difference: the two may differ only at
-an entry `lstat` is refused and below it, in the totals above it, and in
-which name of a file with several counts it; then the lists are taken
-off those entries, and the old walk of the same tree without them must
-give what the new one gave, field for field (`admitted_darwin_test.go`
+an entry `lstat` is refused (each excused entry must be one) and below
+it, in the totals above it, and in which name of a file with several
+counts it; then those entries' lists lose the denials of reading
+(attributes, extended attributes, the list itself) and keep the rest,
+and the old walk of the same tree must give what the new one gave, field
+for field (`admitted_darwin_test.go`
 holds the edges: hard links across such a folder, a link and a volume
 inside it, the Trash action refused). A change to the walk, or to what
 it records, runs it, and a longer sweep too:

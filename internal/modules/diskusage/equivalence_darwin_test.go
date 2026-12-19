@@ -126,12 +126,14 @@ func unsupportedBulk(int, []byte, func(name []byte, st *unix.Stat_t, full bool))
 // bulk listing describes all the same. The walk as it was listed it as
 // unreadable, a leaf; this one measures it, and walks into it when it
 // is a folder. The comparison holds it to that, and no wider: the two
-// walks must match everywhere but at such entries and below them, in
-// the totals above them, and in which name of a file with several
-// counts it when one is below them. Then the lists are taken off those
-// entries, and the walk as it was, measuring the same tree without
-// them, must give what this one gave, field for field: the truth.
-func sameAnswers(t *testing.T, root string, crossLinks bool, built ...map[string]builtEntry) (*node, map[string]bool) {
+// walks must match everywhere but at such entries (each must be one
+// lstat is refused) and below them, in the totals above them, and in
+// which name of a file with several counts it when one is below them.
+// Then those entries' lists lose the denials of reading and keep the
+// rest (a denial of listing or searching stays), and the walk as it
+// was, measuring the same tree, must give what this one gave, field for
+// field: the truth.
+func sameAnswers(t *testing.T, root string, crossLinks bool, made ...*genTree) (*node, map[string]bool) {
 	t.Helper()
 
 	ctx := t.Context()
@@ -165,8 +167,11 @@ func sameAnswers(t *testing.T, root string, crossLinks bool, built ...map[string
 		return c.want, c.denied // nothing excepted, or a volume whose lists cannot be taken off
 	}
 
-	for _, b := range built {
-		asBuilt(t, root, all[0].got, c.denied, b)
+	c.rules = map[string]string{}
+
+	for _, tr := range made {
+		asBuilt(t, root, all[0].got, c.denied, tr.built)
+		maps.Copy(c.rules, tr.rules)
 	}
 
 	c.toTheTruth(all)
@@ -186,6 +191,8 @@ type comparison struct {
 	// denied are the entries lstat is refused, found below the
 	// excepted ones.
 	denied map[string]bool
+	// rules are the access control lists of the generator, by path.
+	rules map[string]string
 }
 
 // walked is one way's tree and reports.
@@ -215,6 +222,10 @@ func (c *comparison) walk(way walkWay) walked {
 
 	for p := range excepted {
 		deniedBelow(got, c.root, p, c.denied)
+
+		// The rule is that wide and no wider: an entry is excused only
+		// when lstat is refused it.
+		require.True(t, c.denied[p], "%s: %s differs, and lstat is not refused it", way.name, p)
 	}
 
 	// Everywhere else, the same; in parallel, with files of several
@@ -249,16 +260,33 @@ func (c *comparison) walk(way walkWay) walked {
 	return w
 }
 
-// toTheTruth takes the lists off the entries lstat was refused, measures
-// the tree again as it was, and holds every way that measured those
-// entries to it, field for field.
+// toTheTruth takes off the entries lstat was refused the denials of
+// reading their attributes, their extended attributes and their list,
+// and nothing else of their lists (a denial of listing or searching a
+// folder stays, and the walk as it was meets it, as the new one did),
+// measures the tree again as it was, and holds every way that measured
+// those entries to it, field for field.
+//
+// chmod -a cannot take a right off a list it is denied reading (it
+// writes an empty list back): each list is taken off whole, and what
+// was left of it given again.
 func (c *comparison) toTheTruth(all []walked) {
 	t := c.t
 	t.Helper()
 
-	paths := slices.Sorted(maps.Keys(c.denied))
-	out, err := exec.CommandContext(t.Context(), "/bin/chmod", append([]string{"-N"}, paths...)...).CombinedOutput()
-	require.NoError(t, err, "%s", out)
+	for _, p := range slices.Sorted(maps.Keys(c.denied)) {
+		out, err := exec.CommandContext(t.Context(), "/bin/chmod", "-N", p).CombinedOutput()
+		require.NoError(t, err, "%s", out)
+
+		if rest := withoutReading(c.rules[p]); rest != "" {
+			out, err := exec.CommandContext(t.Context(), "/bin/chmod", "+a", "everyone "+rest, p).CombinedOutput()
+			require.NoError(t, err, "%s", out)
+		}
+
+		var st unix.Stat_t
+
+		require.NoError(t, unix.Lstat(p, &st), "%s: lstat refused it still", p)
+	}
 
 	truth, err := legacyScan(t.Context(), c.root, nil, fixedNow, 0)
 	require.NoError(t, err)
@@ -277,6 +305,25 @@ func (c *comparison) toTheTruth(all []walked) {
 			sameTotals(t, w.way.name+" (to the truth)", truthNode, w.got)
 		}
 	}
+}
+
+// withoutReading is a rule of chmod +a ("deny list,readattr") without the
+// rights lstat needs; "" when nothing denying is left.
+func withoutReading(rule string) string {
+	verb, rights, ok := strings.Cut(rule, " ")
+	if !ok || verb != "deny" {
+		return ""
+	}
+
+	kept := slices.DeleteFunc(strings.Split(rights, ","), func(r string) bool {
+		return r == "readattr" || r == "readextattr" || r == "readsecurity"
+	})
+
+	if len(kept) == 0 {
+		return ""
+	}
+
+	return "deny " + strings.Join(kept, ",")
 }
 
 // exceptions are the entries the walk as it was listed as unreadable and
@@ -444,6 +491,8 @@ type builtEntry struct {
 	dir      bool
 	length   int64
 	children map[string]int64
+	// rule is the access control list the folder was given.
+	rule string
 }
 
 // asBuilt holds each entry lstat was refused, of those the generator
@@ -474,12 +523,28 @@ func asBuilt(t *testing.T, root string, got *node, denied map[string]bool, built
 		i := slices.IndexFunc(parent.Dirs, func(d *node) bool { return d.Name == name })
 		require.GreaterOrEqual(t, i, 0, "%s: measured, as a folder", p)
 
-		children := map[string]int64{}
-		for _, f := range parent.Dirs[i].Files {
-			children[f.Name] = f.Length
-		}
+		dir := parent.Dirs[i]
 
-		assert.Equal(t, b.children, children, p)
+		switch {
+		case strings.Contains(b.rule, "list"):
+			// Its list denies listing it: as unreadable as it was.
+			assert.NotZero(t, dir.Flags&flagDenied, p)
+			assert.Empty(t, dir.Files, p)
+		case strings.Contains(b.rule, "search"):
+			// Listed, and its entries refused one by one.
+			assert.Len(t, dir.Files, len(b.children), p)
+
+			for _, f := range dir.Files {
+				assert.NotZero(t, f.Flags&fileUnread, p+"/"+f.Name)
+			}
+		default:
+			children := map[string]int64{}
+			for _, f := range dir.Files {
+				children[f.Name] = f.Length
+			}
+
+			assert.Equal(t, b.children, children, p)
+		}
 	}
 }
 
@@ -679,6 +744,8 @@ type genTree struct {
 	// was made at the paths of acls.
 	made  map[string]int
 	built map[string]builtEntry
+	// rules are the access control lists set, by path.
+	rules map[string]string
 }
 
 // The access control lists a generated tree sets, as chmod +a takes
@@ -694,7 +761,8 @@ var (
 		"deny delete,writeattr", "allow read",
 	}
 	folderACLs = append(slices.Clone(fileACLs), "deny list", "deny search", "deny list,search",
-		"deny add_file,delete_child", "deny delete,file_inherit,directory_inherit")
+		"deny add_file,delete_child", "deny delete,file_inherit,directory_inherit", "deny list,readattr",
+		"deny search,readsecurity")
 )
 
 // acl gives p an access control list of everyone: rule, by chmod +a.
@@ -707,6 +775,7 @@ func (tr *genTree) acl(p, rule, kind string) {
 	}
 
 	tr.listed = append(tr.listed, p)
+	tr.rules[p] = rule
 	tr.made[kind+": "+rule]++
 }
 
@@ -740,7 +809,7 @@ func (tr *genTree) acls(dir string) {
 			}
 		}
 
-		tr.built[p] = builtEntry{dir: true, children: children}
+		tr.built[p] = builtEntry{dir: true, children: children, rule: rule}
 		tr.acl(p, rule, "folder")
 	}
 }
@@ -750,7 +819,7 @@ func newTree(t *testing.T, root string, seed uint64, cross bool) *genTree {
 
 	tr := &genTree{
 		t: t, r: rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)), root: root, cross: cross,
-		made: map[string]int{}, built: map[string]builtEntry{},
+		made: map[string]int{}, built: map[string]builtEntry{}, rules: map[string]string{},
 	}
 	tr.outside = t.TempDir()
 
@@ -1199,7 +1268,7 @@ func TestTheBulkWalkGivesTheSameAnswers(t *testing.T) {
 
 		t.Run(fmt.Sprintf("seed %d", seed), func(t *testing.T) {
 			root, tr := generated(t, seed, 4, cross)
-			legacy, denied := sameAnswers(t, root, cross, tr.built)
+			legacy, denied := sameAnswers(t, root, cross, tr)
 			casesOf(legacy, root, seen)
 
 			for p := range denied {
@@ -1389,7 +1458,7 @@ func sameAsLstat(t *testing.T, dir string) (int, int) {
 // ExFAT) give the same answers as the walk as it was.
 func TestOtherFilesystemsGiveTheSameAnswers(t *testing.T) {
 	dir := t.TempDir()
-	root, _ := generated(t, 7, 2, true)
+	root, rootTree := generated(t, 7, 2, true)
 
 	if testing.Short() {
 		t.Skip("mounts disk images with hdiutil")
@@ -1397,7 +1466,10 @@ func TestOtherFilesystemsGiveTheSameAnswers(t *testing.T) {
 
 	// APFS is the temporary folder's own; the image is of the kind
 	// that tells letter case apart.
-	for _, fs := range []string{"Case-sensitive APFS", "HFS+", "ExFAT", "MS-DOS FAT32"} {
+	kinds := []string{"Case-sensitive APFS", "HFS+", "ExFAT", "MS-DOS FAT32"}
+	trees := make([]*genTree, 0, len(kinds)+1)
+
+	for _, fs := range kinds {
 		name := strings.NewReplacer(" ", "", "+", "P", "-", "").Replace(fs)
 		image := filepath.Join(dir, name)
 
@@ -1416,6 +1488,7 @@ func TestOtherFilesystemsGiveTheSameAnswers(t *testing.T) {
 		volAttach(t, image+".sparseimage", mount)
 
 		tr := newTree(t, mount, uint64(len(fs)), true)
+		trees = append(trees, tr)
 		tr.small = true
 		tr.folder(mount, 2)
 
@@ -1429,12 +1502,12 @@ func TestOtherFilesystemsGiveTheSameAnswers(t *testing.T) {
 				listedAsLstat(t, mount)
 			}
 
-			sameAnswers(t, mount, true)
+			sameAnswers(t, mount, true, tr)
 		})
 	}
 
 	// The tree with the volumes mounted in it: each one a mount point.
-	sameAnswers(t, root, true)
+	sameAnswers(t, root, true, append(trees, rootTree)...)
 
 	res, err := Scan(t.Context(), root, nil, fixedNow)
 	require.NoError(t, err)
@@ -1601,7 +1674,7 @@ func TestAVolumeMountedOtherwiseGivesTheSameAnswers(t *testing.T) {
 		t.Skipf("cannot create a disk image: %v: %s", err, out)
 	}
 
-	root, _ := generated(t, 11, 1, true)
+	root, rootTree := generated(t, 11, 1, true)
 	mount := filepath.Join(root, "mounted")
 
 	// Filled while it can be written, then mounted again read only.
@@ -1618,6 +1691,6 @@ func TestAVolumeMountedOtherwiseGivesTheSameAnswers(t *testing.T) {
 	require.NoError(t, err)
 	require.Positive(t, res.Root.Items)
 
-	sameAnswers(t, mount, true)
-	sameAnswers(t, root, true)
+	sameAnswers(t, mount, true, tr)
+	sameAnswers(t, root, true, rootTree, tr)
 }

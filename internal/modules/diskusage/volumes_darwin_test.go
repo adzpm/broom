@@ -69,6 +69,11 @@ func volAttach(t *testing.T, image, mount string, options ...string) func() {
 
 	envtest.Mkdir(t, mount)
 
+	// Whatever is attached at mount is taken off, should hdiutil be
+	// stopped by the time limit after it attached the image: registered
+	// first, it runs last, after the detach below.
+	t.Cleanup(func() { envtest.DetachImage(t, mount) })
+
 	args := append([]string{"attach", "-nobrowse", "-mountpoint", mount}, options...)
 
 	ctx, cancel := context.WithTimeout(context.Background(), hdiutilTimeout)
