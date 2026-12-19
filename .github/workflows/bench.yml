@@ -79,7 +79,7 @@ jobs:
       matrix:
         runner: [ 1, 2, 3 ]
     runs-on: ${{ inputs.runner || 'macos-26' }}
-    timeout-minutes: 345
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -101,7 +101,7 @@ jobs:
       # The script refuses to run anywhere but on a GitHub-hosted macOS
       # runner, and without this variable.
       - name: Benchmark
-        timeout-minutes: 330
+        timeout-minutes: 352
         env:
           BROOM_BENCH: on-a-disposable-runner
           BENCH_OUT: ${{ runner.temp }}/results/runner-${{ matrix.runner }}

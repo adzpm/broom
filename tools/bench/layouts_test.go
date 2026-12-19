@@ -79,7 +79,7 @@ func chromiumBlock() shape {
 
 // cacheStorage is the Service Worker cache of Chromium: a folder per origin
 // (named by a hash) holding index.txt and one simple cache per cache name,
-// in a folder named by a UUID.
+// in a folder named by a UUID; an origin has one to three caches.
 func cacheStorage(origins int) shape {
 	return func(r *rand.Rand, n int) []string {
 		per := max(n/origins, 1)
@@ -90,9 +90,23 @@ func cacheStorage(origins int) shape {
 			origin := hexOf(r, 40)
 			names = append(names, origin+"/index.txt")
 
-			k := min(per-1, n-len(names))
-			for _, f := range chromiumSimple()(r, max(k, 0)) {
-				names = append(names, path.Join(origin, strings.ToLower(uuidOf(r)), f))
+			caches := make([]string, 1+r.IntN(3))
+			for i := range caches {
+				caches[i] = strings.ToLower(uuidOf(r))
+			}
+
+			k := max(min(per-1, n-len(names)), 0)
+			share := max(k/len(caches), 1)
+
+			for c, id := range caches {
+				m := share
+				if c == len(caches)-1 {
+					m = k - share*(len(caches)-1)
+				}
+
+				for _, f := range chromiumSimple()(r, max(m, 0)) {
+					names = append(names, path.Join(origin, id, f))
+				}
 			}
 		}
 
@@ -350,7 +364,7 @@ func goModuleCache(modules int) shape {
 			names = append(names, dl+"list", dl+ver+".info", dl+ver+".mod", dl+ver+".zip", dl+ver+".ziphash")
 
 			for f := 5; f < per && len(names) < n; f++ {
-				dir := []string{"", "internal/", "cmd/" + words[f%len(words)] + "/", "testdata/"}[f%4]
+				dir := []string{"", "internal/", "cmd/" + words[m%len(words)] + "/", "testdata/"}[f%4]
 				names = append(names, fmt.Sprintf("%s@%s/%s%s_%d.go", mod, ver, dir, words[(f*7+m)%len(words)], f))
 			}
 		}
@@ -468,8 +482,14 @@ func cargoSources(crates int) shape {
 			dir := cargoCrateName(c) + "/"
 			names = append(names, dir+"Cargo.toml", dir+"Cargo.toml.orig", dir+".cargo_vcs_info.json")
 
+			// Most of a crate's sources in src/, the rest in a few modules.
 			for f := 3; f < per && len(names) < n; f++ {
-				names = append(names, fmt.Sprintf("%ssrc/%s/%s_%d.rs", dir, words[f%len(words)], words[(f*5+c)%len(words)], f))
+				sub := "src/"
+				if f%3 == 0 {
+					sub = "src/" + words[(c+f/9)%len(words)] + "/"
+				}
+
+				names = append(names, fmt.Sprintf("%s%s%s_%d.rs", dir, sub, words[(f*5+c)%len(words)], f))
 			}
 		}
 
@@ -580,12 +600,20 @@ func uvCache() shape {
 	return func(r *rand.Rand, n int) []string {
 		names := []string{"CACHEDIR.TAG", ".gitignore"}
 
+		archiveIDs := make([]string, max(n/60, 1))
+		for i := range archiveIDs {
+			archiveIDs[i] = strings.ToLower(hexOf(r, 21))
+		}
+
 		for i := 0; len(names) < n; i++ {
 			pkg := words[i%len(words)] + strconv.Itoa(i/len(words))
 
 			switch i % 4 {
 			case 0, 1:
-				names = append(names, fmt.Sprintf("archive-v0/%s/%s/%s_%d.py", hexOf(r, 21), pkg, words[(i+3)%len(words)], i))
+				// One unpacked wheel per archive folder, named by a random id.
+				id := i % len(archiveIDs)
+				names = append(names, fmt.Sprintf("archive-v0/%s/%s%d/%s_%d.py",
+					archiveIDs[id], words[id%len(words)], id, words[(i+3)%len(words)], i))
 			case 2:
 				names = append(names, fmt.Sprintf("wheels-v8/pypi/%s/%s-1.%d.0-py3-none-any.http", pkg, pkg, i%9))
 			default:
