@@ -827,6 +827,7 @@ kept_network = "Patří klientovi VPN nebo proxy."
 kept_machines = "Patří nástroji, který spouští kontejnery nebo virtuální stroje."
 kept_launcher = "Patří spouštěči aplikací."
 kept_unvouched = "Jeho tvůrce nedokumentuje, co zde ukládá, a tak ho broom z opatrnosti zadržuje, jako jiné čisticí nástroje; žádná ztráta není známa."
+kept_chromium_unvouched = "Jsou to zdokumentované mezipaměti Chromia, které si vytvoří znovu; broom je zadržuje z opatrnosti, stejně jako ostatní mezipaměti této aplikace, ne kvůli známé ztrátě."
 
 [data.hint]
 full_disk_access = "Bez přístupu. Udělte svému terminálu Plný přístup k disku v Nastavení systému > Soukromí a zabezpečení a pak skenujte znovu."

@@ -755,6 +755,7 @@ kept_network = "Het hoort bij een VPN- of proxyclient."
 kept_machines = "Het hoort bij een hulpmiddel dat containers of virtuele machines draait."
 kept_launcher = "Het hoort bij een starter."
 kept_unvouched = "De maker documenteert niet wat hij hier bewaart, dus houdt broom het uit voorzorg achter, zoals andere opruimers doen; er is geen verlies bekend."
+kept_chromium_unvouched = "Dit zijn de gedocumenteerde caches van Chromium, die het opnieuw maakt; broom houdt ze uit voorzorg achter, zoals de andere caches van dit programma, niet om een bekend verlies."
 
 [data.hint]
 full_disk_access = "Geen toegang. Geef je terminal 'Volledige schijftoegang' in Systeeminstellingen > Privacy en beveiliging en scan daarna opnieuw."

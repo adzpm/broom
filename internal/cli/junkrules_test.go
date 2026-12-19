@@ -343,3 +343,44 @@ func TestTheOpenFilesErrorIsForWhatTheRunAskedFor(t *testing.T) {
 	assert.NoDirExists(t, archive, "a rule that moves to the Trash: all it was asked")
 	assert.DirExists(t, cache)
 }
+
+// The Chromium caches of an application held back out of caution are
+// taken by the command line exactly as its folder in ~/Library/Caches
+// is: not by a plain clean, nor by the rule, nor by --path (the rule
+// takes its entries by rule); only checked in the interface.
+func TestAKeptElectronCacheIsTakenAsTheApplicationsOtherCaches(t *testing.T) {
+	e := envtest.New(t)
+
+	data := e.HomePath("Library", "Application Support", "Bitwarden")
+	for _, mark := range []string{"Preferences", "Network Persistent State"} {
+		envtest.Write(t, filepath.Join(data, mark), 512)
+	}
+
+	cache := filepath.Join(data, "Cache", "Cache_Data")
+	envtest.Write(t, filepath.Join(cache, "data_0"), 64*1024)
+
+	caches := e.HomePath("Library", "Caches", "com.bitwarden.desktop")
+	envtest.Write(t, filepath.Join(caches, "Cache.db"), 64*1024)
+
+	for _, args := range [][]string{
+		{"clean", "--yes"},
+		{"clean", "--rule", "electron-caches", "--rule", "user-caches", "--yes"},
+		{"clean", "--rule", "electron-caches", "--include-running", "--yes"},
+	} {
+		out, err := run(t, e, "", false, args...)
+		require.NoError(t, err, out)
+		assert.DirExists(t, cache, strings.Join(args, " "))
+		assert.DirExists(t, caches, strings.Join(args, " "))
+	}
+
+	for _, p := range []string{cache, caches} {
+		out, err := run(t, e, "", false, "clean", "--path", p, "--yes")
+		require.ErrorIs(t, err, ErrPathsRefused, out)
+		assert.Contains(t, out, "taken by its rule, not by path")
+		assert.DirExists(t, p)
+	}
+
+	out, err := run(t, e, "", false, "scan")
+	require.NoError(t, err, out)
+	assert.Contains(t, out, e.Tilde(cache)+"  [not selected for you")
+}

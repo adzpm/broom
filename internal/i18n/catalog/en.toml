@@ -813,6 +813,7 @@ kept_network = "It belongs to a VPN or proxy client."
 kept_machines = "It belongs to a tool that runs containers or virtual machines."
 kept_launcher = "It belongs to a launcher."
 kept_unvouched = "Its maker does not document what it keeps here, so broom holds it back out of caution, as other cleaners do; no loss is known."
+kept_chromium_unvouched = "These are Chromium's documented caches, which it makes again; broom holds them back out of caution, as it does this application's other caches, not for a known loss."
 
 [data.hint]
 full_disk_access = "No access. Grant Full Disk Access to your terminal in System Settings > Privacy & Security, then scan again."

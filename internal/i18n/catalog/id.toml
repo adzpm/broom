@@ -718,6 +718,7 @@ kept_network = "Ini milik klien VPN atau proksi."
 kept_machines = "Ini milik alat yang menjalankan kontainer atau mesin virtual."
 kept_launcher = "Ini milik peluncur."
 kept_unvouched = "Pembuatnya tidak mendokumentasikan apa yang disimpan di sini, jadi broom menahannya demi kehati-hatian, seperti pembersih lain; tidak ada kerugian yang diketahui."
+kept_chromium_unvouched = "Ini adalah cache Chromium yang terdokumentasi, yang dibuatnya lagi; broom menahannya demi kehati-hatian, seperti cache lain aplikasi ini, bukan karena kerugian yang diketahui."
 
 [data.hint]
 full_disk_access = "Tanpa akses. Beri terminal Akses Disk Penuh di Pengaturan Sistem > Privasi & Keamanan, lalu pindai ulang."

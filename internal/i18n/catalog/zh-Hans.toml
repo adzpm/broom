@@ -718,6 +718,7 @@ kept_network = "它属于 VPN 或代理客户端。"
 kept_machines = "它属于运行容器或虚拟机的工具。"
 kept_launcher = "它属于启动器。"
 kept_unvouched = "其开发者没有说明它在这里保存了什么，因此 broom 和其他清理工具一样出于谨慎将其保留；目前未知会有任何损失。"
+kept_chromium_unvouched = "这些是 Chromium 有文档说明的缓存，会重新生成；broom 出于谨慎将其保留，与此应用的其他缓存相同，并非因为已知会有损失。"
 
 [data.hint]
 full_disk_access = "无权访问。请在“系统设置 > 隐私与安全”中为你的终端授予“完全磁盘访问权限”，然后重新扫描。"

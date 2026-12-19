@@ -827,6 +827,7 @@ kept_network = "Należy do klienta VPN albo proxy."
 kept_machines = "Należy do narzędzia, które uruchamia kontenery albo maszyny wirtualne."
 kept_launcher = "Należy do programu uruchamiającego."
 kept_unvouched = "Jego twórca nie dokumentuje, co tu trzyma, więc broom wstrzymuje go z ostrożności, jak inne programy czyszczące; żadna strata nie jest znana."
+kept_chromium_unvouched = "To udokumentowane pamięci podręczne Chromium, które tworzy ponownie; broom wstrzymuje je z ostrożności, jak inne pamięci podręczne tego programu, nie z powodu znanej straty."
 
 [data.hint]
 full_disk_access = "Brak dostępu. Nadaj swojemu terminalowi Pełny dostęp do dysku w Ustawieniach systemowych > Prywatność i ochrona, a potem zeskanuj ponownie."

@@ -754,6 +754,7 @@ kept_network = "Bir VPN ya da vekil sunucu istemcisine ait."
 kept_machines = "Kapsayıcı ya da sanal makine çalıştıran bir araca ait."
 kept_launcher = "Bir başlatıcıya ait."
 kept_unvouched = "Yapımcısı burada ne tuttuğunu belgelemiyor, bu yüzden broom diğer temizleyiciler gibi onu tedbiren bekletiyor; bilinen bir kayıp yok."
+kept_chromium_unvouched = "Bunlar Chromium'un belgelenmiş önbellekleridir ve yeniden oluşturulur; broom bunları bu uygulamanın diğer önbellekleri gibi tedbiren bekletir, bilinen bir kayıp yüzünden değil."
 
 [data.hint]
 full_disk_access = "Erişim yok. Sistem Ayarları > Gizlilik ve Güvenlik içinde terminalinize Tam Disk Erişimi verin, sonra yeniden tarayın."

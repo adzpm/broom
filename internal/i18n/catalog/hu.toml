@@ -754,6 +754,7 @@ kept_network = "Egy VPN- vagy proxykliens tartozéka."
 kept_machines = "Egy konténereket vagy virtuális gépeket futtató eszközhöz tartozik."
 kept_launcher = "Egy indítóalkalmazáshoz tartozik."
 kept_unvouched = "A készítője nem dokumentálja, mit tárol itt, ezért a broom óvatosságból visszatartja, ahogy más tisztítók is; veszteség nem ismert."
+kept_chromium_unvouched = "Ezek a Chromium dokumentált gyorsítótárai, amelyeket újra létrehoz; a broom óvatosságból tartja vissza őket, mint az alkalmazás többi gyorsítótárát, nem ismert veszteség miatt."
 
 [data.hint]
 full_disk_access = "Nincs hozzáférés. Adjon Teljes hozzáférést a lemezhez a terminálnak a Rendszerbeállítások > Adatvédelem és biztonság alatt, majd ellenőrizzen újra."

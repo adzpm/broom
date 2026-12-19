@@ -791,6 +791,7 @@ kept_network = "Aparține unui client VPN sau proxy."
 kept_machines = "Aparține unui instrument care rulează containere sau mașini virtuale."
 kept_launcher = "Aparține unui lansator."
 kept_unvouched = "Producătorul nu documentează ce ține aici, așa că broom îl reține din prudență, ca alte programe de curățare; nu se cunoaște nicio pierdere."
+kept_chromium_unvouched = "Acestea sunt cache-urile documentate ale Chromium, pe care le reface; broom le reține din prudență, ca pe celelalte cache-uri ale acestei aplicații, nu pentru o pierdere cunoscută."
 
 [data.hint]
 full_disk_access = "Fără acces. Acordă Acces complet la disc terminalului tău în Configurări sistem > Intimitate și securitate, apoi scanează din nou."
