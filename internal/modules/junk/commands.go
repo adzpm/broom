@@ -1,8 +1,10 @@
 package junk
 
 // The one external command the module runs: lsof, to tell which
-// processes hold a file open. It only reads. The check that only the
-// engine changes the disk allows exactly this program in this file.
+// processes hold a file open: the files of the rules over Safari by
+// their paths, and every file the user's processes hold open for the
+// rest. It only reads. The check that only the engine changes the disk
+// allows exactly this program in this file.
 
 import (
 	"bufio"
@@ -10,7 +12,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"os/exec"
+	"slices"
+	"strconv"
 	"strings"
 	"time"
 	"unicode"
@@ -23,7 +28,7 @@ import (
 const lsofPath = "/usr/sbin/lsof"
 
 // lsofTimeout bounds one call: lsof that hangs counts as no answer.
-const lsofTimeout = 10 * time.Second
+var lsofTimeout = 10 * time.Second
 
 // errNoOpenFiles is the answer when lsof could not be asked.
 var errNoOpenFiles = errors.New("the list of open files is unavailable")
@@ -47,17 +52,46 @@ var holdersFor = func(e env.Env) holders {
 // lsof sees the processes of the user, which is where Safari and its
 // helpers run.
 func systemHolders(ctx context.Context, paths []string) (map[string]string, error) {
+	// -n -P: no name lookups; -w: no warnings; +c 0: whole command
+	// names; -F pcn: process id, command and file name fields.
+	return runLsof(ctx, append([]string{"-n", "-P", "-w", "+c", "0", "-F", "pcn", "--"}, paths...))
+}
+
+// systemOpenFiles runs lsof for every file the processes of a user
+// hold open, mapped files and the folders they work in included, and
+// returns them with the name of a process that holds each. Without
+// administrator rights lsof sees the processes of the user, which are
+// the ones that write in the user's caches and logs.
+func systemOpenFiles(ctx context.Context, uid int) (map[string]string, error) {
+	// -u: the user's processes; the rest as systemHolders.
+	return runLsof(ctx, []string{"-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcn"})
+}
+
+// lsofEnv is the whole environment lsof runs with: a fixed UTF-8
+// locale, so that a name of letters outside ASCII is printed as it is,
+// not as \xNN, and compares with the path of an entry.
+var lsofEnv = []string{"PATH=/usr/bin:/bin:/usr/sbin:/sbin", "LANG=en_US.UTF-8", "LC_ALL=en_US.UTF-8"}
+
+// lsofCommand is lsof with its arguments, by its full path, so that
+// nothing else of that name on PATH is run. Tests put a program of
+// their own in its place.
+var lsofCommand = func(ctx context.Context, args []string) *exec.Cmd {
+	return exec.CommandContext(ctx, lsofPath, args...) //nolint:gosec // a fixed program; paths are arguments
+}
+
+// runLsof runs lsof, within lsofTimeout, and reads its answer. What
+// broom itself, and the lsof it started, hold open is nobody's hold:
+// broom started from inside a cache folder works in it, and so does
+// its lsof, which would otherwise keep that folder for broom.
+func runLsof(ctx context.Context, args []string) (map[string]string, error) {
 	ctx, cancel := context.WithTimeout(ctx, lsofTimeout)
 	defer cancel()
 
-	// -n -P: no name lookups; -w: no warnings; +c 0: whole command
-	// names; -F pcn: process id, command and file name fields.
-	args := append([]string{"-n", "-P", "-w", "+c", "0", "-F", "pcn", "--"}, paths...)
-
 	var stdout, stderr bytes.Buffer
 
-	cmd := exec.CommandContext(ctx, lsofPath, args...) //nolint:gosec // a fixed program; paths are arguments
+	cmd := lsofCommand(ctx, args)
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr
+	cmd.Env = lsofEnv
 
 	err := cmd.Run()
 
@@ -74,18 +108,23 @@ func systemHolders(ctx context.Context, paths []string) (map[string]string, erro
 		code = -1
 	}
 
-	return lsofAnswer(code, stdout.Bytes(), stderr.Bytes())
+	self := []int{os.Getpid()}
+	if cmd.Process != nil {
+		self = append(self, cmd.Process.Pid)
+	}
+
+	return lsofAnswer(code, stdout.Bytes(), stderr.Bytes(), self...)
 }
 
-// lsofAnswer reads what lsof said. Exit 0 lists the holders. Exit 1
-// with nothing printed at all is how lsof says that no process holds
-// any of the files; exit 1 with a message (a file it could not look
-// at, a usage error) and any other failure leave the question open,
-// which counts as held.
-func lsofAnswer(code int, stdout, stderr []byte) (map[string]string, error) {
+// lsofAnswer reads what lsof said. Exit 0 lists the holders, but for
+// the processes skipped. Exit 1 with nothing printed at all is how lsof
+// says that no process holds any of the files; exit 1 with a message
+// (a file it could not look at, a usage error) and any other failure
+// leave the question open, which counts as held.
+func lsofAnswer(code int, stdout, stderr []byte, skipped ...int) (map[string]string, error) {
 	switch {
 	case code == 0:
-		return parseHolders(stdout), nil
+		return parseHolders(stdout, skipped...), nil
 	case code == 1 && len(bytes.TrimSpace(stdout)) == 0 && len(bytes.TrimSpace(stderr)) == 0:
 		return map[string]string{}, nil
 	default:
@@ -100,9 +139,12 @@ const maxHolderName = 64
 // parseHolders reads lsof's field output: a process ("p"), its command
 // ("c"), then the files it has open ("n"). The command is a name read
 // from another program: it is cut, and what does not print is dropped.
-func parseHolders(out []byte) map[string]string {
+// The files of the processes skipped are not read. A name is read as
+// lsof escapes it (see unescapeName).
+func parseHolders(out []byte, skipped ...int) map[string]string {
 	found := make(map[string]string)
 	command := ""
+	skip := false
 
 	sc := bufio.NewScanner(bytes.NewReader(out))
 	for sc.Scan() {
@@ -113,17 +155,77 @@ func parseHolders(out []byte) map[string]string {
 
 		switch line[0] {
 		case 'p':
-			command = ""
+			pid, err := strconv.Atoi(line[1:])
+			command, skip = "", err == nil && slices.Contains(skipped, pid)
 		case 'c':
 			command = printable(line[1:])
 		case 'n':
-			if _, seen := found[line[1:]]; !seen && command != "" {
-				found[line[1:]] = command
+			name := unescapeName(line[1:])
+			if _, seen := found[name]; !seen && command != "" && !skip {
+				found[name] = command
 			}
 		}
 	}
 
 	return found
+}
+
+// hexEscape is how long lsof's escape of a byte is: \xNN.
+const hexEscape = 4
+
+// unescapeName undoes how lsof prints a name: a backslash as \\, a
+// tab, line feed, carriage return, backspace and form feed as \t, \n,
+// \r, \b and \f, and a byte it does not call printable as \xNN. A
+// sequence it does not know stays as it is. (lsof writes another
+// control character as ^ and a letter, which a name may also hold
+// written out: such a name is left as it is printed.)
+func unescapeName(s string) string {
+	if !strings.Contains(s, "\\") {
+		return s
+	}
+
+	var b strings.Builder
+
+	for i := 0; i < len(s); i++ {
+		if s[i] != '\\' || i+1 == len(s) {
+			b.WriteByte(s[i])
+
+			continue
+		}
+
+		switch c := s[i+1]; c {
+		case '\\':
+			b.WriteByte('\\')
+		case 't':
+			b.WriteByte('\t')
+		case 'n':
+			b.WriteByte('\n')
+		case 'r':
+			b.WriteByte('\r')
+		case 'b':
+			b.WriteByte('\b')
+		case 'f':
+			b.WriteByte('\f')
+		case 'x':
+			v, err := strconv.ParseUint(s[i+2:min(i+hexEscape, len(s))], 16, 8)
+			if err != nil || i+hexEscape > len(s) {
+				b.WriteString(s[i : i+2])
+				i++
+
+				continue
+			}
+
+			b.WriteByte(byte(v))
+
+			i += 2
+		default:
+			b.WriteString(s[i : i+2])
+		}
+
+		i++
+	}
+
+	return b.String()
 }
 
 // printable keeps the characters of a name that print, at most

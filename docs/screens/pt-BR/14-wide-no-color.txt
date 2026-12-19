@@ -30,7 +30,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 83 MB   MARCADOS 21 DE 40   filtro: old-installer (esc limpa)
+   ≈ 59 MB   MARCADOS 18 DE 40   filtro: old-installer (esc limpa)
 
    space  marcar   enter  expandir   /  filtrar   c  limpar marcados   ?  ajuda
 

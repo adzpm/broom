@@ -1,15 +1,14 @@
 
    BROOM  · LIMPEZA DE LIXO                                                                     CONFIRMAR ·  SIMULADO
 
-  LIMPAR 21 ITENS · ≈ 83 MB
+  LIMPAR 18 ITENS · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Removido definitivamente  21 itens  ≈ 83 MB
+  Removido definitivamente  18 itens  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
@@ -21,12 +20,13 @@
     1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-  Mostrando de 1 a 17 de 21. Use as setas para ver todos.
+    5,2 MB  ~/Library/Caches/go-build
+    6,8 MB  ~/Library/Caches/JetBrains/GoLand2026.2/index
+  Mostrando de 1 a 17 de 18. Use as setas para ver todos.
 
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │

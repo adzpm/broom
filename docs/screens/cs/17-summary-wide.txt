@@ -1,13 +1,13 @@
 
    BROOM  · ČIŠTĚNÍ ODPADU                                                                       HOTOVO ·  PÍSKOVIŠTĚ
 
-  HOTOVO · ≈ 83 MB uvolněno
+  HOTOVO · ≈ 59 MB uvolněno
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Odstraněno  21 položek
+  Odstraněno  18 položek
 
   Uvolněné místo je odhad. Log: ~/Library/Logs/broom/removals.jsonl
 

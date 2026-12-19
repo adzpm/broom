@@ -3,6 +3,7 @@ package junk
 import (
 	"context"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/adzpm/broom/internal/core"
@@ -52,6 +53,15 @@ type spec struct {
 	// tagged rules look for a CACHEDIR.TAG in an entry they hold back,
 	// and say so when there is one. A tag is never a reason to select.
 	tagged bool
+	// keep, when set, says why an entry is listed and never selected
+	// for the user: the note that says what it holds and what removing
+	// it costs, or "" for an entry the rule may select (see keep.go).
+	keep func(path string) string
+	// open, when set, is asked which files the user's processes hold
+	// open: an entry that is or holds one is in use (see openfiles.go).
+	// Every rule that removes for good asks it, unless it asks lsof
+	// about its own files.
+	open *openFiles
 
 	// accept, when set, has the last word on an entry a pattern found:
 	// one it does not accept is not listed.
@@ -104,6 +114,8 @@ func toTrash(s spec) spec {
 type builder struct {
 	env   env.Env
 	specs []spec
+	// open is what the rules of one scan know of the open files.
+	open *openFiles
 }
 
 // at builds a target below the home directory.
@@ -125,6 +137,13 @@ func (b *builder) whole(dir string) target {
 func (b *builder) add(s spec, targets ...target) {
 	if s.Disposal == "" {
 		s.Disposal = core.DisposalPermanent
+	}
+
+	// What goes for good is in use while a process holds it open. The
+	// rules over Safari's files ask lsof about those files themselves.
+	if s.Disposal == core.DisposalPermanent && s.inspect == nil {
+		s.open = b.open
+		s.Guard = b.open.notHeldOpen(s.Guard)
 	}
 
 	s.targets = targets
@@ -173,7 +192,7 @@ func app(name, bundleID string, bundles ...string) core.App {
 
 // specs returns every junk rule for an environment, in display order.
 func specs(e env.Env) []spec {
-	b := &builder{env: e}
+	b := &builder{env: e, open: newOpenFiles(e)}
 
 	b.system()
 	b.browsers()
@@ -199,6 +218,7 @@ func (b *builder) system() {
 	// working files of running programs.
 	caches.skip = []string{"pypoetry", "deno", "ms-playwright", "Cypress", "TemporaryItems"}
 	caches.tagged = true
+	caches.keep = keepByName(slices.Concat(keptCaches, keptApps))
 	b.add(caches, b.at("Library/Caches", "*"))
 
 	b.electron()
@@ -295,9 +315,12 @@ func (b *builder) xcode() {
 	b.add(safe("xcode-derived-data", "Xcode DerivedData", catDev,
 		"Build products, indexes and logs of Xcode projects. The next build recreates them.", xcode),
 		b.at("Library/Developer/Xcode/DerivedData", "*"))
-	b.add(safe("xcode-device-support", "Xcode device support", catDev,
-		"Debug symbols copied from connected devices. Xcode copies them again when a device connects.", xcode),
-		b.at("Library/Developer/Xcode", "* DeviceSupport/*"))
+	symbols := safe("xcode-device-support", "Xcode device support", catDev,
+		"Debug symbols copied from connected devices, a folder per version of their system. Xcode copies "+
+			"them again when a device connects. The two newest versions of each kind of device are listed "+
+			"and not selected: copying them again takes minutes.", xcode)
+	symbols.keep = keepNewestSymbols
+	b.add(symbols, b.at("Library/Developer/Xcode", "* DeviceSupport/*"))
 	b.add(toTrash(caution("xcode-archives", "Xcode archives", catDev,
 		"Archived builds of your applications, kept by the Xcode Organizer.",
 		"Released builds can no longer be exported again, and their crash logs can no longer be symbolicated. "+
@@ -315,14 +338,22 @@ func (b *builder) packageManagers() {
 	b.add(safe("homebrew-cache", "Homebrew cache", catDev,
 		"Downloaded bottles and source archives. Homebrew downloads them again when needed."),
 		b.at("Library/Caches/Homebrew", "*"))
-	b.add(safe("npm-cache", "npm cache", catDev,
-		"Downloaded packages, npx installs and npm logs. npm downloads packages again when needed."),
+	npm := safe("npm-cache", "npm cache", catDev,
+		"Downloaded packages and npm logs, which npm downloads or writes again when needed. "+
+			"The packages of the commands npx runs are listed and not selected: a command started with "+
+			"npx runs from them.")
+	npm.keep = keepByName([]kept{{"_npx", noteNpx}})
+	b.add(npm,
 		b.at(".npm", "_cacache"),
 		b.at(".npm", "_npx"),
 		b.at(".npm", "_logs"))
-	b.add(safe("pnpm-cache", "pnpm cache", catDev,
-		"Package metadata cached by pnpm. pnpm fetches it again when needed."),
-		b.at("Library/Caches/pnpm", "*"))
+
+	pnpm := safe("pnpm-cache", "pnpm cache", catDev,
+		"Package metadata cached by pnpm, which it fetches again when needed. "+
+			"The packages of the commands pnpm dlx runs are listed and not selected: a command started "+
+			"with pnpm dlx runs from them.")
+	pnpm.keep = keepByName([]kept{{"dlx", notePnpmDlx}})
+	b.add(pnpm, b.at("Library/Caches/pnpm", "*"))
 	b.add(safe("pip-cache", "pip cache", catDev,
 		"Wheels and downloads cached by pip. pip downloads them again when needed."),
 		b.at("Library/Caches/pip", "*"))
@@ -333,9 +364,14 @@ func (b *builder) packageManagers() {
 		"Source code of every Go module downloaded so far.",
 		"Every module is downloaded again on the next build, and builds fail while you are offline."),
 		b.at("go/pkg/mod", "*"))
-	b.add(safe("gradle-cache", "Gradle caches", catDev,
-		"Downloaded dependencies and build caches of Gradle. Gradle fetches and rebuilds them when needed."),
-		b.at(".gradle/caches", "*"))
+	gradle := safe("gradle-cache", "Gradle caches", catDev,
+		"Build caches of Gradle, which it makes again when needed: compiled build scripts, transformed "+
+			"and instrumented libraries, the local build cache. Its dependency cache (modules-2) is listed "+
+			"and not selected: the next build would download every dependency again.")
+	// modules-2 is what Gradle downloaded; everything else there Gradle
+	// makes itself (docs.gradle.org, Gradle-managed directories).
+	gradle.keep = keepByName([]kept{{"modules-*", noteGradleModules}})
+	b.add(gradle, b.at(".gradle/caches", "*"))
 	b.add(toTrash(caution("maven-repository", "Maven local repository", catDev,
 		"Artifacts Maven downloaded or installed into ~/.m2/repository.",
 		"Artifacts you built and installed locally (mvn install) are not downloaded again. "+
@@ -344,8 +380,26 @@ func (b *builder) packageManagers() {
 	b.add(safe("cocoapods-cache", "CocoaPods cache", catDev,
 		"Downloaded pods. CocoaPods downloads them again on the next install."),
 		b.at("Library/Caches/CocoaPods", "*"))
-	b.add(safe("cargo-registry-cache", "Cargo registry cache", catDev,
-		"Downloaded crate archives and their unpacked sources. Cargo downloads and unpacks them again when needed."),
+	// Cargo downloads a crate whose archive is missing from
+	// registry/cache, whether or not registry/src still holds it
+	// unpacked (download in cargo's src/sources/registry/download.rs),
+	// and unpacks a crate whose sources are missing from registry/src
+	// again from that archive, without a download (unpack_package in
+	// src/sources/registry/mod.rs). So the archives are kept, and the
+	// unpacked sources stay selected.
+	cargo := safe("cargo-registry-cache", "Cargo registry cache", catDev,
+		"Downloaded crate archives and their unpacked sources. Cargo unpacks the sources again from the "+
+			"archives, without a download. The archives are listed and not selected: Cargo downloads a "+
+			"missing one again.")
+	registry := b.env.HomePath(".cargo", "registry", "cache")
+	cargo.keep = func(p string) string {
+		if filepath.Dir(p) == registry {
+			return noteCrateArchives
+		}
+
+		return ""
+	}
+	b.add(cargo,
 		b.at(".cargo/registry/cache", "*"),
 		b.at(".cargo/registry/src", "*"))
 }

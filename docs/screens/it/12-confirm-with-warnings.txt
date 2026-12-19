@@ -1,20 +1,20 @@
 
    BROOM  · PULIZIA DEI FILE INUTILI                      CONFERMA ·  SANDBOX
 
-  PULISCI 23 ELEMENTI · ≈ 88 MB
+  PULISCI 20 ELEMENTI · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Rimosso definitivamente  23 elementi  ≈ 88 MB
+  Rimosso definitivamente  20 elementi  ≈ 64 MB
   ! Cestino: Una volta svuotato il Cestino, i suoi elementi non si possono più
     rimettere a posto.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-  Mostrati da 1 a 3 di 23. Scorri con le frecce per vederli tutti.
+    1,9 MB  ~/Library/Caches/com.gone.painter
+  Mostrati da 1 a 3 di 20. Scorri con le frecce per vederli tutti.
 
   ┌────────────────┐   ┌─────────────┐
   │ y  PULISCI ORA │   │ n  INDIETRO │

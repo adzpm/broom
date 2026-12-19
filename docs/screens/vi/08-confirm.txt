@@ -1,20 +1,20 @@
 
    BROOM  · DỌN RÁC                                       XÁC NHẬN ·  HỘP CÁT
 
-  DỌN 21 MỤC · ≈ 83 MB
+  DỌN 18 MỤC · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Xóa vĩnh viễn  21 mục  ≈ 83 MB
+  Xóa vĩnh viễn  18 mục  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 KB  ~/Library/Logs/Example App
-  Hiển thị 1 đến 5 trên 21. Dùng phím mũi tên để cuộn xem tất cả.
+    123 KB  ~/Library/Logs/zoom.us
+  Hiển thị 1 đến 5 trên 18. Dùng phím mũi tên để cuộn xem tất cả.
 
   ┌─────────────┐   ┌─────────────┐
   │ y  DỌN NGAY │   │ n  QUAY LẠI │

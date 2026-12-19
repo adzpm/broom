@@ -1,20 +1,20 @@
 
    BROOM  · ARTIK TEMİZLİĞİ                             ONAY ·  KORUMALI ALAN
 
-  23 ÖĞEYİ TEMİZLE · ≈ 88 MB
+  20 ÖĞEYİ TEMİZLE · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Kalıcı olarak kaldırılır  23 öğe  ≈ 88 MB
+  Kalıcı olarak kaldırılır  20 öğe  ≈ 64 MB
   ! Çöp Sepeti: Çöp Sepeti boşaltıldıktan sonra içindekiler artık geri
     konamaz.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-  23 öğeden 1–3 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
+    1,9 MB  ~/Library/Caches/com.gone.painter
+  20 öğeden 1–3 gösteriliyor. Hepsini görmek için ok tuşlarıyla kaydırın.
 
   ┌──────────────────┐   ┌─────────────┐
   │ y  ŞİMDİ TEMİZLE │   │ n  GERİ DÖN │

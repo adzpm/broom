@@ -103,6 +103,10 @@ func scan(
 	machines := askMachines(ctx, e, cfg)
 
 	findings, err := measure(ctx, cands, running, blind, emit)
+	if err == nil && warn != nil && openFailed(all) {
+		warn(core.WarnOpenFilesUnknown)
+	}
+
 	if err == nil {
 		findings, err = withMachines(ctx, findings, machines(), len(cands), emit)
 	}
@@ -287,6 +291,11 @@ func (c candidate) judge(ctx context.Context, f *core.Finding, running env.Snaps
 	f.RunningApp = c.owner(running)
 	base := filepath.Base(c.path)
 
+	kept := ""
+	if c.spec.keep != nil {
+		kept = c.spec.keep(c.path)
+	}
+
 	switch {
 	case f.RunningApp == systemOwner:
 		// Not an application the user can quit: never taken along with
@@ -297,6 +306,8 @@ func (c candidate) judge(ctx context.Context, f *core.Finding, running env.Snaps
 	case blind && (len(c.spec.Apps) > 0 || c.spec.OwnerByName):
 		f.RunningApp = maybeRunning
 		f.Note = "The list of running applications is unavailable, so this entry is not selected for you."
+	case kept != "":
+		f.Note = kept
 	case c.spec.knownOwnersOnly && !bundleID.MatchString(base):
 		f.Risk = core.RiskCaution
 		f.Note = "This folder is not named after an application, so broom cannot tell whether it holds " +
@@ -306,6 +317,16 @@ func (c candidate) judge(ctx context.Context, f *core.Finding, running env.Snaps
 		f.Risk = core.RiskCaution
 		f.Note = noteDotCache
 		c.tag(f)
+	}
+
+	// Held back whatever else is said of it: an entry of an application
+	// that runs now is not taken by --include-running either.
+	if kept != "" {
+		f.Risk = core.RiskCaution
+	}
+
+	if c.spec.open != nil {
+		c.spec.open.heldOpen(ctx, c.path, f)
 	}
 
 	if c.spec.inspect != nil {

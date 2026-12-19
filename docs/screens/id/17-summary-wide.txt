@@ -1,13 +1,13 @@
 
    BROOM  · PEMBERSIHAN SAMPAH                                                                     SELESAI ·  SANDBOX
 
-  SELESAI · ≈ 83 MB dibebaskan
+  SELESAI · ≈ 59 MB dibebaskan
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Dihapus  21 item
+  Dihapus  18 item
 
   Ruang yang dibebaskan: perkiraan. Log: ~/Library/Logs/broom/removals.jsonl
 

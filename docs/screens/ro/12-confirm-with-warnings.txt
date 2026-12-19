@@ -1,20 +1,20 @@
 
    BROOM  · CURĂȚAREA GUNOIULUI                           CONFIRMĂ ·  SANDBOX
 
-  CURĂȚĂ 23 DE ELEMENTE · ≈ 88 MB
+  CURĂȚĂ 20 DE ELEMENTE · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Șters definitiv  23 de elemente  ≈ 88 MB
+  Șters definitiv  20 de elemente  ≈ 64 MB
   ! Coș de gunoi: După ce Coșul de gunoi e golit, elementele din el nu mai pot
     fi puse la loc.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-  Se arată de la 1 la 3 din 23. Derulează cu săgețile ca să le vezi pe toate.
+    1,9 MB  ~/Library/Caches/com.gone.painter
+  Se arată de la 1 la 3 din 20. Derulează cu săgețile ca să le vezi pe toate.
 
   ┌────────────────┐   ┌───────────┐
   │ y  CURĂȚĂ ACUM │   │ n  ÎNAPOI │

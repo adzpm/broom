@@ -1,13 +1,13 @@
 
    BROOM  · CURĂȚAREA GUNOIULUI                                                                       GATA ·  SANDBOX
 
-  GATA · ≈ 83 MB eliberați
+  GATA · ≈ 59 MB eliberați
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Șterse  21 de elemente
+  Șterse  18 elemente
 
   Spațiul eliberat e o estimare. Jurnal: ~/Library/Logs/broom/removals.jsonl
 

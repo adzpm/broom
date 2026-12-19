@@ -1,20 +1,20 @@
 
    BROOM  · SKRÄPRENSNING                                BEKRÄFTA ·  SANDLÅDA
 
-  RENSA 23 OBJEKT · ≈ 88 MB
+  RENSA 20 OBJEKT · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Tas bort permanent  23 objekt  ≈ 88 MB
+  Tas bort permanent  20 objekt  ≈ 64 MB
   ! Papperskorgen: Objekt i Papperskorgen kan inte läggas tillbaka när den har
     tömts.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-  Visar 1 till 3 av 23. Rulla med piltangenterna för att se alla.
+    1,9 MB  ~/Library/Caches/com.gone.painter
+  Visar 1 till 3 av 20. Rulla med piltangenterna för att se alla.
 
   ┌─────────────┐   ┌────────────────┐
   │ y  RENSA NU │   │ n  GÅ TILLBAKA │

@@ -1,20 +1,20 @@
 
    BROOM  · ROMMEL OPRUIMEN                               BEVESTIG ·  SANDBOX
 
-  21 ONDERDELEN OPRUIMEN · ≈ 83 MB
+  18 ONDERDELEN OPRUIMEN · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Definitief verwijderd  21 onderdelen  ≈ 83 MB
+  Definitief verwijderd  18 onderdelen  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
     463 kB  ~/Library/Logs/Example App
-  1 tot 5 van 21 getoond. Scroll met de pijltoetsen om alles te zien.
+    123 kB  ~/Library/Logs/zoom.us
+  1 tot 5 van 18 getoond. Scroll met de pijltoetsen om alles te zien.
 
   ┌────────────────┐   ┌──────────┐
   │ y  NU OPRUIMEN │   │ n  TERUG │

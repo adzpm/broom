@@ -1,20 +1,20 @@
 
    BROOM  · 불필요 파일 정리                                 확인 ·  샌드박스
 
-  항목 21개 정리 · ≈ 83 MB
+  항목 18개 정리 · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  영구 삭제  항목 21개  ≈ 83 MB
+  영구 삭제  항목 18개  ≈ 59 MB
 
-    2.2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
     1.5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4.1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7.2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-  21개 중 9~13번째 표시. 화살표 키로 스크롤하면 모두 볼 수 있습니다.
+    8.2 MB  ~/Library/Caches/Homebrew/downloads
+    3.4 MB  ~/.npm/_cacache
+  18개 중 9~13번째 표시. 화살표 키로 스크롤하면 모두 볼 수 있습니다.
 
   ┌──────────────┐   ┌─────────────┐
   │ y  지금 정리 │   │ n  돌아가기 │

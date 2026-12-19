@@ -65,7 +65,8 @@ var allowed = map[string]map[string]string{
 		"lsofPath": "/usr/sbin/lsof", "mdlsPath": "/usr/bin/mdls", "openPath": "/usr/bin/open",
 	},
 	// lsof, read-only, to tell which processes hold the files of
-	// Safari's history and cookies open.
+	// Safari's history and cookies open, and every file the user's
+	// processes hold open.
 	"internal/modules/junk/commands.go": {"lsofPath": "/usr/sbin/lsof"},
 	// git ls-files, to tell what a repository tracks (by the full path
 	// of one of the gits macOS and Homebrew install, never the stub in

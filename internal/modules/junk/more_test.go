@@ -195,7 +195,7 @@ func TestSafariInUse(t *testing.T) {
 			procs:  []env.Proc{{PID: 1, Name: "Finder", BundleID: "com.apple.finder", Path: finder}},
 			failed: true,
 			want: map[string]string{
-				history: "an application that may be running", cookies: "an application that may be running",
+				history: core.OpenFilesUnknown, cookies: core.OpenFilesUnknown,
 			},
 		},
 	} {

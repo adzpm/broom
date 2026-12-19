@@ -1,20 +1,20 @@
 
    BROOM  · ČIŠTĚNÍ ODPADU                             POTVRDIT ·  PÍSKOVIŠTĚ
 
-  VYČISTIT 23 POLOŽEK · ≈ 88 MB
+  VYČISTIT 20 POLOŽEK · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Odstraněno trvale  23 položek  ≈ 88 MB
+  Odstraněno trvale  20 položek  ≈ 64 MB
   ! Koš: Položky v Koši už nelze vrátit zpět, jakmile se Koš vysype.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
-  Zobrazeno 1 až 4 z 23. Šipkami rolujte, abyste viděli všechny.
+    463 kB  ~/Library/Logs/Example App
+  Zobrazeno 1 až 4 z 20. Šipkami rolujte, abyste viděli všechny.
 
   ┌─────────────────┐   ┌─────────┐
   │ y  VYČISTIT TEĎ │   │ n  ZPĚT │

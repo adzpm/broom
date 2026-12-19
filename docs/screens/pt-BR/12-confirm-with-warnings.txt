@@ -1,20 +1,20 @@
 
    BROOM  · LIMPEZA DE LIXO                             CONFIRMAR ·  SIMULADO
 
-  LIMPAR 23 ITENS · ≈ 88 MB
+  LIMPAR 20 ITENS · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Removido definitivamente  23 itens  ≈ 88 MB
+  Removido definitivamente  20 itens  ≈ 64 MB
   ! Lixo: Depois que o Lixo é esvaziado, os itens não podem mais ser
     recolocados.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-  Mostrando de 1 a 3 de 23. Use as setas para ver todos.
+    1,9 MB  ~/Library/Caches/com.gone.painter
+  Mostrando de 1 a 3 de 20. Use as setas para ver todos.
 
   ┌─────────────────┐   ┌───────────┐
   │ y  LIMPAR AGORA │   │ n  VOLTAR │

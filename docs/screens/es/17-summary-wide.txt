@@ -1,13 +1,13 @@
 
    BROOM  · LIMPIEZA DE BASURA                                                                       LISTO ·  PRUEBAS
 
-  LISTO · ≈ 83 MB liberados
+  LISTO · ≈ 59 MB liberados
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Eliminados  21 elementos
+  Eliminados  18 elementos
 
   El espacio liberado es una estimación. Registro: ~/Library/Logs/broom/removals.jsonl
 

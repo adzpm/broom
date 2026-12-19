@@ -54,6 +54,12 @@ var (
 	// exclusion or a switched-off rule may be missing from what is in
 	// force. The problems are wrapped.
 	ErrConfigNotInForce = config.ErrNotInForce
+	// ErrOpenFilesUnknown is returned by a clean that could not read
+	// which files are open: what goes for good may be open, so none of
+	// it was taken, though the run was asked to. What else it could
+	// take it took.
+	ErrOpenFilesUnknown = errors.New("broom could not read which files are open: " +
+		"nothing that goes for good was removed")
 	// ErrUnknownLanguage is returned for a --lang broom has no
 	// translation for.
 	ErrUnknownLanguage = errors.New("no translation for this language")

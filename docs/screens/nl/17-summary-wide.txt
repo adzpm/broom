@@ -1,13 +1,13 @@
 
    BROOM  · ROMMEL OPRUIMEN                                                                          KLAAR ·  SANDBOX
 
-  KLAAR · ≈ 83 MB vrijgemaakt
+  KLAAR · ≈ 59 MB vrijgemaakt
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Verwijderd  21 onderdelen
+  Verwijderd  18 onderdelen
 
   Vrijgemaakte ruimte is een schatting. Log: ~/Library/Logs/broom/removals.jsonl
 

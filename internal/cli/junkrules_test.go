@@ -10,7 +10,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/adzpm/broom/internal/core"
 	"github.com/adzpm/broom/internal/env/envtest"
+	"github.com/adzpm/broom/internal/modules/junk"
 )
 
 // installerFixture writes Apple's installer of macOS Sequoia into the
@@ -225,4 +227,119 @@ func TestARuleThatOnlyListsSaysSoEverywhere(t *testing.T) {
 
 	require.NoError(t, json.Unmarshal([]byte(out), &scanned))
 	assert.Less(t, scanned.TotalSize, int64(512*1024))
+}
+
+// An entry a rule lists and does not select (one that holds more than
+// junk) is taken neither by a plain clean, nor by naming its rule, nor
+// with --include-running, nor by its path (the rule takes its entries
+// by rule): only checked in the interface. Before, Spotify's cache went
+// with the first three.
+func TestAKeptEntryIsTakenByNoCommandLine(t *testing.T) {
+	e := envtest.New(t)
+	spotify := e.HomePath("Library", "Caches", "com.spotify.client")
+	envtest.Write(t, filepath.Join(spotify, "Data", "track"), 64*1024)
+
+	other := e.HomePath("Library", "Caches", "com.example.app")
+	envtest.Write(t, filepath.Join(other, "blob"), 64*1024)
+
+	for _, args := range [][]string{
+		{"clean", "--yes"},
+		{"clean", "--rule", "user-caches", "--yes"},
+		{"clean", "--rule", "user-caches", "--include-running", "--yes"},
+		{"clean", "--path", spotify, "--yes"},
+	} {
+		out, _ := run(t, e, "", false, args...)
+		assert.DirExists(t, spotify, strings.Join(args, " ")+"\n"+out)
+	}
+
+	assert.NoDirExists(t, other, "the cache beside it went")
+
+	out, err := run(t, e, "", false, "scan")
+	require.NoError(t, err, out)
+	assert.Contains(t, out, e.Tilde(spotify)+"  [")
+}
+
+// When the open files cannot be read, the command line says so: one
+// warning, in the JSON of scan and printed by scan and clean; each entry
+// marked as such, not as in use by an application; and a clean that was
+// to remove ends with an error, as one that could not do what was asked
+// does. A dry run only shows it, and --include-running takes what is in
+// use anyway.
+func TestWhenTheOpenFilesCannotBeRead(t *testing.T) {
+	e := envtest.New(t)
+	cache := e.HomePath("Library", "Caches", "com.example.app")
+	envtest.Write(t, filepath.Join(cache, "blob"), 64*1024)
+	require.NoError(t, os.WriteFile(filepath.Join(e.Root, junk.OpenFilesFile), []byte(`{"error": "no lsof"}`), 0o600))
+
+	warning := "Warning: " + core.WarnOpenFilesUnknown + "."
+
+	out, err := run(t, e, "", false, "scan", "--json")
+	require.NoError(t, err, out)
+
+	var parsed struct {
+		Warnings []string `json:"warnings"`
+		Selected int      `json:"selected_count"`
+	}
+
+	require.NoError(t, json.Unmarshal([]byte(out), &parsed), out)
+	assert.Equal(t, []string{core.WarnOpenFilesUnknown}, parsed.Warnings)
+	assert.Zero(t, parsed.Selected)
+
+	out, err = run(t, e, "", false, "scan")
+	require.NoError(t, err, out)
+	assert.Contains(t, out, warning)
+	assert.Contains(t, out, e.Tilde(cache)+"  [open files unknown: not selected for you]")
+	assert.NotContains(t, out, "application")
+
+	out, err = run(t, e, "", false, "clean", "--dry-run")
+	require.NoError(t, err, out)
+	assert.Contains(t, out, warning)
+
+	out, err = run(t, e, "", false, "clean", "--yes")
+	require.ErrorIs(t, err, ErrOpenFilesUnknown, out)
+	assert.Contains(t, out, warning)
+	assert.NotContains(t, out, "Nothing to clean")
+	assert.DirExists(t, cache)
+
+	out, err = run(t, e, "", false, "clean", "--yes", "--include-running")
+	require.NoError(t, err, out)
+	assert.NoDirExists(t, cache)
+}
+
+// When the open files cannot be read, a clean ends with that error only
+// when it was asked for something that goes for good: a run that asked
+// only for a rule that moves to the Trash, or an entry of ~/.cache by
+// its path, did everything it was asked. One that also asked for a rule
+// that goes for good takes the rest, and then ends with the error.
+func TestTheOpenFilesErrorIsForWhatTheRunAskedFor(t *testing.T) {
+	e := envtest.New(t)
+	envtest.Mkdir(t, e.TrashDir())
+
+	archive := e.HomePath("Library", "Developer", "Xcode", "Archives", "2026-01-01")
+	cache := e.HomePath("Library", "Caches", "com.example.app")
+	uv := e.HomePath(".cache", "uv")
+
+	for _, dir := range []string{archive, cache, uv} {
+		envtest.Write(t, filepath.Join(dir, "blob"), 64*1024)
+	}
+
+	require.NoError(t, os.WriteFile(filepath.Join(e.Root, junk.OpenFilesFile), []byte(`{"error": "no lsof"}`), 0o600))
+
+	out, err := run(t, e, "", false, "clean", "--yes", "--path", uv)
+	require.NoError(t, err, out)
+	assert.NoDirExists(t, uv, "an entry of ~/.cache by path goes to the Trash")
+
+	envtest.Write(t, filepath.Join(archive, "more"), 64*1024)
+
+	out, err = run(t, e, "", false, "clean", "--yes", "--rule", "xcode-archives", "--rule", "user-caches")
+	require.ErrorIs(t, err, ErrOpenFilesUnknown, out)
+	assert.NoDirExists(t, archive, "what could go went, before the error")
+	assert.DirExists(t, cache, "what goes for good stayed")
+
+	envtest.Write(t, filepath.Join(archive, "again"), 64*1024)
+
+	out, err = run(t, e, "", false, "clean", "--yes", "--rule", "xcode-archives")
+	require.NoError(t, err, out)
+	assert.NoDirExists(t, archive, "a rule that moves to the Trash: all it was asked")
+	assert.DirExists(t, cache)
 }

@@ -1,20 +1,20 @@
 
    BROOM  · 불필요 파일 정리                                 확인 ·  샌드박스
 
-  항목 23개 정리 · ≈ 88 MB
+  항목 20개 정리 · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  영구 삭제  항목 23개  ≈ 88 MB
+  영구 삭제  항목 20개  ≈ 64 MB
   ! 휴지통: 휴지통을 비우면 그 안의 항목은 더 이상 되돌릴 수 없습니다.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2.5 MB  ~/Library/Caches/com.example.editor
     1.9 MB  ~/Library/Caches/com.gone.painter
-  23개 중 1~4번째 표시. 화살표 키로 스크롤하면 모두 볼 수 있습니다.
+    463 KB  ~/Library/Logs/Example App
+  20개 중 1~4번째 표시. 화살표 키로 스크롤하면 모두 볼 수 있습니다.
 
   ┌──────────────┐   ┌─────────────┐
   │ y  지금 정리 │   │ n  돌아가기 │

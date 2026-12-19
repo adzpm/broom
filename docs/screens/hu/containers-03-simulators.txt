@@ -18,7 +18,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 3,7 GB   KIJELÖLVE: 23 / 47   szűrő: simulator (esc törli)
+   ≈ 3,6 GB   KIJELÖLVE: 20 / 47   szűrő: simulator (esc törli)
 
    space  kijelölés   enter  kibontás   /  szűrő   c  kijelölt törlése   ?  s…
 

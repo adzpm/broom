@@ -1,13 +1,13 @@
 
    BROOM  · JUNK CLEANUP                                                                              DONE ·  SANDBOX
 
-  DONE · ≈ 83 MB freed
+  DONE · ≈ 59 MB freed
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Removed  21 items
+  Removed  18 items
 
   Freed space is an estimate. Log: ~/Library/Logs/broom/removals.jsonl
 

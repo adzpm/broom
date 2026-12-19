@@ -1,20 +1,20 @@
 
    BROOM  · SZEMÉT ELTAKARÍTÁSA                       MEGERŐSÍTÉS ·  HOMOKOZÓ
 
-  23 ELEM TÖRLÉSE · ≈ 88 MB
+  20 ELEM TÖRLÉSE · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Véglegesen törlődik  23 elem  ≈ 88 MB
+  Véglegesen törlődik  20 elem  ≈ 64 MB
   ! Kuka: A Kuka elemei a kiürítés után már nem tehetők vissza.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
-  23 közül 1–4 látható. A nyilakkal görgetve mind megnézheti.
+    463 kB  ~/Library/Logs/Example App
+  20 közül 1–4 látható. A nyilakkal görgetve mind megnézheti.
 
   ┌────────────────┐   ┌───────────┐
   │ y  TÖRLÉS MOST │   │ n  VISSZA │

@@ -1,13 +1,13 @@
 
    BROOM  · PULIZIA DEI FILE INUTILI                                                                 FATTO ·  SANDBOX
 
-  FATTO · ≈ 83 MB liberati
+  FATTO · ≈ 59 MB liberati
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Rimossi  21 elementi
+  Rimossi  18 elementi
 
   Lo spazio liberato è una stima. Registro: ~/Library/Logs/broom/removals.jsonl
 

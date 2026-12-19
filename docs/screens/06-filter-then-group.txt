@@ -18,7 +18,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 88 MB   SELECTED 23 OF 40   filter: trash (esc clears)
+   ≈ 64 MB   SELECTED 20 OF 40   filter: trash (esc clears)
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

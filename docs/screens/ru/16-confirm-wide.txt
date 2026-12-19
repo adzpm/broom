@@ -1,15 +1,14 @@
 
    BROOM  · ОЧИСТКА ОТ МУСОРА                                                              ПОДТВЕРЖДЕНИЕ ·  ПЕСОЧНИЦА
 
-  ОЧИСТИТЬ 21 ОБЪЕКТ · ≈ 83 МБ
+  ОЧИСТИТЬ 18 ОБЪЕКТОВ · ≈ 59 МБ
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ МБ
 
-  Удаляется навсегда  21 объект  ≈ 83 МБ
+  Удаляется навсегда  18 объектов  ≈ 59 МБ
 
-     12 МБ  ~/Library/Caches/com.spotify.client
     5,2 МБ  ~/Library/Caches/com.example.editor.ShipIt
     2,5 МБ  ~/Library/Caches/com.example.editor
     1,9 МБ  ~/Library/Caches/com.gone.painter
@@ -21,12 +20,13 @@
     1,5 МБ  ~/Library/Caches/Firefox/Profiles/abc.default
      12 МБ  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4,1 МБ  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7,2 МБ  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 МБ  ~/Library/Caches/Homebrew/downloads
     3,4 МБ  ~/.npm/_cacache
      33 КБ  ~/.npm/_logs
     1,1 МБ  ~/Library/Caches/pip/http-v2
-  Показаны 1–17 из 21. Прокручивайте стрелками, чтобы увидеть все.
+    5,2 МБ  ~/Library/Caches/go-build
+    6,8 МБ  ~/Library/Caches/JetBrains/GoLand2026.2/index
+  Показаны 1–17 из 18. Прокручивайте стрелками, чтобы увидеть все.
 
   ┌─────────────┐   ┌──────────┐
   │ y  ОЧИСТИТЬ │   │ n  НАЗАД │

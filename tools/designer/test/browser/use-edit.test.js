@@ -45,7 +45,7 @@ test('a multi-selection keeps its blocks where they were to each other', async (
   const doc = await saved();
   const s = screen(doc, '10-summary');
   const rs = C.flatten(C.layoutScreen(s, doc.components));
-  const made = s.nodes.filter((n) => /Removed permanently|12 MB/.test(n.text || '') && rs.find((r) => r.def === n));
+  const made = s.nodes.filter((n) => /Removed permanently|5\.2 MB/.test(n.text || '') && rs.find((r) => r.def === n));
   assert.equal(made.length >= 2, true);
   const pts = made.map((n) => rs.find((r) => r.def === n).rect);
   const a = pts.find((r) => r.y === 9), b = pts.find((r) => r.y === 11);

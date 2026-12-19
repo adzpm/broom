@@ -1,20 +1,20 @@
 
    BROOM  · ОЧИЩЕННЯ СМІТТЯ                        ПІДТВЕРДЖЕННЯ ·  ПІСОЧНИЦЯ
 
-  ОЧИСТИТИ 21 ЕЛЕМЕНТ · ≈ 83 МБ
+  ОЧИСТИТИ 18 ЕЛЕМЕНТІВ · ≈ 59 МБ
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ МБ
 
-  Видаляється назавжди  21 елемент  ≈ 83 МБ
+  Видаляється назавжди  18 елементів  ≈ 59 МБ
 
-    2,2 МБ  ~/Library/Caches/com.apple.Safari/WebKitCache
     1,5 МБ  ~/Library/Caches/Firefox/Profiles/abc.default
      12 МБ  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4,1 МБ  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7,2 МБ  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-  Показано 9–13 із 21. Прокручуйте стрілками, щоб побачити все.
+    8,2 МБ  ~/Library/Caches/Homebrew/downloads
+    3,4 МБ  ~/.npm/_cacache
+  Показано 9–13 із 18. Прокручуйте стрілками, щоб побачити все.
 
   ┌─────────────┐   ┌──────────┐
   │ y  ОЧИСТИТИ │   │ n  НАЗАД │

@@ -1,20 +1,20 @@
 
    BROOM  · LIMPIEZA DE BASURA                           CONFIRMAR ·  PRUEBAS
 
-  LIMPIAR 23 ELEMENTOS · ≈ 88 MB
+  LIMPIAR 20 ELEMENTOS · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Eliminado definitivamente  23 elementos  ≈ 88 MB
+  Eliminado definitivamente  20 elementos  ≈ 64 MB
   ! Papelera: Cuando se vacía la Papelera, ya no se pueden recuperar sus
     elementos.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-  Mostrando del 1 al 3 de 23. Usa las flechas para verlos todos.
+    1,9 MB  ~/Library/Caches/com.gone.painter
+  Mostrando del 1 al 3 de 20. Usa las flechas para verlos todos.
 
   ┌──────────────────┐   ┌───────────┐
   │ y  LIMPIAR AHORA │   │ n  VOLVER │

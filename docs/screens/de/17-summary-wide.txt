@@ -1,13 +1,13 @@
 
    BROOM  · MÜLL BEREINIGEN                                                                         FERTIG ·  SANDBOX
 
-  FERTIG · ≈ 83 MB frei
+  FERTIG · ≈ 59 MB frei
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Entfernt  21 Objekte
+  Entfernt  18 Objekte
 
   Der freie Platz ist eine Schätzung. Log: ~/Library/Logs/broom/removals.jsonl
 

@@ -19,9 +19,12 @@ Run `broom`.
 
 What is preselected: rules marked **safe**, whose data regenerates. Rules
 marked **caution** are listed with what you would lose and are never
-selected for you. Data of an application that is running is marked `in use`
-and is not selected for you either. An entry the scan cannot vouch for is
-marked `check first`; one that is only listed says why it stays (`needs
+selected for you. Data of an application that is running, and what a
+process of yours holds open, is marked `in use` and is not selected for you
+either. An entry the scan cannot vouch for, or one that holds more than junk
+(offline music, packages projects use, the newest debug symbols, see
+[What is listed and not selected](RULES.md#what-is-listed-and-not-selected)),
+is marked `check first`, and its note says why; one that is only listed says why it stays (`needs
 admin rights`, `not scanned`, `listed only`, `booted`) and
 has no box.
 

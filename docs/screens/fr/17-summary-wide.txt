@@ -1,13 +1,13 @@
 
    BROOM  · NETTOYAGE DES FICHIERS INUTILES                                                    TERMINÉ ·  BAC À SABLE
 
-  TERMINÉ · ≈ 83 Mo libérés
+  TERMINÉ · ≈ 59 Mo libérés
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ Mo
 
-  Supprimés  21 éléments
+  Supprimés  18 éléments
 
   L'espace libéré est une estimation. Journal : ~/Library/Logs/broom/removals.jsonl
 

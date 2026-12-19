@@ -34,7 +34,23 @@ Docker goes alone, without the images it is built on.
 With `--rule` it takes exactly those rules, caution ones included. Data of
 running applications is skipped unless `--include-running` is given.
 Entries a scan holds back on its own (caches of macOS services, folders it
-cannot attribute to an application) are never taken from the command line.
+cannot attribute to an application, entries that hold more than junk, see
+[What is listed and not selected](RULES.md#what-is-listed-and-not-selected))
+are never taken from the command line: not by a plain `clean`, nor by
+`--rule` or `--include-running`. What a process holds open is in use, as
+the data of a running application is. When broom cannot read which
+files are open (lsof does not answer), nothing that goes for good is
+selected: `scan` and `clean` print a warning saying so (`broom scan
+--json` has it in `warnings`), each such entry is marked `open files
+unknown`, and a `clean` that was asked for such an entry (by its path,
+by its rule, or, with neither, as a plain clean of what is safe) takes
+what it can and ends with an error ("broom could not read which files
+are open: nothing that goes for good was removed"), so that a script
+can tell it from a run with nothing to clean. A run asked only for what
+does not go for good (a rule that moves to the Trash, an entry of
+`~/.cache` by path) does it all and ends without that error. A dry run only shows it; with
+`--include-running` what is in use is taken anyway, and the run ends
+without that error.
 An entry the scan could read only in part (`partly readable`), that
 holds another user's folder (`another user's`: one of root's that a
 command run with `sudo` left), or that holds something locked in Finder

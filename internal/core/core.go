@@ -610,6 +610,17 @@ func (f Finding) Label() string {
 	return f.Path
 }
 
+// OpenFilesUnknown stands, in Finding.RunningApp, for whoever may hold
+// an entry open when broom could not read which files are open: not an
+// application, but the reason the entry is held back.
+const OpenFilesUnknown = "open files unknown"
+
+// WarnOpenFilesUnknown is the warning of a scan that could not read
+// which files are open: everything that goes for good may be open, and
+// nothing of it was selected. Without a final period: it is printed as
+// a warning, which adds one.
+const WarnOpenFilesUnknown = "broom could not read which files are open, so nothing that goes for good was selected"
+
 // Preselected reports whether the finding is selected without the user
 // asking for it: safe, read in full, and not in use.
 func (f Finding) Preselected() bool {

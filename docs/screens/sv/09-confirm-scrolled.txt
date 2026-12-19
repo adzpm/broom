@@ -1,20 +1,20 @@
 
    BROOM  · SKRÄPRENSNING                                BEKRÄFTA ·  SANDLÅDA
 
-  RENSA 21 OBJEKT · ≈ 83 MB
+  RENSA 18 OBJEKT · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Tas bort permanent  21 objekt  ≈ 83 MB
+  Tas bort permanent  18 objekt  ≈ 59 MB
 
-    2,2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
     1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-  Visar 9 till 13 av 21. Rulla med piltangenterna för att se alla.
+    8,2 MB  ~/Library/Caches/Homebrew/downloads
+    3,4 MB  ~/.npm/_cacache
+  Visar 9 till 13 av 18. Rulla med piltangenterna för att se alla.
 
   ┌─────────────┐   ┌────────────────┐
   │ y  RENSA NU │   │ n  GÅ TILLBAKA │

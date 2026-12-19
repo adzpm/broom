@@ -1,20 +1,20 @@
 
    BROOM  · JUNK CLEANUP                                   CONFIRM ·  SANDBOX
 
-  CLEAN 23 ITEMS · ≈ 88 MB
+  CLEAN 20 ITEMS · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Removed permanently  23 items  ≈ 88 MB
+  Removed permanently  20 items  ≈ 64 MB
   ! Trash: Items in the Trash can no longer be put back once it is emptied.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5.2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2.5 MB  ~/Library/Caches/com.example.editor
     1.9 MB  ~/Library/Caches/com.gone.painter
-  Showing 1 to 4 of 23. Scroll with the arrow keys to see all of them.
+    463 kB  ~/Library/Logs/Example App
+  Showing 1 to 4 of 20. Scroll with the arrow keys to see all of them.
 
   ┌──────────────┐   ┌────────────┐
   │ y  CLEAN NOW │   │ n  GO BACK │

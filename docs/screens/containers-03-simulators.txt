@@ -18,7 +18,7 @@
 
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-   ≈ 3.7 GB   SELECTED 23 OF 47   filter: simulator (esc clears)
+   ≈ 3.6 GB   SELECTED 20 OF 47   filter: simulator (esc clears)
 
    space  select   enter  expand   /  filter   c  clean selected   ?  help
 

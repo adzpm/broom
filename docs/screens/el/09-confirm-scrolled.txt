@@ -1,20 +1,20 @@
 
    BROOM  · ΚΑΘΑΡΙΣΜΟΣ ΣΚΟΥΠΙΔΙΩΝ                  ΕΠΙΒΕΒΑΙΩΣΗ ·  ΔΟΚΙΜΑΣΤΙΚΟ
 
-  ΚΑΘΑΡΙΣΜΟΣ 21 ΣΤΟΙΧΕΙΩΝ · ≈ 83 MB
+  ΚΑΘΑΡΙΣΜΟΣ 18 ΣΤΟΙΧΕΙΩΝ · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Αφαιρούνται οριστικά  21 στοιχεία  ≈ 83 MB
+  Αφαιρούνται οριστικά  18 στοιχεία  ≈ 59 MB
 
-    2,2 MB  ~/Library/Caches/com.apple.Safari/WebKitCache
     1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
-  Εμφανίζονται 9 έως 13 από 21. Κυλίστε με τα βέλη για να τα δείτε όλα.
+    8,2 MB  ~/Library/Caches/Homebrew/downloads
+    3,4 MB  ~/.npm/_cacache
+  Εμφανίζονται 9 έως 13 από 18. Κυλίστε με τα βέλη για να τα δείτε όλα.
 
   ┌────────────────────┐   ┌──────────────┐
   │ y  ΚΑΘΑΡΙΣΜΟΣ ΤΩΡΑ │   │ n  ΕΠΙΣΤΡΟΦΗ │

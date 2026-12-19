@@ -1,20 +1,20 @@
 
    BROOM  · MÜLL BEREINIGEN                             BESTÄTIGEN ·  SANDBOX
 
-  23 OBJEKTE BEREINIGEN · ≈ 88 MB
+  20 OBJEKTE BEREINIGEN · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Endgültig entfernt  23 Objekte  ≈ 88 MB
+  Endgültig entfernt  20 Objekte  ≈ 64 MB
   ! Papierkorb: Objekte im Papierkorb lassen sich nach dem Entleeren nicht
     mehr zurücklegen.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-  Zeige 1 bis 3 von 23. Mit den Pfeiltasten blättern, um alle zu sehen.
+    1,9 MB  ~/Library/Caches/com.gone.painter
+  Zeige 1 bis 3 von 20. Mit den Pfeiltasten blättern, um alle zu sehen.
 
   ┌─────────────────────┐   ┌───────────┐
   │ y  JETZT BEREINIGEN │   │ n  ZURÜCK │

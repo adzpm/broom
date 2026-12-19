@@ -1,20 +1,20 @@
 
    BROOM  · ROMMEL OPRUIMEN                               BEVESTIG ·  SANDBOX
 
-  23 ONDERDELEN OPRUIMEN · ≈ 88 MB
+  20 ONDERDELEN OPRUIMEN · ≈ 64 MB
 
-    █▀█ █▀█
-  ≈ █▀█ █▀█
-    ▀▀▀ ▀▀▀ MB
+    █▀▀ █ █
+  ≈ █▀█ ▀▀█
+    ▀▀▀   ▀ MB
 
-  Definitief verwijderd  23 onderdelen  ≈ 88 MB
+  Definitief verwijderd  20 onderdelen  ≈ 64 MB
   ! Prullenmand: Onderdelen in de Prullenmand kunnen niet meer worden
     teruggezet als die is geleegd.
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
-  1 tot 3 van 23 getoond. Scroll met de pijltoetsen om alles te zien.
+    1,9 MB  ~/Library/Caches/com.gone.painter
+  1 tot 3 van 20 getoond. Scroll met de pijltoetsen om alles te zien.
 
   ┌────────────────┐   ┌──────────┐
   │ y  NU OPRUIMEN │   │ n  TERUG │

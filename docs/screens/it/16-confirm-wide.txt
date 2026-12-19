@@ -1,15 +1,14 @@
 
    BROOM  · PULIZIA DEI FILE INUTILI                                                              CONFERMA ·  SANDBOX
 
-  PULISCI 21 ELEMENTI · ≈ 83 MB
+  PULISCI 18 ELEMENTI · ≈ 59 MB
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Rimosso definitivamente  21 elementi  ≈ 83 MB
+  Rimosso definitivamente  18 elementi  ≈ 59 MB
 
-     12 MB  ~/Library/Caches/com.spotify.client
     5,2 MB  ~/Library/Caches/com.example.editor.ShipIt
     2,5 MB  ~/Library/Caches/com.example.editor
     1,9 MB  ~/Library/Caches/com.gone.painter
@@ -21,12 +20,13 @@
     1,5 MB  ~/Library/Caches/Firefox/Profiles/abc.default
      12 MB  ~/Library/Developer/Xcode/DerivedData/MyApp-abcdef
     4,1 MB  ~/Library/Developer/Xcode/DerivedData/Other-123456
-    7,2 MB  ~/Library/Developer/Xcode/iOS DeviceSupport/17.0 (21A329)
     8,2 MB  ~/Library/Caches/Homebrew/downloads
     3,4 MB  ~/.npm/_cacache
      33 KB  ~/.npm/_logs
     1,1 MB  ~/Library/Caches/pip/http-v2
-  Mostrati da 1 a 17 di 21. Scorri con le frecce per vederli tutti.
+    5,2 MB  ~/Library/Caches/go-build
+    6,8 MB  ~/Library/Caches/JetBrains/GoLand2026.2/index
+  Mostrati da 1 a 17 di 18. Scorri con le frecce per vederli tutti.
 
   ┌────────────────┐   ┌─────────────┐
   │ y  PULISCI ORA │   │ n  INDIETRO │

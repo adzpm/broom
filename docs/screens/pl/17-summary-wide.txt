@@ -1,13 +1,13 @@
 
    BROOM  · CZYSZCZENIE ŚMIECI                                                                  GOTOWE ·  PIASKOWNICA
 
-  GOTOWE · ≈ 83 MB zwolniono
+  GOTOWE · ≈ 59 MB zwolniono
 
-    █▀█ ▀▀█
-  ≈ █▀█  ▀█
+    █▀▀ █▀█
+  ≈ ▀▀█ ▀▀█
     ▀▀▀ ▀▀▀ MB
 
-  Usunięto  21 elementów
+  Usunięto  18 elementów
 
   Zwolnione miejsce jest szacunkowe. Log: ~/Library/Logs/broom/removals.jsonl
 
