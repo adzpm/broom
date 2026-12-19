@@ -327,3 +327,57 @@ one character where the disk has two (`é` and `e` plus accent). broom
 lists and moves the entry under the name the disk has, and two named
 paths of which one lies inside the other are refused together however
 each was typed: they are compared as the entries they are, not as text.
+
+## How the walk reads a folder
+
+On APFS and HFS+, broom opens each folder once and reads its entries
+together with their attributes (size on disk, identity, type, dates),
+some hundreds at a time, with `getattrlistbulk(2)`
+([bulk_darwin.go](../internal/modules/diskusage/bulk_darwin.go)). On any
+other filesystem (ExFAT, network volumes), and for a folder whose bulk
+listing fails part-way, it lists the folder by name and asks for each
+entry's attributes on its own, as broom 0.2.0 did for every folder.
+Either way each entry is described as `lstat` describes it
+([equivalence_darwin_test.go](../internal/modules/diskusage/equivalence_darwin_test.go)),
+but for an entry whose access control list refuses `lstat`, which only
+the bulk listing measures (above).
+
+The tree keeps every folder and file measured, so that the screen can be
+browsed. On the data of the benchmark (`bench home`, 650,342 entries), the
+walk's live heap with the result kept is about 108 bytes an entry
+(`BenchmarkScan`,
+[walk_bench_test.go](../internal/modules/diskusage/walk_bench_test.go)).
+While a walk runs, the garbage collector's target is 20 (`walkGCPercent`,
+[walk.go](../internal/modules/diskusage/walk.go)), which keeps the peak
+close to what is live.
+
+On GitHub's `macos-26` runners, run
+[50513351001](https://github.com/adzpm/broom/actions/runs/50513351001)
+timed broom 0.2.0, this walk and Mole 1.77.0 together, interleaved, on the
+same three runners and the same data: the benchmark's data as it was
+before the Electron profiles were added, 72 files fewer (see
+[Benchmarks](BENCHMARKS.md) for the method and the data). The build timed
+there, f8a418e2, has the disk-usage module of 0.2.1 but for tests.
+Medians:
+
+| Mode | Runner | 0.2.0 | this walk | Mole | this walk / 0.2.0 |
+|---|---|---|---|---|---|
+| cold | 1 | 19.9 s | 11.7 s | 14.4 s | 58.7% |
+| cold | 2 | 14.5 s | 9.66 s | 10.5 s | 66.7% |
+| cold | 3 | 12.7 s | 10.2 s | 10.9 s | 80.6% |
+| first look | 1 | 17.0 s | 9.94 s | 13.2 s | 58.5% |
+| first look | 2 | 13.9 s | 8.66 s | 11.0 s | 62.2% |
+| first look | 3 | 14.8 s | 9.25 s | 11.1 s | 62.6% |
+| repeat look | 1 | 17.4 s | 10.7 s | 4.44 s | 61.7% |
+| repeat look | 2 | 17.1 s | 10.1 s | 4.08 s | 59.2% |
+| repeat look | 3 | 15.2 s | 11.0 s | 4.23 s | 72.6% |
+
+The walk took 58.5 to 80.6% of 0.2.0's time (the ratio of the medians,
+computed from the run's timings). Against Mole in the same run: 0.2.0 was
+slower on every runner cold and on a first look; the walk was faster on a
+first look on runners 1 and 3 (Mole's median over its 1.33 and 1.20) and
+cold on runner 1 (1.23), with no measurable difference on the others; on a
+repeat look Mole, answering from its cache, was faster than both. The peak
+memory of the largest process (`/usr/bin/time -l`, the median of two runs
+a runner): 0.2.0 281 to 292 MB, the walk 167 to 176 MB (59 to 61% of
+0.2.0's, runner by runner), Mole 30 to 32 MB.

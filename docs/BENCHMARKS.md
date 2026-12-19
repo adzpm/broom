@@ -11,10 +11,10 @@ cores, on a synthetic developer's home written for the purpose. **No real
 Mac was measured.** A number is never without the command line that
 produced it, and each headline carries its limit.
 
-In short, from three runners on 2026-12-19, of the released **broom 0.2.1**
-and Mole 1.77.0: broom's junk scan took 5.94 to 9.01 times less time than
-Mole's dry run, and its search for project folders 7.64 to 12.53 times
-less, on every runner. Of the data's caches, logs and Trash, broom's
+In short, from three runners on 2026-12-19, of the released **broom
+0.2.1** and Mole 1.77.0: broom's junk scan took 5.94 to 9.01 times less
+time than Mole's dry run, and its search for project folders 7.64 to 12.53
+times less, on every runner. Of the data's caches, logs and Trash, broom's
 defaults take 8.95 GB and Mole's dry run 9.54 GB, not the same things, and
 broom lists 4.07 GB more that it does not select; counting the
 applications' own caches too, which broom selects and Mole keeps when it
@@ -26,8 +26,9 @@ median was the lower on every runner (Mole's over broom's 1.08 to 1.24),
 but measurably so on two runners of three on a first look and on one cold:
 no conclusion. broom's disk-usage view used 5.2 to 5.7 times Mole's memory
 (largest process), its junk scan 55 to 56% of Mole's. Start-up showed no
-measurable difference. All of it on a synthetic home on a 3-core CI
-virtual machine.
+measurable difference, though Mole's median was the lower on every runner
+(Mole's over broom's 0.73 to 0.81). Mole installs smaller: 14.8 MB against
+42.9 MB. All of it on a synthetic home on a 3-core CI virtual machine.
 
 ## What is compared
 
@@ -476,10 +477,13 @@ Mole knows by name has hundreds of top-level entries, Mole's time grows
 with them and broom's does not. The first version's published junk ratio
 was 16.4 to 20.4; with every kind of the data laid out as its source says,
 it was 6.95 to 7.81 with broom 0.2.0 and is 5.94 to 9.01 with 0.2.1
-(below). The same holds for any folder Mole handles entry by entry: while
-the data was reworked, a layout that put each file of Chrome's service
-worker cache in a folder of its own made Mole's junk run take several
-times longer, until it was corrected to the cache's real layout.
+(below), in different runs, on other runners and on data that differ by
+the Electron profiles, so that neither a slowdown nor a speed-up can be
+read from the two. The same holds for any folder Mole handles entry by
+entry: while the data was reworked, a layout that put each file of
+Chrome's service worker cache in a folder of its own made Mole's junk run
+take several times longer, until it was corrected to the cache's real
+layout.
 
 ## How it runs
 
@@ -616,30 +620,35 @@ runner, measurably on one runner cold and on two on a first look: no
 conclusion), 0.37 to 0.46 on a repeat look (Mole faster).
 
 Since 0.2.0: broom's disk-usage walk lists a folder's entries with their
-attributes in batches ([#71](https://github.com/adzpm/broom/pull/71),
-[Disk usage](DISK-USAGE.md)). With 0.2.0 (run
-[50469311758](https://github.com/adzpm/broom/actions/runs/50469311758),
-on the data without the Electron profiles) Mole was faster from a cold
-cache on every runner (0.74 to 0.75) and the first look gave no conclusion
-(0.69 to 0.84); the repeat look was 0.24 to 0.28, and junk 6.95 to 7.81.
+attributes in batches ([#71](https://github.com/adzpm/broom/pull/71);
+[how the walk reads a folder](DISK-USAGE.md#how-the-walk-reads-a-folder)).
+On the same runners, run
+[50513351001](https://github.com/adzpm/broom/actions/runs/50513351001)
+timed 0.2.0 and this walk together, on the data without the Electron
+profiles: the walk took 58.5 to 80.6% of 0.2.0's time in every mode, and
+0.2.0 was slower than Mole on every runner cold and on a first look. The
+published run of 0.2.0
+([50469311758](https://github.com/adzpm/broom/actions/runs/50469311758),
+other runners, the same data as 50513351001) gave Mole faster cold (0.74
+to 0.75), no conclusion on a first look (0.69 to 0.84) and 0.24 to 0.28
+on a repeat look.
 
 Beside the pairs:
 
 - broom at its default for project folders, searching the whole home
   folder instead of `~/Projects`: 5.14 s, 5.51 s and 5.79 s (warm
   medians), 6.27 to 8.43 times less than Mole's search of `~/Projects`
-  (95% intervals 6.46–8.37, 6.23–9.11 and 4.86–7.97, computed the same way
-  outside `bench summary`).
+  (the ratio of the medians; `bench summary` gives no interval for it).
 - Mole's junk dry run with administrator rights (`mole-sudo`, not a pair):
   107.9 s, 115.1 s and 72.5 s; broom in the same rounds 14.4 s, 14.7 s
   and 7.20 s. It adds 38.6 to 38.9 GB outside the data, 38.05 GB of it the
   simulators' shared cache in `/Library/Developer/CoreSimulator/Caches`,
   which broom does not touch.
 - **Where Mole's junk time goes.** Its `--debug` run (not a timed run; the
-  step times sum to 85.8, 100.4 and 70.0 s): the steps broom has no
+  step times sum to 85.9, 100.5 and 70.1 s): the steps broom has no
   counterpart for in its junk scan (leftovers of removed applications, the
   large-file and project hints, launch agent and container checks) take
-  7.0 to 13.2 s, 10.1 to 13.1%. The largest steps are its developer tools
+  7.0 to 13.2 s, 10.0 to 13.1%. The largest steps are its developer tools
   (30 to 37 s) and the user's caches and logs (17 to 23 s).
 - **Where broom's disk-usage time goes.** Its own walk (`scanned_ms` in its
   JSON) is a median of 96 to 97% of its wall-clock time (50 runs per
@@ -680,9 +689,10 @@ runs each; Mole's sum over its processes counts shared pages once per
 process, so its largest process is the figure to compare. broom's
 disk-usage view keeps every folder and file it measured, with its name,
 size, identity and dates, so that the screen can be browsed: 5.2 to 5.7
-times Mole's memory here (0.2.0 took 282 to 310 MB on the earlier data;
-[Disk usage](DISK-USAGE.md) gives 105 bytes an entry live in 0.2.1). In
-the junk scan it is the other way round: broom used 55 to 56% of Mole's
+times Mole's memory here (about 108 bytes an entry live on the data, and
+59 to 61% of 0.2.0's peak on the same runners in run 50513351001: [how the
+walk reads a folder](DISK-USAGE.md#how-the-walk-reads-a-folder)). In the
+junk scan it is the other way round: broom used 55 to 56% of Mole's
 largest process.
 
 ### What each finds
@@ -725,11 +735,11 @@ profile data. Kind by kind, where they differ:
   protected none here, and on a real Mac it would keep some: the 0.16 is
   an upper bound. broom has no rule for a browser's service worker cache.
 - **Both take**: the caches the four Electron applications keep in
-  `~/Library/Application Support` (0.99 GB each: HTTP caches, code caches,
-  GPU, Dawn and shader caches, and VS Code's and Cursor's `CachedData` and
-  `CachedExtensionVSIXs`), broom by its rule `electron-caches`
-  ([Rules](RULES.md#caches-in-application-support)), Mole by rules by name
-  ([Slack,
+  `~/Library/Application Support` (0.99 GB in all, with each tool: HTTP
+  caches, code caches, GPU, Dawn and shader caches, and VS Code's and
+  Cursor's `CachedData` and `CachedExtensionVSIXs`), broom by its rule
+  `electron-caches` ([Rules](RULES.md#caches-in-application-support)),
+  Mole by rules by name ([Slack,
   Discord](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/app_caches.sh#L1171-L1179),
   [VS
   Code](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/app_caches.sh#L626-L632),
@@ -742,22 +752,24 @@ profile data. Kind by kind, where they differ:
   [user.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/user.sh#L3009-L3016)),
   so that Cursor's `GrShaderCache` (2 MB) is broom's alone. Both take the
   two older iOS DeviceSupport versions (0.60) and keep the two newest.
-- **Mole would remove, broom lists without selecting**: the Go module cache
-  (0.67, which Mole empties with `go clean -modcache`), uv's, pre-commit's
-  and Corepack's caches in `~/.cache` (0.51; broom lists the entries of
-  `~/.cache` for you to check), Yarn's cache (0.33), the Trash (0.20;
-  broom empties it only when you pick it), Cargo's downloaded crate
+- **Mole would remove, broom lists without selecting**: the Go module
+  cache (0.67, which Mole empties with `go clean -modcache`), uv's,
+  pre-commit's and Corepack's caches in `~/.cache` (0.51; broom lists the
+  entries of `~/.cache` for you to check), Yarn's cache (0.33), the Trash
+  (0.20; broom empties it only when you pick it), Cargo's downloaded crate
   archives (0.09; without one Cargo downloads the crate again,
   [Rules](RULES.md#what-is-listed-and-not-selected)), and among the "other
-  application caches" Notion's and Obsidian's (0.04) and of the caches of
-  macOS services, which broom never selects, Help's (0.01). uv's 0.41 is
-  there because uv is not installed on the runner: Mole then removes the
-  whole cache by its own rule, once no uv process runs
+  application caches" Notion's and Obsidian's (0.04; broom lists their
+  folders, `notion.id` and `md.obsidian`, without selecting them, as its
+  note says, because they are not named after an application) and of the
+  caches of macOS services, which broom never selects, Help's (0.01). uv's
+  0.41 is there because uv is not installed on the runner: Mole then
+  removes the whole cache by its own rule, once no uv process runs
   ([dev.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/dev.sh#L247-L265));
   with uv installed, as it is wherever a uv cache grows, Mole runs `uv
   cache prune`, which removes only what nothing uses.
-- **broom selects, Mole leaves on purpose**: the rest of Gradle's caches
-  (0.50: the build cache, the transforms, the version caches; Mole's
+- **broom selects, Mole leaves by its own choice**: the rest of Gradle's
+  caches (0.50: the build cache, the transforms, the version caches; Mole's
   default whitelist keeps `~/.gradle/caches`,
   [base.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/base.sh#L222-L244));
   the sources Cargo unpacked (0.40; Mole cleans only the downloaded
@@ -768,13 +780,24 @@ profile data. Kind by kind, where they differ:
   whitelist, same lines); the caches of JetBrains Toolbox and VLC (0.06;
   Mole's list of protected applications,
   [app_protection_data.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh));
-  Signal's (0.01), kept by the guard described next; the updates VS Code
-  and Cursor downloaded (0.25; Mole lists Slack's; Cursor's identifier,
-  `com.todesktop.*`, is on the same list of protected data, and this
-  benchmark did not trace which of Mole's rules keeps VS Code's).
+  and the updates VS Code and Cursor downloaded (0.25; Mole lists
+  Slack's). For these two the reason is Mole's protection of whole
+  identifiers, not a rule about updates: its sweep of `~/Library/Caches`
+  ([user.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/user.sh#L424-L475))
+  hands each folder to `safe_clean`, which skips what `should_protect_path`
+  protects ([clean.sh](https://github.com/tw93/Mole/blob/V1.77.0/bin/clean.sh#L1048-L1051));
+  that checks the folder's name with `should_protect_data`
+  ([app_protection.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection.sh#L848-L855)),
+  which protects `com.microsoft.*`
+  ([L236](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection.sh#L236))
+  and, by Mole's list of protected data, Cursor's `com.todesktop.*`
+  ([app_protection_data.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh#L279-L281)).
+  Traced in Mole's code: the run's output does not name what Mole
+  skipped.
 - **broom selects, Mole keeps without administrator rights**: the caches
   the applications of the data keep in `~/Library/Caches/<identifier>` and
-  their logs (0.46 of the second row; Mole takes 0.06). They are Foundation
+  their logs (0.46 of the second row; Mole takes 0.06), and Signal's cache
+  (0.01, among the "other application caches"). They are Foundation
   URL caches, a `Cache.db` database with its files, as a real application
   writes them. Mole removes such a cache only when it can tell that no
   process has its database open, and for that it needs an `lsof` that sees
@@ -916,14 +939,17 @@ Earlier runs, not used for the numbers above, and why:
   The changes between the two releases
   ([V1.76.0...V1.77.0](https://github.com/tw93/Mole/compare/V1.76.0...V1.77.0))
   touch `clean`, `purge`, `uninstall` and `analyze`.
-- [50364149283](https://github.com/adzpm/broom/actions/runs/50364149283) and
-  [50349055150](https://github.com/adzpm/broom/actions/runs/50349055150), the
-  first published numbers (four runners), on the first version of the data:
-  most caches laid out as folders named by two hex digits, no `~/.cache`
-  tool caches, no Electron `Code Cache` or GPU folders, Gradle and Cargo
-  each one item. Their junk ratio, 16.4 to 20.4, was mostly that layout
-  (see *Sensitivity*); their disk-usage, project-folder and start-up
-  verdicts were those above. An independent review found the layout, a
+- [50364149283](https://github.com/adzpm/broom/actions/runs/50364149283)
+  and
+  [50349055150](https://github.com/adzpm/broom/actions/runs/50349055150),
+  the first published numbers (four runners), on the first version of the
+  data: most caches laid out as folders named by two hex digits, no
+  `~/.cache` tool caches, no Electron `Code Cache` or GPU folders, Gradle
+  and Cargo each one item. Their junk ratio, 16.4 to 20.4, was mostly that
+  layout (see *Sensitivity*). With broom 0.2.0 they had broom faster at
+  project folders on every runner, and Mole faster at disk usage on every
+  runner: cold (0.66 to 0.75), on a first look (0.71 to 0.79) and on a
+  repeat look (0.23 to 0.25). An independent review found the layout, a
   count of what Mole finds that left out its tool-run cleanups (the Go
   module cache), and other errors; this version answers it.
 - [50313213853](https://github.com/adzpm/broom/actions/runs/50313213853):
@@ -951,5 +977,6 @@ gh workflow run bench.yml -R <owner>/<repo> -f broom_version=0.2.1 -f mole_versi
 ```
 
 with `any` for a release that is whatever the tap or Homebrew gives that
-day. A run takes two to three and a half hours of three macOS runners at
-once, then a summary job.
+day. The run above took 1 h 31 min to 1 h 51 min on each of three macOS
+runners at once, then a summary job; the published run of 0.2.0 took
+1 h 53 min to 2 h 1 min.

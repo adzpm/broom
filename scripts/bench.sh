@@ -98,7 +98,7 @@ fi
 REPS_STARTUP=${BENCH_REPS_STARTUP:-15}
 # The releases measured: what the tap and Homebrew must give; "any" takes
 # whatever they give (each runner records it in env.txt).
-BROOM_VERSION=${BENCH_BROOM_VERSION:-0.2.0}
+BROOM_VERSION=${BENCH_BROOM_VERSION:-0.2.1}
 # The release of Mole Homebrew must give; "any" takes whatever it gives.
 MOLE_EXPECTED=${BENCH_MOLE_VERSION:-1.77.0}
 
