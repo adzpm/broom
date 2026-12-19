@@ -134,6 +134,25 @@ of the job's timeout. Cases can be run one at a time: `scripts/e2e.sh
 otherwise save its small build cache under the key of the `macos (rest)`
 job (`macos (screens)` builds without it for the same reason).
 
+**What reads the fixtures.** A file just written is read soon after by
+whatever watches the disk: Spotlight's importer (`mdworker_shared`),
+Quick Look's thumbnail makers, on a Mac of one's own an antivirus. broom
+marks what a process holds open as in use and does not select it, and
+refuses it when it is named with `--path`. broom disregards the readers
+macOS runs. The cases must not rest on that, because it is what they test.
+This is how an Intel run of `large` once failed: Spotlight held the
+freshly written fixture. So every case that checks what is selected or
+names a fixture (`junk`, `access`, `large`, `artifacts`, `ui-junk`,
+`ui-unselectable`) first calls `unheld` on its fixtures. It asks lsof as
+root (`sudo -n`, so that it sees every process, whatever broom makes of
+it) for any process that holds a file of them open or works in one, and
+waits until none has for two seconds. After two minutes held it fails the
+case, naming the holders. It fails at once if `sudo -n` is refused, and
+when it had to wait it says for what, so a log shows how often a reader
+was there. The fixtures of `large` and `artifacts` also lie in folders
+named `*.noindex` (`~/BroomE2E-large.noindex`,
+`~/BroomE2E-projects.noindex`), which Spotlight does not read at all.
+
 `.github/workflows/e2e-tap.yml` covers what depends on others. It checks
 the released cask (`scripts/e2e.sh tap`): `brew install --cask
 adzpm/tap/broom`, that the quarantine flag is gone from the binary,
@@ -170,15 +189,19 @@ before the install.
 (`scripts/bench.sh`, with the same guard; the method and the results are
 in [Benchmarks](BENCHMARKS.md)). It installs Mole on the runner, so it is
 started by hand only (`gh workflow run bench.yml -f broom_version=<release>
--f mole_version=<release>`), and takes two to three and a half hours on
-each of three runners. Its data generator, `bench home`, writes half a
+-f mole_version=<release>`). A run of every pair takes two to three and a
+half hours on each of three runners. `-f pairs=diskusage` times only the
+pairs named, and `-f main_build=true` also times broom built from the
+commit the run is started on. Its data generator, `bench home`, writes half a
 million files into the home folder it is given: never run it on a Mac
 someone uses.
 
-What a hosted runner cannot show, to check by hand on a Mac of one's own
-before a release that touches it. No step sends anything of yours to the
-Trash: each works on something made for the check, and says how to put
-things back.
+What a hosted runner cannot show, to check by hand on a Mac of one's own:
+before a release, the steps it touches; before a public launch, all of
+them. No step sends anything of yours to the Trash or removes
+it: each works on something made for the check and says how to put it
+back. Where a step looks at what would go for good, it declines or
+stops at a dry run.
 
 - **Without Full Disk Access, for real.** Remove the terminal from System
   Settings > Privacy & Security > Full Disk Access (and quit it), then
@@ -224,33 +247,150 @@ things back.
   arrow keys (the counter "Showing … of …" must reach the total), and
   decline it with `n`: nothing is removed.
 
+Since 0.2.1, in the interface unless a command is given:
+
+- **Electron caches.** An Electron application you use (Slack, VS Code, Discord) open: Junk cleanup lists its `Cache/Cache_Data` and `Code Cache` under `electron-caches`, `in use`, not ticked; quit it and press `r`: ticked. Do not clean: they go for good.
+- **Held back, both folders.** A password manager or Docker Desktop installed: its folder in `~/Library/Caches` and its Chromium caches in `~/Library/Application Support/<its name>` are listed `check first`, not ticked, with the note in the details.
+- **Ticking a held-back entry by hand.** Select nothing (`n`), tick one of those entries (`space`), press `c`: the confirmation lists exactly it; decline with `n`, as it would go for good.
+- **Held back on the command line.** `broom clean --path <that entry> --dry-run`: refused, "held back for you to check", pointing to the interface.
+- **In use by a process.** `mkdir -p ~/Library/Logs/broom-check && echo x > ~/Library/Logs/broom-check/a.log`, then `tail -f ~/Library/Logs/broom-check/a.log` in another tab: `broom scan --module junk` shows `~/Library/Logs/broom-check  [in use by tail]`, not selected; stop `tail`, scan again: no longer in use; then `rm -rf ~/Library/Logs/broom-check`.
+- **A fresh download is not held by Spotlight.** Download a file of some tens of MB that you want anyway (an application's `.dmg`), and within seconds run `broom clean --module large --min-size 10MB --path <that file> --dry-run`: `would trash`, never refused as `in use by mdworker_shared`; nothing moves.
+- **Disk usage, time.** `time broom scan --module diskusage --json >/dev/null` on the home folder: note the time (and the previous release's on the same Mac, if you have it); Disk usage in the interface shows its first list after about as long.
+- **Disk usage, browsing and the Trash.** `mkdir ~/broom-check-du && echo x > ~/broom-check-du/a`; in Disk usage go into folders and back (`enter`, `←`), move to `broom-check-du`, press `t` and confirm: it is in the Trash; put it back on the Undo screen, then `rm -rf ~/broom-check-du`.
+
 ## Releasing
 
-A release is made by pushing a tag. On `main`:
-
-```sh
-git tag -a v0.1.1 -m "broom 0.1.1"
-git push origin v0.1.1
-```
-
-The `release` workflow runs the same checks as every pull request (`check`,
-`macos` (screens, and the rest), `trivy`, `e2e`; they live in `.github/workflows/checks.yml`, which `ci.yml`
-and `release.yml` both call, so the two cannot drift apart) and then
-[GoReleaser](https://goreleaser.com) (`.goreleaser.yaml`): it builds the
-universal macOS binary, creates the GitHub release with the archive and
+A release is made by pushing a `v*` tag. The `release` workflow runs the
+same checks as every pull request (`check`, `macos` (screens, and the
+rest), `trivy`, `e2e`). They live in `.github/workflows/checks.yml`,
+which `ci.yml` and `release.yml` both call, so the two cannot drift
+apart. Then it runs [GoReleaser](https://goreleaser.com)
+(`.goreleaser.yaml`, at the version pinned in `release.yml`). GoReleaser
+builds the universal macOS binary, cross-compiled on Linux, as the
+binaries are cgo-free. It creates the GitHub release with the archive and
 `checksums.txt` using the workflow's `GITHUB_TOKEN`, and commits the
 Homebrew cask to [adzpm/homebrew-tap](https://github.com/adzpm/homebrew-tap)
-over SSH. The push to the tap uses a deploy key with write access to that one
-repository; its private half is the `HOMEBREW_TAP_DEPLOY_KEY` Actions secret
-of this repository. If the secret is missing the workflow fails before it
-releases anything. A published tag is never moved: if a release fails, fix
-the cause and tag the next version. `task release:check` validates the
-GoReleaser config and `task snapshot` builds a local snapshot without
-publishing.
+over SSH. The push to the tap uses a deploy key with write access to that
+one repository; its private half is the `HOMEBREW_TAP_DEPLOY_KEY` Actions
+secret of this repository. If the secret is missing, the workflow fails
+before it releases anything. A published tag is never moved: if a
+release fails, fix the cause and tag the next version.
 
 When GitHub cancels a job of `ci` or `release` because no hosted runner
 took it (mostly `macos`, after 15 minutes in the queue), the
-`rerun-unacquired` workflow re-runs the failed jobs of that run by itself, at
-most twice, so a release held up that way goes out without anyone touching
-it; `scripts/rerun-unacquired.sh` decides, and never re-runs a real failure
-or a run that a person or a newer push cancelled.
+`rerun-unacquired` workflow re-runs the failed jobs of that run by
+itself, at most twice. So a release held up that way goes out without
+anyone touching it. `scripts/rerun-unacquired.sh` decides, and never
+re-runs a real failure or a run that a person or a newer push cancelled.
+
+The steps, as 0.2.1 was released (`X.Y.Z` stands for the new version):
+
+1. **Main's `ci` is green on the commit.** Tag the newest commit of
+   `main`, and only once its `ci` run has passed every job:
+
+   ```sh
+   git fetch origin
+   gh run list --workflow ci.yml --commit "$(git rev-parse origin/main)"
+   gh run watch <run> --exit-status
+   ```
+
+   A job cancelled because no runner took it is re-run by
+   `rerun-unacquired`. If it is not, re-run that run's failed jobs once
+   (`gh run rerun <run> --failed`), and only for the newest run of `main`.
+   `ci` has one concurrency group per branch with `cancel-in-progress`,
+   so re-running an older run of `main` cancels the newer one. Any other
+   failure means no tag: fix it on `main` first.
+
+2. **The release build, locally.** On a Mac, at that commit, with
+   GoReleaser at the version `release.yml` pins:
+
+   ```sh
+   task release:check   # the configuration is valid
+   task snapshot        # dist/, nothing published; the version reads <last tag>-SNAPSHOT-<commit>
+   git status           # clean: the snapshot runs `task tidy` first, and go.mod must not change
+   lipo -info dist/broom_darwin_all/broom    # x86_64 arm64
+   sb=$(mktemp -d)/sb; scripts/sandbox.sh "$sb"   # a fixture home
+   for a in arm64 x86_64; do                 # x86_64 runs under Rosetta
+     arch -$a dist/broom_darwin_all/broom --version
+     BROOM_SANDBOX=$sb arch -$a dist/broom_darwin_all/broom scan --module diskusage --json >/dev/null && echo ok
+   done
+   ```
+
+   Both architectures must start, print the version and finish the
+   sandbox scan with exit status 0. The disk-usage walk calls libSystem
+   through assembly and a `//go:cgo_import_dynamic`, so this is where a
+   Go or GoReleaser upgrade that broke the build would show. If the
+   snapshot fails or a binary misbehaves, there is no release. Then
+   remove `dist/`; keep the sandbox for step 6.
+
+3. **The tag**, annotated, on that commit:
+
+   ```sh
+   git tag -a vX.Y.Z -m "broom X.Y.Z" <commit>
+   git push origin vX.Y.Z
+   ```
+
+   Neither the workflow nor GoReleaser needs an annotated tag. `on: push:
+   tags: v*` starts on either kind. GoReleaser finds the tag on the
+   commit and the previous tag for the changelog with `git` commands that
+   count lightweight tags too. `.goreleaser.yaml` uses none of the tag
+   message's fields. 0.1.5 to 0.2.0 were lightweight tags and released
+   the same way. An annotated tag is used because it records who tagged,
+   when and why: `git show vX.Y.Z` says so, and plain `git describe` sees
+   only annotated tags.
+
+4. **The workflow.** Watch it to the end:
+
+   ```sh
+   gh run list --workflow release.yml --limit 1
+   gh run watch <run> --exit-status
+   ```
+
+   After it, `e2e-tap` installs the cask from the tap on macOS 26,
+   macOS 15 and Intel, checks `broom --version` against it and runs a
+   scan. Watch that run too.
+
+5. **The notes.** GoReleaser writes the release's body as `## Changelog`
+   and one line per commit since the previous tag. Above it goes text
+   written for a user, by hand, once the release exists. It opens with
+   what a user will notice, then the fixes, then what a script will
+   notice (what `clean --yes` takes, new warnings, exit statuses). It
+   ends with "The archive's SHA-256 is in `checksums.txt` below". Links
+   point at the tag (`blob/vX.Y.Z/docs/...`), and figures are measured
+   ones, with where they were measured. It is in English, and credits no
+   tool that helped write it. The commit list stays below, as
+   `## Changelog (every merged pull request)`.
+
+   ```sh
+   gh release view vX.Y.Z --json body -q .body > changelog.md
+   # notes.md: the text above, then changelog.md with its heading renamed
+   gh release edit vX.Y.Z --notes-file notes.md
+   ```
+
+6. **What was published.** In a new, empty temporary folder (not with
+   Homebrew, and never against your real home):
+
+   ```sh
+   v=X.Y.Z; u=https://github.com/adzpm/broom/releases/download/v$v
+   curl -fsSLO $u/broom_${v}_darwin_all.tar.gz && curl -fsSLO $u/checksums.txt
+   shasum -a 256 -c checksums.txt            # OK
+   tar -xzf broom_${v}_darwin_all.tar.gz      # broom, LICENSE, README.md
+   lipo -info broom                          # x86_64 arm64
+   arch -arm64 ./broom --version; arch -x86_64 ./broom --version    # X.Y.Z, twice
+   ```
+
+   Run the sandbox scan of step 2 with this binary on both architectures,
+   then remove the sandbox (`chmod -R u+w` first: it holds folders
+   without write permission).
+   Check the release has exactly the archive and `checksums.txt`, and is
+   neither a draft nor a prerelease. Then check the cask:
+
+   ```sh
+   gh api repos/adzpm/homebrew-tap/contents/Casks/broom.rb -H 'Accept: application/vnd.github.raw'
+   ```
+
+   Its `version` must be X.Y.Z and its `sha256` the archive's line of
+   `checksums.txt`. Its `url`, with the version put in, must be the URL
+   downloaded above. Against the previous release's cask, only the
+   version and the `sha256` change. Remove the temporary folder by its
+   path.
