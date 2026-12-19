@@ -22,7 +22,14 @@ be relied on (moved, copied or changed here recently, or dated like a file
 from an archive) is never called old. The details pane says which date a
 file is judged by. A file open in a running program is
 marked `in use` and not selected for you; this is checked again, with
-`lsof`, right before the confirmation.
+`lsof`, right before the confirmation. A file that macOS only reads
+(Spotlight's importer indexing it, Quick Look drawing its icon) is not in
+use: see [What macOS only reads](RULES.md#what-macos-only-reads). When the list of open files cannot be had in full (lsof
+failed, was stopped at its time limit, or its output was cut short),
+every file counts as possibly open, never as free: the scan says so in a
+warning (`warnings` of `broom scan --json`, and printed by `scan` and
+`clean`), and a file named with `--path` is refused unless
+`--include-running` is given.
 
 The scan stays out of `~/Library`, the Trash, hidden folders, application
 bundles and document packages (and any folder Finder shows as one item),

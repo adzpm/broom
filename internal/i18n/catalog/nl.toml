@@ -913,6 +913,7 @@ basis_modified = "de laatste wijziging; macOS heeft geen latere opening vastgele
 basis_none = "niets betrouwbaars"
 no_open_files = "de lijst met geopende bestanden is niet beschikbaar"
 unknown_holder = "een proces dat het misschien open heeft"
+open_files_unknown = "broom kon niet lezen welke bestanden open zijn, dus elk bestand is gemarkeerd als mogelijk open en wordt alleen met --include-running genomen"
 not_an_age = "ongeldige instelling: {value} is geen leeftijd zoals 1y, 18m (maanden), 6w of 90d"
 
 [artifacts]

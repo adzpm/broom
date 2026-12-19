@@ -913,6 +913,7 @@ basis_modified = "a última alteração; o macOS não tem registro posterior de 
 basis_none = "nada confiável"
 no_open_files = "a lista de arquivos abertos não está disponível"
 unknown_holder = "um processo que pode estar com ele aberto"
+open_files_unknown = "o broom não conseguiu ler quais arquivos estão abertos, então cada arquivo é marcado como possivelmente aberto e só é levado com --include-running"
 not_an_age = "ajuste inválido: {value} não é uma idade como 1y, 18m (meses), 6w ou 90d"
 
 [artifacts]

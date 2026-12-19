@@ -206,6 +206,48 @@ printed() { grep -qF -- "$1" "$2" || fail "broom did not print \"$1\" ($2)"; }
 absent() { [ ! -e "$1" ] && [ ! -L "$1" ] || fail "still there: $1"; }
 present() { [ -e "$1" ] || fail "missing: $1"; }
 
+# unheld <path>...: waits until no process holds a file of the paths
+# open or works in one of them, and none has for two seconds. A file just
+# written is read by whatever watches the disk (Spotlight's importer,
+# Quick Look, an antivirus) for a moment soon after; a step that checks
+# what broom selects, or names a fixture, must not meet that moment. It
+# asks lsof itself, as root (sudo -n), so that it sees every process,
+# whatever broom would make of it: the cases do not rest on what broom
+# disregards. After two minutes held it fails, and says by what.
+unheld() {
+	local quiet=0 tries=0 held="" seen=""
+	# Without root's lsof, holders would see too little to say none.
+	sudo -n /usr/bin/true 2>/dev/null || fail "sudo -n is refused: unheld cannot ask lsof as root"
+	while [ "$quiet" -lt 4 ]; do
+		held=$(holders "$@")
+		if [ -z "$held" ]; then
+			quiet=$((quiet + 1))
+		else
+			quiet=0
+			seen=$held
+		fi
+		tries=$((tries + 1))
+		[ "$tries" -lt 240 ] || fail "still held open after two minutes: $held"
+		[ "$quiet" -ge 4 ] || sleep 0.5
+	done
+	# Said, so that a log shows how often a reader was there.
+	[ -z "$seen" ] || printf '[%s] waited for: %s\n' "$CASE" "$(echo "$seen" | tr '\n' ';')"
+}
+
+# holders <path>...: the processes that hold a file of the paths open, or
+# work in one of them, one "command pid path" a line, the path whole.
+holders() {
+	local p
+	for p in "$@"; do
+		[ -e "$p" ] || continue
+		if [ -d "$p" ]; then
+			sudo -n /usr/sbin/lsof -n -P -w -F pcn +D "$p" 2>/dev/null
+		else
+			sudo -n /usr/sbin/lsof -n -P -w -F pcn -- "$p" 2>/dev/null
+		fi
+	done | awk '/^p/ { pid = substr($0, 2) } /^c/ { cmd = substr($0, 2) } /^n/ { print cmd, pid, substr($0, 2) }'
+}
+
 # fill <path> <kilobytes>: random content, with its folders.
 fill() {
 	mkdir -p "$(dirname "$1")"
@@ -328,6 +370,7 @@ case_junk() {
 	fill "$E/Local Storage/leveldb/000003.log" 64
 	fill "$N/Cache/Cache_Data/f_000001" 512
 	for p in C L A M E N; do keep "before-$p" "${!p}"; done
+	unheld "$C" "$L" "$E" "$N"
 	ls -la "$TRASH" >"$OUT/$CASE/trash-before.txt"
 	local log0
 	log0=$(log_sha)
@@ -366,6 +409,7 @@ case_junk() {
 	ok "the removal log unchanged by scan and dry run"
 
 	say "clean: what regenerates is removed, the rest goes to the Trash"
+	unheld "$C" "$L" "$E"
 	b clean clean --yes --rule user-caches --rule user-logs --rule xcode-archives --rule maven-repository \
 		--rule electron-caches
 	expect_rc 0
@@ -1058,6 +1102,7 @@ case_access() {
 	case " $(/usr/bin/id -Gn) " in *" staff "*) ;; *) fail "runner is not in the group staff" ;; esac
 	keep before-root-cache "$root_cache"
 	keep before-drop-cache "$drop_cache"
+	unheld "$root_cache" "$group_cache" "$acl_cache" "$drop_cache"
 	b scan-json-root scan --json
 	expect_rc 0
 	finding "$LAST" "$root_cache" '.access == "held" and (.selected | not)'
@@ -1151,7 +1196,8 @@ held_left() {
 # --- 5. large files, old files, duplicates ----------------------------------
 
 case_large() {
-	local D=$HOME/BroomE2E-large
+	# A folder named *.noindex: Spotlight does not read what is in it.
+	local D=$HOME/BroomE2E-large.noindex
 	local big=$D/Movies/broom-e2e-big.mov old=$D/Archives/broom-e2e-old.zip
 	local run p
 
@@ -1162,6 +1208,7 @@ case_large() {
 	opened_long_ago 202001151200 "$old"
 	keep before-big "$big"
 	keep before-old "$old"
+	unheld "$big" "$old"
 
 	b scan-json scan --module large --min-size 20MB --json
 	expect_rc 0
@@ -1180,6 +1227,7 @@ case_large() {
 	unchanged big "$big" "without --path the large file stays"
 	unchanged old "$old" "without --path the old file stays"
 
+	unheld "$big" "$old"
 	b clean clean --module large --min-size 20MB --path "$big" --path "$old" --yes
 	expect_rc 0
 	last_run
@@ -1202,7 +1250,8 @@ case_large() {
 }
 
 case_artifacts() {
-	local P=$HOME/BroomE2E-projects
+	# A folder named *.noindex: Spotlight does not read what is in it.
+	local P=$HOME/BroomE2E-projects.noindex
 	local web=$P/web-shop nm=$P/web-shop/node_modules tgt=$P/cli-tool/target run p
 
 	say "two projects in git: node_modules next to package.json, target next to Cargo.toml"
@@ -1221,6 +1270,7 @@ case_artifacts() {
 	done
 	keep before-nm "$nm"
 	keep before-tgt "$tgt"
+	unheld "$P"
 
 	b scan-json scan --module artifacts --json
 	expect_rc 0
@@ -1238,6 +1288,7 @@ case_artifacts() {
 		listed "would trash" "${!p}"
 		unchanged "$p" "${!p}" "the dry run lists ${!p} and leaves it"
 	done
+	unheld "$P"
 	b clean clean --module artifacts --path "$nm" --path "$tgt" --yes
 	expect_rc 0
 	last_run
@@ -1716,6 +1767,7 @@ case_ui_junk() {
 	keep before-C "$UI_C"
 	keep before-L "$UI_L"
 	keep before-A "$UI_A"
+	unheld "$UI_C" "$UI_L"
 	ui_config
 
 	say "the home screen, then Junk cleanup"
@@ -1890,6 +1942,7 @@ case_ui_unselectable() {
 	fill "$UI_C/index.db" 64
 	keep before-held "$UI_HELD"
 	keep before-locked "$UI_LOCKED"
+	unheld "$UI_C"
 	ui_config
 
 	ui_start
@@ -1997,10 +2050,10 @@ cleanup_startup() {
 }
 
 # shellcheck disable=SC2329 # called by name, after the case
-cleanup_large() { rm -rf "$HOME/BroomE2E-large"; }
+cleanup_large() { rm -rf "$HOME/BroomE2E-large.noindex"; }
 
 # shellcheck disable=SC2329 # called by name, after the case
-cleanup_artifacts() { rm -rf "$HOME/BroomE2E-projects"; }
+cleanup_artifacts() { rm -rf "$HOME/BroomE2E-projects.noindex"; }
 
 # shellcheck disable=SC2329 # called by name, after the case
 cleanup_diskusage() { rm -rf "$HOME/BroomE2E-du"; }

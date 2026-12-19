@@ -63,8 +63,15 @@ func systemHolders(ctx context.Context, paths []string) (map[string]string, erro
 // administrator rights lsof sees the processes of the user, which are
 // the ones that write in the user's caches and logs.
 func systemOpenFiles(ctx context.Context, uid int) (map[string]string, error) {
-	// -u: the user's processes; the rest as systemHolders.
-	return runLsof(ctx, []string{"-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcn"})
+	return runLsof(ctx, openFilesArgs(uid))
+}
+
+// openFilesArgs are lsof's arguments for every file the processes of a
+// user hold open: -u the user's processes, the rest as systemHolders;
+// -F pcfn the descriptor besides, to tell the program a process runs
+// (its first "txt" entry) from the files it opened.
+func openFilesArgs(uid int) []string {
+	return []string{"-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcfn"}
 }
 
 // lsofEnv is the whole environment lsof runs with: a fixed UTF-8
@@ -139,12 +146,34 @@ const maxHolderName = 64
 // parseHolders reads lsof's field output: a process ("p"), its command
 // ("c"), then the files it has open ("n"). The command is a name read
 // from another program: it is cut, and what does not print is dropped.
-// The files of the processes skipped are not read. A name is read as
-// lsof escapes it (see unescapeName).
+// The files of the processes skipped are not read, nor those of a
+// reader of macOS that only reads them to index or draw them
+// (env.IsSystemReader, told by the program the process runs). A name is
+// read as lsof escapes it (see unescapeName).
 func parseHolders(out []byte, skipped ...int) map[string]string {
 	found := make(map[string]string)
-	command := ""
-	skip := false
+
+	for _, proc := range readProcesses(out) {
+		if slices.Contains(skipped, proc.pid) || proc.command == "" || env.IsSystemReader(proc.exe) {
+			continue
+		}
+
+		for _, name := range proc.names {
+			if _, seen := found[name]; !seen {
+				found[name] = proc.command
+			}
+		}
+	}
+
+	return found
+}
+
+// readProcesses reads lsof's field output, process by process.
+func readProcesses(out []byte) []lsofProcess {
+	var (
+		procs []lsofProcess
+		proc  *lsofProcess
+	)
 
 	sc := bufio.NewScanner(bytes.NewReader(out))
 	for sc.Scan() {
@@ -153,21 +182,44 @@ func parseHolders(out []byte, skipped ...int) map[string]string {
 			continue
 		}
 
+		if line[0] == 'p' {
+			pid, _ := strconv.Atoi(line[1:])
+			procs = append(procs, lsofProcess{pid: pid})
+			proc = &procs[len(procs)-1]
+
+			continue
+		}
+
+		if proc == nil {
+			continue
+		}
+
 		switch line[0] {
-		case 'p':
-			pid, err := strconv.Atoi(line[1:])
-			command, skip = "", err == nil && slices.Contains(skipped, pid)
 		case 'c':
-			command = printable(line[1:])
+			proc.command = printable(line[1:])
+		case 'f':
+			proc.fd = line[1:]
 		case 'n':
 			name := unescapeName(line[1:])
-			if _, seen := found[name]; !seen && command != "" && !skip {
-				found[name] = command
+			if proc.fd == "txt" && proc.exe == "" {
+				proc.exe = name
 			}
+
+			proc.names = append(proc.names, name)
 		}
 	}
 
-	return found
+	return procs
+}
+
+// lsofProcess is what lsof printed of one process: its command, the
+// program it runs (its first "txt" file, as the kernel names it), and
+// the files it holds open. Its files count once all of it is read: the
+// program comes after the folder it works in.
+type lsofProcess struct {
+	pid              int
+	command, fd, exe string
+	names            []string
 }
 
 // hexEscape is how long lsof's escape of a byte is: \xNN.

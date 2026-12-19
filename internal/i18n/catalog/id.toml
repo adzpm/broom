@@ -857,6 +857,7 @@ limits_hint = "Ukuran seperti 100MB atau 1.5GB. Usia seperti 1y, 18m (bulan), 6w
 
 [data.large]
 unknown_holder = "proses yang mungkin membukanya"
+open_files_unknown = "broom tidak dapat membaca berkas mana yang terbuka, jadi setiap berkas ditandai mungkin terbuka dan hanya diambil dengan --include-running"
 not_an_age = "pengaturan salah: {value} bukan usia seperti 1y, 18m (bulan), 6w atau 90d"
 note_open_unknown = "Daftar file yang terbuka tidak tersedia, jadi file ini tidak dipilihkan untuk Anda."
 note_open_in = "Terbuka di {app}."

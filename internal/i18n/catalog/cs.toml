@@ -1005,6 +1005,7 @@ basis_modified = "jeho poslední změny; macOS nemá novější záznam o otevř
 basis_none = "ničeho spolehlivého"
 no_open_files = "seznam otevřených souborů není dostupný"
 unknown_holder = "proces, který ho může mít otevřený"
+open_files_unknown = "broom nemohl zjistit, které soubory jsou otevřené, takže každý soubor je označen jako možná otevřený a vezme se jen s --include-running"
 not_an_age = "chybné nastavení: {value} není stáří jako 1y, 18m (měsíce), 6w nebo 90d"
 
 [artifacts]

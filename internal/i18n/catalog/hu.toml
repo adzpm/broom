@@ -903,6 +903,7 @@ limits_hint = "Méretek, például 100MB vagy 1.5GB. Korok, például 1y, 18m (h
 
 [data.large]
 unknown_holder = "egy folyamat, amely megnyitva tarthatja"
+open_files_unknown = "a broom nem tudta kiolvasni, mely fájlok vannak megnyitva, ezért minden fájl esetleg megnyitottként van jelölve, és csak --include-running mellett vehető"
 not_an_age = "hibás beállítás: a(z) {value} nem kor, mint az 1y, 18m (hónap), 6w vagy 90d"
 note_open_unknown = "A megnyitott fájlok listája nem érhető el, ezért ez a fájl nincs Ön helyett kijelölve."
 note_open_in = "Megnyitva itt: {app}."

@@ -903,6 +903,7 @@ limits_hint = "100MB veya 1.5GB gibi boyutlar. 1y, 18m (ay), 6w veya 90d gibi s�
 
 [data.large]
 unknown_holder = "onu açık tutuyor olabilecek bir işlem"
+open_files_unknown = "broom hangi dosyaların açık olduğunu okuyamadı, bu yüzden her dosya açık olabilir diye işaretlendi ve yalnızca --include-running ile alınır"
 not_an_age = "hatalı ayar: {value}, 1y, 18m (ay), 6w veya 90d gibi bir süre değil"
 note_open_unknown = "Açık dosyaların listesi alınamıyor, bu yüzden bu dosya sizin için seçilmedi."
 note_open_in = "{app} içinde açık."

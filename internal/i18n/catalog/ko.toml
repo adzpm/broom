@@ -858,6 +858,7 @@ limits_hint = "크기는 100MB나 1.5GB, 기간은 1y, 18m(개월), 6w, 90d처�
 
 [data.large]
 unknown_holder = "이 파일을 열고 있을 수 있는 프로세스"
+open_files_unknown = "broom이 어떤 파일이 열려 있는지 읽지 못해, 모든 파일을 열려 있을 수 있다고 표시하며 --include-running을 줄 때만 가져갑니다"
 not_an_age = "잘못된 설정: {value}은(는) 1y, 18m(개월), 6w, 90d 같은 기간이 아닙니다"
 note_open_unknown = "열려 있는 파일 목록을 가져올 수 없으므로 이 파일은 자동으로 선택되지 않습니다."
 note_open_in = "{app}에서 열려 있습니다."

@@ -175,7 +175,10 @@ several rows, the first row whose project file is there decides.
   it printed that cannot be decoded counts for every folder it may lie
   in. When the list of open files cannot be had in full (lsof failed,
   was stopped at its time limit, or printed what broom cannot read),
-  every folder counts as possibly in use, never as free.
+  every folder counts as possibly in use, never as free. What macOS
+  opens only to read (Spotlight's importer, Quick Look's thumbnail makers)
+  does not make a folder in use: see
+  [What macOS only reads](RULES.md#what-macos-only-reads).
 - **Checked again right before it moves.** The folder must still be the
   one the scan saw (a package installed into it since leaves it where it
   is), its project file must still be next to it, git must still vouch

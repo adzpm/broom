@@ -37,6 +37,14 @@ const (
 		"them back from there while they are still in it."
 )
 
+// warnOpenFilesUnknown is the warning of a scan that could not read
+// which files are open (lsof failed, was stopped at its time limit, or
+// its output was cut short): every file is marked as possibly open, and
+// a file named with --path is refused unless --include-running is
+// given. Without a final period: warnings add one.
+const warnOpenFilesUnknown = "broom could not read which files are open, so every file is marked as " +
+	"possibly open and is taken only with --include-running"
+
 // Module is the large and old files module.
 type Module struct {
 	// openFiles lists open files, to mark findings in use.
@@ -127,6 +135,10 @@ func (m Module) Scan(ctx context.Context, opts module.ScanOptions, emit func(ui.
 	res, err := scan(ctx, opts.Env, opts.Config, settings, m.probes(opts.Env), emit)
 	if err != nil {
 		return nil, err
+	}
+
+	if res.openUnknown {
+		opts.Warning(warnOpenFilesUnknown)
 	}
 
 	return res.findings(), nil

@@ -959,6 +959,7 @@ basis_modified = "ultima modificare; macOS nu are o înregistrare mai nouă a de
 basis_none = "nimic de încredere"
 no_open_files = "lista fișierelor deschise nu e disponibilă"
 unknown_holder = "un proces care îl poate avea deschis"
+open_files_unknown = "broom nu a putut citi ce fișiere sunt deschise, așa că fiecare fișier e marcat ca posibil deschis și e luat doar cu --include-running"
 not_an_age = "setare greșită: {value} nu e o vârstă ca 1y, 18m (luni), 6w sau 90d"
 
 [artifacts]

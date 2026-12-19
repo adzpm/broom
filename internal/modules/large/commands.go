@@ -8,6 +8,7 @@ package large
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os/exec"
 	"strconv"
 	"strings"
@@ -16,7 +17,7 @@ import (
 
 // commandTimeout bounds each external command: one that hangs counts
 // as failed.
-const commandTimeout = 20 * time.Second
+var commandTimeout = 20 * time.Second
 
 // lsofPath is lsof on macOS, called by its full path so that nothing
 // else of that name on PATH is run.
@@ -27,24 +28,44 @@ var ErrNoOpenFiles = errors.New("the list of open files is unavailable")
 
 // systemOpenFiles asks lsof for the open files of the user's processes
 // (other users' processes are not visible without administrator
-// rights). It reads; it never signals or changes a process.
+// rights). It reads; it never signals or changes a process. A list
+// counts only when lsof ended by itself, with success, in time, and
+// printed it to the end: what an lsof that was stopped or failed had
+// printed is not the list of open files, and the files of every process
+// after the cut would count as free.
 func systemOpenFiles(uid int) OpenFiles {
 	return func(ctx context.Context) (map[fileKey]string, error) {
 		ctx, cancel := context.WithTimeout(ctx, commandTimeout)
 		defer cancel()
 
-		// -n -P: no name lookups; -w: no warnings; +c 0: whole command
-		// names; -F pcDi: process id, command, device and inode fields.
-		//nolint:gosec // a fixed program; the only variable argument is a number
-		cmd := exec.CommandContext(ctx, lsofPath, "-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcDi")
+		out, err := lsofCommand(ctx, openFilesArgs(uid)).Output()
 
-		out, err := cmd.Output()
-		if err != nil && len(out) == 0 {
+		switch {
+		case ctx.Err() != nil:
+			return nil, errors.Join(ErrNoOpenFiles, ctx.Err())
+		case err != nil:
 			return nil, errors.Join(ErrNoOpenFiles, err)
+		case len(out) == 0 || out[len(out)-1] != '\n':
+			return nil, fmt.Errorf("%w: its output was cut short", ErrNoOpenFiles)
 		}
 
 		return parseLsof(out), nil
 	}
+}
+
+// lsofCommand is lsof with its arguments, by its full path. Tests put a
+// program of their own in its place.
+var lsofCommand = func(ctx context.Context, args []string) *exec.Cmd {
+	return exec.CommandContext(ctx, lsofPath, args...) //nolint:gosec // a fixed program; fixed arguments
+}
+
+// openFilesArgs are lsof's arguments for the open files of a user's
+// processes. -n -P: no name lookups; -w: no warnings; +c 0: whole
+// command names; -F pcfDin: process id, command, and of each file its
+// descriptor, device, inode and name (the names tell the program a
+// process runs, its first "txt" file).
+func openFilesArgs(uid int) []string {
+	return []string{"-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcfDin"}
 }
 
 // openPath is the macOS open command.

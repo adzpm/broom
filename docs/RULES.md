@@ -333,6 +333,57 @@ as described in [Command line](COMMAND-LINE.md). An entry the scan said was in u
 (or took with `--include-running`), goes all the same, as before.
 Safari's history and cookies ask lsof about their own files instead.
 
+### What macOS only reads
+
+Some programs of macOS open a file only to read it, on their own, at any
+moment and most of all right after the file is written or downloaded:
+Spotlight's importer (`mdworker_shared`, `mdworker` before macOS 10.13)
+reads it to index it, Quick Look's thumbnail makers
+(`com.apple.quicklook.ThumbnailsAgent`, `QuickLookSatellite`,
+`quicklookd`) to draw its icon. Such a reader loses nothing when the file
+goes: it reads, and stops, and reads the file again wherever it is next.
+Counted as "in use", it made a file you named refused at random ("in use
+by mdworker_shared") and an entry of a plain scan silently not selected,
+whenever an indexer happened to be reading it. So a file or a folder
+that only these readers hold open is not in use, in every check of open
+files: the junk rules that remove for good, large and old files, and
+project artifacts, at the scan, before the confirmation and right before
+the removal, for good or to the Trash alike (either way the reader keeps
+reading what it opened, and loses nothing).
+
+A reader is told by the program it runs, not by its name: of each
+process lsof lists the files mapped in it, and first the program the
+kernel loaded (its first `txt` entry), where the command name of `ps` is
+its `argv[0]`, which any program sets as it likes. The program must
+be one of the names above and lie in `/System/Library/Frameworks`,
+`/System/Library/PrivateFrameworks` or `/System/Library/CoreServices`, on
+the sealed system volume that only an update of macOS writes (not below
+a firmlink to the data volume, nor reached through
+`/System/Volumes/Data`). A program of the same name anywhere else, and a
+process that calls itself so, still holds what it opens. Reading the
+program takes no other command, only one more field of the lsof broom
+already runs; on GitHub's macOS runners it added no measurable time to
+lsof, and about a hundredth of a second to a scan.
+
+Still in use, and so a refusal that names one of them is expected:
+
+- Quick Look's previewer (`QuickLookUIService`), which holds a file while
+  you have its preview on screen, something you are doing;
+- XProtect's scanning service, which scans a download as you, and whose
+  program lies in `/Library/Apple`, protected but not on the sealed
+  volume: the rule's places do not include it;
+- `mediaanalysisd` and `photoanalysisd`, which read photos and videos to
+  analyse them: no case of theirs refusing a file has been seen, and a
+  reader is added only on such evidence;
+- the iCloud and File Provider agents (`bird`, `cloudd`,
+  `fileproviderd`), which do not only read: they download, evict and
+  upload, and what they hold may change under them;
+- everything that is not macOS's (antivirus, sync and backup clients),
+  which cannot be told by where it lives.
+
+Spotlight's servers (`mds`, `mds_stores`) and Time Machine (`backupd`)
+run as root, and the lsof of your processes never sees them.
+
 ## Caches in Application Support
 
 An Electron application (Slack, VS Code, Discord, Notion, Figma, Postman,

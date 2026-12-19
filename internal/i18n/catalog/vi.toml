@@ -857,6 +857,7 @@ limits_hint = "Dung lượng như 100MB hoặc 1.5GB. Tuổi như 1y, 18m (thán
 
 [data.large]
 unknown_holder = "một tiến trình có thể đang mở nó"
+open_files_unknown = "broom không đọc được tệp nào đang mở, nên mọi tệp được đánh dấu là có thể đang mở và chỉ được lấy khi có --include-running"
 not_an_age = "cài đặt sai: {value} không phải tuổi như 1y, 18m (tháng), 6w hoặc 90d"
 note_open_unknown = "Không có danh sách tệp đang mở, nên tệp này không được chọn sẵn."
 note_open_in = "Đang mở trong {app}."
