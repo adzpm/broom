@@ -129,7 +129,9 @@ var keptApps = []keptApp{
 	keptNetwork("net.tunnelblick.*"), keptNetwork("com.viscosityvpn.*"),
 	keptNetwork("com.cisco.secureclient.*"), keptNetwork("com.paloaltonetworks.GlobalProtect*"),
 	keptNetwork("party.mihomo.*", "mihomo-party"), keptNetwork("net.ivpn.*", "IVPN"),
-	keptNetwork("com.pritunl.*", "pritunl"),
+	// Packaged with @electron/packager and no appBundleId, so its bundle
+	// identifier is packager's default for the name Pritunl.
+	keptNetwork("com.electron.pritunl", "pritunl"),
 
 	keptMachines("com.docker.*", "Docker Desktop"), keptMachines("dev.orbstack.*"), keptMachines("dev.kdrag0n.MacVirt"),
 	keptMachines("com.utmapp.*"), keptMachines("com.vmware.fusion"), keptMachines("com.parallels.*"),

@@ -113,7 +113,7 @@ var electronKeptApps = []struct{ id, folder string }{
 	{"pw.buttercup.desktop", "Buttercup"},
 	{"party.mihomo.app", "mihomo-party"},
 	{"net.ivpn.client.IVPN", "IVPN"},
-	{"com.pritunl.client", "pritunl"},
+	{"com.electron.pritunl", "pritunl"},
 }
 
 func TestBothFoldersOfAKeptElectronApplicationAreHeldBack(t *testing.T) {
