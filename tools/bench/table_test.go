@@ -568,8 +568,10 @@ func appSpecs() []spec {
 // electronApp is what an Electron application keeps in
 // ~/Library/Application Support/<folder>, its data folder, which is also
 // the profile of its default session: the two files Chromium writes in
-// every profile (Preferences, Network Persistent State) and its Local
-// Storage, which are not caches; Chromium's HTTP cache (Cache/Cache_Data),
+// every profile (Preferences, Network Persistent State, at the root, where
+// every released Electron keeps the second on macOS; from Chromium 161 it
+// moves to Network/, see docs/BENCHMARKS.md) and its Local Storage, which
+// are not caches; Chromium's HTTP cache (Cache/Cache_Data),
 // V8's code cache (Code Cache/js, Code Cache/wasm), the GPU and Dawn
 // caches of every profile and the shader cache of the data folder; and
 // for some the service workers' cache. VS Code and the editors built on it
