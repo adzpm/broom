@@ -109,13 +109,14 @@ func keptLauncher(id string) keptApp                    { return keptApp{id: id,
 // keptApps are those applications. Where one is built on Electron, its
 // data folder is given beside its identifier.
 var keptApps = []keptApp{
-	keptPassword("com.1password.*", "1Password"), keptPassword("com.agilebits.*"),
+	keptPassword("com.1password.*"), keptPassword("com.agilebits.*"),
 	keptPassword("com.lastpass.*"), keptPassword("com.dashlane.*"),
 	keptPassword("com.bitwarden.*", "Bitwarden"), keptPassword("org.keepassxc.*"),
 	keptPassword("com.authy.*"), keptPassword("com.yubico.*"),
 	keptPassword("me.proton.pass.*", "Proton Pass"), keptPassword("com.nordsec.nordpass*", "NordPass"),
 	keptPassword("in.sinew.Enpass*"), keptPassword("com.keepersecurity.*", "Keeper Password Manager"),
 	keptPassword("com.hicknhacksoftware.MacPass"),
+	keptPassword("net.antelle.keeweb", "KeeWeb"), keptPassword("pw.buttercup.desktop", "Buttercup"),
 
 	keptNetwork("*tailscale*"), keptNetwork("*wireguard*"), keptNetwork("*zerotier*"),
 	keptNetwork("*1dot1dot1dot1*"), keptNetwork("*nordvpn*"), keptNetwork("*expressvpn*"),
@@ -127,6 +128,8 @@ var keptApps = []keptApp{
 	keptNetwork("*sing-box*"), keptNetwork("com.qiuyuzhou.*"),
 	keptNetwork("net.tunnelblick.*"), keptNetwork("com.viscosityvpn.*"),
 	keptNetwork("com.cisco.secureclient.*"), keptNetwork("com.paloaltonetworks.GlobalProtect*"),
+	keptNetwork("party.mihomo.*", "mihomo-party"), keptNetwork("net.ivpn.*", "IVPN"),
+	keptNetwork("com.pritunl.*", "pritunl"),
 
 	keptMachines("com.docker.*", "Docker Desktop"), keptMachines("dev.orbstack.*"), keptMachines("dev.kdrag0n.MacVirt"),
 	keptMachines("com.utmapp.*"), keptMachines("com.vmware.fusion"), keptMachines("com.parallels.*"),

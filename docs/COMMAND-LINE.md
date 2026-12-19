@@ -35,9 +35,12 @@ With `--rule` it takes exactly those rules, caution ones included. Data of
 running applications is skipped unless `--include-running` is given.
 Entries a scan holds back on its own (caches of macOS services, folders it
 cannot attribute to an application, entries that hold more than junk, see
-[What is listed and not selected](RULES.md#what-is-listed-and-not-selected))
+[What is listed and not selected](RULES.md#what-is-listed-and-not-selected),
+and the caches of applications
+[held back out of caution](RULES.md#held-back-out-of-caution))
 are never taken from the command line: not by a plain `clean`, nor by
-`--rule` or `--include-running`. What a process holds open is in use, as
+`--rule`, `--include-running` or `--path`, which says so and points to
+the interface, where such an entry can be checked. What a process holds open is in use, as
 the data of a running application is. When broom cannot read which
 files are open (lsof does not answer), nothing that goes for good is
 selected: `scan` and `clean` print a warning saying so (`broom scan

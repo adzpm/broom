@@ -376,7 +376,8 @@ func TestAKeptElectronCacheIsTakenAsTheApplicationsOtherCaches(t *testing.T) {
 	for _, p := range []string{cache, caches} {
 		out, err := run(t, e, "", false, "clean", "--path", p, "--yes")
 		require.ErrorIs(t, err, ErrPathsRefused, out)
-		assert.Contains(t, out, "taken by its rule, not by path")
+		assert.Contains(t, out, "held back for you to check: the command line does not take it")
+		assert.NotContains(t, out, "--rule electron-caches", "not a pointer to a rule that takes nothing")
 		assert.DirExists(t, p)
 	}
 

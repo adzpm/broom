@@ -100,7 +100,6 @@ func TestALookAlikeDataFolderIsNotHeldBack(t *testing.T) {
 // both rules must hold both back: the test fails when one of the two is
 // held back and the other is not.
 var electronKeptApps = []struct{ id, folder string }{
-	{"com.1password.1password", "1Password"},
 	{"com.bitwarden.desktop", "Bitwarden"},
 	{"me.proton.pass.electron", "Proton Pass"},
 	{"com.nordsec.nordpass", "NordPass"},
@@ -110,6 +109,11 @@ var electronKeptApps = []struct{ id, folder string }{
 	{"com.docker.docker", "Docker Desktop"},
 	{"io.rancherdesktop.app", "Rancher Desktop"},
 	{"io.podmandesktop.PodmanDesktop", "Podman Desktop"},
+	{"net.antelle.keeweb", "KeeWeb"},
+	{"pw.buttercup.desktop", "Buttercup"},
+	{"party.mihomo.app", "mihomo-party"},
+	{"net.ivpn.client.IVPN", "IVPN"},
+	{"com.pritunl.client", "pritunl"},
 }
 
 func TestBothFoldersOfAKeptElectronApplicationAreHeldBack(t *testing.T) {

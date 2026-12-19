@@ -192,10 +192,25 @@ clients, tools that run containers or virtual machines, and launchers.
 Not for a known loss: their makers do not document what they keep in
 their caches, and a mistake with any of them (a password manager, the
 network connection, a virtual machine) would cost more than the little
-space the caches take. Other cleaners keep them out the same way (Mole,
-in `should_protect_data` and `DATA_PROTECTED_BUNDLES`,
-[app_protection.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection.sh),
+space the caches take.
+
+In `~/Library/Caches` other cleaners keep them out the same way: Mole
+matches these applications by bundle identifier, in
+`should_protect_data` and `DATA_PROTECTED_BUNDLES`
+([app_protection.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection.sh),
 [app_protection_data.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh)).
+The Chromium caches in their data folders are another matter: Mole's
+generic pass over `~/Library/Application Support`,
+`clean_application_support_logs`
+([user.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/user.sh#L2969-L3060)),
+takes `Code Cache`, `GPUCache` and the others of every folder whose name
+its lists do not match. Of the data folders below its lists match only
+`OpenVPN Connect`, `Mullvad VPN` and `mihomo-party`, and Mole takes
+mihomo-party's caches all the same, in a step of its own that names them
+([app_caches.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/app_caches.sh#L2299-L2308)).
+Holding those caches back is
+broom's own caution, for the same reason and to treat each application's
+caches alike, not the practice of other cleaners.
 
 One table, `keptApps` in `internal/modules/junk/keep.go`, serves two
 rules, so that they cannot disagree:
@@ -227,7 +242,7 @@ know the folder, or does not look into those places.
 
 | Kind | Application | Bundle identifier (`user-caches`) | Its source | Data folder (`electron-caches`) | Its source |
 |---|---|---|---|---|---|
-| Password managers and authenticators | 1Password | `com.1password.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | `1Password` | [cask 1password](https://formulae.brew.sh/cask/1password) `zap` (closed source) |
+| Password managers and authenticators | 1Password | `com.1password.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — | 1Password 8 keeps its data, and so its Chromium caches, in its group container, `~/Library/Group Containers/2BUA8C4S2C.com.1password` ([1Password's SSH agent docs](https://developer.1password.com/docs/ssh/get-started/) use that container; a 1Password founder's [opbookmarks](https://github.com/dteare/opbookmarks/blob/5f17b64f8f050ccacc0b01386dc08ff544c5ff48/src/main.rs#L79) reads its `Library/Application Support/1Password/Data`), where the rule does not look: there is nothing to hold back |
 | Password managers and authenticators | 1Password 7 | `com.agilebits.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
 | Password managers and authenticators | LastPass | `com.lastpass.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
 | Password managers and authenticators | Dashlane | `com.dashlane.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
@@ -240,6 +255,8 @@ know the folder, or does not look into those places.
 | Password managers and authenticators | Enpass | `in.sinew.Enpass*` | [cask enpass](https://formulae.brew.sh/cask/enpass) | — |  |
 | Password managers and authenticators | Keeper | `com.keepersecurity.*` | [cask keeper-password-manager](https://formulae.brew.sh/cask/keeper-password-manager) | `Keeper Password Manager` | [cask keeper-password-manager](https://formulae.brew.sh/cask/keeper-password-manager) `zap` (closed source) |
 | Password managers and authenticators | MacPass | `com.hicknhacksoftware.MacPass` | [cask macpass](https://formulae.brew.sh/cask/macpass) | — |  |
+| Password managers and authenticators | KeeWeb | `net.antelle.keeweb` | `appBundleId`, [Gruntfile.js](https://github.com/keeweb/keeweb/blob/ad7891de92cf666400a6b4c859eeb731b0f68761/Gruntfile.js#L398) | `KeeWeb` | `name`, [desktop/package.json](https://github.com/keeweb/keeweb/blob/ad7891de92cf666400a6b4c859eeb731b0f68761/desktop/package.json#L2); [cask keeweb](https://formulae.brew.sh/cask/keeweb) `zap` |
+| Password managers and authenticators | Buttercup | `pw.buttercup.desktop` | `appId`, [package.json](https://github.com/buttercup/buttercup-desktop/blob/cb98fe711b555fb1b0e3f7ffdc3a85cd844d7307/package.json#L68) | `Buttercup` | `name`, [package.json](https://github.com/buttercup/buttercup-desktop/blob/cb98fe711b555fb1b0e3f7ffdc3a85cd844d7307/package.json#L2); [cask buttercup](https://formulae.brew.sh/cask/buttercup) `zap` |
 | VPN and proxy clients | Tailscale | `*tailscale*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
 | VPN and proxy clients | WireGuard | `*wireguard*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
 | VPN and proxy clients | ZeroTier | `*zerotier*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
@@ -264,6 +281,9 @@ know the folder, or does not look into those places.
 | VPN and proxy clients | Viscosity | `com.viscosityvpn.*` | [cask viscosity](https://formulae.brew.sh/cask/viscosity) | — |  |
 | VPN and proxy clients | Cisco Secure Client | `com.cisco.secureclient.*` | [Cisco's code](https://github.com/cisco-ai-defense/defenseclaw/blob/8142d1cee0b7fde99797c3f5519d8f7c55c7f684/internal/config/managed.go) | — |  |
 | VPN and proxy clients | GlobalProtect | `com.paloaltonetworks.GlobalProtect*` | [Microsoft's Intune profile](https://github.com/microsoft/shell-intune-samples/blob/a4f5eeaefe395fb36c70ea41823dabac94fa4db2/macOS/Custom%20Profiles/GlobalProtect/GlobalProtect%20Enforcer/GlobalProtectEnforcer.mobileconfig) | — |  |
+| VPN and proxy clients | Clash Party (mihomo-party) | `party.mihomo.*` | `appId`, [electron-builder.yml](https://github.com/mihomo-party-org/clash-party/blob/dac2888116770f1acc8de645ce1e39be8e2d534e/electron-builder.yml#L1) | `mihomo-party` | `name`, [package.json](https://github.com/mihomo-party-org/clash-party/blob/dac2888116770f1acc8de645ce1e39be8e2d534e/package.json#L2); [cask clash-party](https://formulae.brew.sh/cask/clash-party) `zap`. Current versions move their Chromium caches into `mihomo-party/cache` ([dirs.ts](https://github.com/mihomo-party-org/clash-party/blob/dac2888116770f1acc8de645ce1e39be8e2d534e/src/main/utils/dirs.ts#L30-L68)), two levels down, where the rule does not look |
+| VPN and proxy clients | IVPN | `net.ivpn.*` | [cask ivpn](https://formulae.brew.sh/cask/ivpn) `quit` (`net.ivpn.client.IVPN`) | `IVPN` | `productName`, [ui/package.json](https://github.com/ivpn/desktop-app/blob/e9f49b8e0b3f8e77c71f06214454b5d17af52808/ui/package.json#L4) |
+| VPN and proxy clients | Pritunl Client | `com.pritunl.*` | `appId`, [client/package.json](https://github.com/pritunl/pritunl-client-electron/blob/8cd3c77cf5271b9c93c237b8a3a874c63cb53603/client/package.json#L10) | `pritunl` | `name` (the application's name, as Electron reads it), [client/package.json](https://github.com/pritunl/pritunl-client-electron/blob/8cd3c77cf5271b9c93c237b8a3a874c63cb53603/client/package.json#L2); [cask pritunl](https://formulae.brew.sh/cask/pritunl) `zap` |
 | Containers and virtual machines | Docker Desktop | `com.docker.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | `Docker Desktop` | [cask docker-desktop](https://formulae.brew.sh/cask/docker-desktop) `zap` (closed source) |
 | Containers and virtual machines | OrbStack | `dev.orbstack.*` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
 | Containers and virtual machines | OrbStack (earlier) | `dev.kdrag0n.MacVirt` | [Mole](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection_data.sh) | — |  |
