@@ -244,8 +244,8 @@ func TestTheNotesOfKeptEntriesAreTranslated(t *testing.T) {
 	require.NoError(t, i18n.Set("ru"))
 	t.Cleanup(func() { _ = i18n.Set(i18n.Source) })
 
-	notes := make([]string, 0, 4+len(keptCaches)+len(keptApps))
-	notes = append(notes, noteNewestSymbols, noteGradleModules, noteNpx, notePnpmDlx)
+	notes := make([]string, 0, 5+len(keptCaches)+len(keptApps))
+	notes = append(notes, noteNewestSymbols, noteGradleModules, noteNpx, notePnpmDlx, noteCrateArchives)
 
 	for _, k := range slices.Concat(keptCaches, keptApps) {
 		notes = append(notes, k.note)
@@ -263,9 +263,42 @@ func TestTheNotesOfKeptEntriesAreTranslated(t *testing.T) {
 // give.
 func withoutKeptNames(s string) string {
 	for _, name := range []string{"broom", "Xcode", "Gradle", "modules-2", "npx", "pnpm dlx", "pnpm", "MCP",
-		"renv", "Spotify", "Zellij"} {
+		"renv", "Spotify", "Zellij", "Cargo", "crate"} {
 		s = strings.ReplaceAll(s, name, "")
 	}
 
 	return s
+}
+
+// Cargo's downloaded archives are kept: without one Cargo downloads
+// the crate again, even when its sources are unpacked. The unpacked
+// sources stay selected: Cargo unpacks them again from the archives,
+// without a download. Before this change both were selected.
+func TestTheCargoArchivesAreKeptAndTheSourcesSelected(t *testing.T) {
+	e := envtest.New(t)
+	tree(t, e, map[string]int{
+		".cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/serde-1.0.0.crate": 4096,
+		".cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.0/lib.rs":  4096,
+	})
+
+	found := run(t, e, config.Config{})
+	label := "index.crates.io-1949cf8c6b5b557f"
+
+	var archives, sources core.Finding
+
+	for _, f := range ofRule(found, "cargo-registry-cache") {
+		switch filepath.Base(filepath.Dir(f.Path)) {
+		case "cache":
+			archives = f
+		case "src":
+			sources = f
+		}
+	}
+
+	require.Equal(t, label, filepath.Base(archives.Path))
+	require.Equal(t, label, filepath.Base(sources.Path))
+	keptBack(t, archives, noteCrateArchives)
+	assert.True(t, sources.Preselected(), "unpacked again from the archives, offline")
+	assert.Empty(t, sources.Note)
+	assert.Equal(t, core.RiskSafe, ruleByID(t, e, "cargo-registry-cache").Risk)
 }

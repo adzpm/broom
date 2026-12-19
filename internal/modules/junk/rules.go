@@ -380,8 +380,26 @@ func (b *builder) packageManagers() {
 	b.add(safe("cocoapods-cache", "CocoaPods cache", catDev,
 		"Downloaded pods. CocoaPods downloads them again on the next install."),
 		b.at("Library/Caches/CocoaPods", "*"))
-	b.add(safe("cargo-registry-cache", "Cargo registry cache", catDev,
-		"Downloaded crate archives and their unpacked sources. Cargo downloads and unpacks them again when needed."),
+	// Cargo downloads a crate whose archive is missing from
+	// registry/cache, whether or not registry/src still holds it
+	// unpacked (download in cargo's src/sources/registry/download.rs),
+	// and unpacks a crate whose sources are missing from registry/src
+	// again from that archive, without a download (unpack_package in
+	// src/sources/registry/mod.rs). So the archives are kept, and the
+	// unpacked sources stay selected.
+	cargo := safe("cargo-registry-cache", "Cargo registry cache", catDev,
+		"Downloaded crate archives and their unpacked sources. Cargo unpacks the sources again from the "+
+			"archives, without a download. The archives are listed and not selected: Cargo downloads a "+
+			"missing one again.")
+	registry := b.env.HomePath(".cargo", "registry", "cache")
+	cargo.keep = func(p string) string {
+		if filepath.Dir(p) == registry {
+			return noteCrateArchives
+		}
+
+		return ""
+	}
+	b.add(cargo,
 		b.at(".cargo/registry/cache", "*"),
 		b.at(".cargo/registry/src", "*"))
 }

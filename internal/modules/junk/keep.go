@@ -144,6 +144,12 @@ const (
 		"one. " + noteNotSelected
 )
 
+// noteCrateArchives is the note of the folders of crate archives Cargo
+// downloaded, one a registry.
+const noteCrateArchives = "The crate archives Cargo downloaded, from which it unpacks the sources it builds. " +
+	"Removed, the next build downloads every crate again, and fails while you are offline. " +
+	"Cargo 1.88 and later remove what goes unused by themselves. " + noteNotSelected
+
 // newestKept is how many versions of the debug symbols of each kind
 // of device (iOS DeviceSupport, watchOS DeviceSupport, …) stay listed
 // and are not selected.
