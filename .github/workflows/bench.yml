@@ -11,9 +11,9 @@ name: bench
 #   gh workflow run bench.yml -f broom_version=0.2.1 -f mole_version=1.77.0
 #
 # "any" for either takes the release the tap or Homebrew gives that day,
-# and each runner records it. A run takes two to three and a half hours of
-# each of three macOS runners; quick runs two rounds of everything, to
-# check the script.
+# and each runner records it. A run of every pair takes about one and a
+# half to two hours of each of three macOS runners (docs/BENCHMARKS.md);
+# quick runs two rounds of everything, to check the script.
 #
 # Mole and hyperfine come from Homebrew and broom from its tap, as a user
 # installs them; with main_build, broom built from the commit is timed as

@@ -620,18 +620,18 @@ runner, measurably on one runner cold and on two on a first look: no
 conclusion), 0.37 to 0.46 on a repeat look (Mole faster).
 
 Since 0.2.0: broom's disk-usage walk lists a folder's entries with their
-attributes in batches ([#71](https://github.com/adzpm/broom/pull/71);
-[how the walk reads a folder](DISK-USAGE.md#how-the-walk-reads-a-folder)).
-On the same runners, run
+attributes in batches ([#71](https://github.com/adzpm/broom/pull/71); [how
+the walk reads a folder](DISK-USAGE.md#how-the-walk-reads-a-folder)). Run
 [50513351001](https://github.com/adzpm/broom/actions/runs/50513351001)
-timed 0.2.0 and this walk together, on the data without the Electron
-profiles: the walk took 58.5 to 80.6% of 0.2.0's time in every mode, and
-0.2.0 was slower than Mole on every runner cold and on a first look. The
-published run of 0.2.0
+timed 0.2.0 and this walk together, interleaved on its own three runners
+(not those of the run above), on the data without the Electron profiles:
+the walk took 58.5 to 80.6% of 0.2.0's time in every mode, and 0.2.0 was
+slower than Mole on every runner cold and on a first look. The published
+run of 0.2.0
 ([50469311758](https://github.com/adzpm/broom/actions/runs/50469311758),
 other runners, the same data as 50513351001) gave Mole faster cold (0.74
-to 0.75), no conclusion on a first look (0.69 to 0.84) and 0.24 to 0.28
-on a repeat look.
+to 0.75), no conclusion on a first look (0.69 to 0.84) and 0.24 to 0.28 on
+a repeat look.
 
 Beside the pairs:
 
@@ -690,10 +690,10 @@ process, so its largest process is the figure to compare. broom's
 disk-usage view keeps every folder and file it measured, with its name,
 size, identity and dates, so that the screen can be browsed: 5.2 to 5.7
 times Mole's memory here (about 108 bytes an entry live on the data, and
-59 to 61% of 0.2.0's peak on the same runners in run 50513351001: [how the
-walk reads a folder](DISK-USAGE.md#how-the-walk-reads-a-folder)). In the
-junk scan it is the other way round: broom used 55 to 56% of Mole's
-largest process.
+59 to 61% of 0.2.0's peak when run 50513351001 measured both on its own
+runners: [how the walk reads a
+folder](DISK-USAGE.md#how-the-walk-reads-a-folder)). In the junk scan it
+is the other way round: broom used 55 to 56% of Mole's largest process.
 
 ### What each finds
 
@@ -784,8 +784,10 @@ profile data. Kind by kind, where they differ:
   Slack's). For these two the reason is Mole's protection of whole
   identifiers, not a rule about updates: its sweep of `~/Library/Caches`
   ([user.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/clean/user.sh#L424-L475))
-  hands each folder to `safe_clean`, which skips what `should_protect_path`
-  protects ([clean.sh](https://github.com/tw93/Mole/blob/V1.77.0/bin/clean.sh#L1048-L1051));
+  hands each folder to `safe_clean_guarded`, which runs the same
+  implementation as `safe_clean`, `_safe_clean_impl`
+  ([clean.sh](https://github.com/tw93/Mole/blob/V1.77.0/bin/clean.sh#L1641-L1646)); that skips what
+  `should_protect_path` protects ([L1048-L1051](https://github.com/tw93/Mole/blob/V1.77.0/bin/clean.sh#L1048-L1051));
   that checks the folder's name with `should_protect_data`
   ([app_protection.sh](https://github.com/tw93/Mole/blob/V1.77.0/lib/core/app_protection.sh#L848-L855)),
   which protects `com.microsoft.*`

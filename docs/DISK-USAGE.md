@@ -353,9 +353,9 @@ close to what is live.
 
 On GitHub's `macos-26` runners, run
 [50513351001](https://github.com/adzpm/broom/actions/runs/50513351001)
-timed broom 0.2.0, this walk and Mole 1.77.0 together, interleaved, on the
-same three runners and the same data: the benchmark's data as it was
-before the Electron profiles were added, 72 files fewer (see
+timed broom 0.2.0, this walk and Mole 1.77.0 together, interleaved on each
+of its own three runners, on one set of data: the benchmark's data as it
+was before the Electron profiles were added, 72 files fewer (see
 [Benchmarks](BENCHMARKS.md) for the method and the data). The build timed
 there, f8a418e2, has the disk-usage module of 0.2.1 but for tests.
 Medians:
