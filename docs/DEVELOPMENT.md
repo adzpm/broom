@@ -357,8 +357,8 @@ The steps, as 0.2.1 was released (`X.Y.Z` stands for the new version):
    notice (what `clean --yes` takes, new warnings, exit statuses). It
    ends with "The archive's SHA-256 is in `checksums.txt` below". Links
    point at the tag (`blob/vX.Y.Z/docs/...`), and figures are measured
-   ones, with where they were measured. It is in English, and credits no
-   tool that helped write it. The commit list stays below, as
+   ones, with where they were measured. It is in English. The commit
+   list stays below, as
    `## Changelog (every merged pull request)`.
 
    ```sh
