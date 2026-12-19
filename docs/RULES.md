@@ -227,13 +227,63 @@ Session Storage, the service workers, the application's own files. So
 `electron-caches` takes only folders of exact names, and only in a folder
 that Chromium's own files show to be a Chromium profile.
 
-A folder is a profile when it holds both files Chromium writes in every
-profile, `Preferences` and `Network Persistent State`, as regular files of
-exactly those names
-([chrome_constants.h](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/chrome/common/chrome_constants.h#L93-L109);
-Electron writes them in each of its profiles:
-[Preferences](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/electron_browser_context.cc#L456),
-[Network Persistent State](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/net/network_context_service.cc#L97-L99)).
+A folder is a profile when it holds the two files Chromium writes in
+every profile, each a regular file of exactly its name
+([chrome_constants.h](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/chrome/common/chrome_constants.h#L93-L109)):
+
+- `Preferences`, in the folder itself, where Electron keeps it
+  ([electron_browser_context.cc](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/electron_browser_context.cc#L456));
+- `Network Persistent State`, in the folder itself or in its folder
+  `Network` (a real folder, not a link to one). It is the network
+  service's file, and goes where the network service keeps its data.
+  Electron gives it `<profile>/Network`, with the profile folder itself
+  as the place of the data before a migration, and asks for the
+  migration on macOS only when Chromium's `TriggerNetworkDataMigration`
+  is on
+  ([network_context_service.cc](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/net/network_context_service.cc#L87-L93),
+  [L27-L36](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/net/network_context_service.cc#L27-L36);
+  Chrome does the same,
+  [profile_network_context_service.cc](https://github.com/chromium/chromium/blob/c939902b6dafdbe4085a31c5703569f2efd56588/chrome/browser/net/profile_network_context_service.cc#L1405-L1409)).
+  Without one, the data stays in the profile folder
+  ([network_sandbox.cc](https://github.com/chromium/chromium/blob/0fa6d857316cddedd8ef2037a348a7be9e2a0105/content/browser/network_sandbox.cc#L515-L528),
+  [network_sandbox_grant_result_helper.cc](https://github.com/chromium/chromium/blob/c939902b6dafdbe4085a31c5703569f2efd56588/content/browser/network_sandbox_grant_result_helper.cc#L72-L75)).
+  The feature is off on macOS up to Chromium 160
+  ([content_features.cc](https://github.com/chromium/chromium/blob/c939902b6dafdbe4085a31c5703569f2efd56588/content/public/common/content_features.cc#L1338-L1346),
+  160.0.8195.45) and on from Chromium 161
+  ([7aa44c3](https://github.com/chromium/chromium/commit/7aa44c332ed78288202b359620bdec50da3ea3fb);
+  [content_features.cc](https://github.com/chromium/chromium/blob/0fa6d857316cddedd8ef2037a348a7be9e2a0105/content/public/common/content_features.cc#L1316-L1322),
+  162.0.8224.0). A migration copies the network files into `Network`,
+  writes `Network/NetworkDataMigrated`, and only then deletes the copies
+  in the profile folder; a profile made after the change has them in
+  `Network` only
+  ([network_sandbox.cc](https://github.com/chromium/chromium/blob/0fa6d857316cddedd8ef2037a348a7be9e2a0105/content/browser/network_sandbox.cc#L584-L677)).
+  Electron runs no field trials of Chromium's, only those given with
+  `--force-fieldtrials`, and has no seed of variations
+  ([`InitializeFieldTrials`, feature_list.cc](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/feature_list.cc#L130-L136)),
+  so the default the feature is built with decides. So an Electron
+  application keeps the file in the profile folder up to Chromium 160,
+  in `Network` from an Electron built on Chromium 161, and in both
+  while a migration runs or after one that stopped half way. An
+  application may also switch the feature on or off itself (with
+  `--enable-features` or `--disable-features`); the rule does not
+  depend on it, since both places count. Each of these is recognized,
+  and what is listed is the same in each. Which Chromium a given
+  application runs is not something the rule knows or needs.
+
+That nothing else holds a `Preferences` file beside a
+`Network/Network Persistent State` is reasoning from the names, not
+something a source proves: both are exact names of Chromium's, and the
+second is the file of Chromium's network service, in the folder
+Chromium names for it. So a folder with both is taken to be a profile
+of Chromium, of a browser or of an application built on it. The file
+counts nowhere else: not in a
+`Network` that is a link, not as a folder or a link of that name, not
+deeper in `Network` or anywhere else in the profile, and the marker
+`NetworkDataMigrated` alone is no evidence. The rule never takes
+`Network` or anything in it (cookies, `TransportSecurity`, `Trust
+Tokens` move there too): none of the cache names is in it, and the
+engine refuses any other name.
+
 The rule looks at every folder directly in `~/Library/Application Support`
 that is one, and at each folder in its
 [`Partitions`](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/electron_browser_context.cc#L408)
@@ -345,7 +395,8 @@ the folders above, whatever a scan reports. Right before it removes one,
 the rule looks again at what the scan looked at, and the engine refuses
 the entry when it no longer holds: every folder on the way is a real
 folder of exactly its listed name, the profile it is in still has both of
-Chromium's files (and so does the data folder above a partition), and
+Chromium's files, the network file in either of its places (and so does
+the data folder above a partition), and
 VS Code's two folders still have `User` beside them. A dry run lists
 what the names allow; that last look comes only at the removal. The
 duplicate finder never keeps a copy in one of those caches, and still

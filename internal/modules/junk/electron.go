@@ -73,11 +73,27 @@ var codeCaches = []string{"CachedData", "CachedExtensionVSIXs"}
 // Files Chromium writes in every profile: the preferences of the
 // profile (kPreferencesFilename) and what the network service learned
 // of the servers it spoke to (kNetworkPersistentStateFilename), both in
-// chrome/common/chrome_constants.h; Electron writes them in each of its
-// profiles as well. A folder with both, as regular files, is a profile.
+// chrome/common/chrome_constants.h. Electron writes the preferences in
+// the profile folder itself (ElectronBrowserContext::InitPrefs). The
+// network service keeps its file in its data folder, which Electron
+// and Chrome give as <profile>/Network, with the profile folder itself
+// as the place of the data before a migration
+// (NetworkContextService::ConfigureNetworkContextParams): the data
+// stays in the profile folder until a migration is asked for, and on
+// macOS Chromium asks for it by default from Chromium 161
+// (kTriggerNetworkDataMigration, content/public/common/content_features.cc).
+// The migration copies the network files into Network, writes
+// Network/NetworkDataMigrated, and then deletes them from the profile
+// folder (MaybeGrantSandboxAccessToNetworkContextData,
+// content/browser/network_sandbox.cc); a new profile has them in
+// Network only. A folder with the preferences, and the network file in
+// either place, each a regular file, is a profile.
 const (
 	markPreferences = "Preferences"
 	markNetwork     = "Network Persistent State"
+	// networkData is the network service's data folder in a profile
+	// (kNetworkDataDirname).
+	networkData = "Network"
 )
 
 // codeUser is the folder of VS Code's settings in its data folder
@@ -266,16 +282,36 @@ func partitionProfiles(dir string) []string {
 }
 
 // profile reads dir and reports whether it is a Chromium profile: it
-// holds both marks, as regular files. Names are compared exactly, as
-// they are on disk: on a volume that ignores the letter case, a file
-// "preferences" would answer to a look for "Preferences".
+// holds the preferences as a regular file, and the network file as a
+// regular file either beside them or in the real folder Network (not a
+// link to one), as before and after the network service's migration;
+// in the middle of one, or after one that stopped half way, it is in
+// both. Names are compared exactly, as they are on disk: on a volume
+// that ignores the letter case, a file "preferences" would answer to a
+// look for "Preferences".
 func profile(dir string) ([]fs.DirEntry, bool) {
 	listing, err := os.ReadDir(dir)
 	if err != nil {
 		return nil, false
 	}
 
-	return listing, isFileEntry(listing, markPreferences) && isFileEntry(listing, markNetwork)
+	return listing, isFileEntry(listing, markPreferences) && hasNetworkState(dir, listing)
+}
+
+// hasNetworkState reports whether the profile dir, whose listing is
+// given, holds the network service's file in one of its two places.
+func hasNetworkState(dir string, listing []fs.DirEntry) bool {
+	if isFileEntry(listing, markNetwork) {
+		return true
+	}
+
+	if !isDirEntry(listing, networkData) {
+		return false
+	}
+
+	inside, err := os.ReadDir(filepath.Join(dir, networkData))
+
+	return err == nil && isFileEntry(inside, markNetwork)
 }
 
 func isProfile(dir string) bool {
