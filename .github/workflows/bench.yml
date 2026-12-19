@@ -1,8 +1,8 @@
 name: bench
 
 # The benchmark next to Mole (docs/BENCHMARKS.md): scripts/bench.sh on
-# separate GitHub-hosted macOS runners at once, each a fresh virtual machine
-# with the same image; then one summary of all of them.
+# three GitHub-hosted macOS runners of one label at once, each a fresh
+# virtual machine; then one summary of all of them.
 #
 # Started by hand only: it is no check of a pull request or a push. One
 # command measures given releases, on the default branch of this repository
@@ -21,10 +21,6 @@ name: bench
 # install script, labelled. The raw results of each runner and the summary
 # are kept as artifacts of the run for 90 days.
 on:
-  # TEMPORARY, while the pull request is open: runs on pushes to its branch
-  # whose commit message holds [bench] (full) or [bench-quick] (two rounds).
-  push:
-    branches: [ adzpm/benchmarks-vs-mole-macos ]
   workflow_dispatch:
     inputs:
       broom_version:
@@ -73,7 +69,6 @@ permissions:
 jobs:
   bench:
     name: bench (runner ${{ matrix.runner }})
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[bench')
     strategy:
       fail-fast: false
       matrix:
@@ -107,7 +102,7 @@ jobs:
           BENCH_OUT: ${{ runner.temp }}/results/runner-${{ matrix.runner }}
           BENCH_BROOM_VERSION: ${{ inputs.broom_version || '0.2.0' }}
           BENCH_MOLE_VERSION: ${{ inputs.mole_version || '1.77.0' }}
-          BENCH_QUICK: ${{ (inputs.quick || contains(github.event.head_commit.message, '[bench-quick]')) && '1' || '' }}
+          BENCH_QUICK: ${{ inputs.quick && '1' || '' }}
           BENCH_ROUNDS_WARM: ${{ inputs.rounds_warm || '20' }}
           BENCH_ROUNDS_COLD: ${{ inputs.rounds_cold || '10' }}
           BENCH_ROUNDS_JUNK_WARM: ${{ inputs.rounds_junk_warm || '10' }}
@@ -127,7 +122,7 @@ jobs:
 
   summary:
     needs: bench
-    if: always() && needs.bench.result != 'skipped'
+    if: always()
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
