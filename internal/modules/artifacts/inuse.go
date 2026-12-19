@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/adzpm/broom/internal/env"
@@ -47,14 +48,16 @@ var errLsofOutput = errors.New("lsof printed something broom cannot read")
 // (env.IsSystemReader, told by the program the process runs, its first
 // "txt" file) holds nothing open for broom: its files are left out.
 func readLsof(out []byte) ([]Open, error) {
+	return new(lsofReader).read(out)
+}
+
+// read is readLsof, into r.
+func (r *lsofReader) read(out []byte) ([]Open, error) {
 	if len(out) == 0 || out[len(out)-1] != '\n' {
 		return nil, fmt.Errorf("%w: output cut short", errLsofOutput)
 	}
 
-	var (
-		r       lsofReader
-		process bool
-	)
+	process := false
 
 	sc := bufio.NewScanner(bytes.NewReader(out))
 	sc.Buffer(make([]byte, 0, 64*1024), maxLsofLine) //nolint:mnd // generous line limits
@@ -75,6 +78,7 @@ func readLsof(out []byte) ([]Open, error) {
 
 			r.process()
 
+			r.pid, _ = strconv.Atoi(value)
 			process = true
 		case 'c':
 			r.command = value
@@ -105,17 +109,24 @@ func readLsof(out []byte) ([]Open, error) {
 // once all of it is read: the program it runs (its first "txt" file)
 // comes after the folder it works in.
 type lsofReader struct {
-	opens, mine      []Open
+	opens, mine []Open
+	// programs are the program of each process, by its id, when asked.
+	programs         map[int]string
+	pid              int
 	command, fd, exe string
 }
 
 // process ends the process read so far, and starts the next.
 func (r *lsofReader) process() {
+	if r.programs != nil && r.exe != "" {
+		r.programs[r.pid] = r.exe
+	}
+
 	if !env.IsSystemReader(r.exe) {
 		r.opens = append(r.opens, r.mine...)
 	}
 
-	r.mine, r.command, r.fd, r.exe = nil, "", "", ""
+	r.mine, r.pid, r.command, r.fd, r.exe = nil, 0, "", "", ""
 }
 
 // name reads a file of the process.

@@ -63,10 +63,15 @@ func systemHolders(ctx context.Context, paths []string) (map[string]string, erro
 // administrator rights lsof sees the processes of the user, which are
 // the ones that write in the user's caches and logs.
 func systemOpenFiles(ctx context.Context, uid int) (map[string]string, error) {
-	// -u: the user's processes; the rest as systemHolders.
-	// -F pcfn: the descriptor besides, to tell the program a process
-	// runs (its "txt" entries) from the files it opened.
-	return runLsof(ctx, []string{"-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcfn"})
+	return runLsof(ctx, openFilesArgs(uid))
+}
+
+// openFilesArgs are lsof's arguments for every file the processes of a
+// user hold open: -u the user's processes, the rest as systemHolders;
+// -F pcfn the descriptor besides, to tell the program a process runs
+// (its first "txt" entry) from the files it opened.
+func openFilesArgs(uid int) []string {
+	return []string{"-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcfn"}
 }
 
 // lsofEnv is the whole environment lsof runs with: a fixed UTF-8
@@ -148,11 +153,9 @@ const maxHolderName = 64
 func parseHolders(out []byte, skipped ...int) map[string]string {
 	found := make(map[string]string)
 
-	var proc lsofProcess
-
-	flush := func() {
-		if proc.skip || proc.command == "" || env.IsSystemReader(proc.exe) {
-			return
+	for _, proc := range readProcesses(out) {
+		if slices.Contains(skipped, proc.pid) || proc.command == "" || env.IsSystemReader(proc.exe) {
+			continue
 		}
 
 		for _, name := range proc.names {
@@ -162,6 +165,16 @@ func parseHolders(out []byte, skipped ...int) map[string]string {
 		}
 	}
 
+	return found
+}
+
+// readProcesses reads lsof's field output, process by process.
+func readProcesses(out []byte) []lsofProcess {
+	var (
+		procs []lsofProcess
+		proc  *lsofProcess
+	)
+
 	sc := bufio.NewScanner(bytes.NewReader(out))
 	for sc.Scan() {
 		line := sc.Text()
@@ -169,12 +182,19 @@ func parseHolders(out []byte, skipped ...int) map[string]string {
 			continue
 		}
 
-		switch line[0] {
-		case 'p':
-			flush()
+		if line[0] == 'p' {
+			pid, _ := strconv.Atoi(line[1:])
+			procs = append(procs, lsofProcess{pid: pid})
+			proc = &procs[len(procs)-1]
 
-			pid, err := strconv.Atoi(line[1:])
-			proc = lsofProcess{skip: err == nil && slices.Contains(skipped, pid)}
+			continue
+		}
+
+		if proc == nil {
+			continue
+		}
+
+		switch line[0] {
 		case 'c':
 			proc.command = printable(line[1:])
 		case 'f':
@@ -189,9 +209,7 @@ func parseHolders(out []byte, skipped ...int) map[string]string {
 		}
 	}
 
-	flush()
-
-	return found
+	return procs
 }
 
 // lsofProcess is what lsof printed of one process: its command, the
@@ -199,9 +217,9 @@ func parseHolders(out []byte, skipped ...int) map[string]string {
 // the files it holds open. Its files count once all of it is read: the
 // program comes after the folder it works in.
 type lsofProcess struct {
+	pid              int
 	command, fd, exe string
 	names            []string
-	skip             bool
 }
 
 // hexEscape is how long lsof's escape of a byte is: \xNN.

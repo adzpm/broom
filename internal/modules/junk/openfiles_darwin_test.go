@@ -163,3 +163,34 @@ func TestLsofIsRunInTheFixedLocale(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, map[string]string{"/en_US.UTF-8": "env"}, open)
 }
+
+// The arguments broom gives lsof for every open file make it print the
+// program of each process (the descriptor field, without which there
+// is no "txt" entry to read): run as broom runs it, lsof names the
+// program of a child process this test starts.
+func TestLsofNamesTheProgramOfAProcess(t *testing.T) {
+	path := filepath.Join(scratch(t), "held.log")
+	require.NoError(t, os.WriteFile(path, []byte("x\n"), 0o600))
+
+	child := exec.CommandContext(t.Context(), "/usr/bin/tail", "-f", path)
+	require.NoError(t, child.Start())
+	t.Cleanup(func() { _ = child.Process.Kill(); _ = child.Wait() })
+
+	require.Eventually(t, func() bool {
+		cmd := lsofCommand(context.Background(), openFilesArgs(os.Getuid()))
+		cmd.Env = lsofEnv
+
+		out, err := cmd.Output()
+		if err != nil {
+			return false
+		}
+
+		for _, p := range readProcesses(out) {
+			if p.pid == child.Process.Pid {
+				return p.exe == "/usr/bin/tail"
+			}
+		}
+
+		return false
+	}, 5*time.Second, 50*time.Millisecond, "lsof did not name the program of process %d", child.Process.Pid)
+}

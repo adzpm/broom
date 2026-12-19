@@ -46,7 +46,10 @@ func parseLsof(out []byte) map[fileKey]string {
 // once all of it is read: the program it runs (its first "txt" file)
 // comes after the folder it works in.
 type lsofReader struct {
-	open             map[fileKey]string
+	open map[fileKey]string
+	// programs are the program of each process, by its id.
+	programs         map[int]string
+	pid              int
 	command, fd, exe string
 	keys             []fileKey
 	dev              uint64
@@ -58,6 +61,8 @@ func (r *lsofReader) field(kind byte, value string) {
 	switch kind {
 	case 'p':
 		r.process()
+
+		r.pid, _ = strconv.Atoi(value)
 	case 'c':
 		r.command = value
 	case 'f':
@@ -78,6 +83,10 @@ func (r *lsofReader) field(kind byte, value string) {
 
 // process ends the process read so far, and starts the next.
 func (r *lsofReader) process() {
+	if r.programs != nil && r.exe != "" {
+		r.programs[r.pid] = r.exe
+	}
+
 	if !env.IsSystemReader(r.exe) {
 		for _, key := range r.keys {
 			if _, seen := r.open[key]; !seen {
@@ -86,5 +95,5 @@ func (r *lsofReader) process() {
 		}
 	}
 
-	r.command, r.fd, r.exe, r.keys, r.haveDev = "", "", "", nil, false
+	r.pid, r.command, r.fd, r.exe, r.keys, r.haveDev = 0, "", "", "", nil, false
 }

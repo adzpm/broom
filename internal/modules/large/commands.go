@@ -33,12 +33,7 @@ func systemOpenFiles(uid int) OpenFiles {
 		ctx, cancel := context.WithTimeout(ctx, commandTimeout)
 		defer cancel()
 
-		// -n -P: no name lookups; -w: no warnings; +c 0: whole command
-		// names; -F pcfDin: process id, command, and of each file its
-		// descriptor, device, inode and name (the names tell the program
-		// a process runs, its first "txt" file).
-		//nolint:gosec // a fixed program; the only variable argument is a number
-		cmd := exec.CommandContext(ctx, lsofPath, "-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcfDin")
+		cmd := exec.CommandContext(ctx, lsofPath, openFilesArgs(uid)...) //nolint:gosec // a fixed program; fixed arguments
 
 		out, err := cmd.Output()
 		if err != nil && len(out) == 0 {
@@ -47,6 +42,15 @@ func systemOpenFiles(uid int) OpenFiles {
 
 		return parseLsof(out), nil
 	}
+}
+
+// openFilesArgs are lsof's arguments for the open files of a user's
+// processes. -n -P: no name lookups; -w: no warnings; +c 0: whole
+// command names; -F pcfDin: process id, command, and of each file its
+// descriptor, device, inode and name (the names tell the program a
+// process runs, its first "txt" file).
+func openFilesArgs(uid int) []string {
+	return []string{"-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcfDin"}
 }
 
 // openPath is the macOS open command.
