@@ -221,7 +221,7 @@ func scanStamp(parent *Dir, row Row) core.Stamp {
 
 	f := row.File
 
-	return core.Stamp{Dev: parent.Dev, Ino: f.Ino, Type: f.Type, Born: f.Born, Modified: f.Modified, Size: f.Length}
+	return core.Stamp{Dev: parent.Dev, Ino: f.Ino, Type: f.Type(), Born: f.Born, Modified: f.Modified, Size: f.Length}
 }
 
 // unchanged reports whether the entry at path is still the one the

@@ -1,6 +1,7 @@
 package safedelete
 
 import (
+	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -178,6 +179,83 @@ var guarded = map[string]map[string]string{
 	"internal/modules/diskusage/tmutil.go": {"tmutilPath": "tmDate"},
 }
 
+// libcDirectives are the directives that reach a function of the C
+// library past golang.org/x/sys/unix, by the file that may write them,
+// written out in full: //go:cgo_import_dynamic brings any function of
+// the C library within reach, unlink(2) as well, and //go:linkname the
+// runtime's call of one. The disk usage module calls getattrlistbulk,
+// which reads a folder, and nothing else (bulk_darwin.go).
+var libcDirectives = map[string][]string{
+	"internal/modules/diskusage/bulk_darwin.go": {
+		`//go:cgo_import_dynamic libc_getattrlistbulk getattrlistbulk "/usr/lib/libSystem.B.dylib"`,
+		`//go:linkname libcCall syscall.syscall6`,
+	},
+}
+
+// libcAssembly are the assembly files production code may hold, each
+// with the one function of the C library it may jump to.
+var libcAssembly = map[string]string{
+	"internal/modules/diskusage/bulk_darwin_amd64.s": "libc_getattrlistbulk",
+	"internal/modules/diskusage/bulk_darwin_arm64.s": "libc_getattrlistbulk",
+}
+
+// cDirectives reports the directives of a Go file that reach the C
+// library or the runtime, other than those libcDirectives allows it.
+func cDirectives(t *testing.T, path, rel string) []string {
+	t.Helper()
+
+	data, err := os.ReadFile(path)
+	require.NoError(t, err)
+
+	var out []string
+
+	for i, line := range strings.Split(string(data), "\n") {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "//go:cgo_") && !strings.HasPrefix(line, "//go:linkname") {
+			continue
+		}
+
+		if !slices.Contains(libcDirectives[rel], line) {
+			out = append(out, fmt.Sprintf("%s:%d: %s reaches the C library or the runtime past "+
+				"golang.org/x/sys/unix; only what libcDirectives allows may", rel, i+1, line))
+		}
+	}
+
+	return out
+}
+
+// assembly reports an assembly file other than those libcAssembly
+// allows, and a jump or call of one of those to anything else.
+func assembly(t *testing.T, path, rel string) []string {
+	t.Helper()
+
+	target, held := libcAssembly[rel]
+	if !held {
+		return []string{rel + ": assembly can make any system call; only what libcAssembly allows may be"}
+	}
+
+	data, err := os.ReadFile(path)
+	require.NoError(t, err)
+
+	var out []string
+
+	for i, line := range strings.Split(string(data), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 0 || strings.HasPrefix(fields[0], "//") {
+			continue
+		}
+
+		switch strings.ToUpper(fields[0]) {
+		case "JMP", "CALL", "B", "BL", "SVC", "SYSCALL":
+			if len(fields) < 2 || fields[1] != target+"(SB)" {
+				out = append(out, fmt.Sprintf("%s:%d: %s goes elsewhere than %s", rel, i+1, strings.TrimSpace(line), target))
+			}
+		}
+	}
+
+	return out
+}
+
 // TestOnlyTheEngineRemovesFiles reads every production source file of
 // the module and fails when one outside this package can remove or
 // move a file.
@@ -197,6 +275,14 @@ func TestOnlyTheEngineRemovesFiles(t *testing.T) {
 			if rel == "internal/safedelete" || rel == "internal/env/envtest" ||
 				strings.HasPrefix(d.Name(), ".") && rel != "." || d.Name() == "dist" {
 				return filepath.SkipDir
+			}
+
+			return nil
+		}
+
+		if strings.HasSuffix(path, ".s") {
+			for _, violation := range assembly(t, path, rel) {
+				t.Errorf("%s", violation)
 			}
 
 			return nil
@@ -245,6 +331,7 @@ func violations(t *testing.T, path, rel string) []string {
 
 	commands, bad := allowedCommands(fset, file, imports, allowed[rel], onlyWith[rel], exactly[rel])
 	out = append(out, bad...)
+	out = append(out, cDirectives(t, path, rel)...)
 	out = append(out, unguarded(fset, file, imports, guarded[rel], exactly[rel])...)
 
 	if program, held := letFinish[rel]; held {
@@ -941,6 +1028,12 @@ func bad(fs afero.Fs) { _ = fs.Remove("/Users/x/Documents/thesis.docx") }`,
 		"swap the content of two files": `package bad
 import "golang.org/x/sys/unix"
 func bad() { _ = unix.Exchangedata("/a", "/b", 0) }`,
+
+		"call unlink of the C library": `package bad
+import _ "unsafe"
+//go:cgo_import_dynamic libc_unlink unlink "/usr/lib/libSystem.B.dylib"
+//go:linkname call syscall.syscall6
+func call(fn, a1, a2, a3, a4, a5, a6 uintptr) (r1, r2, err uintptr)`,
 	}
 
 	for name, source := range cases {
@@ -951,6 +1044,20 @@ func bad() { _ = unix.Exchangedata("/a", "/b", 0) }`,
 			assert.NotEmpty(t, violations(t, path, "internal/bad/bad.go"))
 		})
 	}
+}
+
+// An assembly file can make any system call: none may be added, and
+// those of the disk usage module jump to getattrlistbulk only.
+func TestTheCheckHoldsAssemblyToReadingAFolder(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "x.s")
+
+	require.NoError(t, os.WriteFile(path, []byte("TEXT ·x(SB),0,$0\n\tJMP\tlibc_unlink(SB)\n"), 0o600))
+	assert.NotEmpty(t, assembly(t, path, "internal/bad/x_darwin_arm64.s"), "a new assembly file")
+	assert.NotEmpty(t, assembly(t, path, "internal/modules/diskusage/bulk_darwin_arm64.s"), "a jump elsewhere")
+
+	require.NoError(t, os.WriteFile(path, []byte("TEXT ·x(SB),0,$0\n\tMOVD\t$1, R16\n\tSVC\t$0x80\n"), 0o600))
+	assert.NotEmpty(t, assembly(t, path, "internal/modules/diskusage/bulk_darwin_arm64.s"), "a system call")
 }
 
 // TestTheCheckLeavesReadingAlone makes sure the check does not cry

@@ -112,6 +112,34 @@ type Comparison struct {
 	Low           float64 `json:"ratio_low"`
 	High          float64 `json:"ratio_high"`
 	Verdict       string  `json:"verdict"`
+	// Main is the same for broom built from the commit (broom-main), when
+	// it was timed: Mole's median over its median.
+	Main *Ratio `json:"main,omitempty"`
+}
+
+// Ratio is a ratio of medians with its 95% bootstrap interval and verdict.
+type Ratio struct {
+	Ratio   float64 `json:"ratio"`
+	Low     float64 `json:"ratio_low"`
+	High    float64 `json:"ratio_high"`
+	Verdict string  `json:"verdict"`
+}
+
+// ratioOf is median(b)/median(a), its interval, and what it says of a.
+func ratioOf(a, b []float64, name string) Ratio {
+	r := Ratio{Ratio: median(b) / median(a)}
+	r.Low, r.High = bootstrap(a, b)
+
+	switch {
+	case r.Low > 1:
+		r.Verdict = name + " faster"
+	case r.High < 1:
+		r.Verdict = "Mole faster"
+	default:
+		r.Verdict = "no measurable difference"
+	}
+
+	return r
 }
 
 func summaryMain(args []string) error {
@@ -337,17 +365,13 @@ func compare(samples []*Sample) []Comparison {
 		a, b := g["broom"], g["mole"]
 		if a != nil && b != nil && len(a.Times) > 0 && len(b.Times) > 0 {
 			c.First, c.Second = "broom", "mole"
-			c.Ratio = median(b.Times) / median(a.Times)
-			c.Low, c.High = bootstrap(a.Times, b.Times)
+			r := ratioOf(a.Times, b.Times, "broom")
+			c.Ratio, c.Low, c.High, c.Verdict = r.Ratio, r.Low, r.High, r.Verdict
+		}
 
-			switch {
-			case c.Low > 1:
-				c.Verdict = "broom faster"
-			case c.High < 1:
-				c.Verdict = "Mole faster"
-			default:
-				c.Verdict = "no measurable difference"
-			}
+		if m := g["broom-main"]; m != nil && b != nil && len(m.Times) > 0 && len(b.Times) > 0 {
+			r := ratioOf(m.Times, b.Times, "broom-main")
+			c.Main = &r
 		}
 
 		comps = append(comps, c)
@@ -441,6 +465,13 @@ func writeRows(b *strings.Builder, c Comparison, verdicts map[string]bool) {
 			ratio = fmt.Sprintf("%.2f (%.2f–%.2f)", c.Ratio, c.Low, c.High)
 			verdict = c.Verdict
 			verdicts[c.Verdict] = true
+		}
+
+		// broom built from the commit, against Mole: shown on its row, not
+		// counted in the verdict of the release.
+		if t == "broom-main" && c.Main != nil {
+			ratio = fmt.Sprintf("%.2f (%.2f–%.2f)", c.Main.Ratio, c.Main.Low, c.Main.High)
+			verdict = c.Main.Verdict
 		}
 
 		failed := ""

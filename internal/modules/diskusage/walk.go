@@ -5,9 +5,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"runtime"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"sync"
@@ -70,7 +72,30 @@ type Result struct {
 	links   *links
 	dev     devices
 	aliases map[string]string
+	opts    walkOptions
+	// bulk: the folders of the scan are listed in bulk.
+	bulk bool
+	// described and examined count the entries a bulk listing gave as
+	// they are, and those examined on their own with fstatat.
+	described, examined atomic.Int64
 }
+
+// walkOptions are how a scan lists folders. Only tests change them:
+// to list each folder by name, as on a filesystem that cannot list in
+// bulk, and to walk with one worker, in the order of the listings.
+type walkOptions struct {
+	// byName lists every folder by name and examines each entry on its
+	// own, never in bulk.
+	byName bool
+	// workers is how many folders are listed at once; 0 is the default,
+	// 1 walks depth first in one goroutine.
+	workers int
+	// read lists a folder in bulk; nil is readBulk.
+	read bulkReader
+}
+
+// bulkReader lists an open folder in bulk, as readBulk does.
+type bulkReader func(fd int, buf []byte, each func(name []byte, st *unix.Stat_t, full bool)) error
 
 // links remembers the hard-linked files already counted, and which
 // folder counted each, so that a folder scanned again can give its
@@ -126,6 +151,30 @@ type walker struct {
 	wg       sync.WaitGroup
 	progress *Progress
 	counter  atomic.Int64
+	bulk     bool
+	read     bulkReader
+	listers  sync.Pool
+	counts   *Result
+}
+
+// lister is what one goroutine of the walk reuses from folder to
+// folder: the buffer of a bulk listing, the entries of the folder it
+// reads, and their names.
+type lister struct {
+	buf   []byte
+	recs  []bulkEntry
+	names []byte
+	files []File
+	dirs  []*Dir
+}
+
+// bulkEntry is an entry of a listing: its name, at names[start:end]
+// of the lister, and, from a bulk listing, its attributes; full is
+// false when it is to be examined on its own.
+type bulkEntry struct {
+	st         entryStat
+	start, end int32
+	full       bool
 }
 
 // Scan measures the tree at path. It changes nothing on disk, never
@@ -134,6 +183,12 @@ type walker struct {
 // as the same one, as it is in Finder. Unreadable folders are marked,
 // never fatal. progress may be nil.
 func Scan(ctx context.Context, path string, progress *Progress, now func() time.Time) (*Result, error) {
+	return scanWith(ctx, path, progress, now, walkOptions{})
+}
+
+func scanWith(ctx context.Context, path string, progress *Progress, now func() time.Time,
+	opts walkOptions,
+) (*Result, error) {
 	path = filepath.Clean(path)
 
 	var st unix.Stat_t
@@ -152,6 +207,7 @@ func Scan(ctx context.Context, path string, progress *Progress, now func() time.
 		Path:  path,
 		links: newLinks(),
 		dev:   devices{devOf(&st)},
+		opts:  opts,
 	}
 
 	res.aliases = firmlinks(path)
@@ -161,6 +217,11 @@ func Scan(ctx context.Context, path string, progress *Progress, now func() time.
 			res.dev = append(res.dev, devOf(&data))
 		}
 	}
+
+	// The walk stays on the filesystem of path (and, at the root of a
+	// macOS system, its data volume, of the same kind): one kind for
+	// every folder it lists.
+	res.bulk = !opts.byName && listsInBulk(path)
 
 	start := now()
 
@@ -204,8 +265,9 @@ func (r *Result) Measure(ctx context.Context, d *Dir, progress *Progress, now fu
 		return nil, err
 	}
 
-	fresh.measured = now()
-	fresh.took = fresh.measured.Sub(start)
+	extra := fresh.more()
+	extra.measured = now()
+	extra.took = extra.measured.Sub(start)
 
 	return fresh, nil
 }
@@ -220,8 +282,8 @@ func (r *Result) Replace(old, fresh *Dir) {
 // ended, or when d or a folder above it was measured again.
 func (r *Result) MeasuredAt(d *Dir) time.Time {
 	for n := d; n != nil; n = n.Parent {
-		if !n.measured.IsZero() {
-			return n.measured
+		if at, _ := n.measuredAgain(); !at.IsZero() {
+			return at
 		}
 	}
 
@@ -288,8 +350,7 @@ func (r *Result) Moved(parent *Dir, row Row, to string) bool {
 		dest.adjust(row.Dir.Size, row.Dir.Items, row.Dir.Unread)
 	case row.File != nil:
 		f := *row.File
-		f.Name = name
-		dest.Files = append(dest.Files, f)
+		dest.addFile(name, f)
 		dest.adjust(counted(&f), 1, 0)
 	}
 
@@ -303,14 +364,29 @@ func (r *Result) walk(ctx context.Context, d *Dir, path string, progress *Progre
 		progress = &Progress{}
 	}
 
+	// The semaphore holds the workers besides the one that starts.
+	others := runtime.NumCPU() * workersPerCPU
+	if r.opts.workers > 0 {
+		others = r.opts.workers - 1
+	}
+
 	w := &walker{
 		ctx:      ctx,
 		dev:      r.dev,
 		links:    r.links,
 		aliases:  r.aliases,
-		sem:      make(chan struct{}, runtime.NumCPU()*workersPerCPU),
+		sem:      make(chan struct{}, others),
 		progress: progress,
+		bulk:     r.bulk,
+		read:     r.opts.read,
+		counts:   r,
 	}
+
+	if w.read == nil {
+		w.read = readBulk
+	}
+
+	w.listers.New = func() any { return &lister{} }
 
 	var st unix.Stat_t
 
@@ -319,12 +395,17 @@ func (r *Result) walk(ctx context.Context, d *Dir, path string, progress *Progre
 		return err
 	}
 
-	d.own, d.ownItems = allocated(&st), 1
+	// Until it is added up, a folder holds what it occupies itself.
+	d.Size, d.Items = allocated(&st), 1
 
 	progress.entries.Add(1)
-	progress.bytes.Add(d.own)
+	progress.bytes.Add(d.Size)
 
-	w.dir(d, path, -1)
+	defer lessHeadroom()()
+
+	l := w.lister()
+	w.dir(d, path, -1, l)
+	w.listers.Put(l)
 	w.wg.Wait()
 
 	if ctx.Err() != nil {
@@ -336,12 +417,54 @@ func (r *Result) walk(ctx context.Context, d *Dir, path string, progress *Progre
 	return nil
 }
 
+// walkGCPercent is the garbage collector's target while a walk runs,
+// GOGC: how much the heap may grow past what was live after the last
+// collection before the next. A walk makes little garbage and much that
+// stays, so at the default of 100 the heap is near twice the tree at its
+// peak; at this, a fifth more, for some more work of the collector,
+// which does not look into the files of the tree (File holds no
+// pointer).
+const walkGCPercent = 20
+
+var (
+	gcMu     sync.Mutex
+	gcWalks  int
+	gcBefore int
+)
+
+// lessHeadroom sets the collector's target to walkGCPercent while one
+// walk or more run, and returns what puts it back. A lower target set
+// by the user (GOGC) is kept, and so is GOGC=off.
+func lessHeadroom() func() {
+	gcMu.Lock()
+	defer gcMu.Unlock()
+
+	if gcWalks == 0 {
+		gcBefore = debug.SetGCPercent(walkGCPercent)
+		if gcBefore < walkGCPercent { // lower already, or off
+			debug.SetGCPercent(gcBefore)
+		}
+	}
+
+	gcWalks++
+
+	return func() {
+		gcMu.Lock()
+		defer gcMu.Unlock()
+
+		gcWalks--
+		if gcWalks == 0 {
+			debug.SetGCPercent(gcBefore)
+		}
+	}
+}
+
 // replace puts fresh where old was and corrects the folders above.
 func (r *Result) replace(old, fresh *Dir) {
 	parent := old.Parent
 	if parent == nil {
 		r.Root = fresh
-		r.Finished, r.Took = fresh.measured, fresh.took
+		r.Finished, r.Took = fresh.measuredAgain()
 
 		return
 	}
@@ -408,11 +531,13 @@ func counted(f *File) int64 {
 	return f.Size
 }
 
-// fileOf builds the entry name that is not a folder, as st describes it.
-func fileOf(name string, st *unix.Stat_t) File {
-	f := File{Name: name, Size: allocated(st), Ino: st.Ino, Born: bornAt(st), Type: typeOf(st), Kind: kindOf(st)}
+// fileOf builds an entry that is not a folder, as st describes it;
+// its name is its folder's to keep.
+func fileOf(st *unix.Stat_t) File {
+	t := typeOf(st)
+	f := File{Size: allocated(st), Ino: st.Ino, Born: bornAt(st), typ: typeNumber(t)}
 
-	if f.Type == 0 {
+	if t == 0 {
 		f.Modified, f.Length = st.Mtim.Nano(), st.Size
 	}
 
@@ -428,11 +553,13 @@ func dirOf(name string, parent *Dir, st *unix.Stat_t) *Dir {
 }
 
 // dir lists one folder and hands its subfolders to other workers when
-// some are free, or walks them itself. A folder walked by the same
-// worker is opened relative to its parent (at, an open descriptor),
-// which spares the system resolving the whole path again; one handed
-// over is opened by path (at is -1).
-func (w *walker) dir(d *Dir, path string, at int) {
+// some are free, or walks them itself. A folder is opened relative to
+// its parent (at, an open descriptor), which spares the system
+// resolving the whole path again, and reaches folders whose path is
+// longer than the system resolves; only the root, or a folder whose
+// parent's descriptor could not be duplicated, is opened by path (at
+// is -1). l is the worker's own.
+func (w *walker) dir(d *Dir, path string, at int, l *lister) {
 	if w.ctx.Err() != nil {
 		return
 	}
@@ -458,16 +585,9 @@ func (w *walker) dir(d *Dir, path string, at int) {
 		return
 	}
 
-	f := os.NewFile(uintptr(fd), path)
+	defer func() { _ = unix.Close(fd) }()
 
-	defer func() { _ = f.Close() }()
-
-	names, err := f.Readdirnames(-1)
-	if err != nil {
-		w.unreadable(d, err)
-	}
-
-	w.entries(d, fd, path, names)
+	w.list(d, fd, path, l)
 
 	for _, c := range d.Dirs {
 		if c.Flags&(flagMount|flagAlias) != 0 {
@@ -481,15 +601,164 @@ func (w *walker) dir(d *Dir, path string, at int) {
 
 		select {
 		case w.sem <- struct{}{}:
-			w.wg.Go(func() {
-				defer func() { <-w.sem }()
-
-				w.dir(c, child, -1)
-			})
+			w.handOver(c, child, fd)
 		default:
-			w.dir(c, child, fd)
+			w.dir(c, child, fd, l)
 		}
 	}
+}
+
+// handOver walks the folder d, below the folder open as fd, in a
+// goroutine of its own, which holds a place of the semaphore. It opens
+// d relative to a descriptor of that folder of its own, as this worker
+// would.
+func (w *walker) handOver(d *Dir, path string, fd int) {
+	at, err := unix.Dup(fd)
+	if err != nil {
+		at = -1
+	}
+
+	w.wg.Go(func() {
+		defer func() { <-w.sem }()
+
+		if at >= 0 {
+			defer func() { _ = unix.Close(at) }()
+		}
+
+		l := w.lister()
+		w.dir(d, path, at, l)
+		w.listers.Put(l)
+	})
+}
+
+// lister returns a lister for a goroutine of the walk.
+func (w *walker) lister() *lister {
+	l, _ := w.listers.Get().(*lister)
+	if w.bulk && l.buf == nil {
+		l.buf = make([]byte, bulkBufSize)
+	}
+
+	return l
+}
+
+// list examines the entries of the folder d, open as fd: in bulk where
+// the filesystem lists that way, otherwise by name. Either way each
+// entry is described as Lstat describes it, and counted alike.
+func (w *walker) list(d *Dir, fd int, path string, l *lister) {
+	l.recs, l.names = l.recs[:0], l.names[:0]
+
+	if w.bulk {
+		err := w.read(fd, l.buf, func(name []byte, st *unix.Stat_t, full bool) {
+			start := len(l.names)
+			l.names = append(l.names, name...)
+
+			rec := bulkEntry{start: int32(start), end: int32(len(l.names)), full: full} //nolint:gosec // a folder's names
+			rec.st.set(st)
+			l.recs = append(l.recs, rec)
+		})
+		if err == nil {
+			w.count(d, fd, path, l)
+
+			return
+		}
+
+		// The filesystem does not list in bulk, the folder cannot be
+		// read so, or the listing failed part-way: what was read is
+		// dropped, and the folder listed by name from its first entry,
+		// as if the bulk listing had never been tried. A refusal meets
+		// it there as well.
+		l.recs, l.names = l.recs[:0], l.names[:0]
+
+		_, err = unix.Seek(fd, 0, io.SeekStart)
+		if err != nil {
+			w.unreadable(d, err)
+
+			return
+		}
+	}
+
+	w.byName(d, fd, path, l)
+	w.count(d, fd, path, l)
+}
+
+// byName lists the names of the folder, each entry to be examined on
+// its own: where a bulk listing is not supported, or failed.
+func (w *walker) byName(d *Dir, fd int, path string, l *lister) {
+	// Reading the names takes a descriptor of its own: the folder's
+	// stays open for what is opened relative to it.
+	dup, err := unix.Dup(fd)
+	if err != nil {
+		w.unreadable(d, err)
+
+		return
+	}
+
+	f := os.NewFile(uintptr(dup), path)
+
+	names, err := f.Readdirnames(-1)
+
+	_ = f.Close()
+
+	if err != nil {
+		w.unreadable(d, err)
+	}
+
+	for _, name := range names {
+		start := len(l.names)
+		l.names = append(l.names, name...)
+		l.recs = append(l.recs, bulkEntry{start: int32(start), end: int32(len(l.names))}) //nolint:gosec // a folder's names
+	}
+}
+
+// count counts the entries listed: those a bulk listing described as
+// they are, the others examined one by one. The names go into one
+// string, kept by the folder for its files; its folders' names are cut
+// from it too.
+func (w *walker) count(d *Dir, fd int, path string, l *lister) {
+	names := string(l.names)
+
+	var (
+		t                   tally
+		described, examined int64
+	)
+
+	l.files, l.dirs = l.files[:0], l.dirs[:0]
+
+	for i := range l.recs {
+		rec := &l.recs[i]
+		start, end := int(rec.start), int(rec.end)
+
+		if rec.full {
+			var st unix.Stat_t
+
+			rec.st.stat(&st)
+			w.entry(d, path, names, start, end, &st, &t, l)
+
+			described++
+
+			continue
+		}
+
+		w.examine(d, fd, path, names, start, end, &t, l)
+
+		examined++
+	}
+
+	w.counts.described.Add(described)
+	w.counts.examined.Add(examined)
+
+	// Each list as long as it is.
+	d.names = names
+	d.Files = slices.Clone(l.files)
+	d.Dirs = slices.Clone(l.dirs)
+
+	clear(l.dirs)
+
+	d.Size += t.own
+	d.Items += t.items
+
+	w.progress.entries.Add(int64(len(l.recs)))
+	w.progress.bytes.Add(t.own + t.seen)
 }
 
 // unreadable marks a folder that could not be listed, in full or in
@@ -500,71 +769,80 @@ func (w *walker) unreadable(d *Dir, err error) {
 	d.Flags |= flagDenied
 
 	if !fsscan.Denied(err) {
-		d.Note = err.Error()
+		d.setNote(err.Error())
 	}
 }
 
-// entries examines the names of one folder.
-func (w *walker) entries(d *Dir, fd int, path string, names []string) {
-	// own is what the files add to this folder; seen also counts the
-	// entries of the subfolders, which add to theirs.
-	var own, seen, items int64
+// tally is what the entries of one folder add up to: own, what the
+// files add to the folder; seen, that and the folders' own entries,
+// which add to theirs; items, the entries counted in the folder.
+type tally struct {
+	own, seen, items int64
+}
 
-	d.Files = make([]File, 0, len(names))
+// examine looks at the entry of the folder d named names[start:end],
+// the folder open as fd, on its own, and counts it. An entry that is
+// gone is passed over; one that cannot be examined is listed as such.
+func (w *walker) examine(d *Dir, fd int, path, names string, start, end int, t *tally, l *lister) {
+	var st unix.Stat_t
 
-	for _, name := range names {
-		var st unix.Stat_t
-
-		err := unix.Fstatat(fd, name, &st, unix.AT_SYMLINK_NOFOLLOW)
-		if err != nil {
-			if !errors.Is(err, unix.ENOENT) {
-				d.Files = append(d.Files, File{Name: name, Flags: fileUnread})
-				d.Unread++
-			}
-
-			continue
+	err := unix.Fstatat(fd, names[start:end], &st, unix.AT_SYMLINK_NOFOLLOW)
+	if err != nil {
+		if !errors.Is(err, unix.ENOENT) {
+			l.files = append(l.files, fileNamed(start, end, File{Flags: fileUnread}))
+			d.Unread++
 		}
 
-		items++
-
-		if isDir(&st) {
-			child := dirOf(name, d, &st)
-
-			switch note, alias := w.aliases[filepath.Join(path, name)]; {
-			case !w.dev.allow(devOf(&st)):
-				child.Flags |= flagMount
-			case alias:
-				child.Flags |= flagAlias
-				child.Note = note
-			}
-
-			// The folder's own entry counts here; what is inside it,
-			// where it is walked.
-			if child.Flags&(flagMount|flagAlias) == 0 {
-				child.own, child.ownItems = allocated(&st), 1
-				items--
-				seen += child.own
-			}
-
-			d.Dirs = append(d.Dirs, child)
-
-			continue
-		}
-
-		file := fileOf(name, &st)
-		if linksOf(&st) > 1 && !w.links.claim(fileKey{devOf(&st), st.Ino}, d) {
-			file.Flags |= fileShared
-		}
-
-		own += counted(&file)
-		d.Files = append(d.Files, file)
+		return
 	}
 
-	d.own += own
-	d.ownItems += items
+	w.entry(d, path, names, start, end, &st, t, l)
+}
 
-	w.progress.entries.Add(int64(len(names)))
-	w.progress.bytes.Add(own + seen)
+// entry counts the entry of the folder d named names[start:end], as st
+// describes it.
+func (w *walker) entry(d *Dir, path, names string, start, end int, st *unix.Stat_t, t *tally, l *lister) {
+	t.items++
+
+	if isDir(st) {
+		name := names[start:end]
+		child := dirOf(name, d, st)
+
+		switch note, alias := w.aliases[filepath.Join(path, name)]; {
+		case !w.dev.allow(devOf(st)):
+			child.Flags |= flagMount
+		case alias:
+			child.Flags |= flagAlias
+			child.setNote(note)
+		}
+
+		// The folder's own entry counts here; what is inside it,
+		// where it is walked.
+		if child.Flags&(flagMount|flagAlias) == 0 {
+			child.Size, child.Items = allocated(st), 1
+			t.items--
+			t.seen += child.Size
+		}
+
+		l.dirs = append(l.dirs, child)
+
+		return
+	}
+
+	file := fileNamed(start, end, fileOf(st))
+	if linksOf(st) > 1 && !w.links.claim(fileKey{devOf(st), st.Ino}, d) {
+		file.Flags |= fileShared
+	}
+
+	t.own += counted(&file)
+	l.files = append(l.files, file)
+}
+
+// fileNamed is f with its name at names[start:end] of its folder.
+func fileNamed(start, end int, f File) File {
+	f.name, f.nameLen = uint32(start), uint16(end-start) //nolint:gosec // a folder's names, and a name, are short
+
+	return f
 }
 
 // dataVolume is where macOS mounts the volume that holds the user's

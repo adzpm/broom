@@ -48,6 +48,14 @@ jobs:
           BROOM_DAEMON_TEST: hosted-runner
         run: task fmt:check vet lint cover
 
+      # The disk usage module with the race detector: its walk shares a
+      # tree, counters and a pool of buffers between goroutines, and its
+      # report asks about the volume in a goroutine of its own. Here, not
+      # on macOS, where it would add a minute and a half to the longest
+      # job; the walk's goroutines are the same code on both.
+      - name: Race detector, disk usage
+        run: go test -race -timeout 300s ./internal/modules/diskusage
+
       # The Darwin-only files are not seen by the Linux toolchain above.
       - name: Vet and lint for macOS
         env:

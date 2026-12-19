@@ -365,6 +365,25 @@ func TestVerdicts(t *testing.T) {
 	assert.Equal(t, map[string]string{"p": "broom faster", "q": "Mole faster", "s": "no measurable difference"}, verdicts)
 }
 
+// broom built from the commit gets its own ratio to Mole, beside the
+// release's, and leaves the release's verdict alone.
+func TestTheBuildOfTheCommitIsComparedWithMoleToo(t *testing.T) {
+	fast := []float64{1.0, 1.1, 0.9, 1.05, 0.95, 1.0, 1.02, 0.98}
+	slow := []float64{2.0, 2.2, 1.9, 2.1, 2.05, 1.95, 2.0, 2.02}
+
+	comps := compare([]*Sample{
+		{Runner: "r", Pair: "diskusage", Mode: "cold", Tool: "broom", Times: slow},
+		{Runner: "r", Pair: "diskusage", Mode: "cold", Tool: "broom-main", Times: fast},
+		{Runner: "r", Pair: "diskusage", Mode: "cold", Tool: "mole", Times: slow},
+	})
+
+	require.Len(t, comps, 1)
+	assert.Equal(t, "no measurable difference", comps[0].Verdict)
+	require.NotNil(t, comps[0].Main)
+	assert.Equal(t, "broom-main faster", comps[0].Main.Verdict)
+	assert.InDelta(t, 2.0, comps[0].Main.Ratio, 0.05)
+}
+
 func TestReadSamples(t *testing.T) {
 	in := t.TempDir()
 	dir := filepath.Join(in, "runner-1", "timings", "junk", "warm")

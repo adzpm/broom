@@ -18,6 +18,9 @@ type Dir struct {
 	Parent *Dir
 	Dirs   []*Dir
 	Files  []File
+	// names holds the names of the files, one after the other: a File
+	// says where its own is (FileName).
+	names string
 	// Size is what the folder and everything below it occupy.
 	Size int64
 	// Items counts the entries below, the folder itself included.
@@ -32,17 +35,35 @@ type Dir struct {
 	Born     int64
 	Modified int64
 	Flags    uint8
-	// Note says where an alias is counted.
-	Note string
 
-	// own is what the folder itself and its files occupy, before the
-	// subfolders are added up.
-	own      int64
-	ownItems int64
+	// extra is what few folders have.
+	extra *dirExtra
+}
 
+// dirExtra is what few folders have: kept apart, so that the others
+// do not carry room for it.
+type dirExtra struct {
+	// note says where an alias is counted, or why a folder could not
+	// be read.
+	note string
 	// measured and took are set on a folder measured again on its own.
 	measured time.Time
 	took     time.Duration
+}
+
+// Note says where an alias is counted, or why the folder could not be
+// read.
+func (d *Dir) Note() string {
+	if d.extra == nil {
+		return ""
+	}
+
+	return d.extra.note
+}
+
+// FileName is the name of f, a file of d.
+func (d *Dir) FileName(f *File) string {
+	return d.names[f.name : f.name+uint32(f.nameLen)]
 }
 
 // Folder flags.
@@ -60,21 +81,65 @@ const (
 
 // File is an entry that is not a folder: a file, a symbolic link, a
 // socket. Symbolic links are never followed: their own size counts.
+//
+// It holds no pointer, so that the collector of the Go runtime never
+// looks into the files of a tree, the most of it: its name is kept by
+// its folder (Dir.FileName), its type as a number.
 type File struct {
-	Name string
 	Size int64
 	Ino  uint64
-	// Born and Type complete the identity of the file, with the device
-	// of its folder.
+	// Born and the type complete the identity of the file, with the
+	// device of its folder.
 	Born int64
-	Type fs.FileMode
 	// Modified and Length complete the stamp of a regular file: a file
 	// written to in place keeps its identity, not these.
 	Modified int64
 	Length   int64
-	Kind     uint8
-	Flags    uint8
+	// name and nameLen say where the name is in its folder's names.
+	name    uint32
+	nameLen uint16
+	typ     uint8
+	Flags   uint8
 }
+
+// fileTypes are the types of files, as fs.FileMode type bits, by the
+// number a File keeps.
+var fileTypes = [...]fs.FileMode{
+	0, fs.ModeSymlink, fs.ModeNamedPipe, fs.ModeSocket, fs.ModeDevice | fs.ModeCharDevice, fs.ModeDevice,
+	fs.ModeIrregular,
+}
+
+// typeNumber is the number a File keeps for a type of fileTypes.
+func typeNumber(t fs.FileMode) uint8 {
+	for i, ft := range fileTypes {
+		if ft == t {
+			return uint8(i)
+		}
+	}
+
+	return typeNumber(fs.ModeIrregular)
+}
+
+// Type is the type of the file, as the engine's stamp has it.
+func (f *File) Type() fs.FileMode { return fileTypes[f.typ] }
+
+// Kind is the kind of the file: a regular file, a link, or another.
+func (f *File) Kind() uint8 {
+	switch f.typ {
+	case typeRegular:
+		return kindFile
+	case typeSymlink:
+		return kindLink
+	default:
+		return kindOther
+	}
+}
+
+// The numbers of the regular files and links in fileTypes.
+const (
+	typeRegular = 0
+	typeSymlink = 1
+)
 
 // Kinds of files.
 const (
@@ -119,11 +184,39 @@ func (d *Dir) Contains(other *Dir) bool {
 // Unknown reports whether the size of the folder is not known at all.
 func (d *Dir) Unknown() bool { return d.Flags&(flagDenied) != 0 }
 
-// total adds up the folder after its subfolders were measured, and
-// returns its size, items and unread count.
-func (d *Dir) total() {
-	d.Size, d.Items = d.own, d.ownItems
+func (d *Dir) setNote(note string) {
+	d.more().note = note
+}
 
+// measuredAgain is when a folder measured again on its own was, and
+// how long it took; both zero for the others.
+func (d *Dir) measuredAgain() (time.Time, time.Duration) {
+	if d.extra == nil {
+		return time.Time{}, 0
+	}
+
+	return d.extra.measured, d.extra.took
+}
+
+func (d *Dir) more() *dirExtra {
+	if d.extra == nil {
+		d.extra = &dirExtra{}
+	}
+
+	return d.extra
+}
+
+// addFile adds the file f to d under name.
+func (d *Dir) addFile(name string, f File) {
+	f.name, f.nameLen = uint32(len(d.names)), uint16(len(name)) //nolint:gosec // a name is short, its folder's names few
+	d.names += name
+	d.Files = append(d.Files, f)
+}
+
+// total adds up the folder after its subfolders were measured: its
+// Size and Items, what the folder itself and its files hold until then,
+// get what is below added, and so does Unread.
+func (d *Dir) total() {
 	if d.Flags&flagDenied != 0 {
 		d.Unread = max(d.Unread, 1)
 	}
@@ -208,7 +301,7 @@ func rows(d *Dir, o order) []Row {
 
 	for i := range d.Files {
 		f := &d.Files[i]
-		out = append(out, Row{Name: f.Name, Size: f.Size, Items: 1, File: f})
+		out = append(out, Row{Name: d.FileName(f), Size: f.Size, Items: 1, File: f})
 	}
 
 	byNameCmp := func(a, b Row) int {

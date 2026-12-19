@@ -18,8 +18,9 @@ name: bench
 # Mole and hyperfine come from Homebrew and broom from its tap, as a user
 # installs them; with main_build, broom built from the commit is timed as
 # well, as broom-main; with mole_script, a release of Mole from its own
-# install script, labelled. The raw results of each runner and the summary
-# are kept as artifacts of the run for 90 days.
+# install script, labelled; with pairs, only those pairs are timed (and
+# their memory), for a shorter run. The raw results of each runner and the
+# summary are kept as artifacts of the run for 90 days.
 on:
   workflow_dispatch:
     inputs:
@@ -62,6 +63,9 @@ on:
         description: "Also time broom built from this commit (broom-main)"
         type: boolean
         default: false
+      pairs:
+        description: "Only these pairs (of junk, artifacts, diskusage; empty: all, with what each finds and start-up)"
+        default: ""
 
 permissions:
   contents: read
@@ -111,6 +115,7 @@ jobs:
           MAIN_BUILD: ${{ inputs.main_build && 'yes' || '' }}
           BENCH_MOLE_SCRIPT: ${{ inputs.mole_script }}
           BENCH_SCRIPT_ONLY: ${{ inputs.script_only && '1' || '' }}
+          BENCH_PAIRS: ${{ inputs.pairs }}
         run: scripts/bench.sh "$RUNNER_TEMP/bench" "$RUNNER_TEMP/e2etty" ${MAIN_BUILD:+"$RUNNER_TEMP/broom-main"}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

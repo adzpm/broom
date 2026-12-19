@@ -6,7 +6,9 @@ import (
 	"encoding/json"
 	"os"
 	"strings"
+	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -121,4 +123,35 @@ func TestReportRefusesALink(t *testing.T) {
 		ScanOptions: moduleOptions(e), Path: e.HomePath("movies-link"),
 	}, &bytes.Buffer{})
 	require.ErrorIs(t, err, ErrNotAFolder)
+}
+
+// A report whose measure fails calls off its question about the volume
+// and waits for it: no program of it outlives the report.
+func TestAReportThatFailsWaitsForItsQuestionAboutTheVolume(t *testing.T) {
+	e := homeFixture(t)
+	require.NoError(t, os.Symlink(e.HomePath("Movies"), e.HomePath("movies-link")))
+
+	var calledOff, returned atomic.Bool
+
+	before := Inspect
+	Inspect = func(ctx context.Context, _ env.Env, _ Volume) Space {
+		select {
+		case <-ctx.Done():
+			calledOff.Store(true)
+		case <-time.After(5 * time.Second):
+		}
+
+		returned.Store(true)
+
+		return Space{}
+	}
+
+	t.Cleanup(func() { Inspect = before })
+
+	err := Module{}.Report(t.Context(), module.ReportOptions{
+		ScanOptions: moduleOptions(e), Path: e.HomePath("movies-link"),
+	}, &bytes.Buffer{})
+	require.ErrorIs(t, err, ErrNotAFolder)
+	require.True(t, calledOff.Load(), "the question was called off")
+	require.True(t, returned.Load(), "and waited for")
 }

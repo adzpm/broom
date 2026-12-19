@@ -25,17 +25,6 @@ func isDir(st *unix.Stat_t) bool {
 	return modeOf(st)&unix.S_IFMT == unix.S_IFDIR
 }
 
-func kindOf(st *unix.Stat_t) uint8 {
-	switch modeOf(st) & unix.S_IFMT {
-	case unix.S_IFREG:
-		return kindFile
-	case unix.S_IFLNK:
-		return kindLink
-	default:
-		return kindOther
-	}
-}
-
 func allocated(st *unix.Stat_t) int64 {
 	return st.Blocks * blockSize
 }

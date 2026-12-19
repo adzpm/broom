@@ -29,6 +29,11 @@ import (
 	"github.com/adzpm/broom/internal/ui"
 )
 
+// hdiutilTimeout is how long hdiutil may take to create or attach an
+// image, on a runner busy with other tests: a test that waits longer
+// fails, instead of hanging until the time of the whole run is up.
+const hdiutilTimeout = 2 * time.Minute
+
 // volImage creates a disk image inside dir (not attached).
 func volImage(t *testing.T, dir, name, fs string) string {
 	t.Helper()
@@ -39,8 +44,13 @@ func volImage(t *testing.T, dir, name, fs string) string {
 
 	image := filepath.Join(dir, name+".dmg")
 
-	out, err := exec.CommandContext(t.Context(), "/usr/bin/hdiutil", "create", "-size", "40m", "-fs", fs,
+	ctx, cancel := context.WithTimeout(t.Context(), hdiutilTimeout)
+	defer cancel()
+
+	out, err := exec.CommandContext(ctx, "/usr/bin/hdiutil", "create", "-size", "40m", "-fs", fs,
 		"-volname", name, image).CombinedOutput()
+	require.NoError(t, ctx.Err(), "hdiutil create took longer than %v", hdiutilTimeout)
+
 	if err != nil {
 		t.Skipf("cannot create a disk image: %v: %s", err, out)
 	}
@@ -59,9 +69,19 @@ func volAttach(t *testing.T, image, mount string, options ...string) func() {
 
 	envtest.Mkdir(t, mount)
 
+	// Whatever is attached at mount is taken off, should hdiutil be
+	// stopped by the time limit after it attached the image: registered
+	// first, it runs last, after the detach below.
+	t.Cleanup(func() { envtest.DetachImage(t, mount) })
+
 	args := append([]string{"attach", "-nobrowse", "-mountpoint", mount}, options...)
 
-	out, err := exec.CommandContext(context.Background(), "/usr/bin/hdiutil", append(args, image)...).CombinedOutput()
+	ctx, cancel := context.WithTimeout(context.Background(), hdiutilTimeout)
+	defer cancel()
+
+	out, err := exec.CommandContext(ctx, "/usr/bin/hdiutil", append(args, image)...).CombinedOutput()
+	require.NoError(t, ctx.Err(), "hdiutil attach took longer than %v", hdiutilTimeout)
+
 	if err != nil {
 		t.Skipf("cannot mount a disk image: %v: %s", err, out)
 	}

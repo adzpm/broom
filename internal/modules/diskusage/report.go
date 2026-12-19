@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/adzpm/broom/internal/core"
+	"github.com/adzpm/broom/internal/env"
 	"github.com/adzpm/broom/internal/i18n"
 	"github.com/adzpm/broom/internal/module"
 	"github.com/adzpm/broom/internal/ui"
@@ -108,19 +109,19 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 		return err
 	}
 
+	// macOS is asked about the volume while the place is measured, as
+	// the view does: its programs take a while to start, most of all
+	// from a cold disk, and nothing of the measure depends on them.
+	vol, known, answer := askAbout(ctx, e, path)
+
 	res, err := Scan(ctx, path, nil, e.Now)
+
+	sp := answer(err != nil)
 	if err != nil {
 		return err
 	}
 
 	depth := max(opts.Depth, 0)
-	vol, volErr := VolumeOf(path)
-	known := volErr == nil
-
-	var sp Space
-	if known {
-		sp = Inspect(ctx, e, vol)
-	}
 
 	if opts.JSON {
 		return reportJSONTo(out, res, depth, vol, known, sp)
@@ -153,6 +154,35 @@ func (Module) Report(ctx context.Context, opts module.ReportOptions, out io.Writ
 	}
 
 	return nil
+}
+
+// askAbout asks macOS about the volume of path, if it can be read, in
+// a goroutine of its own. answer waits for what macOS said; called off,
+// it ends the question first. Either way no program of it outlives the
+// call of answer.
+func askAbout(ctx context.Context, e env.Env, path string) (Volume, bool, func(callOff bool) Space) {
+	vol, err := VolumeOf(path)
+	if err != nil {
+		return vol, false, func(bool) Space { return Space{} }
+	}
+
+	asking, cancel := context.WithCancel(ctx)
+	space := make(chan Space, 1)
+	inspect := Inspect
+
+	go func() { space <- inspect(asking, e, vol) }()
+
+	return vol, true, func(callOff bool) Space {
+		if callOff {
+			cancel()
+		}
+
+		sp := <-space
+
+		cancel()
+
+		return sp
+	}
 }
 
 func reportJSONTo(out io.Writer, res *Result, depth int, vol Volume, known bool, sp Space) error {
@@ -314,7 +344,7 @@ func rowMark(r Row) string {
 		return i18n.T("diskusage.mark_no_access")
 	case r.File.Flags&fileShared != 0:
 		return i18n.T("diskusage.mark_hard_link")
-	case r.File.Kind == kindLink:
+	case r.File.Kind() == kindLink:
 		return i18n.T("diskusage.mark_link")
 	default:
 		return ""
@@ -328,7 +358,7 @@ func dirMark(d *Dir) string {
 	case d.Flags&flagMount != 0:
 		return i18n.T("diskusage.mark_other_volume")
 	case d.Flags&flagAlias != 0:
-		return i18n.T("diskusage.mark_counted_at", "path", d.Note)
+		return i18n.T("diskusage.mark_counted_at", "path", d.Note())
 	case d.Flags&flagHoldsMount != 0:
 		return i18n.T("diskusage.mark_volume_inside")
 	case d.Unread > 0:
@@ -348,6 +378,8 @@ func percent(size, total int64) string {
 }
 
 // entry builds the JSON of a folder down to depth levels below it.
+//
+//nolint:dupl,nolintlint // walk_legacy_darwin_test.go keeps it as it was (macOS only), to compare
 func entry(path string, d *Dir, depth int) entryJSON {
 	out := entryJSON{
 		Name: filepath.Base(path), Path: path, Type: "dir", Size: d.Size, Items: d.Items,
@@ -398,11 +430,11 @@ func dirNote(d *Dir) string {
 	case d.Flags&flagMount != 0:
 		return "another filesystem is mounted here; not entered"
 	case d.Flags&flagAlias != 0:
-		return "the same folder as " + d.Note + ", counted there"
+		return "the same folder as " + d.Note() + ", counted there"
 	case d.Flags&flagHoldsMount != 0:
 		return "another volume is mounted inside; it is not counted"
-	case d.Flags&flagDenied != 0 && d.Note != "":
-		return "could not be read: " + d.Note
+	case d.Flags&flagDenied != 0 && d.Note() != "":
+		return "could not be read: " + d.Note()
 	case d.Flags&flagDenied != 0:
 		return strings.TrimSpace("could not be read. " + core.FullDiskAccessHint)
 	default:
@@ -411,7 +443,7 @@ func dirNote(d *Dir) string {
 }
 
 func fileType(f *File) string {
-	switch f.Kind {
+	switch f.Kind() {
 	case kindLink:
 		return "symlink"
 	case kindOther:
