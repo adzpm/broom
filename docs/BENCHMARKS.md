@@ -284,6 +284,22 @@ well, and what each lists of them is counted apart.
 
 ### The table
 
+Since the results below were measured, the data folder of each Electron
+application (Slack, VS Code, Discord, Cursor) is written as a real one is,
+a Chromium profile: its `Preferences` and `Network Persistent State`, its
+`Local Storage`, and VS Code's and Cursor's `User` folder, beside the
+caches (the rows "profile data (not caches)"; broom from main recognises a
+data folder by those two files,
+[#67](https://github.com/adzpm/broom/pull/67)). The data also has the
+`GrShaderCache` Electron keeps there, and VS Code's and Cursor's
+downloaded extensions (`CachedExtensionVSIXs`). That adds 72 files and 72
+MB (68 MB of them caches). Every other file is as it was, with the same
+name, size and date: the added rows draw their random numbers from their
+own paths, not from their place in the table. The results of broom 0.2.0
+were measured on the data before it, run
+[50469311758](https://github.com/adzpm/broom/actions/runs/50469311758),
+and the next run measures this one.
+
 `bench table` prints it:
 
 | Group | What | Where (the first) | Items | Files | Size | Age (days) | Layout after |
@@ -304,19 +320,25 @@ well, and what each lists of them is counted apart.
 | cache | Vivaldi disk cache | `~/Library/Caches/Vivaldi/Default/Cache/Cache_Data` | 1 | 2000 | 60 MB | 0–365 | chromium-simple |
 | cache | Vivaldi code cache | `~/Library/Caches/Vivaldi/Default/Code Cache/js` | 1 | 500 | 12 MB | 0–365 | chromium-simple |
 | cache | Spotify cache | `~/Library/Caches/com.spotify.client/Data` | 1 | 1500 | 500 MB | 0–365 | spotify-path |
+| appdata | Slack profile data (not caches) | `~/Library/Application Support/Slack` | 1 | 7 | 1 MB | 0–30 | chromium-profile |
 | cache | Slack HTTP cache | `~/Library/Application Support/Slack/Cache/Cache_Data` | 1 | 6000 | 200 MB | 0–120 | chromium-simple |
 | cache | Slack code cache | `~/Library/Application Support/Slack/Code Cache/js` | 2 | 2012 | 69 MB | 0–120 | chromium-simple |
-| cache | Slack GPU and Dawn caches | `~/Library/Application Support/Slack/GPUCache` | 3 | 19 | 9 MB | 0–120 | chromium-block |
+| cache | Slack GPU and Dawn caches | `~/Library/Application Support/Slack/GPUCache` | 4 | 25 | 11 MB | 0–120 | chromium-block, electron-shader-cache |
 | cache | Slack service worker cache | `~/Library/Application Support/Slack/Service Worker/CacheStorage` | 1 | 3000 | 100 MB | 0–120 | chromium-cachestorage |
+| appdata | VS Code profile data (not caches) | `~/Library/Application Support/Code` | 1 | 9 | 1 MB | 0–30 | chromium-profile |
 | cache | VS Code HTTP cache | `~/Library/Application Support/Code/Cache/Cache_Data` | 1 | 2000 | 80 MB | 0–120 | chromium-simple |
 | cache | VS Code code cache | `~/Library/Application Support/Code/Code Cache/js` | 2 | 678 | 29 MB | 0–120 | chromium-simple |
-| cache | VS Code GPU and Dawn caches | `~/Library/Application Support/Code/GPUCache` | 3 | 19 | 9 MB | 0–120 | chromium-block |
+| cache | VS Code GPU and Dawn caches | `~/Library/Application Support/Code/GPUCache` | 4 | 25 | 11 MB | 0–120 | chromium-block, electron-shader-cache |
+| cache | VS Code extension downloads | `~/Library/Application Support/Code/CachedExtensionVSIXs` | 1 | 8 | 30 MB | 0–120 | vscode-vsix-cache |
+| appdata | Discord profile data (not caches) | `~/Library/Application Support/discord` | 1 | 7 | 1 MB | 0–30 | chromium-profile |
 | cache | Discord HTTP cache | `~/Library/Application Support/discord/Cache/Cache_Data` | 1 | 3000 | 120 MB | 0–120 | chromium-simple |
 | cache | Discord code cache | `~/Library/Application Support/discord/Code Cache/js` | 2 | 1012 | 42 MB | 0–120 | chromium-simple |
-| cache | Discord GPU and Dawn caches | `~/Library/Application Support/discord/GPUCache` | 3 | 19 | 9 MB | 0–120 | chromium-block |
+| cache | Discord GPU and Dawn caches | `~/Library/Application Support/discord/GPUCache` | 4 | 25 | 11 MB | 0–120 | chromium-block, electron-shader-cache |
+| appdata | Cursor profile data (not caches) | `~/Library/Application Support/Cursor` | 1 | 9 | 1 MB | 0–30 | chromium-profile |
 | cache | Cursor HTTP cache | `~/Library/Application Support/Cursor/Cache/Cache_Data` | 1 | 2000 | 90 MB | 0–120 | chromium-simple |
 | cache | Cursor code cache | `~/Library/Application Support/Cursor/Code Cache/js` | 2 | 678 | 32 MB | 0–120 | chromium-simple |
-| cache | Cursor GPU and Dawn caches | `~/Library/Application Support/Cursor/GPUCache` | 3 | 19 | 9 MB | 0–120 | chromium-block |
+| cache | Cursor GPU and Dawn caches | `~/Library/Application Support/Cursor/GPUCache` | 4 | 25 | 11 MB | 0–120 | chromium-block, electron-shader-cache |
+| cache | Cursor extension downloads | `~/Library/Application Support/Cursor/CachedExtensionVSIXs` | 1 | 8 | 30 MB | 0–120 | vscode-vsix-cache |
 | cache | VS Code cached data | `~/Library/Application Support/Code/CachedData` | 1 | 1500 | 120 MB | 0–365 | vscode-cacheddata |
 | cache | Cursor cached data | `~/Library/Application Support/Cursor/CachedData` | 1 | 900 | 70 MB | 0–365 | vscode-cacheddata |
 | cache | Slack updates | `~/Library/Caches/com.tinyspeck.slackmacgap.ShipIt` | 1 | 300 | 150 MB | 0–365 | shipit |
@@ -390,13 +412,16 @@ well, and what each lists of them is counted apart.
 | installer | zip archive | `~/Downloads/Tessellate-mac.zip` | 1 | 1 | 60 MB | 120–120 | plainest |
 | duplicate | original | `~/Documents/Archive/core-lexer-000.jpg` | 120 | 120 | 1260 MB | 100–219 | plainest |
 | duplicate | copy | `~/Downloads/core-lexer-000 (1).jpg` | 160 | 160 | 1680 MB | 20–69 | plainest |
-| | **all** | | | **517458** | **31.2 GB** | | |
+| | **all** | | | **517530** | **31.3 GB** | | |
 
 Layout sources (`plainest`: none found, the plainest layout):
 
 - `chromium-simple`: Chromium's simple cache backend, an `index`, `index-dir/the-real-index` and one `<16 hex>_0` file per entry ([simple_util.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/simple/simple_util.cc#L71), [simple_index_file.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/simple/simple_index_file.cc#L246-L248)); a browser's cache folder is `~/Library/Caches/<its profile's path below Application Support>` ([user_data_dir.md](https://github.com/chromium/chromium/blob/d453d40ab6df/docs/user_data_dir.md#L193-L205)).
 - `chromium-block`: the blockfile backend of the GPU and Dawn caches, `index`, `data_0` to `data_3`, `f_<6 hex>` ([backend_impl.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/blockfile/backend_impl.cc#L60), [block_files.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/blockfile/block_files.cc#L28), [f_](https://github.com/chromium/chromium/blob/d453d40ab6df/net/disk_cache/blockfile/backend_impl.cc#L777)).
 - `chromium-cachestorage`: the service workers' cache, a folder per origin with `index.txt` and a cache per UUID ([cache_storage.cc](https://github.com/chromium/chromium/blob/d453d40ab6df/content/browser/cache_storage/cache_storage.cc#L65), [L311](https://github.com/chromium/chromium/blob/d453d40ab6df/content/browser/cache_storage/cache_storage.cc#L311)).
+- `chromium-profile`: an Electron application's data folder is a Chromium profile, with `Preferences` and `Network Persistent State` as regular files ([chrome_constants.h](https://github.com/chromium/chromium/blob/00454fc5d3a42cf4acc94a343ea2ad29cd515a35/chrome/common/chrome_constants.h#L93-L109)), `Local Storage/leveldb`, and for VS Code and Cursor their `User` folder. Electron writes `Preferences` in the data folder ([electron_browser_context.cc](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/electron_browser_context.cc#L456)). `Network Persistent State` goes where the network service keeps its data: Electron gives it `<data folder>/Network`, with the data folder itself as the place of the data before a migration, and asks for the migration on macOS only when Chromium's `TriggerNetworkDataMigration` is on ([network_context_service.cc](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/net/network_context_service.cc#L89-L93), [L27-L36](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/net/network_context_service.cc#L27-L36)). Without the migration the data stays in the data folder ([network_sandbox_grant_result_helper.cc](https://github.com/chromium/chromium/blob/c939902b6dafdbe4085a31c5703569f2efd56588/content/browser/network_sandbox_grant_result_helper.cc#L72-L75)). The feature is off on macOS up to Chromium 160 ([content_features.cc](https://github.com/chromium/chromium/blob/c939902b6dafdbe4085a31c5703569f2efd56588/content/public/common/content_features.cc#L1338-L1346) in 160.0.8195.45, the Chromium of Electron 46, the newest major, in beta), and on from Chromium 161 ([7aa44c3](https://github.com/chromium/chromium/commit/7aa44c332ed78288202b359620bdec50da3ea3fb), 2 December 2026; [content_features.cc](https://github.com/chromium/chromium/blob/0fa6d857316cddedd8ef2037a348a7be9e2a0105/content/public/common/content_features.cc#L1316-L1322) in 162.0.8224.0, the Chromium of Electron's main branch). So every released Electron keeps the file at the root of the data folder on macOS, and the data has it there; an Electron built on Chromium 161 or later will move it to `Network/`, mark the move with `Network/NetworkDataMigrated` and delete the file at the root ([network_sandbox.cc](https://github.com/chromium/chromium/blob/0fa6d857316cddedd8ef2037a348a7be9e2a0105/content/browser/network_sandbox.cc#L370-L393)). That the four applications run a released Electron is observation, not source. No application of the table is given a `Partitions` folder, where Electron keeps the profiles of its other sessions ([electron_browser_context.cc, L408](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/electron_browser_context.cc#L408)); that none of the four uses one is observation too, and leaving partitions out can only lower broom's count: broom looks into them, Mole's Slack rule and its general pass do not.
+- `electron-shader-cache`: `GrShaderCache`, which Electron, like Chrome, keeps in the data folder only, not in each profile ([electron_browser_client.cc](https://github.com/electron/electron/blob/f7895cd80ff05e3611a9b13b8592bb89249b1e35/shell/browser/electron_browser_client.cc#L1368-L1382)); inside: the blockfile layout above.
+- `vscode-vsix-cache`: VS Code's downloaded extensions, `CachedExtensionVSIXs/<publisher.name>-<version>` ([environmentService.ts](https://github.com/microsoft/vscode/blob/53e22f8aa5946d286eab3a97b26de88053d9d44e/src/vs/platform/environment/common/environmentService.ts#L126-L134), [extensionDownloader.ts](https://github.com/microsoft/vscode/blob/53e22f8aa5946d286eab3a97b26de88053d9d44e/src/vs/platform/extensionManagement/node/extensionDownloader.ts#L296-L297)).
 - `firefox-cache2`: `entries/<SHA-1>`, `doomed/` and `index` ([CacheFileIOManager.h](https://github.com/mozilla/gecko-dev/blob/5836a062726f/netwerk/cache2/CacheFileIOManager.h#L41-L42), [CacheIndex.cpp](https://github.com/mozilla/gecko-dev/blob/5836a062726f/netwerk/cache2/CacheIndex.cpp#L33)).
 - `webkit-cache`: Safari's network cache, `Version <n>/Blobs` and `Version <n>/Records/<partition>/Resource` ([NetworkCacheStorage.cpp](https://github.com/WebKit/WebKit/blob/497fa9a6c751/Source/WebKit/NetworkProcess/cache/NetworkCacheStorage.cpp#L55-L57), [L579](https://github.com/WebKit/WebKit/blob/497fa9a6c751/Source/WebKit/NetworkProcess/cache/NetworkCacheStorage.cpp#L579-L583)).
 - `nsurlcache`: Foundation's URL cache in `~/Library/Caches/<identifier>`, `Cache.db` with `-shm` and `-wal`, and `fsCachedData/<UUID>` ([Apple Developer Forums](https://developer.apple.com/forums/thread/74020), [IIJ, mac_apt plugin](https://www.iij.ad.jp/en/dev/iir/pdf/iir_vol55_focus1_EN.pdf)).
@@ -553,14 +578,17 @@ sync && sudo purge && rm -rf ~/.cache/mole
 
 ## Results
 
-**These are the numbers of the released broom 0.2.0.** Since that release,
-broom's main branch lists the caches Electron applications keep in
-`~/Library/Application Support`
+**These are the numbers of the released broom 0.2.0,** measured on the
+data as it was before the rows added since (the Electron profile files,
+`GrShaderCache` and `CachedExtensionVSIXs`; see *The table*), so the kinds
+and folders counted below do not match the table above. Since that
+release, broom's main branch lists the caches Electron applications keep
+in `~/Library/Application Support`
 ([#67](https://github.com/adzpm/broom/pull/67)), and no longer selects
 Spotify's cache, the two newest DeviceSupport versions, Gradle's
 `modules-*`, Cargo's crate archives, or the caches of password managers,
-VPN and proxy clients, container and VM tools and launchers, and marks what
-a process holds open as in use, asking `lsof` on every scan
+VPN and proxy clients, container and VM tools and launchers, and marks
+what a process holds open as in use, asking `lsof` on every scan
 ([#68](https://github.com/adzpm/broom/pull/68)). Both change what broom
 finds and how long it takes; neither is measured here. Another run follows
 the next release of broom. Where this page describes broom's defaults, it

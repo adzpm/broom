@@ -566,18 +566,42 @@ func appSpecs() []spec {
 }
 
 // electronApp is what an Electron application keeps in
-// ~/Library/Application Support/<folder>: Chromium's HTTP cache
-// (Cache/Cache_Data), V8's code cache (Code Cache/js, Code Cache/wasm),
-// the GPU shader cache and the Dawn caches, and for some the service
-// workers' cache.
-func electronApp(label, folder string, cacheFiles int, cacheMB float64, serviceWorker bool) []spec {
+// ~/Library/Application Support/<folder>, its data folder, which is also
+// the profile of its default session: the two files Chromium writes in
+// every profile (Preferences, Network Persistent State, at the root, where
+// every released Electron keeps the second on macOS; from Chromium 161 it
+// moves to Network/, see docs/BENCHMARKS.md) and its Local Storage, which
+// are not caches; Chromium's HTTP cache (Cache/Cache_Data),
+// V8's code cache (Code Cache/js, Code Cache/wasm), the GPU and Dawn
+// caches of every profile and the shader cache of the data folder; and
+// for some the service workers' cache. VS Code and the editors built on it
+// also keep their settings in User, and CachedExtensionVSIXs. No
+// application of the table uses Partitions.
+func electronApp(label, folder string, cacheFiles int, cacheMB float64, serviceWorker, vscode bool) []spec {
 	base := "~/Library/Application Support/" + folder + "/"
 	c := func(kind, sub string, files int, mb float64, sh shape, source string) spec {
 		return spec{group: "cache", kind: kind, path: base + sub, files: files, mb: mb, shape: sh,
 			ageMin: 0, ageMax: 120, source: source}
 	}
 
+	profile := spec{group: "appdata", kind: label + " profile data (not caches)", path: strings.TrimSuffix(base, "/"),
+		files: 7, mb: 1, ageMin: 0, ageMax: 30, source: "chromium-profile", byPath: true,
+		shape: names("Local Storage/leveldb/CURRENT", "Local Storage/leveldb/LOCK", "Local Storage/leveldb/LOG",
+			"Local Storage/leveldb/MANIFEST-000001", "Local Storage/leveldb/000003.log"),
+		fixed: map[string]string{
+			"Preferences":              "{\"electron\":{}}\n",
+			"Network Persistent State": "{\"net\":{\"http_server_properties\":{\"servers\":[],\"version\":5}}}\n",
+		}}
+
+	if vscode {
+		profile.files += 2
+		profile.fixed["User/settings.json"] = "{}\n"
+		profile.fixed["User/globalStorage/storage.json"] = "{}\n"
+	}
+
+	// The data folder first: the caches below are items of their own.
 	s := []spec{
+		profile,
 		c(label+" HTTP cache", "Cache/Cache_Data", cacheFiles, cacheMB, chromiumSimple(), "chromium-simple"),
 		c(label+" code cache", "Code Cache/js", cacheFiles/3, cacheMB/3, chromiumSimple(), "chromium-simple"),
 		c(label+" code cache", "Code Cache/wasm", 12, 2, chromiumSimple(), "chromium-simple"),
@@ -586,9 +610,23 @@ func electronApp(label, folder string, cacheFiles int, cacheMB float64, serviceW
 		c(label+" GPU and Dawn caches", "DawnWebGPUCache", 6, 2, chromiumBlock(), "chromium-block"),
 	}
 
+	// The rows added after the data of the published run (the profile
+	// above, the shader cache, the extension downloads) are drawn by their
+	// paths, so that the rows of the table keep their draws.
+	shader := c(label+" GPU and Dawn caches", "GrShaderCache", 6, 2, chromiumBlock(), "electron-shader-cache")
+	shader.byPath = true
+	s = append(s, shader)
+
 	if serviceWorker {
 		s = append(s, c(label+" service worker cache", "Service Worker/CacheStorage", cacheFiles/2, cacheMB/2,
 			cacheStorage(8), "chromium-cachestorage"))
+	}
+
+	if vscode {
+		vsix := c(label+" extension downloads", "CachedExtensionVSIXs", 8, 30,
+			flat("publisher.extension-%d.0.0"), "vscode-vsix-cache")
+		vsix.byPath = true
+		s = append(s, vsix)
 	}
 
 	return s
@@ -639,10 +677,10 @@ func table() []spec {
 			// what is inside, so the folders are the plainest.
 			c("Spotify cache", caches+"com.spotify.client/Data", 1500, 500, hashed(1, ".file"), "spotify-path"),
 		},
-		electronApp("Slack", "Slack", 6000, 200, true),
-		electronApp("VS Code", "Code", 2000, 80, false),
-		electronApp("Discord", "discord", 3000, 120, false),
-		electronApp("Cursor", "Cursor", 2000, 90, false),
+		electronApp("Slack", "Slack", 6000, 200, true, false),
+		electronApp("VS Code", "Code", 2000, 80, false, true),
+		electronApp("Discord", "discord", 3000, 120, false, false),
+		electronApp("Cursor", "Cursor", 2000, 90, false, true),
 		[]spec{
 			c("VS Code cached data", lib+"Application Support/Code/CachedData", 1500, 120,
 				split(part{hexOf(rand.New(rand.NewPCG(1, 1)), 40), 0.6, flat("%d.code")},
