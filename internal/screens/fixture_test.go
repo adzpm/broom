@@ -17,6 +17,11 @@ import (
 	"time"
 )
 
+// ErrTemplateChanged is returned when the sandbox a copy would be made
+// from is not as it was built: something outside the test changed it,
+// and no screen is drawn from it.
+var ErrTemplateChanged = errors.New("the template of the sandbox changed since it was built")
+
 // ErrNotMac is returned where the sandbox cannot be built: its scripts,
 // and the extended attributes and the disk images they use, are macOS.
 var ErrNotMac = errors.New("the screens are captured on macOS only")
@@ -38,7 +43,9 @@ type Fixture struct {
 
 	work     string
 	template string
-	links    [][]string // groups of names of one file
+	// built is what the template looked like when it was made.
+	built uint64
+	links [][]string // groups of names of one file
 
 	// clean is what Sandbox looked like when it was made, to know
 	// whether a screen changed it: a screen that did not leaves the same
@@ -65,6 +72,16 @@ func NewFixture(root string) (*Fixture, error) {
 		return nil, err
 	}
 
+	// The captures are in UTC, as Pin is: a date on a screen, and the
+	// dates the script writes (touch -t), are the same in every time
+	// zone. The processes the test starts read TZ; the interface reads
+	// time.Local, which was set when the process started.
+	if err := os.Setenv("TZ", "UTC"); err != nil {
+		return nil, err
+	}
+
+	time.Local = time.UTC //nolint:gosmopolitan // the captures are in UTC, on purpose
+
 	// Motion is off, as screens.sh has it, so that a capture never
 	// catches a screen half way in.
 	if err := os.Setenv("BROOM_REDUCED_MOTION", "1"); err != nil {
@@ -90,6 +107,12 @@ func NewFixture(root string) (*Fixture, error) {
 	}
 
 	if err := f.build(root); err != nil {
+		_ = f.close()
+
+		return nil, err
+	}
+
+	if f.built, err = fingerprint(f.template); err != nil {
 		_ = f.close()
 
 		return nil, err
@@ -157,6 +180,16 @@ func (f *Fixture) build(root string) error {
 	// What the script just made is new, and the clock of the captures
 	// stands at Pin: move it to just before Pin, in the same order and
 	// at the same distances. What it made old (a file from 2019) stays.
+	//
+	// An empty folder is not moved: it keeps the time it was made. The
+	// sandbox lives in /tmp, and macOS's daily cleaner of /tmp
+	// (/usr/libexec/tmp_cleaner, launchd's com.apple.tmp_cleaner, at
+	// midnight) removes every empty folder there not changed in three
+	// days, by the real clock, not the one of the captures: a run that
+	// crossed midnight lost the empty folders of the repositories, and
+	// git no longer saw them. A file is safe: the cleaner takes one only
+	// when its status changed three days ago as well, which a file made
+	// now never has (see cleanedFromTmp).
 	shift := Pin.Sub(finished)
 
 	return filepath.WalkDir(f.template, func(path string, d fs.DirEntry, err error) error {
@@ -170,6 +203,10 @@ func (f *Fixture) build(root string) error {
 		}
 
 		if info.Mode().Type() == fs.ModeSymlink {
+			return nil
+		}
+
+		if d.IsDir() && isEmpty(path) {
 			return nil
 		}
 
@@ -229,6 +266,10 @@ func (f *Fixture) fresh() (string, error) {
 		if err := f.discard(); err != nil {
 			return "", err
 		}
+	}
+
+	if now, err := fingerprint(f.template); err != nil || now != f.built {
+		return "", fmt.Errorf("%w (%s)", ErrTemplateChanged, f.template)
 	}
 
 	if err := clone(f.template, f.Sandbox); err != nil {
@@ -340,4 +381,11 @@ func removeAll(path string) error {
 	})
 
 	return os.RemoveAll(path)
+}
+
+// isEmpty reports whether a folder holds nothing.
+func isEmpty(dir string) bool {
+	entries, err := os.ReadDir(dir)
+
+	return err == nil && len(entries) == 0
 }
