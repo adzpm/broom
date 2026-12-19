@@ -830,13 +830,14 @@ profile data. Kind by kind, where they differ:
 ### broom's own choices a reader will ask about
 
 The data shows defaults of broom that matter as much as its speed. It
-selects what Mole keeps on purpose: the build cache, transforms and version
-caches of Gradle, the sources Cargo unpacked, JetBrains' indexes, the
-updates VS Code and Cursor downloaded, the caches of JetBrains Toolbox and
-VLC. It leaves for you to check what Mole removes: the tool caches in
-`~/.cache`, the Go module cache, Yarn's cache, Cargo's crate archives. It
-has no rule for pnpm's store or Chrome's service worker cache, and its junk
-scan does not look into sandboxed applications' containers.
+selects what Mole keeps, most of it on purpose (see above): the build
+cache, transforms and version caches of Gradle, the sources Cargo
+unpacked, JetBrains' indexes, the updates VS Code and Cursor downloaded,
+the caches of JetBrains Toolbox and VLC. It leaves for you to check what
+Mole removes: the tool caches in `~/.cache`, the Go module cache, Yarn's
+cache, Cargo's crate archives. It has no rule for pnpm's store or Chrome's
+service worker cache, and its junk scan does not look into sandboxed
+applications' containers.
 
 Since 0.2.0, broom no longer selects Spotify's cache, the two newest
 DeviceSupport versions, Gradle's dependency cache, Cargo's crate archives,
