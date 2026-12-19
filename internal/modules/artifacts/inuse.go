@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/adzpm/broom/internal/env"
 )
 
 // Open is a path a running process holds open, or works in.
@@ -41,15 +43,16 @@ var errLsofOutput = errors.New("lsof printed something broom cannot read")
 // descriptor: a number, or "cwd" for the current directory, "txt" for
 // program code) and an "n" line (its name). Anything else, or a last
 // line that is not ended, is an error: a list read in part is no list.
+// A reader of macOS that only reads files to index or draw them
+// (env.IsSystemReader, told by the program the process runs, its first
+// "txt" file) holds nothing open for broom: its files are left out.
 func readLsof(out []byte) ([]Open, error) {
 	if len(out) == 0 || out[len(out)-1] != '\n' {
 		return nil, fmt.Errorf("%w: output cut short", errLsofOutput)
 	}
 
 	var (
-		opens   []Open
-		command string
-		fd      string
+		r       lsofReader
 		process bool
 	)
 
@@ -70,17 +73,19 @@ func readLsof(out []byte) ([]Open, error) {
 				return nil, fmt.Errorf("%w: process %q", errLsofOutput, value)
 			}
 
-			command, fd, process = "", "", true
+			r.process()
+
+			process = true
 		case 'c':
-			command = value
+			r.command = value
 		case 'f':
-			fd = value
+			r.fd = value
 		case 'n':
 			if !process {
 				return nil, fmt.Errorf("%w: a name before any process", errLsofOutput)
 			}
 
-			opens = append(opens, decoded(value, command, fd == "cwd")...)
+			r.name(value)
 		default:
 			return nil, fmt.Errorf("%w: field %q", errLsofOutput, line[:1])
 		}
@@ -91,7 +96,36 @@ func readLsof(out []byte) ([]Open, error) {
 		return nil, fmt.Errorf("%w: %w", errLsofOutput, err)
 	}
 
-	return opens, nil
+	r.process()
+
+	return r.opens, nil
+}
+
+// lsofReader gathers what lsof printed. The files of a process count
+// once all of it is read: the program it runs (its first "txt" file)
+// comes after the folder it works in.
+type lsofReader struct {
+	opens, mine      []Open
+	command, fd, exe string
+}
+
+// process ends the process read so far, and starts the next.
+func (r *lsofReader) process() {
+	if !env.IsSystemReader(r.exe) {
+		r.opens = append(r.opens, r.mine...)
+	}
+
+	r.mine, r.command, r.fd, r.exe = nil, "", "", ""
+}
+
+// name reads a file of the process.
+func (r *lsofReader) name(value string) {
+	read := decoded(value, r.command, r.fd == "cwd")
+	if r.fd == "txt" && r.exe == "" && len(read) > 0 && !read[0].Uncertain {
+		r.exe = read[0].Path
+	}
+
+	r.mine = append(r.mine, read...)
 }
 
 // decoded is what an "n" line stands for. lsof writes a backslash as

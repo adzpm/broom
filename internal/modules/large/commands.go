@@ -34,9 +34,11 @@ func systemOpenFiles(uid int) OpenFiles {
 		defer cancel()
 
 		// -n -P: no name lookups; -w: no warnings; +c 0: whole command
-		// names; -F pcDi: process id, command, device and inode fields.
+		// names; -F pcfDin: process id, command, and of each file its
+		// descriptor, device, inode and name (the names tell the program
+		// a process runs, its first "txt" file).
 		//nolint:gosec // a fixed program; the only variable argument is a number
-		cmd := exec.CommandContext(ctx, lsofPath, "-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcDi")
+		cmd := exec.CommandContext(ctx, lsofPath, "-n", "-P", "-w", "+c", "0", "-u", strconv.Itoa(uid), "-F", "pcfDin")
 
 		out, err := cmd.Output()
 		if err != nil && len(out) == 0 {
