@@ -195,6 +195,7 @@ which it is.
 | [Languages](docs/LANGUAGES.md) | the 25 languages and how one is chosen |
 | [How removal is kept safe](docs/SAFETY.md) | the checks before anything moves |
 | [Next to other cleaners](docs/COMPARISON.md) | broom, Mole and mac-cleanup-py, claim by claim with sources |
+| [Benchmarks](docs/BENCHMARKS.md) | broom timed next to Mole on GitHub's macOS runners: the method, the data, the results and their limits |
 | [Development](docs/DEVELOPMENT.md) | tests, the sandbox, releasing |
 | [Architecture](docs/ARCHITECTURE.md) | the engine, the modules, and how to add one |
 | [Translating](docs/TRANSLATING.md) | adding or correcting a language |
