@@ -8,12 +8,12 @@ name: bench
 # command measures given releases, on the default branch of this repository
 # or of a fork (add -R <owner>/<repo>):
 #
-#   gh workflow run bench.yml -f broom_version=0.2.0 -f mole_version=1.77.0
+#   gh workflow run bench.yml -f broom_version=0.2.1 -f mole_version=1.77.0
 #
 # "any" for either takes the release the tap or Homebrew gives that day,
-# and each runner records it. A run takes two to three and a half hours of
-# each of three macOS runners; quick runs two rounds of everything, to
-# check the script.
+# and each runner records it. A run of every pair takes about one and a
+# half to two hours of each of three macOS runners (docs/BENCHMARKS.md);
+# quick runs two rounds of everything, to check the script.
 #
 # Mole and hyperfine come from Homebrew and broom from its tap, as a user
 # installs them; with main_build, broom built from the commit is timed as
@@ -26,7 +26,7 @@ on:
     inputs:
       broom_version:
         description: "The release of broom the tap must install (any: whatever it installs)"
-        default: "0.2.0"
+        default: "0.2.1"
       runner:
         description: "Runner image label"
         default: macos-26
@@ -104,7 +104,7 @@ jobs:
         env:
           BROOM_BENCH: on-a-disposable-runner
           BENCH_OUT: ${{ runner.temp }}/results/runner-${{ matrix.runner }}
-          BENCH_BROOM_VERSION: ${{ inputs.broom_version || '0.2.0' }}
+          BENCH_BROOM_VERSION: ${{ inputs.broom_version || '0.2.1' }}
           BENCH_MOLE_VERSION: ${{ inputs.mole_version || '1.77.0' }}
           BENCH_QUICK: ${{ inputs.quick && '1' || '' }}
           BENCH_ROUNDS_WARM: ${{ inputs.rounds_warm || '20' }}
