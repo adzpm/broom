@@ -6,10 +6,13 @@
     <img src=".github/assets/banner-light.svg" width="830" alt="broom: Sweeps what your Mac no longer needs">
   </picture>
   <br>
-  <a href="https://github.com/adzpm/broom/releases"><img src="https://img.shields.io/github/v/release/adzpm/broom?color=EEEEFB&amp;label=release&amp;labelColor=1A1AC8&amp;style=flat-square" alt="Latest release"></a>
-  <a href="docs"><img src="https://img.shields.io/badge/docs-read-EEEEFB?labelColor=1A1AC8&amp;style=flat-square" alt="Documentation"></a>
-  <a href="https://github.com/adzpm/broom/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/adzpm/broom/ci.yml?label=ci&amp;labelColor=1A1AC8&amp;style=flat-square&amp;branch=main" alt="Build status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/adzpm/broom?color=EEEEFB&amp;label=license&amp;labelColor=1A1AC8&amp;style=flat-square" alt="License"></a>
+  <a href="https://github.com/topics/go"><img src="https://img.shields.io/badge/Go-C2410C?style=flat" alt="Go"></a>
+  <a href="https://github.com/topics/tui"><img src="https://img.shields.io/badge/TUI-C2410C?style=flat" alt="TUI"></a>
+  <a href="https://github.com/topics/macos"><img src="https://img.shields.io/badge/macOS-C2410C?style=flat" alt="macOS"></a>
+  <a href="https://github.com/adzpm/broom/releases"><img src="https://img.shields.io/github/v/release/adzpm/broom?color=EEEEFB&amp;label=release&amp;labelColor=1A1AC8&amp;style=flat" alt="Latest release"></a>
+  <a href="docs"><img src="https://img.shields.io/badge/docs-1A1AC8?style=flat" alt="Documentation"></a>
+  <a href="https://github.com/adzpm/broom/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/adzpm/broom/ci.yml?label=ci&amp;labelColor=1A1AC8&amp;style=flat&amp;branch=main" alt="Build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/adzpm/broom?color=EEEEFB&amp;label=license&amp;labelColor=1A1AC8&amp;style=flat" alt="License"></a>
 </p>
 
 **A full-screen Mac cleaner in your terminal.** Caches, Docker,
@@ -222,4 +225,4 @@ what you saw is enough.
 
 ---
 
-<a href="https://adz.pm"><img src=".github/assets/footer.svg" alt="adzpm · adz.pm"></a>
+[adz.pm](https://adz.pm)
