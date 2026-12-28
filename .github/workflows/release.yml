@@ -9,7 +9,7 @@ on:
 # (tags are mutable, SHAs are not). The versions of the checks are in checks.yml.
 env:
   TASK_VERSION: "3.55.0"
-  GORELEASER_VERSION: "v2.20.6"
+  GORELEASER_VERSION: "v2.20.7"
 
 permissions:
   contents: read
